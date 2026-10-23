@@ -1,0 +1,48 @@
+{
+  "source": "assets/audio/transcricao-narracao-editada.wav",
+  "label": "Diogo · takes A+B (22/10)",
+  "vo": [
+    {
+      "at": 0.15,
+      "end": 3.006,
+      "text": "Lanche. Você anotou isso na consulta. Lanche o quê?",
+      "speed": 1.045
+    },
+    {
+      "at": 3.126,
+      "end": 7.952,
+      "text": "Enquanto você escreve, a paciente continua falando. E o que ela disse fica pelo caminho.",
+      "speed": 1.0
+    },
+    {
+      "at": 8.102,
+      "end": 11.113,
+      "text": "Na hora de prescrever, sobra um papel sem contexto.",
+      "speed": 1.097
+    },
+    {
+      "at": 11.263,
+      "end": 13.289,
+      "text": "Com a Cauly, sua atenção fica na paciente.",
+      "speed": 1.12
+    },
+    {
+      "at": 13.409,
+      "end": 16.913,
+      "text": "A consulta é transcrita em tempo real, palavra por palavra.",
+      "speed": 1.0
+    },
+    {
+      "at": 18.6,
+      "end": 25.805,
+      "text": "Depois, o Resumo clínico organiza o que foi dito, para você revisar. Até o lanche: sem lanche no trabalho, fome à tarde.",
+      "speed": 1.0
+    },
+    {
+      "at": 26.2,
+      "end": 28.424,
+      "text": "O que ela disse fica guardado. Cauly.",
+      "speed": 1.0
+    }
+  ]
+}

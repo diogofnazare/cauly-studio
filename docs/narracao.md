@@ -55,3 +55,12 @@ python engine/render.py video templates/transcricao-demo --data briefs/2026-10-2
 A ferramenta corta nas pausas, encaixa cada frase na sua batida (acelera no máximo 1,12x a frase que não couber),
 grava `transcricao-voz.wav`/`.mp3`/`.json` e atualiza os tempos das legendas nos dois briefs.
 Adicione `--music assets/audio/trilha.mp3` no render para trilha: ela abaixa sozinha sob a voz.
+
+## 4. Gravou mais de um take? Monte com o melhor de cada
+
+1. Transcreva os takes (Whisper local, sem internet além do download do modelo no GitHub):
+   `python engine/tools/transcrever_takes.py take-A.mp3 take-B.mp3` — ver `engine/tools/montar_narracao.py` para o formato da seleção.
+2. Escreva `assets/audio/gravacoes/selecao-<video>.json` com take/início/fim de cada frase (exemplo real:
+   `selecao-transcricao.json`).
+3. `python engine/tools/montar_narracao.py assets/audio/gravacoes/selecao-<video>.json --out assets/audio/<video>-narracao-editada.wav`
+   (encurta pausas longas, limpa ruído leve, comprime de leve) e depois o `importar_voz.py` do passo 3 com `--min-silence 0.6`.
