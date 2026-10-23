@@ -13,6 +13,7 @@
     const root = el("div", `slide l-${L} ${s.theme || ""}`);
     if (photoLayouts.includes(L)) root.classList.add("on-photo");
     if (s.titlePos === "top") root.classList.add("title-top");
+    if (s.dim) root.classList.add("dim"); // foto movimentada: desfoca e escurece para a frase respirar
     const R = { root, layout: L, words: [], photos: [], s };
 
     const photo = (src, host = root) => {
@@ -46,6 +47,13 @@
     if (L === "editorial") { R.rule = el("div", "rule"); root.appendChild(R.rule); }
     if (s.body && ["editorial", "foto", "foto-split", "numero"].includes(L)) { R.body = el("div", "body", rich(s.body)); root.appendChild(R.body); }
 
+    // detalhe: recorte fiel da interface (prova), num cartão, com título e legenda
+    if (L === "detalhe") {
+      R.title = add("title serif", s.title.replace(/\n/g, " \n "));
+      const shot = el("div", "shot"); const img = el("img"); img.src = base + s.photo; img.alt = ""; shot.appendChild(img);
+      root.appendChild(shot); R.shot = shot;
+      if (s.body) { R.body = el("div", "body", rich(s.body)); root.appendChild(R.body); }
+    }
     if (L === "conectada") {
       R.a = add("a serif", s.a.replace(/\n/g, " \n ")); R.b = add("b serif", s.b.replace(/\n/g, " \n "));
       if (s.photo) { root.insertBefore(el("div", "scrim full"), root.firstChild); photo(s.photo); root.insertBefore(R.photos[0], root.firstChild); root.classList.add("on-photo"); }

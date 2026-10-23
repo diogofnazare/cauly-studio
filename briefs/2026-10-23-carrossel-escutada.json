@@ -1,0 +1,52 @@
+{
+  "_pauta": "Atendimento · carrossel autoral · tese: a paciente lembra de ter sido escutada. Sequência mista (foto, branco, pausa escura, prova de produto, fechamento), como nas referências Tay Dantas / Figo.",
+  "_fotos": "Capa e slide 3 usam cenas de objeto provisórias do projeto; trocar por fotos reais (consultório, mesa, caderno) sem rosto.",
+  "size": [
+    1080,
+    1350
+  ],
+  "slides": [
+    {
+      "layout": "foto",
+      "photo": "assets/fotos/broll-transcricao/caderno.png",
+      "focus": "50% 40%",
+      "label": "Atendimento",
+      "title": "Ela pode esquecer\no plano. *Não esquece\nse foi escutada.*",
+      "dim": true
+    },
+    {
+      "layout": "editorial",
+      "title": "Ela não fala\nsó de *comida.*",
+      "body": "Fala do trabalho, da mãe, do horário do almoço, da fome que bate às quatro."
+    },
+    {
+      "layout": "foto",
+      "photo": "assets/fotos/broll-transcricao/papel-lanche.png",
+      "focus": "50% 45%",
+      "title": "Muito disso\nvira *uma palavra.*"
+    },
+    {
+      "layout": "editorial",
+      "theme": "dark",
+      "title": "“Da última vez\nvocê falou da\nfome à tarde.\n*Como ficou?*”",
+      "body": "É essa pergunta que faz a paciente se sentir lembrada."
+    },
+    {
+      "layout": "editorial",
+      "title": "Lembrar não é\nter boa memória.\n*É método.*",
+      "body": "Antes de chamar, releia o que ela disse da última vez. Abra a consulta por ali."
+    },
+    {
+      "layout": "detalhe",
+      "label": "Na prática · dados fictícios",
+      "photo": "assets/fotos/produto/resumo-clinico-habitos.png",
+      "title": "Na Cauly, o que ela disse\n*fica guardado.*",
+      "body": "O Resumo clínico organiza a conversa para você revisar antes do retorno."
+    },
+    {
+      "layout": "cta",
+      "title": "Atender bem\né *lembrar.*",
+      "cta": "Salve para o próximo retorno"
+    }
+  ]
+}

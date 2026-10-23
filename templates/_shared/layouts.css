@@ -69,3 +69,11 @@
 .l-compara .half .tag { position: absolute; left: var(--margin); bottom: 48px; color: #fff; font-size: 64px; }
 .l-compara .half .tag .label { display: block; margin-bottom: 10px; color: rgba(255,255,255,.85); }
 .l-compara .divider { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; background: #fff; }
+
+/* ---------- detalhe: recorte fiel da plataforma como prova ---------- */
+.l-detalhe .title { position: absolute; left: var(--margin); right: var(--margin); top: 180px; font-size: 72px; }
+.l-detalhe .shot { position: absolute; left: 150px; right: 150px; top: 400px; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.08); background: #fff; }
+.l-detalhe .shot img { display: block; width: 100%; }
+.l-detalhe .body { position: absolute; left: 150px; right: 150px; top: 1090px; font: 400 26px/1.4 var(--sans); color: var(--muted); }
+.slide.dim .photo { filter: blur(4px) brightness(.6) saturate(.85); }
+.slide.dark .body { color: rgba(255,255,255,.74); }
