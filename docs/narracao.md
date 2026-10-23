@@ -21,24 +21,33 @@ Modelo: Eleven Multilingual v2 (ou o mais novo multilíngue). Voz: biblioteca de
 Português (Brasil), tom calmo de narração. Ajustes de partida: estabilidade ~50%, similaridade ~75%, estilo
 0–15%, velocidade 0,95. As marcas `<break>` criam as pausas que a ferramenta usa para cortar as frases.
 
+Roteiro v2 (uma frase por batida visual; ênfases e opcionais no doc "Roteiro · Transcrição Cauly"):
+
 ```
-Lanche. Você anotou isso na consulta. Lanche o quê?
+Você anotou "lanche". Mas lanche o quê?
 <break time="0.8s" />
-Enquanto você escreve, a paciente continua falando. E o que ela disse fica pelo caminho.
+Enquanto você anota, ela continua falando.
 <break time="0.8s" />
-Na hora de prescrever, sobra um papel sem contexto.
+Na hora de prescrever, sobra só isso.
 <break time="0.8s" />
-Com a Cauly, sua atenção fica na paciente.
+Com a Cauly, é diferente.
 <break time="0.8s" />
-A consulta é transcrita em tempo real, palavra por palavra.
+Você aperta gravar e presta atenção nela.
 <break time="0.8s" />
-Depois, o Resumo clínico organiza o que foi dito, para você revisar. Até o lanche: sem lanche no trabalho, fome à tarde.
+A conversa vira texto, em tempo real.
 <break time="0.8s" />
-O que ela disse fica guardado. Cauly.
+Um clique, e o Resumo clínico se organiza.
+<break time="0.8s" />
+Lanche? Ela fica sem lanche no trabalho e sente fome à tarde.
+<break time="0.8s" />
+O que ela disse fica guardado.
 ```
 
 Se a voz ler "Cauly" errado, troque por "Cáuli" só no texto da voz (a legenda continua "Cauly").
-Gravando no celular: leia uma frase por vez, conte até dois entre as frases.
+Gravando no celular: leia uma frase por vez, conte até dois entre as frases (9 frases = 9 trechos).
+
+Legenda: some sozinha enquanto a tela mostra texto para ler (aba Transcrição, Resumo clínico, tela final).
+No b-roll, os trechos ficam em `noCaps` do brief: `[[início, fim], ...]`.
 
 ## 3. Colocar no projeto
 

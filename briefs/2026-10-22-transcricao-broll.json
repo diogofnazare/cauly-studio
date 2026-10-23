@@ -7,53 +7,58 @@
   "duration": 30,
   "vo": [
     {
-      "at": 0.15,
-      "end": 3.006,
-      "text": "Lanche. Você anotou isso na consulta. Lanche o quê?",
-      "speed": 1.045
+      "at": 0.2,
+      "end": 2.8,
+      "text": "Você anotou “lanche”. Mas lanche o quê?"
     },
     {
-      "at": 3.126,
-      "end": 7.952,
-      "text": "Enquanto você escreve, a paciente continua falando. E o que ela disse fica pelo caminho.",
-      "speed": 1.0
+      "at": 3.3,
+      "end": 6.3,
+      "text": "Enquanto você anota, ela continua falando."
     },
     {
-      "at": 8.102,
-      "end": 11.113,
-      "text": "Na hora de prescrever, sobra um papel sem contexto.",
-      "speed": 1.097
+      "at": 8.2,
+      "end": 10.6,
+      "text": "Na hora de prescrever, sobra só isso."
     },
     {
-      "at": 11.263,
-      "end": 13.289,
-      "text": "Com a Cauly, sua atenção fica na paciente.",
-      "speed": 1.12
+      "at": 11.2,
+      "end": 12.6,
+      "text": "Com a Cauly, é diferente."
     },
     {
-      "at": 13.409,
-      "end": 16.913,
-      "text": "A consulta é transcrita em tempo real, palavra por palavra.",
-      "speed": 1.0
+      "at": 13.2,
+      "end": 16.2,
+      "text": "Você aperta gravar e presta atenção nela."
     },
     {
-      "at": 18.6,
-      "end": 25.805,
-      "text": "Depois, o Resumo clínico organiza o que foi dito, para você revisar. Até o lanche: sem lanche no trabalho, fome à tarde.",
-      "speed": 1.0
+      "at": 16.5,
+      "end": 18.6,
+      "text": "A conversa vira texto, em tempo real."
     },
     {
-      "at": 26.2,
-      "end": 28.424,
-      "text": "O que ela disse fica guardado. Cauly.",
-      "speed": 1.0
+      "at": 20.9,
+      "end": 23.0,
+      "text": "Um clique, e o Resumo clínico se organiza."
+    },
+    {
+      "at": 23.3,
+      "end": 25.9,
+      "text": "Lanche? Ela fica sem lanche no trabalho e sente fome à tarde."
+    },
+    {
+      "at": 26.6,
+      "end": 28.6,
+      "text": "O que ela disse fica guardado."
     }
   ],
   "words": null,
   "keywords": [
-    "lanche.",
+    "“lanche”.",
     "lanche",
-    "lanche:"
+    "lanche?",
+    "gravar",
+    "nela."
   ],
   "captionWindow": 4,
   "segments": [
@@ -115,9 +120,14 @@
       "cta": "Experimente a Cauly"
     }
   ],
-  "voice": {
-    "file": "assets/audio/transcricao-voz.wav",
-    "source": "assets/audio/transcricao-narracao-editada.wav",
-    "label": "Diogo · takes A+B (22/10)"
-  }
+  "noCaps": [
+    [
+      15.25,
+      19.35
+    ],
+    [
+      22.35,
+      26.0
+    ]
+  ]
 }

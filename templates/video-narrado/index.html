@@ -5,6 +5,7 @@
 <title>Cauly · Vídeo narrado com b-roll</title>
 <link rel="stylesheet" href="../../brand/tokens.css">
 <link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/endcard.css">
 <style>
   #frame { background: var(--night); }
   .seg { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
@@ -25,7 +26,7 @@
   #caps span.on { opacity: 1; }
   #caps span.k { color: #fff; } #caps span.k.on { color: var(--green-soft); }
   #frame.light-caps #caps { color: var(--ink); text-shadow: none; }
-  #frame.light-caps #caps span.k.on { color: var(--green); }
+  #frame.light-caps #caps span.k { color: var(--ink); } #frame.light-caps #caps span.k.on { color: var(--green); }
   .brandmark { position: absolute; left: 80px; top: 300px; color: #fff; }
   .brandmark .logo-lockup { font-size: 38px; }
   #frame.light-caps .brandmark { color: var(--ink); }
@@ -38,9 +39,7 @@
   .stitle { position: absolute; left: 80px; right: 80px; top: 380px; text-align: center; font-size: 78px; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
   .seg.card .stitle, #frame.light-caps .stitle { color: #000; text-shadow: none; }
   #frame.light-caps #caps { background: rgba(255,255,255,.94); border-radius: 18px; padding: 14px 20px; }
-  .cardfoot { position: absolute; left: 0; right: 0; top: 1180px; display: flex; flex-direction: column; align-items: center; gap: 56px; }
-  .cardfoot .lg { font-size: 52px; color: #000; } .seg.card.dark .cardfoot .lg { color: #fff; }
-  .ctap { font: 500 30px var(--sans); background: var(--moss); color: #fff; padding: 20px 40px; border-radius: 999px; }
+  .seg.card.dark .endcard { background: var(--night); } .seg.card.dark .endcard .ec-t, .seg.card.dark .endcard .ec-lg { color: #fff; }
 </style>
 </head>
 <body>
@@ -108,9 +107,16 @@ const DEFAULTS = {
       e.classList.add("card");
       if (s.kicker) e.appendChild(Object.assign(document.createElement("div"), { className: "label kicker", textContent: s.kicker }));
       if (s.kind === "number") { const b = document.createElement("div"); b.className = "big"; b.innerHTML = `<span class="v">${s.number}</span><span class="u">${s.unit || ""}</span>`; e.appendChild(b); if (s.example) e.appendChild(Object.assign(document.createElement("div"), { className: "example-tag", textContent: "Exemplo" })); }
-      const p = document.createElement("div"); p.className = "phrase " + (s.kind === "card" ? "serif" : ""); p.textContent = s.text.replace(/\n/g, " \n "); e.appendChild(p);
-      if (s.kind === "card") s._w = words(p); else p.innerHTML = rich(s.text);
-      if (s.cta) { const f = document.createElement("div"); f.className = "cardfoot"; f.innerHTML = `<div class="lg"></div><div class="ctap">${s.cta}</div>`; e.appendChild(f); Cauly.logo(f.querySelector(".lg"), "../../", s.theme === "dark" ? "light" : "dark"); s._foot = f; }
+      if (s.cta) {
+        // tela final padrão (templates/_shared/endcard.css): frase + logo oficial + CTA
+        const f = document.createElement("div"); f.className = "endcard";
+        f.innerHTML = `<div class="ec-t serif"></div><div class="ec-foot"><div class="ec-lg"></div><div class="ec-cta"></div></div>`; e.appendChild(f);
+        $(".ec-t", f).textContent = s.text.replace(/\n/g, " \n "); s._w = words($(".ec-t", f)); $(".ec-cta", f).textContent = s.cta;
+        Cauly.logo($(".ec-lg", f), "../../", s.theme === "dark" ? "light" : "dark"); s._foot = f;
+      } else {
+        const p = document.createElement("div"); p.className = "phrase " + (s.kind === "card" ? "serif" : ""); p.textContent = s.text.replace(/\n/g, " \n "); e.appendChild(p);
+        if (s.kind === "card") s._w = words(p); else p.innerHTML = rich(s.text);
+      }
     }
     if (s.title) { const tt = document.createElement("div"); tt.className = "stitle serif"; tt.textContent = s.title; e.appendChild(tt); s._tw = words(tt); }
     host.appendChild(e); s.el = e; s.end = D.segments[i + 1]?.at ?? DUR; return s;
@@ -137,7 +143,8 @@ const DEFAULTS = {
       if (s.kind === "video") { const v = $("video", s.el); const target = (s.from || 0) + lt; if (Math.abs(v.currentTime - target) > 0.001) { pending.push(new Promise((r) => { v.addEventListener("seeked", r, { once: true }); setTimeout(r, 2000); })); v.currentTime = target; } }
       if (s._w) revealWords(s._w, t, s.at + .05, { stagger: .07, dur: .6 });
       if (s._tw) revealWords(s._tw, t, s.at + .1, { stagger: .07, dur: .6 });
-      if (s._foot) { set($(".lg", s._foot), { opacity: prog(lt, 1.1, 1.6) }); const cp = Cauly.spring(t, s.at + 1.7, "pop"); set($(".ctap", s._foot), { opacity: Math.min(1, cp * 1.5), transform: `scale(${.88 + .12 * cp})` }); }
+      if (s._foot) { const lg = Cauly.spring(t, s.at + 1.3, "settle"); set($(".ec-lg", s._foot), { opacity: Math.min(1, lg * 1.4), transform: `translateY(${(1 - lg) * 24}px)` });
+        const cp = Cauly.spring(t, s.at + 1.8, "pop"); set($(".ec-cta", s._foot), { opacity: Math.min(1, cp * 1.5), transform: `scale(${.9 + .1 * cp})` }); }
       if (s.kind === "number") {
         const v = $(".v", s.el), tg = parseFloat(String(s.number).replace(",", "."));
         v.textContent = isNaN(tg) ? s.number : Math.round(tg * Math.min(1, prog(lt, .1, 1.2, ease.overshoot)));
@@ -148,13 +155,17 @@ const DEFAULTS = {
     const light = ((curS.kind === "card" || curS.kind === "number") && curS.theme !== "dark") || !!curS.light;
     $("#frame").classList.toggle("light-caps", light);
     // vídeo de tela clara: some a marca (a própria tela já tem o logo) e entra um fundo branco atrás do título
-    set($("#topfade"), { opacity: curS.light ? 1 : 0 }); set($("#bm"), { opacity: curS.light ? 0 : 1 });
+    // tela final (card com cta): só frase, logo e CTA — some barra, marca e legenda
+    const endcard = !!curS.cta;
+    set($("#topfade"), { opacity: curS.light ? 1 : 0 }); set($("#bm"), { opacity: curS.light || endcard ? 0 : 1 }); set($("#progress"), { opacity: endcard ? 0 : 1 });
     // legendas: mostra a linha atual; destaca palavra falada
     const line = lines.find((l) => t >= l[0].start - .05 && t < (l[l.length - 1].end + .15)) || null;
     const capEl = $("#caps");
     // card de frase já diz o texto → esconde legenda para não duplicar
-    const hide = curS.kind === "card";
-    if (!line || hide) capEl.innerHTML = "";
+    // e a tela que já mostra texto para ler (noCaps: [[início, fim], ...]) também fica sem legenda
+    const off = (a) => (D.noCaps || []).some(([x, y]) => a >= x && a < y);
+    const hide = curS.kind === "card" || (line && (off(t) || off(line[0].start)));
+    if (!line || hide) { capEl.innerHTML = ""; capEl.dataset.key = ""; set(capEl, { opacity: 0 }); }
     else {
       const key = line[0].start.toFixed(3);
       if (capEl.dataset.key !== key) { capEl.dataset.key = key; capEl.innerHTML = line.map((w) => `<span class="${w.k ? "k" : ""}">${w.w}</span>`).join(" "); }

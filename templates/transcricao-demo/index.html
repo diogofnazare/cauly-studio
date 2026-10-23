@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../../brand/tokens.css">
 <link rel="stylesheet" href="../../engine/base.css">
 <link rel="stylesheet" href="../motion-app/native.css">
+<link rel="stylesheet" href="../_shared/endcard.css">
 <style>
   #frame { background: var(--paper); }
   /* ===== ANTES: objetos de cena ===== */
@@ -26,9 +27,6 @@
   #subs .plate { font: 700 50px/1.25 var(--sans); color: var(--ink); background: rgba(255,255,255,.94); border-radius: 18px; padding: 14px 26px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.06); max-width: 940px; }
   #subs span { color: #A5AAA0; } #subs span.on { color: var(--ink); } #subs span.k.on { color: var(--moss); }
   .chip { position: absolute; left: 50%; top: 1590px; transform: translateX(-50%); font: 600 19px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1.5px solid var(--border); border-radius: 999px; padding: 9px 18px; background: rgba(255,255,255,.92); white-space: nowrap; }
-  #endc { position: absolute; inset: 0; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 64px; text-align: center; }
-  #endc .t { font-size: 112px; color: #000; } #endc .lg { font-size: 52px; color: #000; }
-  #endc .cta { font: 500 30px var(--sans); background: var(--moss); color: #fff; padding: 20px 40px; border-radius: 999px; }
   #topfade { position: absolute; left: 0; right: 0; top: 0; height: 470px; background: linear-gradient(180deg, #fff 0%, #fff 62%, rgba(255,255,255,0) 100%); pointer-events: none; }
   #flyword { position: absolute; font-family: var(--hand); font-size: 168px; color: var(--pen); white-space: nowrap; pointer-events: none; }
 </style>
@@ -47,7 +45,7 @@
   <div id="ttls"></div>
   <div class="chip" id="chip">Demonstração acelerada · dados fictícios</div>
   <div id="subs"><div class="plate" id="plate"></div></div>
-  <div id="endc"><div class="t serif" id="end-t"></div><div class="lg" id="end-logo"></div><div class="cta" id="end-cta">Experimente a Cauly</div></div>
+  <div class="endcard" id="endc"><div class="ec-t serif" id="end-t"></div><div class="ec-foot"><div class="ec-lg" id="end-logo"></div><div class="ec-cta" id="end-cta"></div></div></div>
   <canvas class="grain"></canvas>
 </div>
 <script src="../../engine/runtime.js"></script>
@@ -61,17 +59,22 @@
    Com a voz: python engine/tools/captions.py whisper voz.wav --merge <brief> e troque vo por words. */
 const DEFAULTS = {
   size: [1080, 1920], fps: 30,
+  // roteiro v2 (doc "Roteiro · Transcrição Cauly"): uma frase por batida visual; tempos ESTIMADOS até a voz nova
   vo: [
-    { at: 0.15, end: 2.9,  text: "Lanche. Você anotou isso na consulta. Lanche o quê?" },
-    { at: 3.1,  end: 7.8,  text: "Enquanto você escreve, a paciente continua falando. E o que ela disse fica pelo caminho." },
-    { at: 8.1,  end: 10.8, text: "Na hora de prescrever, sobra um papel sem contexto." },
-    { at: 11.2, end: 12.9, text: "Com a Cauly, sua atenção fica na paciente." },
-    { at: 13.2, end: 18.8, text: "A consulta é transcrita em tempo real, palavra por palavra." },
-    { at: 19.2, end: 25.8, text: "Depois, o Resumo clínico organiza o que foi dito, para você revisar. Até o lanche: sem lanche no trabalho, fome à tarde." },
-    { at: 26.2, end: 29.2, text: "O que ela disse fica guardado. Cauly." },
+    { at: 0.2,  end: 2.8,  text: "Você anotou “lanche”. Mas lanche o quê?" },
+    { at: 3.3,  end: 6.3,  text: "Enquanto você anota, ela continua falando." },
+    { at: 8.2,  end: 10.6, text: "Na hora de prescrever, sobra só isso." },
+    { at: 11.2, end: 12.6, text: "Com a Cauly, é diferente." },
+    { at: 13.2, end: 16.2, text: "Você aperta gravar e presta atenção nela." },
+    { at: 16.5, end: 18.6, text: "A conversa vira texto, em tempo real." },
+    { at: 20.9, end: 23.0, text: "Um clique, e o Resumo clínico se organiza." },
+    { at: 23.3, end: 25.9, text: "Lanche? Ela fica sem lanche no trabalho e sente fome à tarde." },
+    { at: 26.6, end: 28.6, text: "O que ela disse fica guardado." },
   ],
   words: null, // tempos reais da voz (captions.py) substituem a estimativa
-  keywords: ["lanche.", "lanche", "lanche:"],
+  keywords: ["“lanche”.", "lanche", "lanche?", "gravar", "nela."],
+  // trechos sem legenda: quando a tela já mostra texto para ler (null = padrão: Transcrição, Resumo clínico e tela final)
+  noCaps: null,
   titles: [
     { at: "hook", text: "Lanche *o quê?*" },
     { at: "convo", text: "A conversa *não espera.*" },
@@ -106,7 +109,7 @@ const DEFAULTS = {
       { title: "Exames", entries: [{ label: "", text: "Não há exames registrados no sistema." }] },
     ],
   },
-  end: { title: "O que ela disse\n*fica guardado.*" },
+  end: { title: "O que ela disse\n*fica guardado.*", cta: "Experimente a Cauly" },
 };
 
 const T = {
@@ -139,7 +142,10 @@ const LINE_DUR = [0.55, 1.3, 0.8];
   // ---------- textos ----------
   const ttls = D.titles.map((c) => { const e = document.createElement("div"); e.className = "ttl serif"; e.textContent = c.text; $("#ttls").appendChild(e); return { w: words(e), at: T[c.at].in, out: T[c.at].out }; });
   $("#end-t").textContent = D.end.title.replace(/\n/g, " \n "); const endW = words($("#end-t"));
-  Cauly.logo($("#end-logo"), "../../", "dark");
+  Cauly.logo($("#end-logo"), "../../", "dark"); $("#end-cta").textContent = D.end.cta;
+  // sem legenda enquanto a interface mostra texto: aba Transcrição, Resumo clínico atualizado e tela final
+  const NOCAPS = D.noCaps || [[T.trans.l0 - .1, T.finish.s0], [T.ctx.updated - .2, T.ctx.out + .1], [T.end.in, DURATION + 1]];
+  const capsOff = (a) => NOCAPS.some(([x, y]) => a >= x && a < y);
   const sp = $("#speech"); D.speech.split(" ").forEach((w) => { const s = document.createElement("span"); s.className = "sw"; s.textContent = w; sp.appendChild(s); });
   const spW = $$(".sw", sp), lancheIdx = spW.findIndex((s) => s.textContent.startsWith("lanche"));
 
@@ -303,7 +309,7 @@ const LINE_DUR = [0.55, 1.3, 0.8];
     // legendas da narração (linha atual; palavra falada em destaque)
     const line = lines.find((l) => t >= l[0].start - .05 && t < l[l.length - 1].end + .12);
     const plate = $("#plate");
-    if (!line) { plate.style.opacity = 0; }
+    if (!line || capsOff(t) || capsOff(line[0].start)) { plate.style.opacity = 0; }
     else {
       const key = line[0].start.toFixed(3);
       if (plate.dataset.key !== key) { plate.dataset.key = key; plate.innerHTML = line.map((w) => `<span class="${w.k ? "k" : ""}">${w.w}</span>`).join(" "); }
@@ -313,8 +319,8 @@ const LINE_DUR = [0.55, 1.3, 0.8];
     // fechamento
     set($("#endc"), { opacity: prog(t, T.end.in + .2, T.end.in + .6), visibility: t >= T.end.in ? "visible" : "hidden" });
     revealWords(endW, t, T.end.title);
-    set($("#end-logo"), { opacity: prog(t, T.end.logo, T.end.logo + .5) });
-    const cp = spring(t, T.end.cta, "pop"); set($("#end-cta"), { opacity: Math.min(1, cp * 1.5), transform: `scale(${.88 + .12 * cp})` });
+    const lg = spring(t, T.end.logo, "settle"); set($("#end-logo"), { opacity: Math.min(1, lg * 1.4), transform: `translateY(${(1 - lg) * 24}px)` });
+    const cp = spring(t, T.end.cta, "pop"); set($("#end-cta"), { opacity: Math.min(1, cp * 1.5), transform: `scale(${.9 + .1 * cp})` });
     set($("#topfade"), { opacity: prog(t, T.pivot.app + .6, T.pivot.out + .2) * (1 - prog(t, T.end.in, T.end.in + .4)) });
     Cauly.grain(g, t, 0.03);
   }
