@@ -3,3 +3,8 @@ out/
 __pycache__/
 .DS_Store
 node_modules/
+
+# estudo de referências: material de terceiros fica fora do git
+referencias/instagram/raw/
+referencias/instagram/thumbs/
+referencias/instagram/catalogo.html
