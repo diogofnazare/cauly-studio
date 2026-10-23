@@ -33,11 +33,20 @@
   #progress i { display: block; height: 100%; background: #fff; transform-origin: left; }
   #frame.light-caps #progress { background: rgba(33,33,33,.12); } #frame.light-caps #progress i { background: var(--ink); }
   .example-tag { left: 96px; top: 440px; }
+  #topfade { position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(180deg, #fff 0%, #fff 64%, rgba(255,255,255,0) 100%); opacity: 0; pointer-events: none; }
+  .stitle { z-index: 3; }
+  .stitle { position: absolute; left: 80px; right: 80px; top: 380px; text-align: center; font-size: 78px; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+  .seg.card .stitle, #frame.light-caps .stitle { color: #000; text-shadow: none; }
+  #frame.light-caps #caps { background: rgba(255,255,255,.94); border-radius: 18px; padding: 14px 20px; }
+  .cardfoot { position: absolute; left: 0; right: 0; top: 1180px; display: flex; flex-direction: column; align-items: center; gap: 56px; }
+  .cardfoot .lg { font-size: 52px; color: #000; } .seg.card.dark .cardfoot .lg { color: #fff; }
+  .ctap { font: 500 30px var(--sans); background: var(--moss); color: #fff; padding: 20px 40px; border-radius: 999px; }
 </style>
 </head>
 <body>
 <div id="frame">
   <div id="segs"></div>
+  <div id="topfade"></div>
   <div id="progress"><i></i></div>
   <div class="brandmark" id="bm"></div>
   <div id="caps"></div>
@@ -75,6 +84,12 @@ const DEFAULTS = {
   const [W, H] = D.size, DUR = D.duration;
   // sem timestamps reais: distribui o roteiro uniformemente (só para storyboard!)
   let WORDS = D.words;
+  // "vo": frases da narração com início/fim (estimados ou medidos) → palavras distribuídas por tamanho
+  if (!WORDS && D.vo) {
+    WORDS = [];
+    D.vo.forEach((seg) => { const toks = seg.text.split(" "), wts = toks.map((t) => t.length + 2), tot = wts.reduce((a, b) => a + b, 0); let c = seg.at;
+      toks.forEach((tk, i) => { const d = (seg.end - seg.at) * wts[i] / tot; WORDS.push({ w: tk, start: c, end: c + d, k: D.keywords.includes(tk.toLowerCase()) }); c += d; }); });
+  }
   if (!WORDS) {
     const toks = D.script.split(/\s+/), per = (DUR - 0.6) / toks.length;
     WORDS = toks.map((w, i) => ({ w, start: i * per, end: (i + 1) * per, k: D.keywords.includes(w.toLowerCase()) }));
@@ -88,14 +103,16 @@ const DEFAULTS = {
   const S = D.segments.map((s, i) => {
     const e = document.createElement("div"); e.className = "seg " + s.kind + (s.theme ? " " + s.theme : "");
     if (s.kind === "photo") { const m = document.createElement("div"); m.className = "media"; m.style.backgroundImage = `url("../../${s.src}")`; e.appendChild(m); e.appendChild(Object.assign(document.createElement("div"), { className: "scrim" })); }
-    if (s.kind === "video") { const v = document.createElement("video"); v.className = "media"; v.src = "../../" + s.src; v.muted = true; v.preload = "auto"; v.playsInline = true; e.appendChild(v); e.appendChild(Object.assign(document.createElement("div"), { className: "scrim" })); }
+    if (s.kind === "video") { const v = document.createElement("video"); v.className = "media"; v.src = "../../" + s.src; v.muted = true; v.preload = "auto"; v.playsInline = true; e.appendChild(v); if (!s.light) e.appendChild(Object.assign(document.createElement("div"), { className: "scrim" })); }
     if (s.kind === "card" || s.kind === "number") {
       e.classList.add("card");
       if (s.kicker) e.appendChild(Object.assign(document.createElement("div"), { className: "label kicker", textContent: s.kicker }));
       if (s.kind === "number") { const b = document.createElement("div"); b.className = "big"; b.innerHTML = `<span class="v">${s.number}</span><span class="u">${s.unit || ""}</span>`; e.appendChild(b); if (s.example) e.appendChild(Object.assign(document.createElement("div"), { className: "example-tag", textContent: "Exemplo" })); }
       const p = document.createElement("div"); p.className = "phrase " + (s.kind === "card" ? "serif" : ""); p.textContent = s.text.replace(/\n/g, " \n "); e.appendChild(p);
       if (s.kind === "card") s._w = words(p); else p.innerHTML = rich(s.text);
+      if (s.cta) { const f = document.createElement("div"); f.className = "cardfoot"; f.innerHTML = `<div class="lg"></div><div class="ctap">${s.cta}</div>`; e.appendChild(f); Cauly.logo(f.querySelector(".lg"), "../../", s.theme === "dark" ? "light" : "dark"); s._foot = f; }
     }
+    if (s.title) { const tt = document.createElement("div"); tt.className = "stitle serif"; tt.textContent = s.title; e.appendChild(tt); s._tw = words(tt); }
     host.appendChild(e); s.el = e; s.end = D.segments[i + 1]?.at ?? DUR; return s;
   });
   Cauly.logo($("#bm"), "../../", "light");
@@ -119,6 +136,8 @@ const DEFAULTS = {
       }
       if (s.kind === "video") { const v = $("video", s.el); const target = (s.from || 0) + lt; if (Math.abs(v.currentTime - target) > 0.001) { pending.push(new Promise((r) => { v.addEventListener("seeked", r, { once: true }); setTimeout(r, 2000); })); v.currentTime = target; } }
       if (s._w) revealWords(s._w, t, s.at + .05, { stagger: .07, dur: .6 });
+      if (s._tw) revealWords(s._tw, t, s.at + .1, { stagger: .07, dur: .6 });
+      if (s._foot) { set($(".lg", s._foot), { opacity: prog(lt, 1.1, 1.6) }); const cp = Cauly.spring(t, s.at + 1.7, "pop"); set($(".ctap", s._foot), { opacity: Math.min(1, cp * 1.5), transform: `scale(${.88 + .12 * cp})` }); }
       if (s.kind === "number") {
         const v = $(".v", s.el), tg = parseFloat(String(s.number).replace(",", "."));
         v.textContent = isNaN(tg) ? s.number : Math.round(tg * Math.min(1, prog(lt, .1, 1.2, ease.overshoot)));
@@ -126,8 +145,10 @@ const DEFAULTS = {
       }
     });
     const curS = [...S].reverse().find((s) => t >= s.at) || S[0];
-    const light = (curS.kind === "card" || curS.kind === "number") && curS.theme !== "dark";
+    const light = ((curS.kind === "card" || curS.kind === "number") && curS.theme !== "dark") || !!curS.light;
     $("#frame").classList.toggle("light-caps", light);
+    // vídeo de tela clara: some a marca (a própria tela já tem o logo) e entra um fundo branco atrás do título
+    set($("#topfade"), { opacity: curS.light ? 1 : 0 }); set($("#bm"), { opacity: curS.light ? 0 : 1 });
     // legendas: mostra a linha atual; destaca palavra falada
     const line = lines.find((l) => t >= l[0].start - .05 && t < (l[l.length - 1].end + .15)) || null;
     const capEl = $("#caps");

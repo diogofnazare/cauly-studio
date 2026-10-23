@@ -1,0 +1,27 @@
+{
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 30,
+  "vo": [
+    { "at": 0.15, "end": 2.9, "text": "Lanche. Você anotou isso na consulta. Lanche o quê?" },
+    { "at": 3.1, "end": 7.8, "text": "Enquanto você escreve, a paciente continua falando. E o que ela disse fica pelo caminho." },
+    { "at": 8.1, "end": 10.8, "text": "Na hora de prescrever, sobra um papel sem contexto." },
+    { "at": 11.2, "end": 12.9, "text": "Com a Cauly, sua atenção fica na paciente." },
+    { "at": 13.2, "end": 18.8, "text": "A consulta é transcrita em tempo real, palavra por palavra." },
+    { "at": 19.2, "end": 25.8, "text": "Depois, o Resumo clínico organiza o que foi dito, para você revisar. Até o lanche: sem lanche no trabalho, fome à tarde." },
+    { "at": 26.2, "end": 29.2, "text": "O que ela disse fica guardado. Cauly." }
+  ],
+  "words": null,
+  "keywords": ["lanche.", "lanche", "lanche:"],
+  "captionWindow": 4,
+  "segments": [
+    { "at": 0.0, "kind": "photo", "src": "assets/fotos/broll-transcricao/papel-lanche.png", "move": "in", "title": "Lanche *o quê?*" },
+    { "at": 3.1, "kind": "photo", "src": "assets/fotos/broll-transcricao/caderno.png", "move": "pan", "title": "A conversa *não espera.*" },
+    { "at": 5.7, "kind": "photo", "src": "assets/fotos/broll-transcricao/relogio.png", "move": "in" },
+    { "at": 8.1, "kind": "photo", "src": "assets/fotos/broll-transcricao/papel-frio.png", "move": "out", "title": "*Sem contexto.*" },
+    { "at": 11.1, "kind": "video", "src": "assets/broll/transcricao-plataforma.webm", "from": 11.1, "light": true, "title": "Com a Cauly" },
+    { "at": 13.2, "kind": "video", "src": "assets/broll/transcricao-plataforma.webm", "from": 13.2, "light": true, "title": "Transcrição *em tempo real.*" },
+    { "at": 19.2, "kind": "video", "src": "assets/broll/transcricao-plataforma.webm", "from": 19.2, "light": true, "title": "*Nada se perde.*" },
+    { "at": 26.0, "kind": "card", "text": "O que ela disse\n*fica guardado.*", "cta": "Experimente a Cauly" }
+  ]
+}

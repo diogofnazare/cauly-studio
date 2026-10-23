@@ -20,8 +20,43 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def serve():
     class Quiet(http.server.SimpleHTTPRequestHandler):
+        """Servidor local com suporte a Range (o Chromium precisa disso para dar seek em vídeo)."""
         def log_message(self, *a, **k):
             pass
+
+        def send_head(self):
+            rng = self.headers.get("Range")
+            path = self.translate_path(self.path)
+            if not rng or not os.path.isfile(path):
+                return super().send_head()
+            size = os.path.getsize(path)
+            start_s, _, end_s = rng.replace("bytes=", "").partition("-")
+            start = int(start_s) if start_s else 0
+            end = min(int(end_s) if end_s else size - 1, size - 1)
+            f = open(path, "rb"); f.seek(start)
+            self.send_response(206)
+            self.send_header("Content-Type", self.guess_type(path))
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.send_header("Content-Length", str(end - start + 1))
+            self.end_headers()
+            self._remaining = end - start + 1
+            return f
+
+        def copyfile(self, source, outputfile):
+            n = getattr(self, "_remaining", None)
+            if n is None:
+                return super().copyfile(source, outputfile)
+            while n > 0:
+                chunk = source.read(min(65536, n))
+                if not chunk:
+                    break
+                try:
+                    outputfile.write(chunk)
+                except (BrokenPipeError, ConnectionResetError):
+                    break
+                n -= len(chunk)
+            self._remaining = None
     handler = functools.partial(Quiet, directory=str(ROOT))
     httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -32,8 +67,10 @@ def rel(p):
     return "/" + str(Path(p).resolve().relative_to(ROOT)).replace(os.sep, "/")
 
 
-def open_page(pw, port, template, data, scale=1.0):
+def open_page(pw, port, template, data, scale=1.0, query=""):
     url = f"http://127.0.0.1:{port}{rel(Path(template) / 'index.html')}?render=1"
+    if query:
+        url += "&" + query
     if data:
         url += "&data=" + rel(data)
     browser = pw.chromium.launch(args=["--disable-web-security", "--autoplay-policy=no-user-gesture-required"])
@@ -77,7 +114,7 @@ def cmd_still(a):
     from playwright.sync_api import sync_playwright
     httpd, port = serve()
     with sync_playwright() as pw:
-        b, page, size, meta, errs = open_page(pw, port, a.template, a.data, a.scale)
+        b, page, size, meta, errs = open_page(pw, port, a.template, a.data, a.scale, a.query or "")
         if a.t is not None:
             seek(page, a.t)
         else:
@@ -159,7 +196,7 @@ def cmd_video(a):
     silent = out.with_suffix(".silent.mp4") if (a.audio or a.music) else out
     with sync_playwright() as pw:
         scale = 0.5 if a.draft else 1.0
-        b, page, (w, h), meta, errs = open_page(pw, port, a.template, a.data, scale)
+        b, page, (w, h), meta, errs = open_page(pw, port, a.template, a.data, scale, a.query or "")
         fps = a.fps or meta["fps"]; dur = a.duration or meta["d"]
         n = int(round(dur * fps))
         W, H = int(w * scale) // 2 * 2, int(h * scale) // 2 * 2
@@ -207,7 +244,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd", required=True)
     for name in ["still", "slides", "sheet", "video"]:
-        s = sp.add_parser(name); s.add_argument("template"); s.add_argument("--data")
+        s = sp.add_parser(name); s.add_argument("template"); s.add_argument("--data"); s.add_argument("--query", help="parâmetros extras da URL, ex.: scene=caderno ou clean=1")
         if name == "still":
             s.add_argument("--out", required=True); s.add_argument("--t", type=float); s.add_argument("--scale", type=float, default=1.0)
         if name == "slides":

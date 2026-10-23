@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Transcrição — antes e depois (demo)</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../motion-app/native.css">
+<style>
+  #frame { background: var(--paper); }
+  /* ===== ANTES: objetos de cena ===== */
+  #before { position: absolute; inset: 0; }
+  #paper { position: absolute; left: 250px; top: 760px; width: 580px; height: 400px; background: var(--paper-note); border-radius: 6px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.08);
+    background-image: repeating-linear-gradient(180deg, transparent 0 63px, #E6E4DC 63px 65px); background-position: 0 40px; transform-origin: 50% 50%; }
+  .hand { position: absolute; font-family: var(--hand); color: var(--pen); line-height: 1; white-space: nowrap; }
+  #h-lanche { left: 64px; top: 82px; font-size: 168px; }
+  #h-q { position: absolute; left: 448px; top: 70px; }
+  #h-fome { left: 70px; top: 262px; font-size: 92px; color: #4a4e47; }
+  #speech { position: absolute; left: 90px; right: 90px; top: 470px; text-align: center; font: 600 50px/1.35 var(--sans); color: var(--ink-2); }
+  #speech .sw { display: inline-block; margin: 0 .14em; will-change: transform, opacity; }
+  #speech-label { position: absolute; left: 0; right: 0; top: 410px; text-align: center; }
+  /* ===== camada editorial ===== */
+  .ttl { position: absolute; left: 80px; right: 80px; top: 290px; text-align: center; font-size: 76px; color: #000; }
+  #subs { position: absolute; left: 70px; right: 70px; top: 1420px; display: flex; justify-content: center; }
+  #subs .plate { font: 700 50px/1.25 var(--sans); color: var(--ink); background: rgba(255,255,255,.94); border-radius: 18px; padding: 14px 26px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.06); max-width: 940px; }
+  #subs span { color: #A5AAA0; } #subs span.on { color: var(--ink); } #subs span.k.on { color: var(--moss); }
+  .chip { position: absolute; left: 50%; top: 1590px; transform: translateX(-50%); font: 600 19px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1.5px solid var(--border); border-radius: 999px; padding: 9px 18px; background: rgba(255,255,255,.92); white-space: nowrap; }
+  #endc { position: absolute; inset: 0; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 64px; text-align: center; }
+  #endc .t { font-size: 112px; color: #000; } #endc .lg { font-size: 52px; color: #000; }
+  #endc .cta { font: 500 30px var(--sans); background: var(--moss); color: #fff; padding: 20px 40px; border-radius: 999px; }
+  #topfade { position: absolute; left: 0; right: 0; top: 0; height: 470px; background: linear-gradient(180deg, #fff 0%, #fff 62%, rgba(255,255,255,0) 100%); pointer-events: none; }
+  #flyword { position: absolute; font-family: var(--hand); font-size: 168px; color: var(--pen); white-space: nowrap; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div class="layer"><div class="bg-grid" id="bggrid"></div></div>
+  <div id="stage"><div id="world"></div></div>
+  <div id="before">
+    <div class="label" id="speech-label">Paciente</div>
+    <div id="speech"></div>
+    <div id="paper"><span class="hand" id="h-lanche">lanche</span><svg id="h-q" class="handq" width="90" height="150" viewBox="0 0 90 150"><path d="M14 38 C16 10 72 6 74 38 C76 62 44 66 42 92 L41 104" fill="none" stroke="var(--pen)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle cx="41" cy="132" r="7" fill="var(--pen)"/></svg><span class="hand" id="h-fome">fome à t</span></div>
+  </div>
+  <div id="flyword">lanche</div>
+  <div id="topfade"></div>
+  <div id="ttls"></div>
+  <div class="chip" id="chip">Demonstração acelerada · dados fictícios</div>
+  <div id="subs"><div class="plate" id="plate"></div></div>
+  <div id="endc"><div class="t serif" id="end-t"></div><div class="lg" id="end-logo"></div><div class="cta" id="end-cta">Experimente a Cauly</div></div>
+  <canvas class="grain"></canvas>
+</div>
+<script src="../../engine/runtime.js"></script>
+<script src="ui.js"></script>
+<script>
+/* TRANSCRIÇÃO — ANTES E DEPOIS · versão DEMO · 1080×1920 · 30 s
+   Roteiro: "Roteiro · Transcrição Cauly (30s)" (doc). Antes = objetos e tipografia (bilhete "lanche"),
+   depois = réplica nativa: Iniciar consulta → Gravar → Transcrição → Finalizar → Atualizar contexto →
+   Resumo clínico (Hábitos destacados). Um único pico de profundidade: a virada (o papel vira tela).
+   Legendas palavra a palavra seguem a narração; sem voz gravada, os tempos são ESTIMADOS (vo[].at).
+   Com a voz: python engine/tools/captions.py whisper voz.wav --merge <brief> e troque vo por words. */
+const DEFAULTS = {
+  size: [1080, 1920], fps: 30,
+  vo: [
+    { at: 0.15, end: 2.9,  text: "Lanche. Você anotou isso na consulta. Lanche o quê?" },
+    { at: 3.1,  end: 7.8,  text: "Enquanto você escreve, a paciente continua falando. E o que ela disse fica pelo caminho." },
+    { at: 8.1,  end: 10.8, text: "Na hora de prescrever, sobra um papel sem contexto." },
+    { at: 11.2, end: 12.9, text: "Com a Cauly, sua atenção fica na paciente." },
+    { at: 13.2, end: 18.8, text: "A consulta é transcrita em tempo real, palavra por palavra." },
+    { at: 19.2, end: 25.8, text: "Depois, o Resumo clínico organiza o que foi dito, para você revisar. Até o lanche: sem lanche no trabalho, fome à tarde." },
+    { at: 26.2, end: 29.2, text: "O que ela disse fica guardado. Cauly." },
+  ],
+  words: null, // tempos reais da voz (captions.py) substituem a estimativa
+  keywords: ["lanche.", "lanche", "lanche:"],
+  titles: [
+    { at: "hook", text: "Lanche *o quê?*" },
+    { at: "convo", text: "A conversa *não espera.*" },
+    { at: "noctx", text: "*Sem contexto.*" },
+    { at: "pivot", text: "Com a Cauly" },
+    { at: "trans", text: "Transcrição *em tempo real.*" },
+    { at: "ctx", text: "*Nada se perde.*" },
+  ],
+  speech: "Almoço às 12h e fico sem lanche no trabalho, sinto fome à tarde. Cuido da minha mãe e janto tarde.",
+  nutri: { initials: "CM" },
+  patient: { name: "Mariana Alves", first: "Mariana", initials: "MA", meta: "32 anos · Consulta hoje, 14h00" },
+  today: { day: "22", month: "out", time: "14:00", label: "Hoje" },
+  forms: [["Anamnese nutricional", "1 resposta · 02 out. 2026"], ["Acompanhamento", "1 resposta · 02 out. 2026"]],
+  history: [["12 set. 2026", "Presencial", "Retorno · resumo revisado"]],
+  transcript: [
+    { speaker: "Participante 1", time: "14:00:30", text: "O que mudou na sua rotina?" },
+    { speaker: "Participante 2", time: "14:03:00", text: "Almoço às 12h e fico sem lanche no trabalho, sinto fome à tarde." },
+    { speaker: "Participante 2", time: "14:08:00", text: "Cuido da minha mãe e janto tarde." },
+  ],
+  // Resumo clínico: conteúdo do caso aprovado no estúdio (consultation-transcription-walkthrough)
+  context: {
+    before: [
+      { title: "Perfil do Paciente", entries: [{ label: "Nome", text: "Mariana Alves, 32 anos." }, { label: "Objetivo", text: "Organizar a rotina alimentar." }] },
+      { title: "Histórico", entries: [{ label: "Formulários", text: "Anamnese e acompanhamento respondidos." }] },
+      { title: "Hábitos", entries: [{ label: "Refeições", text: "Almoço regular; tarde a revisar." }] },
+      { title: "Exames", entries: [{ label: "Registro", text: "Sem exames disponíveis." }] },
+    ],
+    after: [
+      { title: "Perfil do Paciente", entries: [{ label: "Nome", text: "Mariana Alves, 32 anos." }, { label: "Objetivo principal", text: "Organizar refeições e lanche da tarde." }] },
+      { title: "Histórico", entries: [{ label: "Família", text: "Separação; cuida da mãe." }, { label: "Histórico de dietas", text: "Restritivas, sem continuidade." }] },
+      { title: "Hábitos", entries: [{ label: "Rotina alimentar", text: "Almoço às 12h; sem lanche no trabalho.", key: "lanche" }, { label: "Apetite", text: "Fome à tarde e jantar tardio.", key: "fome" }, { label: "Sono e hidratação", text: "Cinco horas/noite; um litro de água/dia." }] },
+      { title: "Exames", entries: [{ label: "", text: "Não há exames registrados no sistema." }] },
+    ],
+  },
+  end: { title: "O que ela disse\n*fica guardado.*" },
+};
+
+const T = {
+  hook:   { in: 0.6, out: 2.9 },
+  convo:  { in: 3.1, words: 3.25, out: 7.9 },
+  noctx:  { in: 8.1, out: 10.9 },
+  pivot:  { in: 11.1, lift: 11.15, app: 11.45, out: 12.9 },
+  start:  { move: 12.9, press: 13.45, open: 13.6 },
+  rec:    { move: 14.0, press: 14.55, starting: 14.65, recording: 15.05, tab: 15.15 },
+  trans:  { in: 13.3, l0: 15.35, l1: 16.05, l2: 17.6, out: 18.9 },
+  finish: { move: 18.65, press: 19.25, s0: 19.35, s1: 19.7, s2: 20.05, done: 20.4 },
+  ctx:    { in: 19.3, move: 20.9, hover: 21.3, press: 21.55, generating: 21.65, widen: 21.7, loading: 21.85, updated: 22.55, hl1: 23.4, hl2: 24.1, out: 25.9 },
+  end:    { in: 26.0, title: 26.35, logo: 27.5, cta: 28.1 },
+};
+const DURATION = 30.0;
+const LINE_DUR = [0.55, 1.3, 0.8];
+
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { prog, ease, spring, set, lerp, clamp, $, $$, words, revealWords } = Cauly;
+  const [W, H] = D.size;
+  const world = $("#world");
+  world.appendChild(UI.app(D, "../../"));
+  const cur = UI.cursor(); world.appendChild(cur);
+  const wk = $("#wk"), panel = $("#cpanel"), ctx = $("#ctx");
+  const g = $("canvas.grain");
+  // ?clean=1 → sem títulos/legendas: vira material de B-roll para o template video-narrado
+  if (Cauly.params.has("clean")) ["#ttls", "#subs", "#topfade"].forEach((q) => ($(q).style.visibility = "hidden"));
+
+  // ---------- textos ----------
+  const ttls = D.titles.map((c) => { const e = document.createElement("div"); e.className = "ttl serif"; e.textContent = c.text; $("#ttls").appendChild(e); return { w: words(e), at: T[c.at].in, out: T[c.at].out }; });
+  $("#end-t").textContent = D.end.title.replace(/\n/g, " \n "); const endW = words($("#end-t"));
+  Cauly.logo($("#end-logo"), "../../", "dark");
+  const sp = $("#speech"); D.speech.split(" ").forEach((w) => { const s = document.createElement("span"); s.className = "sw"; s.textContent = w; sp.appendChild(s); });
+  const spW = $$(".sw", sp), lancheIdx = spW.findIndex((s) => s.textContent.startsWith("lanche"));
+
+  // legendas da narração: palavras com tempo (reais se houver; senão estimadas dentro de cada frase)
+  let VOW = D.words;
+  if (!VOW) {
+    VOW = [];
+    D.vo.forEach((seg) => {
+      const toks = seg.text.split(" "), wts = toks.map((t) => t.length + 2), tot = wts.reduce((a, b) => a + b, 0); let c = seg.at;
+      toks.forEach((tk, i) => { const d = (seg.end - seg.at) * wts[i] / tot; VOW.push({ w: tk, start: c, end: c + d, k: D.keywords.includes(tk.toLowerCase()) }); c += d; });
+    });
+  }
+  const lines = []; let L = [];
+  VOW.forEach((w, i) => { L.push(w); const next = VOW[i + 1]; if (L.length >= 4 || /[.?!,:]$/.test(w.w) || (next && next.start - w.end > 0.25)) { lines.push(L); L = []; } });
+  if (L.length) lines.push(L);
+
+  // ---------- geometria (mundo) ----------
+  const center = (el) => { let x = el.offsetWidth / 2, y = el.offsetHeight / 2, n = el; while (n && n !== world) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return [x, y]; };
+  // mede o destaque do Resumo clínico com o painel já largo e atualizado
+  $("#ctx-new").style.display = "block"; $("#ctx-saved").style.display = "none"; ctx.style.width = "420px";
+  const habC = center($('#ctx-new li[data-key="lanche"]'));
+  $("#ctx-new").style.display = ""; $("#ctx-saved").style.display = ""; ctx.style.width = "";
+
+  const K = [
+    { t: 0,                 x: 800,  y: 450, s: 0.62, rx: 0, ry: 0, cy: 1080 },
+    { t: T.start.move,      x: 800,  y: 450, s: 0.62, rx: 0, ry: 0, cy: 1080 },
+    { t: T.start.press - .1, x: 1380, y: 165, s: 1.3, rx: 0, ry: 0, cy: 1060 },
+    { t: T.rec.move + .2,   x: 1430, y: 260, s: 1.9,  rx: 0, ry: 0, cy: 1060 },
+    { t: T.trans.l1,        x: 1430, y: 330, s: 2.05, rx: 0, ry: 0, cy: 1060 },
+    { t: T.trans.out,       x: 1430, y: 390, s: 2.05, rx: 0, ry: 0, cy: 1060 },
+    { t: T.finish.press - .05, x: 1430, y: 240, s: 1.9, rx: 0, ry: 0, cy: 1060 },
+    { t: T.finish.done + .1, x: 1430, y: 240, s: 1.9, rx: 0, ry: 0, cy: 1060 },
+    { t: T.ctx.move,        x: 800,  y: 450, s: 0.68, rx: 0, ry: 0, cy: 1060 },
+    { t: T.ctx.press - .05, x: 160,  y: 170, s: 1.7,  rx: 0, ry: 0, cy: 1060 },
+    { t: T.ctx.updated - .1, x: 210, y: 330, s: 1.95, rx: 0, ry: 0, cy: 1060 },
+    { t: T.ctx.hl1 - .2,    x: habC[0], y: habC[1] - 40, s: 2.25, rx: 0, ry: 0, cy: 1060 },
+    { t: T.ctx.out,         x: habC[0], y: habC[1] - 30, s: 2.3,  rx: 0, ry: 0, cy: 1060 },
+    { t: T.end.in + .6,     x: 800,  y: 450, s: 0.45, rx: 0, ry: 0, cy: 1060 },
+    { t: DURATION,          x: 800,  y: 450, s: 0.45, rx: 0, ry: 0, cy: 1060 },
+  ];
+  function camera(t) {
+    let i = 0; while (i < K.length - 2 && t > K[i + 1].t) i++;
+    const a = K[i], b = K[i + 1], p = ease.inOut(clamp((t - a.t) / (b.t - a.t)));
+    const c = { s: Math.exp(lerp(Math.log(a.s), Math.log(b.s), p)) };
+    ["x", "y", "rx", "ry", "cy"].forEach((k) => (c[k] = lerp(a[k], b[k], p))); return c;
+  }
+  const show = (el, on, disp = "block") => { el.style.display = on ? disp : "none"; };
+  const mmss = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+  function seek(t) {
+    set($("#bggrid"), { transform: `translate(${(t * 6) % 36}px, ${(t * 4) % 36}px)` });
+
+    // ================= ANTES =================
+    const beforeOn = t < T.pivot.out + .1; $("#before").style.display = beforeOn ? "" : "none";
+    if (beforeOn) {
+      // o bilhete: "lanche" escrito à mão (frame 0 já mostra o papel), depois o "?"
+      const pw = prog(t, 0, .9, ease.linear), pq = prog(t, 1.3, 1.7, ease.linear);
+      set($("#h-lanche"), { clipPath: `inset(0 ${(1 - pw) * 100}% 0 0)` });
+      set($("#h-q path"), { strokeDasharray: 1, strokeDashoffset: 1 - prog(t, 1.3, 1.7, ease.linear) }); set($("#h-q circle"), { opacity: t >= 1.75 ? 1 : 0 });
+      // na conversa, a nota tenta acompanhar: "fome à t" começa e para no meio
+      set($("#h-fome"), { clipPath: `inset(0 ${(1 - prog(t, 5.3, 6.4, ease.linear)) * 100}% 0 0)`, opacity: 1 - .55 * prog(t, T.noctx.in, T.noctx.in + .8) });
+      // posição/estado do papel por ato
+      const toCenter = prog(t, T.noctx.in, T.noctx.in + .9, ease.inOut), drop = prog(t, T.pivot.lift + .15, T.pivot.lift + .9, ease.in);
+      const convo = prog(t, T.convo.in, T.convo.in + .6, ease.inOut) * (1 - toCenter);
+      set($("#paper"), {
+        transform: `translate(0, ${convo * 260 + drop * 1100}px) rotate(${lerp(-3, -6, convo) + drop * 14}deg) scale(${lerp(1, .8, convo) * lerp(1, 1.12, toCenter)})`,
+        filter: `saturate(${1 - .5 * toCenter}) brightness(${1 - .03 * toCenter})`,
+        opacity: 1,
+      });
+      // fala da paciente: palavras aparecem e caem; "lanche" desce para o papel
+      set($("#speech-label"), { opacity: prog(t, T.convo.in, T.convo.in + .4) * (1 - prog(t, T.convo.out - .4, T.convo.out)) });
+      spW.forEach((s, i) => {
+        const a = T.convo.words + i * 0.17, fall = a + 0.8;
+        const pin = prog(t, a, a + .3), pf = prog(t, fall, fall + .7, ease.in);
+        if (i === lancheIdx) { const pl = prog(t, a + .5, a + 1.3, ease.inOut); set(s, { opacity: pin * (1 - pl), transform: `translate(${pl * -120}px, ${pl * 420}px) scale(${1 - .3 * pl})`, color: "var(--moss)" }); return; }
+        set(s, { opacity: pin * (1 - pf), transform: `translateY(${(1 - pin) * 24 + pf * 160}px) rotate(${pf * (i % 2 ? 9 : -7)}deg)`, filter: `blur(${pf * 4}px)` });
+      });
+    }
+    // a palavra "lanche" sai do papel e voa para a tela (match cut da virada)
+    const fl = prog(t, T.pivot.lift, T.pivot.out - .2, ease.inOut);
+    set($("#flyword"), { display: t >= T.pivot.lift && t < T.pivot.out ? "block" : "none", left: lerp(314, 420, fl) + "px", top: lerp(842, 1050, fl) + "px", transform: `scale(${lerp(1, .25, fl)})`, opacity: 1 - prog(t, T.pivot.out - .5, T.pivot.out - .15) });
+    if (t >= T.pivot.lift) set($("#h-lanche"), { opacity: 0 });
+    else set($("#h-lanche"), { opacity: 1 });
+
+    // ================= DEPOIS: estados nativos =================
+    const open = prog(t, T.start.open, T.start.open + .5, ease.out);
+    const starting = t >= T.rec.starting && t < T.rec.recording;
+    const recording = t >= T.rec.recording && t < T.finish.s0;
+    const saving = t >= T.finish.s0 && t < T.finish.done;
+    const finished = t >= T.finish.done;
+    const transTab = t >= T.rec.tab;
+    set(panel, { visibility: t >= T.start.open ? "visible" : "hidden" });
+    show($("#p-rec"), recording, "flex"); show($("#p-close"), !recording && !starting, "inline");
+    show($("#p-ctl"), !saving, "flex"); show($("#p-tabs"), !starting && !saving, "flex"); show($("#p-done"), finished, "flex");
+    [$("#p-wave"), $("#p-timer"), $("#btn-rec")].forEach((e) => (e.style.display = finished ? "none" : ""));
+    $$("#p-wave i").forEach((b, i) => set(b, { height: (recording ? 3 + Math.abs(Math.sin(t * 6.3 + i * .6)) * 20 : 2) + "px", background: recording ? "var(--moss)" : "#c8cec3" }));
+    const sim = clamp((t - T.rec.recording) / (T.finish.press - T.rec.recording)) * 1800;
+    $("#p-timer").textContent = mmss(sim); $("#p-timer").style.visibility = recording ? "visible" : "hidden";
+    const rb = $("#btn-rec"); rb.style.background = recording ? "var(--ui-record)" : "var(--moss)"; rb.style.opacity = starting ? .5 : 1;
+    rb.querySelector("span").textContent = recording ? "Finalizar" : "Gravar"; rb.querySelector("svg").style.display = recording ? "none" : "";
+    $("#tab-notes").classList.toggle("on", !transTab); $("#tab-trans").classList.toggle("on", transTab);
+    show($("#v-start"), starting, "flex"); show($("#v-notes"), !starting && !saving && !transTab); show($("#v-trans"), !starting && !saving && transTab); show($("#v-save"), saving);
+    $$(".spinner").forEach((s) => (s.style.transform = `rotate(${t * 540}deg)`));
+    D.transcript.forEach((l, i) => {
+      const s0 = T.trans["l" + i], e0 = s0 + LINE_DUR[i], seg = $("#seg-" + i), w = l.text.split(" ");
+      show(seg, t >= s0); if (t < s0) return;
+      const n = Math.max(1, Math.round(lerp(1, w.length, clamp((t - s0) / (e0 - s0)))));
+      seg.querySelector("p").textContent = t >= e0 ? l.text : w.slice(0, n).join(" ");
+      seg.classList.toggle("partial", t < e0);
+    });
+    const fin = [T.finish.s1, T.finish.s2, T.finish.done];
+    [T.finish.s0, T.finish.s1, T.finish.s2].forEach((st, i) => {
+      const s = $("#step-" + i), active = t >= st && t < fin[i], ok = t >= fin[i];
+      s.querySelector(".spinner").style.display = active ? "block" : "none"; s.querySelector(".ok").style.display = ok ? "block" : "none"; s.querySelector(".wait").style.display = !active && !ok ? "block" : "none"; s.style.opacity = active || ok ? 1 : .35;
+    });
+    show($("#next-item"), !finished, "flex"); show($("#next-empty"), finished);
+    show($("#hist-new"), finished, "flex");
+    // Resumo clínico: Atualizar contexto → gerando → esqueleto → atualizado (e o painel alarga para leitura)
+    const loading = t >= T.ctx.loading && t < T.ctx.updated, updated = t >= T.ctx.updated, generating = t >= T.ctx.generating && t < T.ctx.updated;
+    show($("#ctx-saved"), !loading && !updated); show($("#ctx-skel"), loading); show($("#ctx-new"), updated);
+    $("#ctx-gen").textContent = updated ? "Gerado há menos de um minuto" : "Gerado há 1 dia"; show($("#ctx-gen"), !loading);
+    set($("#btn-ctx svg"), { transform: `rotate(${generating ? (t - T.ctx.generating) * 420 : 0}deg)` });
+    set($("#btn-ctx"), { background: t >= T.ctx.hover && t < T.ctx.updated ? "var(--ui-pill)" : "transparent" });
+    set($("#ctx-tip"), { opacity: t >= T.ctx.hover && t < T.ctx.generating + .3 ? 1 : 0 });
+    const wid = lerp(300, 420, prog(t, T.ctx.widen, T.ctx.widen + .7, ease.inOut));
+    ctx.style.width = wid + "px"; wk.style.left = (wid + 24) + "px"; wk.style.right = (24 + 300 * open) + "px";
+    wk.style.opacity = 1 - .7 * prog(t, T.ctx.widen, T.ctx.widen + .7);
+    set($("#ctx-new"), { opacity: prog(t, T.ctx.updated, T.ctx.updated + .35) });
+    [["lanche", T.ctx.hl1], ["fome", T.ctx.hl2]].forEach(([k, at]) => {
+      const sp2 = $(`#ctx-new li[data-key="${k}"] span`), p = prog(t, at, at + .6, ease.out);
+      sp2.style.backgroundImage = "linear-gradient(transparent 52%, rgba(96,106,87,.28) 52%)"; sp2.style.backgroundRepeat = "no-repeat"; sp2.style.backgroundSize = `${p * 100}% 100%`;
+    });
+
+    // ================= câmera + entrada da tela (pico de profundidade) =================
+    const pa = spring(t, T.pivot.app, "calm"), c = camera(t), endOut = prog(t, T.end.in, T.end.in + .6, ease.in);
+    world.style.transform = `translate(${W / 2}px, ${c.cy + (1 - pa) * 1500}px) rotateX(${c.rx + (1 - pa) * 30}deg) rotateY(${c.ry + (1 - pa) * -12}deg) scale(${c.s}) translate(${-c.x}px, ${-c.y}px)`;
+    world.style.opacity = 1 - endOut;
+
+    // ================= cursor =================
+    const startC = center($("#btn-start")), recC = center($("#btn-rec")), ctxC = center($("#btn-ctx"));
+    const path = [
+      { t: 0, p: [1700, 700] }, { t: T.start.move, p: [1700, 700] }, { t: T.start.press - .08, p: startC }, { t: T.start.open + .1, p: startC },
+      { t: T.rec.move, p: [recC[0] - 60, recC[1] + 160] }, { t: T.rec.press - .08, p: recC }, { t: T.trans.l0, p: recC }, { t: T.trans.l0 + .6, p: [recC[0] + 40, recC[1] + 420] },
+      { t: T.finish.move, p: [recC[0] + 40, recC[1] + 300] }, { t: T.finish.press - .08, p: recC }, { t: T.ctx.move, p: recC },
+      { t: T.ctx.hover - .02, p: ctxC }, { t: DURATION, p: ctxC },
+    ];
+    let k = 0; while (k < path.length - 2 && t > path[k + 1].t) k++;
+    const pp = ease.inOut(clamp((t - path[k].t) / (path[k + 1].t - path[k].t)));
+    const cx = lerp(path[k].p[0], path[k + 1].p[0], pp), cyy = lerp(path[k].p[1], path[k + 1].p[1], pp);
+    const presses = [T.start.press, T.rec.press, T.finish.press, T.ctx.press], pr = presses.filter((x) => t >= x).pop();
+    const pressing = pr != null && t < pr + .3, pulse = pressing ? Math.sin(prog(t, pr, pr + .3, ease.linear) * Math.PI) : 0;
+    const curOn = (t > T.start.move && t < T.trans.l0 + .6) || (t > T.finish.move && t < T.ctx.updated);
+    set(cur, { transform: `translate(${cx}px, ${cyy}px) translateZ(6px) scale(${1 - pulse * .12})`, opacity: curOn ? 1 : 0 });
+    const rp = pr != null ? prog(t, pr, pr + .5, ease.out) : 1; set(cur.querySelector(".ring"), { opacity: pr != null && rp < 1 ? (1 - rp) * .7 : 0, transform: `scale(${.6 + rp * .8})` });
+    [$("#btn-start"), $("#btn-rec"), $("#btn-rec"), $("#btn-ctx")].forEach((el) => (el.style.transform = ""));
+    if (pressing) { const el = [$("#btn-start"), $("#btn-rec"), $("#btn-rec"), $("#btn-ctx")][presses.indexOf(pr)]; el.style.transform = `scale(${1 - pulse * .06})`; }
+
+    // ================= camada editorial =================
+    ttls.forEach((tt) => revealWords(tt.w, t, tt.at, { out: tt.out }));
+    set($("#chip"), { opacity: prog(t, T.rec.recording, T.rec.recording + .4) * (1 - prog(t, T.ctx.out - .4, T.ctx.out)) });
+    // legendas da narração (linha atual; palavra falada em destaque)
+    const line = lines.find((l) => t >= l[0].start - .05 && t < l[l.length - 1].end + .12);
+    const plate = $("#plate");
+    if (!line) { plate.style.opacity = 0; }
+    else {
+      const key = line[0].start.toFixed(3);
+      if (plate.dataset.key !== key) { plate.dataset.key = key; plate.innerHTML = line.map((w) => `<span class="${w.k ? "k" : ""}">${w.w}</span>`).join(" "); }
+      $$("span", plate).forEach((s, i) => s.classList.toggle("on", t >= line[i].start));
+      plate.style.opacity = 1;
+    }
+    // fechamento
+    set($("#endc"), { opacity: prog(t, T.end.in + .2, T.end.in + .6), visibility: t >= T.end.in ? "visible" : "hidden" });
+    revealWords(endW, t, T.end.title);
+    set($("#end-logo"), { opacity: prog(t, T.end.logo, T.end.logo + .5) });
+    const cp = spring(t, T.end.cta, "pop"); set($("#end-cta"), { opacity: Math.min(1, cp * 1.5), transform: `scale(${.88 + .12 * cp})` });
+    set($("#topfade"), { opacity: prog(t, T.pivot.app + .6, T.pivot.out + .2) * (1 - prog(t, T.end.in, T.end.in + .4)) });
+    Cauly.grain(g, t, 0.03);
+  }
+  await Cauly.stage({ width: W, height: H, duration: DURATION, fps: D.fps, timeline: T, seek });
+})();
+</script>
+</body>
+</html>
