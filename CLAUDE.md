@@ -1,0 +1,41 @@
+# Cauly Content Studio — instruções para o agente
+
+Este repositório produz todo o conteúdo visual da Cauly (posts, carrosséis, posts animados, motion da
+plataforma e vídeos narrados) **em código**, com uma única identidade. Funciona com Claude Code, Codex ou
+qualquer agente que leia este arquivo / `AGENTS.md`.
+
+## Antes de qualquer peça (obrigatório)
+1. Leia `brand/brand.md` e `brand/MOTION.md`. Valores em `brand/tokens.css`.
+2. Identifique a família com a skill `pauta-para-brief` (se o usuário não disse).
+3. Use a skill da família em `.claude/skills/`.
+
+## As 5 famílias
+| Família | Template | Saída | Skill |
+|---|---|---|---|
+| Post estático | `templates/post-estatico` | PNG 1080×1350 | `post-estatico` |
+| Carrossel | `templates/carrossel` | PNGs 1080×1350 | `carrossel` |
+| Post animado | `templates/post-animado` | MP4 4:5 ou 9:16 | `post-animado` |
+| Motion no app | `templates/motion-app` | MP4 9:16 | `motion-app` |
+| Vídeo narrado com b-roll | `templates/video-narrado` | MP4 9:16 + áudio | `video-narrado` |
+
+## Fluxo padrão
+pauta → brief JSON em `briefs/` → **mostrar o plano ao usuário** → render → `revisao-de-frames` → corrigir → entregar em `out/`.
+
+## Comandos
+```
+python engine/render.py still  templates/post-estatico --data briefs/X.json --out out/X.png
+python engine/render.py slides templates/carrossel     --data briefs/X.json --outdir out/X --sheet
+python engine/render.py sheet  templates/<família>     --data briefs/X.json --out out/X-sheet.png [--every 0.5] [--from 9 --to 12]
+python engine/render.py video  templates/<família>     --data briefs/X.json --out out/X.mp4 [--draft] [--audio voz.wav] [--music trilha.mp3]
+python engine/serve.py         # preview no navegador com play/scrub
+```
+
+## Regras que nunca quebram
+- Nada de hex, fonte ou logo fora de `brand/`. Logo nunca redesenhado de memória.
+- Tudo é função pura de `t` (`seek(t)`): sem transição CSS, timers, `Math.random`, `Date`.
+- Número sem fonte → `"example": true`. Copy sem emoji, sem exclamação.
+- Não diga "pronto" sem ter aberto e checado o PNG / contact sheet.
+- Músicas, fotos e b-roll só de fontes livres ou do próprio time. Nunca reaproveite marca, voz ou música de referência.
+
+## Esforço sugerido (Opus)
+Roteiro/brief: baixo · montar cenas: médio · revisão e polimento: alto · "faz tudo sozinho": máximo.

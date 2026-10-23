@@ -1,0 +1,10 @@
+{
+  "size": [1080, 1350],
+  "fps": 30,
+  "scenes": [
+    { "layout": "editorial", "label": "Rotina da nutri", "title": "Prontuário às *22h?*", "dur": 2.6 },
+    { "layout": "foto", "photo": "assets/fotos/exemplo-04.jpg", "title": "A consulta acabou. *O trabalho, não.*", "dur": 3.0, "transition": "wipe" },
+    { "layout": "conectada", "a": "Menos\nplanilha.", "b": "Mais\n*paciente.*", "dur": 3.6, "transition": "iris" },
+    { "layout": "cta", "theme": "dark", "title": "Tudo que você precisa, *nada que não precisa.*", "cta": "→ cauly.co", "dur": 3.2, "transition": "push" }
+  ]
+}

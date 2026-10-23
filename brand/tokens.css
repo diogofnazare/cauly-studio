@@ -1,0 +1,55 @@
+/* ============================================================
+   Cauly — tokens de marca (fonte única de verdade)
+   Todo template importa este arquivo. Nenhum hex novo em template.
+   Se o brandbook mudar, muda aqui e tudo acompanha.
+   ============================================================ */
+
+@font-face { font-family: "DM Serif Display"; font-weight: 400; font-style: normal;
+  src: url("./fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Serif Display"; font-weight: 400; font-style: italic;
+  src: url("./fonts/dm-serif-display-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-style: normal;
+  src: url("./fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-style: italic;
+  src: url("./fonts/plus-jakarta-sans-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; font-style: normal;
+  src: url("./fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-style: normal;
+  src: url("./fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-style: normal;
+  src: url("./fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* Cores — paleta monocromática + verde como único acento */
+  --ink:      #212121;  /* texto principal, fundos escuros */
+  --ink-2:    #333333;  /* texto secundário forte, ícones */
+  --muted:    #757575;  /* apoio, legendas, metadados */
+  --border:   #E8E8E8;  /* linhas, divisores */
+  --surface:  #F5F5F5;  /* fundo secundário, cards */
+  --paper:    #FFFFFF;  /* fundo principal */
+  --night:    #0E0E0E;  /* fundo escuro de slide/vídeo */
+  --green:    #2D6A40;  /* ÚNICO acento: a palavra que importa, sucesso, "depois" */
+  --green-soft: #E7F0EA;/* fundo de selo/destaque verde (uso raro) */
+
+  /* Sobre fotos */
+  --on-photo: #FFFFFF;
+  --scrim:    rgba(14,14,14,.55);
+
+  /* Tipografia */
+  --serif: "DM Serif Display", Georgia, serif;   /* emoção, títulos, frases de marca */
+  --sans:  "Plus Jakarta Sans", system-ui, sans-serif; /* função, corpo, UI, labels */
+
+  /* Escala (canvas 1080 px de largura) */
+  --fs-hero: 132px;   /* frase única de capa */
+  --fs-h1:   96px;
+  --fs-h2:   64px;
+  --fs-body: 34px;
+  --fs-small:26px;
+  --fs-label:20px;    /* caixa alta, tracking largo */
+
+  /* Grid e respiro */
+  --margin: 96px;     /* margem externa padrão em 1080 */
+  --safe:   60px;     /* nada legível a menos disso da borda */
+  --radius: 20px;
+  --radius-lg: 32px;
+}

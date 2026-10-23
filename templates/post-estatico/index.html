@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Post estático</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/layouts.css">
+<style>
+  .logo-s .logo-type { font-size: 40px; }
+  .on-photo .logo-s, .dark .logo-s { color: #fff; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script src="../../engine/runtime.js"></script>
+<script src="../_shared/layouts.js"></script>
+<script>
+/* POST ESTÁTICO — 1080×1350 (4:5)
+   Layouts: editorial · foto · foto-split · conectada · numero · lista · cta · compara
+   Edite um brief JSON em briefs/ e renderize:
+   python engine/render.py still templates/post-estatico --data briefs/<arquivo>.json --out out/post.png */
+const DEFAULTS = {
+  size: [1080, 1350],
+  slide: {
+    layout: "conectada",
+    label: "Rotina da nutri",
+    a: "Menos\nplanilha.",
+    b: "Mais\n*paciente.*",
+  },
+};
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const [W, H] = D.size;
+  const frame = Cauly.$("#frame");
+  const R = Layouts.build(D.slide, 0, 1, "../../");
+  frame.appendChild(R.root);
+  const g = document.createElement("canvas"); g.className = "grain"; frame.appendChild(g);
+  await Cauly.stage({
+    width: W, height: H, duration: 0,
+    seek: (t) => { Layouts.animate(R, 999, 0, { kenBurns: false }); Cauly.grain(g, 0, R.root.classList.contains("on-photo") ? 0.07 : 0.035); },
+  });
+})();
+</script>
+</body>
+</html>

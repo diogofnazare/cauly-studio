@@ -1,0 +1,14 @@
+{
+  "size": [1080, 1920],
+  "duration": 14,
+  "segments": [
+    { "at": 0.0, "kind": "photo", "src": "assets/fotos/exemplo-01.jpg", "move": "in" },
+    { "at": 3.2, "kind": "card", "kicker": "Rotina da nutri", "text": "Duas horas por dia *fora* da consulta." },
+    { "at": 6.0, "kind": "photo", "src": "assets/fotos/exemplo-04.jpg", "move": "pan" },
+    { "at": 8.8, "kind": "number", "number": "9", "unit": "h", "text": "por semana, de volta para os pacientes.", "example": true },
+    { "at": 11.6, "kind": "card", "theme": "dark", "text": "Menos planilha.\nMais *paciente.*" }
+  ],
+  "words": null,
+  "script": "Você termina a última consulta e o dia ainda não acabou. São duas horas por dia fora da consulta. Prontuário, plano, mensagem, planilha. Com tudo no mesmo lugar, isso vira nove horas por semana de volta. Menos planilha. Mais paciente.",
+  "keywords": ["duas", "horas", "nove", "paciente."]
+}
