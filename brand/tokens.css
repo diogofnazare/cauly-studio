@@ -20,16 +20,27 @@
   src: url("./fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
 
 :root {
-  /* Cores — paleta monocromática + verde como único acento */
-  --ink:      #212121;  /* texto principal, fundos escuros */
-  --ink-2:    #333333;  /* texto secundário forte, ícones */
-  --muted:    #757575;  /* apoio, legendas, metadados */
-  --border:   #E8E8E8;  /* linhas, divisores */
-  --surface:  #F5F5F5;  /* fundo secundário, cards */
+  /* Cores — canônico do Cauly Video Studio (context/brand.md, 2026-10).
+     Editorial: preto puro + branco. Moss = ÚNICO acento (ênfase curta, nunca título).
+     A UI nativa da plataforma usa seus próprios tokens (--ui-*), abaixo. */
+  --ink:      #000000;  /* wordmark, títulos e texto editorial */
+  --ink-2:    #20231E;  /* texto escuro secundário */
+  --muted:    #697064;  /* apoio, legendas, metadados */
+  --border:   #D8D5CC;  /* linhas editoriais */
+  --surface:  #F4F5F1;  /* fundo secundário neutro */
   --paper:    #FFFFFF;  /* fundo principal */
-  --night:    #0E0E0E;  /* fundo escuro de slide/vídeo */
-  --green:    #2D6A40;  /* ÚNICO acento: a palavra que importa, sucesso, "depois" */
-  --green-soft: #E7F0EA;/* fundo de selo/destaque verde (uso raro) */
+  --night:    #0E0E0E;  /* fundo escuro de fechamento */
+  --green:    #606A57;  /* moss — o acento (nome mantido por compatibilidade) */
+  --moss:     #606A57;
+  --green-soft: #DDE3D7;/* soft moss — painéis/estados secundários */
+
+  /* UI nativa da plataforma (réplicas source-verified) */
+  --ui-ink:     #21251F;
+  --ui-muted:   #777D72;
+  --ui-border:  #E2E5DE;
+  --ui-surface: #FAFBF9;
+  --ui-pill:    #EDF0E8;
+  --ui-record:  #B84940;  /* estado "gravando" / botão Finalizar */
 
   /* Sobre fotos */
   --on-photo: #FFFFFF;

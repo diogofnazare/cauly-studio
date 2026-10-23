@@ -15,7 +15,7 @@ Adaptado do `review-loop` do whaleyxbt/claude-motion e do "frame QA" do video-sh
 ## 2. Abra a imagem e confira (todos)
 - [ ] Texto cortado, colado na borda (< 60 px) ou fora da safe zone de Reels (y 285–1635)?
 - [ ] Texto colidindo com logo, seta, legenda ou outro texto?
-- [ ] Mais de um foco por frame? Mais de uma ênfase verde/itálica?
+- [ ] Mais de um foco por frame? Mais de uma ênfase moss/itálica? Moss em título?
 - [ ] Frame 0 tem conteúdo (thumbnail)?
 - [ ] Cada estado legível fica parado tempo suficiente (≥ 1 s + 0,25 s/palavra)?
 - [ ] Algum frame "vazio" entre cenas (lê como carregando)?

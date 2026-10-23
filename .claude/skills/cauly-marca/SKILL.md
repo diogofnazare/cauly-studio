@@ -12,12 +12,13 @@ description: Identidade da Cauly (voz, dores, cores, fontes, regras de movimento
 ## Checklist rápido de copy
 - Frase principal ≤ 8 palavras (post) · slide ≤ 25 palavras no total.
 - Sem emoji, sem exclamação, sem "inovador/revolucionário/ecossistema/potencialize".
-- Uma ênfase por peça: `*itálico serifado*` ou `**verde**` (sintaxe aceita pelos templates).
+- Uma ênfase por peça: `*itálico serifado*` (padrão) ou `**moss**`. Moss nunca em título inteiro.
 - Número sem fonte real → `"example": true` (aparece a etiqueta "Exemplo").
 - Fala com "você" (a nutri). Paciente é paciente.
 
 ## Checklist rápido visual
 - Fundo branco/foto. Escuro só em fechamento ou contraste pontual.
-- Verde = único acento, uma vez por peça/cena.
+- Moss `#606A57` = único acento, uma vez por peça/cena. Títulos em preto puro.
 - DM Serif Display emociona; Plus Jakarta Sans informa.
-- Logo real em `brand/logo/`; se não existir, o placeholder tipográfico aparece — avise o usuário antes de publicar.
+- Logo: lockup oficial (folha + "Cauly"), já em `brand/logo/`.
+- Fonte canônica de marca e produto: repositório Cauly Video Studio. Em conflito, ele vence.

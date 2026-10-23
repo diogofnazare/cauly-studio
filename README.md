@@ -32,9 +32,10 @@ exemplos/         peças de referência renderizadas
 ```
 
 ## Antes de publicar de verdade
-- [ ] Logo oficial em `brand/logo/` (hoje: placeholder tipográfico).
 - [ ] Fotos reais em `assets/fotos/` (os `exemplo-0X.jpg` são gerados por código).
-- [ ] Trocar a UI reconstruída do `motion-app` por telas/componentes reais.
 - [ ] Números reais com fonte (os exemplos usam a etiqueta "Exemplo").
+- [ ] Antes de cada demo, conferir a feature no product map do Cauly Video Studio (a réplica pode ter mudado).
+
+Fonte da verdade de marca e produto: repositório **Cauly Video Studio** (referência; este projeto não depende dele).
 
 Leia `docs/fluxos.md` para saber qual caminho usar em cada tipo de conteúdo.

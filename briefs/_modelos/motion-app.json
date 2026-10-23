@@ -1,13 +1,19 @@
 {
-  "hook": "Sua consulta acabou.\nO prontuário *também.*",
+  "hook": "A consulta acontece.\nA transcrição *também.*",
   "captions": [
-    { "at": "list", "text": "Todos os pacientes *num lugar.*" },
-    { "at": "type", "text": "Prontuário escrito *durante* a consulta." },
-    { "at": "tilt", "text": "Plano, notas e evolução *conectados.*" },
-    { "at": "finish", "text": "Um clique *e pronto.*" }
+    { "at": "overview", "text": "Tudo da paciente *numa tela.*" },
+    { "at": "start", "text": "Um clique para *gravar.*" },
+    { "at": "trans", "text": "Transcrição *em tempo real.*" },
+    { "at": "tilt", "text": "Ficha e consulta, *lado a lado.*" },
+    { "at": "finish", "text": "Consulta salva *no histórico.*" }
   ],
-  "focus": 1,
-  "note": "Relata mais energia à tarde. Manter plano e ajustar lanche pós-treino.",
-  "toast": "Prontuário salvo",
+  "patient": { "name": "Mariana Alves", "first": "Mariana", "initials": "MA", "meta": "24 anos · Consulta hoje, 14h00" },
+  "today": { "day": "22", "month": "out", "time": "14:00", "label": "Hoje" },
+  "transcript": [
+    { "speaker": "Participante 1", "time": "14:00:30", "text": "O que mudou na sua rotina desde a última consulta?" },
+    { "speaker": "Participante 2", "time": "14:03:00", "text": "Almoço às 12h e fico sem lanche no trabalho, sinto fome à tarde." },
+    { "speaker": "Participante 2", "time": "14:23:00", "text": "Durmo cinco horas e bebo um litro de água." },
+    { "speaker": "Participante 2", "time": "14:28:00", "text": "Caminho duas vezes por semana." }
+  ],
   "end": { "title": "Menos planilha.\nMais *paciente.*", "label": "O sistema operacional da nutrição" }
 }

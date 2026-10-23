@@ -11,7 +11,7 @@
 **Calmo, preciso, editorial.** Movimento que explica, não que enfeita.
 Pense em revista de saúde premium que ganhou vida, não em vídeo de cripto.
 - Base clara (branco/foto). Escuro (`--night`) só para contraste pontual ou cena-herói.
-- Verde aparece **uma vez por cena**, no elemento que mudou ou na resposta.
+- Moss (`#606A57`) aparece **uma vez por cena**, no elemento que mudou ou na resposta — nunca em título.
 - "Maluquice" (3D, câmera, morph) é permitida em **um momento-herói por vídeo**. Construa até ele.
 
 ## 1. Tempo vive no `timeline` do template
@@ -60,7 +60,7 @@ Mola para coisa física (UI, cards). Bezier para tipografia e câmera.
 - Serifa (DM Serif Display): a frase que emociona. Grande (110–140 px em 1080), tracking
   `-0.02em`, entrelinha 1.0–1.05.
 - Sans (Plus Jakarta Sans): o que informa. Labels em caixa alta, `letter-spacing: .2em`, `--muted`.
-- **Uma ênfase por linha**: uma palavra em itálico serifado ou em verde.
+- **Uma ênfase por linha**: uma palavra em itálico serifado ou em moss (nunca o título inteiro).
 - Teste de celular: a mensagem principal precisa ler com o vídeo a 360 px de largura.
 - Texto não se mexe enquanto deve ser lido (no máximo drift de 1–2 px/s).
 
@@ -72,6 +72,10 @@ Mola para coisa física (UI, cards). Bezier para tipografia e câmera.
 
 ## 7. Continuidade e transições (catálogo Cauly)
 
+**Demos da plataforma** seguem o método do Cauly Video Studio (`context/platform-video-method.md`):
+tela reconhecível → câmera uniforme até o controle → ação real com alvo estável (antes/no/depois do clique)
+→ estado resultante visível → leitura com a UI **plana**. O 3D é um pico curto e volta ao plano.
+
 Prefira **objetos persistentes** a cortes: o card de paciente vira o prontuário, o check vira o
 selo final. Toda transição é motivada por algo na tela. Sem wipe genérico.
 
@@ -81,7 +85,7 @@ selo final. Toda transição é motivada por algo na tela. Sem wipe genérico.
 | `mask-reveal` | texto/foto revelado por máscara subindo | abertura, frase-chave | claude-motion |
 | `zoom-through` | câmera entra num elemento e sai na próxima cena | troca de assunto | shotcraft *Camera* |
 | `tilt-3d` | tela inclina em perspectiva e "explode" em camadas | momento-herói do app | shotcraft *exploded-view* |
-| `color-flood` | círculo de `--ink` ou `--green` cobre a tela a partir do clique | botão → resultado | howseen |
+| `color-flood` | círculo de `--night` cobre a tela a partir do último estado | botão → resultado | howseen |
 | `word-swap` | uma palavra troca no lugar mantendo a frase | antes vs depois | shotcraft *Typography* |
 | `count-up` | número rola até o valor real com overshoot | dado | shotcraft *Data* |
 | `push` | cena empurra a anterior para fora (b-roll) | vídeo narrado | talkcraft *承接* |

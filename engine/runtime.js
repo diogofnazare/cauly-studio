@@ -109,14 +109,14 @@
 
   /* ---------- logo ---------- */
   // usa brand/logo/cauly-logo.svg se existir; senão placeholder tipográfico
+  // Lockup oficial (como nas réplicas da plataforma): folha + "Cauly" em DM Serif Display.
+  // Arquivos em brand/logo/ (copiados do repositório de produto; não redesenhar).
   function logo(el, base, variant = "dark") {
-    const img = new Image();
-    const file = variant === "light" ? "cauly-logo-light.svg" : "cauly-logo.svg";
-    img.alt = "Cauly"; img.className = "logo-img";
-    img.onerror = () => { el.innerHTML = '<span class="logo-type">Cauly</span>'; Cauly.__pending--; };
-    img.onload = () => { el.innerHTML = ""; el.appendChild(img); Cauly.__pending--; };
-    Cauly.__pending++;
-    img.src = base + "brand/logo/" + file;
+    const file = variant === "light" ? "cauly-logo-mark-light.png" : "cauly-logo-mark.png";
+    el.classList.add("logo-lockup");
+    el.innerHTML = '<img class="logo-mark" alt="" src="' + base + "brand/logo/" + file + '"><span class="logo-type">Cauly</span>';
+    const img = el.querySelector("img");
+    if (!img.complete) { Cauly.__pending++; const done = () => Cauly.__pending--; img.onload = done; img.onerror = () => { img.remove(); done(); }; }
   }
 
   /* ---------- grão determinístico ---------- */

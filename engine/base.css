@@ -22,8 +22,9 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 .on-photo, .on-photo .label { color: var(--on-photo); }
 
 /* logo */
-.logo-type { font-family: var(--serif); font-size: 44px; letter-spacing: -0.01em; line-height: 1; }
-.logo-img { height: 44px; display: block; }
+.logo-lockup { display: inline-flex; align-items: center; gap: .22em; font-size: 44px; }
+.logo-type { font-family: var(--serif); font-size: 1em; letter-spacing: -0.01em; line-height: 1; }
+.logo-mark { width: .82em; height: .82em; object-fit: contain; display: block; }
 
 /* foto de fundo com Ken Burns */
 .photo { position: absolute; inset: 0; background-size: cover; background-position: center; will-change: transform; }
@@ -42,4 +43,4 @@ body.preview { background: #ECECEC; display: flex; flex-direction: column; align
 .pv-wrap { position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.18); }
 .pv-bar { display: flex; gap: 12px; align-items: center; font: 500 14px var(--sans); color: #333; background: #fff; padding: 10px 16px; border-radius: 999px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
 .pv-bar button { border: 0; background: #212121; color: #fff; border-radius: 999px; width: 34px; height: 34px; cursor: pointer; }
-.pv-bar input { width: min(60vw, 520px); accent-color: #2D6A40; }
+.pv-bar input { width: min(60vw, 520px); accent-color: #606A57; }

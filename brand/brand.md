@@ -4,6 +4,9 @@
 > Ele descreve **quem somos e como falamos**. O "como se move" está em `MOTION.md`.
 > Os valores exatos (hex, fontes, escala) estão em `tokens.css`.
 
+> **Fonte canônica:** o repositório Cauly Video Studio (`context/brand.md`, `context/product.md`,
+> `skills/cauly-platform-content/references/product-map.md`). Em caso de conflito, ele vence este arquivo.
+
 ## O que permanece (não se mexe sem decisão do time)
 
 - **Cores, logo e fontes** do brandbook — já estão bem desenhadas.
@@ -70,20 +73,35 @@ Regras de escrita:
 
 - Capa/post único: **até 8 palavras** na frase principal + no máximo 1 linha de apoio.
 - Slide de carrossel: **até 25 palavras** somando tudo.
-- **Uma palavra-chave por peça** pode ir em verde ou em itálico serifado. Só uma.
+- **Uma palavra-chave por peça** pode ir em itálico serifado (padrão) ou em moss. Só uma.
+  Moss (`#606A57`) é para ênfase curta — **nunca em título inteiro nem em cabeçalho**. Títulos são pretos.
 - CTA de feed: uma ação só (`→ cauly.co`, "Salve para a próxima consulta").
+
+## Cores (canônico)
+
+| Token | Valor | Uso |
+|---|---|---|
+| Ink | `#000000` | Wordmark, títulos, texto editorial |
+| Canvas | `#FFFFFF` | Fundo principal (o creme `#F7F3E8` é arquivado — não usar) |
+| Moss | `#606A57` | Único acento: ênfase curta, progresso, ação nativa |
+| Soft moss | `#DDE3D7` | Painéis e estados secundários |
+| Muted ink | `#697064` | Apoio |
+
+A UI da plataforma mantém seus tokens nativos (`--ui-*` em `tokens.css`).
 
 ## Logo
 
-- Arquivo oficial vai em `brand/logo/` (`cauly-logo.svg`, `leaf-dark.svg`, `leaf-light.svg`).
-- Enquanto não estiver lá, os templates usam um **placeholder tipográfico** ("Cauly" em DM Serif
-  Display). Troque pelo arquivo real antes de publicar. **Nunca redesenhe o logo de memória.**
+- Lockup oficial = folha (`brand/logo/cauly-logo-mark.png` / `-light.png`, copiadas do produto) + "Cauly"
+  em DM Serif Display, como no cabeçalho da plataforma. Proporção preservada. **Nunca redesenhe.**
 
-## Plataforma (para motion no app)
+## Plataforma (para motion no app) — verdade do produto
 
-- Interface clara, fundo branco/`--surface`, cards com borda `--border` e raio 20 px.
-- Botão primário: fundo `--ink`, texto branco, raio pill. Secundário: borda `--ink`.
-- Estados de sucesso em `--green`.
-- **Prioridade: screenshots reais ou componentes reais** (Figma/código). O kit em
-  `templates/motion-app/ui.js` é uma reconstrução para storyboard e deve ser substituído
-  pelos componentes de verdade assim que o time exportar.
+- Navegação **no topo**: Início · Atendimento · Agenda · Pacientes · Planner (sem sidebar).
+- Ficha da paciente: card com nome/idade, botões **Portal** e **Iniciar consulta** (primário moss); abas
+  Visão Geral · Prescrições · Exames · Antropometria · Arquivos; Visão Geral com Próximas Consultas,
+  Formulários preenchidos e Consultas Anteriores.
+- **Painel de consulta** (300 px, à direita): Gravar → "gravando" + Finalizar (vermelho) → abas Notas /
+  Transcrição → Salvando transcrição · Analisando notas · Gerando resumo da consulta → Consulta finalizada.
+- `templates/motion-app/ui.js` replica isso a partir das réplicas source-verified do Cauly Video Studio.
+- Regras do produto em vídeo: nunca inventar tela/rótulo; IA não decide clinicamente; nada é enviado à
+  paciente sem aprovação da profissional; gravação sempre com estado visível; tempo acelerado = etiqueta.

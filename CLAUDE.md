@@ -30,6 +30,11 @@ python engine/render.py video  templates/<família>     --data briefs/X.json --o
 python engine/serve.py         # preview no navegador com play/scrub
 ```
 
+## Fonte da verdade
+O repositório **Cauly Video Studio** (`diogofnazare/cauly-content-studio`) é a referência canônica de marca
+(`context/brand.md`), produto (`skills/cauly-platform-content/references/product-map.md`) e UI da plataforma
+(réplicas em `src/projects/*`). Consulte-o antes de demos; em conflito, ele vence. Não importe código dele.
+
 ## Regras que nunca quebram
 - Nada de hex, fonte ou logo fora de `brand/`. Logo nunca redesenhado de memória.
 - Tudo é função pura de `t` (`seek(t)`): sem transição CSS, timers, `Math.random`, `Date`.

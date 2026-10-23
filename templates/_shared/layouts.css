@@ -43,7 +43,7 @@
 /* ---------- número: dado grande ---------- */
 .l-numero .num { position: absolute; left: var(--margin); top: 300px; font-family: var(--serif); font-size: 340px; line-height: .9; letter-spacing: -0.04em; }
 .l-numero .num .unit { font-size: 120px; letter-spacing: -0.02em; margin-left: 12px; color: var(--green); }
-.l-numero.dark .num .unit { color: #8FC29F; }
+.l-numero.dark .num .unit { color: var(--green-soft); }
 .l-numero .title { position: absolute; left: var(--margin); right: 220px; top: 700px; font: 500 46px/1.25 var(--sans); }
 .l-numero .body { position: absolute; left: var(--margin); right: 260px; top: 880px; font: 400 28px/1.45 var(--sans); color: var(--muted); }
 .l-numero .source { position: absolute; left: var(--margin); bottom: 170px; font: 400 20px var(--sans); color: var(--muted); }
