@@ -147,11 +147,11 @@ html, body { margin: 0; }
 .t-topico.lado .hd { top: 190px; right: 140px; }
 .t-topico.lado .tt { font-size: 70px; }
 .t-topico.lado .quad { top: 470px; width: 450px; height: 650px; }
-.t-topico.lado .col { position: absolute; left: var(--m); width: 420px; top: 470px; height: 650px; display: flex; flex-direction: column; justify-content: space-between; }
+.t-topico.lado .col { position: absolute; left: var(--m); width: 420px; top: 470px; height: 650px; display: flex; flex-direction: column; justify-content: flex-start; gap: 40px; }
 .t-topico.lado .desc, .t-topico.lado .sub { position: static; width: auto; }
-.t-topico.lado .desc { font: 500 31px/1.42 var(--sans); }
-.t-topico.lado .sub { font: 700 37px/1.3 var(--sans); padding-top: 28px; border-top: 1.5px solid var(--border); }
-.t-topico.lado.escuro .sub { border-top-color: rgba(255,255,255,.18); }
+.t-topico.lado .desc, .t-topico.lado.escuro .desc { font: 500 34px/1.42 var(--sans); color: inherit; }
+.t-topico.lado .sub { font: 500 34px/1.42 var(--sans); }
+
 
 /* cartão (à moda Tay na Vinci): fundo liso preto ou branco; no topo, header à esquerda e imagem quadrada à direita
    alinhados pela linha de cima; embaixo, trechos em linhas (rótulo + texto) e uma nota com destaque verde.
