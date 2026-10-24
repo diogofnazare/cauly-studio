@@ -45,6 +45,11 @@
   --ui-pill:    #EDF0E8;
   --ui-record:  #B84940;  /* estado "gravando" / botão Finalizar */
 
+  /* Comparativo de mercado — EXCEÇÃO aprovada (24/10/2026) só para representar os dois sistemas grandes
+     em cenas de comparação (Davi × Golias). Nunca em texto, logo ou elemento da Cauly. */
+  --rival-a1: #2FA24F; --rival-a2: #F4F6F2;              /* verde e branco */
+  --rival-b1: #F6C445; --rival-b2: #EC5C9C; --rival-b3: #7A4BD3; /* amarelo, rosa, roxo */
+
   /* Sobre fotos */
   --on-photo: #FFFFFF;
   --scrim:    rgba(14,14,14,.55);

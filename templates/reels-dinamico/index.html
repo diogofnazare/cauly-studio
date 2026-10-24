@@ -80,6 +80,17 @@
 .strike { position: absolute; height: 10px; border-radius: 5px; background: var(--moss); transform-origin: left center; }
 .leafbig { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; will-change: transform, opacity; }
 .leafbig img { width: 100%; height: 100%; object-fit: contain; }
+/* arena 3D (CSS 3D): gigantes × Davi */
+.arena { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 42%; overflow: hidden; background: radial-gradient(ellipse 90% 60% at 50% 70%, var(--ink-2) 0%, var(--night) 70%); }
+.world { position: absolute; left: 540px; top: 1250px; width: 0; height: 0; transform-style: preserve-3d; }
+.cub { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.face { position: absolute; backface-visibility: hidden; }
+.floor { position: absolute; left: -1600px; top: -1600px; width: 3200px; height: 3200px; transform: rotateX(90deg); background:
+  repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 2px, transparent 2px 160px), repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 2px, transparent 2px 160px);
+  -webkit-mask-image: radial-gradient(circle, black 20%, transparent 60%); mask-image: radial-gradient(circle, black 20%, transparent 60%); }
+.arena ~ .cap2 { text-shadow: 0 0 28px var(--night), 0 0 60px var(--night); }
+.engr { display: flex; align-items: center; justify-content: center; font-family: var(--serif); color: rgba(255,255,255,.85); letter-spacing: -.03em; }
+.glow { filter: drop-shadow(0 0 40px color-mix(in srgb, var(--green-soft) 70%, transparent)); }
 </style>
 </head>
 <body>
@@ -111,7 +122,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
   const S = [];
   for (let i = 0; i < D.segments.length; i++) {
     const s = D.segments[i]; s.end = D.segments[i + 1]?.at ?? DUR;
-    const e = el("div", "seg " + (s.theme || (["clip", "screen", "golias", "crowd", "end", "caos", "ordem", "onda"].includes(s.kind) ? "dark" : "light")));
+    const e = el("div", "seg " + (s.theme || (["clip", "screen", "golias", "crowd", "end", "caos", "ordem", "onda", "arena"].includes(s.kind) ? "dark" : "light")));
     s.el = e; stage.appendChild(e); S.push(s);
     if (s.kind === "clip") {
       s.v = await media(e, s);
@@ -142,6 +153,26 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       const p = el("div", "persp"); const dv = el("div", "device"); p.appendChild(dv); e.appendChild(p); s.dev = dv;
       s.v = await media(dv, s); if (s.v) s.v.className = "";
       s.texts = (s.text || []).map((tx) => { const d = lineEl(tx.t, "ov top " + (tx.size || "big")); d.style.top = "120px"; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "arena") {
+      const ar = el("div", "arena"); e.appendChild(ar); const W = el("div", "world"); ar.appendChild(W); s.W = W;
+      W.appendChild(el("div", "floor"));
+      // paralelepípedo 3D com sombreamento por face
+      const cub = (w, h, d, paint) => { const g = el("div", "cub"); const F = [["front", w, h, `translateZ(${d / 2}px)`, 1], ["back", w, h, `rotateY(180deg) translateZ(${d / 2}px)`, .5], ["right", d, h, `rotateY(90deg) translateZ(${w / 2}px)`, .62], ["left", d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, .62], ["top", w, d, `rotateX(90deg) translateZ(${h / 2}px)`, 1.18], ["bottom", w, d, `rotateX(-90deg) translateZ(${h / 2}px)`, .3]];
+        g.faces = {}; F.forEach(([n, fw, fh, tf, sh]) => { const f = el("div", "face"); set(f, { width: fw + "px", height: fh + "px", marginLeft: -fw / 2 + "px", marginTop: -fh / 2 + "px", transform: tf, background: paint(n), filter: `brightness(${sh})` }); g.appendChild(f); g.faces[n] = f; }); W.appendChild(g); return g; };
+      const stone = (n) => n === "top" ? "var(--muted)" : "linear-gradient(180deg, var(--muted) 0%, var(--ink-2) 55%, var(--night) 100%)";
+      if (s.mode === "hook") {
+        s.big = cub(640, 980, 420, stone); s.big.faces.front.classList.add("engr"); s.big.faces.front.innerHTML = '<span style="font-size:165px">GOLIAS</span>';
+        s.A = cub(340, 780, 340, (n) => n === "top" ? "var(--rival-a2)" : "linear-gradient(180deg, var(--rival-a2) 0 14%, var(--rival-a1) 14% 100%)");
+        s.B = cub(340, 780, 340, (n) => n === "top" ? "var(--rival-b1)" : "linear-gradient(180deg, var(--rival-b1) 0%, var(--rival-b2) 52%, var(--rival-b3) 100%)");
+        s.D = cub(120, 120, 120, (n) => n === "top" ? "var(--green-soft)" : "var(--moss)"); s.D.faces.front.innerHTML = `<img src="${base}brand/logo/cauly-logo-mark-light.png" style="width:70%;height:70%;margin:15%;object-fit:contain">`;
+      } else {
+        s.big = cub(560, 1250, 420, stone); s.big.faces.front.classList.add("engr"); s.big.faces.front.innerHTML = '<span style="font-size:150px">GOLIAS</span>';
+        s.crowd = Array.from({ length: 28 }, (_, k) => cub(70, 70, 70, () => "var(--muted)"));
+        s.D = s.crowd[17];
+      }
+      s.leaf3 = el("div", "leafbig glow", `<img src="${base}brand/logo/cauly-logo-mark-light.png">`); e.appendChild(s.leaf3);
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 230) + "px"; d.style.zIndex = 3; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
     }
     if (s.kind === "caos" || s.kind === "ordem") {
       const C = [["Planilha","grid"],["Caderno","hand"],["Mensagens","bub"],["Plano em PDF","lines"],["Agenda","agenda"]];
@@ -244,6 +275,33 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         set(s.dev, { transform: `translate(-50%, -47%) translate(${-z.x}px, ${-z.y}px) rotateX(${lerp(14, 4, ent) - lt * .4}deg) rotateY(${lerp(-12, -3, ent) + lt * .5}deg) scale(${lerp(.64, .72, ent) * z.s})` });
         (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at + .05, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
       }
+      if (s.kind === "arena") {
+        const pos = (g, x, y, z, ry = 0, sc = 1, op = 1) => { set(g, { transform: `translate3d(${x}px, ${y}px, ${z}px) rotateY(${ry}deg) scale(${sc})` }); Object.values(g.faces).forEach((f) => (f.style.opacity = op)); }; // opacidade por face: opacity < 1 no grupo achata o 3D
+        let cam;
+        if (s.mode === "hook") {
+          const t2 = s.t2, t3 = s.t3;
+          const rise = prog(t, s.at - .4, s.at + 1.4, ease.out), sink = prog(t, t2 - .05, t2 + .25, ease.in);
+          pos(s.big, 0, lerp(-250, -490, rise) + sink * 1200, -200, lerp(-18, 8, prog(t, s.at, t2, ease.linear)), 1, 1 - sink);
+          const dA = spring(t, t2, [10, 240, 1]), dB = spring(t, t2 + .1, [10, 240, 1]);
+          pos(s.A, -260, lerp(-2600, -390, dA), -620, 12, 1, t >= t2 ? 1 : 0); pos(s.B, 260, lerp(-2600, -390, dB), -620, -12, 1, t >= t2 ? 1 : 0);
+          const dv = spring(t, t3, "pop"); pos(s.D, 0, -60, 420, lerp(-30, 25, prog(t, t3, s.end, ease.linear)), dv, t >= t3 ? 1 : 0);
+          const push = prog(t, t3, s.end, ease.inOut);
+          cam = { rx: lerp(-6, -14, prog(t, s.at, t2)) + push * 6, ry: lerp(14, -6, prog(t, s.at, s.end, ease.linear)), z: lerp(-300, -80, prog(t, s.at, t2)) + push * 260, y: lerp(0, 30, push) };
+          set(s.leaf3, { opacity: 0 });
+        } else {
+          const ent = prog(t, s.at - .2, s.at + 1, ease.out);
+          pos(s.big, 0, -625, -700, lerp(-10, 6, prog(t, s.at, s.end, ease.linear)), 1, 1 - prog(t, s.tleaf, s.tleaf + .5));
+          s.crowd.forEach((c, k) => { const col = k % 7, row = Math.floor(k / 7); const x = (col - 3) * 150, z = row * 150 - 60; const ap = prog(t, s.at + k * .02, s.at + .4 + k * .02);
+            if (c === s.D) { const st = spring(t, s.tstep, "settle"); const on = t > s.tstep; ["front", "right", "left", "back"].forEach((n) => c.faces[n].style.background = on ? "var(--moss)" : "var(--muted)"); c.faces.top.style.background = on ? "var(--green-soft)" : "var(--muted)";
+              pos(c, x * (1 - st), -35 - st * 30, lerp(z, 520, st), t * 30 * st, lerp(1, 1.5, st) * ap, (1 - prog(t, s.tleaf, s.tleaf + .2)) * ap); }
+            else pos(c, x, -35 + Math.sin(t * 2 + k) * 3, z, 0, ap, ap * (t > s.tstep ? lerp(1, .35, prog(t, s.tstep, s.tstep + .5)) : 1) * (1 - prog(t, s.tleaf, s.tleaf + .4))); });
+          const push = prog(t, s.tstep, s.tleaf + .8, ease.inOut);
+          cam = { rx: lerp(-18, -8, ent) + push * 4, ry: lerp(20, 6, prog(t, s.at, s.end, ease.linear)), z: lerp(-200, 100, ent) + push * 420, y: push * 80 };
+          const lf = spring(t, s.tleaf, "hero"); set(s.leaf3, { left: "540px", top: lerp(1180, 960, lf) + "px", opacity: clamp(lf * 3), transform: `translate(-50%, -50%) scale(${lerp(.2, 1.3, lf)})` });
+        }
+        set(s.W, { transform: `translate3d(0, ${cam.y}px, ${cam.z}px) rotateX(${cam.rx}deg) rotateY(${cam.ry}deg)` });
+        (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "slam", .07); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+      }
       if (s.kind === "caos" || s.kind === "ordem") {
         const dr = (j) => [Math.sin(t * .9 + j * 1.7) * 10, Math.cos(t * .7 + j) * 8];
         s.cards.forEach((c, j) => { const [x, y, r] = s.P[j]; const [dx, dy] = dr(j);
@@ -274,7 +332,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     set($("#flash"), { opacity: Math.max(0, flash) * .85 });
     // legendas
     const curS = [...S].reverse().find((s) => t >= s.at) || S[0];
-    const hide = curS.caps === false || ["type", "golias", "crowd", "end", "caos", "ordem", "onda"].includes(curS.kind);
+    const hide = curS.caps === false || ["type", "golias", "crowd", "end", "caos", "ordem", "onda", "arena"].includes(curS.kind);
     $("#frame").classList.toggle("lcaps", curS.el.classList.contains("light"));
     set($("#vig"), { opacity: curS.el.classList.contains("light") ? 0 : 1 });
     const scr = curS.kind === "screen";

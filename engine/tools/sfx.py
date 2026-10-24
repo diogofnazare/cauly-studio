@@ -57,7 +57,7 @@ def main():
         for k in s.get("shake", []): put(thump(), k, 1.0)
         for k in s.get("pops", []): put(pop(), k, 0.8)
         if s.get("kind") == "ordem": put(riser(), s["tmerge"] - 0.9, 0.7)
-        if s.get("kind") == "crowd" and s.get("tleaf"): put(riser(0.6), s["tleaf"] - 0.6, 0.5)
+        if s.get("kind") in ("crowd", "arena") and s.get("tleaf"): put(riser(0.6), s["tleaf"] - 0.6, 0.5)
     track = track / max(1e-9, np.abs(track).max()) * a.gain
     v, sr = sf.read(a.voice, dtype="float64")
     if v.ndim > 1: v = v.mean(axis=1)

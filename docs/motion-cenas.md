@@ -6,6 +6,7 @@ a cena é motion, não b-roll. B-roll entra quando a fala é uma cena do dia a d
 
 | Cena (`kind`) | O que mostra | Quando usar | Campos principais |
 |---|---|---|---|
+| `arena` (3D) | Cena 3D em CSS: `mode: hook` = monólito GOLIAS que afunda, dois gigantes coloridos caem (verde/branco e amarelo/rosa/roxo, tokens `--rival-*`) e o cubo da Cauly (Davi) entra na frente; `mode: historia` = gigante ao fundo, multidão de cubos, um cubo vira verde, avança e vira a folha | Davi × Golias, comparação de tamanho | `t2`, `t3`, `tstep`, `tleaf`, `shake` |
 | `golias` | Palavra gigante saindo pelas bordas, dois blocos caindo com impacto, folha da Cauly | Gancho de "grande contra pequeno" | `t2`, `t3`, `shake` |
 | `clip` + `clock` | Vídeo com relógio digital rolando até a hora (count-up) | Dor com horário ("às dez da noite") | `text: [{clock:[19,22], at, dur}]` |
 | `caos` | Cards genéricos (planilha, caderno, mensagens, PDF, agenda) surgindo espalhados e ligados por linhas tracejadas | "Informação espalhada", "cinco lugares", ferramentas demais | `pops: [t…]`, `tlinks`, `lines` |
@@ -24,3 +25,7 @@ Som: `engine/tools/sfx.py` gera whoosh, impacto, pop e subida por código, a par
 e mistura ~18 dB abaixo da voz. Nada de banco de sons de terceiros.
 
 Dados na tela: transcrição e resumo são fictícios e levam "Na Cauly · dados fictícios".
+
+3D: nunca aplicar `opacity` < 1, `filter` ou `will-change: opacity` num grupo com `preserve-3d` (achata o 3D). Opacidade vai por face.
+
+Cores dos dois sistemas grandes (`--rival-*`): exceção aprovada pelo Diogo em 24/10/2026 só para cenas de comparação; nada de nome, logo ou texto dos concorrentes.

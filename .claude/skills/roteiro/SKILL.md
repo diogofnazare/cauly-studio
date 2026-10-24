@@ -24,7 +24,7 @@ Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels
 
 ## Regras que não quebram
 - Dor sempre como cena concreta do `DORES.md`, nunca abstrata.
-- Não citar concorrente pelo nome e não atacar. Falar da nutri, não do outro.
+- Não citar concorrente pelo nome e não atacar. Falar da nutri, não do outro. (Exceção visual aprovada: em cena de comparação, os dois sistemas grandes podem aparecer como blocos nas cores verde/branco e amarelo/rosa/roxo, sem nome nem logo.)
 - Número só com fonte. Sem fonte: tirar o número ou reescrever sem ele.
 - Sem emoji, sem exclamação, sem "revolucionário", "transforme", "potencialize".
 - O fim paga o que o gancho prometeu.

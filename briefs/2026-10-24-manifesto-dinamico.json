@@ -108,12 +108,32 @@
   "segments": [
     {
       "at": 0,
-      "kind": "golias",
+      "kind": "arena",
+      "mode": "hook",
       "t2": 1.85,
       "t3": 3.45,
       "shake": [
         1.85,
-        1.97
+        1.95
+      ],
+      "lines": [
+        {
+          "t": "Todo mercado\ntem um *Golias.*",
+          "at": -0.5,
+          "out": 1.75,
+          "y": 170
+        },
+        {
+          "t": "Na nutrição,\n*são dois.*",
+          "at": 1.9,
+          "out": 3.35,
+          "y": 170
+        },
+        {
+          "t": "E a gente decidiu\n**entrar nessa briga.**",
+          "at": 3.5,
+          "y": 170
+        }
       ]
     },
     {
@@ -201,22 +221,24 @@
     },
     {
       "at": 22.45,
-      "kind": "crowd",
+      "kind": "arena",
+      "mode": "historia",
       "in": "flash",
       "tstep": 27.15,
+      "tleaf": 28.95,
       "lines": [
         {
           "t": "Todo mundo achava que\n*não tinha jeito.*",
           "at": 24.4,
-          "out": 27.0
+          "out": 27.0,
+          "y": 230
         },
         {
           "t": "Até que o Davi\n**decidiu não aceitar.**",
           "at": 27.15,
           "y": 230
         }
-      ],
-      "tleaf": 28.95
+      ]
     },
     {
       "at": 29.5,
