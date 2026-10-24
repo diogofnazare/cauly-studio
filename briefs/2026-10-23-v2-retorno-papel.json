@@ -1,0 +1,57 @@
+{
+  "_formula": "2 · Papel editorial, enxuto",
+  "fundo": "papel",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/28587503.jpg",
+      "foco": "50% 35%",
+      "titulo": "3 perguntas que\nmudam *um retorno*",
+      "sub": "(pode copiar) →"
+    },
+    {
+      "t": "frase",
+      "titulo": "Retorno não é\nsó *pesar.*"
+    },
+    {
+      "t": "frase",
+      "titulo": "É quando ela decide\n*se continua.*"
+    },
+    {
+      "t": "item",
+      "num": "01)",
+      "titulo": "“Como ficou aquilo que você me contou?”",
+      "desc": "Comece pelo que importou pra ela.",
+      "img": "assets/fotos/pexels/5185088.jpg"
+    },
+    {
+      "t": "item",
+      "num": "02)",
+      "titulo": "“O que foi mais difícil?”",
+      "desc": "Pergunte pela dificuldade, não pela falha.",
+      "img": "assets/fotos/pexels/14909542.jpg"
+    },
+    {
+      "t": "item",
+      "num": "03)",
+      "titulo": "“Se mudasse uma coisa só, qual seria?”",
+      "desc": "Um combinado que cabe na semana.",
+      "img": "assets/fotos/pexels/6172482.jpg"
+    },
+    {
+      "t": "prova",
+      "kicker": "Na prática · dados fictícios",
+      "titulo": "A última consulta\njá vem *resumida.*",
+      "img": "assets/fotos/produto/resumo-clinico-habitos.png",
+      "apoio": "Resumo clínico da Cauly, para revisar antes de chamar."
+    },
+    {
+      "t": "pergunta",
+      "titulo": "Qual pergunta\n*nunca falta*\nno seu retorno?"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}
