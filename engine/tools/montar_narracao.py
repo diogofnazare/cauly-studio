@@ -60,27 +60,30 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("selecao"); p.add_argument("--out", required=True); p.add_argument("--max-pause", type=float, default=0.32)
     p.add_argument("--gap", type=float, default=1.0); p.add_argument("--lead", type=float, default=None)
-    p.add_argument("--master", action="store_true")
+    p.add_argument("--master", action="store_true"); p.add_argument("--tempo", type=float, default=1.0, help="acelera a fala sem mudar o tom (ex.: 1.06)")
     a = p.parse_args()
     sel = json.loads(Path(a.selecao).read_text(encoding="utf-8"))
     sil = lambda t: np.zeros(int(t * SR), dtype=np.float32)
     parts = [sil(a.gap if a.lead is None else a.lead)]
-    fade = int(0.012 * SR)
+    fade = int(0.012 * SR); marks = []
     for k, f in enumerate(sel["frases"]):
         clip = squeeze_pauses(decode(sel["takes"][f["take"]], f["start"], f["end"]), a.max_pause)
         clip[:fade] *= np.linspace(0, 1, fade); clip[-fade:] *= np.linspace(1, 0, fade)
+        t0 = sum(len(x) for x in parts) / SR
+        marks.append({"at": round((t0 + 0.06) / a.tempo, 3), "end": round((t0 + len(clip) / SR - 0.12) / a.tempo, 3), "text": f.get("nota", "")})
         parts += [clip, sil(f.get("gap", a.gap))]
         print(f"  frase {k+1}: take {f['take']} {f['start']:.2f}-{f['end']:.2f}s → {len(clip)/SR:.2f}s  {f.get('nota','')}")
     out = np.concatenate(parts)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True); sf.write(a.out, out, SR)
     if a.master:
         raw = Path(a.out).with_suffix(".raw.wav"); Path(a.out).rename(raw)
-        chain = ("highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=4000:t=q:w=1.5:g=1.5,deesser=i=0.35,"
+        chain = ((f"atempo={a.tempo}," if a.tempo != 1.0 else "") + "highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=4000:t=q:w=1.5:g=1.5,deesser=i=0.35,"
                  "acompressor=threshold=-22dB:ratio=3:attack=6:release=90:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=9")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-af", chain, "-ar", str(SR), a.out], check=True)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", a.out, "-b:a", "192k", str(Path(a.out).with_suffix(".mp3"))], check=True)
         raw.unlink()
-    print("✓", a.out, f"{len(out)/SR:.1f}s")
+    Path(a.out).with_suffix(".frases.json").write_text(json.dumps({"duration": round(len(out) / SR / a.tempo, 3), "vo": marks}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("✓", a.out, f"{len(out)/SR/a.tempo:.1f}s  (+ .frases.json com o tempo de cada frase)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Reels dinâmico (narrado com motion)</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* REELS DINÂMICO — 1080×1920, voz do fundador + vídeo em movimento + tipografia cinética + telas da plataforma.
+   Regras de edição (docs/reels-modelos.md): algo muda a cada 2–4 s, transição motivada em todo corte,
+   nada parado, legenda palavra a palavra presa à voz. Tudo é função pura de t (seek). */
+#frame { background: var(--night); }
+#stage { position: absolute; inset: 0; will-change: transform; }
+.seg { position: absolute; inset: 0; overflow: hidden; visibility: hidden; will-change: transform, filter, opacity; }
+.seg.dark { background: var(--night); color: var(--paper); }
+.seg.light { background: var(--paper); color: var(--ink); }
+.seg.moss { background: var(--moss); color: var(--paper); }
+.media { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; will-change: transform; }
+.miss { position: absolute; inset: 0; background: linear-gradient(160deg, var(--ink-2), var(--night)); }
+.miss::after { content: attr(data-src); position: absolute; left: 40px; bottom: 40px; font: 500 22px var(--sans); color: rgba(255,255,255,.4); }
+.tint { position: absolute; inset: 0; }
+/* textos sobre vídeo */
+.ov { position: absolute; left: 80px; right: 80px; text-align: center; color: var(--paper); text-wrap: balance; text-shadow: 0 4px 40px rgba(0,0,0,.35); }
+.ov.top { top: 330px; } .ov.mid { top: 50%; transform: translateY(-50%); }
+.ov .ln { display: block; }
+.big { font-family: var(--serif); font-size: 104px; line-height: 1.02; letter-spacing: -.02em; }
+.huge { font-family: var(--serif); font-size: 300px; line-height: .9; letter-spacing: -.04em; }
+.sansbig { font: 800 92px/1.05 var(--sans); letter-spacing: -.03em; }
+.w2 { display: inline-block; will-change: transform, opacity, filter; }
+.accent2 { color: var(--green-soft); }
+.light .accent2 { color: var(--moss); }
+/* tipografia cinética */
+.type { position: absolute; left: 90px; right: 90px; top: 50%; transform: translateY(-50%); text-align: left; }
+.type .ln { display: block; margin: 0 0 18px; }
+/* golias */
+.gword { position: absolute; left: 50%; top: 50%; font-family: var(--serif); font-size: 380px; letter-spacing: -.05em; line-height: .8; white-space: nowrap; color: var(--paper); will-change: transform; }
+.block { position: absolute; width: 450px; height: 1100px; background: linear-gradient(180deg, var(--surface), var(--border)); border-radius: 6px; box-shadow: 0 -20px 80px rgba(0,0,0,.6); will-change: transform; }
+.block.l { left: 20px; } .block.r { right: 20px; }
+.leaf { position: absolute; left: 50%; width: 150px; height: 150px; will-change: transform; filter: drop-shadow(0 0 30px rgba(221,227,215,.55)); }
+.leaf img { width: 100%; height: 100%; object-fit: contain; }
+.cap2 { position: absolute; left: 70px; right: 70px; text-align: center; color: var(--paper); }
+/* multidão */
+.dot { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.5); will-change: transform; }
+.dot.hero { background: var(--green-soft); }
+/* tela da plataforma */
+.device { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px; border-radius: 44px; overflow: hidden; background: var(--paper); box-shadow: 0 60px 120px rgba(0,0,0,.45), 0 0 0 1.5px rgba(0,0,0,.06); will-change: transform; }
+.device video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 0 0; }
+.persp { position: absolute; inset: 0; perspective: 1800px; }
+/* fim */
+.endt { position: absolute; left: 90px; right: 90px; top: 640px; text-align: center; }
+.endlg { position: absolute; left: 50%; top: 1180px; transform: translateX(-50%); font-size: 74px; color: var(--paper); }
+.endh { position: absolute; left: 0; right: 0; top: 1300px; text-align: center; font: 600 36px var(--sans); color: var(--green-soft); letter-spacing: .02em; }
+/* legenda */
+#caps { position: absolute; left: 80px; right: 80px; top: 1400px; text-align: center; font: 800 66px/1.18 var(--sans); color: var(--paper); letter-spacing: -.015em; text-shadow: 0 3px 22px rgba(0,0,0,.45); z-index: 5; }
+#caps span { display: inline-block; margin: 0 .1em; opacity: .5; }
+#caps span.on { opacity: 1; }
+#caps span.k.on { color: var(--green-soft); }
+#frame.lcaps #caps { color: var(--ink); text-shadow: none; }
+#frame.lcaps #caps span.k.on { color: var(--moss); }
+#flash { position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; z-index: 6; }
+#vig { position: absolute; inset: 0; pointer-events: none; z-index: 4; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+</style>
+</head>
+<body>
+<div id="frame"><div id="stage"></div><div id="vig"></div><div id="caps"></div><div id="flash"></div><canvas class="grain screen"></canvas></div>
+<script src="../../engine/runtime.js"></script>
+<script>
+const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: [], segments: [] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { prog, ease, lerp, clamp, set, $, $$, spring, rand } = Cauly;
+  const base = "../../", DUR = D.duration, TR = 0.18; // meia-duração das transições
+  const stage = $("#stage");
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  // texto com *itálico serifado* e **verde**, quebrado em palavras animáveis
+  const wordsOf = (txt) => String(txt).replace(/\*\*(.+?)\*\*/g, (m, a) => a.split(" ").map((w) => `§a${w}`).join(" ")).replace(/\*(.+?)\*/g, (m, a) => a.split(" ").map((w) => `§e${w}`).join(" "))
+    .split(/\n/).map((ln) => ln.split(" ").filter(Boolean).map((w) => w.startsWith("§a") ? `<span class="w2 accent2">${w.slice(2)}</span>` : w.startsWith("§e") ? `<span class="w2 em">${w.slice(2)}</span>` : `<span class="w2">${w}</span>`).join(" "));
+  const lineEl = (txt, cls) => { const d = el("div", cls); wordsOf(txt).forEach((h) => d.appendChild(el("span", "ln", h))); return d; };
+  // entrada de palavra: "slam" (escala + desfoque), "rise" (sobe), "pop"
+  const animWords = (spans, t, t0, style = "rise", stagger = 0.06) => spans.forEach((s, i) => {
+    const a = t0 + i * stagger;
+    if (style === "slam") { const p = prog(t, a, a + .32, ease.out); set(s, { opacity: clamp(p * 2), transform: `scale(${lerp(1.7, 1, p)})`, filter: `blur(${(1 - p) * 14}px)` }); }
+    else if (style === "pop") { const p = spring(t, a, "pop"); set(s, { opacity: clamp(p * 2), transform: `scale(${lerp(.6, 1, p)})` }); }
+    else { const p = prog(t, a, a + .45, ease.out); set(s, { opacity: clamp(p * 1.6), transform: `translateY(${(1 - p) * 60}px)`, filter: `blur(${(1 - p) * 6}px)` }); }
+  });
+  const videoEl = (src) => { const v = el("video", "media"); v.src = base + src; v.muted = true; v.preload = "auto"; v.playsInline = true; return v; };
+  const exists = async (src) => { try { return (await fetch(base + src, { method: "HEAD" })).ok; } catch { return false; } };
+  const media = async (host, s) => { if (s.src && await exists(s.src)) { const v = videoEl(s.src); host.appendChild(v); return v; } const m = el("div", "miss"); m.dataset.src = s.src || ""; host.appendChild(m); return null; };
+
+  const S = [];
+  for (let i = 0; i < D.segments.length; i++) {
+    const s = D.segments[i]; s.end = D.segments[i + 1]?.at ?? DUR;
+    const e = el("div", "seg " + (s.theme || (s.kind === "clip" || s.kind === "screen" || s.kind === "golias" || s.kind === "crowd" || s.kind === "end" ? "dark" : "light")));
+    s.el = e; stage.appendChild(e); S.push(s);
+    if (s.kind === "clip") {
+      s.v = await media(e, s);
+      const tn = el("div", "tint"); tn.style.background = s.tint === "light" ? "rgba(255,255,255,.55)" : `linear-gradient(180deg, rgba(0,0,0,${s.dim ?? .45}) 0%, rgba(0,0,0,${(s.dim ?? .45) * .55}) 45%, rgba(0,0,0,${(s.dim ?? .45) + .2}) 100%)`; e.appendChild(tn);
+      s.texts = (s.text || []).map((tx) => { const d = lineEl(tx.t, "ov " + (tx.pos || "top") + " " + (tx.size || "big")); e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "type") {
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "type " + (tx.size || "big")); if (tx.y != null) { d.style.top = tx.y + "px"; d.style.transform = "none"; } if (tx.align) d.style.textAlign = tx.align; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "golias") {
+      s.g = el("div", "gword", "GOLIAS"); e.appendChild(s.g);
+      s.bl = el("div", "block l"); s.br = el("div", "block r"); e.appendChild(s.bl); e.appendChild(s.br);
+      s.leaf = el("div", "leaf", `<img src="${base}brand/logo/cauly-logo-mark-light.png">`); e.appendChild(s.leaf);
+      s.c2 = lineEl("Na nutrição,\n*são dois.*", "cap2 big"); s.c2.style.top = "250px"; e.appendChild(s.c2);
+      s.c3 = lineEl("E a gente decidiu\n**entrar nessa briga.**", "cap2 big"); s.c3.style.top = "250px"; e.appendChild(s.c3);
+      s.c1 = lineEl("Todo mercado tem um", "cap2 sansbig"); s.c1.style.top = "420px"; s.c1.style.fontSize = "72px"; s.c1.style.whiteSpace = "nowrap"; e.appendChild(s.c1);
+    }
+    if (s.kind === "crowd") {
+      s.dots = []; const cols = 11, rows = 9;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const d = el("div", "dot"); const x = 110 + c * 86 + (r % 2) * 43, y = 1180 + r * 62; d.dataset.x = x; d.dataset.y = y; e.appendChild(d); s.dots.push(d); }
+      s.hero = s.dots[Math.floor(s.dots.length / 2) + 5]; s.hero.classList.add("hero");
+      s.g = el("div", "gword", "GOLIAS"); s.g.style.fontSize = "300px"; e.appendChild(s.g);
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 230) + "px"; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "screen") {
+      const p = el("div", "persp"); const dv = el("div", "device"); p.appendChild(dv); e.appendChild(p); s.dev = dv;
+      s.v = await media(dv, s); if (s.v) s.v.className = "";
+      s.texts = (s.text || []).map((tx) => { const d = lineEl(tx.t, "ov top " + (tx.size || "big")); d.style.top = "120px"; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "end") {
+      if (s.src) { s.v = await media(e, s); const tn = el("div", "tint"); tn.style.background = "rgba(14,14,14,.62)"; e.appendChild(tn); }
+      s.t1 = lineEl(s.t || "", "endt big"); e.appendChild(s.t1);
+      const lg = el("div", "endlg"); e.appendChild(lg); Cauly.logo(lg, base, "light"); s.lg = lg;
+      s.h = el("div", "endh", s.handle || "@caulyapp"); e.appendChild(s.h);
+    }
+  }
+  // legendas palavra a palavra a partir das frases (vo)
+  const WORDS = []; D.vo.forEach((seg) => { const toks = seg.text.split(" "), wts = toks.map((t) => t.length + 2), tot = wts.reduce((a, b) => a + b, 0); let c = seg.at; toks.forEach((tk, i) => { const d = (seg.end - seg.at) * wts[i] / tot; WORDS.push({ w: tk, start: c, end: c + d, k: D.keywords.includes(tk.toLowerCase().replace(/[.,:?]/g, "")) }); c += d; }); });
+  const lines = []; let cur = []; WORDS.forEach((w) => { cur.push(w); if (cur.length >= 3 || /[.?!,:]$/.test(w.w)) { lines.push(cur); cur = []; } }); if (cur.length) lines.push(cur);
+  const impacts = D.segments.flatMap((s) => s.shake || []);
+  const g = $("canvas.grain");
+
+  async function seek(t) {
+    const pending = [];
+    // tremor de câmera nos impactos
+    let sx = 0, sy = 0; impacts.forEach((a) => { const k = t - a; if (k >= 0 && k < .5) { const amp = 18 * Math.exp(-k * 9); sx += Math.sin(k * 90) * amp; sy += Math.cos(k * 70) * amp * .7; } });
+    set(stage, { transform: `translate(${sx}px, ${sy}px)` });
+    let flash = 0;
+    S.forEach((s, i) => {
+      const nx = S[i + 1]; const tin = s.in || "cut", tout = nx ? (nx.in || "cut") : "cut";
+      const vis = t >= s.at - (tin === "cut" ? 0 : TR) && t < s.end + (tout === "cut" ? 0 : TR);
+      s.el.style.visibility = vis ? "visible" : "hidden"; if (!vis) return;
+      const lt = t - s.at, len = s.end - s.at;
+      // transição de entrada (este) e de saída (definida pelo próximo)
+      const pi = prog(t, s.at - TR, s.at + TR, ease.inOut), po = nx ? prog(t, s.end - TR, s.end + TR, ease.inOut) : 0;
+      let tx = 0, sc = 1, op = 1, bl = 0;
+      if (tin === "whip") { tx += (1 - pi) * 110; bl += (1 - pi) * 40; }
+      if (tin === "zoom") { sc *= lerp(1.5, 1, pi); op *= pi; bl += (1 - pi) * 20; }
+      if (tin === "slide") { tx += 0; s.el.style.top = ((1 - pi) * 100) + "%"; }
+      if (tin === "cut") sc *= lerp(1.08, 1, prog(lt, 0, .35, ease.out));
+      if (tout === "whip") { tx -= po * 110; bl += po * 40; }
+      if (tout === "zoom") { sc *= lerp(1, 2.2, po); op *= 1 - po; }
+      if (tin === "flash") flash = Math.max(flash, 1 - Math.abs(t - s.at) / .22);
+      set(s.el, { transform: `translateX(${tx}%) scale(${sc})`, opacity: op, filter: bl > .5 ? `blur(${bl}px)` : "none", zIndex: i });
+      if (s.v) { const target = (s.from || 0) + Math.max(0, lt) * (s.speed || 1) + (s.cuts ? 0 : 0);
+        let tgt = target; if (s.cuts) { const c = [...s.cuts].reverse().find((c) => t >= c.at); if (c) tgt = c.from + (t - c.at) * (s.speed || 1); }
+        if (Math.abs(s.v.currentTime - tgt) > 0.001) { pending.push(new Promise((r) => { s.v.addEventListener("seeked", r, { once: true }); setTimeout(r, 2000); })); s.v.currentTime = tgt; } }
+      if (s.kind === "clip") {
+        const m = s.v || $(".miss", s.el); const kb = s.move === "out" ? lerp(1.18, 1.02, lt / len) : s.move === "pan" ? 1.12 : lerp(1.02, 1.16, lt / len);
+        set(m, { transform: `scale(${kb}) translateX(${s.move === "pan" ? lerp(2, -2, lt / len) : 0}%)` });
+        (s.texts || []).forEach((x) => { const a = x.at ?? s.at + .1; animWords(x.spans, t, a, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+      }
+      if (s.kind === "type") (s.texts || []).forEach((x) => { const a = x.at ?? s.at + .05; animWords(x.spans, t, a, x.style || "slam", x.stagger ?? .07); set(x.el, { opacity: x.out ? 1 - prog(t, x.out, x.out + .2) : 1 }); });
+      if (s.kind === "golias") {
+        const t2 = s.t2, t3 = s.t3;
+        // 1) GOLIAS gigante descendo, saindo pelas bordas
+        set(s.g, { transform: `translate(-50%, ${lerp(-58, -48, prog(t, s.at - .6, t2, ease.linear))}%) scale(${lerp(1.35, 1.02, prog(t, s.at - .6, t2, ease.out))})`, opacity: 1 - prog(t, t2 - .08, t2 + .05, ease.linear) });
+        animWords($$(".w2", s.c1), t, s.at - .6, "rise", .05); set(s.c1, { opacity: 1 - prog(t, t2 - .1, t2) });
+        // 2) dois blocos caem com impacto
+        const d1 = spring(t, t2, [9, 260, .9]), d2 = spring(t, t2 + .12, [9, 260, .9]);
+        set(s.bl, { transform: `translateY(${lerp(-1400, 640, d1)}px)` }); set(s.br, { transform: `translateY(${lerp(-1400, 640, d2)}px)` });
+        animWords($$(".w2", s.c2), t, t2 + .05, "slam", .08); set(s.c2, { opacity: 1 - prog(t, t3 - .1, t3) });
+        // 3) a folha da Cauly entra entre os blocos
+        const lf = spring(t, t3, "pop"); set(s.leaf, { transform: `translate(-50%, 0) scale(${lf})`, top: "1520px", opacity: clamp(lf * 2) });
+        animWords($$(".w2", s.c3), t, t3 + .05, "slam", .08);
+      }
+      if (s.kind === "crowd") {
+        set(s.g, { transform: `translate(-50%, ${lerp(-130, -150, lt / len)}%) scale(1.02)`, opacity: .9 * (1 - prog(t, s.tcrack ?? 1e9, (s.tcrack ?? 1e9) + .4)) });
+        s.dots.forEach((d, k) => { const x = +d.dataset.x, y = +d.dataset.y, ap = prog(t, s.at + k * .006, s.at + .4 + k * .006); const bob = Math.sin(t * 2 + k) * 2;
+          if (d === s.hero) { const st = spring(t, s.tstep, "settle"); set(d, { left: x + "px", top: lerp(y, 980, st) + "px", transform: `scale(${lerp(1, 2.2, st) * ap})`, opacity: ap }); }
+          else set(d, { left: x + "px", top: (y + bob) + "px", transform: `scale(${ap})`, opacity: ap * (s.tstep && t > s.tstep ? lerp(1, .35, prog(t, s.tstep, s.tstep + .5)) : 1) }); });
+        (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+      }
+      if (s.kind === "screen") {
+        const ent = spring(t, s.at - .1, "calm");
+        const z = (s.zoom || []).reduce((acc, k) => { const p = prog(t, k.at, k.at + (k.dur || .8), ease.inOut); return { x: lerp(acc.x, k.x, p), y: lerp(acc.y, k.y, p), s: lerp(acc.s, k.s, p) }; }, { x: 0, y: 0, s: 1 });
+        set(s.dev, { transform: `translate(-50%, -47%) translate(${-z.x}px, ${-z.y}px) rotateX(${lerp(14, 4, ent) - lt * .4}deg) rotateY(${lerp(-12, -3, ent) + lt * .5}deg) scale(${lerp(.64, .72, ent) * z.s})` });
+        (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at + .05, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+      }
+      if (s.kind === "end") {
+        if (s.v) set(s.v, { transform: `scale(${lerp(1.12, 1.0, lt / len)})` });
+        animWords($$(".w2", s.t1), t, s.at + .05, "rise", .06);
+        const l = spring(t, s.at + .9, "settle"); set(s.lg, { opacity: clamp(l * 1.4), transform: `translateX(-50%) translateY(${(1 - l) * 30}px)` });
+        set(s.h, { opacity: prog(t, s.at + 1.3, s.at + 1.7) });
+      }
+    });
+    set($("#flash"), { opacity: Math.max(0, flash) * .85 });
+    // legendas
+    const curS = [...S].reverse().find((s) => t >= s.at) || S[0];
+    const hide = curS.caps === false || curS.kind === "type" || curS.kind === "golias" || curS.kind === "crowd" || curS.kind === "end";
+    $("#frame").classList.toggle("lcaps", curS.el.classList.contains("light"));
+    set($("#vig"), { opacity: curS.el.classList.contains("light") ? 0 : 1 });
+    const scr = curS.kind === "screen";
+    set($("#caps"), { top: scr ? "1660px" : "1400px", background: scr ? "rgba(14,14,14,.86)" : "none", borderRadius: "22px", padding: scr ? "16px 26px" : "0", left: scr ? "120px" : "80px", right: scr ? "120px" : "80px" });
+    const line = lines.find((l) => t >= l[0].start - .04 && t < l[l.length - 1].end + .12);
+    const cap = $("#caps");
+    if (!line || hide) { cap.innerHTML = ""; cap.dataset.k = ""; }
+    else { const k = line[0].start.toFixed(3); if (cap.dataset.k !== k) { cap.dataset.k = k; cap.innerHTML = line.map((w) => `<span class="${w.k ? "k" : ""}">${w.w}</span>`).join(" "); }
+      $$("span", cap).forEach((sp, i) => { sp.classList.toggle("on", t >= line[i].start); const p = prog(t, line[i].start - .03, line[i].start + .12); sp.style.transform = `scale(${lerp(.92, 1, p)})`; }); }
+    Cauly.grain(g, Math.floor(t * 12), .05);
+    await Promise.all(pending);
+  }
+  await Cauly.stage({ width: 1080, height: 1920, duration: DUR, fps: D.fps, seek });
+})();
+</script>
+</body>
+</html>

@@ -23,3 +23,11 @@ legenda palavra a palavra gerada da voz, texto na tela fora das faixas de 250 px
 - Fim paga exatamente o que o gancho prometeu.
 - Fecho: pergunta para comentar ou "manda para uma colega nutri".
 - Identidade: DM Serif + Jakarta; preto, branco, verde moss; @caulyapp. Sem emoji, sem exclamação.
+
+## Template de edição dinâmica (`templates/reels-dinamico`)
+Primeiro uso: manifesto (`briefs/2026-10-24-manifesto-dinamico.json`). Segmentos:
+`golias` (gancho tipográfico com impacto), `clip` (vídeo em movimento + texto cinético), `type` (tipografia cinética),
+`crowd` (motion de metáfora), `screen` (tela real da Cauly flutuando em 3D, com cortes e zoom), `end` (fecho com logo).
+Transições por segmento: `in: cut | whip | zoom | flash`; tremor de câmera em `shake: [t]`.
+B-roll: Pexels em `assets/broll/pexels/` (baixar pelo Chrome do Diogo; converter com ffmpeg para .webm).
+Voz: `engine/tools/montar_narracao.py ... --max-pause 0.16 --tempo 1.06 --master` gera a voz e o `.frases.json` com os tempos.
