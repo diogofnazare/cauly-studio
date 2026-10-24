@@ -46,7 +46,7 @@ python engine/render.py slides templates/carrossel-editorial --data briefs/X.jso
 
 ## Regras que valem para todos
 - Rodapé com `@caulyapp` e seta. Sem marca nem contador de slides no topo; o topo só aparece com etiqueta obrigatória (ex.: "Na Cauly · dados fictícios").
-- Cada modelo tem versão escura (padrão) e clara: brief `*-claro.json`, campo `"luz": "clara"` (véu branco sobre a foto, texto em tinta). No modelo 2 claro a legenda fica em tinta, porque amarelo não lê sobre branco.
+- Cada modelo tem versão escura (padrão) e clara: brief `*-claro.json`, campo `"luz": "clara"` (véu branco uniforme, mesmo tom na foto inteira, sem degradê; texto em tinta). No modelo 2 claro a legenda fica em tinta, porque amarelo não lê sobre branco.
 - Fontes: DM Serif Display para títulos, Plus Jakarta Sans para o resto. Cores só de `brand/tokens.css`.
 - Nada de etiqueta verde em caixa no topo.
 - Fim sempre na mesma linguagem visual do resto do carrossel: com foto nos modelos de foto, liso nos de lista.

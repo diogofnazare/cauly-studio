@@ -218,16 +218,14 @@ html, body { margin: 0; }
 .t-fim.escuro .lg, .t-fim.on-photo .lg { color: var(--paper); }
 .t-fim .fonte { text-align: center; bottom: 90px; }
 
-/* ---------- VERSÃO CLARA ("luz": "clara"): véu branco sobre a foto e todo o texto em tinta ---------- */
+/* ---------- VERSÃO CLARA ("luz": "clara"): véu branco UNIFORME (mesmo tom na foto inteira) e todo o texto em tinta ---------- */
+:root { --veu-claro: rgba(255,255,255,.72); }
+.s.claro .ph { filter: brightness(1.45) saturate(.75); } /* clareia a foto antes do véu: o tom final fica branco, não cinza */
 .s.claro.on-photo, .s.claro.on-photo * { color: var(--ink) !important; text-shadow: none !important; }
 .s.claro .accent, .s.claro .tarja, .s.claro .cta { color: var(--paper) !important; }
-.s.claro .t-fototexto .tag, .s.claro.t-fototexto .tag { opacity: .7; }
-.s.claro.t-duas .meia .veu { background: linear-gradient(180deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.3) 35%, rgba(255,255,255,.88) 100%); }
+.s.claro.t-fototexto .tag { opacity: .7; }
+.s.claro .veu, .s.claro.t-duas .meia .veu { background: var(--veu-claro) !important; }
 .s.claro.t-duas .corte { background: var(--paper); }
-.s.claro.t-fototexto .veu { background: linear-gradient(180deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.62) 30%, rgba(255,255,255,.3) 46%, rgba(255,255,255,.5) 58%, rgba(255,255,255,.88) 78%, rgba(255,255,255,.92) 100%) !important; }
-.s.claro.t-fim .veu, .s.claro.t-frase .veu { background: linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.9) 35%, rgba(255,255,255,.9) 65%, rgba(255,255,255,.75) 100%) !important; }
-.s.claro.t-capa .veu, .s.claro.t-manchete .veu { background: linear-gradient(180deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.25) 38%, rgba(255,255,255,.86) 62%, rgba(255,255,255,.94) 100%) !important; }
-.s.claro.t-legenda .veu { background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.88) 30%, rgba(255,255,255,.3) 46%, rgba(255,255,255,.3) 52%, rgba(255,255,255,.88) 64%, rgba(255,255,255,.95) 100%) !important; }
 .s.claro .foot .seta { color: var(--moss) !important; }
 </style>
 </head>
