@@ -1,0 +1,37 @@
+---
+name: roteiro
+description: Escreve gancho e roteiro de Reels e carrosséis da Cauly na voz do fundador. Use para "roteiro", "gancho", "o que falar no vídeo", "manifesto", ou sempre que uma pauta for virar vídeo ou carrossel.
+---
+
+# Roteiro (papel do roteirista)
+
+Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels-modelos.md` (R1–R5),
+`docs/ganchos.md` (o que já funcionou) e, para carrossel, `docs/carrossel-modelos.md`.
+
+## Entrega (sempre neste formato)
+1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e por quê, em uma linha.
+2. **3 ganchos** de tipos diferentes, cada um com: frase falada (≤ 12 palavras), texto na tela (≤ 8 palavras),
+   o que aparece no primeiro frame (com movimento).
+3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem.
+4. **Fecho**: uma ação só (comentar ou mandar para uma colega).
+5. **Pendências**: todo número sem fonte e toda afirmação que o fundador precisa confirmar.
+
+## Como escrever para a voz do fundador
+- Primeira pessoa ("a gente", "eu"), frases de até 15 palavras, uma ideia por frase.
+- Escrito para ser lido em voz alta: sem parênteses, sem siglas, números por extenso quando falados.
+- 30–60 s = 80–150 palavras faladas. Manifesto pode ir a 60 s; nunca acima de 90 s.
+- Cada frase vira uma batida de imagem; marcar a palavra-pivô onde o corte cai.
+
+## Regras que não quebram
+- Dor sempre como cena concreta do `DORES.md`, nunca abstrata.
+- Não citar concorrente pelo nome e não atacar. Falar da nutri, não do outro.
+- Número só com fonte. Sem fonte: tirar o número ou reescrever sem ele.
+- Sem emoji, sem exclamação, sem "revolucionário", "transforme", "potencialize".
+- O fim paga o que o gancho prometeu.
+- Exemplo histórico ou cultural: só os de domínio público e conhecimento geral (ex.: Davi e Golias). Nunca usar
+  marca, personagem protegido ou campanha de outra empresa.
+
+## Autochecagem antes de entregar
+- O gancho para o dedo sem precisar de som?
+- Dá para trocar a Cauly por outra marca e o roteiro continuar igual? Se sim, está genérico: reescreva.
+- Cada batida tem uma imagem que muda? Alguma tela parada passa de 4 s?
