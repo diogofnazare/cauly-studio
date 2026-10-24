@@ -1,0 +1,59 @@
+{
+  "fundo": "papel",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/28587503.jpg",
+      "foco": "50% 35%",
+      "titulo": "3 perguntas que\nmudam *um retorno*",
+      "sub": "(pode copiar) →"
+    },
+    {
+      "t": "tese",
+      "titulo": "Retorno não é\nsó pesar e ajustar.",
+      "apoio": [
+        "É a consulta em que a paciente decide se continua com você.",
+        "E ela continua quando percebe que você lembra do que ela contou."
+      ]
+    },
+    {
+      "t": "item",
+      "num": "01)",
+      "titulo": "“Como ficou aquilo que você me contou?”",
+      "desc": "Comece pela vida dela, não pelo plano. Use as palavras que ela usou.",
+      "img": "assets/fotos/pexels/5185088.jpg",
+      "aplica": "Releia a última consulta antes de chamar. Dois minutos bastam."
+    },
+    {
+      "t": "item",
+      "num": "02)",
+      "titulo": "“O que foi mais difícil de manter?”",
+      "desc": "Pergunte pela dificuldade, não pela falha. Ninguém conta o que tem vergonha de ter errado.",
+      "img": "assets/fotos/pexels/14909542.jpg",
+      "aplica": "A resposta mostra o que ajustar primeiro."
+    },
+    {
+      "t": "item",
+      "num": "03)",
+      "titulo": "“Se mudasse uma coisa só, qual seria?”",
+      "desc": "Uma mudança que cabe na semana vale mais que um plano perfeito.",
+      "img": "assets/fotos/pexels/6172482.jpg",
+      "aplica": "Feche a consulta com esse único combinado, por escrito."
+    },
+    {
+      "t": "prova",
+      "kicker": "Na prática · dados fictícios",
+      "titulo": "A última consulta\njá vem *resumida.*",
+      "img": "assets/fotos/produto/resumo-clinico-habitos.png",
+      "apoio": "Resumo clínico da Cauly, para revisar antes de chamar."
+    },
+    {
+      "t": "pergunta",
+      "titulo": "E você, qual pergunta nunca falta no seu retorno?"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/30215680.jpg",
+      "foco": "50% 40%",
+      "titulo": "A consulta acaba às 15h.\n*O seu dia, não.*"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/16168366.jpg",
+      "foco": "40% 50%",
+      "a": "15h10. A última paciente acabou de sair do consultório.",
+      "b": "E o WhatsApp já tem **uma fila de conversas** esperando resposta."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/8518990.jpg",
+      "a": "Você abre o caderno para passar a consulta a limpo.",
+      "b": "Metade está em abreviação. Da outra metade, **você não lembra o contexto.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/12899142.jpg",
+      "a": "21h. O plano alimentar dela ainda está em branco.",
+      "b": "E amanhã a agenda começa **às 8h.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/23842197.jpg",
+      "a": "O café esfria do lado do notebook enquanto você monta a planilha.",
+      "b": "Você escolheu nutrição para cuidar de gente, **não de arquivo.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/6172482.jpg",
+      "a": "Entre uma paciente e outra, ainda falta pensar no Instagram.",
+      "b": "Porque a agenda do mês que vem **não se enche sozinha.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/13009039.jpg",
+      "a": "Nutri boa não é a que aguenta tudo sozinha.",
+      "b": "É a que para de fazer **na mão** o que um sistema pode fazer por ela."
+    },
+    {
+      "t": "fim",
+      "titulo": "Que horas o seu dia\n*acaba de verdade?*",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}
