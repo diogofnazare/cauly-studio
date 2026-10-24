@@ -22,7 +22,7 @@
 /* textos sobre vídeo */
 .ov { position: absolute; left: 80px; right: 80px; text-align: center; color: var(--paper); text-wrap: balance; text-shadow: 0 4px 40px rgba(0,0,0,.35); }
 .ov.top { top: 330px; } .ov.mid { top: 50%; transform: translateY(-50%); }
-.ov .ln { display: block; }
+.ov .ln, .cap2 .ln, .endt .ln { display: block; }
 .big { font-family: var(--serif); font-size: 104px; line-height: 1.02; letter-spacing: -.02em; }
 .huge { font-family: var(--serif); font-size: 300px; line-height: .9; letter-spacing: -.04em; }
 .sansbig { font: 800 92px/1.05 var(--sans); letter-spacing: -.03em; }
@@ -36,7 +36,7 @@
 .gword { position: absolute; left: 50%; top: 50%; font-family: var(--serif); font-size: 380px; letter-spacing: -.05em; line-height: .8; white-space: nowrap; color: var(--paper); will-change: transform; }
 .block { position: absolute; width: 450px; height: 1100px; background: linear-gradient(180deg, var(--surface), var(--border)); border-radius: 6px; box-shadow: 0 -20px 80px rgba(0,0,0,.6); will-change: transform; }
 .block.l { left: 20px; } .block.r { right: 20px; }
-.leaf { position: absolute; left: 50%; width: 150px; height: 150px; will-change: transform; filter: drop-shadow(0 0 30px rgba(221,227,215,.55)); }
+.leaf { position: absolute; left: 50%; width: 150px; height: 150px; will-change: transform; filter: drop-shadow(0 0 30px color-mix(in srgb, var(--green-soft) 55%, transparent)); }
 .leaf img { width: 100%; height: 100%; object-fit: contain; }
 .cap2 { position: absolute; left: 70px; right: 70px; text-align: center; color: var(--paper); }
 /* multidão */
@@ -59,6 +59,27 @@
 #frame.lcaps #caps span.k.on { color: var(--moss); }
 #flash { position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; z-index: 6; }
 #vig { position: absolute; inset: 0; pointer-events: none; z-index: 4; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+/* cenas de motion desenhadas em código */
+.mcard { position: absolute; width: 400px; padding: 26px 28px 30px; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.5); will-change: transform, opacity; }
+.mcard .k { display: flex; align-items: center; gap: 12px; font: 700 19px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.mcard .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--green-soft); }
+.mcard .l { height: 14px; border-radius: 7px; background: var(--border); margin: 12px 0; }
+.mcard .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.mcard .grid i { height: 26px; border-radius: 4px; background: var(--surface); border: 1.5px solid var(--border); }
+.mcard .hand { font-family: var(--serif); font-style: italic; font-size: 54px; line-height: 1.05; }
+.mcard .bub { display: inline-block; background: var(--surface); border-radius: 18px 18px 18px 4px; padding: 12px 18px; font: 500 26px/1.3 var(--sans); margin: 6px 0; }
+.links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.resumo { position: absolute; left: 50%; top: 52%; width: 900px; border-radius: 28px; overflow: hidden; background: var(--paper); box-shadow: 0 50px 120px rgba(0,0,0,.55); will-change: transform, opacity; }
+.resumo img { display: block; width: 100%; }
+.tagf { position: absolute; left: 0; right: 0; bottom: 230px; text-align: center; font: 600 20px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.bar { position: absolute; width: 16px; border-radius: 8px; background: var(--green-soft); will-change: transform; }
+.rec { position: absolute; left: 50%; top: 360px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; font: 600 26px var(--sans); color: var(--paper); letter-spacing: .04em; }
+.rec i { width: 18px; height: 18px; border-radius: 50%; background: var(--ui-record); }
+.tl { position: absolute; left: 110px; right: 110px; font: 500 46px/1.32 var(--sans); color: var(--paper); }
+.tl b { font-weight: 700; color: var(--green-soft); display: block; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+.strike { position: absolute; height: 10px; border-radius: 5px; background: var(--moss); transform-origin: left center; }
+.leafbig { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; will-change: transform, opacity; }
+.leafbig img { width: 100%; height: 100%; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -90,7 +111,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
   const S = [];
   for (let i = 0; i < D.segments.length; i++) {
     const s = D.segments[i]; s.end = D.segments[i + 1]?.at ?? DUR;
-    const e = el("div", "seg " + (s.theme || (s.kind === "clip" || s.kind === "screen" || s.kind === "golias" || s.kind === "crowd" || s.kind === "end" ? "dark" : "light")));
+    const e = el("div", "seg " + (s.theme || (["clip", "screen", "golias", "crowd", "end", "caos", "ordem", "onda"].includes(s.kind) ? "dark" : "light")));
     s.el = e; stage.appendChild(e); S.push(s);
     if (s.kind === "clip") {
       s.v = await media(e, s);
@@ -98,7 +119,8 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       s.texts = (s.text || []).map((tx) => { const d = lineEl(tx.t, "ov " + (tx.pos || "top") + " " + (tx.size || "big")); e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
     }
     if (s.kind === "type") {
-      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "type " + (tx.size || "big")); if (tx.y != null) { d.style.top = tx.y + "px"; d.style.transform = "none"; } if (tx.align) d.style.textAlign = tx.align; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "type " + (tx.size || "big")); if (tx.y != null) { d.style.top = tx.y + "px"; d.style.transform = "none"; } if (tx.align) d.style.textAlign = tx.align; e.appendChild(d);
+        const o = { ...tx, el: d, spans: $$(".w2", d) }; if (tx.strikeAt) { o.bar = el("div", "strike"); e.appendChild(o.bar); } return o; });
     }
     if (s.kind === "golias") {
       s.g = el("div", "gword", "GOLIAS"); e.appendChild(s.g);
@@ -114,11 +136,34 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       s.hero = s.dots[Math.floor(s.dots.length / 2) + 5]; s.hero.classList.add("hero");
       s.g = el("div", "gword", "GOLIAS"); s.g.style.fontSize = "300px"; e.appendChild(s.g);
       s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 230) + "px"; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+      if (s.tleaf) { s.lfb = el("div", "leafbig", `<img src="${base}brand/logo/cauly-logo-mark-light.png">`); e.appendChild(s.lfb); }
     }
     if (s.kind === "screen") {
       const p = el("div", "persp"); const dv = el("div", "device"); p.appendChild(dv); e.appendChild(p); s.dev = dv;
       s.v = await media(dv, s); if (s.v) s.v.className = "";
       s.texts = (s.text || []).map((tx) => { const d = lineEl(tx.t, "ov top " + (tx.size || "big")); d.style.top = "120px"; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "caos" || s.kind === "ordem") {
+      const C = [["Planilha","grid"],["Caderno","hand"],["Mensagens","bub"],["Plano em PDF","lines"],["Agenda","agenda"]];
+      s.cards = C.map(([k, typ], j) => { const c = el("div", "mcard"); let body = "";
+        if (typ === "grid") body = '<div class="grid">' + "<i></i>".repeat(12) + "</div>";
+        if (typ === "hand") body = '<div class="hand">lanche?</div><div class="l" style="width:70%"></div>';
+        if (typ === "bub") body = '<div class="bub">Posso comer pão hoje?</div><div class="bub">E à noite?</div>';
+        if (typ === "lines") body = '<div class="l"></div><div class="l" style="width:84%"></div><div class="l" style="width:62%"></div>';
+        if (typ === "agenda") body = '<div class="l" style="width:90%"></div><div class="bub" style="border-radius:12px">Retorno: ?</div>';
+        c.innerHTML = `<div class="k"><span class="ic"></span>${k}</div>${body}`; e.appendChild(c); return c; });
+      s.P = [[70, 330, -8], [610, 400, 7], [110, 830, 5], [600, 980, -6], [330, 1290, 3]];
+      if (s.kind === "caos") { s.svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.svg.setAttribute("class", "links"); s.svg.setAttribute("viewBox", "0 0 1080 1920"); e.insertBefore(s.svg, e.firstChild);
+        s.lns = [[0,1],[1,3],[3,4],[4,2],[2,0],[0,3],[1,2]].map(([a,b]) => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); l.setAttribute("stroke", "var(--green-soft)"); l.setAttribute("stroke-opacity", ".55"); l.setAttribute("stroke-width", "3"); l.setAttribute("stroke-dasharray", "10 12"); s.svg.appendChild(l); return [l, a, b]; }); }
+      if (s.kind === "ordem") { s.rs = el("div", "resumo", `<img src="${base}${s.img || "assets/fotos/produto/resumo-clinico-habitos.png"}">`); e.appendChild(s.rs); e.appendChild(el("div", "tagf", "Na Cauly · dados fictícios")); }
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 160) + "px"; d.style.zIndex = 3; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "onda") {
+      s.bars = Array.from({ length: 34 }, (_, j) => { const b = el("div", "bar"); b.style.left = (540 - 17 * 26 + j * 26) + "px"; b.style.top = "640px"; e.appendChild(b); return b; });
+      s.recEl = el("div", "rec", "<i></i>gravando"); e.appendChild(s.recEl);
+      s.tls = (s.transcript || []).map((tx, j) => { const d = el("div", "tl", `<b>${tx.who}</b>` + tx.t.split(" ").map((w) => `<span class="w2">${w}</span>`).join(" ")); d.style.top = (930 + j * 190) + "px"; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+      e.appendChild(el("div", "tagf", "Na Cauly · dados fictícios"));
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 150) + "px"; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
     }
     if (s.kind === "end") {
       if (s.src) { s.v = await media(e, s); const tn = el("div", "tint"); tn.style.background = "rgba(14,14,14,.62)"; e.appendChild(tn); }
@@ -161,9 +206,15 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       if (s.kind === "clip") {
         const m = s.v || $(".miss", s.el); const kb = s.move === "out" ? lerp(1.18, 1.02, lt / len) : s.move === "pan" ? 1.12 : lerp(1.02, 1.16, lt / len);
         set(m, { transform: `scale(${kb}) translateX(${s.move === "pan" ? lerp(2, -2, lt / len) : 0}%)` });
-        (s.texts || []).forEach((x) => { const a = x.at ?? s.at + .1; animWords(x.spans, t, a, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+        (s.texts || []).forEach((x) => { const a = x.at ?? s.at + .1;
+          if (x.clock) { const [h0, h1] = x.clock; const p = prog(t, a, a + (x.dur || 1.2), ease.out); const mins = Math.round(lerp(h0 * 60, h1 * 60, p)); const txt = String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0");
+            const sp = x.spans[0]; if (sp && sp.textContent !== txt) sp.textContent = txt; set(sp, { opacity: 1, transform: `scale(${lerp(1.15, 1, p)})`, filter: "none" }); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); return; }
+          animWords(x.spans, t, a, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
       }
-      if (s.kind === "type") (s.texts || []).forEach((x) => { const a = x.at ?? s.at + .05; animWords(x.spans, t, a, x.style || "slam", x.stagger ?? .07); set(x.el, { opacity: x.out ? 1 - prog(t, x.out, x.out + .2) : 1 }); });
+      if (s.kind === "type") (s.texts || []).forEach((x) => { const a = x.at ?? s.at + .05; animWords(x.spans, t, a, x.style || "slam", x.stagger ?? .07); set(x.el, { opacity: x.out ? 1 - prog(t, x.out, x.out + .2) : x.dimAt ? lerp(1, .35, prog(t, x.dimAt, x.dimAt + .3)) : 1 });
+        if (x.bar) { const w = x.spans.at(-1); const r = w.getBoundingClientRect(), f = $("#frame").getBoundingClientRect(), k = f.width / 1080; const lastLn = w.parentElement.parentElement;
+          const first = [...lastLn.querySelectorAll(".w2")][0].getBoundingClientRect();
+          set(x.bar, { left: (first.left - f.left) / k + "px", top: ((r.top + r.bottom) / 2 - f.top) / k + "px", width: (r.right - first.left) / k + "px", transform: `scaleX(${prog(t, x.strikeAt, x.strikeAt + .35, ease.inOut)})` }); } });
       if (s.kind === "golias") {
         const t2 = s.t2, t3 = s.t3;
         // 1) GOLIAS gigante descendo, saindo pelas bordas
@@ -183,12 +234,35 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
           if (d === s.hero) { const st = spring(t, s.tstep, "settle"); set(d, { left: x + "px", top: lerp(y, 980, st) + "px", transform: `scale(${lerp(1, 2.2, st) * ap})`, opacity: ap }); }
           else set(d, { left: x + "px", top: (y + bob) + "px", transform: `scale(${ap})`, opacity: ap * (s.tstep && t > s.tstep ? lerp(1, .35, prog(t, s.tstep, s.tstep + .5)) : 1) }); });
         (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+        if (s.lfb) { const m = spring(t, s.tleaf, "hero"); const hx = +s.hero.dataset.x, hy = 980;
+          set(s.lfb, { left: lerp(hx, 540, m) + "px", top: lerp(hy, 960, m) + "px", opacity: clamp(m * 3), transform: `translate(-50%, -50%) scale(${lerp(.12, 1.4, m)})` });
+          if (t > s.tleaf) { set(s.hero, { opacity: 1 - prog(t, s.tleaf, s.tleaf + .15) }); set(s.g, { opacity: .9 * (1 - prog(t, s.tleaf, s.tleaf + .3)) }); s.dots.forEach((d) => { if (d !== s.hero) d.style.opacity = String(.35 * (1 - prog(t, s.tleaf, s.tleaf + .3))); }); } }
       }
       if (s.kind === "screen") {
         const ent = spring(t, s.at - .1, "calm");
         const z = (s.zoom || []).reduce((acc, k) => { const p = prog(t, k.at, k.at + (k.dur || .8), ease.inOut); return { x: lerp(acc.x, k.x, p), y: lerp(acc.y, k.y, p), s: lerp(acc.s, k.s, p) }; }, { x: 0, y: 0, s: 1 });
         set(s.dev, { transform: `translate(-50%, -47%) translate(${-z.x}px, ${-z.y}px) rotateX(${lerp(14, 4, ent) - lt * .4}deg) rotateY(${lerp(-12, -3, ent) + lt * .5}deg) scale(${lerp(.64, .72, ent) * z.s})` });
         (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at + .05, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+      }
+      if (s.kind === "caos" || s.kind === "ordem") {
+        const dr = (j) => [Math.sin(t * .9 + j * 1.7) * 10, Math.cos(t * .7 + j) * 8];
+        s.cards.forEach((c, j) => { const [x, y, r] = s.P[j]; const [dx, dy] = dr(j);
+          if (s.kind === "caos") { const a = (s.pops || [])[j] ?? s.at + j * .2; const p = spring(t, a, "pop");
+            set(c, { left: x + "px", top: y + "px", opacity: clamp(p * 2), transform: `translate(${dx}px, ${dy}px) rotate(${r + Math.sin(t + j) * 1.5}deg) scale(${lerp(.5, 1, p)})` }); }
+          else { const m = prog(t, s.at + .1 + j * .08, s.tmerge, ease.inOut); const cx = 540 - 200, cy = 900;
+            set(c, { left: lerp(x, cx, m) + "px", top: lerp(y, cy, m) + "px", opacity: 1 - prog(t, s.tmerge - .15, s.tmerge + .05), transform: `translate(${dx * (1 - m)}px, ${dy * (1 - m)}px) rotate(${lerp(r, 0, m)}deg) scale(${lerp(1, .55, m)})` }); } });
+        if (s.lns) s.lns.forEach(([l, a, b], k) => { const A = s.P[a], B = s.P[b]; const p = prog(t, (s.tlinks ?? s.at + 1) + k * .07, (s.tlinks ?? s.at + 1) + k * .07 + .4); const x1 = A[0] + 200, y1 = A[1] + 90, x2 = B[0] + 200, y2 = B[1] + 90;
+          l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", lerp(x1, x2, p)); l.setAttribute("y2", lerp(y1, y2, p)); l.setAttribute("opacity", p > 0 ? 1 : 0); });
+        if (s.rs) { const h = spring(t, s.tmerge, "hero"); set(s.rs, { opacity: clamp(h * 2), transform: `translate(-50%, -50%) scale(${lerp(.4, 1, h)}) rotate(${(1 - h) * -4}deg)` }); }
+        (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+      }
+      if (s.kind === "onda") {
+        const live = 1 - prog(t, s.end - .3, s.end);
+        s.bars.forEach((b, j) => { const h = (18 + 150 * Math.abs(Math.sin(j * .55 + t * 7.3) * Math.sin(t * 2.9 + j * .31))) * live * prog(t, s.at, s.at + .3);
+          set(b, { height: h + "px", transform: `translateY(${-h / 2}px)` }); });
+        set(s.recEl, { opacity: .6 + .4 * Math.round((Math.sin(t * 6) + 1) / 2) });
+        s.tls.forEach((x) => { set(x.el, { opacity: prog(t, x.at - .1, x.at + .1) }); animWords(x.spans, t, x.at, "rise", .09); });
+        (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
       }
       if (s.kind === "end") {
         if (s.v) set(s.v, { transform: `scale(${lerp(1.12, 1.0, lt / len)})` });
@@ -200,7 +274,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     set($("#flash"), { opacity: Math.max(0, flash) * .85 });
     // legendas
     const curS = [...S].reverse().find((s) => t >= s.at) || S[0];
-    const hide = curS.caps === false || curS.kind === "type" || curS.kind === "golias" || curS.kind === "crowd" || curS.kind === "end";
+    const hide = curS.caps === false || ["type", "golias", "crowd", "end", "caos", "ordem", "onda"].includes(curS.kind);
     $("#frame").classList.toggle("lcaps", curS.el.classList.contains("light"));
     set($("#vig"), { opacity: curS.el.classList.contains("light") ? 0 : 1 });
     const scr = curS.kind === "screen";

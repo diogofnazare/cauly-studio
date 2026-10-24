@@ -139,56 +139,50 @@
       "dim": 0.35,
       "text": [
         {
-          "t": "22h",
+          "t": "22:00",
           "size": "huge",
           "pos": "mid",
-          "style": "slam",
-          "at": 9.9
+          "clock": [
+            19,
+            22
+          ],
+          "at": 9.25,
+          "dur": 1.4
         }
       ],
       "shake": [
-        9.9
+        10.65
       ]
     },
     {
       "at": 12.65,
-      "kind": "clip",
+      "kind": "caos",
       "in": "cut",
-      "src": "assets/broll/pexels/papel-amassado.webm",
-      "from": 3,
-      "text": [
+      "pops": [
+        12.75,
+        14.45,
+        16.05,
+        16.3,
+        16.55
+      ],
+      "tlinks": 16.75,
+      "lines": [
         {
           "t": "Plano do *zero.*",
-          "style": "slam",
-          "at": 12.75
-        }
-      ]
-    },
-    {
-      "at": 14.35,
-      "kind": "clip",
-      "in": "whip",
-      "src": "assets/broll/pexels/escrita-noite.webm",
-      "from": 1,
-      "text": [
+          "at": 12.75,
+          "out": 14.3,
+          "y": 150
+        },
         {
           "t": "O que ela *disse?*",
-          "style": "slam",
-          "at": 14.45
-        }
-      ]
-    },
-    {
-      "at": 16.05,
-      "kind": "clip",
-      "in": "whip",
-      "src": "assets/broll/pexels/post-its.webm",
-      "from": 0.5,
-      "text": [
+          "at": 14.45,
+          "out": 15.95,
+          "y": 150
+        },
         {
           "t": "Cinco *lugares.*",
-          "style": "slam",
-          "at": 16.15
+          "at": 16.05,
+          "y": 150
         }
       ]
     },
@@ -221,7 +215,8 @@
           "at": 27.15,
           "y": 230
         }
-      ]
+      ],
+      "tleaf": 28.95
     },
     {
       "at": 29.5,
@@ -247,7 +242,9 @@
         {
           "t": "Não venceu\nsendo *maior.*",
           "at": 33.3,
-          "y": 520
+          "y": 520,
+          "strikeAt": 34.55,
+          "dimAt": 34.55
         },
         {
           "t": "Venceu de\n**outro jeito.**",
@@ -261,66 +258,59 @@
     },
     {
       "at": 36.65,
-      "kind": "screen",
+      "kind": "onda",
       "in": "zoom",
-      "src": "assets/broll/transcricao-plataforma.webm",
-      "from": 13.3,
-      "cuts": [
+      "lines": [
         {
-          "at": 36.65,
-          "from": 13.3
-        },
-        {
-          "at": 38.5,
-          "from": 16.0
-        }
-      ],
-      "text": [
-        {
-          "t": "A Cauly *escuta a consulta.*",
-          "at": 36.8,
-          "out": 38.4
+          "t": "A Cauly *escuta.*",
+          "at": 36.75,
+          "out": 38.3,
+          "y": 150
         },
         {
           "t": "E *transcreve tudo.*",
-          "at": 38.55
+          "at": 38.4,
+          "y": 150
+        }
+      ],
+      "transcript": [
+        {
+          "who": "Paciente",
+          "t": "Almoço às 12h e fico sem lanche no trabalho.",
+          "at": 37.4
+        },
+        {
+          "who": "Paciente",
+          "t": "À tarde bate uma fome forte.",
+          "at": 38.9
         }
       ]
     },
     {
       "at": 40.35,
-      "kind": "screen",
+      "kind": "ordem",
       "in": "whip",
-      "src": "assets/broll/transcricao-plataforma.webm",
-      "from": 19.4,
-      "cuts": [
+      "tmerge": 41.85,
+      "shake": [
+        41.85
+      ],
+      "lines": [
         {
-          "at": 40.35,
-          "from": 19.4
+          "t": "Cinco lugares.\n*Um só.*",
+          "at": 40.45,
+          "out": 41.75,
+          "y": 150
         },
-        {
-          "at": 42.3,
-          "from": 23.7
-        }
-      ],
-      "zoom": [
-        {
-          "at": 42.6,
-          "x": 0,
-          "y": 120,
-          "s": 1.25,
-          "dur": 1.2
-        }
-      ],
-      "text": [
         {
           "t": "Prontuário *pronto.*",
-          "at": 40.5,
-          "out": 42.2
+          "at": 41.95,
+          "out": 42.95,
+          "y": 150
         },
         {
-          "t": "Contexto **clínico.**",
-          "at": 42.35
+          "t": "Contexto\n**clínico organizado.**",
+          "at": 43.05,
+          "y": 130
         }
       ]
     },
