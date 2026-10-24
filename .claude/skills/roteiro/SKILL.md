@@ -36,7 +36,8 @@ Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels
 - Compare pelo menos 6 ganchos em clareza, tensão, curiosidade e força visual (nota 1–5) antes de escolher.
 - Voz de fundador assume um lado ("Se os gigantes resolvessem isso, a gente nem existiria"); narrador só explica.
 - Metáfora aberta no gancho tem que fechar no fim (a pedra do Davi vira a arma da Cauly).
-- Em história ou metáfora, **a nutri é a protagonista** e a Cauly é a ferramenta na mão dela (no Davi e Golias: a nutri é o Davi, a Cauly é a pedra). Nunca trocar de personagem no meio do vídeo.
+- Em história ou metáfora, cada personagem fica fixo do começo ao fim (no manifesto, a **Cauly é o Davi**; a nutri entra do nosso lado por convite: "se você também não aceita"). Uma palavra-fio amarra o vídeo inteiro (ex.: "aceitar").
+- Davi e Golias só como ditado: sem rei, pastor, pedra ou qualquer detalhe religioso. Alternativa laica: Leicester 2016 (5.000 para 1).
 - Cena da dor que abre o vídeo volta no chamado final (fecha o círculo).
 - Voz, tela e som travam a mesma ideia nos 3 primeiros segundos; descrever os três no roteiro.
 
