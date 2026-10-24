@@ -54,6 +54,7 @@ html, body { margin: 0; }
 
 /* legenda (fórmula 1) */
 .t-legenda .em, .t-capa .em { font-weight: 400; }
+.t-legenda .accent { font-weight: 700; }
 .t-legenda .a { position: absolute; left: var(--m); top: 330px; width: 800px; font: 600 46px/1.28 var(--sans); color: var(--paper); letter-spacing: -.01em; }
 .t-legenda .b { position: absolute; right: var(--m); bottom: 340px; width: 800px; text-align: right; font: 600 46px/1.28 var(--sans); color: var(--paper); letter-spacing: -.01em; }
 
@@ -83,20 +84,21 @@ html, body { margin: 0; }
 .t-duas .meia.a { top: 0; } .t-duas .meia.b { bottom: 0; }
 .t-duas .meia .ph { inset: 0; filter: sepia(.2) saturate(.82) contrast(1.04); }
 .t-duas .meia .veu { background: linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.25) 35%, rgba(0,0,0,.8) 100%); }
-.t-duas .leg { position: absolute; left: 70px; right: 70px; bottom: 50px; text-align: center; font: 700 42px/1.3 var(--sans); text-wrap: balance;
+.t-duas .leg { position: absolute; left: 70px; right: 70px; bottom: 50px; text-align: center; font: 700 34px/1.32 var(--sans); text-wrap: balance;
   /* EXCLUSIVO do modelo "duas": legenda inteira em amarelo, sem contorno (aprovado 2026-10-23). Não usar em nenhum outro tipo. */
   color: var(--marca-texto); }
 .t-duas .leg .em { font-weight: 400; }
 .t-duas .leg .accent { color: inherit; background: none; box-shadow: none; margin: 0; }
-.t-duas .meia.b .leg { bottom: 125px; }
+.t-duas .meia.b .leg { bottom: 120px; }
 .t-duas .corte { position: absolute; left: 0; right: 0; top: 673px; height: 4px; background: var(--paper); }
 .t-arte .num { position: absolute; left: var(--m); top: 130px; font: 500 30px var(--sans); color: rgba(255,255,255,.7); }
 
 /* foto com texto: etiqueta + título serifado + 2-3 linhas de apoio no terço inferior */
-.t-fototexto .bloco { position: absolute; left: var(--m); right: 150px; top: 190px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; color: var(--paper); }
-.t-fototexto .tag { font: 700 20px var(--sans); letter-spacing: .14em; text-transform: uppercase; background: var(--moss); color: var(--paper); padding: 9px 16px; border-radius: 3px; }
+.t-fototexto .bloco { position: absolute; left: var(--m); right: 150px; top: 290px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; color: var(--paper); }
+.t-fototexto .tag { font: 600 22px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.78); }
 .t-fototexto .tt { font-family: var(--serif); font-size: 78px; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; }
-.t-fototexto .ap { position: absolute; left: var(--m); right: 170px; bottom: 240px; font: 500 38px/1.42 var(--sans); color: var(--paper); }
+.t-fototexto .ap { position: absolute; left: var(--m); right: 170px; bottom: 320px; font: 600 40px/1.38 var(--sans); color: var(--paper); text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+.t-fototexto .veu { background: linear-gradient(180deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.6) 30%, rgba(0,0,0,.34) 46%, rgba(0,0,0,.5) 58%, rgba(0,0,0,.86) 78%, rgba(0,0,0,.9) 100%) !important; }
 .t-fototexto .ap .accent { font-weight: 700; }
 .t-fototexto .fonte { bottom: 110px; }
 
@@ -114,6 +116,18 @@ html, body { margin: 0; }
 .t-passo .aplica { font: 700 38px/1.3 var(--sans); letter-spacing: -.01em; max-width: 860px; }
 .escuro .t-passo .desc, .t-passo.escuro .desc { color: rgba(255,255,255,.72); }
 .t-passo .accent, .t-pergunta .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* revista: foto de ponta a ponta no topo + rótulo + título serifado + apoio (fundo preto ou branco) */
+.t-revista .foto { position: absolute; left: 0; right: 0; top: 0; height: 720px; background: var(--night) center/cover no-repeat; }
+.t-revista .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%); }
+.t-revista .top { color: var(--paper); z-index: 2; }
+.t-revista .txt { position: absolute; left: var(--m); right: 120px; top: 800px; display: flex; flex-direction: column; gap: 28px; }
+.t-revista .rot { font: 600 22px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--moss); }
+.t-revista.escuro .rot { color: var(--green-soft); opacity: .8; }
+.t-revista .tt { font-family: var(--serif); font-size: 80px; line-height: 1.03; letter-spacing: -.012em; text-wrap: balance; }
+.t-revista .ap { font: 400 36px/1.45 var(--sans); color: var(--ink-2); max-width: 840px; }
+.t-revista.escuro .ap { color: rgba(255,255,255,.8); }
+.t-revista .ap .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); margin: 0 .1em; border-radius: 2px; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* número (fórmula 4) */
 .t-numero .valor { position: absolute; left: var(--m); top: 300px; font-size: 150px; line-height: .9; letter-spacing: -.03em; }
@@ -151,9 +165,9 @@ html, body { margin: 0; }
 .t-fim .cta { margin-top: 24px; white-space: nowrap; font: 600 32px var(--sans); background: var(--moss); color: var(--paper); padding: 24px 46px; border-radius: 999px; }
 .t-fim.on-photo .titulo, .t-fim.on-photo .apoio { color: var(--paper); }
 .t-fim.on-photo .veu { background: radial-gradient(ellipse 85% 60% at 50% 46%, rgba(0,0,0,.74) 0%, rgba(0,0,0,.56) 60%, rgba(0,0,0,.5) 100%) !important; }
-.t-fim .lg { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); font-size: 60px; }
+.t-fim .lg { font-size: 52px; margin-top: 36px; }
 .t-fim.escuro .lg, .t-fim.on-photo .lg { color: var(--paper); }
-.t-fim .fonte { text-align: center; bottom: 210px; }
+.t-fim .fonte { text-align: center; bottom: 90px; }
 </style>
 </head>
 <body>
@@ -188,7 +202,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: 
   for (let i = 0; i < n; i++) {
     const s = D.slides[i], t = s.t;
     const isPhoto = ["capa", "legenda", "arte", "manchete", "duas", "fototexto"].includes(t) || ((t === "frase" || t === "fim") && s.foto);
-    const papel = ["tese", "item", "passo", "pergunta", "numero", "caixas", "frase", "prova", "fim"].includes(t) && !isPhoto;
+    const papel = ["tese", "item", "passo", "revista", "pergunta", "numero", "caixas", "frase", "prova", "fim"].includes(t) && !isPhoto;
     const fundo = s.fundo || D.fundo;
     const escuro = papel && (s.escuro ?? D.tema === "escuro");
     const root = el("div", `s t-${t} ${isPhoto ? "on-photo" : ""} ${papel && !escuro ? fundo : ""} ${escuro ? "escuro" : ""}`);
@@ -197,12 +211,14 @@ const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: 
       root.appendChild(el("div", "corte"));
     } else if (isPhoto) {
       await photo(root, s.foto, s.foco);
-      const V = { capa: { top: .15, mid: .2, bot: .62 }, legenda: { top: .62, mid: .46, bot: .72 }, fototexto: { top: .78, mid: .34, bot: .84 }, arte: { top: .7, mid: .66, bot: .72 }, manchete: { top: .2, mid: .25, bot: .75 }, frase: { top: .55, mid: .55, bot: .6 }, fim: { top: .5, mid: .5, bot: .5 } }[t];
+      const V = { capa: { top: .15, mid: .2, bot: .62 }, legenda: { top: .72, mid: .52, bot: .78 }, fototexto: { top: .78, mid: .34, bot: .84 }, arte: { top: .7, mid: .66, bot: .72 }, manchete: { top: .2, mid: .25, bot: .75 }, frase: { top: .55, mid: .55, bot: .6 }, fim: { top: .5, mid: .5, bot: .5 } }[t];
       root.appendChild(veu(s.veu || V));
     }
     const add = (cls, html) => { const e = el("div", cls, rich(html)); root.appendChild(e); return e; };
     if (t === "capa") { add("titulo serif", s.titulo); if (s.sub) add("sub", s.sub); }
     if (t === "fototexto") { const b = el("div", "bloco"); if (s.tag) b.appendChild(el("div", "tag", rich(s.tag))); b.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(b); if (s.apoio) add("ap", s.apoio); }
+    if (t === "revista") { const f = el("div", "foto"); if (s.foto) f.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) f.style.backgroundPosition = s.foco; root.appendChild(f);
+      const x = el("div", "txt"); if (s.rotulo) x.appendChild(el("div", "rot", rich(s.rotulo))); x.appendChild(el("div", "tt", rich(s.titulo))); if (s.apoio) x.appendChild(el("div", "ap", rich(s.apoio))); root.appendChild(x); }
     if (t === "passo") { const f = el("div", "fluxo"); if (s.tag) f.appendChild(el("div", "tag", rich(s.tag))); f.appendChild(el("div", "q", rich(s.titulo)));
       if (s.img) { const im = el("div", "img"); im.style.backgroundImage = `url("${base}${s.img}")`; if (s.foco) im.style.backgroundPosition = s.foco; if (s.altura) im.style.height = s.altura + "px"; f.appendChild(im); }
       if (s.desc) f.appendChild(el("div", "desc", rich(s.desc))); if (s.aplica) f.appendChild(el("div", "aplica", rich(s.aplica))); root.appendChild(f); }
@@ -216,7 +232,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: 
     if (t === "caixas") { add("titulo serif", s.titulo); const l = el("div", "lista"); (s.caixas || []).forEach((c) => l.appendChild(el("div", "cx", rich(c)))); root.appendChild(l); }
     if (t === "frase") { add("titulo serif", s.titulo); if (s.apoio) add("apoio", s.apoio); }
     if (t === "prova") { add("titulo serif", s.titulo); const c = el("div", "card"); c.innerHTML = `<img src="${base}${s.img}" alt="">`; root.appendChild(c); if (s.apoio) add("apoio", s.apoio); }
-    if (t === "fim") { const c = el("div", "centro"); c.appendChild(el("div", "titulo serif", rich(s.titulo))); if (s.apoio) c.appendChild(el("div", "apoio", rich(s.apoio))); if (s.cta) c.appendChild(el("div", "cta", s.cta)); root.appendChild(c); const lg = el("div", "lg"); root.appendChild(lg); logo(lg, base, escuro || isPhoto ? "light" : "dark"); }
+    if (t === "fim") { const c = el("div", "centro"); c.appendChild(el("div", "titulo serif", rich(s.titulo))); if (s.apoio) c.appendChild(el("div", "apoio", rich(s.apoio))); if (s.cta) c.appendChild(el("div", "cta", s.cta)); root.appendChild(c); const lg = el("div", "lg"); c.appendChild(lg); logo(lg, base, escuro || isPhoto ? "light" : "dark"); }
     if (s.fonte) add("fonte", s.fonte);
     // moldura
     if (t !== "fim") {

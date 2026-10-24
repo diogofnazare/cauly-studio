@@ -1,0 +1,58 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/30215680.jpg",
+      "foco": "50% 40%",
+      "titulo": "A consulta acaba às 15h.\n*O seu dia, não.*"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/fotos/pexels/16168366.jpg",
+      "focoA": "40% 55%",
+      "a": "15h10. A paciente saiu,\nmas o WhatsApp continua.",
+      "fotoB": "assets/fotos/pexels/8518990.jpg",
+      "focoB": "50% 30%",
+      "b": "No caderno, metade das anotações\nsem contexto."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/fotos/pexels/12899142.jpg",
+      "focoA": "50% 35%",
+      "a": "21h. O plano alimentar dela\nainda está em branco.",
+      "fotoB": "assets/fotos/pexels/23842197.jpg",
+      "focoB": "50% 78%",
+      "b": "E o café esfriou\ndo lado do notebook."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/fotos/pexels/6172482.jpg",
+      "focoA": "50% 45%",
+      "a": "A agenda do mês que vem\nainda tem buracos.",
+      "fotoB": "assets/fotos/pexels/5185088.jpg",
+      "focoB": "50% 40%",
+      "b": "Ninguém te contou\nessa parte na faculdade."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/fotos/pexels/30215680.jpg",
+      "focoA": "50% 62%",
+      "a": "Nutri boa não é a que\naguenta tudo sozinha.",
+      "fotoB": "assets/fotos/pexels/13009039.jpg",
+      "focoB": "50% 25%",
+      "b": "É a que para de fazer na mão\no que não precisa."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/fotos/pexels/28587503.jpg",
+      "foco": "50% 40%",
+      "titulo": "Que horas o seu dia\n*acaba de verdade?*",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}
