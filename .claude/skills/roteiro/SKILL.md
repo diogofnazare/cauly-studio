@@ -31,6 +31,13 @@ Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels
 - Exemplo histórico ou cultural: só os de domínio público e conhecimento geral (ex.: Davi e Golias). Nunca usar
   marca, personagem protegido ou campanha de outra empresa.
 
+## Lições aprendidas (atualizar a cada roteiro revisado)
+- O gancho precisa dizer **o setor ou a nutri** nos 3 primeiros segundos. Metáfora sozinha ("Todo mundo conhece Davi e Golias") é abstrata demais: junte a metáfora ao contexto na mesma frase ("Todo mercado tem um Golias. Na nutrição, são dois.").
+- Compare pelo menos 6 ganchos em clareza, tensão, curiosidade e força visual (nota 1–5) antes de escolher.
+- Voz de fundador assume um lado ("Se os gigantes resolvessem isso, a gente nem existiria"); narrador só explica.
+- Metáfora aberta no gancho tem que fechar no fim (a pedra do Davi vira a arma da Cauly).
+- Voz, tela e som travam a mesma ideia nos 3 primeiros segundos; descrever os três no roteiro.
+
 ## Autochecagem antes de entregar
 - O gancho para o dedo sem precisar de som?
 - Dá para trocar a Cauly por outra marca e o roteiro continuar igual? Se sim, está genérico: reescreva.
