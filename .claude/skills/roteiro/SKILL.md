@@ -40,7 +40,8 @@ Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels
 - Davi e Golias só como ditado: sem rei, pastor, pedra ou qualquer detalhe religioso. Alternativa laica: Leicester 2016 (5.000 para 1).
 - Só usar dores que a Cauly resolve hoje; cada dor do início volta resolvida no trecho do diferencial.
 - Diferencial dito como ganho que a nutri sente ("o prontuário fica pronto na consulta"), não como funcionalidade ("a consulta vira texto").
-- Ambição sem dizer: nunca "não queremos ser gigantes"; preferir "o Golias agora tem com quem se preocupar".
+- Ambição sem dizer: nunca "não queremos ser gigantes" e sem reforçar o tamanho do adversário no fim. O antagonista sai de cena depois da virada e não volta.
+- Fechamento de institucional = missão + convite, retomando a palavra do gancho e a cena de abertura (ex.: "Essa é a briga que a gente escolheu: nenhuma nutri fechando prontuário às dez da noite. Se essa briga também é sua, vem com a gente.").
 - Não repetir a mesma palavra-chave no gancho ("dois... os dois").
 - Cena da dor que abre o vídeo volta no chamado final (fecha o círculo).
 - Voz, tela e som travam a mesma ideia nos 3 primeiros segundos; descrever os três no roteiro.
