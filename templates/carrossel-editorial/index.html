@@ -143,6 +143,16 @@ html, body { margin: 0; }
 .t-topico .sub { position: absolute; left: var(--m); right: 120px; top: 960px; font: 700 42px/1.3 var(--sans); letter-spacing: -.012em; }
 .t-topico .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); margin: 0 .1em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
+/* tópico "lado": título no topo; abaixo, imagem vertical à direita e TODO o texto (descrição + subtítulo) na coluna ao lado */
+.t-topico.lado .hd { top: 190px; right: 140px; }
+.t-topico.lado .tt { font-size: 70px; }
+.t-topico.lado .quad { top: 470px; width: 450px; height: 650px; }
+.t-topico.lado .col { position: absolute; left: var(--m); width: 420px; top: 470px; height: 650px; display: flex; flex-direction: column; justify-content: space-between; }
+.t-topico.lado .desc, .t-topico.lado .sub { position: static; width: auto; }
+.t-topico.lado .desc { font: 500 31px/1.42 var(--sans); }
+.t-topico.lado .sub { font: 700 37px/1.3 var(--sans); padding-top: 28px; border-top: 1.5px solid var(--border); }
+.t-topico.lado.escuro .sub { border-top-color: rgba(255,255,255,.18); }
+
 /* cartão (à moda Tay na Vinci): fundo liso preto ou branco; no topo, header à esquerda e imagem quadrada à direita
    alinhados pela linha de cima; embaixo, trechos em linhas (rótulo + texto) e uma nota com destaque verde.
    "ui": true mostra um recorte da plataforma inteiro (contain) num fundo claro. */
@@ -257,8 +267,9 @@ const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: 
     if (t === "capa") { add("titulo serif", s.titulo); if (s.sub) add("sub", s.sub); }
     if (t === "fototexto") { if (s.painel) root.classList.add("painel"); const b = el("div", "bloco"); if (s.tag) b.appendChild(el("div", "tag", rich(s.tag))); b.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(b); if (s.apoio) add("ap", s.apoio); }
     if (t === "topico") { const h = el("div", "hd"); if (s.num) h.appendChild(el("div", "num", rich(s.num))); h.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(h);
-      if (s.desc) add("desc", s.desc); const q = el("div", "quad" + (s.ui ? " ui" : "")); q.style.backgroundImage = `url("${base}${s.img}")`; if (s.foco) q.style.backgroundPosition = s.foco; root.appendChild(q);
-      if (s.sub) add("sub", s.sub); }
+      const q = el("div", "quad" + (s.ui ? " ui" : "")); q.style.backgroundImage = `url("${base}${s.img}")`; if (s.foco) q.style.backgroundPosition = s.foco; root.appendChild(q);
+      if (s.lado) { root.classList.add("lado"); const c = el("div", "col"); if (s.desc) c.appendChild(el("div", "desc", rich(s.desc))); if (s.sub) c.appendChild(el("div", "sub", rich(s.sub))); root.appendChild(c); }
+      else { if (s.desc) add("desc", s.desc); if (s.sub) add("sub", s.sub); } }
     if (t === "cartao") { const h = el("div", "hd"); if (s.rotulo) h.appendChild(el("div", "rot", rich(s.rotulo))); h.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(h);
       const q = el("div", "quad" + (s.ui ? " ui" : "")); q.style.backgroundImage = `url("${base}${s.img}")`; if (s.foco) q.style.backgroundPosition = s.foco; root.appendChild(q);
       const it = el("div", "itens"); (s.itens || []).forEach(([k, v]) => { const b = el("div", "it"); b.appendChild(el("div", "k", rich(k))); b.appendChild(el("div", "v", rich(v))); it.appendChild(b); }); root.appendChild(it);
