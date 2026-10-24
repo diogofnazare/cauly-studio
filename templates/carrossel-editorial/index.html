@@ -97,7 +97,7 @@ html, body { margin: 0; }
 .t-fototexto .bloco { position: absolute; left: var(--m); right: 150px; top: 290px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; color: var(--paper); }
 .t-fototexto .tag { font: 600 22px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.78); }
 .t-fototexto .tt { font-family: var(--serif); font-size: 78px; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; }
-.t-fototexto .ap { position: absolute; left: var(--m); right: 170px; bottom: 320px; font: 600 40px/1.38 var(--sans); color: var(--paper); text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+.t-fototexto .ap { position: absolute; left: var(--m); right: 150px; bottom: 300px; font: 600 42px/1.38 var(--sans); color: var(--paper); text-shadow: 0 2px 18px rgba(0,0,0,.45); }
 .t-fototexto .veu { background: linear-gradient(180deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.6) 30%, rgba(0,0,0,.34) 46%, rgba(0,0,0,.5) 58%, rgba(0,0,0,.86) 78%, rgba(0,0,0,.9) 100%) !important; }
 .t-fototexto .ap .accent { font-weight: 700; }
 .t-fototexto .fonte { bottom: 110px; }
@@ -129,23 +129,24 @@ html, body { margin: 0; }
 .t-revista.escuro .ap { color: rgba(255,255,255,.8); }
 .t-revista .ap .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); margin: 0 .1em; border-radius: 2px; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
-/* cartão: fundo liso (preto ou branco) + header + imagem quadrada em destaque (com halo desfocado) + trechos curtos ao lado + nota */
-.t-cartao .hd { position: absolute; left: var(--m); right: 140px; top: 190px; display: flex; flex-direction: column; gap: 22px; }
-.t-cartao .rot { font: 600 22px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--moss); }
-.t-cartao.escuro .rot { color: var(--green-soft); opacity: .8; }
-.t-cartao .tt { font-family: var(--serif); font-size: 72px; line-height: 1.04; letter-spacing: -.012em; text-wrap: balance; }
-.t-cartao .halo { position: absolute; left: 30px; top: 440px; width: 600px; height: 600px; background: center/cover no-repeat; filter: blur(70px) saturate(1.1); opacity: .55; transform: scale(1.05);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 70%); mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 70%); }
-.t-cartao:not(.escuro) .halo { opacity: .35; }
-.t-cartao .quad { position: absolute; left: var(--m); top: 510px; width: 480px; height: 480px; border-radius: 12px; background: var(--surface) center/cover no-repeat; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
-.t-cartao:not(.escuro) .quad { box-shadow: 0 24px 60px rgba(0,0,0,.14); }
-.t-cartao .itens { position: absolute; left: 610px; right: var(--m); top: 510px; height: 480px; display: flex; flex-direction: column; justify-content: space-between; }
-.t-cartao .it { display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1.5px solid var(--border); }
-.t-cartao.escuro .it { border-top-color: rgba(255,255,255,.18); }
-.t-cartao .it .k { font: 700 20px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--moss); }
+/* cartão (à moda Tay na Vinci): fundo liso preto ou branco; no topo, header à esquerda e imagem quadrada à direita
+   alinhados pela linha de cima; embaixo, trechos em linhas (rótulo + texto) e uma nota com destaque verde.
+   "ui": true mostra um recorte da plataforma inteiro (contain) num fundo claro. */
+.t-cartao .hd { position: absolute; left: var(--m); width: 470px; top: 190px; display: flex; flex-direction: column; gap: 20px; }
+.t-cartao .rot { font: 600 21px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.t-cartao.escuro .rot { color: rgba(255,255,255,.6); }
+.t-cartao .tt { font-family: var(--serif); font-size: 64px; line-height: 1.06; letter-spacing: -.012em; text-wrap: balance; }
+.t-cartao .quad { position: absolute; right: var(--m); top: 190px; width: 430px; height: 430px; border-radius: 6px; background: var(--surface) center/cover no-repeat; }
+.t-cartao .quad.ui { background-color: var(--paper); background-size: 128% auto; background-position: 0% 0%; border: 1.5px solid var(--border); }
+.t-cartao.escuro .quad.ui { border-color: transparent; }
+.t-cartao .itens { position: absolute; left: var(--m); right: var(--m); top: 700px; display: flex; flex-direction: column; }
+.t-cartao .it { display: grid; grid-template-columns: 250px 1fr; gap: 24px; padding: 30px 0; border-top: 1.5px solid var(--border); align-items: baseline; }
+.t-cartao .it:last-child { border-bottom: 1.5px solid var(--border); }
+.t-cartao.escuro .it { border-color: rgba(255,255,255,.16); }
+.t-cartao .it .k { font: 700 28px var(--sans); color: var(--moss); }
 .t-cartao.escuro .it .k { color: var(--green-soft); }
-.t-cartao .it .v { font: 500 30px/1.32 var(--sans); }
-.t-cartao .nota { position: absolute; left: var(--m); right: 140px; top: 1070px; font: 600 40px/1.34 var(--sans); letter-spacing: -.01em; }
+.t-cartao .it .v { font: 500 34px/1.36 var(--sans); }
+.t-cartao .nota { margin-top: 64px; padding-right: 40px; font: 600 40px/1.34 var(--sans); letter-spacing: -.01em; }
 .t-cartao .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); margin: 0 .1em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* fototexto com painel verde embaixo (variação do modelo de foto de fundo) */
@@ -242,10 +243,9 @@ const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: 
     if (t === "capa") { add("titulo serif", s.titulo); if (s.sub) add("sub", s.sub); }
     if (t === "fototexto") { if (s.painel) root.classList.add("painel"); const b = el("div", "bloco"); if (s.tag) b.appendChild(el("div", "tag", rich(s.tag))); b.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(b); if (s.apoio) add("ap", s.apoio); }
     if (t === "cartao") { const h = el("div", "hd"); if (s.rotulo) h.appendChild(el("div", "rot", rich(s.rotulo))); h.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(h);
-      const url = `url("${base}${s.img}")`; const ha = el("div", "halo"); ha.style.backgroundImage = url; root.appendChild(ha);
-      const q = el("div", "quad"); q.style.backgroundImage = url; if (s.foco) q.style.backgroundPosition = s.foco; root.appendChild(q);
+      const q = el("div", "quad" + (s.ui ? " ui" : "")); q.style.backgroundImage = `url("${base}${s.img}")`; if (s.foco) q.style.backgroundPosition = s.foco; root.appendChild(q);
       const it = el("div", "itens"); (s.itens || []).forEach(([k, v]) => { const b = el("div", "it"); b.appendChild(el("div", "k", rich(k))); b.appendChild(el("div", "v", rich(v))); it.appendChild(b); }); root.appendChild(it);
-      if (s.nota) add("nota", s.nota); }
+      if (s.nota) it.appendChild(el("div", "nota", rich(s.nota))); }
     if (t === "revista") { const f = el("div", "foto"); if (s.foto) f.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) f.style.backgroundPosition = s.foco; root.appendChild(f);
       const x = el("div", "txt"); if (s.rotulo) x.appendChild(el("div", "rot", rich(s.rotulo))); x.appendChild(el("div", "tt", rich(s.titulo))); if (s.apoio) x.appendChild(el("div", "ap", rich(s.apoio))); root.appendChild(x); }
     if (t === "passo") { const f = el("div", "fluxo"); if (s.tag) f.appendChild(el("div", "tag", rich(s.tag))); f.appendChild(el("div", "q", rich(s.titulo)));
