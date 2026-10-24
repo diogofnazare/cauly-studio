@@ -33,8 +33,9 @@
   --green:    #606A57;  /* moss — o acento (nome mantido por compatibilidade) */
   --moss:     #606A57;
   --green-soft: #DDE3D7;/* soft moss — painéis/estados secundários */
-  --marca-texto: #F4D44D;/* amarelo marca-texto — EXCEÇÃO aprovada (2026-10-23) só para destaques em
-                            carrossel de foto com legenda, do 2º slide em diante. Capa segue a paleta. */
+  --marca-texto: #F4D44D;/* amarelo — EXCEÇÃO aprovada (2026-10-23) EXCLUSIVA do carrossel de duas fotos
+                            (foto em cima + foto embaixo, legendadas): legenda inteira amarela com
+                            contorno preto. Proibido em qualquer outro modelo, capa ou destaque. */
 
   /* UI nativa da plataforma (réplicas source-verified) */
   --ui-ink:     #21251F;

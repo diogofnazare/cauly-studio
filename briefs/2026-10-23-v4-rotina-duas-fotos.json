@@ -14,7 +14,7 @@
       "a": "15h10. A paciente saiu,\nmas o WhatsApp continua.",
       "fotoB": "assets/fotos/pexels/8518990.jpg",
       "focoB": "50% 30%",
-      "b": "No caderno, metade das anotações\n**sem contexto.**"
+      "b": "No caderno, metade das anotações\nsem contexto."
     },
     {
       "t": "duas",
@@ -23,7 +23,7 @@
       "a": "21h. O plano alimentar dela\nainda está em branco.",
       "fotoB": "assets/fotos/pexels/23842197.jpg",
       "focoB": "50% 78%",
-      "b": "E o café esfriou\n**do lado do notebook.**"
+      "b": "E o café esfriou\ndo lado do notebook."
     },
     {
       "t": "duas",
@@ -32,7 +32,7 @@
       "a": "A agenda do mês que vem\nainda tem buracos.",
       "fotoB": "assets/fotos/pexels/5185088.jpg",
       "focoB": "50% 40%",
-      "b": "Ninguém te contou\n**essa parte** na faculdade."
+      "b": "Ninguém te contou\nessa parte na faculdade."
     },
     {
       "t": "duas",
@@ -41,7 +41,7 @@
       "a": "Nutri boa não é a que\naguenta tudo sozinha.",
       "fotoB": "assets/fotos/pexels/13009039.jpg",
       "focoB": "50% 25%",
-      "b": "É a que para de fazer **na mão**\no que não precisa."
+      "b": "É a que para de fazer na mão\no que não precisa."
     },
     {
       "t": "fim",
@@ -54,6 +54,5 @@
   "size": [
     1080,
     1350
-  ],
-  "destaque": "amarelo"
+  ]
 }
