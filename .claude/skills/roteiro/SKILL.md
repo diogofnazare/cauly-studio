@@ -38,6 +38,10 @@ Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels
 - Metáfora aberta no gancho tem que fechar no fim (a pedra do Davi vira a arma da Cauly).
 - Em história ou metáfora, cada personagem fica fixo do começo ao fim (no manifesto, a **Cauly é o Davi**; a nutri entra do nosso lado por convite: "se você também não aceita"). Uma palavra-fio amarra o vídeo inteiro (ex.: "aceitar").
 - Davi e Golias só como ditado: sem rei, pastor, pedra ou qualquer detalhe religioso. Alternativa laica: Leicester 2016 (5.000 para 1).
+- Só usar dores que a Cauly resolve hoje; cada dor do início volta resolvida no trecho do diferencial.
+- Diferencial dito como ganho que a nutri sente ("o prontuário fica pronto na consulta"), não como funcionalidade ("a consulta vira texto").
+- Ambição sem dizer: nunca "não queremos ser gigantes"; preferir "o Golias agora tem com quem se preocupar".
+- Não repetir a mesma palavra-chave no gancho ("dois... os dois").
 - Cena da dor que abre o vídeo volta no chamado final (fecha o círculo).
 - Voz, tela e som travam a mesma ideia nos 3 primeiros segundos; descrever os três no roteiro.
 
