@@ -25,7 +25,7 @@ Leia antes: `cauly-marca`. Edição mais simples que o motion no app, mas **nunc
 | `card` | frase-chave em tela limpa (respiro) | `text`, `kicker?`, `theme: "dark"?` |
 | `number` | dado | `number`, `unit`, `text`, `example?` |
 
-Campos extras por segmento: `title` (título editorial no topo, aceita `*itálico*`), `light: true` (vídeo de tela clara:
+Campos extras por segmento: `title` (título editorial no topo, aceita `**verde**`; sem itálico), `light: true` (vídeo de tela clara:
 sem escurecer e legenda escura sobre placa branca), e no `card` final `cta` (logo + botão).
 Sem voz ainda? Use `vo` (frases com `at`/`end` estimados) em vez de `script`; quando gravar, rode `captions.py whisper … --merge`.
 Telas da plataforma como B-roll: renderize um template de demo com `--query clean=1` e converta com `prep_broll.py`

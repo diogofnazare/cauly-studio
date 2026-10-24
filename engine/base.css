@@ -11,7 +11,7 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 .w > span { display: inline-block; will-change: transform; }
 
 /* ênfases — uma por peça */
-.em { font-family: var(--serif); font-style: italic; }
+.em { font-family: inherit; font-style: normal; } /* sem itálico (decisão 24/10/2026): *...* não muda o estilo; destaque só com **verde** */
 .accent { color: var(--green); }
 .on-photo .accent { color: #fff; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
 

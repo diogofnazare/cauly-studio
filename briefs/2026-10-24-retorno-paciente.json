@@ -5,7 +5,7 @@
       "t": "capa",
       "foto": "assets/fotos/pexels/28587503.jpg",
       "foco": "50% 50%",
-      "titulo": "Sua paciente lembra de tudo\nque te contou.\n*Você não.*",
+      "titulo": "Sua paciente lembra de tudo\nque te contou.\nVocê não.",
       "veu": {
         "top": 0.1,
         "mid": 0.7,
@@ -62,7 +62,7 @@
       "t": "fim",
       "foto": "assets/fotos/pexels/30215680.jpg",
       "foco": "50% 45%",
-      "titulo": "Você já precisou\n*fingir que lembrava?*",
+      "titulo": "Você já precisou\nfingir que lembrava?",
       "cta": "Conta nos comentários"
     }
   ],

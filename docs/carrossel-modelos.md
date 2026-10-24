@@ -52,7 +52,7 @@ No slide, use `"veu": {"top": .72, "mid": .08, "bot": .78}` para o mockup não e
 
 ## Regras que valem para todos
 - Rodapé com `@caulyapp` e seta. Sem marca nem contador de slides no topo; o topo só aparece com etiqueta obrigatória (ex.: "Na Cauly · dados fictícios").
-- Fontes: DM Serif Display para títulos, Plus Jakarta Sans para o resto. Cores só de `brand/tokens.css`.
+- Fontes: DM Serif Display para títulos, Plus Jakarta Sans para o resto, **sem itálico** (nem na capa nem no fim). Cores só de `brand/tokens.css`.
 - Nada de etiqueta verde em caixa no topo.
 - Fim sempre na mesma linguagem visual do resto do carrossel: com foto nos modelos de foto, liso nos de lista.
 - Fotos só de fontes livres (Pexels) ou do time.

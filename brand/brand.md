@@ -73,7 +73,8 @@ Regras de escrita:
 
 - Capa/post único: **até 8 palavras** na frase principal + no máximo 1 linha de apoio.
 - Slide de carrossel: **até 25 palavras** somando tudo.
-- **Uma palavra-chave por peça** pode ir em itálico serifado (padrão) ou em moss. Só uma.
+- **Uma palavra-chave por peça** pode ir em moss (`**...**`). Só uma.
+- **Sem itálico** em nenhuma peça (capa, CTA, título, legenda, Reels). Decisão do Diogo em 24/10/2026. `*...*` não tem mais efeito.
   Moss (`#606A57`) é para ênfase curta — **nunca em título inteiro nem em cabeçalho**. Títulos são pretos.
 - CTA de feed: uma ação só (`→ cauly.co`, "Salve para a próxima consulta").
 

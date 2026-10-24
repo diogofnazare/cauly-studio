@@ -85,7 +85,8 @@ Regras de escrita:
 
 - Capa/post único: **até 8 palavras** na frase principal + no máximo 1 linha de apoio.
 - Slide de carrossel: **até 25 palavras** somando tudo.
-- **Uma palavra-chave por peça** pode ir em itálico serifado (padrão) ou em moss. Só uma.
+- **Uma palavra-chave por peça** pode ir em moss (`**...**`). Só uma.
+- **Sem itálico** em nenhuma peça (capa, CTA, título, legenda, Reels). Decisão do Diogo em 24/10/2026. `*...*` não tem mais efeito.
   Moss (`#606A57`) é para ênfase curta — **nunca em título inteiro nem em cabeçalho**. Títulos são pretos.
 - CTA de feed: uma ação só (`→ cauly.co`, "Salve para a próxima consulta").
 
@@ -223,7 +224,7 @@ Mola para coisa física (UI, cards). Bezier para tipografia e câmera.
 - Serifa (DM Serif Display): a frase que emociona. Grande (110–140 px em 1080), tracking
   `-0.02em`, entrelinha 1.0–1.05.
 - Sans (Plus Jakarta Sans): o que informa. Labels em caixa alta, `letter-spacing: .2em`, `--muted`.
-- **Uma ênfase por linha**: uma palavra em itálico serifado ou em moss (nunca o título inteiro).
+- **Uma ênfase por linha**: uma palavra em moss (nunca o título inteiro). Sem itálico.
 - Teste de celular: a mensagem principal precisa ler com o vídeo a 360 px de largura.
 - Texto não se mexe enquanto deve ser lido (no máximo drift de 1–2 px/s).
 
@@ -303,6 +304,12 @@ python engine/render.py slides templates/carrossel-editorial --data briefs/X.jso
 - Os dois blocos nunca têm o mesmo tamanho: um curto (1 linha) e outro longo (2 a 3 linhas).
 - Destaque verde (`**...**`) pode ir em cima e embaixo.
 
+**Mockups no modelo 1** (`templates/mockup`): mensagem genérica de chat (sem visual de app de terceiros), anotação à mão
+ou recorte real da Cauly, sobre foto desfocada, sempre na faixa do meio (y 470–840) para não encostar nos textos.
+`python engine/render.py still templates/mockup --data briefs/mockups/X.json --out assets/fotos/mockups/X.png`
+No slide, use `"veu": {"top": .72, "mid": .08, "bot": .78}` para o mockup não escurecer. Tela da Cauly leva
+`"kicker": "Na Cauly · dados fictícios"`. Exemplo: `briefs/2026-10-24-retorno-paciente.json`.
+
 **2 · Duas fotos**
 - Legenda inteira em amarelo, sem contorno.
 - O amarelo é exclusivo deste modelo (ver `brand/tokens.css`). Capa e fim seguem a paleta.
@@ -326,7 +333,7 @@ python engine/render.py slides templates/carrossel-editorial --data briefs/X.jso
 
 ## Regras que valem para todos
 - Rodapé com `@caulyapp` e seta. Sem marca nem contador de slides no topo; o topo só aparece com etiqueta obrigatória (ex.: "Na Cauly · dados fictícios").
-- Fontes: DM Serif Display para títulos, Plus Jakarta Sans para o resto. Cores só de `brand/tokens.css`.
+- Fontes: DM Serif Display para títulos, Plus Jakarta Sans para o resto, **sem itálico** (nem na capa nem no fim). Cores só de `brand/tokens.css`.
 - Nada de etiqueta verde em caixa no topo.
 - Fim sempre na mesma linguagem visual do resto do carrossel: com foto nos modelos de foto, liso nos de lista.
 - Fotos só de fontes livres (Pexels) ou do time.

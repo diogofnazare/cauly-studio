@@ -1,2 +1,9 @@
-{ "slide": { "layout": "foto", "label": "Rotina da nutri", "photo": "assets/fotos/exemplo-01.jpg",
-  "title": "Prontuário bom se faz na *consulta.*", "body": "Não depois das 22h." } }
+{
+  "slide": {
+    "layout": "foto",
+    "label": "Rotina da nutri",
+    "photo": "assets/fotos/exemplo-01.jpg",
+    "title": "Prontuário bom se faz na consulta.",
+    "body": "Não depois das 22h."
+  }
+}

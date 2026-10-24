@@ -60,7 +60,7 @@ Mola para coisa física (UI, cards). Bezier para tipografia e câmera.
 - Serifa (DM Serif Display): a frase que emociona. Grande (110–140 px em 1080), tracking
   `-0.02em`, entrelinha 1.0–1.05.
 - Sans (Plus Jakarta Sans): o que informa. Labels em caixa alta, `letter-spacing: .2em`, `--muted`.
-- **Uma ênfase por linha**: uma palavra em itálico serifado ou em moss (nunca o título inteiro).
+- **Uma ênfase por linha**: uma palavra em moss (nunca o título inteiro). Sem itálico.
 - Teste de celular: a mensagem principal precisa ler com o vídeo a 360 px de largura.
 - Texto não se mexe enquanto deve ser lido (no máximo drift de 1–2 px/s).
 

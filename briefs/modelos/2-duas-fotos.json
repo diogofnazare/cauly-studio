@@ -5,7 +5,7 @@
       "t": "capa",
       "foto": "assets/fotos/pexels/30215680.jpg",
       "foco": "50% 40%",
-      "titulo": "A consulta acaba às 15h.\n*O seu dia, não.*"
+      "titulo": "A consulta acaba às 15h.\nO seu dia, não."
     },
     {
       "t": "duas",
@@ -47,7 +47,7 @@
       "t": "fim",
       "foto": "assets/fotos/pexels/28587503.jpg",
       "foco": "50% 40%",
-      "titulo": "Que horas o seu dia\n*acaba de verdade?*",
+      "titulo": "Que horas o seu dia\nacaba de verdade?",
       "cta": "Conta nos comentários"
     }
   ],

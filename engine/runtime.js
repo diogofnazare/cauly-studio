@@ -67,7 +67,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // quebra um elemento em palavras mascaradas (para mask-reveal)
-  // aceita *palavra* = itálico serifado e **palavra** = verde
+  // aceita **palavra** = verde; *palavra* não muda o estilo (itálico abolido em 24/10/2026)
   function words(el) {
     if (el.dataset.split) return $$(".w > span", el);
     const raw = el.textContent.trim();
@@ -89,7 +89,7 @@
     el.dataset.split = "1";
     return $$(".w > span", el);
   }
-  // marca *itálico* e **verde** num texto estático (sem animar)
+  // marca **verde** num texto estático (sem animar); *...* fica neutro
   function rich(s) {
     return String(s)
       .replace(/\*\*(.+?)\*\*/g, '<span class="accent">$1</span>')

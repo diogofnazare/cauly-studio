@@ -118,13 +118,13 @@
       ],
       "lines": [
         {
-          "t": "Todo mercado\ntem um *Golias.*",
+          "t": "Todo mercado\ntem um Golias.",
           "at": -0.5,
           "out": 1.75,
           "y": 170
         },
         {
-          "t": "Na nutrição,\n*são dois.*",
+          "t": "Na nutrição,\nsão dois.",
           "at": 1.9,
           "out": 3.35,
           "y": 170
@@ -145,7 +145,7 @@
       "dim": 0.5,
       "text": [
         {
-          "t": "Quase toda nutri\n*dentro de um deles.*",
+          "t": "Quase toda nutri\ndentro de um deles.",
           "at": 6.3
         }
       ]
@@ -188,19 +188,19 @@
       "tlinks": 16.75,
       "lines": [
         {
-          "t": "Plano do *zero.*",
+          "t": "Plano do zero.",
           "at": 12.75,
           "out": 14.3,
           "y": 150
         },
         {
-          "t": "O que ela *disse?*",
+          "t": "O que ela disse?",
           "at": 14.45,
           "out": 15.95,
           "y": 150
         },
         {
-          "t": "Cinco *lugares.*",
+          "t": "Cinco lugares.",
           "at": 16.05,
           "y": 150
         }
@@ -214,7 +214,7 @@
       "from": 0,
       "text": [
         {
-          "t": "Faz parte\nda *rotina.*",
+          "t": "Faz parte\nda rotina.",
           "at": 20.4
         }
       ]
@@ -228,7 +228,7 @@
       "tleaf": 28.95,
       "lines": [
         {
-          "t": "Todo mundo achava\nque *não tinha jeito.*",
+          "t": "Todo mundo achava\nque não tinha jeito.",
           "at": 24.4,
           "out": 27.0,
           "y": 190
@@ -262,7 +262,7 @@
       "in": "whip",
       "lines": [
         {
-          "t": "Não venceu\nsendo *maior.*",
+          "t": "Não venceu\nsendo maior.",
           "at": 33.3,
           "y": 520,
           "strikeAt": 34.55,
@@ -284,13 +284,13 @@
       "in": "zoom",
       "lines": [
         {
-          "t": "A Cauly *escuta.*",
+          "t": "A Cauly escuta.",
           "at": 36.75,
           "out": 38.3,
           "y": 150
         },
         {
-          "t": "E *transcreve tudo.*",
+          "t": "E transcreve tudo.",
           "at": 38.4,
           "y": 150
         }
@@ -318,13 +318,13 @@
       ],
       "lines": [
         {
-          "t": "Cinco lugares.\n*Um só.*",
+          "t": "Cinco lugares.\nUm só.",
           "at": 40.45,
           "out": 41.75,
           "y": 150
         },
         {
-          "t": "Prontuário *pronto.*",
+          "t": "Prontuário pronto.",
           "at": 41.95,
           "out": 42.95,
           "y": 150
@@ -353,7 +353,7 @@
       ],
       "text": [
         {
-          "t": "Na hora de *prescrever.*",
+          "t": "Na hora de prescrever.",
           "at": 44.7
         }
       ],
@@ -366,7 +366,7 @@
       "in": "zoom",
       "lines": [
         {
-          "t": "Está tudo *ali.*",
+          "t": "Está tudo ali.",
           "at": 47.7,
           "y": 560
         },
@@ -386,7 +386,7 @@
       "dim": 0.4,
       "text": [
         {
-          "t": "Nenhuma nutri\n*às 22h.*",
+          "t": "Nenhuma nutri\nàs 22h.",
           "at": 52.6
         }
       ]
@@ -395,7 +395,7 @@
       "at": 54.85,
       "kind": "end",
       "in": "zoom",
-      "t": "Se essa briga\ntambém é sua,\n*vem com a gente.*",
+      "t": "Se essa briga\ntambém é sua,\nvem com a gente.",
       "src": "assets/broll/pexels/amanhecer-cortina.webm",
       "from": 0
     }

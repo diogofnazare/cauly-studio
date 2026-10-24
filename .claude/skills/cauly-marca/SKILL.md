@@ -12,7 +12,7 @@ description: Identidade da Cauly (voz, dores, cores, fontes, regras de movimento
 ## Checklist rápido de copy
 - Frase principal ≤ 8 palavras (post) · slide ≤ 25 palavras no total.
 - Sem emoji, sem exclamação, sem "inovador/revolucionário/ecossistema/potencialize".
-- Uma ênfase por peça: `*itálico serifado*` (padrão) ou `**moss**`. Moss nunca em título inteiro.
+- Uma ênfase por peça: `**moss**`. Moss nunca em título inteiro. **Sem itálico** em nenhuma peça (`*...*` não tem efeito; não use).
 - Número sem fonte real → `"example": true` (aparece a etiqueta "Exemplo").
 - Fala com "você" (a nutri). Paciente é paciente.
 

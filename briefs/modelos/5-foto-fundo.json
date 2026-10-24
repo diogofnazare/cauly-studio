@@ -5,7 +5,7 @@
       "t": "capa",
       "foto": "assets/fotos/pexels/28587503.jpg",
       "foco": "50% 35%",
-      "titulo": "3 perguntas que\nmudam *um retorno*",
+      "titulo": "3 perguntas que\nmudam um retorno",
       "sub": "(pode copiar) →"
     },
     {
@@ -39,7 +39,7 @@
     {
       "t": "topico",
       "kicker": "Na Cauly · dados fictícios",
-      "titulo": "A última consulta já vem *resumida.*",
+      "titulo": "A última consulta já vem resumida.",
       "img": "assets/fotos/produto/resumo-clinico-habitos.png",
       "ui": true,
       "desc": "O resumo clínico traz perfil, histórico e hábitos que ela contou.",
@@ -49,7 +49,7 @@
     {
       "t": "frase",
       "foto": "assets/fotos/pexels/13009039.jpg",
-      "titulo": "Qual pergunta\n*nunca falta*\nno seu retorno?"
+      "titulo": "Qual pergunta\nnunca falta\nno seu retorno?"
     }
   ],
   "size": [
