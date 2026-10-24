@@ -7,6 +7,10 @@ description: Cria carrosséis da Cauly (até 10 slides 1080×1350) com os mesmos
 
 Leia antes: skills `cauly-marca` e `post-estatico` (mesmos layouts e campos).
 
+**Modelos editoriais aprovados (padrão para feed):** `docs/carrossel-modelos.md`. Partir de um dos 6 briefs em
+`briefs/modelos/` com o template `templates/carrossel-editorial`. Para listas (3 perguntas, 5 dicas, 5 podcasts),
+use os modelos 3 ou 4 (tipo `topico` com `lado`).
+
 ## Estrutura que funciona
 1. **Capa** (`foto` ou `editorial`): a promessa em ≤ 8 palavras. Ela decide o salvamento.
 2. **Miolo** (3–6 slides): um ponto por slide. Alterne layouts para dar ritmo (foto → branco → foto-split → lista → número). Nunca 3 iguais seguidos.
