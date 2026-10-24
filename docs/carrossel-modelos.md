@@ -23,6 +23,12 @@ python engine/render.py slides templates/carrossel-editorial --data briefs/X.jso
 - Os dois blocos nunca têm o mesmo tamanho: um curto (1 linha) e outro longo (2 a 3 linhas).
 - Destaque verde (`**...**`) pode ir em cima e embaixo.
 
+**Mockups no modelo 1** (`templates/mockup`): mensagem genérica de chat (sem visual de app de terceiros), anotação à mão
+ou recorte real da Cauly, sobre foto desfocada, sempre na faixa do meio (y 470–840) para não encostar nos textos.
+`python engine/render.py still templates/mockup --data briefs/mockups/X.json --out assets/fotos/mockups/X.png`
+No slide, use `"veu": {"top": .72, "mid": .08, "bot": .78}` para o mockup não escurecer. Tela da Cauly leva
+`"kicker": "Na Cauly · dados fictícios"`. Exemplo: `briefs/2026-10-24-retorno-paciente.json`.
+
 **2 · Duas fotos**
 - Legenda inteira em amarelo, sem contorno.
 - O amarelo é exclusivo deste modelo (ver `brand/tokens.css`). Capa e fim seguem a paleta.

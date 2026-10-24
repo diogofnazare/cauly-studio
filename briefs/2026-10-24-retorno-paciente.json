@@ -1,0 +1,79 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/28587503.jpg",
+      "foco": "50% 50%",
+      "titulo": "Sua paciente lembra de tudo\nque te contou.\n*Você não.*",
+      "veu": {
+        "top": 0.1,
+        "mid": 0.7,
+        "bot": 1
+      }
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/6172482.jpg",
+      "a": "Terça, 14h. **Retorno da Mariana.**",
+      "b": "A última consulta foi há três meses. Desde então, **muita gente** passou pela sua agenda."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/mockups/retorno-mensagem.png",
+      "veu": {
+        "top": 0.72,
+        "mid": 0.08,
+        "bot": 0.78
+      },
+      "a": "Na véspera, **chega a mensagem.**",
+      "b": "Ela conta como se você **tivesse estado lá ontem.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/mockups/retorno-caderno.png",
+      "veu": {
+        "top": 0.72,
+        "mid": 0.08,
+        "bot": 0.78
+      },
+      "a": "Você procura **no caderno.**",
+      "b": "Acha uma seta, um lanche e **nenhum contexto.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/12899142.jpg",
+      "a": "Ela senta: **lembra que eu te falei…**",
+      "b": "Você sorri, ganha tempo e **torce para ela completar a frase.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/13009039.jpg",
+      "a": "Ela percebe.",
+      "b": "Não diz nada. Mas a confiança que levou três consultas para construir **fica um pouco menor.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/mockups/retorno-resumo.png",
+      "veu": {
+        "top": 0.72,
+        "mid": 0.08,
+        "bot": 0.78
+      },
+      "kicker": "Na Cauly · dados fictícios",
+      "a": "Agora imagine **estar tudo ali.**",
+      "b": "O que ela contou e **o que ficou para olhar.** A decisão continua sua."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/fotos/pexels/30215680.jpg",
+      "foco": "50% 45%",
+      "titulo": "Você já precisou\n*fingir que lembrava?*",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}
