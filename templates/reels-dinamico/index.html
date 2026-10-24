@@ -43,7 +43,7 @@
 .dot { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.5); will-change: transform; }
 .dot.hero { background: var(--green-soft); }
 /* tela da plataforma */
-.device { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px; border-radius: 44px; overflow: hidden; background: var(--paper); box-shadow: 0 60px 120px rgba(0,0,0,.45), 0 0 0 1.5px rgba(0,0,0,.06); will-change: transform; }
+.device { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1730px; border-radius: 44px; overflow: hidden; background: var(--paper); box-shadow: 0 60px 120px rgba(0,0,0,.45), 0 0 0 1.5px rgba(0,0,0,.06); will-change: transform; }
 .device video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 0 0; }
 .persp { position: absolute; inset: 0; perspective: 1800px; }
 /* fim */
@@ -127,6 +127,8 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     if (s.kind === "clip") {
       s.v = await media(e, s);
       const tn = el("div", "tint"); tn.style.background = s.tint === "light" ? "rgba(255,255,255,.55)" : `linear-gradient(180deg, rgba(0,0,0,${s.dim ?? .45}) 0%, rgba(0,0,0,${(s.dim ?? .45) * .55}) 45%, rgba(0,0,0,${(s.dim ?? .45) + .2}) 100%)`; e.appendChild(tn);
+      // título no topo sempre sobre um degradê escuro (legível sobre qualquer vídeo)
+      if ((s.text || []).some((x) => !x.clock && (x.pos || "top") === "top")) { const sc = el("div", "tint"); sc.style.background = "linear-gradient(180deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.82) 22%, rgba(0,0,0,0) 42%)"; e.appendChild(sc); }
       s.texts = (s.text || []).map((tx) => { const d = lineEl(tx.t, "ov " + (tx.pos || "top") + " " + (tx.size || "big")); e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
     }
     if (s.kind === "type") {
@@ -167,9 +169,9 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         s.B = cub(340, 780, 340, (n) => n === "top" ? "var(--rival-b1)" : "linear-gradient(180deg, var(--rival-b1) 0%, var(--rival-b2) 52%, var(--rival-b3) 100%)");
         s.D = cub(120, 120, 120, (n) => n === "top" ? "var(--green-soft)" : "var(--moss)"); s.D.faces.front.innerHTML = `<img src="${base}brand/logo/cauly-logo-mark-light.png" style="width:70%;height:70%;margin:15%;object-fit:contain">`;
       } else {
-        s.big = cub(560, 1250, 420, stone); s.big.faces.front.classList.add("engr"); s.big.faces.front.innerHTML = '<span style="font-size:150px">GOLIAS</span>';
+        s.big = cub(560, 820, 420, stone); s.big.faces.front.classList.add("engr"); s.big.faces.front.innerHTML = '<span style="font-size:150px">GOLIAS</span>';
         s.crowd = Array.from({ length: 28 }, (_, k) => cub(70, 70, 70, () => "var(--muted)"));
-        s.D = s.crowd[17];
+        s.D = s.crowd[17]; s.D.leaf = el("img"); s.D.leaf.src = `${base}brand/logo/cauly-logo-mark-light.png`; set(s.D.leaf, { width: "70%", height: "70%", margin: "15%", objectFit: "contain", opacity: 0 }); s.D.faces.front.appendChild(s.D.leaf);
       }
       s.leaf3 = el("div", "leafbig glow", `<img src="${base}brand/logo/cauly-logo-mark-light.png">`); e.appendChild(s.leaf3);
       s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 230) + "px"; d.style.zIndex = 3; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
@@ -272,7 +274,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       if (s.kind === "screen") {
         const ent = spring(t, s.at - .1, "calm");
         const z = (s.zoom || []).reduce((acc, k) => { const p = prog(t, k.at, k.at + (k.dur || .8), ease.inOut); return { x: lerp(acc.x, k.x, p), y: lerp(acc.y, k.y, p), s: lerp(acc.s, k.s, p) }; }, { x: 0, y: 0, s: 1 });
-        set(s.dev, { transform: `translate(-50%, -47%) translate(${-z.x}px, ${-z.y}px) rotateX(${lerp(14, 4, ent) - lt * .4}deg) rotateY(${lerp(-12, -3, ent) + lt * .5}deg) scale(${lerp(.64, .72, ent) * z.s})` });
+        set(s.dev, { transform: `translate(-50%, -43%) translate(${-z.x}px, ${-z.y}px) rotateX(${lerp(14, 4, ent) - lt * .4}deg) rotateY(${lerp(-12, -3, ent) + lt * .5}deg) scale(${lerp(.6, .66, ent) * z.s})` });
         (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at + .05, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
       }
       if (s.kind === "arena") {
@@ -281,22 +283,23 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         if (s.mode === "hook") {
           const t2 = s.t2, t3 = s.t3;
           const rise = prog(t, s.at - .4, s.at + 1.4, ease.out), sink = prog(t, t2 - .05, t2 + .25, ease.in);
-          pos(s.big, 0, lerp(-250, -490, rise) + sink * 1200, -200, lerp(-18, 8, prog(t, s.at, t2, ease.linear)), 1, 1 - sink);
-          const dA = spring(t, t2, [10, 240, 1]), dB = spring(t, t2 + .1, [10, 240, 1]);
-          pos(s.A, -260, lerp(-2600, -390, dA), -620, 12, 1, t >= t2 ? 1 : 0); pos(s.B, 260, lerp(-2600, -390, dB), -620, -12, 1, t >= t2 ? 1 : 0);
+          pos(s.big, 0, lerp(-120, -330, rise) + sink * 1200, -200, lerp(-18, 8, prog(t, s.at, t2, ease.linear)), 1, 1 - sink);
+          // os dois gigantes nascem do chão (sem atravessar o texto nem o monólito)
+          const grow = (g, k, x, ry) => { k = clamp(k, .001, 1); set(g, { transform: `translate3d(${x}px, ${-390 + (1 - k) * 390}px, -620px) rotateY(${ry}deg) scaleY(${clamp(k, .001, 1)})` }); Object.values(g.faces).forEach((f) => (f.style.opacity = k > .001 ? 1 : 0)); };
+          grow(s.A, spring(t, t2 + .2, [10, 200, 1]), -260, 12); grow(s.B, spring(t, t2 + .32, [10, 200, 1]), 260, -12);
           const dv = spring(t, t3, "pop"); pos(s.D, 0, -60, 420, lerp(-30, 25, prog(t, t3, s.end, ease.linear)), dv, t >= t3 ? 1 : 0);
           const push = prog(t, t3, s.end, ease.inOut);
           cam = { rx: lerp(-6, -14, prog(t, s.at, t2)) + push * 6, ry: lerp(14, -6, prog(t, s.at, s.end, ease.linear)), z: lerp(-300, -80, prog(t, s.at, t2)) + push * 260, y: lerp(0, 30, push) };
           set(s.leaf3, { opacity: 0 });
         } else {
           const ent = prog(t, s.at - .2, s.at + 1, ease.out);
-          pos(s.big, 0, -625, -700, lerp(-10, 6, prog(t, s.at, s.end, ease.linear)), 1, 1 - prog(t, s.tleaf, s.tleaf + .5));
+          pos(s.big, 0, -410, -900, lerp(-10, 6, prog(t, s.at, s.end, ease.linear)), 1, 1 - prog(t, s.tleaf, s.tleaf + .5));
           s.crowd.forEach((c, k) => { const col = k % 7, row = Math.floor(k / 7); const x = (col - 3) * 150, z = row * 150 - 60; const ap = prog(t, s.at + k * .02, s.at + .4 + k * .02);
-            if (c === s.D) { const st = spring(t, s.tstep, "settle"); const on = t > s.tstep; ["front", "right", "left", "back"].forEach((n) => c.faces[n].style.background = on ? "var(--moss)" : "var(--muted)"); c.faces.top.style.background = on ? "var(--green-soft)" : "var(--muted)";
-              pos(c, x * (1 - st), -35 - st * 30, lerp(z, 520, st), t * 30 * st, lerp(1, 1.5, st) * ap, (1 - prog(t, s.tleaf, s.tleaf + .2)) * ap); }
-            else pos(c, x, -35 + Math.sin(t * 2 + k) * 3, z, 0, ap, ap * (t > s.tstep ? lerp(1, .35, prog(t, s.tstep, s.tstep + .5)) : 1) * (1 - prog(t, s.tleaf, s.tleaf + .4))); });
+            if (c === s.D) { const st = spring(t, s.tstep, "settle"); const on = t > s.tstep; ["front", "right", "left", "back"].forEach((n) => c.faces[n].style.background = on ? "var(--moss)" : "var(--muted)"); c.faces.top.style.background = on ? "var(--green-soft)" : "var(--muted)"; c.leaf.style.opacity = on ? 1 : 0;
+              pos(c, x * (1 - st), -35 - st * 30, lerp(z, 330, st), lerp(0, -8, st), lerp(1, 1.9, st) * ap, (1 - prog(t, s.tleaf, s.tleaf + .2)) * ap); }
+            else pos(c, x, -35 + Math.sin(t * 2 + k) * 3, z, 0, ap, ap * (t > s.tstep ? lerp(1, .22, prog(t, s.tstep, s.tstep + .5)) : 1) * (1 - prog(t, s.tleaf, s.tleaf + .4))); });
           const push = prog(t, s.tstep, s.tleaf + .8, ease.inOut);
-          cam = { rx: lerp(-18, -8, ent) + push * 4, ry: lerp(20, 6, prog(t, s.at, s.end, ease.linear)), z: lerp(-200, 100, ent) + push * 420, y: push * 80 };
+          cam = { rx: lerp(-18, -8, ent) + push * 4, ry: lerp(20, 6, prog(t, s.at, s.end, ease.linear)), z: lerp(-200, 100, ent) + push * 300, y: push * 140 };
           const lf = spring(t, s.tleaf, "hero"); set(s.leaf3, { left: "540px", top: lerp(1180, 960, lf) + "px", opacity: clamp(lf * 3), transform: `translate(-50%, -50%) scale(${lerp(.2, 1.3, lf)})` });
         }
         set(s.W, { transform: `translate3d(0, ${cam.y}px, ${cam.z}px) rotateX(${cam.rx}deg) rotateY(${cam.ry}deg)` });
@@ -332,11 +335,13 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     set($("#flash"), { opacity: Math.max(0, flash) * .85 });
     // legendas
     const curS = [...S].reverse().find((s) => t >= s.at) || S[0];
-    const hide = curS.caps === false || ["type", "golias", "crowd", "end", "caos", "ordem", "onda", "arena"].includes(curS.kind);
+    // regra: uma camada de texto por vez. Se o segmento tem frase de tela (não relógio), a legenda sai quando ela entra.
+    const head = (curS.texts || []).some((x) => !x.clock && t >= (x.at ?? curS.at) - .35);
+    const hide = curS.caps === false || head || ["type", "golias", "crowd", "end", "caos", "ordem", "onda", "arena"].includes(curS.kind);
     $("#frame").classList.toggle("lcaps", curS.el.classList.contains("light"));
     set($("#vig"), { opacity: curS.el.classList.contains("light") ? 0 : 1 });
     const scr = curS.kind === "screen";
-    set($("#caps"), { top: scr ? "1660px" : "1400px", background: scr ? "rgba(14,14,14,.86)" : "none", borderRadius: "22px", padding: scr ? "16px 26px" : "0", left: scr ? "120px" : "80px", right: scr ? "120px" : "80px" });
+    set($("#caps"), { top: scr ? "1660px" : "1400px", background: scr && !hide ? "rgba(14,14,14,.86)" : "none", borderRadius: "22px", padding: scr && !hide ? "16px 26px" : "0", left: scr ? "120px" : "80px", right: scr ? "120px" : "80px" });
     const line = lines.find((l) => t >= l[0].start - .04 && t < l[l.length - 1].end + .12);
     const cap = $("#caps");
     if (!line || hide) { cap.innerHTML = ""; cap.dataset.k = ""; }

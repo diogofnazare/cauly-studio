@@ -113,8 +113,8 @@
       "t2": 1.85,
       "t3": 3.45,
       "shake": [
-        1.85,
-        1.95
+        2.2,
+        2.35
       ],
       "lines": [
         {
@@ -228,15 +228,15 @@
       "tleaf": 28.95,
       "lines": [
         {
-          "t": "Todo mundo achava que\n*não tinha jeito.*",
+          "t": "Todo mundo achava\nque *não tinha jeito.*",
           "at": 24.4,
           "out": 27.0,
-          "y": 230
+          "y": 190
         },
         {
           "t": "Até que o Davi\n**decidiu não aceitar.**",
           "at": 27.15,
-          "y": 230
+          "y": 190
         }
       ]
     },
@@ -246,7 +246,7 @@
       "in": "zoom",
       "src": "assets/broll/pexels/digitando-codigo.webm",
       "from": 2,
-      "dim": 0.5,
+      "dim": 0.74,
       "text": [
         {
           "t": "A Cauly nasceu de\n**não aceitar.**",
@@ -341,14 +341,14 @@
       "kind": "screen",
       "in": "cut",
       "src": "assets/broll/transcricao-plataforma.webm",
-      "from": 23.9,
+      "from": 23.0,
       "zoom": [
         {
-          "at": 44.6,
+          "at": 44.9,
           "x": 0,
-          "y": 200,
-          "s": 1.35,
-          "dur": 2.5
+          "y": -70,
+          "s": 1.14,
+          "dur": 2.4
         }
       ],
       "text": [
@@ -356,7 +356,8 @@
           "t": "Na hora de *prescrever.*",
           "at": 44.7
         }
-      ]
+      ],
+      "speed": 0.85
     },
     {
       "at": 47.65,

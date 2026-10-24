@@ -26,6 +26,17 @@ e mistura ~18 dB abaixo da voz. Nada de banco de sons de terceiros.
 
 Dados na tela: transcrição e resumo são fictícios e levam "Na Cauly · dados fictícios".
 
+## Texto na tela (pente fino de 24/10/2026)
+- **Uma camada de texto por vez.** Quando a frase de tela do segmento entra, a legenda palavra a palavra sai
+  (o template faz isso sozinho). Relógio/número não conta como frase: a legenda continua.
+- **Texto nunca encosta em objeto.** Nas cenas 3D, o objeto mais alto fica abaixo da última linha do título,
+  inclusive no quique e na aproximação de câmera. Objetos nascem do chão; não caem atravessando o texto.
+- Quebra de linha escrita no brief (`\n`) quando a quebra automática deixa palavra solta ("que").
+- Título no topo de clipe ganha degradê escuro automático; vídeo com textura (código, letreiro) pede `dim` ≥ 0,7.
+- Vídeo de tela reaproveitado: conferir o vídeo de origem quadro a quadro (`ffmpeg ... tile`) e usar só o trecho
+  sem texto embutido de outra peça. Cards e selos obrigatórios ("dados fictícios") nunca cobertos.
+- Revisar com contact sheet a cada 0,4 s nas cenas de motion, **um render por vez** (em paralelo eles se misturam).
+
 3D: nunca aplicar `opacity` < 1, `filter` ou `will-change: opacity` num grupo com `preserve-3d` (achata o 3D). Opacidade vai por face.
 
 Cores dos dois sistemas grandes (`--rival-*`): exceção aprovada pelo Diogo em 24/10/2026 só para cenas de comparação; nada de nome, logo ou texto dos concorrentes.
