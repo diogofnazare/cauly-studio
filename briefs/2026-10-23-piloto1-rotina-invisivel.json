@@ -1,0 +1,58 @@
+{
+  "_formula": "1 · Legenda sobre foto (ref. Tay na Vinci #11, #25)",
+  "_pauta": "A rotina invisível da nutri, em segunda pessoa, slide puxando slide.",
+  "size": [
+    1080,
+    1350
+  ],
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/30215680.jpg",
+      "foco": "50% 40%",
+      "titulo": "A consulta acaba às 15h.\n*O seu dia, não.*",
+      "sub": "(e ninguém vê essa parte) →"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/7821755.jpg",
+      "a": "15h10. A paciente saiu.",
+      "b": "O WhatsApp, *não.*"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/8518990.jpg",
+      "a": "Você abre o caderno pra passar a consulta a limpo.",
+      "b": "Metade está numa abreviação que nem você entende mais."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/12899142.jpg",
+      "a": "21h. O plano dela ainda está em branco.",
+      "b": "E amanhã tem mais *seis* consultas."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/23842197.jpg",
+      "a": "O café esfria do lado do notebook.",
+      "b": "Você escolheu nutrição pra cuidar de gente."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/6172482.jpg",
+      "a": "E ainda falta pensar em como encher a agenda do mês que vem.",
+      "b": "Ninguém te contou essa parte na faculdade."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/13009039.jpg",
+      "a": "Nutri boa não é a que aguenta tudo sozinha.",
+      "b": "É a que para de fazer *na mão o que não precisa.*"
+    },
+    {
+      "t": "fim",
+      "titulo": "Que horas o seu dia\nacaba *de verdade?*",
+      "cta": "Conta aqui nos comentários"
+    }
+  ]
+}

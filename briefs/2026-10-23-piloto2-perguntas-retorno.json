@@ -1,0 +1,61 @@
+{
+  "_formula": "2 · Papel editorial (ref. Tay na Vinci #5, #14, #10)",
+  "_pauta": "Atendimento: 3 perguntas para o retorno, método que faz a paciente se sentir lembrada.",
+  "size": [
+    1080,
+    1350
+  ],
+  "fundo": "papel",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/7156284.jpg",
+      "foco": "50% 35%",
+      "titulo": "3 perguntas que\nmudam *um retorno*",
+      "sub": "(pode copiar) →"
+    },
+    {
+      "t": "tese",
+      "titulo": "Retorno não é\nsó pesar e *ajustar.*",
+      "apoio": [
+        "É a consulta em que a paciente decide se continua.",
+        "E ela continua quando percebe que você lembra **dela**, não só do plano."
+      ]
+    },
+    {
+      "t": "item",
+      "num": "01)",
+      "titulo": "“Da última vez você falou de… Como ficou?”",
+      "desc": "Comece pelo que importou pra ela, nas palavras dela.",
+      "img": "assets/fotos/pexels/5185088-q.jpg",
+      "aplica": "Releia a última consulta antes de chamar. Dois minutos bastam."
+    },
+    {
+      "t": "item",
+      "num": "02)",
+      "titulo": "“O que foi mais difícil de manter?”",
+      "desc": "Pergunte pela dificuldade, não pela falha. Ninguém conta o que sente vergonha de ter errado.",
+      "img": "assets/fotos/pexels/14909542-q.jpg",
+      "aplica": "A resposta mostra o que ajustar primeiro."
+    },
+    {
+      "t": "item",
+      "num": "03)",
+      "titulo": "“Se a gente mudasse uma coisa só, qual seria?”",
+      "desc": "Uma mudança que cabe na semana vale mais que um plano perfeito.",
+      "img": "assets/fotos/pexels/5185075-q.jpg",
+      "aplica": "Feche a consulta com esse único combinado, por escrito."
+    },
+    {
+      "t": "prova",
+      "kicker": "Na prática · dados fictícios",
+      "titulo": "Na Cauly, a última consulta\njá vem *resumida.*",
+      "img": "assets/fotos/produto/resumo-clinico-habitos.png",
+      "apoio": "O Resumo clínico organiza o que a paciente contou, para você revisar antes de chamar."
+    },
+    {
+      "t": "pergunta",
+      "titulo": "E você, qual pergunta *nunca falta* no seu retorno?"
+    }
+  ]
+}

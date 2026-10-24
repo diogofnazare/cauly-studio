@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Carrossel editorial</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* CARROSSEL EDITORIAL — as quatro fórmulas do estudo de referências (Tay na Vinci / Vinci Society / Figo),
+   sempre nas fontes e cores da Cauly. 1080×1350.
+   Tipos de slide (campo "t"):
+     capa        foto + título serifado no terço inferior + subtítulo com seta           (fórmulas 1, 2, 3)
+     legenda     foto escurecida + bloco no topo à esquerda + bloco embaixo à direita     (fórmula 1)
+     tese        papel: título + texto de apoio                                          (fórmula 2)
+     item        papel: "01)" + título + descrição + imagem quadrada + frase de aplicação (fórmula 2)
+     pergunta    papel: pergunta grande no centro                                       (fórmula 2, fechamento)
+     arte        foto bem escura + título em caixa alta + texto com destaque              (fórmula 3)
+     manchete    foto + título serifado em caixa alta com tarja moss                     (fórmula 4, capa)
+     numero      número grande + frase + fonte                                          (fórmula 4)
+     caixas      título + 2–4 caixas escuras numeradas                                  (fórmula 4)
+     frase       frase serifada grande sobre fundo escuro ou papel                      (todas)
+     prova       recorte fiel da plataforma num cartão                                 (todas, à moda Figo)
+     fim         fechamento com logo e uma chamada
+   Fundo dos slides de papel: "fundo": "grao" (branco com grão) | "papel" (cinza-papel). */
+:root { --m: 84px; --papel: #ECEBE7; }
+html, body { margin: 0; }
+#frame { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #fff; }
+.s { position: absolute; inset: 0; visibility: hidden; overflow: hidden; color: var(--ink); background: #fff; }
+.s.show { visibility: visible; }
+.s.papel { background: var(--papel); }
+.s.escuro { background: var(--night); color: #fff; }
+.ph { position: absolute; inset: 0; background: #2a2a28 center/cover no-repeat; }
+.ph.miss { background: linear-gradient(160deg, #3b3a36, #1b1b1a); }
+.ph.miss::after { content: attr(data-src); position: absolute; left: 20px; bottom: 16px; font: 500 16px var(--sans); color: rgba(255,255,255,.45); }
+.veu { position: absolute; inset: 0; }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.012em; }
+.sans { font-family: var(--sans); }
+.accent { color: var(--moss); }
+.on-photo .accent, .escuro .accent { color: var(--green-soft); text-decoration: none; }
+.em { font-family: var(--serif); font-style: italic; }
+/* moldura fixa: marca no topo, @ e seta embaixo (como nas referências, bem pequenos) */
+.top { position: absolute; left: var(--m); right: var(--m); top: 56px; display: flex; justify-content: space-between; font: 600 17px var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: 52px; display: flex; justify-content: space-between; align-items: center; font: 500 18px var(--sans); letter-spacing: .04em; opacity: .85; }
+.foot .seta { font: 300 54px/1 var(--sans); letter-spacing: 0; opacity: 1; }
+.on-photo, .on-photo .top, .on-photo .foot { color: #fff; }
+.papel .foot .seta, .grao .foot .seta { color: var(--moss); }
+
+/* capa (fórmulas 1–3) */
+.t-capa .titulo { position: absolute; left: var(--m); right: var(--m); bottom: 250px; text-align: center; font-size: 100px; line-height: 1.0; color: #fff; text-wrap: balance; }
+.t-capa .sub { position: absolute; right: var(--m); bottom: 130px; max-width: 520px; text-align: right; font: 500 30px/1.3 var(--sans); color: rgba(255,255,255,.92); }
+
+/* legenda (fórmula 1) */
+.t-legenda .em, .t-capa .em { font-weight: 400; }
+.t-legenda .a { position: absolute; left: var(--m); top: 150px; max-width: 700px; font: 600 42px/1.24 var(--sans); color: #fff; letter-spacing: -.01em; }
+.t-legenda .b { position: absolute; right: var(--m); bottom: 150px; max-width: 620px; font: 600 42px/1.24 var(--sans); color: #fff; letter-spacing: -.01em; }
+
+/* papel (fórmula 2) */
+.t-tese .titulo { position: absolute; left: var(--m); right: 140px; top: 190px; font-size: 84px; line-height: 1.02; }
+.t-tese .apoio { position: absolute; left: var(--m); right: 170px; top: 520px; font: 400 36px/1.38 var(--sans); color: var(--ink-2); }
+.t-tese .apoio p { margin: 0 0 30px; }
+.t-item .num { position: absolute; left: var(--m); top: 196px; font: 500 34px var(--sans); color: var(--muted); }
+.t-item .titulo { position: absolute; left: 180px; right: var(--m); top: 176px; font-size: 72px; line-height: 1.02; }
+.t-item .desc { position: absolute; left: var(--m); width: 460px; top: 470px; font: 400 32px/1.36 var(--sans); color: var(--muted); }
+.t-item .img { position: absolute; right: var(--m); top: 450px; width: 380px; height: 380px; background: #ccc center/cover no-repeat; border-radius: 6px; }
+.t-item .aplica { position: absolute; left: var(--m); right: 180px; top: 900px; font: 600 38px/1.3 var(--sans); }
+.t-pergunta .titulo { position: absolute; left: 110px; right: 110px; top: 50%; transform: translateY(-55%); text-align: center; font-size: 92px; line-height: 1.04; text-wrap: balance; }
+
+/* arte (fórmula 3) */
+.t-arte .titulo { position: absolute; left: var(--m); right: 160px; top: 170px; font: 700 64px/1.08 var(--sans); text-transform: uppercase; letter-spacing: -.005em; color: var(--green-soft); }
+.t-arte .apoio { position: absolute; left: var(--m); right: 200px; top: 440px; font: 400 36px/1.38 var(--sans); color: #fff; }
+.t-arte .apoio b { font-weight: 700; }
+
+/* manchete (fórmula 4) */
+.t-manchete .titulo { position: absolute; left: 70px; right: 70px; bottom: 270px; text-align: center; font-size: 108px; line-height: .98; text-transform: uppercase; color: #fff; letter-spacing: -.01em; }
+.t-manchete .titulo .tarja { display: inline-block; background: var(--moss); color: #fff; padding: 2px 22px 10px; margin-top: 14px; font-style: normal; }
+.t-manchete .sub { position: absolute; left: 140px; right: 140px; bottom: 150px; text-align: center; font: 600 30px/1.3 var(--sans); color: #fff; }
+
+/* número (fórmula 4) */
+.t-numero .valor { position: absolute; left: var(--m); top: 250px; font-size: 210px; line-height: .9; letter-spacing: -.03em; }
+.t-numero .valor small { font-size: 96px; margin-left: 10px; }
+.t-numero .frase { position: absolute; left: var(--m); right: 160px; top: 560px; font: 600 46px/1.24 var(--sans); }
+.t-numero .apoio { position: absolute; left: var(--m); right: 220px; top: 820px; font: 400 32px/1.4 var(--sans); color: var(--muted); }
+.escuro .t-numero .apoio, .t-numero.escuro .apoio { color: rgba(255,255,255,.72); }
+.fonte { position: absolute; left: var(--m); right: var(--m); bottom: 110px; font: 400 21px/1.35 var(--sans); color: var(--muted); }
+.escuro .fonte, .on-photo .fonte { color: rgba(255,255,255,.6); }
+
+/* caixas (fórmula 4) */
+.t-caixas .titulo { position: absolute; left: var(--m); right: var(--m); top: 160px; font-size: 84px; line-height: 1.0; }
+.t-caixas .lista { position: absolute; left: var(--m); right: var(--m); top: 400px; display: flex; flex-direction: column; gap: 22px; }
+.t-caixas .cx { background: var(--ink); color: #fff; padding: 30px 36px; border-radius: 4px; font: 400 32px/1.36 var(--sans); }
+.t-caixas .cx b { font-weight: 700; color: var(--green-soft); }
+.escuro .t-caixas .cx, .t-caixas.escuro .cx { background: #232523; }
+
+/* frase */
+.t-frase .titulo { position: absolute; left: var(--m); right: 120px; top: 50%; transform: translateY(-50%); font-size: 96px; line-height: 1.02; text-wrap: balance; }
+.t-frase .apoio { position: absolute; left: var(--m); right: 220px; bottom: 190px; font: 400 32px/1.4 var(--sans); color: var(--muted); }
+.t-frase.escuro .apoio, .t-frase.on-photo .apoio { color: rgba(255,255,255,.82); }
+
+/* prova (à moda Figo) */
+.t-prova .titulo { position: absolute; left: var(--m); right: var(--m); top: 160px; font-size: 76px; line-height: 1.02; }
+.t-prova .card { position: absolute; left: 150px; right: 150px; top: 430px; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.08); background: #fff; }
+.t-prova .card img { display: block; width: 100%; }
+.t-prova .apoio { position: absolute; left: 150px; right: 150px; top: 1110px; font: 400 28px/1.4 var(--sans); color: var(--muted); }
+
+/* fim */
+.t-fim .titulo { position: absolute; left: var(--m); right: var(--m); top: 400px; text-align: center; font-size: 96px; line-height: 1.02; text-wrap: balance; }
+.t-fim .cta { position: absolute; left: 50%; top: 860px; transform: translateX(-50%); white-space: nowrap; font: 600 32px var(--sans); background: var(--moss); color: #fff; padding: 24px 46px; border-radius: 999px; }
+.t-fim .lg { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); font-size: 60px; }
+.t-fim.escuro .lg { color: #fff; }
+.t-fim .fonte { text-align: center; bottom: 210px; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<canvas class="grain" id="grain"></canvas>
+<script src="../../engine/runtime.js"></script>
+<script>
+const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: [
+  { t: "capa", foto: "", titulo: "Título da *capa*", sub: "subtítulo →" },
+  { t: "tese", titulo: "Tese.", apoio: ["Texto de apoio."] },
+] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { $, logo } = Cauly;
+  // ênfase pode atravessar quebra de linha: *itálico serifado* (padrão) · **moss**
+  const rich = (x) => String(x).replace(/\*\*([\s\S]+?)\*\*/g, '<span class="accent">$1</span>').replace(/\*([\s\S]+?)\*/g, '<span class="em">$1</span>').replace(/\n/g, "<br>");
+  const frame = $("#frame"), n = D.slides.length, base = "../../";
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const veu = (v) => { // escurecimento: uniforme + reforço onde há texto
+    const e = el("div", "veu");
+    e.style.background = `linear-gradient(180deg, rgba(0,0,0,${v.top}) 0%, rgba(0,0,0,${v.mid}) 45%, rgba(0,0,0,${v.bot}) 100%)`;
+    return e;
+  };
+  const exists = async (src) => { try { const r = await fetch(base + src, { method: "HEAD" }); return r.ok; } catch { return false; } };
+  const photo = async (host, src, focus) => {
+    const p = el("div", "ph"); if (focus) p.style.backgroundPosition = focus;
+    if (src && await exists(src)) p.style.backgroundImage = `url("${base}${src}")`; else { p.classList.add("miss"); p.dataset.src = src || "sem foto"; }
+    host.appendChild(p);
+  };
+  const S = [];
+  for (let i = 0; i < n; i++) {
+    const s = D.slides[i], t = s.t;
+    const isPhoto = ["capa", "legenda", "arte", "manchete"].includes(t) || (t === "frase" && s.foto);
+    const papel = ["tese", "item", "pergunta", "numero", "caixas", "frase", "prova", "fim"].includes(t) && !isPhoto;
+    const fundo = s.fundo || D.fundo;
+    const root = el("div", `s t-${t} ${isPhoto ? "on-photo" : ""} ${papel && !s.escuro ? fundo : ""} ${s.escuro ? "escuro" : ""}`);
+    if (isPhoto) {
+      await photo(root, s.foto, s.foco);
+      const V = { capa: { top: .15, mid: .2, bot: .62 }, legenda: { top: .42, mid: .3, bot: .5 }, arte: { top: .7, mid: .66, bot: .72 }, manchete: { top: .2, mid: .25, bot: .75 }, frase: { top: .55, mid: .55, bot: .6 } }[t];
+      root.appendChild(veu(s.veu || V));
+    }
+    const add = (cls, html) => { const e = el("div", cls, rich(html)); root.appendChild(e); return e; };
+    if (t === "capa") { add("titulo serif", s.titulo); if (s.sub) add("sub", s.sub); }
+    if (t === "legenda") { if (s.a) add("a", s.a); if (s.b) add("b", s.b); }
+    if (t === "tese") { add("titulo serif", s.titulo); const a = el("div", "apoio"); (s.apoio || []).forEach((p) => a.appendChild(el("p", "", rich(p)))); root.appendChild(a); }
+    if (t === "item") { add("num", s.num); add("titulo serif", s.titulo); add("desc", s.desc); const im = el("div", "img"); im.style.backgroundImage = `url("${base}${s.img}")`; root.appendChild(im); add("aplica", s.aplica); }
+    if (t === "pergunta") add("titulo serif", s.titulo);
+    if (t === "arte") { add("titulo", s.titulo); add("apoio", s.apoio); }
+    if (t === "manchete") { const h = el("div", "titulo serif", rich(s.titulo) + (s.tarja ? `<br><span class="tarja">${rich(s.tarja)}</span>` : "")); root.appendChild(h); if (s.sub) add("sub", s.sub); }
+    if (t === "numero") { root.appendChild(el("div", "valor serif", `${s.valor}${s.unidade ? `<small>${s.unidade}</small>` : ""}`)); add("frase", s.frase); if (s.apoio) add("apoio", s.apoio); }
+    if (t === "caixas") { add("titulo serif", s.titulo); const l = el("div", "lista"); (s.caixas || []).forEach((c) => l.appendChild(el("div", "cx", rich(c)))); root.appendChild(l); }
+    if (t === "frase") { add("titulo serif", s.titulo); if (s.apoio) add("apoio", s.apoio); }
+    if (t === "prova") { add("titulo serif", s.titulo); const c = el("div", "card"); c.innerHTML = `<img src="${base}${s.img}" alt="">`; root.appendChild(c); if (s.apoio) add("apoio", s.apoio); }
+    if (t === "fim") { add("titulo serif", s.titulo); if (s.cta) root.appendChild(el("div", "cta", s.cta)); const lg = el("div", "lg"); root.appendChild(lg); logo(lg, base, s.escuro ? "light" : "dark"); }
+    if (s.fonte) add("fonte", s.fonte);
+    // moldura
+    if (t !== "fim") {
+      const top = el("div", "top", `<span>${s.kicker || "Cauly"}</span><span>${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>`); root.appendChild(top);
+      root.appendChild(el("div", "foot", `<span>${D.handle}</span>${i < n - 1 ? '<span class="seta">→</span>' : ""}`));
+    }
+    frame.appendChild(root); S.push(root);
+  }
+  const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; frame.appendChild(g);
+  let cur = 0;
+  const show = (i) => { cur = i; S.forEach((r, k) => r.classList.toggle("show", k === i)); const r = S[i];
+    const photoish = r.classList.contains("on-photo") || r.classList.contains("escuro");
+    Cauly.grain(g, i, photoish ? 0.05 : (r.classList.contains("grao") ? 0.06 : 0.035)); g.style.mixBlendMode = photoish ? "screen" : "multiply"; };
+  await Cauly.stage({ width: 1080, height: 1350, slides: n, seek: () => show(cur), showSlide: show });
+})();
+</script>
+</body>
+</html>
