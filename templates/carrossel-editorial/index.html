@@ -217,6 +217,18 @@ html, body { margin: 0; }
 .t-fim .lg { font-size: 52px; margin-top: 36px; }
 .t-fim.escuro .lg, .t-fim.on-photo .lg { color: var(--paper); }
 .t-fim .fonte { text-align: center; bottom: 90px; }
+
+/* ---------- VERSÃO CLARA ("luz": "clara"): véu branco sobre a foto e todo o texto em tinta ---------- */
+.s.claro.on-photo, .s.claro.on-photo * { color: var(--ink) !important; text-shadow: none !important; }
+.s.claro .accent, .s.claro .tarja, .s.claro .cta { color: var(--paper) !important; }
+.s.claro .t-fototexto .tag, .s.claro.t-fototexto .tag { opacity: .7; }
+.s.claro.t-duas .meia .veu { background: linear-gradient(180deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.3) 35%, rgba(255,255,255,.88) 100%); }
+.s.claro.t-duas .corte { background: var(--paper); }
+.s.claro.t-fototexto .veu { background: linear-gradient(180deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.62) 30%, rgba(255,255,255,.3) 46%, rgba(255,255,255,.5) 58%, rgba(255,255,255,.88) 78%, rgba(255,255,255,.92) 100%) !important; }
+.s.claro.t-fim .veu, .s.claro.t-frase .veu { background: linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.9) 35%, rgba(255,255,255,.9) 65%, rgba(255,255,255,.75) 100%) !important; }
+.s.claro.t-capa .veu, .s.claro.t-manchete .veu { background: linear-gradient(180deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.25) 38%, rgba(255,255,255,.86) 62%, rgba(255,255,255,.94) 100%) !important; }
+.s.claro.t-legenda .veu { background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.88) 30%, rgba(255,255,255,.3) 46%, rgba(255,255,255,.3) 52%, rgba(255,255,255,.88) 64%, rgba(255,255,255,.95) 100%) !important; }
+.s.claro .foot .seta { color: var(--moss) !important; }
 </style>
 </head>
 <body>
@@ -225,7 +237,7 @@ html, body { margin: 0; }
 <script src="../../engine/runtime.js"></script>
 <script>
 // Opções do carrossel: "tema": "escuro" (slides sem foto em preto). O amarelo existe só na legenda do tipo "duas".
-const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: [
+const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slides: [
   { t: "capa", foto: "", titulo: "Título da *capa*", sub: "subtítulo →" },
   { t: "tese", titulo: "Tese.", apoio: ["Texto de apoio."] },
 ] };
@@ -236,9 +248,10 @@ const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: 
   const rich = (x) => String(x).replace(/\*\*([\s\S]+?)\*\*/g, '<span class="accent">$1</span>').replace(/\*([\s\S]+?)\*/g, '<span class="em">$1</span>').replace(/\n/g, "<br>");
   const frame = $("#frame"), n = D.slides.length, base = "../../";
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-  const veu = (v) => { // escurecimento: uniforme + reforço onde há texto
+  const C = D.luz === "clara" ? "255,255,255" : "0,0,0"; // versão clara: véu branco e texto escuro
+  const veu = (v) => { // véu: uniforme + reforço onde há texto
     const e = el("div", "veu");
-    e.style.background = `linear-gradient(180deg, rgba(0,0,0,${v.top}) 0%, rgba(0,0,0,${v.mid}) 45%, rgba(0,0,0,${v.bot}) 100%)`;
+    e.style.background = `linear-gradient(180deg, rgba(${C},${v.top}) 0%, rgba(${C},${v.mid}) 45%, rgba(${C},${v.bot}) 100%)`;
     return e;
   };
   const exists = async (src) => { try { const r = await fetch(base + src, { method: "HEAD" }); return r.ok; } catch { return false; } };
@@ -254,7 +267,8 @@ const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: 
     const papel = ["tese", "item", "passo", "revista", "cartao", "topico", "pergunta", "numero", "caixas", "frase", "prova", "fim"].includes(t) && !isPhoto;
     const fundo = s.fundo || D.fundo;
     const escuro = papel && (s.escuro ?? D.tema === "escuro");
-    const root = el("div", `s t-${t} ${isPhoto ? "on-photo" : ""} ${papel && !escuro ? fundo : ""} ${escuro ? "escuro" : ""}`);
+    const claro = isPhoto && D.luz === "clara";
+    const root = el("div", `s t-${t} ${claro ? "claro" : ""} ${isPhoto ? "on-photo" : ""} ${papel && !escuro ? fundo : ""} ${escuro ? "escuro" : ""}`);
     if (t === "duas") {
       for (const k of ["a", "b"]) { const m = el("div", "meia " + k); await photo(m, s["foto" + k.toUpperCase()], s["foco" + k.toUpperCase()]); m.appendChild(el("div", "veu")); m.appendChild(el("div", "leg", rich(s[k] || ""))); root.appendChild(m); }
       root.appendChild(el("div", "corte"));
@@ -289,11 +303,11 @@ const DEFAULTS = { size: [1080, 1350], handle: "@cauly", fundo: "grao", slides: 
     if (t === "caixas") { add("titulo serif", s.titulo); const l = el("div", "lista"); (s.caixas || []).forEach((c) => l.appendChild(el("div", "cx", rich(c)))); root.appendChild(l); }
     if (t === "frase") { add("titulo serif", s.titulo); if (s.apoio) add("apoio", s.apoio); }
     if (t === "prova") { add("titulo serif", s.titulo); const c = el("div", "card"); c.innerHTML = `<img src="${base}${s.img}" alt="">`; root.appendChild(c); if (s.apoio) add("apoio", s.apoio); }
-    if (t === "fim") { const c = el("div", "centro"); c.appendChild(el("div", "titulo serif", rich(s.titulo))); if (s.apoio) c.appendChild(el("div", "apoio", rich(s.apoio))); if (s.cta) c.appendChild(el("div", "cta", s.cta)); root.appendChild(c); const lg = el("div", "lg"); c.appendChild(lg); logo(lg, base, escuro || isPhoto ? "light" : "dark"); }
+    if (t === "fim") { const c = el("div", "centro"); c.appendChild(el("div", "titulo serif", rich(s.titulo))); if (s.apoio) c.appendChild(el("div", "apoio", rich(s.apoio))); if (s.cta) c.appendChild(el("div", "cta", s.cta)); root.appendChild(c); const lg = el("div", "lg"); c.appendChild(lg); logo(lg, base, escuro || (isPhoto && !claro) ? "light" : "dark"); }
     if (s.fonte) add("fonte", s.fonte);
     // moldura
     if (t !== "fim") {
-      const top = el("div", "top", `<span>${s.kicker || "Cauly"}</span><span>${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>`); root.appendChild(top);
+      if (s.kicker) root.appendChild(el("div", "top", `<span>${s.kicker}</span>`)); // sem marca nem contador no topo; só etiqueta quando houver (ex.: dados fictícios)
       root.appendChild(el("div", "foot", `<span>${D.handle}</span>${i < n - 1 && !(t === "capa" && s.sub) && t !== "manchete" ? '<span class="seta">→</span>' : ""}`));
     }
     frame.appendChild(root); S.push(root);

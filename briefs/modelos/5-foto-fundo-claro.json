@@ -1,0 +1,60 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/28587503.jpg",
+      "foco": "50% 35%",
+      "titulo": "3 perguntas que\nmudam *um retorno*",
+      "sub": "(pode copiar) →"
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/fotos/pexels/8518990.jpg",
+      "tag": "Retorno",
+      "titulo": "Não é só pesar\ne ajustar.",
+      "apoio": "É a consulta em que ela decide se continua. E ela continua quando percebe que **você lembra** do que ela contou."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/fotos/pexels/5185088.jpg",
+      "tag": "Pergunta 01",
+      "titulo": "“Como ficou aquilo que você me contou?”",
+      "apoio": "Comece pela vida dela, não pelo plano. Use **as palavras dela.**"
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/fotos/pexels/14909542.jpg",
+      "tag": "Pergunta 02",
+      "titulo": "“O que foi mais difícil de manter?”",
+      "apoio": "Pergunte pela dificuldade, **não pela falha.** A resposta mostra o que ajustar primeiro."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/fotos/pexels/6172482.jpg",
+      "tag": "Pergunta 03",
+      "titulo": "“Se mudasse uma coisa só, qual seria?”",
+      "apoio": "Feche a consulta com **um único combinado** que caiba na semana dela."
+    },
+    {
+      "t": "topico",
+      "kicker": "Na Cauly · dados fictícios",
+      "titulo": "A última consulta já vem *resumida.*",
+      "img": "assets/fotos/produto/resumo-clinico-habitos.png",
+      "ui": true,
+      "desc": "O resumo clínico traz perfil, histórico e hábitos que ela contou.",
+      "sub": "Releia antes de chamar.\nA IA organiza. **A decisão é sua.**"
+    },
+    {
+      "t": "frase",
+      "foto": "assets/fotos/pexels/13009039.jpg",
+      "titulo": "Qual pergunta\n*nunca falta*\nno seu retorno?"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "luz": "clara",
+  "tema": "claro"
+}
