@@ -39,3 +39,7 @@ exemplos/         peças de referência renderizadas
 Fonte da verdade de marca e produto: repositório **Cauly Video Studio** (referência; este projeto não depende dele).
 
 Leia `docs/fluxos.md` para saber qual caminho usar em cada tipo de conteúdo.
+
+
+## Projeto no Claude
+As instruções do projeto "Cauly Content Studio" estão em `projeto/INSTRUCOES-DO-PROJETO.md` e o arquivo de contexto para anexar em `projeto/CONTEXTO-CAULY.md` (regerar com `python engine/tools/contexto_projeto.py` quando os docs mudarem). Repositório: `diogofnazare/cauly-studio`.
