@@ -31,3 +31,8 @@ Primeiro uso: manifesto (`briefs/2026-10-24-manifesto-dinamico.json`). Segmentos
 Transições por segmento: `in: cut | whip | zoom | flash`; tremor de câmera em `shake: [t]`.
 B-roll: Pexels em `assets/broll/pexels/` (baixar pelo Chrome do Diogo; converter com ffmpeg para .webm).
 Voz: `engine/tools/montar_narracao.py ... --max-pause 0.16 --tempo 1.06 --master` gera a voz e o `.frases.json` com os tempos.
+Trilha: Pixabay Music, só faixas sem Content ID e não geradas por IA (baixar pelo Chrome do Diogo; analisar
+energia e andamento com librosa e escolher a que cresce junto com o roteiro). Montar e mixar com
+`engine/tools/trilha.py --music M --key VOZ --bed VOZ+SFX --dur D --seg origem@destino ... --music-db -17`:
+trechos encaixados na batida, ducking suave sob a voz (~17 dB abaixo falando, ~12 dB nas pausas), final a −14 LUFS.
+Sempre fechar com o final original da música sob a logo. Créditos em `assets/audio/trilhas/CREDITOS.md`.

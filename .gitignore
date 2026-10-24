@@ -14,3 +14,6 @@ assets/fotos/pexels/
 assets/broll/pexels/*.mp4
 assets/broll/pexels/*.webm
 assets/audio/gravacoes/*.mp4
+assets/audio/trilhas/*.mp3
+assets/audio/trilhas/candidatas/
+assets/audio/*.stem-*.wav
