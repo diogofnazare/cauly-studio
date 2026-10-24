@@ -54,15 +54,9 @@
     },
     {
       "t": "legenda",
-      "foto": "assets/fotos/mockups/retorno-resumo.png",
-      "veu": {
-        "top": 0.72,
-        "mid": 0.08,
-        "bot": 0.78
-      },
-      "kicker": "Na Cauly · dados fictícios",
-      "a": "Agora imagine **estar tudo ali.**",
-      "b": "O que ela contou e **o que ficou para olhar.** A decisão continua sua."
+      "foto": "assets/acervo/foto/pexels/sala-escura-quadro.jpg",
+      "a": "Ela não marca **o próximo retorno.**",
+      "b": "Não porque o plano era ruim. Mas porque **ela não se sentiu lembrada.**"
     },
     {
       "t": "fim",
