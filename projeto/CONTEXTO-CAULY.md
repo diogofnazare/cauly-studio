@@ -548,6 +548,14 @@ O repositório **Cauly Video Studio** (`diogofnazare/cauly-content-studio`) é a
 (`context/brand.md`), produto (`skills/cauly-platform-content/references/product-map.md`) e UI da plataforma
 (réplicas em `src/projects/*`). Consulte-o antes de demos; em conflito, ele vence. Não importe código dele.
 
+## Acervo de mídia (nunca no computador do Diogo)
+Vídeos, fotos, músicas e referências ficam no repositório privado `diogofnazare/cauly-acervo`, clonado ao lado
+deste (`../cauly-acervo`; atalho local `assets/acervo`). **Procure primeiro:** `python engine/tools/acervo.py buscar <termos>`.
+Se nada servir: pesquise (Pexels, Pixabay sem Content ID, Unsplash), baixe pelo Chrome do Diogo, traga com
+`device_stage_files`, rode `acervo.py adicionar ... --url --tags --desc`, depois `acervo.py salvar "msg"` e **apague o
+arquivo da pasta Downloads do Diogo**. Pinterest e posts de terceiros vão só para `referencia/` (inspiração, nunca na peça).
+Registre sempre o link de origem de cada arquivo.
+
 ## Regras que nunca quebram
 - Nada de hex, fonte ou logo fora de `brand/`. Logo nunca redesenhado de memória.
 - Tudo é função pura de `t` (`seek(t)`): sem transição CSS, timers, `Math.random`, `Date`.
