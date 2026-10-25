@@ -22,7 +22,7 @@
       "t": "legenda",
       "foto": "assets/acervo/foto/pexels/5615069-jpg.jpg",
       "a": "Para revisar a prescrição dela, você precisa dos **exames que ela mandou** na sexta.",
-      "b": "Estão no e-mail. Ou no WhatsApp. Você procura **nos dois.**"
+      "b": "Estão no e-mail ou no WhatsApp. Você procura **nos dois.**"
     },
     {
       "t": "legenda",
@@ -69,7 +69,7 @@
       "t": "fim",
       "foto": "assets/acervo/foto/pexels/3847603-jpg.jpg",
       "foco": "50% 45%",
-      "titulo": "Quantas abas você abriu\nneste domingo?",
+      "titulo": "Você realmente aproveita\no seu domingo?",
       "cta": "Manda para a colega que está assim agora"
     }
   ],
