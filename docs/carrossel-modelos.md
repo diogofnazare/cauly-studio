@@ -1,6 +1,6 @@
 # Carrossel editorial: os 6 modelos aprovados
 
-Template: `templates/carrossel-editorial`. Brief de referência de cada modelo em `briefs/modelos/`.
+Template: `templates/carrossel-editorial`. Variações dos modelos 1, 2 e 6 (diagramas, gráficos, notícias, 3 e 4 fotos): `docs/carrossel-variacoes.md`. Brief de referência de cada modelo em `briefs/modelos/`.
 Para criar um carrossel novo, copie o brief do modelo, troque copy e fotos, e renderize:
 
 ```
