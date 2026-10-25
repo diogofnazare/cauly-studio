@@ -3,51 +3,56 @@
   "slides": [
     {
       "t": "capa",
-      "foto": "assets/acervo/foto/pexels/23842197.jpg",
-      "foco": "50% 40%",
+      "foto": "assets/acervo/foto/pexels/8037010.jpg",
+      "foco": "55% 45%",
       "titulo": "Seu fim de semana\nacaba às 21h de domingo."
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/escrita-noite-quadro.jpg",
+      "foto": "assets/acervo/foto/pexels/37363839.jpg",
       "a": "21h. Você **só ia dar uma olhada.**",
-      "b": "Na agenda de amanhã, oito pacientes. A primeira às 8h."
+      "b": "Na agenda de amanhã, oito pacientes. A primeira às 8h.",
+      "foco": "50% 50%"
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/16168366.jpg",
+      "foto": "assets/acervo/foto/pexels/6279107.jpg",
       "a": "O WhatsApp **vibra.**",
-      "b": "\"Exagerei no almoço de hoje. Amanhã eu faço jejum?\" Você responde. É rápido, você pensa."
+      "b": "\"Exagerei no almoço de hoje. Amanhã eu faço jejum?\" Você responde. É rápido, você pensa.",
+      "foco": "90% 50%"
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/planilha-laptop-quadro.jpg",
+      "foto": "assets/acervo/foto/pexels/30149858.jpg",
       "a": "O prontuário de sexta **ainda está aberto.**",
       "b": "Você tinha prometido fechar no sábado.",
-      "foco": "50% 85%"
+      "foco": "50% 40%"
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/8518990.jpg",
+      "foto": "assets/acervo/foto/pexels/30706601.jpg",
       "a": "22h40.",
-      "b": "Você ainda procura **o que ela disse** na última consulta, entre o caderno, o PDF e o áudio do WhatsApp."
+      "b": "Você ainda procura **o que ela disse** na última consulta, entre o caderno, o PDF e o áudio do WhatsApp.",
+      "foco": "40% 50%"
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/celular-maos-quadro.jpg",
+      "foto": "assets/acervo/foto/pexels/16058830.jpg",
       "a": "Não é falta de **vontade.**",
-      "b": "Você gosta do que faz. O que cansa é o trabalho que só existe porque cada coisa está num lugar."
+      "b": "Você gosta do que faz. O que cansa é o trabalho que só existe porque cada coisa está num lugar.",
+      "foco": "60% 50%"
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/janela-sol-quadro.jpg",
+      "foto": "assets/acervo/foto/pexels/3223855.jpg",
       "a": "Não precisava **ser assim.**",
-      "b": "Prontuário, plano e conversa podiam estar juntos e prontos para segunda, sem o domingo pagar a conta."
+      "b": "Prontuário, plano e conversa podiam estar juntos e prontos para segunda, sem o domingo pagar a conta.",
+      "foco": "50% 50%"
     },
     {
       "t": "fim",
-      "foto": "assets/acervo/foto/pexels/abajur-quadro.jpg",
-      "foco": "50% 45%",
+      "foto": "assets/acervo/foto/pexels/30233118.jpg",
+      "foco": "50% 55%",
       "titulo": "Quanto do seu domingo\nfoi para o consultório?",
       "cta": "Conta nos comentários"
     }
