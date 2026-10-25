@@ -21,7 +21,7 @@ fi
 
 # 3. Acervo de mídia ao lado do estúdio
 if [ ! -d "$ACERVO/.git" ]; then
-  git clone --depth 1 https://github.com/diogofnazare/cauly-acervo "$ACERVO" \
+  GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 https://github.com/diogofnazare/cauly-acervo "$ACERVO" \
     || echo "! Não consegui clonar o acervo em $ACERVO (sem acesso ao repo?). Renders com foto vão sair sem imagem."
 fi
 

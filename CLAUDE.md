@@ -44,7 +44,7 @@ O repositório **Cauly Video Studio** (`diogofnazare/cauly-content-studio`) é a
 ## Acervo de mídia (nunca no computador do Diogo)
 Vídeos, fotos, músicas e referências ficam no repositório privado `diogofnazare/cauly-acervo`, clonado ao lado
 deste (`../cauly-acervo`; atalho local `assets/acervo`). **Procure primeiro:** `python engine/tools/acervo.py buscar <termos>`.
-Se nada servir: pesquise (Pexels, Pixabay sem Content ID, Unsplash), baixe pelo Chrome do Diogo, traga com
+Se nada servir: pesquise (Pexels, Pixabay sem Content ID, Unsplash) e siga a skill `baixar-midia`: baixe pelo navegador do Diogo, traga com
 `device_stage_files`, rode `acervo.py adicionar ... --url --tags --desc`, depois `acervo.py salvar "msg"` e **apague o
 arquivo da pasta Downloads do Diogo**. Pinterest e posts de terceiros vão só para `referencia/` (inspiração, nunca na peça).
 Registre sempre o link de origem de cada arquivo.
