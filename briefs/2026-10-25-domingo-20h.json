@@ -5,7 +5,12 @@
       "t": "capa",
       "foto": "assets/acervo/foto/pexels/3847603-jpg.jpg",
       "foco": "50% 50%",
-      "titulo": "O seu domingo\nacaba às 20h.\nDepois disso, começa a segunda."
+      "titulo": "O seu domingo\nacaba às 20h.",
+      "veu": {
+        "top": 0.1,
+        "mid": 0.55,
+        "bot": 0.92
+      }
     },
     {
       "t": "legenda",
@@ -38,23 +43,13 @@
     },
     {
       "t": "legenda",
-      "foto": "assets/fotos/mockups/domingo-agenda.png",
-      "veu": {
-        "top": 0.72,
-        "mid": 0.08,
-        "bot": 0.78
-      },
+      "foto": "assets/acervo/foto/pexels/5473879-jpg.jpg",
       "a": "Você reorganiza **a agenda.**",
       "b": "Ela vai para as 14h. A das 14h, para quarta. Cada troca, uma mensagem **esperando resposta.**"
     },
     {
       "t": "legenda",
-      "foto": "assets/fotos/mockups/domingo-pagamento.png",
-      "veu": {
-        "top": 0.72,
-        "mid": 0.08,
-        "bot": 0.78
-      },
+      "foto": "assets/acervo/foto/pexels/30149857-jpg.jpg",
       "a": "22h15. A paciente que foi para quarta já tinha **pago a consulta?**",
       "b": "Você abre o extrato do banco ao lado da **planilha.**"
     },
