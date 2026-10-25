@@ -10,7 +10,7 @@ referencias/instagram/thumbs/
 referencias/instagram/catalogo.html
 referencias/instagram/slides/
 referencias/instagram/estudo/
-assets/fotos/pexels/
+assets/fotos/pexels
 assets/broll/pexels/*.mp4
 # webm (já convertido, usado no render) entra no git
 assets/audio/gravacoes/*.mp4
