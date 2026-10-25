@@ -19,7 +19,14 @@ a cena é motion, não b-roll. B-roll entra quando a fala é uma cena do dia a d
 | `type` + `strikeAt` | Tipografia cinética; risca uma frase e entra a nova (word-swap) | Antes × depois, correção de crença | `lines: [{t, at, strikeAt, dimAt}]` |
 | `screen` | Tela real da plataforma flutuando em 3D, com cortes e zoom | Mostrar a funcionalidade de verdade | `src`, `cuts`, `zoom` |
 | `clareia` | Folha da Cauly no escuro, cercada pelas frases de dor apagadas; a luz abre a partir dela, cobre a tela e dissolve cada frase que alcança | Virada da dor para a Cauly (a Cauly traz clareza) | `tlight`, `dlight`, `words`, `lines` |
+| `cena` (`scene: hook`) | Relógio digital grande vira 19:59 → 20:00, a luz da sala apaga e o relógio encolhe para o canto | Gancho com horário | `tflip`, `tcorner`, `from`, `to` |
+| `cena` (`sala`) | Sala desenhada: família no sofá com a luz da TV; uma pessoa levanta, vai para a mesa e o notebook abre | "A família vai pro sofá, você vai pra mesa" | `tmove: [t0, t1]`, `topen` |
+| `cena` (`agenda`, `busca`, `pront`, `msg`, `domino`, `extrato`) | Objetos da noite de trabalho: agenda do dia, e-mail × WhatsApp com lupa, exames achados + prontuário com campo vazio, mensagem chegando no celular, agenda em dominó soltando mensagens "esperando resposta", extrato ao lado da planilha com a busca percorrendo | Cada frase de uma cena de dor com ferramenta espalhada | ver brief `2026-10-25-domingo-20h-reels.json` |
+| `cena` (`fecha`, `barra`, `seis`) | Notebook fechando com impacto; barra 20h–23h quase toda "procurando"; seis cards espalhados, ligados, com contador até 6 | Fecho da dor: tempo perdido e "seis lugares" | `tclose`, `tfill`/`tproc`, `tscatter`/`tcount` |
+| relógio do canto | Pílula "DOM 20:40" no canto superior direito, os minutos correm até cada horário falado e ela pulsa (com tique) | Reels que contam uma noite hora a hora | brief: `clock: [{at, h}]`, `clockOn: [t0, t1]` |
 | `end` | Frase final + logo + @caulyapp sobre vídeo escurecido, ou fundo claro com `theme: light` | Fechamento | `t`, `src`, `theme` |
+
+`end` também aceita `t2` + `at2` (segunda frase que substitui a primeira, ex.: convite depois da pergunta) e `tlogo`.
 
 **Escuro para claro (decisão do Diogo, 25/10/2026):** dor, Golias e rotina pesada ficam no escuro; a partir da
 primeira vez que a Cauly entra como solução, o vídeo vira claro e fica claro até o fim (cenas com `theme: light`, fecho

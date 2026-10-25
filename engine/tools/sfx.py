@@ -4,7 +4,8 @@
   python engine/tools/sfx.py briefs/X.json --voice assets/audio/X-voz.wav --out assets/audio/X-mix.wav
 
 Eventos lidos do brief: transição whip/zoom → whoosh; flash → whoosh curto; shake → impacto grave;
-pops da cena "caos" → pop; tmerge da cena "ordem" → subida + impacto; luz da cena "clareia" → subida + explosão. SFX ficam ~18 dB abaixo da voz.
+pops da cena "caos" → pop; tmerge da cena "ordem" → subida + impacto; luz da cena "clareia" → subida + explosão;
+"sfx" (tick, click, buzz, pop, thump, whoosh, riser) e cada horário novo de "clock" → tique. SFX ficam ~18 dB abaixo da voz.
 """
 import argparse, json, subprocess
 import numpy as np, soundfile as sf
@@ -42,6 +43,22 @@ def riser(d=0.9):
         f = 200 + 5000 * (i / n) ** 2; a = 1 - np.exp(-2 * np.pi * f / SR); y += a * (x[i] - y); out[i] = y
     return out * (t / d) ** 2 * 0.7
 
+def tick(d=0.07):
+    n = int(d * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 2600 * t) * 0.5 + rng.standard_normal(n) * 0.5) * np.exp(-t * 140)
+
+def click(d=0.09):  # interruptor de luz
+    n = int(d * SR); t = np.arange(n) / SR
+    return (rng.standard_normal(n) * np.exp(-t * 220) + np.sin(2 * np.pi * 1400 * t) * np.exp(-t * 90) * 0.6) * 0.9
+
+def buzz(d=0.62):  # celular vibrando: dois pulsos graves
+    n = int(d * SR); t = np.arange(n) / SR
+    gate = ((t < 0.22) | ((t > 0.32) & (t < 0.54))).astype(float)
+    s = np.sign(np.sin(2 * np.pi * 150 * t)) * 0.35 + np.sin(2 * np.pi * 300 * t) * 0.3
+    return s * gate * (0.6 + 0.4 * np.sin(2 * np.pi * 22 * t))
+
+SONS = {"tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser}
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("brief"); ap.add_argument("--voice", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--gain", type=float, default=0.16)
@@ -60,6 +77,9 @@ def main():
         if s.get("kind") in ("crowd", "arena") and s.get("tleaf"): put(riser(0.6), s["tleaf"] - 0.6, 0.5)
         if s.get("kind") == "clareia":  # explosão de luz: subida até o instante, estrondo grave e estouro de ruído
             put(riser(1.2), s["tlight"] - 1.2, 0.8); put(thump(1.4), s["tlight"], 1.3); put(whoosh(0.9, 200, 7000), s["tlight"] - 0.05, 1.0)
+    # eventos explícitos do brief ("sfx": [{at, type, g?, d?}]) e um tique a cada horário novo do relógio do canto
+    for k in B.get("sfx", []): put(SONS[k["type"]](k["d"]) if "d" in k else SONS[k["type"]](), k["at"], k.get("g", 1.0))
+    for c in B.get("clock", [])[1:]: put(tick(), c["at"], 0.8); put(tick(), c["at"] + 0.5, 0.5)
     track = track / max(1e-9, np.abs(track).max()) * a.gain
     v, sr = sf.read(a.voice, dtype="float64")
     if v.ndim > 1: v = v.mean(axis=1)
