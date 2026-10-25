@@ -23,8 +23,13 @@ O template antigo `templates/carrossel` não é mais usado para feed.
 3. **Mostrar o plano** (modelo + copy por slide + fotos) e esperar o ok.
 4. **Criar o brief a partir do modelo:**
    `python engine/tools/novo_carrossel.py <1|2|6> <nome>` → `briefs/AAAA-MM-DD-<nome>.json`. Trocar copy e fotos, sem mexer na estrutura.
-5. **Renderizar:** `python engine/render.py slides templates/carrossel-editorial --data briefs/X.json --outdir out/X --sheet`
-6. **Revisar** `out/X/_sheet.png` (skill `revisao-de-frames`), corrigir e entregar os PNGs em ordem.
+5. **Checar fotos repetidas:** `python engine/tools/acervo.py checar briefs/X.json`. Se acusar foto já publicada,
+   troque antes de renderizar. Foto que saiu num post publicado não volta em nenhum outro post (regra do Diego, 25/10/2026).
+   Use fotos novas também entre carrosséis do mesmo modelo, para os posts não parecerem iguais.
+6. **Renderizar:** `python engine/render.py slides templates/carrossel-editorial --data briefs/X.json --outdir out/X --sheet`
+7. **Revisar** `out/X/_sheet.png` (skill `revisao-de-frames`), corrigir e entregar os PNGs em ordem.
+8. **Depois de publicado:** `python engine/tools/acervo.py publicar briefs/X.json` e `acervo.py salvar "Publicado: X"`,
+   para as fotos ficarem marcadas no catálogo do acervo.
 
 ## Regras fixas
 - Rodapé `@caulyapp` + seta. Nada no topo, exceto etiqueta obrigatória ("Na Cauly · dados fictícios").
@@ -33,3 +38,4 @@ O template antigo `templates/carrossel` não é mais usado para feed.
 - Slide de plataforma: tipo `topico` com `"ui": true` e recorte real da Cauly; nunca inventar tela.
 - Número só com fonte na tela. Sem emoji, sem exclamação.
 - Fotos de Pexels ou do time, com a mesma família de cor dentro do carrossel.
+- Nunca repetir foto de post publicado (passo 5).

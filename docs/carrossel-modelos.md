@@ -52,4 +52,6 @@ Não recrie o layout de lista dos antigos 3 e 4.
 - Nada de etiqueta verde em caixa no topo.
 - Fim sempre na mesma linguagem visual do resto do carrossel, com foto.
 - Fotos só de fontes livres (Pexels) ou do time.
+- **Nenhuma foto de post já publicado entra em outro post**, nem do mesmo modelo nem de outro. Antes do render,
+  `python engine/tools/acervo.py checar briefs/X.json`; depois de publicar, `acervo.py publicar briefs/X.json`.
 - Abrir e conferir a contact sheet antes de entregar.
