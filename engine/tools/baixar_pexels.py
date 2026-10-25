@@ -16,9 +16,13 @@ def get(pid, w, h, name):
     url = f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w={w}&h={h}&fit=crop&dpr=1"
     dst = OUT / name
     if dst.exists():
-        return "já existe"
-    with urllib.request.urlopen(url, timeout=60) as r:
-        dst.write_bytes(r.read())
+        return "já existe" + (" (acervo)" if OUT.is_symlink() else "")
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            dst.write_bytes(r.read())
+    except Exception as e:
+        raise RuntimeError(f"{e} · se a rede bloqueia images.pexels.com (nuvem), baixe pelo Chrome e use "
+                           f"engine/tools/acervo.py adicionar ... --fonte pexels --url https://www.pexels.com/photo/{pid}/")
     return f"{dst.stat().st_size // 1024} KB"
 
 def main():
