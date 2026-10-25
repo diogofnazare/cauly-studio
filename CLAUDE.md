@@ -54,7 +54,7 @@ Registre sempre o link de origem de cada arquivo.
 - Tudo é função pura de `t` (`seek(t)`): sem transição CSS, timers, `Math.random`, `Date`.
 - Número sem fonte → `"example": true`. Copy sem emoji, sem exclamação.
 - Não diga "pronto" sem ter aberto e checado o PNG / contact sheet.
-- Músicas, fotos e b-roll só de fontes livres ou do próprio time. Nunca reaproveite marca, voz ou música de referência.
+- Músicas, fotos e b-roll só de fontes livres ou do próprio time. Exceção: cenas que exigem as mesmas pessoas em vários quadros (ex.: conversa nutri-paciente no modelo 2) podem ser geradas no ChatGPT do Diogo pela skill `gerar-imagem`. Nunca reaproveite marca, voz ou música de referência.
 
 ## Esforço sugerido (Opus)
 Roteiro/brief: baixo · montar cenas: médio · revisão e polimento: alto · "faz tudo sozinho": máximo.
