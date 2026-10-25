@@ -21,11 +21,13 @@ O template antigo `templates/carrossel` não é mais usado para feed.
 | Passo a passo ou perguntas com peso emocional | 5 · foto de fundo |
 | Tema clínico, notícia, dado com fonte | 6 · manchete com foto |
 
-3. **Mostrar o plano** (modelo + copy por slide + fotos) e esperar o ok.
+3. **Mostrar o plano** (modelo + copy por slide + fotos + **legenda e hashtags**, `docs/legendas.md`) e esperar o ok.
 4. **Criar o brief a partir do modelo:**
    `python engine/tools/novo_carrossel.py <1-6> <nome>` → `briefs/AAAA-MM-DD-<nome>.json`. Trocar copy e fotos, sem mexer na estrutura.
 5. **Renderizar:** `python engine/render.py slides templates/carrossel-editorial --data briefs/X.json --outdir out/X --sheet`
 6. **Revisar** `out/X/_sheet.png` (skill `revisao-de-frames`), corrigir e entregar os PNGs em ordem.
+7. **Legenda:** `python engine/tools/legenda.py checar briefs/X.json`, depois `exportar`; `out/X-legenda.md` vai junto dos PNGs.
+   Carrossel narrativo (modelos 1 e 2) é peça explicativa: legenda curta. Modelo 6 é média: legenda traz contexto e fonte.
 
 ## Regras fixas
 - Rodapé `@caulyapp` + seta. Nada no topo, exceto etiqueta obrigatória ("Na Cauly · dados fictícios").

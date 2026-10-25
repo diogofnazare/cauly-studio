@@ -6,7 +6,7 @@ description: Escreve gancho e roteiro de Reels e carrosséis da Cauly na voz do 
 # Roteiro (papel do roteirista)
 
 Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels-modelos.md` (R1–R5),
-`docs/ganchos.md` (o que já funcionou) e, para carrossel, `docs/carrossel-modelos.md`.
+`docs/ganchos.md` (o que já funcionou), `docs/legendas.md` (legenda e hashtags) e, para carrossel, `docs/carrossel-modelos.md`.
 
 ## Entrega (sempre neste formato)
 1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e por quê, em uma linha.
@@ -14,7 +14,9 @@ Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels
    o que aparece no primeiro frame (com movimento).
 3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem.
 4. **Fecho**: uma ação só (comentar ou mandar para uma colega).
-5. **Pendências**: todo número sem fonte e toda afirmação que o fundador precisa confirmar.
+5. **Legenda** (`docs/legendas.md`): densidade da peça, legenda do Instagram com até 5 hashtags, texto alternativo,
+   versão TikTok (Reels) e Threads (carrossel). Vai para o campo `legenda` do brief.
+6. **Pendências**: todo número sem fonte e toda afirmação que o fundador precisa confirmar.
 
 ## Como escrever para a voz do fundador
 - Primeira pessoa ("a gente", "eu"), frases de até 15 palavras, uma ideia por frase.
