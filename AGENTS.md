@@ -13,7 +13,7 @@ qualquer agente que leia este arquivo / `AGENTS.md`.
 | Família | Template | Saída | Skill |
 |---|---|---|---|
 | Post estático | `templates/post-estatico` | PNG 1080×1350 | `post-estatico` |
-| Carrossel | `templates/carrossel-editorial` (6 modelos em `briefs/modelos/`, guia em `docs/carrossel-modelos.md`) | PNGs 1080×1350 | `carrossel` |
+| Carrossel | `templates/carrossel-editorial` (modelos 1, 2 e 6 em `briefs/modelos/`, guia em `docs/carrossel-modelos.md`) | PNGs 1080×1350 | `carrossel` |
 | Post animado | `templates/post-animado` | MP4 4:5 ou 9:16 | `post-animado` |
 | Motion no app | `templates/motion-app` | MP4 9:16 | `motion-app` |
 | Vídeo narrado com b-roll | `templates/video-narrado` | MP4 9:16 + áudio | `video-narrado` |
