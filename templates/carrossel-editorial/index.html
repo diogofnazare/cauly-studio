@@ -389,6 +389,8 @@ html, body { margin: 0; }
 .t-recorte.solo .clip .ti { font-size: 58px; line-height: 1.14; letter-spacing: -.015em; }
 .t-recorte.solo .clip .ve { font-size: 21px; }
 .t-recorte.solo .clip .au { font-size: 24px; }
+.t-recorte.solo.longo .clip { top: 500px; padding: 52px 60px 56px; }
+.t-recorte.solo.longo .clip .ti { font-size: 50px; }
 .regua .lb { font-size: 34px; }
 .regua .lb small { font-size: 25px; }
 /* sem apoio, a prova desce para o centro óptico da zona B */
@@ -515,7 +517,8 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     if (t === "recorte" || t === "regua" || t === "objeto" || t === "calendario") { const h = el("div", "hd"); if (s.rotulo) h.appendChild(el("div", "rot", rich(s.rotulo))); if (s.titulo) h.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(h); }
     if (t === "recorte") { const c = el("div", "clip"); if (s.print) c.innerHTML = `<img src="${base}${s.print}" alt="">`;
       else c.innerHTML = `<div class="ve">${s.veiculo || ""}</div><div class="ti">${String(s.manchete || "").replace(/==([\s\S]+?)==/g, "<mark>$1</mark>")}</div>${s.autores ? `<div class="au">${s.autores}</div>` : ""}`;
-      if (s.clipTop) c.style.top = s.clipTop + "px"; root.appendChild(c); if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
+      if (s.clipTop) c.style.top = s.clipTop + "px"; root.appendChild(c); if (String(s.manchete || "").replace(/==/g, "").length > 90) root.classList.add("longo");
+      if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
     if (t === "regua") { const r = el("div", "regua"), [v0, v1] = s.escala || [0, 2], W = 912, X = (v) => (v - v0) / (v1 - v0) * W;
       r.appendChild(el("div", "ln")); (s.marcas || []).forEach((v) => { const k = el("div", "tk"); k.style.left = X(v) + "px"; r.appendChild(k); const l = el("div", "v", String(v).replace(".", ",")); l.style.left = X(v) + "px"; r.appendChild(l); });
       (s.faixas || []).forEach(([de, ate]) => { const f = el("div", "fx"); Object.assign(f.style, { left: X(de) + "px", width: X(ate) - X(de) + "px" }); r.appendChild(f); });
