@@ -218,6 +218,108 @@ html, body { margin: 0; }
 .t-fim.escuro .lg, .t-fim.on-photo .lg { color: var(--paper); }
 .t-fim .fonte { text-align: center; bottom: 90px; }
 
+/* ================= VARIAÇÕES (proposta 2026-10-25) =================
+   Mesma tipografia, margens, rodapé e regras de cor dos modelos 1, 2 e 6; muda só o arranjo da imagem.
+   Modelo 1: sequencia · anotacao · linha      Modelo 2: lado · quatro · mosaico
+   Modelo 6: recorte · regua · meia · objeto   Post único: "unico": true no brief (rodapé com logo, sem seta). */
+.grade { position: absolute; inset: 0; background: var(--paper); }
+.cel { position: absolute; overflow: hidden; }
+.cel .ph { filter: sepia(.2) saturate(.82) contrast(1.04); }
+.uni .cel .ph { filter: grayscale(.25) sepia(.28) saturate(.8) contrast(1.05); } /* quatro fotos de origens diferentes: um só tratamento */
+.cel .veu { background: linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.25) 40%, rgba(0,0,0,.8) 100%); }
+.cel .leg { position: absolute; left: 44px; right: 44px; bottom: 44px; text-align: center; font: 700 34px/1.32 var(--sans); text-wrap: balance; color: var(--marca-texto); }
+.cel .leg .accent { color: inherit; background: none; box-shadow: none; margin: 0; }
+.cel.rodape .leg { bottom: 124px; }
+
+/* sequencia (modelo 1): três quadros da mesma noite empilhados; legendas nas posições do modelo 1 */
+.t-sequencia .cel .ph { filter: none; }
+.t-sequencia .cel .veu { background: rgba(0,0,0,.42); }
+.t-sequencia .cel.c0 .veu { background: linear-gradient(180deg, rgba(0,0,0,.78), rgba(0,0,0,.5)); }
+.t-sequencia .cel.c2 .veu { background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.82)); }
+.t-sequencia .a { position: absolute; left: var(--m); top: 120px; width: 820px; font: 600 46px/1.28 var(--sans); color: var(--paper); letter-spacing: -.01em; }
+.t-sequencia .b { position: absolute; right: var(--m); bottom: 150px; width: 820px; text-align: right; font: 600 46px/1.28 var(--sans); color: var(--paper); letter-spacing: -.01em; }
+.t-sequencia .accent, .t-anotacao .accent, .t-linha .accent { font-weight: 700; }
+.t-anotacao .a { position: absolute; left: var(--m); top: 200px; width: 900px; font: 600 46px/1.28 var(--sans); color: var(--paper); letter-spacing: -.01em; }
+.t-anotacao .b { position: absolute; right: var(--m); bottom: 200px; width: 800px; text-align: right; font: 600 46px/1.28 var(--sans); color: var(--paper); letter-spacing: -.01em; }
+
+/* anotacao (modelo 1): círculo feito à mão em volta do detalhe da foto */
+.marca { position: absolute; inset: 0; pointer-events: none; }
+
+/* linha (modelo 1): linha do dia desenhada sobre a foto escurecida */
+.t-linha .a { position: absolute; left: var(--m); top: 200px; width: 820px; font: 600 46px/1.28 var(--sans); color: var(--paper); letter-spacing: -.01em; }
+.t-linha .b { position: absolute; right: var(--m); bottom: 200px; width: 820px; text-align: right; font: 600 46px/1.28 var(--sans); color: var(--paper); letter-spacing: -.01em; }
+.dia { position: absolute; left: var(--m); right: var(--m); top: 420px; height: 260px; color: var(--paper); font-family: var(--sans); }
+.dia .eixo { position: absolute; left: 0; right: 0; top: 150px; height: 2px; background: rgba(255,255,255,.55); }
+.dia .h { position: absolute; top: 166px; transform: translateX(-50%); font: 500 22px var(--sans); color: rgba(255,255,255,.66); }
+.dia .tk { position: absolute; top: 142px; width: 2px; height: 18px; background: rgba(255,255,255,.55); }
+.dia .bl { position: absolute; top: 96px; height: 46px; border-radius: 3px; }
+.dia .rt { position: absolute; top: 52px; font: 600 27px/1.1 var(--sans); white-space: nowrap; }
+.dia .rt.alto { top: 4px; }
+.dia .rt::before { content: ""; position: absolute; left: 0; top: 34px; width: 2px; height: 0; }
+
+/* recorte (modelo 6): print de notícia/artigo colado no papel */
+.t-recorte .hd, .t-regua .hd, .t-objeto .hd, .t-calendario .hd { position: absolute; left: var(--m); right: 140px; top: 150px; display: flex; flex-direction: column; gap: 24px; }
+.t-recorte .rot, .t-regua .rot, .t-objeto .rot, .t-meia .rot, .t-calendario .rot { font: 600 22px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.escuro .rot { color: rgba(255,255,255,.6) !important; }
+.t-recorte .tt, .t-regua .tt, .t-objeto .tt, .t-calendario .tt { font-family: var(--serif); font-size: 74px; line-height: 1.03; letter-spacing: -.012em; text-wrap: balance; }
+.clip { position: absolute; left: 120px; right: 120px; top: 470px; background: var(--paper); padding: 46px 52px 50px; transform: rotate(-1.4deg); box-shadow: 0 2px 3px rgba(0,0,0,.08), 0 28px 60px rgba(0,0,0,.16); font-family: var(--sans); color: var(--ink); }
+.clip::before { content: ""; position: absolute; left: 50%; top: -18px; width: 150px; height: 40px; margin-left: -75px; background: rgba(221,227,215,.85); transform: rotate(2deg); } /* fita */
+.clip .ve { font: 600 19px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-bottom: 20px; border-bottom: 1.5px solid var(--border); }
+.clip .ti { margin-top: 26px; font: 700 37px/1.22 var(--sans); letter-spacing: -.01em; }
+.clip .ti mark { background: linear-gradient(180deg, transparent 52%, var(--green-soft) 52%); color: inherit; padding: 0 2px; }
+.clip .au { margin-top: 22px; font: 500 22px/1.4 var(--sans); color: var(--muted); }
+.clip img { display: block; width: 100%; }
+.t-recorte .ap, .t-objeto .ap, .t-calendario .ap { position: absolute; left: var(--m); right: 150px; bottom: 210px; font: 500 38px/1.38 var(--sans); text-wrap: pretty; }
+.t-recorte .accent, .t-objeto .accent, .t-calendario .accent, .t-meia .accent, .t-regua .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); margin: 0 .1em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+.t-meia .accent, .t-objeto .accent, .t-calendario .accent, .t-recorte .accent, .t-regua .accent, .t-sequencia .accent, .t-anotacao .accent, .t-linha .accent { white-space: nowrap; }
+/* regua (modelo 6): diagrama de faixa numa régua, sempre com fonte */
+.regua { position: absolute; left: var(--m); right: var(--m); top: 560px; height: 300px; font-family: var(--sans); }
+.regua .ln { position: absolute; left: 0; right: 0; top: 170px; height: 2px; background: rgba(255,255,255,.5); }
+.regua .tk { position: absolute; top: 160px; width: 2px; height: 22px; background: rgba(255,255,255,.5); }
+.regua .v { position: absolute; top: 200px; transform: translateX(-50%); font: 500 24px var(--sans); color: rgba(255,255,255,.66); }
+.regua .fx { position: absolute; top: 150px; height: 42px; background: var(--moss); border-radius: 3px; }
+.regua .pt { position: absolute; top: 140px; width: 4px; height: 62px; margin-left: -2px; background: var(--paper); }
+.regua .lb { position: absolute; font: 600 28px/1.25 var(--sans); color: var(--paper); }
+.regua .lb small { display: block; font: 500 22px/1.3 var(--sans); color: rgba(255,255,255,.66); margin-top: 6px; }
+.t-regua .ap { position: absolute; left: var(--m); right: 170px; top: 930px; font: 500 36px/1.4 var(--sans); color: rgba(255,255,255,.86); text-wrap: pretty; }
+
+/* meia (modelo 6): foto encostada no topo, número no branco */
+.t-meia .foto { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: var(--night) center/cover no-repeat; }
+.t-meia .txt { position: absolute; left: var(--m); right: 150px; top: 720px; display: flex; flex-direction: column; gap: 22px; }
+.t-meia .valor { font-family: var(--serif); font-size: 136px; line-height: .92; letter-spacing: -.03em; }
+.t-meia .valor small { font-size: 54px; margin-left: 12px; letter-spacing: 0; }
+.t-meia .frase { font: 600 42px/1.26 var(--sans); text-wrap: pretty; }
+
+/* objeto (modelo 6 e post único): objeto em 3D feito em código, sem texto encostando */
+.obj3d { position: absolute; left: 0; right: 0; top: 0; height: 100%; perspective: 1900px; pointer-events: none; }
+.cal { position: absolute; left: 50%; top: 655px; width: 470px; height: 380px; margin: -190px 0 0 -235px; transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(-28deg) rotateZ(1deg); }
+.cal .f { position: absolute; backface-visibility: hidden; }
+.cal .fr { inset: 0; background: linear-gradient(160deg, var(--paper) 0%, var(--surface) 100%); transform: translateZ(60px); border-radius: 4px; overflow: hidden; }
+.cal .fr .mes { height: 92px; background: var(--ink); color: var(--paper); font: 700 30px/92px var(--sans); letter-spacing: .3em; text-align: center; }
+.cal .fr .d { font-family: var(--serif); font-size: 230px; line-height: 1; text-align: center; margin-top: 10px; color: var(--ink); }
+.cal .fr .sh { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(0,0,0,.05) 100%); }
+.cal .tp { left: 0; top: 0; width: 470px; height: 120px; transform-origin: top; transform: translateZ(60px) rotateX(90deg); background: repeating-linear-gradient(0deg, var(--surface) 0 3px, var(--paper) 3px 6px); }
+.cal .sd { right: 0; top: 0; width: 120px; height: 380px; transform-origin: right; transform: translateZ(60px) rotateY(90deg); background: repeating-linear-gradient(90deg, var(--border) 0 3px, var(--surface) 3px 6px); }
+.cal .sd::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,.2)); }
+.cal .an { position: absolute; top: -26px; width: 22px; height: 64px; border-radius: 11px; background: linear-gradient(90deg, var(--ink-2), var(--muted) 45%, var(--night)); transform: translateZ(60px); }
+.sombra { position: absolute; left: 50%; top: 860px; width: 640px; height: 90px; margin-left: -300px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 70%); }
+.pilha { position: absolute; left: 50%; top: 700px; width: 660px; height: 470px; margin: -235px 0 0 -330px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-24deg); }
+.pilha .fl { position: absolute; inset: 0; background: var(--paper-note); box-shadow: 0 1px 0 var(--border); border-radius: 2px; }
+.pilha .fl.topo { background-color: var(--paper-note); background-image: repeating-linear-gradient(180deg, transparent 0 34px, var(--border) 34px 36px); background-position: 0 40px; }
+.pilha .fl.topo .hand { position: absolute; font-family: var(--hand); color: var(--pen); font-size: 58px; white-space: nowrap; }
+
+/* calendario (post único): mês em grade, um dia marcado à mão */
+.cal2 { position: absolute; left: var(--m); right: var(--m); top: 400px; font-family: var(--sans); }
+.cal2 .mm { font: 600 24px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 26px; }
+.cal2 .g { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1.5px solid var(--border); }
+.cal2 .g div { height: 80px; border-bottom: 1.5px solid var(--border); font: 500 28px var(--sans); padding: 14px 0 0 12px; color: var(--ink); position: relative; }
+.cal2 .g div.ws { height: 46px; font: 600 20px var(--sans); color: var(--muted); letter-spacing: .1em; border-bottom: 0; }
+.cal2 .g div.fora { color: transparent; }
+
+/* post único: rodapé com logo e @, sem seta */
+.foot .lgf { font-size: 34px; }
+
 /* ---------- VERSÃO CLARA ("luz": "clara"): véu branco UNIFORME (mesmo tom na foto inteira) e todo o texto em tinta ---------- */
 :root { --veu-claro: rgba(255,255,255,.72); }
 .s.claro .ph { filter: brightness(1.45) saturate(.75); } /* clareia a foto antes do véu: o tom final fica branco, não cinza */
@@ -258,11 +360,26 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     if (src && await exists(src)) p.style.backgroundImage = `url("${base}${src}")`; else { p.classList.add("miss"); p.dataset.src = src || "sem foto"; }
     host.appendChild(p);
   };
+  // grades de fotos [x, y, largura, altura] com 6 px de corte branco entre elas
+  const GRADES = { sequencia: [[0, 0, 1080, 446], [0, 452, 1080, 446], [0, 904, 1080, 446]],
+    lado: [[0, 0, 537, 1350], [543, 0, 537, 1350]],
+    quatro: [[0, 0, 537, 672], [543, 0, 537, 672], [0, 678, 537, 672], [543, 678, 537, 672]],
+    mosaico: [[0, 0, 1080, 800], [0, 806, 537, 544], [543, 806, 537, 544]] };
+  // círculo "à mão": volta e meia que não fecha certinho; {x, y, rx, ry, giro}
+  const circulo = (m) => { const e = el("div", "marca"), pts = [];
+    for (let k = 0; k <= 64; k++) { const a = -0.5 + k / 64 * (Math.PI * 2 + 0.55), w = 1 + 0.035 * Math.sin(a * 3 + 1) + k / 64 * 0.07; pts.push([m.x + Math.cos(a) * m.rx * w, m.y + Math.sin(a) * m.ry * w]); }
+    e.innerHTML = `<svg width="1080" height="1350"><path d="M${pts.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join(" L")}" transform="rotate(${m.giro || -8} ${m.x} ${m.y})" fill="none" stroke="${m.cor === "moss" ? "var(--moss)" : "var(--paper)"}" stroke-width="${m.traco || 6}" stroke-linecap="round" stroke-linejoin="round"/></svg>`; return e; };
+  const calendario3d = (s) => { const top = s.objTop || 655;
+    return `<div class="sombra" style="top:${top + 205}px"></div><div class="cal" style="top:${top}px"><div class="f tp"></div><div class="f sd"></div><div class="f fr"><div class="mes">${s.mesLabel || "JANEIRO"}</div><div class="d">${s.dia || ""}</div><div class="sh"></div></div>
+      <div class="an" style="left:120px"></div><div class="an" style="right:120px"></div></div>`; };
+  const pilha = (s) => { const top = s.objTop || 700, n = s.folhas || 14; let h = `<div class="sombra" style="top:${top + 120}px;width:760px;margin-left:-380px"></div><div class="pilha" style="top:${top}px">`;
+    for (let k = 0; k < n; k++) h += `<div class="fl" style="transform:translateZ(${k * 5}px) rotateZ(${((k * 7) % 5 - 2) * 0.9}deg) translate(${((k * 5) % 7 - 3) * 3}px, ${((k * 3) % 5 - 2) * 3}px)"></div>`;
+    h += `<div class="fl topo" style="transform:translateZ(${n * 5}px) rotateZ(-1.5deg)">${(s.mao || []).map(([txt, x, y, r]) => `<span class="hand" style="left:${x}px;top:${y}px;transform:rotate(${r || 0}deg)">${txt}</span>`).join("")}</div></div>`; return h; };
   const S = [];
   for (let i = 0; i < n; i++) {
     const s = D.slides[i], t = s.t;
-    const isPhoto = ["capa", "legenda", "arte", "manchete", "duas", "fototexto"].includes(t) || ((t === "frase" || t === "fim") && s.foto);
-    const papel = ["tese", "item", "passo", "revista", "cartao", "topico", "pergunta", "numero", "caixas", "frase", "prova", "fim"].includes(t) && !isPhoto;
+    const isPhoto = ["capa", "legenda", "arte", "manchete", "duas", "fototexto", "sequencia", "anotacao", "linha", "lado", "quatro", "mosaico"].includes(t) || ((t === "frase" || t === "fim") && s.foto);
+    const papel = ["tese", "item", "passo", "revista", "cartao", "topico", "pergunta", "numero", "caixas", "frase", "prova", "fim", "recorte", "regua", "meia", "objeto", "calendario"].includes(t) && !isPhoto;
     const fundo = s.fundo || D.fundo;
     const escuro = papel && (s.escuro ?? D.tema === "escuro");
     const claro = isPhoto && D.luz === "clara";
@@ -270,9 +387,15 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     if (t === "duas") {
       for (const k of ["a", "b"]) { const m = el("div", "meia " + k); await photo(m, s["foto" + k.toUpperCase()], s["foco" + k.toUpperCase()]); m.appendChild(el("div", "veu")); m.appendChild(el("div", "leg", rich(s[k] || ""))); root.appendChild(m); }
       root.appendChild(el("div", "corte"));
+    } else if (GRADES[t]) { // várias fotos: cada célula com a própria legenda (amarela nos modelos de pares)
+      const g = el("div", "grade"); root.appendChild(g); if (s.unificar) root.classList.add("uni");
+      const cels = GRADES[t], fotos = s.fotos || [];
+      for (let k = 0; k < cels.length; k++) { const [x, y, w, h] = cels[k], f = fotos[k] || {};
+        const c = el("div", `cel c${k}` + (y + h >= 1350 ? " rodape" : "")); Object.assign(c.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+        await photo(c, f.foto, f.foco); c.appendChild(el("div", "veu")); if (f.leg) c.appendChild(el("div", "leg", rich(f.leg))); g.appendChild(c); }
     } else if (isPhoto) {
       await photo(root, s.foto, s.foco);
-      const V = { capa: { top: .15, mid: .2, bot: .62 }, legenda: { top: .72, mid: .52, bot: .78 }, fototexto: { top: .78, mid: .34, bot: .84 }, arte: { top: .7, mid: .66, bot: .72 }, manchete: { top: .2, mid: .25, bot: .75 }, frase: { top: .55, mid: .55, bot: .6 }, fim: { top: .5, mid: .5, bot: .5 } }[t];
+      const V = { capa: { top: .15, mid: .2, bot: .62 }, legenda: { top: .72, mid: .52, bot: .78 }, fototexto: { top: .78, mid: .34, bot: .84 }, arte: { top: .7, mid: .66, bot: .72 }, manchete: { top: .2, mid: .25, bot: .75 }, frase: { top: .55, mid: .55, bot: .6 }, fim: { top: .5, mid: .5, bot: .5 }, anotacao: { top: .72, mid: .3, bot: .78 }, linha: { top: .74, mid: .7, bot: .8 } }[t];
       root.appendChild(veu(s.veu || V));
     }
     const add = (cls, html) => { const e = el("div", cls, rich(html)); root.appendChild(e); return e; };
@@ -302,11 +425,37 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     if (t === "frase") { add("titulo serif", s.titulo); if (s.apoio) add("apoio", s.apoio); }
     if (t === "prova") { add("titulo serif", s.titulo); const c = el("div", "card"); c.innerHTML = `<img src="${base}${s.img}" alt="">`; root.appendChild(c); if (s.apoio) add("apoio", s.apoio); }
     if (t === "fim") { const c = el("div", "centro"); c.appendChild(el("div", "titulo serif", rich(s.titulo))); if (s.apoio) c.appendChild(el("div", "apoio", rich(s.apoio))); if (s.cta) c.appendChild(el("div", "cta", s.cta)); root.appendChild(c); const lg = el("div", "lg"); c.appendChild(lg); logo(lg, base, escuro || (isPhoto && !claro) ? "light" : "dark"); }
+    if (t === "sequencia" || t === "anotacao" || t === "linha") { if (s.a) add("a", s.a); if (s.b) add("b", s.b); }
+    if (t === "anotacao" && s.marca) root.appendChild(circulo(s.marca));
+    if (t === "linha") { const d = el("div", "dia"), [h0, h1] = s.horas || [8, 23], W = 912, X = (h) => (h - h0) / (h1 - h0) * W;
+      d.appendChild(el("div", "eixo")); for (let h = h0; h <= h1; h++) { const k = el("div", "tk"); k.style.left = X(h) + "px"; d.appendChild(k); if ((h - h0) % 3 === 0) { const l = el("div", "h", h + "h"); l.style.left = X(h) + "px"; d.appendChild(l); } }
+      (s.blocos || []).forEach(([de, ate, nome, tom], k) => { const b = el("div", "bl"); Object.assign(b.style, { left: X(de) + 2 + "px", width: X(ate) - X(de) - 4 + "px", background: tom === "moss" ? "var(--moss)" : `rgba(255,255,255,${tom || .9})` }); d.appendChild(b);
+        const r = el("div", "rt" + (k % 2 ? " alto" : ""), rich(nome)); r.style.left = X(de) + 2 + "px"; d.appendChild(r); }); root.appendChild(d); }
+    if (t === "recorte" || t === "regua" || t === "objeto" || t === "calendario") { const h = el("div", "hd"); if (s.rotulo) h.appendChild(el("div", "rot", rich(s.rotulo))); if (s.titulo) h.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(h); }
+    if (t === "recorte") { const c = el("div", "clip"); if (s.print) c.innerHTML = `<img src="${base}${s.print}" alt="">`;
+      else c.innerHTML = `<div class="ve">${s.veiculo || ""}</div><div class="ti">${String(s.manchete || "").replace(/==([\s\S]+?)==/g, "<mark>$1</mark>")}</div>${s.autores ? `<div class="au">${s.autores}</div>` : ""}`;
+      if (s.clipTop) c.style.top = s.clipTop + "px"; root.appendChild(c); if (s.apoio) add("ap", s.apoio); }
+    if (t === "regua") { const r = el("div", "regua"), [v0, v1] = s.escala || [0, 2], W = 912, X = (v) => (v - v0) / (v1 - v0) * W;
+      r.appendChild(el("div", "ln")); (s.marcas || []).forEach((v) => { const k = el("div", "tk"); k.style.left = X(v) + "px"; r.appendChild(k); const l = el("div", "v", String(v).replace(".", ",")); l.style.left = X(v) + "px"; r.appendChild(l); });
+      (s.faixas || []).forEach(([de, ate]) => { const f = el("div", "fx"); Object.assign(f.style, { left: X(de) + "px", width: X(ate) - X(de) + "px" }); r.appendChild(f); });
+      (s.pontos || []).forEach((v) => { const p = el("div", "pt"); p.style.left = X(v) + "px"; r.appendChild(p); });
+      (s.rotulos || []).forEach(([v, txt, onde, alinha]) => { const l = el("div", "lb", rich(txt)); l.style[onde === "baixo" ? "top" : "bottom"] = onde === "baixo" ? "250px" : "160px"; if (alinha === "dir") { l.style.right = W - X(v) + "px"; l.style.textAlign = "right"; } else l.style.left = X(v) + "px"; r.appendChild(l); });
+      root.appendChild(r); if (s.apoio) add("ap", s.apoio); }
+    if (t === "meia") { const f = el("div", "foto"); if (s.foto) f.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) f.style.backgroundPosition = s.foco; root.appendChild(f);
+      const x = el("div", "txt"); if (s.rotulo) x.appendChild(el("div", "rot", rich(s.rotulo))); x.appendChild(el("div", "valor", `${s.valor}${s.unidade ? `<small>${s.unidade}</small>` : ""}`)); x.appendChild(el("div", "frase", rich(s.frase))); root.appendChild(x); }
+    if (t === "objeto") { const o = el("div", "obj3d"); o.innerHTML = s.objeto === "pilha" ? pilha(s) : calendario3d(s); root.appendChild(o); if (s.apoio) add("ap", s.apoio); }
+    if (t === "calendario") { const c = el("div", "cal2"); const [ano, mes] = s.mes; const nomes = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+      const ini = new Date(Date.UTC(ano, mes - 1, 1)).getUTCDay(), dias = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+      let g = ["D","S","T","Q","Q","S","S"].map((w) => `<div class="ws">${w}</div>`).join(""); for (let k = 0; k < ini; k++) g += '<div class="fora">.</div>';
+      for (let d = 1; d <= dias; d++) g += `<div data-d="${d}">${d}</div>`; c.innerHTML = `<div class="mm">${nomes[mes - 1]} de ${ano}</div><div class="g">${g}</div>`; if (s.gradeTop) c.style.top = s.gradeTop + "px"; root.appendChild(c);
+      (s.marcar ? [].concat(s.marcar) : []).forEach((d) => { const cel = c.querySelector(`[data-d="${d}"]`); if (cel) cel.innerHTML += `<svg style="position:absolute;left:-14px;top:-6px" width="128" height="104" viewBox="0 0 128 104"><path d="M30 18 C62 2 112 10 114 46 C116 82 64 96 34 88 C6 80 4 44 22 26 C30 18 44 12 58 12" fill="none" stroke="var(--moss)" stroke-width="5" stroke-linecap="round"/></svg>`; });
+      if (s.apoio) add("ap", s.apoio); }
     if (s.fonte) add("fonte", s.fonte);
     // moldura
     if (t !== "fim") {
       if (s.kicker) root.appendChild(el("div", "top", `<span>${s.kicker}</span>`)); // sem marca nem contador no topo; só etiqueta quando houver (ex.: dados fictícios)
-      root.appendChild(el("div", "foot", `<span>${D.handle}</span>${i < n - 1 && !(t === "capa" && s.sub) && t !== "manchete" ? '<span class="seta">→</span>' : ""}`));
+      if (D.unico) { const f = el("div", "foot"); const lg = el("span", "lgf"); logo(lg, base, escuro || (isPhoto && !claro) ? "light" : "dark"); f.appendChild(lg); f.appendChild(el("span", "", D.handle)); root.appendChild(f); }
+      else root.appendChild(el("div", "foot", `<span>${D.handle}</span>${i < n - 1 && !(t === "capa" && s.sub) && t !== "manchete" ? '<span class="seta">→</span>' : ""}`));
     }
     frame.appendChild(root); S.push(root);
   }
