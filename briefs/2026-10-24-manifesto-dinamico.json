@@ -4,7 +4,7 @@
     1920
   ],
   "fps": 30,
-  "duration": 62.3,
+  "duration": 63.3,
   "vo": [
     {
       "at": 0.104,
@@ -63,27 +63,27 @@
     },
     {
       "at": 37.949,
-      "end": 41.467,
+      "end": 42.467,
       "text": "O nosso jeito: a Cauly escuta a consulta com você e transcreve tudo."
     },
     {
-      "at": 41.739,
-      "end": 45.81,
+      "at": 42.739,
+      "end": 46.81,
       "text": "Quando a paciente sai, o prontuário já está pronto, com contexto clínico organizado."
     },
     {
-      "at": 46.102,
-      "end": 52.048,
+      "at": 47.102,
+      "end": 53.048,
       "text": "Na hora de prescrever, você não depende da memória. Está tudo ali. E a decisão continua sua."
     },
     {
-      "at": 52.515,
-      "end": 56.295,
+      "at": 53.515,
+      "end": 57.295,
       "text": "Essa é a briga que a gente escolheu: nenhuma nutri fechando prontuário às dez da noite."
     },
     {
-      "at": 56.664,
-      "end": 58.919,
+      "at": 57.664,
+      "end": 59.919,
       "text": "Se essa briga também é sua, vem com a gente."
     }
   ],
@@ -289,18 +289,34 @@
     },
     {
       "at": 37.87,
+      "kind": "type",
+      "theme": "light",
+      "in": "zoom",
+      "lines": [
+        {
+          "t": "O nosso\n**jeito.**",
+          "at": 37.95,
+          "y": 640,
+          "style": "slam",
+          "align": "center",
+          "size": "huge"
+        }
+      ]
+    },
+    {
+      "at": 39.65,
       "kind": "onda",
       "in": "zoom",
       "lines": [
         {
           "t": "A Cauly escuta.",
-          "at": 37.974,
-          "out": 39.57,
+          "at": 39.8,
+          "out": 41.45,
           "y": 150
         },
         {
           "t": "E transcreve tudo.",
-          "at": 39.673,
+          "at": 41.55,
           "y": 150
         }
       ],
@@ -308,54 +324,54 @@
         {
           "who": "Paciente",
           "t": "Almoço às 12h e fico sem lanche no trabalho.",
-          "at": 38.643
+          "at": 40.3
         },
         {
           "who": "Paciente",
           "t": "À tarde bate uma fome forte.",
-          "at": 40.188
+          "at": 41.7
         }
       ],
       "theme": "light"
     },
     {
-      "at": 41.681,
+      "at": 42.681,
       "kind": "ordem",
       "in": "whip",
-      "tmerge": 43.227,
+      "tmerge": 44.227,
       "shake": [
-        43.227
+        44.227
       ],
       "lines": [
         {
           "t": "Cinco lugares.\nUm só.",
-          "at": 41.785,
-          "out": 43.123,
+          "at": 42.785,
+          "out": 44.123,
           "y": 150
         },
         {
           "t": "Prontuário pronto.",
-          "at": 43.33,
-          "out": 44.36,
+          "at": 44.33,
+          "out": 45.36,
           "y": 150
         },
         {
           "t": "Contexto\n**clínico organizado.**",
-          "at": 44.462,
+          "at": 45.462,
           "y": 130
         }
       ],
       "theme": "light"
     },
     {
-      "at": 46.059,
+      "at": 47.059,
       "kind": "screen",
       "in": "cut",
       "src": "assets/broll/transcricao-plataforma.webm",
       "from": 23.0,
       "zoom": [
         {
-          "at": 46.368,
+          "at": 47.368,
           "x": 0,
           "y": -70,
           "s": 1.14,
@@ -365,32 +381,32 @@
       "text": [
         {
           "t": "Na hora de prescrever.",
-          "at": 46.162
+          "at": 47.162
         }
       ],
       "speed": 0.85,
       "theme": "light"
     },
     {
-      "at": 49.2,
+      "at": 50.2,
       "kind": "type",
       "theme": "light",
       "in": "zoom",
       "lines": [
         {
           "t": "Está tudo ali.",
-          "at": 49.252,
+          "at": 50.252,
           "y": 560
         },
         {
           "t": "A decisão\n**continua sua.**",
-          "at": 50.127,
+          "at": 51.127,
           "y": 900
         }
       ]
     },
     {
-      "at": 52.445,
+      "at": 53.445,
       "kind": "clip",
       "in": "flash",
       "src": "assets/broll/pexels/luminaria.webm",
@@ -399,12 +415,12 @@
       "text": [
         {
           "t": "Nenhuma nutri\nàs 22h.",
-          "at": 54.299
+          "at": 55.299
         }
       ]
     },
     {
-      "at": 56.617,
+      "at": 57.617,
       "kind": "end",
       "in": "zoom",
       "t": "Se essa briga\ntambém é sua,\nvem com a gente.",
