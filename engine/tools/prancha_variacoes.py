@@ -26,13 +26,12 @@ B = {
  ]),
  "modelo-6": ("Modelo 6 · Manchete com foto", "Um slide, uma prova. Título até 8 palavras, no máximo 3 camadas de leitura, fonte sempre na tela.", [
    ("base-6-manchete-foto/slide-04.png", "Base", "Número", "Um número, uma frase, a fonte."),
-   ("6-variacoes/slide-01.png", "6.2 · recorte", "Recorte", "Título e print. Sem apoio: o print fala sozinho."),
-   ("6-variacoes/slide-02.png", "6.3 · regua", "Régua", "Título e régua com 2 marcos. Sem apoio."),
-   ("6-variacoes/slide-03.png", "6.4 · meia", "Meia página", "Foto, número e frase de até 12 palavras."),
-   ("6-variacoes/slide-04.png", "6.5 · objeto", "Objeto 3D", "Título e objeto. Para datas e documentos."),
-   ("6-variacoes/slide-05.png", "6.6 · barras", "Gráfico de barras", "3 a 4 valores da mesma fonte, unidade no título."),
-   ("6-variacoes/slide-06.png", "6.7 · fluxo", "Linha do tempo", "3 etapas de até 8 palavras."),
-   ("6-variacoes/slide-07.png", "6.8 · noticia", "Notícia com foto", "Foto, print e uma frase. Sem título."),
+   ("6-variacoes/slide-01.png", "6.2 · recorte", "Recorte", "Título e print. O print fala sozinho."),
+   ("6-variacoes/slide-02.png", "6.3 · regua", "Régua", "Título e régua com 2 marcos."),
+   ("6-variacoes/slide-04.png", "6.4 · barras", "Gráfico", "Até 4 colunas, uma em destaque, valor em serifa."),
+   ("6-variacoes/slide-05.png", "6.5 · fluxo", "Linha do tempo", "3 etapas de até 5 palavras."),
+   ("6-variacoes/slide-06.png", "6.6 · noticia", "Notícia com foto", "Foto, print e uma frase curta."),
+   ("6-variacoes/slide-03.png", "6.7 · objeto", "Objeto 3D", "Título e objeto. Para datas e documentos."),
  ]),
 }
 css = """<meta charset="utf-8"><link rel="stylesheet" href="../../../brand/tokens.css"><style>

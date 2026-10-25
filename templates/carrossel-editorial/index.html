@@ -221,7 +221,7 @@ html, body { margin: 0; }
 /* ================= VARIAÇÕES (proposta 2026-10-25) =================
    Mesma tipografia, margens, rodapé e regras de cor dos modelos 1, 2 e 6; muda só o arranjo da imagem.
    Modelo 1: sequencia · anotacao · linha      Modelo 2: lado · quatro · mosaico
-   Modelo 6: recorte · regua · meia · objeto   Post único: "unico": true no brief (rodapé com logo, sem seta). */
+   Modelo 6: recorte · regua · barras · fluxo · noticia · objeto   Post único: "unico": true no brief (rodapé com logo, sem seta). */
 .grade { position: absolute; inset: 0; background: var(--paper); }
 .cel { position: absolute; overflow: hidden; }
 .cel .ph { filter: sepia(.2) saturate(.82) contrast(1.04); }
@@ -259,7 +259,7 @@ html, body { margin: 0; }
 
 /* recorte (modelo 6): print de notícia/artigo colado no papel */
 .t-recorte .hd, .t-regua .hd, .t-objeto .hd, .t-calendario .hd { position: absolute; left: var(--m); right: 140px; top: 150px; display: flex; flex-direction: column; gap: 24px; }
-.t-recorte .rot, .t-regua .rot, .t-objeto .rot, .t-meia .rot, .t-calendario .rot { font: 600 22px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.t-recorte .rot, .t-regua .rot, .t-objeto .rot, .t-calendario .rot { font: 600 22px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .escuro .rot { color: rgba(255,255,255,.6) !important; }
 .t-recorte .tt, .t-regua .tt, .t-objeto .tt, .t-calendario .tt { font-family: var(--serif); font-size: 74px; line-height: 1.03; letter-spacing: -.012em; text-wrap: balance; }
 .clip { position: absolute; left: 120px; right: 120px; top: 470px; background: var(--paper); padding: 46px 52px 50px; transform: rotate(-1.4deg); box-shadow: 0 2px 3px rgba(0,0,0,.08), 0 28px 60px rgba(0,0,0,.16); font-family: var(--sans); color: var(--ink); }
@@ -270,9 +270,8 @@ html, body { margin: 0; }
 .clip .au { margin-top: 22px; font: 500 22px/1.4 var(--sans); color: var(--muted); }
 .clip img { display: block; width: 100%; }
 .t-recorte .ap, .t-objeto .ap, .t-calendario .ap { position: absolute; left: var(--m); right: 150px; bottom: 210px; font: 500 38px/1.38 var(--sans); text-wrap: pretty; }
-.t-recorte .accent, .t-objeto .accent, .t-calendario .accent, .t-meia .accent, .t-regua .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); margin: 0 .1em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.t-recorte .accent, .t-objeto .accent, .t-calendario .accent, .t-regua .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); margin: 0 .1em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
-.t-meia .accent, .t-objeto .accent, .t-calendario .accent, .t-recorte .accent, .t-regua .accent, .t-sequencia .accent, .t-anotacao .accent, .t-linha .accent { white-space: nowrap; }
 /* regua (modelo 6): diagrama de faixa numa régua, sempre com fonte */
 .regua { position: absolute; left: var(--m); right: var(--m); top: 560px; height: 300px; font-family: var(--sans); }
 .regua .ln { position: absolute; left: 0; right: 0; top: 170px; height: 2px; background: rgba(255,255,255,.5); }
@@ -284,12 +283,6 @@ html, body { margin: 0; }
 .regua .lb small { display: block; font: 500 22px/1.3 var(--sans); color: rgba(255,255,255,.66); margin-top: 6px; }
 .t-regua .ap { position: absolute; left: var(--m); right: 170px; top: 930px; font: 500 36px/1.4 var(--sans); color: rgba(255,255,255,.86); text-wrap: pretty; }
 
-/* meia (modelo 6): foto encostada no topo, número no branco */
-.t-meia .foto { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: var(--night) center/cover no-repeat; }
-.t-meia .txt { position: absolute; left: var(--m); right: 150px; top: 720px; display: flex; flex-direction: column; gap: 22px; }
-.t-meia .valor { font-family: var(--serif); font-size: 136px; line-height: .92; letter-spacing: -.03em; }
-.t-meia .valor small { font-size: 54px; margin-left: 12px; letter-spacing: 0; }
-.t-meia .frase { font: 600 42px/1.26 var(--sans); text-wrap: pretty; }
 
 /* objeto (modelo 6 e post único): objeto em 3D feito em código, sem texto encostando */
 .obj3d { position: absolute; left: 0; right: 0; top: 0; height: 100%; perspective: 1900px; pointer-events: none; }
@@ -346,18 +339,23 @@ html, body { margin: 0; }
 /* detalhe (modelo 2): plano aberto em cima, o mesmo quadro ampliado embaixo */
 .cel .zoomq { position: absolute; border: 3px solid var(--marca-texto); border-radius: 2px; }
 
-/* barras (modelo 6): gráfico de barras horizontal, no máximo 5 barras, uma em destaque */
-.barras { position: absolute; left: var(--m); right: var(--m); top: 460px; display: flex; flex-direction: column; gap: 40px; font-family: var(--sans); }
-.barras .r { display: grid; grid-template-columns: 360px 1fr; align-items: center; gap: 24px; }
-.barras .k { font: 600 34px/1.2 var(--sans); }
-.barras .tr { position: relative; height: 84px; }
-.barras .br { position: absolute; left: 0; top: 20px; bottom: 20px; background: var(--ink); border-radius: 3px; }
+/* barras (modelo 6): colunas verticais finas, valor em DM Serif sobre cada coluna, rótulo curto embaixo.
+   No máximo 4 colunas; uma em destaque (moss), as outras em soft moss. Sem eixo, sem grade, sem legenda. */
+.barras { position: absolute; left: var(--m); right: var(--m); top: 470px; height: 600px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; font-family: var(--sans); border-bottom: 1.5px solid var(--ink); }
+.barras .r { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.barras .vl { font-family: var(--serif); font-size: 72px; line-height: 1; letter-spacing: -.02em; margin-bottom: 18px; white-space: nowrap; color: var(--muted); }
+.barras .vl small { font-family: var(--sans); font-size: 24px; letter-spacing: 0; margin-left: 4px; }
+.barras .r.hl .vl { color: var(--ink); }
+.barras .br { width: 100%; max-width: 150px; background: var(--green-soft); border-radius: 14px 14px 0 0; }
 .barras .r.hl .br { background: var(--moss); }
-.barras .vl { position: absolute; top: 50%; transform: translateY(-50%); font: 700 40px var(--sans); white-space: nowrap; }
-.barras .un { font: 500 24px var(--sans); color: var(--muted); margin-top: 6px; }
-.escuro .barras .br { background: rgba(255,255,255,.82); }
+.barras .k { position: absolute; top: calc(100% + 22px); left: -10px; right: -10px; text-align: center; font: 500 26px/1.25 var(--sans); color: var(--muted); }
+.barras .r.hl .k { color: var(--ink); font-weight: 600; }
+.escuro .barras { border-color: rgba(255,255,255,.5); }
+.escuro .barras .br { background: rgba(255,255,255,.16); }
 .escuro .barras .r.hl .br { background: var(--moss); }
-.escuro .barras .un { color: rgba(255,255,255,.6); }
+.escuro .barras .vl { color: rgba(255,255,255,.55); }
+.escuro .barras .r.hl .vl, .escuro .barras .r.hl .k { color: var(--paper); }
+.escuro .barras .k { color: rgba(255,255,255,.6); }
 .t-barras .ap, .t-fluxo .ap, .t-noticia .ap { position: absolute; left: var(--m); right: 160px; bottom: 210px; font: 500 36px/1.4 var(--sans); text-wrap: pretty; }
 .t-barras .accent, .t-fluxo .accent, .t-noticia .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); margin: 0 .1em; border-radius: 2px; white-space: nowrap; }
 .t-barras .hd, .t-fluxo .hd { position: absolute; left: var(--m); right: 140px; top: 150px; display: flex; flex-direction: column; gap: 24px; }
@@ -381,20 +379,25 @@ html, body { margin: 0; }
 /* noticia (modelo 6): foto no topo e o recorte colado atravessando a borda da foto */
 .t-noticia .foto { position: absolute; left: 0; right: 0; top: 0; height: 600px; background: var(--night) center/cover no-repeat; }
 .t-noticia .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.35)); }
-.t-noticia .clip { top: 440px; }
+.t-noticia .clip { top: 450px; padding: 54px 60px 58px; }
+.t-noticia .clip .ti { font-size: 54px; line-height: 1.14; letter-spacing: -.015em; }
+.t-noticia .ap { bottom: 260px !important; font-size: 42px !important; }
 
 
 /* ===== modelo 6, grade fixa (v3): zona A título (150–420) · zona B uma prova (470–1010) · zona C apoio opcional (1040–1150) · fonte ===== */
-.t-recorte.solo .clip { left: 96px; right: 96px; top: 500px; padding: 54px 60px 58px; }
-.t-recorte.solo .clip .ti { font-size: 44px; line-height: 1.2; }
+.t-recorte.solo .clip { left: 96px; right: 96px; top: 560px; padding: 60px 64px 64px; }
+.t-recorte.solo .clip .ti { font-size: 58px; line-height: 1.14; letter-spacing: -.015em; }
 .t-recorte.solo .clip .ve { font-size: 21px; }
 .t-recorte.solo .clip .au { font-size: 24px; }
 .regua .lb { font-size: 34px; }
 .regua .lb small { font-size: 25px; }
 /* sem apoio, a prova desce para o centro óptico da zona B */
 .t-regua.solo .regua { top: 610px; }
-.t-barras.solo .barras { top: 520px; }
-.t-fluxo.solo .fluxo6 { top: 540px; }
+.t-barras.solo .barras { top: 440px; }
+.t-fluxo.solo .fluxo6 { top: 560px; }
+.t-fluxo.solo .fluxo6 .v { font-size: 48px; }
+.t-fluxo.solo .fluxo6 .e { padding-bottom: 72px; }
+.t-fluxo.solo .fluxo6 .e::after { top: 12px; width: 24px; height: 24px; left: -2px; }
 
 /* ---------- VERSÃO CLARA ("luz": "clara"): véu branco UNIFORME (mesmo tom na foto inteira) e todo o texto em tinta ---------- */
 :root { --veu-claro: rgba(255,255,255,.72); }
@@ -457,7 +460,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
   for (let i = 0; i < n; i++) {
     const s = D.slides[i], t = s.t;
     const isPhoto = ["capa", "legenda", "arte", "manchete", "duas", "fototexto", "sequencia", "anotacao", "linha", "lado", "quatro", "mosaico", "lista", "detalhe", "tres"].includes(t) || ((t === "frase" || t === "fim") && s.foto);
-    const papel = ["tese", "item", "passo", "revista", "cartao", "topico", "pergunta", "numero", "caixas", "frase", "prova", "fim", "recorte", "regua", "meia", "objeto", "calendario", "moldura", "barras", "fluxo", "noticia"].includes(t) && !isPhoto;
+    const papel = ["tese", "item", "passo", "revista", "cartao", "topico", "pergunta", "numero", "caixas", "frase", "prova", "fim", "recorte", "regua", "objeto", "calendario", "moldura", "barras", "fluxo", "noticia"].includes(t) && !isPhoto;
     const fundo = s.fundo || D.fundo;
     const escuro = papel && (s.escuro ?? D.tema === "escuro");
     const claro = isPhoto && D.luz === "clara";
@@ -519,8 +522,6 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
       (s.pontos || []).forEach((v) => { const p = el("div", "pt"); p.style.left = X(v) + "px"; r.appendChild(p); });
       (s.rotulos || []).forEach(([v, txt, onde, alinha]) => { const l = el("div", "lb", rich(txt)); l.style[onde === "baixo" ? "top" : "bottom"] = onde === "baixo" ? "250px" : "160px"; if (alinha === "dir") { l.style.right = W - X(v) + "px"; l.style.textAlign = "right"; } else l.style.left = X(v) + "px"; r.appendChild(l); });
       root.appendChild(r); if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
-    if (t === "meia") { const f = el("div", "foto"); if (s.foto) f.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) f.style.backgroundPosition = s.foco; root.appendChild(f);
-      const x = el("div", "txt"); if (s.rotulo) x.appendChild(el("div", "rot", rich(s.rotulo))); x.appendChild(el("div", "valor", `${s.valor}${s.unidade ? `<small>${s.unidade}</small>` : ""}`)); x.appendChild(el("div", "frase", rich(s.frase))); root.appendChild(x); }
     if (t === "objeto") { const o = el("div", "obj3d"); o.innerHTML = s.objeto === "pilha" ? pilha(s) : calendario3d(s); root.appendChild(o); if (s.apoio) add("ap", s.apoio); }
     if (t === "calendario") { const c = el("div", "cal2"); const [ano, mes] = s.mes; const nomes = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
       const ini = new Date(Date.UTC(ano, mes - 1, 1)).getUTCDay(), dias = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
@@ -531,9 +532,10 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     if (t === "moldura") { if (s.a) add("a", s.a); const q = el("div", "quadro"); const f = el("div", "ft"); if (s.foto) f.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) f.style.backgroundPosition = s.foco; q.appendChild(f); root.appendChild(q); if (s.b) add("b", s.b); }
     if (t === "lista") { if (s.a) add("a", s.a); const l = el("div", "itens"); (s.itens || []).forEach(([txt, ok]) => { const it = el("div", "it" + (ok ? " ok" : "")); it.appendChild(el("span", "bx")); it.appendChild(el("span", "tx", rich(txt))); l.appendChild(it); }); root.appendChild(l); if (s.b) add("b", s.b); }
     if (t === "barras" || t === "fluxo") { const h = el("div", "hd"); if (s.rotulo) h.appendChild(el("div", "rot", rich(s.rotulo))); if (s.titulo) h.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(h); }
-    if (t === "barras") { const b = el("div", "barras"), mx = s.max || Math.max(...(s.dados || []).map((d) => d[1])); if (s.top) b.style.top = s.top + "px";
-      (s.dados || []).forEach(([k, v, hl]) => { const r = el("div", "r" + (hl ? " hl" : "")); r.appendChild(el("div", "k", rich(k))); const tr = el("div", "tr"); const br = el("div", "br"); const pct = v / mx * 78; br.style.width = pct + "%"; tr.appendChild(br); const vl = el("div", "vl", String(v).replace(".", ",") + (s.sufixo || "")); vl.style.left = `calc(${pct}% + 16px)`; tr.appendChild(vl); r.appendChild(tr); b.appendChild(r); });
-      if (s.unidade) b.appendChild(el("div", "un", rich(s.unidade))); root.appendChild(b); if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
+    if (t === "barras") { const b = el("div", "barras"), mx = s.max || Math.max(...(s.dados || []).map((d) => d[1])), H = s.alturaMax || 470;
+      (s.dados || []).forEach(([k, v, hl]) => { const r = el("div", "r" + (hl ? " hl" : "")); r.appendChild(el("div", "vl", String(v).replace(".", ",") + (s.sufixo ? `<small>${s.sufixo}</small>` : "")));
+        const br = el("div", "br"); br.style.height = Math.max(10, v / mx * H) + "px"; r.appendChild(br); r.appendChild(el("div", "k", rich(k))); b.appendChild(r); });
+      root.appendChild(b); if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
     if (t === "fluxo") { const f = el("div", "fluxo6"); if (s.top) f.style.top = s.top + "px"; (s.etapas || []).forEach(([k, v, hl]) => { const e = el("div", "e" + (hl ? " hl" : "")); e.appendChild(el("div", "k", rich(k))); e.appendChild(el("div", "v", rich(v))); f.appendChild(e); }); root.appendChild(f); if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
     if (t === "noticia") { const f = el("div", "foto"); if (s.foto) f.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) f.style.backgroundPosition = s.foco; root.appendChild(f);
       const c = el("div", "clip"); if (s.print) c.innerHTML = `<img src="${base}${s.print}" alt="">`; else c.innerHTML = `<div class="ve">${s.veiculo || ""}</div><div class="ti">${String(s.manchete || "").replace(/==([\s\S]+?)==/g, "<mark>$1</mark>")}</div>${s.autores ? `<div class="au">${s.autores}</div>` : ""}`; root.appendChild(c); if (s.apoio) add("ap", s.apoio); }

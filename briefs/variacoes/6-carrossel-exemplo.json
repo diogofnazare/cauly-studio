@@ -1,16 +1,105 @@
-{ "fundo": "grao", "slides": [
-  { "t": "manchete", "foto": "assets/acervo/foto/pexels/7653698.jpg", "foco": "50% 30%", "titulo": "Sua paciente começou", "tarja": "a caneta.", "sub": "E agora? →" },
-  { "t": "recorte", "rotulo": "O que saiu", "titulo": "Quatro sociedades\nfalaram do prato.",
-    "veiculo": "Obesity · junho de 2025", "manchete": "==Nutritional priorities== to support GLP-1 therapy for obesity: a joint Advisory from the American College of Lifestyle Medicine, the American Society for Nutrition, the Obesity Medicine Association, and The Obesity Society", "autores": "Mozaffarian D. et al.",
-    "fonte": "Fonte: Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503." },
-  { "t": "fototexto", "foto": "assets/acervo/foto/pexels/14909542.jpg", "tag": "O que muda", "titulo": "Ela vai comer menos.", "apoio": "Cada refeição precisa render mais. **Proteína, fibra e água** entram primeiro." },
-  { "t": "regua", "escuro": true, "titulo": "A proteína sobe\nna perda de peso.",
-    "escala": [0, 2], "marcas": [0, 0.4, 0.8, 1.2, 1.6, 2], "faixas": [[1.2, 1.6]], "pontos": [0.8],
-    "rotulos": [[0.8, "0,8 g/kg<small>adulto em geral</small>", "baixo", "dir"], [1.2, "1,2 a 1,6 g/kg<small>com a caneta</small>", "cima"]],
-    "fonte": "Fontes: Institute of Medicine. Dietary Reference Intakes, 2005. Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503." },
-  { "t": "fototexto", "foto": "assets/acervo/foto/pexels/14289784.jpg", "tag": "O risco", "titulo": "O músculo também\nvai embora.", "apoio": "Sem treino de força, parte do peso perdido é **massa magra.**" },
-  { "t": "fluxo", "titulo": "Onde você entra.",
-    "etapas": [["Antes de começar", "Triagem alimentar e de força muscular."], ["Na perda de peso", "Proteína, fibra e água **primeiro no prato.**", true], ["Na manutenção", "O plano acompanha a dose."]],
-    "fonte": "Base: Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503." },
-  { "t": "fim", "foto": "assets/acervo/foto/pexels/13009039.jpg", "foco": "50% 40%", "titulo": "Salve para a próxima\npaciente com caneta.", "apoio": "E mande para quem atende com você." }
-], "size": [1080, 1350] }
+{
+ "fundo": "grao",
+ "slides": [
+  {
+   "t": "manchete",
+   "foto": "assets/acervo/foto/pexels/7653698.jpg",
+   "foco": "50% 30%",
+   "titulo": "Sua paciente começou",
+   "tarja": "a caneta.",
+   "sub": "E agora? →"
+  },
+  {
+   "t": "recorte",
+   "titulo": "Quatro sociedades\nfalaram do prato.",
+   "veiculo": "Obesity · junho de 2025",
+   "manchete": "==Nutritional priorities== to support GLP-1 therapy for obesity",
+   "autores": "Mozaffarian D. et al. · Joint Advisory",
+   "fonte": "Fonte: Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/acervo/foto/pexels/14909542.jpg",
+   "tag": "O que muda",
+   "titulo": "Ela vai comer menos.",
+   "apoio": "Cada refeição precisa render mais. **Proteína primeiro.**"
+  },
+  {
+   "t": "regua",
+   "escuro": true,
+   "titulo": "A proteína sobe\ncom a caneta.",
+   "escala": [
+    0,
+    2
+   ],
+   "marcas": [
+    0,
+    0.8,
+    1.2,
+    1.6,
+    2
+   ],
+   "faixas": [
+    [
+     1.2,
+     1.6
+    ]
+   ],
+   "pontos": [
+    0.8
+   ],
+   "rotulos": [
+    [
+     0.8,
+     "0,8 g/kg<small>adulto em geral</small>",
+     "baixo",
+     "dir"
+    ],
+    [
+     1.2,
+     "1,2 a 1,6 g/kg<small>na perda de peso</small>",
+     "cima"
+    ]
+   ],
+   "fonte": "Fontes: Institute of Medicine. Dietary Reference Intakes, 2005. Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/acervo/foto/pexels/14289784.jpg",
+   "tag": "O risco",
+   "titulo": "O músculo também\nvai embora.",
+   "apoio": "Sem treino de força, o peso perdido leva **massa magra.**"
+  },
+  {
+   "t": "fluxo",
+   "titulo": "Onde você entra.",
+   "etapas": [
+    [
+     "Antes",
+     "Triagem alimentar e de força."
+    ],
+    [
+     "Durante",
+     "Proteína **primeiro no prato.**",
+     true
+    ],
+    [
+     "Depois",
+     "O plano segue a dose."
+    ]
+   ],
+   "fonte": "Base: Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/acervo/foto/pexels/13009039.jpg",
+   "foco": "50% 40%",
+   "titulo": "Salve para a próxima\npaciente com caneta.",
+   "apoio": "E mande para quem atende com você."
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ]
+}

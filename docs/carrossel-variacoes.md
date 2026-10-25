@@ -65,25 +65,25 @@ O 6 aguenta muita coisa, e por isso é o que mais polui. A regra é: **um slide,
 
 - No máximo **3 camadas de leitura** por slide: título, prova e mais uma (rótulo **ou** apoio, nunca os dois). A fonte não conta.
 - Sem apoio, a prova desce para o centro da zona B (o template faz isso sozinho).
-- Até 25 palavras no slide, sem contar a fonte nem o texto dentro do print.
+- Até 20 palavras no slide, sem contar a fonte nem o texto dentro do print. Na dúvida, corte: se a prova fala sozinha, não tem apoio.
+- No recorte, só o título principal da fonte (até o primeiro dois-pontos); subtítulo e lista de autores ficam fora.
 
 ### Variações e quanto texto cada uma leva
 | Variação | `t` | Use quando | Zona A | Zona B | Zona C |
 |---|---|---|---|---|---|
 | Base | `manchete` / `fototexto` / `numero` | capa, cena, número que se explica | capa: título + tarja | foto | fototexto: até 18 palavras |
 | Recorte | `recorte` | saiu um artigo ou notícia | rótulo + título | print | não |
-| Notícia com foto | `noticia` | a notícia precisa de uma cena | não | foto + print | 1 frase |
+| Notícia com foto | `noticia` | a notícia precisa de uma cena | não | foto + print | 1 frase de até 6 palavras |
 | Régua | `regua` | um alvo comparado a uma referência | título | régua com 2 marcos | não |
-| Gráfico de barras | `barras` | comparar 3 a 4 valores da mesma fonte | título com a unidade | barras, 1 em destaque | não |
-| Meia página | `meia` | um número ligado a algo concreto | foto no lugar | número + frase de até 12 palavras | não |
-| Linha do tempo | `fluxo` | fases ou etapas | título | 3 etapas, cada uma com até 8 palavras | não |
+| Gráfico | `barras` | comparar 3 a 4 valores da mesma fonte | título com a unidade, até 5 palavras | colunas: valor em DM Serif em cima, nome de 1 palavra embaixo, 1 em destaque | não |
+| Linha do tempo | `fluxo` | fases ou etapas | título | 3 etapas: rótulo de 1 palavra (Antes, Durante, Depois) + até 5 palavras | não |
 | Objeto 3D | `objeto` | uma data ou um documento | título | objeto | não ou 1 frase |
 
 ### Sequência de um carrossel do 6 (7 slides)
 1. `manchete`: a capa.
 2. **Fato**: `recorte` ou `noticia`, ou seja, o que saiu e onde.
 3. `fototexto`: o que muda para a paciente.
-4. **Prova**: `numero`, `meia`, `regua` ou `barras`.
+4. **Prova**: `numero`, `regua` ou `barras`.
 5. `fototexto`: o risco ou o cuidado.
 6. **Aplicação**: `fluxo`, que mostra onde a nutri entra.
 7. `fim`: salvar ou mandar para uma colega.
@@ -106,7 +106,8 @@ Regras do ritmo:
 ### Gráficos e diagramas
 - Só com dado real e fonte na tela.
 - Ilustrativo (horas de um dia, no modelo 1) leva o `kicker` "Exemplo".
-- No máximo 4 barras, 3 etapas ou 2 marcos na régua.
+- No máximo 4 colunas, 3 etapas ou 2 marcos na régua.
+- Gráfico: colunas com canto superior arredondado; destaque em moss, as outras em soft moss; valor em DM Serif sobre a coluna; nome de uma palavra embaixo; o detalhe do alimento ou da medida vai na linha da fonte.
 - Um destaque em moss. O resto fica preto no branco ou branco no preto.
 - O valor aparece escrito na barra. Nada de eixo com escala inventada, legenda de cores ou ícone.
 

@@ -3,24 +3,22 @@
  "slides": [
   {
    "t": "recorte",
-   "rotulo": "O que saiu",
    "titulo": "Quatro sociedades\nfalaram do prato.",
    "veiculo": "Obesity · junho de 2025",
-   "manchete": "==Nutritional priorities== to support GLP-1 therapy for obesity: a joint Advisory from the American College of Lifestyle Medicine, the American Society for Nutrition, the Obesity Medicine Association, and The Obesity Society",
-   "autores": "Mozaffarian D. et al.",
+   "manchete": "==Nutritional priorities== to support GLP-1 therapy for obesity",
+   "autores": "Mozaffarian D. et al. · Joint Advisory",
    "fonte": "Fonte: Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
   },
   {
    "t": "regua",
    "escuro": true,
-   "titulo": "A proteína sobe\nna perda de peso.",
+   "titulo": "A proteína sobe\ncom a caneta.",
    "escala": [
     0,
     2
    ],
    "marcas": [
     0,
-    0.4,
     0.8,
     1.2,
     1.6,
@@ -44,20 +42,11 @@
     ],
     [
      1.2,
-     "1,2 a 1,6 g/kg<small>com a caneta</small>",
+     "1,2 a 1,6 g/kg<small>na perda de peso</small>",
      "cima"
     ]
    ],
    "fonte": "Fontes: Institute of Medicine. Dietary Reference Intakes, 2005. Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
-  },
-  {
-   "t": "meia",
-   "foto": "assets/fotos/pexels/14909542.jpg",
-   "foco": "50% 55%",
-   "valor": "80 a 120",
-   "unidade": "g/dia",
-   "frase": "de proteína por dia é a conta simples do consenso.",
-   "fonte": "Fonte: Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
   },
   {
    "t": "objeto",
@@ -68,28 +57,28 @@
   },
   {
    "t": "barras",
-   "titulo": "Proteína em 100 g\ndo alimento pronto.",
+   "titulo": "Proteína em 100 g.",
    "dados": [
     [
-     "Peito de frango grelhado",
+     "Frango",
      32.0,
      true
     ],
     [
-     "Ovo cozido",
+     "Ovo",
      13.3
     ],
     [
-     "Feijão carioca cozido",
+     "Feijão",
      4.8
     ],
     [
-     "Iogurte natural",
+     "Iogurte",
      4.1
     ]
    ],
-   "sufixo": " g",
-   "fonte": "Fonte: TACO, Tabela Brasileira de Composição de Alimentos, 4ª ed. NEPA-Unicamp, 2011."
+   "sufixo": "g",
+   "fonte": "Fonte: TACO, 4ª ed. NEPA-Unicamp, 2011. Frango grelhado, ovo cozido, feijão carioca cozido, iogurte natural."
   },
   {
    "t": "fluxo",
@@ -97,17 +86,17 @@
    "titulo": "Onde você entra.",
    "etapas": [
     [
-     "Antes de começar",
-     "Triagem alimentar e de força muscular."
+     "Antes",
+     "Triagem alimentar e de força."
     ],
     [
-     "Na perda de peso",
-     "Proteína, fibra e água **primeiro no prato.**",
+     "Durante",
+     "Proteína **primeiro no prato.**",
      true
     ],
     [
-     "Na manutenção",
-     "O plano acompanha a dose."
+     "Depois",
+     "O plano segue a dose."
     ]
    ],
    "fonte": "Base: Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
@@ -117,9 +106,9 @@
    "foto": "assets/acervo/foto/pexels/7653698.jpg",
    "foco": "50% 35%",
    "veiculo": "Obesity · junho de 2025",
-   "manchete": "==Nutritional priorities== to support GLP-1 therapy for obesity: a joint Advisory from the American College of Lifestyle Medicine, the American Society for Nutrition, the Obesity Medicine Association, and The Obesity Society",
-   "autores": "Mozaffarian D. et al.",
-   "apoio": "O consenso que coloca a nutri **no time.**",
+   "manchete": "==Nutritional priorities== to support GLP-1 therapy for obesity",
+   "autores": "Mozaffarian D. et al. · Joint Advisory",
+   "apoio": "A nutri entra **no time.**",
    "fonte": "Fonte: Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
   }
  ],
