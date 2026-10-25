@@ -4,7 +4,7 @@
     1920
   ],
   "fps": 30,
-  "duration": 58.88,
+  "duration": 62.3,
   "vo": [
     {
       "at": 0.104,
@@ -52,38 +52,38 @@
       "text": "Até que o Davi decidiu não aceitar."
     },
     {
-      "at": 29.566,
-      "end": 32.925,
+      "at": 30.574,
+      "end": 34.034,
       "text": "A Cauly nasceu aí, de não aceitar que a nutri tenha que viver assim."
     },
     {
-      "at": 33.302,
-      "end": 36.368,
+      "at": 34.422,
+      "end": 37.58,
       "text": "O Davi não venceu sendo maior. Venceu lutando de outro jeito."
     },
     {
-      "at": 36.726,
-      "end": 40.142,
+      "at": 37.949,
+      "end": 41.467,
       "text": "O nosso jeito: a Cauly escuta a consulta com você e transcreve tudo."
     },
     {
-      "at": 40.406,
-      "end": 44.358,
+      "at": 41.739,
+      "end": 45.81,
       "text": "Quando a paciente sai, o prontuário já está pronto, com contexto clínico organizado."
     },
     {
-      "at": 44.642,
-      "end": 50.415,
+      "at": 46.102,
+      "end": 52.048,
       "text": "Na hora de prescrever, você não depende da memória. Está tudo ali. E a decisão continua sua."
     },
     {
-      "at": 50.868,
-      "end": 54.538,
+      "at": 52.515,
+      "end": 56.295,
       "text": "Essa é a briga que a gente escolheu: nenhuma nutri fechando prontuário às dez da noite."
     },
     {
-      "at": 54.896,
-      "end": 57.085,
+      "at": 56.664,
+      "end": 58.919,
       "text": "Se essa briga também é sua, vem com a gente."
     }
   ],
@@ -208,21 +208,23 @@
     },
     {
       "at": 18.15,
-      "kind": "relogio",
+      "kind": "semana",
       "theme": "dark",
       "in": "zoom",
-      "h0": 18,
-      "h1": 22,
-      "tarr": 20.3,
-      "y": 1150,
+      "y": 900,
+      "step": 0.34,
+      "items": [
+        "Plano do zero",
+        "Mensagens",
+        "22h"
+      ],
       "lines": [
         {
           "t": "Faz parte\nda rotina.",
           "at": 20.4,
           "y": 300
         }
-      ],
-      "tin": 0
+      ]
     },
     {
       "at": 22.45,
@@ -246,59 +248,59 @@
       ]
     },
     {
-      "at": 29.5,
+      "at": 29.4,
       "kind": "clareia",
       "in": "cut",
-      "tlight": 29.7,
+      "tlight": 30.0,
       "dlight": 0.8,
       "lines": [
         {
           "t": "A Cauly nasceu de\n**não aceitar.**",
-          "at": 30.3,
+          "at": 30.75,
           "y": 230
         }
       ],
       "shake": [
-        29.7
+        30.0
       ]
     },
     {
-      "at": 33.25,
+      "at": 34.368,
       "kind": "type",
       "theme": "light",
       "in": "whip",
       "lines": [
         {
           "t": "Não venceu\nsendo maior.",
-          "at": 33.3,
+          "at": 34.42,
           "y": 520,
-          "strikeAt": 34.55,
-          "dimAt": 34.55
+          "strikeAt": 35.707,
+          "dimAt": 35.707
         },
         {
           "t": "Venceu de\n**outro jeito.**",
-          "at": 34.75,
+          "at": 35.913,
           "y": 980
         }
       ],
       "shake": [
-        34.75
+        35.913
       ]
     },
     {
-      "at": 36.65,
+      "at": 37.87,
       "kind": "onda",
       "in": "zoom",
       "lines": [
         {
           "t": "A Cauly escuta.",
-          "at": 36.75,
-          "out": 38.3,
+          "at": 37.974,
+          "out": 39.57,
           "y": 150
         },
         {
           "t": "E transcreve tudo.",
-          "at": 38.4,
+          "at": 39.673,
           "y": 150
         }
       ],
@@ -306,54 +308,54 @@
         {
           "who": "Paciente",
           "t": "Almoço às 12h e fico sem lanche no trabalho.",
-          "at": 37.4
+          "at": 38.643
         },
         {
           "who": "Paciente",
           "t": "À tarde bate uma fome forte.",
-          "at": 38.9
+          "at": 40.188
         }
       ],
       "theme": "light"
     },
     {
-      "at": 40.35,
+      "at": 41.681,
       "kind": "ordem",
       "in": "whip",
-      "tmerge": 41.85,
+      "tmerge": 43.227,
       "shake": [
-        41.85
+        43.227
       ],
       "lines": [
         {
           "t": "Cinco lugares.\nUm só.",
-          "at": 40.45,
-          "out": 41.75,
+          "at": 41.785,
+          "out": 43.123,
           "y": 150
         },
         {
           "t": "Prontuário pronto.",
-          "at": 41.95,
-          "out": 42.95,
+          "at": 43.33,
+          "out": 44.36,
           "y": 150
         },
         {
           "t": "Contexto\n**clínico organizado.**",
-          "at": 43.05,
+          "at": 44.462,
           "y": 130
         }
       ],
       "theme": "light"
     },
     {
-      "at": 44.6,
+      "at": 46.059,
       "kind": "screen",
       "in": "cut",
       "src": "assets/broll/transcricao-plataforma.webm",
       "from": 23.0,
       "zoom": [
         {
-          "at": 44.9,
+          "at": 46.368,
           "x": 0,
           "y": -70,
           "s": 1.14,
@@ -363,32 +365,32 @@
       "text": [
         {
           "t": "Na hora de prescrever.",
-          "at": 44.7
+          "at": 46.162
         }
       ],
       "speed": 0.85,
       "theme": "light"
     },
     {
-      "at": 47.65,
+      "at": 49.2,
       "kind": "type",
       "theme": "light",
       "in": "zoom",
       "lines": [
         {
           "t": "Está tudo ali.",
-          "at": 47.7,
+          "at": 49.252,
           "y": 560
         },
         {
           "t": "A decisão\n**continua sua.**",
-          "at": 48.55,
+          "at": 50.127,
           "y": 900
         }
       ]
     },
     {
-      "at": 50.8,
+      "at": 52.445,
       "kind": "clip",
       "in": "flash",
       "src": "assets/broll/pexels/luminaria.webm",
@@ -397,12 +399,12 @@
       "text": [
         {
           "t": "Nenhuma nutri\nàs 22h.",
-          "at": 52.6
+          "at": 54.299
         }
       ]
     },
     {
-      "at": 54.85,
+      "at": 56.617,
       "kind": "end",
       "in": "zoom",
       "t": "Se essa briga\ntambém é sua,\nvem com a gente.",
