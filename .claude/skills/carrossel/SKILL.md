@@ -21,6 +21,9 @@ O template antigo `templates/carrossel` não é mais usado para feed.
 | Passo a passo ou perguntas com peso emocional | 5 · foto de fundo |
 | Tema clínico, notícia, dado com fonte | 6 · manchete com foto |
 
+2b. **Escolher as variações** (só modelos 1, 2 e 6): leia `docs/carrossel-variacoes.md`. Base na maior parte do miolo;
+   troque pela variação só os slides em que a informação tem forma própria (tempo passando, detalhe, lista, lugares
+   espalhados, faixa de valores, comparação, etapas, notícia). No máximo duas variações por carrossel, nunca seguidas.
 3. **Mostrar o plano** (modelo + copy por slide + fotos) e esperar o ok.
 4. **Criar o brief a partir do modelo:**
    `python engine/tools/novo_carrossel.py <1-6> <nome>` → `briefs/AAAA-MM-DD-<nome>.json`. Trocar copy e fotos, sem mexer na estrutura.

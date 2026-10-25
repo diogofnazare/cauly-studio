@@ -76,6 +76,39 @@
     "mid": 0.74,
     "bot": 0.7
    }
+  },
+  {
+   "t": "moldura",
+   "escuro": true,
+   "foto": "assets/acervo/foto/pexels/28587503.jpg",
+   "foco": "50% 45%",
+   "a": "Ela contou do almoço **com a mãe.**",
+   "b": "No retorno, lembrar disso é o que faz ela sentir que **foi escutada.**"
+  },
+  {
+   "t": "lista",
+   "foto": "assets/acervo/foto/pexels/23842197.jpg",
+   "foco": "50% 50%",
+   "a": "O que ficou para **depois das 20h.**",
+   "itens": [
+    [
+     "Responder as mensagens do dia",
+     true
+    ],
+    [
+     "Passar a consulta a limpo",
+     true
+    ],
+    [
+     "Montar o plano da Ana",
+     false
+    ],
+    [
+     "Lançar os pagamentos da semana",
+     false
+    ]
+   ],
+   "b": "E amanhã a agenda começa **às 8h.**"
   }
  ],
  "size": [
