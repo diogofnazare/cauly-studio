@@ -3,13 +3,13 @@
   "slides": [
     {
       "t": "capa",
-      "foto": "assets/acervo/foto/pexels/30215680.jpg",
+      "foto": "assets/acervo/foto/pexels/23842197.jpg",
       "foco": "50% 40%",
       "titulo": "Seu fim de semana\nacaba às 21h de domingo."
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/23842197.jpg",
+      "foto": "assets/acervo/foto/pexels/escrita-noite-quadro.jpg",
       "a": "21h. Você **só ia dar uma olhada.**",
       "b": "Na agenda de amanhã, oito pacientes. A primeira às 8h."
     },
@@ -21,9 +21,10 @@
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/12899142.jpg",
+      "foto": "assets/acervo/foto/pexels/planilha-laptop-quadro.jpg",
       "a": "O prontuário de sexta **ainda está aberto.**",
-      "b": "Você tinha prometido fechar no sábado."
+      "b": "Você tinha prometido fechar no sábado.",
+      "foco": "50% 85%"
     },
     {
       "t": "legenda",
@@ -33,19 +34,19 @@
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/sala-escura-quadro.jpg",
+      "foto": "assets/acervo/foto/pexels/celular-maos-quadro.jpg",
       "a": "Não é falta de **vontade.**",
       "b": "Você gosta do que faz. O que cansa é o trabalho que só existe porque cada coisa está num lugar."
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/pexels/6172482.jpg",
+      "foto": "assets/acervo/foto/pexels/janela-sol-quadro.jpg",
       "a": "Não precisava **ser assim.**",
       "b": "Prontuário, plano e conversa podiam estar juntos e prontos para segunda, sem o domingo pagar a conta."
     },
     {
       "t": "fim",
-      "foto": "assets/acervo/foto/pexels/13009039.jpg",
+      "foto": "assets/acervo/foto/pexels/abajur-quadro.jpg",
       "foco": "50% 45%",
       "titulo": "Quanto do seu domingo\nfoi para o consultório?",
       "cta": "Conta nos comentários"
