@@ -53,38 +53,68 @@ Todas usam `fotos: [{foto, foco, leg}]`. Legenda de 1 a 2 linhas; em 3 e 4 fotos
 
 ## Modelo 6 · Manchete com foto
 
-Rótulo pequeno em caixa alta, título em DM Serif, apoio curto e **fonte sempre na tela** (`fonte`).
+O 6 aguenta muita coisa, e por isso é o que mais polui. A regra é: **um slide, uma prova**.
 
-| Variação | `t` | A informação é... | Regra do dado |
+### Grade do slide (zonas fixas)
+| Zona | Altura (px) | O que entra | Limite |
 |---|---|---|---|
-| Base | `manchete`, `fototexto`, `numero` | um número que se explica sozinho | número + frase + fonte |
-| Meia página | `meia` | um número ligado a algo concreto (prato, rotina) | idem |
-| Régua | `regua` | uma faixa ou um alvo comparado a uma referência | cada valor da régua com fonte |
-| Gráfico de barras | `barras` | 3 a 5 valores comparáveis | mesma fonte e mesma unidade para todas as barras; uma em destaque (`true`) |
-| Linha do tempo | `fluxo` | fases, etapas, antes/durante/depois | 3 a 4 etapas; destaque em uma só |
-| Recorte | `recorte` | uma notícia ou um artigo saiu | print real da página |
-| Notícia com foto | `noticia` | a notícia, com a cena do tema | idem |
-| Objeto 3D | `objeto` | uma coisa concreta: data, calendário, documento | sem texto sobre o objeto |
+| A · título | 150 a 420 | rótulo (opcional) + título em DM Serif | rótulo de 1 a 3 palavras; título de até 8 palavras, 2 linhas |
+| B · prova | 470 a 1010 | **uma** coisa só: número, régua, barras, linha do tempo, print, objeto ou foto | ver tabela abaixo |
+| C · apoio | 1040 a 1150 | uma frase de leitura | até 16 palavras; só quando a prova não fala sozinha |
+| D · fonte | acima do rodapé | fonte do dado ou do print | obrigatória quando há dado ou print |
+
+- No máximo **3 camadas de leitura** por slide: título, prova e mais uma (rótulo **ou** apoio, nunca os dois). A fonte não conta.
+- Sem apoio, a prova desce para o centro da zona B (o template faz isso sozinho).
+- Até 25 palavras no slide, sem contar a fonte nem o texto dentro do print.
+
+### Variações e quanto texto cada uma leva
+| Variação | `t` | Use quando | Zona A | Zona B | Zona C |
+|---|---|---|---|---|---|
+| Base | `manchete` / `fototexto` / `numero` | capa, cena, número que se explica | capa: título + tarja | foto | fototexto: até 18 palavras |
+| Recorte | `recorte` | saiu um artigo ou notícia | rótulo + título | print | não |
+| Notícia com foto | `noticia` | a notícia precisa de uma cena | não | foto + print | 1 frase |
+| Régua | `regua` | um alvo comparado a uma referência | título | régua com 2 marcos | não |
+| Gráfico de barras | `barras` | comparar 3 a 4 valores da mesma fonte | título com a unidade | barras, 1 em destaque | não |
+| Meia página | `meia` | um número ligado a algo concreto | foto no lugar | número + frase de até 12 palavras | não |
+| Linha do tempo | `fluxo` | fases ou etapas | título | 3 etapas, cada uma com até 8 palavras | não |
+| Objeto 3D | `objeto` | uma data ou um documento | título | objeto | não ou 1 frase |
+
+### Sequência de um carrossel do 6 (7 slides)
+1. `manchete`: a capa.
+2. **Fato**: `recorte` ou `noticia`, ou seja, o que saiu e onde.
+3. `fototexto`: o que muda para a paciente.
+4. **Prova**: `numero`, `meia`, `regua` ou `barras`.
+5. `fototexto`: o risco ou o cuidado.
+6. **Aplicação**: `fluxo`, que mostra onde a nutri entra.
+7. `fim`: salvar ou mandar para uma colega.
+
+Regras do ritmo:
+- Entre duas provas sempre vem um `fototexto` como respiro.
+- No máximo 3 slides de prova por carrossel, cada tipo uma vez.
+- Nunca dois slides de papel seguidos.
+- Exemplo completo: `briefs/variacoes/6-carrossel-exemplo.json`.
 
 ### Notícias e prints
 - O slide final usa o **print real** da página (`"print": "assets/acervo/..."`), sem editar o conteúdo do print.
-  O print entra no acervo com o link e a data (`acervo.py adicionar ... --url`), e o veículo e a data vão no campo `fonte`.
-- Sem print, `veiculo` + `manchete` + `autores` compõem o recorte com o **título exato** da fonte (`==trecho==` marca
-  uma parte do título). Nunca resuma nem traduza dentro do recorte; a leitura da Cauly vai no `apoio`.
+  - O print entra no acervo com o link e a data (`acervo.py adicionar ... --url`).
+  - O veículo e a data vão no campo `fonte`.
+- Sem print, `veiculo` + `manchete` + `autores` compõem o recorte com o **título exato** da fonte.
+  - `==trecho==` marca uma parte do título.
+  - Nunca resuma nem traduza dentro do recorte. A leitura da Cauly vai no título do slide.
 - Não use notícia de concorrente nem cite concorrente.
 
 ### Gráficos e diagramas
-- Só com dado real e fonte na tela. Ilustrativo (horas de um dia, por exemplo) leva o `kicker` "Exemplo".
-- No máximo 5 barras ou 4 etapas. Uma cor de destaque (moss), o resto preto no branco ou branco no preto.
-- O número aparece escrito na barra; nada de eixo com escala inventada.
-- Rótulos em Plus Jakarta, sem caixa colorida, sem ícone.
+- Só com dado real e fonte na tela.
+- Ilustrativo (horas de um dia, no modelo 1) leva o `kicker` "Exemplo".
+- No máximo 4 barras, 3 etapas ou 2 marcos na régua.
+- Um destaque em moss. O resto fica preto no branco ou branco no preto.
+- O valor aparece escrito na barra. Nada de eixo com escala inventada, legenda de cores ou ícone.
 
 ## Ritmo (o que impede a cara de template)
-- Por carrossel: no máximo **duas variações diferentes**, e nunca a mesma em dois slides seguidos.
+- Modelos 1 e 2: no máximo **duas variações diferentes** por carrossel, e nunca a mesma em dois slides seguidos. Modelo 6: segue a sequência acima.
 - Capa e fim seguem iguais ao modelo base.
 - A mesma variação não aparece no slide 2 de dois carrosséis seguidos da grade.
-- No modelo 1, a lista riscada e a linha do dia valem uma vez por carrossel. No modelo 6, recorte ou notícia abre o tema
-  (slide 2 ou 3) e o gráfico ou a régua vem depois, para provar.
+- No modelo 1, a lista riscada e a linha do dia valem uma vez por carrossel.
 - Fotos de uma mesma cena em ângulos diferentes ajudam a dar continuidade (sequência, três tempos, plano e detalhe).
 
 ## O que nunca muda

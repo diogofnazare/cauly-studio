@@ -347,13 +347,13 @@ html, body { margin: 0; }
 .cel .zoomq { position: absolute; border: 3px solid var(--marca-texto); border-radius: 2px; }
 
 /* barras (modelo 6): gráfico de barras horizontal, no máximo 5 barras, uma em destaque */
-.barras { position: absolute; left: var(--m); right: var(--m); top: 460px; display: flex; flex-direction: column; gap: 30px; font-family: var(--sans); }
-.barras .r { display: grid; grid-template-columns: 330px 1fr; align-items: center; gap: 24px; }
-.barras .k { font: 600 31px/1.2 var(--sans); }
-.barras .tr { position: relative; height: 66px; }
-.barras .br { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); border-radius: 3px; }
+.barras { position: absolute; left: var(--m); right: var(--m); top: 460px; display: flex; flex-direction: column; gap: 40px; font-family: var(--sans); }
+.barras .r { display: grid; grid-template-columns: 360px 1fr; align-items: center; gap: 24px; }
+.barras .k { font: 600 34px/1.2 var(--sans); }
+.barras .tr { position: relative; height: 84px; }
+.barras .br { position: absolute; left: 0; top: 20px; bottom: 20px; background: var(--ink); border-radius: 3px; }
 .barras .r.hl .br { background: var(--moss); }
-.barras .vl { position: absolute; top: 50%; transform: translateY(-50%); font: 700 34px var(--sans); white-space: nowrap; }
+.barras .vl { position: absolute; top: 50%; transform: translateY(-50%); font: 700 40px var(--sans); white-space: nowrap; }
 .barras .un { font: 500 24px var(--sans); color: var(--muted); margin-top: 6px; }
 .escuro .barras .br { background: rgba(255,255,255,.82); }
 .escuro .barras .r.hl .br { background: var(--moss); }
@@ -382,6 +382,19 @@ html, body { margin: 0; }
 .t-noticia .foto { position: absolute; left: 0; right: 0; top: 0; height: 600px; background: var(--night) center/cover no-repeat; }
 .t-noticia .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.35)); }
 .t-noticia .clip { top: 440px; }
+
+
+/* ===== modelo 6, grade fixa (v3): zona A título (150–420) · zona B uma prova (470–1010) · zona C apoio opcional (1040–1150) · fonte ===== */
+.t-recorte.solo .clip { left: 96px; right: 96px; top: 500px; padding: 54px 60px 58px; }
+.t-recorte.solo .clip .ti { font-size: 44px; line-height: 1.2; }
+.t-recorte.solo .clip .ve { font-size: 21px; }
+.t-recorte.solo .clip .au { font-size: 24px; }
+.regua .lb { font-size: 34px; }
+.regua .lb small { font-size: 25px; }
+/* sem apoio, a prova desce para o centro óptico da zona B */
+.t-regua.solo .regua { top: 610px; }
+.t-barras.solo .barras { top: 520px; }
+.t-fluxo.solo .fluxo6 { top: 540px; }
 
 /* ---------- VERSÃO CLARA ("luz": "clara"): véu branco UNIFORME (mesmo tom na foto inteira) e todo o texto em tinta ---------- */
 :root { --veu-claro: rgba(255,255,255,.72); }
@@ -499,13 +512,13 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     if (t === "recorte" || t === "regua" || t === "objeto" || t === "calendario") { const h = el("div", "hd"); if (s.rotulo) h.appendChild(el("div", "rot", rich(s.rotulo))); if (s.titulo) h.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(h); }
     if (t === "recorte") { const c = el("div", "clip"); if (s.print) c.innerHTML = `<img src="${base}${s.print}" alt="">`;
       else c.innerHTML = `<div class="ve">${s.veiculo || ""}</div><div class="ti">${String(s.manchete || "").replace(/==([\s\S]+?)==/g, "<mark>$1</mark>")}</div>${s.autores ? `<div class="au">${s.autores}</div>` : ""}`;
-      if (s.clipTop) c.style.top = s.clipTop + "px"; root.appendChild(c); if (s.apoio) add("ap", s.apoio); }
+      if (s.clipTop) c.style.top = s.clipTop + "px"; root.appendChild(c); if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
     if (t === "regua") { const r = el("div", "regua"), [v0, v1] = s.escala || [0, 2], W = 912, X = (v) => (v - v0) / (v1 - v0) * W;
       r.appendChild(el("div", "ln")); (s.marcas || []).forEach((v) => { const k = el("div", "tk"); k.style.left = X(v) + "px"; r.appendChild(k); const l = el("div", "v", String(v).replace(".", ",")); l.style.left = X(v) + "px"; r.appendChild(l); });
       (s.faixas || []).forEach(([de, ate]) => { const f = el("div", "fx"); Object.assign(f.style, { left: X(de) + "px", width: X(ate) - X(de) + "px" }); r.appendChild(f); });
       (s.pontos || []).forEach((v) => { const p = el("div", "pt"); p.style.left = X(v) + "px"; r.appendChild(p); });
       (s.rotulos || []).forEach(([v, txt, onde, alinha]) => { const l = el("div", "lb", rich(txt)); l.style[onde === "baixo" ? "top" : "bottom"] = onde === "baixo" ? "250px" : "160px"; if (alinha === "dir") { l.style.right = W - X(v) + "px"; l.style.textAlign = "right"; } else l.style.left = X(v) + "px"; r.appendChild(l); });
-      root.appendChild(r); if (s.apoio) add("ap", s.apoio); }
+      root.appendChild(r); if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
     if (t === "meia") { const f = el("div", "foto"); if (s.foto) f.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) f.style.backgroundPosition = s.foco; root.appendChild(f);
       const x = el("div", "txt"); if (s.rotulo) x.appendChild(el("div", "rot", rich(s.rotulo))); x.appendChild(el("div", "valor", `${s.valor}${s.unidade ? `<small>${s.unidade}</small>` : ""}`)); x.appendChild(el("div", "frase", rich(s.frase))); root.appendChild(x); }
     if (t === "objeto") { const o = el("div", "obj3d"); o.innerHTML = s.objeto === "pilha" ? pilha(s) : calendario3d(s); root.appendChild(o); if (s.apoio) add("ap", s.apoio); }
@@ -520,8 +533,8 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     if (t === "barras" || t === "fluxo") { const h = el("div", "hd"); if (s.rotulo) h.appendChild(el("div", "rot", rich(s.rotulo))); if (s.titulo) h.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(h); }
     if (t === "barras") { const b = el("div", "barras"), mx = s.max || Math.max(...(s.dados || []).map((d) => d[1])); if (s.top) b.style.top = s.top + "px";
       (s.dados || []).forEach(([k, v, hl]) => { const r = el("div", "r" + (hl ? " hl" : "")); r.appendChild(el("div", "k", rich(k))); const tr = el("div", "tr"); const br = el("div", "br"); const pct = v / mx * 78; br.style.width = pct + "%"; tr.appendChild(br); const vl = el("div", "vl", String(v).replace(".", ",") + (s.sufixo || "")); vl.style.left = `calc(${pct}% + 16px)`; tr.appendChild(vl); r.appendChild(tr); b.appendChild(r); });
-      if (s.unidade) b.appendChild(el("div", "un", rich(s.unidade))); root.appendChild(b); if (s.apoio) add("ap", s.apoio); }
-    if (t === "fluxo") { const f = el("div", "fluxo6"); if (s.top) f.style.top = s.top + "px"; (s.etapas || []).forEach(([k, v, hl]) => { const e = el("div", "e" + (hl ? " hl" : "")); e.appendChild(el("div", "k", rich(k))); e.appendChild(el("div", "v", rich(v))); f.appendChild(e); }); root.appendChild(f); if (s.apoio) add("ap", s.apoio); }
+      if (s.unidade) b.appendChild(el("div", "un", rich(s.unidade))); root.appendChild(b); if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
+    if (t === "fluxo") { const f = el("div", "fluxo6"); if (s.top) f.style.top = s.top + "px"; (s.etapas || []).forEach(([k, v, hl]) => { const e = el("div", "e" + (hl ? " hl" : "")); e.appendChild(el("div", "k", rich(k))); e.appendChild(el("div", "v", rich(v))); f.appendChild(e); }); root.appendChild(f); if (s.apoio) add("ap", s.apoio); else root.classList.add("solo"); }
     if (t === "noticia") { const f = el("div", "foto"); if (s.foto) f.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) f.style.backgroundPosition = s.foco; root.appendChild(f);
       const c = el("div", "clip"); if (s.print) c.innerHTML = `<img src="${base}${s.print}" alt="">`; else c.innerHTML = `<div class="ve">${s.veiculo || ""}</div><div class="ti">${String(s.manchete || "").replace(/==([\s\S]+?)==/g, "<mark>$1</mark>")}</div>${s.autores ? `<div class="au">${s.autores}</div>` : ""}`; root.appendChild(c); if (s.apoio) add("ap", s.apoio); }
     if (s.fonte) add("fonte", s.fonte);
