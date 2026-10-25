@@ -48,6 +48,8 @@ Registre sempre o link de origem de cada arquivo.
 - Tudo é função pura de `t` (`seek(t)`): sem transição CSS, timers, `Math.random`, `Date`.
 - Número sem fonte → `"example": true`. Copy sem emoji, sem exclamação.
 - Não diga "pronto" sem ter aberto e checado o PNG / contact sheet.
+- Reels: motion próprio (cenários, objetos, metáforas, não só a interface) conta a história; b-roll só dá clima e
+  ocupa no máximo um terço das batidas. Ver `docs/reels-modelos.md` e `docs/motion-cenas.md`.
 - Músicas, fotos e b-roll só de fontes livres ou do próprio time. Nunca reaproveite marca, voz ou música de referência.
 
 ## Esforço sugerido (Opus)

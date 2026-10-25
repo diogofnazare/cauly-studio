@@ -1,6 +1,8 @@
 # Cenas de motion (templates/reels-dinamico)
 
-Regra de uso: **vídeo do Pexels para clima, motion desenhado em código para contar a história.**
+Regra de uso: **vídeo do Pexels para clima, motion desenhado em código para contar a história.** Motion próprio é
+pilar do estilo (decisão de 25/10/2026, detalhes em `docs/reels-modelos.md`): b-roll em no máximo um terço das batidas,
+e quando nenhuma cena abaixo serve, cria-se um `kind` novo em vez de cair no b-roll genérico.
 Sempre que a fala descreve algo abstrato (um conceito, um processo, uma comparação, o produto trabalhando),
 a cena é motion, não b-roll. B-roll entra quando a fala é uma cena do dia a dia (noite, teclado, relógio).
 
