@@ -4,7 +4,7 @@
   python engine/tools/sfx.py briefs/X.json --voice assets/audio/X-voz.wav --out assets/audio/X-mix.wav
 
 Eventos lidos do brief: transição whip/zoom → whoosh; flash → whoosh curto; shake → impacto grave;
-pops da cena "caos" → pop; tmerge da cena "ordem" → subida + impacto. SFX ficam ~18 dB abaixo da voz.
+pops da cena "caos" → pop; tmerge da cena "ordem" → subida + impacto; luz da cena "clareia" → subida + explosão. SFX ficam ~18 dB abaixo da voz.
 """
 import argparse, json, subprocess
 import numpy as np, soundfile as sf
@@ -58,6 +58,8 @@ def main():
         for k in s.get("pops", []): put(pop(), k, 0.8)
         if s.get("kind") == "ordem": put(riser(), s["tmerge"] - 0.9, 0.7)
         if s.get("kind") in ("crowd", "arena") and s.get("tleaf"): put(riser(0.6), s["tleaf"] - 0.6, 0.5)
+        if s.get("kind") == "clareia":  # explosão de luz: subida até o instante, estrondo grave e estouro de ruído
+            put(riser(1.2), s["tlight"] - 1.2, 0.8); put(thump(1.4), s["tlight"], 1.3); put(whoosh(0.9, 200, 7000), s["tlight"] - 0.05, 1.0)
     track = track / max(1e-9, np.abs(track).max()) * a.gain
     v, sr = sf.read(a.voice, dtype="float64")
     if v.ndim > 1: v = v.mean(axis=1)

@@ -208,16 +208,21 @@
     },
     {
       "at": 18.15,
-      "kind": "clip",
+      "kind": "relogio",
+      "theme": "dark",
       "in": "zoom",
-      "src": "assets/broll/pexels/relogio-ponteiros.webm",
-      "from": 0,
-      "text": [
+      "h0": 18,
+      "h1": 22,
+      "tarr": 20.3,
+      "y": 1150,
+      "lines": [
         {
           "t": "Faz parte\nda rotina.",
-          "at": 20.4
+          "at": 20.4,
+          "y": 300
         }
-      ]
+      ],
+      "tin": 0
     },
     {
       "at": 22.45,
@@ -242,23 +247,25 @@
     },
     {
       "at": 29.5,
-      "kind": "clip",
-      "in": "zoom",
-      "src": "assets/broll/pexels/digitando-codigo.webm",
-      "from": 2,
-      "dim": 0.74,
-      "text": [
+      "kind": "clareia",
+      "in": "cut",
+      "tlight": 29.7,
+      "dlight": 0.8,
+      "lines": [
         {
           "t": "A Cauly nasceu de\n**não aceitar.**",
-          "style": "slam",
-          "at": 29.6
+          "at": 30.3,
+          "y": 230
         }
+      ],
+      "shake": [
+        29.7
       ]
     },
     {
       "at": 33.25,
       "kind": "type",
-      "theme": "dark",
+      "theme": "light",
       "in": "whip",
       "lines": [
         {
@@ -306,7 +313,8 @@
           "t": "À tarde bate uma fome forte.",
           "at": 38.9
         }
-      ]
+      ],
+      "theme": "light"
     },
     {
       "at": 40.35,
@@ -334,7 +342,8 @@
           "at": 43.05,
           "y": 130
         }
-      ]
+      ],
+      "theme": "light"
     },
     {
       "at": 44.6,
@@ -357,7 +366,8 @@
           "at": 44.7
         }
       ],
-      "speed": 0.85
+      "speed": 0.85,
+      "theme": "light"
     },
     {
       "at": 47.65,
