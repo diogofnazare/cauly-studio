@@ -31,6 +31,9 @@ Sem voz ainda? Use `vo` (frases com `at`/`end` estimados) em vez de `script`; qu
 Telas da plataforma como B-roll: renderize um template de demo com `--query clean=1` e converta com `prep_broll.py`
 (exemplo completo: `briefs/2026-10-22-transcricao-broll.json`).
 
+Motion próprio primeiro: para Reels, prefira `templates/reels-dinamico` com cenas desenhadas em código (cenários,
+objetos, metáforas) e use b-roll só para clima, em no máximo um terço das batidas (`docs/reels-modelos.md`).
+
 Regras: corte no início da palavra-pivô (veja os tempos em `words`); um card a cada 2–3 b-rolls; segmentos de 2–4 s; legenda some durante `card` (o card já diz).
 
 ## Render

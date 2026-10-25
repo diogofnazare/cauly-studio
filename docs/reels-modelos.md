@@ -14,7 +14,21 @@ legenda palavra a palavra gerada da voz, texto na tela fora das faixas de 250 px
 ## Quando usar cada formato de edição
 - **Motion da plataforma:** o assunto é a Cauly fazendo algo. Câmera vai até o controle, ação real, resultado.
 - **Post animado (sem explicação):** uma cena de dor que se entende sozinha; ritmo pela música.
-- **Narrado:** precisa explicar, opinar ou contar bastidor. A voz conduz; imagem muda a cada 2–4 s.
+- **Narrado:** precisa explicar, opinar ou contar bastidor. A voz conduz; imagem muda a cada 2–4 s, com motion próprio
+  como base e b-roll de apoio (ver seção abaixo).
+
+## Motion próprio é pilar da edição (decisão do Diogo, 25/10/2026)
+O estilo da Cauly não é "b-roll do Pexels com legenda". O que mais funcionou no manifesto foram as cenas criadas
+em código: cenários, objetos, metáforas e animações próprias, **e não só a interface da plataforma**.
+- **Motion conta a história, b-roll dá clima.** Conceito, processo, comparação, metáfora ou o produto trabalhando:
+  cena de motion. Cena concreta do dia a dia (noite, teclado, celular vibrando): b-roll pode entrar.
+- **Proporção:** b-roll em no máximo um terço das batidas. Referência: manifesto v6, 5 clipes em 14 segmentos.
+- **Três tipos de motion, não só tela:** (1) objetos e cenários desenhados (cards de caderno, WhatsApp, planilha,
+  relógio, cenas 3D); (2) metáforas animadas (multidão, gigante, caos que vira ordem); (3) tela real da Cauly.
+- **Objetos persistentes:** o mesmo objeto atravessa cenas e muda de estado (os cards do caos viram o resumo).
+- **Cena nova quando nenhuma serve:** se a fala pede uma imagem que não existe em `docs/motion-cenas.md`,
+  desenhar um `kind` novo no template em vez de cair no b-roll genérico, e registrar no catálogo.
+- No roteiro, a coluna de imagem diz em cada batida **motion (qual cena)** ou **b-roll (qual clipe)**.
 
 ## Regras de edição (todas)
 - Primeiro frame já em movimento; gancho em texto grande no centro.
