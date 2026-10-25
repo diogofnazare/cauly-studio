@@ -1,0 +1,85 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/pexels/3847603-jpg.jpg",
+      "foco": "50% 50%",
+      "titulo": "O seu domingo\nacaba às 20h.\nDepois disso, começa a segunda."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/4009407-jpg.jpg",
+      "a": "20h. A família vai **para o sofá.**",
+      "b": "Você vai para a mesa da sala e abre a lista da semana. A primeira paciente é **segunda, às 8h.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/5615069-jpg.jpg",
+      "a": "Para revisar a prescrição dela, você precisa dos **exames que ela mandou** na sexta.",
+      "b": "Estão no e-mail. Ou no WhatsApp. Você procura **nos dois.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/7108388-jpg.jpg",
+      "a": "20h40. Com os exames na mão, você pode seguir.",
+      "b": "Mas para ajustar a prescrição falta o que ela contou na última consulta. O prontuário **ficou pela metade.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/mockups/domingo-mensagem.png",
+      "veu": {
+        "top": 0.72,
+        "mid": 0.08,
+        "bot": 0.78
+      },
+      "a": "21h30. **Prontuário completo.**",
+      "b": "Aí você lembra: na sexta, ela pediu para **trocar** o horário de segunda."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/mockups/domingo-agenda.png",
+      "veu": {
+        "top": 0.72,
+        "mid": 0.08,
+        "bot": 0.78
+      },
+      "a": "Você reorganiza **a agenda.**",
+      "b": "Ela vai para as 14h. A das 14h, para quarta. Cada troca, uma mensagem **esperando resposta.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/mockups/domingo-pagamento.png",
+      "veu": {
+        "top": 0.72,
+        "mid": 0.08,
+        "bot": 0.78
+      },
+      "a": "22h15. A paciente que foi para quarta já tinha **pago a consulta?**",
+      "b": "Você abre o extrato do banco ao lado da **planilha.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/30231780-jpg.jpg",
+      "a": "23h. **Notebook fechado.**",
+      "b": "Foram três horas de trabalho. Boa parte delas **procurando** onde cada coisa estava."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/31296628-jpg.jpg",
+      "a": "O preparo da semana faz parte do trabalho.",
+      "b": "O que pesa é ele estar em **seis lugares** diferentes."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/pexels/3847603-jpg.jpg",
+      "foco": "50% 45%",
+      "titulo": "Quantas abas você abriu\nneste domingo?",
+      "cta": "Manda para a colega que está assim agora"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}
