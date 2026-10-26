@@ -19,7 +19,8 @@ qualquer agente que leia este arquivo / `AGENTS.md`.
 | Vídeo narrado com b-roll | `templates/video-narrado` | MP4 9:16 + áudio | `video-narrado` |
 
 ## Fluxo padrão
-pauta → brief JSON em `briefs/` → **mostrar o plano ao usuário** → render → `revisao-de-frames` → corrigir → entregar em `out/`.
+pauta → brief JSON em `briefs/` (com o bloco `legenda`) → **mostrar o plano ao usuário** (copy, peça e legenda) → render →
+`revisao-de-frames` → corrigir → `legenda.py checar` → entregar em `out/` a peça e `out/X-legenda.md`.
 
 ## Comandos
 ```
@@ -27,6 +28,8 @@ python engine/render.py still  templates/post-estatico --data briefs/X.json --ou
 python engine/render.py slides templates/carrossel-editorial --data briefs/X.json --outdir out/X --sheet
 python engine/render.py sheet  templates/<família>     --data briefs/X.json --out out/X-sheet.png [--every 0.5] [--from 9 --to 12]
 python engine/render.py video  templates/<família>     --data briefs/X.json --out out/X.mp4 [--draft] [--audio voz.wav] [--music trilha.mp3]
+python engine/tools/legenda.py checar briefs/X.json      # regras da legenda (docs/legendas.md)
+python engine/tools/legenda.py exportar briefs/X.json    # out/X-legenda.md pronto para copiar
 python engine/serve.py         # preview no navegador com play/scrub
 ```
 - **Início de sessão (nuvem ou local):** rode `./setup.sh`. Ele instala o que falta, clona o acervo, cria os atalhos
@@ -53,6 +56,8 @@ Registre sempre o link de origem de cada arquivo.
 - Nada de hex, fonte ou logo fora de `brand/`. Logo nunca redesenhado de memória.
 - Tudo é função pura de `t` (`seek(t)`): sem transição CSS, timers, `Math.random`, `Date`.
 - Número sem fonte → `"example": true`. Copy sem emoji, sem exclamação.
+- Toda peça sai com legenda (`docs/legendas.md`): tamanho inverso ao quanto a peça já explica, CTA igual ao da peça,
+  fonte de todo número, até 5 hashtags de nutricionista e do tema. Nada de #reels, #viral, #explore.
 - Não diga "pronto" sem ter aberto e checado o PNG / contact sheet.
 - Músicas, fotos e b-roll só de fontes livres ou do próprio time. Nunca reaproveite marca, voz ou música de referência.
 

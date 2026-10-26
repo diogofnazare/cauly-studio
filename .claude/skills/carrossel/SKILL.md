@@ -23,7 +23,7 @@ O template antigo `templates/carrossel` não é mais usado para feed.
 2b. **Escolher as variações** (só modelos 1, 2 e 6): leia `docs/carrossel-variacoes.md`. Base na maior parte do miolo;
    troque pela variação só os slides em que a informação tem forma própria (tempo passando, detalhe, lista, lugares
    espalhados, faixa de valores, comparação, etapas, notícia). No máximo duas variações por carrossel, nunca seguidas.
-3. **Mostrar o plano** (modelo + copy por slide + fotos) e esperar o ok.
+3. **Mostrar o plano** (modelo + copy por slide + fotos + **legenda e hashtags**, `docs/legendas.md`) e esperar o ok.
 4. **Criar o brief a partir do modelo:**
    `python engine/tools/novo_carrossel.py <1|2|6> <nome>` → `briefs/AAAA-MM-DD-<nome>.json`. Trocar copy e fotos, sem mexer na estrutura.
 5. **Checar fotos repetidas:** `python engine/tools/acervo.py checar briefs/X.json`. Se acusar foto já publicada,
@@ -31,7 +31,9 @@ O template antigo `templates/carrossel` não é mais usado para feed.
    Use fotos novas também entre carrosséis do mesmo modelo, para os posts não parecerem iguais.
 6. **Renderizar:** `python engine/render.py slides templates/carrossel-editorial --data briefs/X.json --outdir out/X --sheet`
 7. **Revisar** `out/X/_sheet.png` (skill `revisao-de-frames`), corrigir e entregar os PNGs em ordem.
-8. **Depois de publicado:** `python engine/tools/acervo.py publicar briefs/X.json` e `acervo.py salvar "Publicado: X"`,
+8. **Legenda:** `python engine/tools/legenda.py checar briefs/X.json`, depois `exportar`; `out/X-legenda.md` vai junto dos PNGs.
+   Carrossel narrativo (modelos 1 e 2) é peça explicativa: legenda curta. Modelo 6 é média: legenda traz contexto e fonte.
+9. **Depois de publicado:** `python engine/tools/acervo.py publicar briefs/X.json` e `acervo.py salvar "Publicado: X"`,
    para as fotos ficarem marcadas no catálogo do acervo.
 
 ## Regras fixas

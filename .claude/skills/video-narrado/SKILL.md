@@ -12,6 +12,10 @@ Leia antes: `cauly-marca`. Edição mais simples que o motion no app, mas **nunc
 2. **Voz**: gravação própria ou TTS (ElevenLabs etc.) em `assets/audio/voz.wav`.
 3. **B-roll**: fotos em `assets/fotos/` ou clipes em `assets/broll/` (rode `python engine/tools/prep_broll.py assets/broll/*.mp4` para converter em .webm).
 
+## Legenda (obrigatória)
+Reels narrado conta a história na voz: legenda curta, sem repetir a fala, com versão TikTok. Regras em `docs/legendas.md`; bloco `legenda` no brief,
+`python engine/tools/legenda.py checar briefs/X.json` e `exportar` para entregar `out/X-legenda.md` junto da peça.
+
 ## Tempos (sincronia com a voz — técnica do video-talkcraft)
 - Com voz: `python engine/tools/captions.py whisper assets/audio/voz.wav --merge briefs/X.json --keywords "nove,horas"`
 - Com SRT: `... captions.py srt voz.srt --merge briefs/X.json`
