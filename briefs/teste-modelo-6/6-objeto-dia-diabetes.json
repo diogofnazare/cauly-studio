@@ -1,0 +1,45 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "manchete",
+      "foto": "assets/acervo/foto/pexels/6172482.jpg",
+      "foco": "50% 40%",
+      "titulo": "Dia Mundial",
+      "tarja": "do Diabetes.",
+      "sub": "14 de novembro →"
+    },
+    {
+      "t": "objeto",
+      "titulo": "Marque na agenda\ndo consultório.",
+      "mesLabel": "NOVEMBRO",
+      "dia": "14",
+      "objTop": 720
+    },
+    {
+      "t": "numero",
+      "escuro": true,
+      "valor": "589 milhões",
+      "frase": "de adultos vivem com diabetes no mundo.",
+      "fonte": "Fonte: International Diabetes Federation. IDF Diabetes Atlas, 11ª ed., 2025."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/acervo/foto/pexels/28587503.jpg",
+      "tag": "Na semana",
+      "titulo": "Abra espaço\nna agenda.",
+      "apoio": "Convide quem já é paciente para **rever o plano.**"
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/pexels/luminaria-quadro.jpg",
+      "foco": "50% 40%",
+      "titulo": "Salve a data.",
+      "apoio": "E mande para quem atende com você."
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}
