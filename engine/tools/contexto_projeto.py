@@ -7,7 +7,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PARTS = [("Marca e voz", "brand/brand.md"), ("Dores da nutricionista", "brand/DORES.md"), ("Regras de movimento", "brand/MOTION.md"),
-         ("Carrosséis: os 6 modelos", "docs/carrossel-modelos.md"), ("Reels: os 5 modelos", "docs/reels-modelos.md"),
+         ("Carrosséis: modelos 1, 2 e 6", "docs/carrossel-modelos.md"), ("Reels: os 5 modelos", "docs/reels-modelos.md"),
          ("Cenas de motion", "docs/motion-cenas.md"), ("Banco de ganchos", "docs/ganchos.md"),
          ("Roteirista (método)", ".claude/skills/roteiro/SKILL.md"), ("Regras do repositório", "CLAUDE.md")]
 
