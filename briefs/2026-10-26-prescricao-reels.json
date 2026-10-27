@@ -401,7 +401,7 @@
    "in": "cut",
    "lines": [
     {
-     "t": "Quase nada foi trabalho\nde **nutricionista**.",
+     "t": "Quase nada foi\ntrabalho de\n**nutricionista**.",
      "at": 40.4,
      "y": 1340
     }
