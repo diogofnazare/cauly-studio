@@ -1,0 +1,78 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2d/s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Minha agenda tinha horário.\nEu é que não tinha."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2d/s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Ela me perguntou como eu dava conta\nde atender mais gente.",
+      "fotoB": "assets/acervo/foto/ia/2d/s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Eu não mostrei a minha agenda.\nMostrei a minha semana."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2d/s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Plano alimentar não se monta\nno intervalo entre duas consultas.",
+      "fotoB": "assets/acervo/foto/ia/2d/s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Eu tenho um bloco fixo na semana\nsó para prescrever."
+    },
+    {
+      "t": "lado",
+      "fotos": [
+        {
+          "foto": "assets/acervo/foto/ia/2d/s4-esq.jpg",
+          "foco": "50% 50%",
+          "leg": "Mensagem tem hora\npara ser respondida."
+        },
+        {
+          "foto": "assets/acervo/foto/ia/2d/s4-dir.jpg",
+          "foco": "50% 50%",
+          "leg": "Na consulta, a paciente\ntem você inteira."
+        }
+      ]
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2d/s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "E parei de fazer na mão\no que não precisava.",
+      "fotoB": "assets/acervo/foto/ia/2d/s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Ficha, plano e retorno da paciente\nhoje ficam num lugar só."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2d/s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "O que mais rouba horário\nda sua semana?",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "A agenda tinha espaço. O que faltava era semana.\n\nAtender mais pacientes começou quando a prescrição ganhou um bloco fixo, o WhatsApp ganhou hora para ser respondido e o que era repetido saiu da mão. A consulta continuou do mesmo tamanho. O que mudou foi o que acontecia em volta dela.\n\nO que mais rouba horário da sua semana? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#consultorioproprio",
+      "#gestaodeconsultorio",
+      "#rotinadenutricionista",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel com duas nutricionistas no consultório: a mais experiente mostra para a mais nova como organiza a semana, com um bloco fixo para prescrever e o celular virado durante a consulta.",
+    "threads": "Minha agenda tinha horário. Eu é que não tinha.\n\nO plano alimentar era montado no intervalo entre duas consultas e o WhatsApp era respondido no meio de todas. Atender mais gente começou quando a semana ganhou forma antes da agenda.\n\nO que mais rouba horário da sua semana?",
+    "threads_tag": "Nutricionistas"
+  }
+}
