@@ -23,6 +23,7 @@ ficam registrados com o motivo, para ninguém repetir.
 | Prescrever é a parte fácil | Contradiz a dor real (prescrever é a parte difícil) |
 | Todo mundo conhece Davi e Golias | Metáfora solta sem a nutri nos 3 primeiros segundos |
 | Paciente que não come verdura e quer secar em uma semana | Caricato, a nutri se sente atacada |
+| Confissão de descuido ("prometeu pra amanhã e mandou na sexta", "fingiu que lembrava", "acho que ela disse") | Passa irresponsabilidade da nutri; a conexão é com o cuidado (27/10) |
 | Qualquer gancho com hora ("às 22h", "8h05") | Diego não quer relógio |
 
 ## Banco (prontos para usar, ainda não testados)
@@ -55,9 +56,9 @@ ficam registrados com o motivo, para ninguém repetir.
 - Vou ver minha agenda e te falo. [5]
 
 ### 5. Confissão
-- Eu já montei plano em cima de um acho que ela disse. [1]
-- Eu já fingi que lembrava de uma paciente. [4]
-- Eu já respondi paciente no meio de outra consulta. [3]
+- Já li rótulo no mercado por foto pra uma paciente. [3]
+- Já comemorei o exame de uma paciente como se fosse o meu. [7]
+- Coisas que só quem é nutri entende. [7]
 - Eu já perdi paciente sem nem perceber que ela tinha ido embora. [5]
 
 ### 6. Contraste de identidade

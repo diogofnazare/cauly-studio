@@ -86,7 +86,7 @@ Os 8 tipos que usamos (exemplos no `docs/ganchos.md`):
 2. **A conta:** "Uma hora de consulta. Três horas de plano."
 3. **Fala de alguém de casa:** "Mas hoje você nem tem paciente."
 4. **Fala da paciente:** "Nutri, o plano já saiu?"
-5. **Confissão:** "Eu já montei plano em cima de um acho que ela disse."
+5. **Confissão (do cuidado, nunca de descuido):** "Já li rótulo no mercado por foto pra uma paciente."
 6. **Contraste de identidade:** "Eu não estudei quatro anos pra procurar exame no WhatsApp."
 7. **Só quem é sabe:** "Todo mundo acha que nutri só trabalha na consulta."
 8. **A perda:** "Ela amou a consulta. E nunca mais voltou."
@@ -215,5 +215,9 @@ As versões novas de 2D, 2E e 2F estão nos briefs `briefs/2026-11-04-minha-agen
 - [ ] Legenda do post e hashtags prontas (`docs/legendas.md`).
 
 ## 10. Quando o Diego corrigir
+- (27/10, Reels "Toda nutri já fez") Confissão nunca mostra descuido ou irresponsabilidade da nutri ("prometeu pra
+  amanhã e mandou na sexta", "fingiu que lembrava", "montou em cima de um acho que ela disse"). O tom é conexão com
+  a profissão: o cuidado que ninguém vê. "Acho que ela disse" está gasto: não usar.
+- Pronome sempre com dono claro: "o exame dela" só depois de a paciente aparecer na frase ("o exame da paciente").
 Toda correção dele vira uma linha aqui (regra ou exemplo de antes e depois) e, se for de gancho, entra no
 `docs/ganchos.md`. O guia só funciona se aprender a cada peça.
