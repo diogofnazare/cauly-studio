@@ -15,7 +15,9 @@ Passe o checklist da seção 9 do guia antes de mostrar ao Diego.
 1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e por quê, em uma linha.
 2. **3 ganchos** de tipos diferentes, cada um com: frase falada (≤ 12 palavras), texto na tela (≤ 8 palavras),
    o que aparece no primeiro frame (com movimento).
-3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem.
+3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem. Na imagem,
+   dizer se é **motion** (qual cena de `docs/motion-cenas.md`, ou cena nova a criar) ou **b-roll**; b-roll em no máximo
+   um terço das batidas, só para cena concreta do dia a dia.
 4. **Fecho**: uma ação só (comentar ou mandar para uma colega).
 5. **Legenda** (`docs/legendas.md`): densidade da peça, legenda do Instagram com até 5 hashtags, texto alternativo,
    versão TikTok (Reels) e Threads (carrossel). Vai para o campo `legenda` do brief.
