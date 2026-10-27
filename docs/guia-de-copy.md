@@ -32,8 +32,14 @@ Teste rápido: **uma nutri de 28 anos, três anos de consultório, 30 pacientes 
    atende nem lembrar depois.**
 2. **Prescrição com IA no jeito dela.** Exames, transcrição e conversa do WhatsApp entram como contexto; a IA aprende
    como aquela nutri prescreve e sugere alimentos, suplementos e fórmulas; a nutri valida e envia. Ganho: **o plano
-   sai do jeito que ela prescreveria, em minutos, e a decisão continua dela.** Confirmar com o Diego o que já está no
-   ar antes de mostrar tela ou dizer "já faz".
+   sai do jeito que ela prescreveria, em minutos, e a decisão continua dela.**
+   **Ainda não está pronta** (Diego, 27/10). Entra como semente, para validar demanda, nunca como produto à venda:
+   - Falar no condicional ou como o que a gente está construindo: "E se a sua prescrição já viesse do seu jeito?",
+     "A gente está construindo isso. Você usaria?".
+   - Nunca "a Cauly já faz", "teste agora", preço ou prazo. Tela desenhada leva a etiqueta "Conceito · em
+     desenvolvimento" e não imita tela real da plataforma.
+   - CTA de interesse, não de compra: "Comenta EU QUERO que eu te aviso quando abrir." Conta como validação de
+     demanda: registrar quantos pediram.
 
 
 | Mensagem | Como soa | Onde entra |
@@ -95,8 +101,8 @@ soma; empate vai para o mais curto.
 - **Alcance (maioria):** dor, identidade, "só quem é sabe". Gancho que dá vontade de marcar uma colega. CTA de
   comentário curto ou "manda pra uma nutri que vive isso".
 - **Pedido de teste (1 ou 2 por semana):** cena de dor + a Cauly resolvendo na tela real (gravação → contexto
-  clínico → prescrição). CTA de palavra-chave: "Comenta CONSULTA que eu te mando o link pra testar." Só usar quando
-  o link de teste existir e alguém for responder os directs.
+  clínico; a prescrição com IA só como conceito). CTA de palavra-chave: "Comenta CONSULTA que eu te mando o link
+  pra testar." O link de teste é **cauly.co** (também na bio) e o time responde os directs (Diego, 27/10).
 
 Estrutura fixa: **clímax curto → ferroada → pergunta com ação clara.**
 - Ferroada é uma frase que devolve a dor para a vida dela: "Agora multiplica pelas pacientes da sua semana."

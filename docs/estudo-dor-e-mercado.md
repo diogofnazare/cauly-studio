@@ -133,8 +133,9 @@ deboche da paciente.
 
 ## 5. Perguntas ao Diego
 
-Respondidas em 27/10/2026 (resumo no `docs/guia-de-copy.md`, seções 2, 3, 4 e 6). Ficam abertas: o que da
-prescrição com IA já está no ar, e se já existe link de teste e alguém para responder os directs.
+Respondidas em 27/10/2026 (resumo no `docs/guia-de-copy.md`, seções 2, 3, 4 e 6). Também em 27/10: a
+prescrição com IA não está pronta e entra só como semente para validar demanda; o link de teste é cauly.co e o time
+responde os directs.
 Ele não tem frases reais de nutris: a fonte segue sendo a pesquisa (vidIQ, conteúdo de nutris e de outros
 sistemas como referência) e, depois de publicar, os comentários dos nossos posts.
 1. Quem compra a Cauly hoje: recém-formada montando consultório, ou nutri com agenda rodando? Presencial, online?
