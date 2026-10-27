@@ -1,0 +1,338 @@
+{
+ "_nota": "Reels 'Só quem é nutri entende' (27/10/2026): lista de 5 cenas do cuidado que ninguém vê, contador 1/5 a 5/5, CTA de compartilhar. Voz Fernanda (ElevenLabs, take B). Roteiro: /mnt/project-files/roteiro/reels-toda-nutri-ja-fez.md. Tudo em motion próprio, sem tela da plataforma. Pacientes e exames são fictícios.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 36.0,
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 2.17,
+   "text": "Coisas que só quem é nutri entende."
+  },
+  {
+   "at": 2.5,
+   "end": 2.8,
+   "text": "Um."
+  },
+  {
+   "at": 3.15,
+   "end": 5.48,
+   "text": "Receber foto de rótulo do mercado com um:"
+  },
+  {
+   "at": 5.75,
+   "end": 7.18,
+   "text": "nutri, esse aqui pode?"
+  },
+  {
+   "at": 7.46,
+   "end": 8.04,
+   "text": "Dois."
+  },
+  {
+   "at": 8.23,
+   "end": 12.07,
+   "text": "Ouvir quatro minutos de áudio pra responder se a paciente pode comer pão."
+  },
+  {
+   "at": 12.39,
+   "end": 12.9,
+   "text": "Três."
+  },
+  {
+   "at": 13.09,
+   "end": 15.73,
+   "text": "Comemorar o exame da paciente como se fosse o seu."
+  },
+  {
+   "at": 16.01,
+   "end": 16.5,
+   "text": "Quatro."
+  },
+  {
+   "at": 16.69,
+   "end": 20.54,
+   "text": "Lembrar o nome do cachorro da paciente e ter que caçar o exame dela no WhatsApp."
+  },
+  {
+   "at": 20.95,
+   "end": 21.8,
+   "text": "Cinco."
+  },
+  {
+   "at": 22.0,
+   "end": 25.4,
+   "text": "Sair da consulta e continuar pensando nela o resto do dia."
+  },
+  {
+   "at": 25.72,
+   "end": 27.3,
+   "text": "A consulta dura uma hora."
+  },
+  {
+   "at": 27.65,
+   "end": 29.35,
+   "text": "O cuidado, o dia inteiro."
+  },
+  {
+   "at": 29.7,
+   "end": 31.44,
+   "text": "E quase ninguém vê essa parte."
+  },
+  {
+   "at": 31.76,
+   "end": 33.56,
+   "text": "Manda pra uma amiga nutri que entende."
+  }
+ ],
+ "keywords": [
+  "nutri",
+  "rótulo",
+  "pode",
+  "áudio",
+  "pão",
+  "exame",
+  "seu",
+  "cachorro",
+  "whatsapp",
+  "pensando",
+  "hora",
+  "inteiro",
+  "ninguém",
+  "amiga"
+ ],
+ "contador": {
+  "on": [
+   2.4,
+   25.6
+  ],
+  "marks": [
+   2.5,
+   7.46,
+   12.39,
+   16.01,
+   20.95
+  ]
+ },
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "vazio",
+   "lines": [
+    {
+     "t": "Coisas que só\nquem é **nutri**\nentende.",
+     "at": -0.3,
+     "y": 640,
+     "out": 2.25
+    }
+   ]
+  },
+  {
+   "at": 2.4,
+   "kind": "cena",
+   "scene": "conversa",
+   "in": "whip",
+   "nome": "Mariana",
+   "msgs": [
+    {
+     "kind": "rotulo",
+     "at": 3.55
+    },
+    {
+     "txt": "Nutri, esse aqui pode?",
+     "at": 5.75,
+     "hl": 6.3
+    }
+   ],
+   "ptop": 380,
+   "pscale": 1.2
+  },
+  {
+   "at": 7.35,
+   "kind": "cena",
+   "scene": "audio",
+   "in": "whip",
+   "nome": "Camila",
+   "dur": "4:02",
+   "tplay": 8.3,
+   "tfim": 11.5,
+   "tq": 11.35,
+   "pergunta": "…e aí, nutri, posso comer pão?"
+  },
+  {
+   "at": 12.28,
+   "kind": "cena",
+   "scene": "exame",
+   "in": "whip",
+   "label": "Exame · Renata",
+   "tval": 13.2,
+   "tok": 14.55
+  },
+  {
+   "at": 15.9,
+   "kind": "cena",
+   "scene": "ficha",
+   "in": "whip",
+   "nome": "Bruna Costa",
+   "tmark": 17.4
+  },
+  {
+   "at": 18.45,
+   "kind": "cena",
+   "scene": "conversa",
+   "in": "whip",
+   "nome": "Bruna",
+   "scroll": [
+    18.75,
+    19.85,
+    420
+   ],
+   "msgs": [
+    {
+     "txt": "Nutri, comi pizza ontem",
+     "at": 18.45
+    },
+    {
+     "kind": "audio",
+     "txt": "1:48",
+     "at": 18.45
+    },
+    {
+     "kind": "foto",
+     "at": 18.45
+    },
+    {
+     "txt": "Isso conta?",
+     "at": 18.45
+    },
+    {
+     "kind": "fig",
+     "at": 18.5
+    },
+    {
+     "kind": "audio",
+     "txt": "2:10",
+     "at": 18.6
+    },
+    {
+     "kind": "file",
+     "txt": "exame.pdf",
+     "at": 18.7,
+     "hl": 20.0
+    }
+   ],
+   "ptop": 380,
+   "pscale": 1.2
+  },
+  {
+   "at": 20.85,
+   "kind": "cena",
+   "scene": "pensa",
+   "in": "zoom",
+   "nome": "Lúcia",
+   "tbal": 23.2
+  },
+  {
+   "at": 25.6,
+   "kind": "cena",
+   "scene": "iceberg",
+   "in": "zoom",
+   "ttag": 25.9,
+   "tdown": 27.6,
+   "items": [
+    "Rótulo por foto",
+    "Áudio de 4 minutos",
+    "O exame que melhorou",
+    "O nome do cachorro",
+    "Pensar nela depois"
+   ]
+  },
+  {
+   "at": 31.6,
+   "kind": "end",
+   "in": "zoom",
+   "t": "Manda pra uma amiga\nnutri que **entende.**",
+   "campo": "Enviar para…",
+   "tlogo": 33.8
+  }
+ ],
+ "sfx": [
+  {
+   "at": 2.5,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 7.46,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 12.39,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 16.01,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 20.95,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 3.55,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 5.75,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 11.35,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 14.55,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 17.4,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 20.0,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 23.2,
+   "type": "pop",
+   "g": 0.5
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "A consulta dura uma hora. O cuidado, o dia inteiro.\n\nManda pra uma amiga nutri que entende.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#rotinadenutricionista",
+   "#consultoriodenutricao",
+   "#nutri"
+  ],
+  "alt": "Reels animado com cinco cenas da rotina da nutricionista: foto de rótulo no WhatsApp, áudio de quatro minutos, exame da paciente que melhorou, ficha com o nome do cachorro e a conversa onde o exame se perde, e a nutri pensando na paciente até a noite. Fecha com: a consulta dura uma hora, o cuidado, o dia inteiro.",
+  "primeiro_comentario": "A gente aposta que a um é unanimidade."
+ }
+}

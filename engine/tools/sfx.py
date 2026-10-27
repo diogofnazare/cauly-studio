@@ -5,7 +5,7 @@
 
 Eventos lidos do brief: transição whip/zoom → whoosh; flash → whoosh curto; shake → impacto grave;
 pops da cena "caos" → pop; tmerge da cena "ordem" → subida + impacto; luz da cena "clareia" → subida + explosão;
-"sfx" (tick, click, buzz, pop, thump, whoosh, riser) e cada horário novo de "clock" → tique. SFX ficam ~18 dB abaixo da voz.
+"sfx" (plim, tick, click, buzz, pop, thump, whoosh, riser) e cada horário novo de "clock" → tique. SFX ficam ~18 dB abaixo da voz.
 """
 import argparse, json, subprocess
 import numpy as np, soundfile as sf
@@ -57,7 +57,12 @@ def buzz(d=0.62):  # celular vibrando: dois pulsos graves
     s = np.sign(np.sin(2 * np.pi * 150 * t)) * 0.35 + np.sin(2 * np.pi * 300 * t) * 0.3
     return s * gate * (0.6 + 0.4 * np.sin(2 * np.pi * 22 * t))
 
-SONS = {"tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser}
+def plim(d=0.6):  # sininho seco do contador: duas parciais de sino decaindo
+    n = int(d * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 1760 * t) * np.exp(-t * 9) + np.sin(2 * np.pi * 2640 * t) * np.exp(-t * 14) * 0.5
+            + np.sin(2 * np.pi * 4400 * t) * np.exp(-t * 30) * 0.25) * np.minimum(1, t / 0.002) * 0.7
+
+SONS = {"plim": plim, "tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("brief"); ap.add_argument("--voice", required=True); ap.add_argument("--out", required=True)
