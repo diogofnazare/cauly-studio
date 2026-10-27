@@ -493,10 +493,11 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       const lay = (t) => { const K = G.layout; let k = 0; K.forEach((x, i) => { if (t >= x.at) k = i; });
         const A = W[K[Math.max(0, k - 1)].L], B = W[K[k].L], p = k === 0 ? 1 : prog(t, K[k].at, K[k].at + .6, ease.inOut), o = {};
         for (const q in B) o[q] = lerp(A[q], B[q], p); return o; };
-      const C = el("div", "pbar c", '<div class="fl"></div><div class="cd">conduta</div>'), P = el("div", "pbar p"); e.append(C, P);
-      const lc = el("div", "plab", "Consulta"), lp = el("div", "plab", "Prescrição"), v1 = el("div", "pval", "1 h"), v4 = el("div", "pval", "4 h"); e.append(lc, lp, v1, v4);
+      const box = el("div"); box.style.cssText = "position:absolute;inset:0"; e.appendChild(box);
+      const C = el("div", "pbar c", '<div class="fl"></div><div class="cd">conduta</div>'), P = el("div", "pbar p"); box.append(C, P);
+      const lc = el("div", "plab", "Consulta"), lp = el("div", "plab", "Prescrição"), v1 = el("div", "pval", "1 h"), v4 = el("div", "pval", "4 h"); box.append(lc, lp, v1, v4);
       let acc = 0; const pcs = G.pieces.map((pc) => { const d = el("div", "pc", pc.label); P.appendChild(d); const o = { ...pc, d, y0: acc }; acc += pc.h; return o; });
-      const tagC = el("div", "ptag on", "paga"), tagP = el("div", "ptag off", "&nbsp;"); tagP.style.width = "170px"; e.append(tagC, tagP);
+      const tagC = el("div", "ptag on", "paga"), tagP = el("div", "ptag off", "&nbsp;"); tagP.style.width = "170px"; box.append(tagC, tagP);
       const cc = G.condCard ? nc(e, hd("Conduta") + '<div class="bar2" style="width:90%"></div><div class="bar2" style="width:72%"></div><div class="bar2" style="width:80%"></div>', 140, 560, 400) : null;
       const card = s.card && CARDS[s.card] ? CARDS[s.card](s, e) : null;
       const cd = $(".cd", C);
@@ -526,6 +527,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         if (G.tpaga) { const a = spring(t, G.tpaga, "pop"); set(tagC, { left: L.cx + L.cw / 2 - 72 + "px", top: BOT - U + 26 + "px", opacity: L.co * clamp(a * 2), transform: `scale(${lerp(.4, 1, a)})` }); }
         if (G.toff) { const a = spring(t, G.toff, "pop"), sw = Math.sin((t - G.toff) * 5.5) * 14 * Math.exp(-Math.max(0, t - G.toff) * .6);
           set(tagP, { left: L.px + L.pw / 2 - 85 + "px", top: BOT - ph + 30 + "px", opacity: clamp(a * 2) * (1 - sh), transform: `rotate(${sw}deg) scale(${lerp(.4, 1, a)})` }); }
+        if (G.fadeOut) set(box, { opacity: 1 - prog(t, G.fadeOut[0], G.fadeOut[1], ease.inOut) });
         if (card) card(t);
       };
     },
@@ -826,10 +828,11 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         s.wedge.setAttribute("d", sweep > .001 ? `M0,0 L${Math.sin(a0) * R},${-Math.cos(a0) * R} A${R},${R} 0 ${sweep > Math.PI ? 1 : 0} 1 ${Math.sin(a0 + sweep) * R},${-Math.cos(a0 + sweep) * R} Z` : "");
         (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "slam", .07); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
       }
-      if (s.kind === "cena") { s.upd(t); (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "slam", x.stagger ?? .07); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); }); }
+      if (s.kind === "cena") { s.upd(t); (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "slam", x.stagger ?? .07); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) });
+        if (x.moveTo != null) set(x.el, { top: lerp(x.y ?? 360, x.moveTo, prog(t, x.moveAt, x.moveAt + .5, ease.inOut)) + "px" }); }); }
       if (s.kind === "end") {
         if (s.v) set(s.v, { transform: `scale(${lerp(1.12, 1.0, lt / len)})` });
-        animWords($$(".w2", s.t1), t, s.at + .05, "rise", .06);
+        if (s.static) $$(".w2", s.t1).forEach((w) => set(w, { opacity: 1, transform: "none", filter: "none" })); else animWords($$(".w2", s.t1), t, s.at + .05, "rise", .06);
         // segunda frase (ex.: convite depois da pergunta): substitui a primeira, uma camada de texto por vez
         if (s.t2el) { set(s.t1, { opacity: 1 - prog(t, s.at2 - .25, s.at2 - .05) }); animWords($$(".w2", s.t2el), t, s.at2, "rise", .06); }
         const tl = s.tlogo ?? s.at + .9, l = spring(t, tl, "settle"); set(s.lg, { opacity: clamp(l * 1.4), transform: `translateX(-50%) translateY(${(1 - l) * 30}px)` });

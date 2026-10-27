@@ -201,7 +201,11 @@
    53.9,
    55.0
   ],
-  "shrinkTo": 0.28
+  "shrinkTo": 0.28,
+  "fadeOut": [
+   55.0,
+   55.35
+  ]
  },
  "sfx": [
   {
@@ -321,7 +325,8 @@
    "tstr": [
     13.6,
     14.6
-   ]
+   ],
+   "tin": 12.35
   },
   {
    "at": 16.05,
@@ -425,16 +430,18 @@
      "t": "Comenta\n**PRESCRIÇÃO**",
      "at": 51.85,
      "y": 1340,
-     "out": 55.3
+     "moveTo": 640,
+     "moveAt": 55.0
     }
    ]
   },
   {
-   "at": 55.4,
+   "at": 55.6,
    "kind": "end",
-   "in": "zoom",
+   "in": "cut",
    "t": "Comenta\n**PRESCRIÇÃO**",
-   "tlogo": 55.7
+   "tlogo": 55.8,
+   "static": true
   }
  ]
 }
