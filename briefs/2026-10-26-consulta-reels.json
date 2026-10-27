@@ -293,25 +293,32 @@
   },
   {
    "at": 43.991,
-   "kind": "onda",
+   "kind": "cena",
+   "scene": "plat",
+   "mode": "consulta",
    "theme": "light",
    "in": "cut",
    "transcript": [
     {
-     "who": "Juliana",
+     "who": "Participante 1",
+     "time": "14:12:40",
+     "t": "E de manhã, você come alguma coisa?"
+    },
+    {
+     "who": "Participante 2",
+     "time": "14:12:46",
      "t": "Eu até sinto fome. Só não dá tempo de comer em casa.",
-     "at": 44.091
+     "at": 44.25,
+     "end": 45.15
     }
-   ]
-  },
-  {
-   "at": 45.591,
-   "kind": "cena",
-   "scene": "contexto",
-   "theme": "light",
-   "in": "zoom",
+   ],
+   "T": {
+    "fin": 45.3,
+    "done": 46.15,
+    "gen": 46.55,
+    "upd": 47.25
+   },
    "hl": [
-    null,
     47.841,
     48.491,
     49.691,
@@ -329,13 +336,36 @@
   {
    "at": 54.341,
    "kind": "cena",
-   "scene": "prescreve",
+   "scene": "plat",
+   "mode": "prescreve",
    "theme": "light",
    "in": "whip",
-   "tpanel": 56.791,
-   "thl": 58.991,
-   "tok": 62.241,
-   "tfill": 64.291
+   "T": {
+    "aba": 56.9,
+    "zoom": 58.4,
+    "pan": 62.6,
+    "click": 63.2,
+    "pick": 64.3,
+    "obs": 64.7
+   },
+   "hl": [
+    58.9,
+    60.3
+   ],
+   "food": [
+    "Pão integral",
+    "2",
+    "Fatia",
+    "50 g",
+    "127"
+   ],
+   "unit": "1 fatia (25 g)",
+   "macros": [
+    "4,7 g",
+    "25 g",
+    "1,9 g"
+   ],
+   "obs": "Levar pronto de casa e comer ao chegar no trabalho."
   },
   {
    "at": 67.091,
@@ -406,15 +436,24 @@
    "g": 0.6
   },
   {
-   "at": 51.691,
-   "type": "pop"
+   "at": 45.3,
+   "type": "click"
   },
   {
-   "at": 62.241,
-   "type": "pop"
+   "at": 46.55,
+   "type": "click"
   },
   {
-   "at": 64.291,
+   "at": 47.25,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 63.2,
+   "type": "click"
+  },
+  {
+   "at": 64.3,
    "type": "click"
   }
  ]

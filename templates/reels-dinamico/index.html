@@ -249,6 +249,108 @@
 .rcard.mini { width: 470px; padding: 26px 28px 30px; } .rcard.mini .rt { font-size: 34px; } .rcard.mini h4 { font-size: 28px; margin: 18px 0 6px; } .rcard.mini .ri { font-size: 23px; padding-left: 24px; }
 .lockup { position: absolute; left: 50%; top: 860px; transform: translateX(-50%); font-size: 120px; will-change: transform, opacity; }
 .cursor { position: absolute; width: 0; height: 0; border-left: 34px solid var(--ink); border-top: 0 solid transparent; border-bottom: 52px solid transparent; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); z-index: 6; will-change: transform; }
+/* ===== plataforma Cauly (réplica nativa 1600×900; fonte: templates/transcricao-demo + réplicas do Cauly Video Studio) ===== */
+.pfv { position: absolute; left: 0; right: 0; top: 110px; height: 1230px; overflow: hidden; }
+.pfv::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, var(--paper) 0, transparent 50px, transparent calc(100% - 70px), var(--paper) 100%); }
+.pf { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; background: #fff; border-radius: 18px; box-shadow: 0 40px 120px rgba(0,0,0,.14), 0 0 0 1px var(--ui-border); font-family: var(--sans); color: var(--ui-ink); overflow: hidden; will-change: transform; }
+.pf * { box-sizing: border-box; margin: 0; }
+.pf .i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.pf .bro { position: absolute; left: 0; right: 0; top: 0; height: 36px; background: #eef0ec; border-bottom: 1px solid #dce0d6; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 11px; color: #6f736c; }
+.pf .bro .addr { height: 26px; border-radius: 7px; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 14px; width: 1100px; }
+.pf .hdr { position: absolute; left: 0; right: 0; top: 36px; height: 64px; border-bottom: 1px solid var(--ui-border); background: #fff; display: flex; align-items: center; padding: 0 24px; }
+.pf .brand { display: flex; align-items: center; gap: 6px; } .pf .brand img { width: 22px; height: 22px; } .pf .brand span { font-family: var(--serif); font-size: 21px; color: #000; }
+.pf .hdr nav { display: flex; height: 64px; margin: 0 auto; gap: 6px; } .pf .hdr nav span { display: flex; align-items: center; padding: 0 16px; font-size: 13.5px; color: var(--ui-muted); position: relative; }
+.pf .hdr nav span.on { color: var(--ui-ink); } .pf .hdr nav span.on::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; background: var(--moss); }
+.pf .hr { display: flex; align-items: center; gap: 14px; color: var(--ui-muted); } .pf .acct { width: 31px; height: 31px; border-radius: 50%; background: var(--green-soft); color: var(--ui-ink); display: grid; place-items: center; font-size: 11px; }
+.pf .pwk { position: absolute; left: 324px; top: 120px; right: 24px; bottom: 24px; }
+.pf .pcard { height: 92px; border: 1px solid var(--ui-border); border-radius: 14px; background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 18px; box-shadow: 0 2px 5px #20231e08; }
+.pf .av { width: 48px; height: 48px; border-radius: 50%; background: var(--ui-pill); color: var(--moss); display: grid; place-items: center; font: 600 16px var(--sans); }
+.pf .pname { font-family: var(--serif); font-size: 26px; line-height: 1.1; } .pf .pmeta { font-size: 14px; color: var(--ui-muted); margin-top: 3px; }
+.pf .pinfo { flex: 1; } .pf .pbtns { display: flex; align-items: center; gap: 10px; color: var(--ui-muted); }
+.pf .bt { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--ui-border); background: #fff; font-size: 14px; font-weight: 500; color: var(--ui-ink); white-space: nowrap; }
+.pf .bt .pdot { width: 6px; height: 6px; border-radius: 50%; background: #6a8c5c; }
+.pf .bt.pri { background: var(--moss); border-color: var(--moss); color: #fff; }
+.pf .tabs { height: 64px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.pf .tabs span { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; font-size: 14px; color: var(--ui-muted); border: 1px solid transparent; white-space: nowrap; }
+.pf .tabs span.on { border-color: var(--ui-border); color: var(--ui-ink); background: #fff; font-weight: 600; }
+.pf .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.pf .card { border: 1px solid var(--ui-border); border-radius: 14px; background: #fff; padding: 20px; box-shadow: 0 2px 5px #20231e08; min-height: 230px; }
+.pf .card.wide { grid-column: 1 / -1; min-height: 0; }
+.pf .card header { display: flex; align-items: flex-start; gap: 10px; font-size: 17px; font-weight: 600; margin-bottom: 18px; }
+.pf .card header .hh { flex: 1; } .pf .card header small { display: block; font-size: 12px; font-weight: 400; color: var(--ui-muted); margin-top: 4px; }
+.pf .link { font-size: 12px; font-weight: 400; color: var(--moss); white-space: nowrap; display: flex; align-items: center; gap: 6px; } .pf .link.muted { color: var(--ui-muted); }
+.pf .next { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #606a5740; border-radius: 10px; background: #606a5709; }
+.pf .day { width: 52px; text-align: center; background: var(--green-soft); border-radius: 8px; padding: 6px 0; } .pf .day b { display: block; font-size: 20px; } .pf .day small { font-size: 11px; color: var(--ui-muted); }
+.pf .nt { font-size: 16px; font-weight: 600; } .pf .nm { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ui-muted); margin-top: 3px; }
+.pf .frow { display: flex; align-items: center; gap: 12px; border: 1px solid var(--ui-border); background: #606a5707; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; color: var(--ui-muted); }
+.pf .frow > div { flex: 1; } .pf .fn { font-size: 15px; font-weight: 600; color: var(--ui-ink); } .pf .frow small { font-size: 12px; }
+.pf .hrow { display: flex; gap: 13px; padding: 14px 4px; border-bottom: 1px solid var(--ui-border); font-size: 15px; }
+.pf .hrow small { font-size: 12.5px; color: var(--ui-muted); } .pf .hd { font-weight: 500; }
+.pf .hic { width: 34px; height: 34px; border-radius: 8px; background: var(--ui-pill); display: grid; place-items: center; }
+/* Painel de consulta (300 px, à direita) */
+.pf .cp { position: absolute; right: 0; top: 100px; bottom: 0; width: 300px; background: #fff; border-left: 1px solid var(--ui-border); display: flex; flex-direction: column; font-size: 14px; z-index: 3; }
+.pf .cp > header { padding: 16px 20px; border-bottom: 1px solid var(--ui-border); }
+.pf .ph { display: flex; justify-content: space-between; align-items: center; color: var(--ui-muted); } .pf .ph h2 { font: 400 14.4px var(--serif); color: var(--ui-ink); } .pf .ph > span { display: flex; gap: 8px; }
+.pf .ps { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12.6px; color: var(--ui-muted); }
+.pf .prec { display: flex; align-items: center; gap: 6px; font-size: 12px; } .pf .prec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ui-record); }
+.pf .pctl { height: 60px; padding: 12px 20px; border-bottom: 1px solid var(--ui-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pf .wave { display: flex; width: 76px; height: 28px; align-items: center; justify-content: center; gap: 2px; } .pf .wave i { width: 1.5px; height: 2px; border-radius: 2px; background: var(--moss); }
+.pf .timer { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pf .pbtn { height: 36px; width: 92px; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #fff; background: var(--ui-record); font-size: 14px; font-weight: 500; }
+.pf .done { display: none; width: 100%; padding: 8px 12px; border: 1px solid var(--ui-border); border-radius: 6px; background: #f7f8f6; justify-content: space-between; align-items: center; }
+.pf .done .dt { font-size: 12px; font-weight: 500; } .pf .done small { font-size: 11px; color: var(--ui-muted); display: block; } .pf .dr { text-align: right; } .pf .dr b { font-size: 14px; font-weight: 500; }
+.pf .ptabs { height: 46px; border-bottom: 1px solid var(--ui-border); padding: 8px 20px; display: flex; align-items: center; gap: 6px; }
+.pf .ptabs span { padding: 6px 10px; border-radius: 99px; display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--ui-muted); } .pf .ptabs span.on { background: var(--green-soft); color: var(--ui-ink); font-weight: 500; }
+.pf .pbody { flex: 1; padding: 16px 20px; overflow: hidden; }
+.pf .ts { margin-bottom: 14px; } .pf .ts .sp { font-size: 12px; font-weight: 600; } .pf .ts .st { font-size: 10.8px; color: var(--ui-muted); margin: 2px 0 4px; }
+.pf .ts p { font-size: 12.6px; line-height: 1.6; } .pf .ts.partial p { font-style: italic; color: var(--ui-muted); } .pf .ts.partial .sp, .pf .ts.partial .st { visibility: hidden; }
+.pf .vsave { display: none; padding-top: 8px; } .pf .vsave .step { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 14px; }
+/* Resumo clínico (à esquerda) */
+.pf .ctx { position: absolute; left: 0; top: 100px; bottom: 0; width: 300px; background: #fff; border-right: 1px solid var(--ui-border); display: flex; flex-direction: column; z-index: 2; }
+.pf .ctx > header { height: 68px; flex-shrink: 0; padding: 0 18px; border-bottom: 1px solid var(--ui-border); display: flex; align-items: center; justify-content: space-between; }
+.pf .ctx .ch { display: flex; align-items: center; gap: 6px; color: var(--ui-muted); } .pf .ctx h2 { font: 400 14.4px var(--serif); color: var(--ui-ink); }
+.pf .cbtn { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 6px; color: var(--ui-muted); }
+.pf .cbody { flex: 1; min-height: 0; padding: 18px; overflow: hidden; position: relative; }
+.pf .cempty { display: flex; flex-direction: column; align-items: center; padding: 43px 0; gap: 14px; text-align: center; font-size: 12.6px; line-height: 1.6; color: var(--ui-muted); }
+.pf .cempty .ico { width: 43px; height: 43px; border-radius: 50%; background: var(--ui-pill); display: grid; place-items: center; }
+.pf .cempty .bt { height: 29px; font-size: 12.6px; border-radius: 10.8px; padding: 0 11px; }
+.pf .csec + .csec { margin-top: 18px; } .pf .csec h3 { font: 400 14.4px/1.5 var(--serif); color: var(--ui-ink); margin-bottom: 7px; font-weight: 400; }
+.pf .csec ul { padding-left: 14px; margin: 7px 0; color: #262626; font-size: 12.6px; line-height: 1.625; } .pf .csec li + li { margin-top: 3.6px; }
+.pf .csec li b { font-weight: 500; color: var(--ui-ink); } .pf .csec p { font-size: 12.6px; line-height: 1.625; color: var(--ui-muted); margin: 7px 0; }
+.pf .csec li span { background: linear-gradient(transparent 4%, rgba(96,106,87,.24) 4%, rgba(96,106,87,.24) 96%, transparent 96%) no-repeat; border-radius: 2px; background-size: 0% 100%; }
+.pf .cgen { border-top: 1px solid var(--ui-border); margin-top: 14px; padding-top: 14px; text-align: right; color: var(--ui-muted); font-size: 10.8px; }
+.pf .sk { margin-bottom: 14px; } .pf .sk i { display: block; height: 14px; background: #edf0e9; border-radius: 4px; margin-bottom: 7px; }
+/* Prescrições: editor do plano alimentar */
+.pf .ed { border: 1px solid var(--ui-border); border-radius: 10.8px; background: #fff; overflow: hidden; height: 560px; }
+.pf .edh { padding: 10px 22px; border-bottom: 1px solid var(--ui-border); display: flex; align-items: center; justify-content: space-between; }
+.pf .edh .l { display: flex; align-items: center; gap: 11px; font-size: 13px; color: var(--ui-muted); } .pf .edh .l b { color: var(--ui-ink); font-weight: 600; } .pf .edh .sep { width: 1px; height: 18px; background: var(--ui-border); }
+.pf .edh .r { display: flex; align-items: center; gap: 12px; color: var(--ui-muted); font-size: 11px; }
+.pf .edb { padding: 18px 22px; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 22px; }
+.pf .modes { display: inline-flex; padding: 3.6px; border: 1px solid var(--ui-border); border-radius: 99px; font-size: 11px; margin-bottom: 14px; }
+.pf .modes span { padding: 7px 11px; border-radius: 99px; color: var(--ui-muted); font-weight: 500; } .pf .modes span.on { background: var(--ui-ink); color: #fff; }
+.pf .meal { border: 1px solid var(--ui-border); border-radius: 16px; }
+.pf .mh { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--ui-border); }
+.pf .mh b { font-size: 17px; display: flex; align-items: center; gap: 8px; } .pf .mh .bt { height: 32px; font-size: 12px; }
+.pf .mcols { display: flex; font-size: 11px; color: var(--ui-muted); height: 36px; align-items: center; padding: 0 20px; }
+.pf .fr { display: flex; align-items: center; height: 54px; border-top: 1px solid var(--ui-border); font-size: 13px; padding: 0 20px; }
+.pf .fr small { display: block; font-size: 10px; color: var(--ui-muted); }
+.pf .c1 { width: 270px; } .pf .c2 { width: 70px; } .pf .c3 { width: 120px; } .pf .c4 { width: 70px; }
+.pf .qty { width: 52px; height: 32px; border: 1px solid var(--ui-border); border-radius: 8px; display: grid; place-items: center; }
+.pf .srch { position: relative; margin: 10px 20px 0; height: 38px; border: 1px solid var(--ui-border); border-radius: 10px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; color: var(--ui-muted); }
+.pf .srch.on { border-color: var(--moss); box-shadow: 0 0 0 3px #606a5722; color: var(--ui-ink); }
+.pf .drop { position: absolute; left: -1px; right: -1px; top: 42px; background: #fff; border: 1px solid var(--ui-border); border-radius: 10px; box-shadow: 0 12px 35px #00000020; padding: 8px; z-index: 5; }
+.pf .drop div { display: flex; justify-content: space-between; align-items: center; padding: 11px 10px; background: #f2f4ed; border-radius: 8px; color: var(--ui-ink); }
+.pf .drop small { display: block; font-size: 11px; color: var(--ui-muted); margin-top: 3px; }
+.pf .obs { margin: 14px 20px 16px; font-size: 12.5px; color: var(--ui-muted); min-height: 20px; }
+.pf .obs.on { color: var(--ui-ink); border: 1px solid var(--ui-border); border-radius: 8px; padding: 9px 12px; margin-top: 12px; }
+.pf .caret { display: inline-block; width: 1px; height: 14px; background: var(--ui-ink); vertical-align: text-bottom; margin-left: 1px; }
+.pf .addm { display: flex; justify-content: center; margin-top: 18px; }
+.pf .rn { border: 1px solid var(--ui-border); border-radius: 14px; background: #f8f9f5; padding: 18px; height: 330px; }
+.pf .rn b { font-size: 15px; } .pf .rn small { display: block; font-size: 12px; color: var(--ui-muted); margin-top: 18px; }
+.pf .rn .kc { font-family: var(--serif); font-size: 34px; color: var(--moss); margin-top: 6px; } .pf .rn .kc span { font-size: 14px; }
+.pf .rn .mr { display: flex; justify-content: space-between; font-size: 12px; margin-top: 16px; } .pf .rn .mr span { color: var(--ui-muted); }
+.pf .rn hr { border: 0; border-top: 1px solid var(--ui-border); margin: 16px 0 0; }
+.pfcur { position: absolute; left: 0; top: 0; width: 0; height: 0; border-left: 30px solid var(--ink); border-bottom: 46px solid transparent; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); z-index: 6; }
 </style>
 </head>
 <body>
@@ -633,6 +735,155 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         set(cur, { left: lerp(700, 380, mv) + "px", top: lerp(1500, 690, mv) + "px", opacity: prog(t, tf - .8, tf - .6), transform: `scale(${1 - cl * .2})` });
         const fl = prog(t, tf, tf + .35); set(cf, { background: `color-mix(in srgb, var(--green-soft) ${fl * 100}%, var(--surface))`, borderColor: fl > .5 ? "var(--moss)" : "" });
         const mt = $(".mt", cf), txt = t >= tf + .1 ? (s.nova || "Café para levar") : "Café da manhã"; if (mt.textContent !== txt) mt.textContent = txt;
+      };
+    },
+
+    // plataforma Cauly de verdade (réplica nativa): mode "consulta" = gravando → Transcrição → Finalizar → Gerar Contexto → Resumo clínico;
+    // mode "prescreve" = aba Prescrições com o Resumo clínico aberto ao lado e o plano alimentar sendo montado. Dados fictícios.
+    plat(s, e) {
+      const P = {
+        lock: '<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>', back: '<path d="M15 6l-6 6 6 6"/>', fwd: '<path d="M9 6l6 6-6 6"/>', reload: '<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/>',
+        help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/>', bell: '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/>',
+        down: '<path d="M6 9l6 6 6-6"/>', more: '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>', play: '<path d="M8 5l11 7-11 7z"/>',
+        mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', file: '<path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/>',
+        grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+        book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>', flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+        ruler: '<path d="M4 16L16 4l4 4L8 20zM8 12l2 2M11 9l2 2M14 6l2 2"/>', folder: '<path d="M3 7h6l2 2h10v10H3z"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+        clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>', hist: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>', right: '<path d="M9 6l6 6-6 6"/>',
+        arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', min: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        circle: '<circle cx="12" cy="12" r="8"/>', spin: '<path d="M12 3a9 9 0 1 0 9 9"/>', refresh: '<path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/>',
+        left: '<path d="M15 6l-6 6 6 6"/>', pin: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>', star: '<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8 9.5 9z"/>',
+        dl: '<path d="M7 3h7l4 4v14H7zM12 10v6M9.5 13.5L12 16l2.5-2.5"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', plus: '<path d="M12 5v14M5 12h14"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+        grip: '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
+      };
+      const ic = (k, z = 16, c = "i") => `<svg class="${c}" width="${z}" height="${z}" viewBox="0 0 24 24">${P[k]}</svg>`;
+      const pres = s.mode === "prescreve", wide = pres ? 300 : 420;
+      const V = el("div", "pfv"), W = el("div", "pf"); V.appendChild(W); e.appendChild(V);
+      W.innerHTML = `<div class="bro"><span style="display:flex;gap:12px">${ic("back", 13)}${ic("fwd", 13)}${ic("reload", 13)}</span><span class="addr">${ic("lock", 10)}app.cauly.co/pacientes</span><span>Cauly</span></div>
+        <div class="hdr"><div class="brand"><img src="${base}brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div><nav>${["Início", "Atendimento", "Agenda", "Pacientes", "Planner"].map((l) => `<span class="${l === "Pacientes" ? "on" : ""}">${l}</span>`).join("")}</nav><div class="hr">${ic("help", 18)}${ic("bell", 18)}<span class="acct">DN</span></div></div>`;
+      const sec = (list) => list.map((x) => `<section class="csec"><h3>${x.t}</h3>${x.p ? `<p>${x.p}</p>` : `<ul>${x.e.map(([l, v]) => `<li><b>${l}: </b><span>${v}</span></li>`).join("")}</ul>`}</section>`).join("");
+      const CTX = [
+        { t: "Perfil do Paciente", e: [["Nome", "Juliana Souza, 34 anos."], ["Objetivo principal", "Melhorar o intestino preso."]] },
+        { t: "Histórico", e: [["Histórico de dietas", "Evita leite por conta própria."]] },
+        { t: "Hábitos", e: [["Rotina alimentar", "Não toma café da manhã; sai cedo para o trabalho."], ["Apetite", "Sente fome cedo; não dá tempo de comer em casa."], ["Sono e hidratação", "Dorme bem; bebe pouca água."]] },
+        { t: "Exames", p: "Não há exames registrados no sistema." },
+      ];
+      const ctx = el("aside", "ctx", `<header><span class="ch">${ic("left", 16)}<h2>Resumo clínico</h2></span><span class="cbtn">${ic("refresh", 16)}</span></header>
+        <div class="cbody"><div class="cempty"><span class="ico">${ic("file", 18)}</span>Nenhum contexto clínico gerado ainda<span class="bt">${ic("file", 14)}<span class="gl">Gerar Contexto</span></span></div>
+        <div class="cskel">${[0, 1, 2].map((i) => `<div class="sk"><i style="width:${i === 1 ? 130 : 110}px;height:18px;margin-bottom:12px"></i><i style="width:100%"></i><i style="width:92%"></i><i style="width:80%"></i></div>`).join("")}</div>
+        <div class="cnew">${sec(CTX)}<div class="cgen">Gerado há menos de um minuto</div></div></div>`);
+      W.appendChild(ctx);
+      const wk = el("div", "pwk"); W.appendChild(wk);
+      wk.innerHTML = `<div class="pcard">${ic("down", 16)}<div class="av">JS</div><div class="pinfo"><div class="pname">Juliana Souza</div><div class="pmeta">34 anos</div></div><div class="pbtns"><span class="bt">Portal <i class="pdot"></i></span>${ic("more", 19)}</div></div>
+        <div class="tabs">${[["Visão Geral", "grid"], ["Prescrições", "file"], ["Diário", "book"], ["Exames", "flask"], ["Antropometria", "ruler"], ["Arquivos", "folder"]].map(([l, k]) => `<span class="${(pres ? "Prescrições" : "Visão Geral") === l ? "on" : ""}">${ic(k, 14)}${l}</span>`).join("")}</div>`;
+      if (!pres) {
+        wk.insertAdjacentHTML("beforeend", `<div class="grid"><section class="card"><header>${ic("cal", 18)}Próximas Consultas</header><div class="empty" style="font-size:14px;color:var(--ui-muted);padding:14px 4px">Nenhuma consulta agendada</div></section>
+          <section class="card"><header>${ic("clip", 18)}<div class="hh"><div>Formulários preenchidos</div><small>1 resposta recebida</small></div><span class="link">Enviar novo</span></header><div class="frow"><div><div class="fn">Anamnese nutricional</div><small>1 resposta</small></div>${ic("right", 16)}</div></section>
+          <section class="card wide"><header>${ic("hist", 18)}<span class="hh">Consultas Anteriores</span><span class="link muted">Ver todas ${ic("arrow", 13)}</span></header><div class="hrow"><div class="hic">${ic("file", 18)}</div><div><div class="hd">Primeira consulta <small>· Presencial</small></div><small>Gerando resumo</small></div></div></section></div>`);
+        const cp = el("aside", "cp", `<header><div class="ph"><h2>Painel de consulta</h2><span>${ic("min", 16)}<span class="pclose">${ic("x", 16)}</span></span></div><div class="ps"><span>Juliana, 26 out 2026</span><span class="prec"><i></i>gravando</span></div></header>
+          <div class="pctl"><div class="wave">${"<i></i>".repeat(24)}</div><span class="timer">0:00</span><span class="pbtn">Finalizar</span><div class="done"><div><div class="dt">Consulta finalizada</div><small>26 out 2026</small></div><div class="dr"><small>Duração</small><b>38:12</b></div></div></div>
+          <nav class="ptabs"><span>${ic("file", 14)}Notas</span><span class="on">${ic("mic", 14)}Transcrição</span></nav>
+          <div class="pbody"><div class="vtr">${(s.transcript || []).map((l) => `<div class="ts"><div class="sp">${l.who}</div><div class="st">${l.time}</div><p></p></div>`).join("")}</div>
+          <div class="vsave">${["Salvando transcrição", "Analisando notas", "Gerando resumo da consulta"].map((x) => `<div class="step"><span class="si">${ic("spin", 16, "i sp1")}${ic("check", 16, "i ok")}${ic("circle", 16, "i wt")}</span><span>${x}</span></div>`).join("")}</div></div>`);
+        W.appendChild(cp);
+      } else {
+        wk.insertAdjacentHTML("beforeend", `<div class="ed"><div class="edh"><div class="l">${ic("left", 14)}Voltar<span class="sep"></span><b>Plano alimentar</b></div><div class="r"><span class="stt">Pronto</span>${ic("hist", 15)}${ic("star", 15)}${ic("dl", 15)}</div></div>
+          <div class="edb"><div><div class="modes"><span class="on">Por alimentos</span><span>Por equivalentes</span><span>Qualitativo</span></div>
+            <div class="meal"><div class="mh"><b><span style="color:var(--ui-muted)">${ic("grip", 17)}</span>Café da manhã</b><span class="bt">${ic("clock", 13)}07:00</span></div>
+              <div class="mcols"><span class="c1">Alimento</span><span class="c2">Qtd.</span><span class="c3">Medida</span><span class="c4">Peso</span><span>kcal</span></div>
+              <div class="rows"></div><div class="srch">${ic("search", 15)}<span class="q">Buscar alimento...</span><div class="drop"></div></div><div class="obs">Adicionar observações da refeição</div></div>
+            <div class="addm"><span class="bt">${ic("plus", 15)}Adicionar refeição</span></div></div>
+          <div class="rn"><b>Resumo nutricional</b><small>Café da manhã</small><div class="kc"><span class="kv">0</span> <span>kcal</span></div><hr>${["Proteínas", "Carboidratos", "Lipídeos"].map((m) => `<div class="mr"><span>${m}</span><b class="mv">0 g</b></div>`).join("")}</div></div></div>`);
+      }
+      e.appendChild(el("div", "tagf", "Na Cauly · dados fictícios"));
+      const cur = el("div", "pfcur"); e.appendChild(cur);
+      const q = (x) => W.querySelector(x), qa = (x) => [...W.querySelectorAll(x)];
+      const pos = (n) => { let x = n.offsetWidth / 2, y = n.offsetHeight / 2; while (n && n !== W) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return [x, y]; };
+      const show = (n, on, d = "block") => { if (n) n.style.display = on ? d : "none"; };
+      const VW = 540, VH = 615; // centro da janela (coords da cena dentro de .pfv)
+      // câmera: keyframes {t, x, y, s} (ponto do mundo no centro da janela)
+      const cam = (K, t) => { let i = 0; while (i < K.length - 2 && t > K[i + 1].t) i++; const a = K[i], b = K[i + 1], p = ease.inOut(clamp((t - a.t) / Math.max(.001, b.t - a.t)));
+        return { x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p), s: Math.exp(lerp(Math.log(a.s), Math.log(b.s), p)) }; };
+      const curAt = (Cs, t, c) => { // cursor: [{t, el|p}] → posição na tela
+        let k = 0; while (k < Cs.length - 2 && t > Cs[k + 1].t) k++; const a = Cs[k], b = Cs[k + 1] || a, p = ease.inOut(clamp((t - a.t) / Math.max(.001, b.t - a.t)));
+        const wx = lerp(a.p[0], b.p[0], p), wy = lerp(a.p[1], b.p[1], p); return [VW + (wx - c.x) * c.s, 110 + VH + (wy - c.y) * c.s]; };
+      const hlRow = (li, a) => { const sp = li && li.querySelector("span"); if (sp) sp.style.backgroundSize = `${a != null ? prog(t0, a, a + .45, ease.out) * 100 : 0}% 100%`; };
+      let t0 = 0;
+      const lis = qa(".cnew li"), L = { obj: lis[1], diet: lis[2], rot: lis[3], ape: lis[4] };
+      if (!pres) {
+        const T = s.T, cp = q(".cp"), lines = s.transcript || [];
+        const genBtn = q(".cempty .bt"), fin = q(".pbtn");
+        return (t) => {
+          t0 = t;
+          const rec = t < T.fin, saving = t >= T.fin + .1 && t < T.done, done = t >= T.done;
+          show(q(".prec"), rec, "flex"); show(q(".pclose"), !rec, "inline");
+          show(q(".pctl"), !saving, "flex"); show(q(".ptabs"), !saving, "flex"); show(q(".vtr"), !saving); show(q(".vsave"), saving);
+          [q(".wave"), q(".timer"), fin].forEach((n) => show(n, !done, "flex")); show(q(".done"), done, "flex");
+          qa(".wave i").forEach((b, i) => (b.style.height = (rec ? 3 + Math.abs(Math.sin(t * 6.3 + i * .6)) * 20 : 2) + "px"));
+          const sec2 = 38 * 60 + Math.floor((Math.min(t, T.fin) - s.at) * 3); q(".timer").textContent = Math.floor(sec2 / 60) + ":" + String(sec2 % 60).padStart(2, "0");
+          qa(".ts").forEach((n, i) => { const l = lines[i], a = l.at ?? -1, b = l.end ?? -1, w = l.t.split(" ");
+            show(n, t >= a); const k = Math.max(1, Math.round(lerp(1, w.length, clamp((t - a) / Math.max(.01, b - a))))); n.querySelector("p").textContent = t >= b ? l.t : w.slice(0, k).join(" "); n.classList.toggle("partial", t < b); });
+          const st = [T.fin + .1, T.fin + .4, T.fin + .7, T.done];
+          qa(".vsave .step").forEach((n, i) => { const act = t >= st[i] && t < st[i + 1], ok = t >= st[i + 1];
+            show(n.querySelector(".sp1"), act); show(n.querySelector(".ok"), ok); show(n.querySelector(".wt"), !act && !ok); n.style.opacity = act || ok ? 1 : .35; n.querySelector(".sp1").style.transform = `rotate(${t * 540}deg)`; n.querySelector(".sp1").style.transformOrigin = "50% 50%"; });
+          // Resumo clínico: vazio → Gerar Contexto → Gerando... → esqueleto → atualizado (painel alarga para leitura)
+          const gen = t >= T.gen && t < T.upd, load = t >= T.gen + .25 && t < T.upd, upd = t >= T.upd;
+          show(q(".cempty"), t < T.gen + .25, "flex"); show(q(".cskel"), load); show(q(".cnew"), upd);
+          q(".gl").textContent = gen ? "Gerando..." : "Gerar Contexto"; genBtn.style.opacity = gen ? .5 : 1;
+          set(q(".cnew"), { opacity: prog(t, T.upd, T.upd + .35) });
+          const wd = lerp(300, wide, prog(t, T.gen + .2, T.upd + .1, ease.inOut)); ctx.style.width = wd + "px"; q(".pwk").style.left = (wd + 24) + "px";
+          q(".pwk").style.right = (done ? 24 : 324) + "px";
+          set(cp, { transform: `translateX(${prog(t, T.done + .3, T.done + .8, ease.inOut) * 300}px)` });
+          [L.obj, L.rot, L.ape, L.diet].forEach((li, k) => hlRow(li, (s.hl || [])[k]));
+          set(q(".cgen"), { color: t >= (s.tok ?? 99) ? "var(--moss)" : "" });
+          // câmera
+          const ob = pos(L.obj), ap = pos(L.ape);
+          const K = [
+            { t: s.at, x: 800, y: 470, s: .68 }, { t: s.at + .15, x: 800, y: 470, s: .68 }, { t: s.at + .75, x: 1450, y: 330, s: 3.1 },
+            { t: T.fin + .2, x: 1450, y: 300, s: 3.1 }, { t: T.done, x: 1450, y: 290, s: 2.9 },
+            { t: T.gen - .15, x: 150, y: 290, s: 3.1 }, { t: T.upd + .1, x: 210, y: 360, s: 2.45 },
+            { t: (s.hl || [])[0] - .1, x: 210, y: 350, s: 2.45 }, { t: (s.hl || [])[3] ?? T.upd + 3, x: 210, y: ob[1] + 60, s: 2.6 },
+            { t: (s.tok ?? T.upd + 4), x: 210, y: 380, s: 2.3 }, { t: s.end, x: 260, y: 400, s: 2.1 },
+          ];
+          const c = cam(K, t); W.style.transform = `translate(${VW}px, ${VH}px) scale(${c.s}) translate(${-c.x}px, ${-c.y}px)`;
+          const pe = spring(t, s.at + .02, "settle"); set(V, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 120}px)` });
+          const Cs = [{ t: s.at, p: [1500, 520] }, { t: T.fin - .6, p: [1500, 520] }, { t: T.fin - .1, p: pos(fin) }, { t: T.done, p: pos(fin) }, { t: T.gen - .5, p: [220, 420] }, { t: T.gen - .1, p: pos(genBtn) }, { t: s.end, p: pos(genBtn) }];
+          const cc = curAt(Cs, t, c), on = (t > T.fin - .7 && t < T.fin + .3) || (t > T.gen - .55 && t < T.gen + .35);
+          const pr = [T.fin, T.gen].filter((x) => t >= x).pop(), pl = pr != null && t < pr + .25 ? Math.sin(prog(t, pr, pr + .25) * Math.PI) : 0;
+          set(cur, { left: cc[0] + "px", top: cc[1] + "px", opacity: on ? 1 : 0, transform: `scale(${1 - pl * .18})` });
+        };
+      }
+      // prescreve
+      const T = s.T, food = s.food || ["Pão integral", "2", "Fatia", "50 g", "127"], srch = q(".srch"), obs = q(".obs");
+      const rowsEl = q(".rows"), drop = q(".drop");
+      rowsEl.innerHTML = `<div class="fr"><span class="c1" style="font-weight:500">${food[0]}<small>TACO</small></span><span class="c2"><span class="qty">${food[1]}</span></span><span class="c3"><span class="bt" style="height:32px;font-size:12px;width:104px;justify-content:space-between">${food[2]}${ic("down", 12)}</span></span><span class="c4">${food[3]}</span><span>${food[4]}</span></div>`;
+      drop.innerHTML = `<div><span><b style="font-size:13.5px">${food[0]}</b><small>TACO · ${s.unit || "1 fatia (25 g)"}</small></span>${ic("plus", 16)}</div>`;
+      show(q(".cempty"), false); show(q(".cskel"), false); show(q(".cnew"), true); q(".cgen").textContent = "Gerado há 1 hora";
+      const fr = q(".fr"), kv = q(".kv"), mv = qa(".mv"), macros = s.macros || ["4,7 g", "25 g", "1,9 g"];
+      return (t) => {
+        t0 = t;
+        [L.rot, L.ape].forEach((li, k) => hlRow(li, (s.hl || [])[k]));
+        const typing = t >= T.click && t < T.pick, qt = food[0], n = Math.round(lerp(0, qt.length, prog(t, T.click + .15, T.pick - .35, ease.linear)));
+        srch.classList.toggle("on", typing); q(".q").textContent = typing && n > 0 ? qt.slice(0, n) : "Buscar alimento..."; show(drop, t >= T.pick - .3 && t < T.pick);
+        show(fr, t >= T.pick, "flex"); set(fr, { background: `rgba(96,106,87,${.12 * (1 - prog(t, T.pick + .3, T.pick + 1.2))})` });
+        const added = t >= T.pick; kv.textContent = added ? food[4] : "0"; mv.forEach((m, i) => (m.textContent = added ? macros[i] : "0 g"));
+        const ot = s.obs || "", on2 = t >= T.obs, k2 = Math.round(lerp(0, ot.length, prog(t, T.obs + .1, T.obs + 1.4, ease.linear)));
+        obs.classList.toggle("on", on2); obs.innerHTML = on2 ? `${ot.slice(0, k2)}${t < T.obs + 1.6 ? '<span class="caret"></span>' : ""}` : "Adicionar observações da refeição";
+        q(".stt").textContent = t >= T.obs + 1.7 ? "Salvo agora" : "Pronto";
+        set(ctx, { boxShadow: `0 0 0 ${3 * Math.sin(prog(t, T.aba, T.aba + .8) * Math.PI)}px var(--moss)` });
+        const rp = pos(L.rot), sp = pos(srch), me = pos(q(".meal")); const mL = me[0] - q(".meal").offsetWidth / 2;
+        const K = [
+          { t: s.at, x: 800, y: 470, s: .68 }, { t: s.at + .5, x: 800, y: 470, s: .68 }, { t: s.at + 1.6, x: 372, y: 420, s: 1.45 }, { t: T.zoom - .2, x: 380, y: 430, s: 1.45 },
+          { t: T.zoom + .5, x: 150, y: rp[1] + 10, s: 3.2 }, { t: T.pan - .1, x: 150, y: rp[1] + 30, s: 3.3 },
+          { t: T.pan + .6, x: mL + 330, y: sp[1] - 60, s: 1.65 }, { t: T.obs + 1.7, x: mL + 330, y: sp[1] - 40, s: 1.65 }, { t: s.end, x: 372, y: 440, s: 1.4 },
+        ];
+        const c = cam(K, t); W.style.transform = `translate(${VW}px, ${VH}px) scale(${c.s}) translate(${-c.x}px, ${-c.y}px)`;
+        const pe = spring(t, s.at + .02, "settle"); set(V, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 120}px)` });
+        const sp0 = [mL + 200, sp[1]];
+        const Cs = [{ t: s.at, p: [me[0], me[1] + 260] }, { t: T.click - .55, p: [me[0], me[1] + 260] }, { t: T.click - .05, p: sp0 }, { t: T.pick - .45, p: sp0 }, { t: T.pick - .05, p: [sp0[0], sp[1] + 58] }, { t: s.end, p: [sp0[0], sp[1] + 58] }];
+        const cc = curAt(Cs, t, c), on = t > T.click - .6 && t < T.pick + .4;
+        const pr = [T.click, T.pick].filter((x) => t >= x).pop(), pl = pr != null && t < pr + .25 ? Math.sin(prog(t, pr, pr + .25) * Math.PI) : 0;
+        set(cur, { left: cc[0] + "px", top: cc[1] + "px", opacity: on ? 1 : 0, transform: `scale(${1 - pl * .18})` });
       };
     },
   };
