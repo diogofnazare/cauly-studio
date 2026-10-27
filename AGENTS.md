@@ -24,11 +24,17 @@ pauta → brief JSON em `briefs/` → **mostrar o plano ao usuário** → render
 ## Comandos
 ```
 python engine/render.py still  templates/post-estatico --data briefs/X.json --out out/X.png
-python engine/render.py slides templates/carrossel     --data briefs/X.json --outdir out/X --sheet
+python engine/render.py slides templates/carrossel-editorial --data briefs/X.json --outdir out/X --sheet
 python engine/render.py sheet  templates/<família>     --data briefs/X.json --out out/X-sheet.png [--every 0.5] [--from 9 --to 12]
 python engine/render.py video  templates/<família>     --data briefs/X.json --out out/X.mp4 [--draft] [--audio voz.wav] [--music trilha.mp3]
 python engine/serve.py         # preview no navegador com play/scrub
 ```
+- **Início de sessão (nuvem ou local):** rode `./setup.sh`. Ele instala o que falta, clona o acervo, cria os atalhos
+  `assets/acervo` e `assets/fotos/pexels`, lista fotos de briefs que faltam no acervo e faz um render de teste.
+- Carrosséis com slides `layout`/`title` (anteriores aos 6 modelos) são do template legado `templates/carrossel`;
+  os atuais (`t`/`titulo`) usam `templates/carrossel-editorial`. Brief no template errado sai em branco.
+- Na nuvem, a rede só libera npm, PyPI e GitHub: Pexels, Unsplash, CDNs e Google Fonts não baixam por script.
+  Mídia nova entra pelo Chrome do Diogo e vai para o acervo.
 
 ## Fonte da verdade
 O repositório **Cauly Video Studio** (`diogofnazare/cauly-content-studio`) é a referência canônica de marca
@@ -38,7 +44,7 @@ O repositório **Cauly Video Studio** (`diogofnazare/cauly-content-studio`) é a
 ## Acervo de mídia (nunca no computador do Diogo)
 Vídeos, fotos, músicas e referências ficam no repositório privado `diogofnazare/cauly-acervo`, clonado ao lado
 deste (`../cauly-acervo`; atalho local `assets/acervo`). **Procure primeiro:** `python engine/tools/acervo.py buscar <termos>`.
-Se nada servir: pesquise (Pexels, Pixabay sem Content ID, Unsplash), baixe pelo Chrome do Diogo, traga com
+Se nada servir: pesquise (Pexels, Pixabay sem Content ID, Unsplash) e siga a skill `baixar-midia`: baixe pelo navegador do Diogo, traga com
 `device_stage_files`, rode `acervo.py adicionar ... --url --tags --desc`, depois `acervo.py salvar "msg"` e **apague o
 arquivo da pasta Downloads do Diogo**. Pinterest e posts de terceiros vão só para `referencia/` (inspiração, nunca na peça).
 Registre sempre o link de origem de cada arquivo.

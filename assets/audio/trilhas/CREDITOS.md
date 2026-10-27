@@ -8,6 +8,7 @@ e não geradas por IA, para evitar reivindicação no Instagram/YouTube.
 |---|---|---|---|---|
 | kulakovka-inspiring-piano-cinematic-trailer-614895.mp3 | Inspiring Piano Cinematic Trailer | Kulakovka | https://pixabay.com/music/epic-classical-inspiring-piano-cinematic-trailer-614895/ | Manifesto v4 (trechos 6,5 s→0 s e 90,4 s→53,2 s) |
 | kulakovka-cinematic-tension-620587.mp3 | Cinematic Tension | Kulakovka | https://pixabay.com/music/action-cinematic-tension-620587/ | Reels Domingo 20h v1 (trechos 0 s→0 s e 70,5 s→48,2 s: a música cai em "seis lugares" e volta na pergunta) |
+| atlasaudio-emotional-trailer-576632.mp3 | Emotional Trailer | AtlasAudio | https://pixabay.com/music/small-emotions-emotional-trailer-576632/ | Reels Uma hora de consulta v1 (trechos 0 s→0 s e 111 s→46,3 s: a música cai em "Não precisava ser assim") |
 
 Candidatas analisadas em 24/10/2026 (em `candidatas/`, fora do git): 576632 Emotional Trailer (AtlasAudio, reserva),
 620587 Cinematic Tension, 576612 Ambient, 491630 Cinematic, 571169 Cinematic Promo, 614874 Inspiring Interview,
