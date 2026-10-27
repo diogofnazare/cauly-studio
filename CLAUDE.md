@@ -28,6 +28,7 @@ python engine/render.py slides templates/carrossel-editorial --data briefs/X.jso
 python engine/render.py sheet  templates/<família>     --data briefs/X.json --out out/X-sheet.png [--every 0.5] [--from 9 --to 12]
 python engine/render.py video  templates/<família>     --data briefs/X.json --out out/X.mp4 [--draft] [--audio voz.wav] [--music trilha.mp3]
 python engine/serve.py         # preview no navegador com play/scrub
+python engine/tools/render_paralelo.py templates/<família> --data briefs/X.json --out out/X.mp4 --jobs 4 [--audio voz.wav --music trilha.mp3]  # vídeo longo, N Chromium em paralelo
 ```
 - **Início de sessão (nuvem ou local):** rode `./setup.sh`. Ele instala o que falta, clona o acervo, cria os atalhos
   `assets/acervo` e `assets/fotos/pexels`, lista fotos de briefs que faltam no acervo e faz um render de teste.
@@ -35,6 +36,10 @@ python engine/serve.py         # preview no navegador com play/scrub
   os atuais (`t`/`titulo`) usam `templates/carrossel-editorial`. Brief no template errado sai em branco.
 - Na nuvem, a rede só libera npm, PyPI e GitHub: Pexels, Unsplash, CDNs e Google Fonts não baixam por script.
   Mídia nova entra pelo Chrome do Diogo e vai para o acervo.
+
+## Demo da plataforma (telas reais)
+Vídeo sobre a plataforma usa `templates/demo-plataforma` (réplica das telas em `ui.js`, cenas em `cenas.js`) e o guia
+`docs/telas-da-plataforma.md`. Referência fiel: `referencia/cauly-roadshow-voiced-v28.mp4` no acervo. Não invente tela.
 
 ## Fonte da verdade
 O repositório **Cauly Video Studio** (`diogofnazare/cauly-content-studio`) é a referência canônica de marca
