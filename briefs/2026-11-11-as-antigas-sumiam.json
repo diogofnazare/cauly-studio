@@ -26,19 +26,13 @@
       "b": "Ninguém ali precisava ser convencido\ndo zero."
     },
     {
-      "t": "lado",
-      "fotos": [
-        {
-          "foto": "assets/acervo/foto/ia/2f/s4-esq.jpg",
-          "foco": "50% 50%",
-          "leg": "Uma mensagem curta,\nsem promoção."
-        },
-        {
-          "foto": "assets/acervo/foto/ia/2f/s4-dir.jpg",
-          "foco": "50% 50%",
-          "leg": "Perguntando como ficou\no que ela queria mudar."
-        }
-      ]
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2f/s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Uma mensagem curta,\nsem promoção.",
+      "fotoB": "assets/acervo/foto/ia/2f/s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Perguntando como ficou\no que ela queria mudar."
     },
     {
       "t": "duas",

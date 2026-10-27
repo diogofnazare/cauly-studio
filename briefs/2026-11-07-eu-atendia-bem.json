@@ -17,19 +17,13 @@
       "b": "Eu perguntei o que a paciente\ntinha levado para casa."
     },
     {
-      "t": "lado",
-      "fotos": [
-        {
-          "foto": "assets/acervo/foto/ia/2e/s3-esq.jpg",
-          "foco": "50% 50%",
-          "leg": "Um plano de doze páginas\nque ela nunca mais abriu."
-        },
-        {
-          "foto": "assets/acervo/foto/ia/2e/s3-dir.jpg",
-          "foco": "50% 50%",
-          "leg": "Poucas mudanças por vez.\nO resto, no retorno."
-        }
-      ]
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2e/s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Um plano de doze páginas\nque ela nunca mais abriu.",
+      "fotoB": "assets/acervo/foto/ia/2e/s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Poucas mudanças por vez.\nO resto, no retorno."
     },
     {
       "t": "duas",

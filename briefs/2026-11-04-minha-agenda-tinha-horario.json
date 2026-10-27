@@ -26,19 +26,13 @@
       "b": "Eu tenho um bloco fixo na semana\nsó para prescrever."
     },
     {
-      "t": "lado",
-      "fotos": [
-        {
-          "foto": "assets/acervo/foto/ia/2d/s4-esq.jpg",
-          "foco": "50% 50%",
-          "leg": "Mensagem tem hora\npara ser respondida."
-        },
-        {
-          "foto": "assets/acervo/foto/ia/2d/s4-dir.jpg",
-          "foco": "50% 50%",
-          "leg": "Na consulta, a paciente\ntem você inteira."
-        }
-      ]
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2d/s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Mensagem tem hora\npara ser respondida.",
+      "fotoB": "assets/acervo/foto/ia/2d/s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Na consulta, a paciente\ntem você inteira."
     },
     {
       "t": "duas",
