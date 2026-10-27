@@ -187,6 +187,38 @@
 .sala .fig { width: 0; height: 0; }
 .sala .fig .hd { left: -42px; top: 0; width: 84px; height: 84px; border-radius: 50%; background: var(--night); }
 .sala .fig .bd { left: -62px; top: 92px; width: 124px; height: 170px; border-radius: 60px 60px 18px 18px; background: var(--night); }
+/* "uma hora de consulta": blocos de tempo, plano alimentar pela metade, conversas, pilha de pendências, uma pessoa só */
+.tblk { position: absolute; left: 90px; height: 170px; border-radius: 26px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.3); display: flex; align-items: center; padding-left: 34px; font: 700 38px var(--sans); color: var(--paper); overflow: hidden; white-space: nowrap; will-change: transform, width, height, top; }
+.tblk.p3 { background: var(--green-soft); border-color: var(--moss); color: var(--ink); align-items: flex-start; padding-top: 58px; }
+.hw { font-family: var(--hand); font-size: 60px; line-height: 1.05; color: var(--ink); }
+.hw div { padding: 14px 0 16px; border-top: 1.5px solid var(--border); will-change: transform, opacity; }
+.pl .rw { position: relative; will-change: transform; }
+.pl .rw em { width: 250px; font-size: 25px; }
+.pl .blk { position: relative; overflow: hidden; padding: 0; }
+.pl .blk .fil { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--green-soft); }
+.pl .blk .g { position: absolute; right: 14px; top: 50%; margin-top: -21px; height: 42px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: var(--paper); font: 700 23px var(--sans); color: var(--ink); opacity: 0; }
+.pl .blk .cur { left: 0; top: 12px; }
+.pl .nh b { margin-left: auto; display: flex; align-items: center; gap: 10px; font: 700 20px var(--sans); letter-spacing: .12em; color: var(--moss); padding: 6px 14px; border-radius: 12px; }
+.pl .nh b::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--moss); }
+.pl .pg { display: flex; align-items: center; gap: 18px; margin-top: 22px; font: 700 22px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pl .pg s { flex: 1; height: 16px; border-radius: 8px; background: var(--surface); border: 1.5px solid var(--border); overflow: hidden; text-decoration: none; position: relative; }
+.pl .pg s i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--moss); }
+.zr { position: absolute; left: 30px; right: 30px; height: 112px; display: flex; align-items: center; gap: 18px; padding: 0 14px; border-radius: 22px; border-bottom: 1.5px solid rgba(255,255,255,.1); will-change: transform, opacity; }
+.zr .av { width: 66px; height: 66px; border-radius: 50%; background: rgba(255,255,255,.22); flex: none; }
+.zr .tx { flex: 1; min-width: 0; } .zr .tx b { display: block; font: 700 30px var(--sans); color: var(--paper); margin-bottom: 6px; } .zr .tx span { font: 500 25px var(--sans); color: rgba(255,255,255,.6); white-space: nowrap; }
+.zr .bd { width: 46px; height: 46px; border-radius: 50%; background: var(--green-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font: 800 25px var(--sans); flex: none; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 30px; font: 800 24px var(--sans); letter-spacing: .1em; text-transform: uppercase; background: var(--surface); color: var(--ink-2); border: 1.5px solid var(--border); }
+.pill.ok { background: var(--moss); color: var(--paper); border-color: var(--moss); }
+.thumb { height: 230px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--border); position: relative; margin-bottom: 8px; }
+.thumb::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -30px 0 0 -18px; border-left: 52px solid var(--muted); border-top: 30px solid transparent; border-bottom: 30px solid transparent; }
+.stk { position: absolute; padding: 10px 26px; background: var(--marca-texto); color: var(--ink); font: 400 52px/1 var(--hand); border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.3); will-change: transform, opacity; }
+.pess { position: absolute; left: 540px; top: 1190px; width: 0; height: 0; will-change: transform; }
+.pess div { position: absolute; background: rgba(255,255,255,.88); }
+.pess .hd { left: -46px; top: 0; width: 92px; height: 92px; border-radius: 50%; }
+.pess .bd { left: -68px; top: 102px; width: 136px; height: 190px; border-radius: 66px 66px 20px 20px; }
+.campo { position: absolute; left: 110px; right: 110px; top: 1010px; height: 104px; border-radius: 52px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.25); display: flex; align-items: center; gap: 22px; padding: 0 30px; font: 500 32px var(--sans); color: rgba(255,255,255,.5); will-change: opacity, transform; }
+.campo i { width: 58px; height: 58px; border-radius: 50%; background: var(--green-soft); flex: none; }
+.campo b { width: 4px; height: 46px; background: var(--paper); margin-right: -14px; }
 </style>
 </head>
 <body>
@@ -397,6 +429,148 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         set(cn, { opacity: clamp(cp * 2), transform: `scale(${cp * (1 + .12 * (1 - prog(t, last, last + .2)))})` });
       };
     },
+    // ===== "uma hora de consulta" (27/10/2026): o plano dela, interrompido pelo resto do dia =====
+    // gancho: o bloco da consulta (1h) e o do plano (3h, três vezes maior) que cresce e empurra o outro para fora
+    blocos(s, e) {
+      const A = el("div", "tblk", "consulta"), B = el("div", "tblk p3", "plano"); e.appendChild(A); e.appendChild(B);
+      const tp = s.tplano, tq = s.tpush ?? s.end - .6;
+      return (t) => {
+        const pa = spring(t, s.at - .5, "pop"), g = prog(t, tp, tp + .75, ease.out), q = prog(t, tq, s.end + .1, ease.inOut);
+        const bt = lerp(1080, 160, q), bh = lerp(170, 1300, q);
+        set(B, { width: lerp(0, 840, g) + lerp(0, 220, q) + "px", left: lerp(90, -20, q) + "px", top: bt + "px", height: bh + "px", opacity: g > 0 ? 1 : 0, paddingLeft: g > .2 ? "34px" : "0" });
+        set(A, { width: "280px", top: Math.min(870, bt - 210) - q * 700 + "px", opacity: clamp(pa * 2), transform: `scale(${lerp(.6, 1, pa)}) rotate(${-q * 8}deg)` });
+      };
+    },
+    // as anotações da consulta: uma palavra marcada sem contexto ("café") e a dúvida
+    notas(s, e) {
+      const L = s.notes || ["fome no fim da tarde", '<span class="mark">café</span> →', "doce depois do almoço", "água: pouca"];
+      const N = nc(e, hd(s.label || "Anotações · consulta") + '<div class="hw">' + L.map((x) => `<div>${x}</div>`).join("") + "</div>", 140, 500, 800);
+      const rows = $$(".hw div", N), mk = $(".mark", N);
+      const Q = nc(e, '<div class="q">?</div>', 700, 1000, 250, "dash"); Q.style.height = "270px";
+      return (t) => {
+        const pe = spring(t, s.at + .05, "settle"), zz = prog(t, s.tcafe, s.tcafe + .8, ease.inOut);
+        set(N, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 200}px) rotate(${lerp(-3, -1, pe)}deg) scale(${1 + zz * .04})` });
+        rows.forEach((r, k) => { const p = prog(t, s.at + .35 + k * .28, s.at + .75 + k * .28, ease.out); set(r, { opacity: p, transform: `translateX(${(1 - p) * 40}px)` }); });
+        set(mk, { backgroundSize: `${prog(t, s.tcafe, s.tcafe + .4, ease.out) * 100}% 100%` });
+        popIn(Q, t, s.tq ?? s.tcafe + .5, `rotate(${Math.sin(t * 3) * 4}deg)`);
+      };
+    },
+    // o plano alimentar: preenche, confere as quantidades, ajusta à rotina dela; o exame pisca no canto
+    plano(s, e) {
+      const M = s.meals || ["Café da manhã", "Lanche", "Almoço", "Lanche da tarde", "Jantar"], G = s.qty || ["2 fatias", "1 fruta", "150 g"];
+      const P = nc(e, hd(s.label || "Plano alimentar") + M.map((m, k) => `<div class="rw"><em>${m}</em><div class="blk"><div class="fil"></div>${G[k] ? `<span class="g">${G[k]}</span>` : ""}${k === 3 ? '<div class="cur"></div>' : ""}</div></div>`).join(""), 120, 470, 840, "pl");
+      const R = $$(".rw", P), F = $$(".fil", P), T = $$(".g", P), cur = $(".cur", P);
+      const X = nc(e, '<div class="nh" style="color:rgba(255,255,255,.75)"><i></i>Exame</div><div class="q" style="font-size:120px">?</div>', 650, 1030, 300, "dash"); X.style.height = "250px";
+      const tf = s.tfill, ta = s.tadj, tx = s.tex;
+      return (t) => {
+        const pe = spring(t, s.at + .05, "settle"), dm = prog(t, tx - .1, tx + .4, ease.inOut);
+        set(P, { opacity: clamp(pe * 2) * lerp(1, .55, dm), transform: `translateY(${(1 - pe) * 160}px) scale(${lerp(1, .9, dm)})` });
+        F.forEach((f, k) => { const w = k < 3 ? prog(t, tf + k * .35, tf + k * .35 + .45, ease.out) * 100 : k === 3 ? prog(t, tf + 1.1, tf + 1.6, ease.out) * 45 : 0; set(f, { width: w + "%" }); });
+        T.forEach((g, k) => { const p = spring(t, s.tqty + k * .2, "pop"); set(g, { opacity: clamp(p * 2), transform: `scale(${lerp(.5, 1, p)})` }); });
+        const sw = prog(t, ta, ta + .55, ease.inOut), ar = Math.sin(sw * Math.PI);
+        set(R[1], { transform: `translateY(${sw * 84}px) translateX(${ar * 30}px)`, zIndex: 2 }); set(R[2], { transform: `translateY(${-sw * 84}px) translateX(${-ar * 30}px)` });
+        set(cur, { left: (t < tf + 1.1 ? 0 : prog(t, tf + 1.1, tf + 1.6, ease.out) * 45) + "%", opacity: Math.floor((t - s.at) * 2.4) % 2 ? 0 : 1 });
+        popIn(X, t, tx, `rotate(${Math.sin(t * 3) * 3}deg)`); if (t > tx + .4) X.style.opacity = String(.55 + .45 * (Math.floor((t - tx) * 3) % 2));
+      };
+    },
+    // o exame está no WhatsApp; chegam três conversas esperando; ela responde as três
+    zap(s, e) {
+      const P = el("div", "phone", '<div class="scr"></div><div class="ph"><i></i>WhatsApp</div>'); e.appendChild(P);
+      const C = [[s.nome || "Paciente", "exame.pdf", ""], ...(s.chats || [["Carla", "Consigo remarcar?", "1"], ["Bruna", "Posso trocar o almoço?", "2"], ["Renata", "Oi, tudo bem?", "1"]])];
+      const rows = C.map(([n, m, b], k) => { const r = el("div", "zr", `<div class="av"></div><div class="tx"><b>${n}</b><span>${m}</span></div>${b ? `<div class="bd">${b}</div>` : ""}`); P.appendChild(r); return r; });
+      const cn = el("div", "cnt", "3"); e.appendChild(cn); set(cn, { left: "830px", top: "430px" });
+      const tb = s.tbadges || [], tr = s.treply || [];
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), k0 = t - tb[0], vb = k0 > 0 && k0 < .5 ? Math.sin(k0 * 95) * 10 * (1 - k0 / .5) : 0;
+        set(P, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 220}px) translateX(${vb}px) scale(1.22)` });
+        const n = tb.filter((a) => t >= a).length;
+        rows.forEach((r, k) => { const y = k === 0 ? 200 + n * 118 : 200 + (n - k) * 118;
+          if (k === 0) { const h = prog(t, s.tfound, s.tfound + .3); set(r, { top: y + "px", background: `color-mix(in srgb, var(--marca-texto) ${h * 35}%, transparent)` }); return; }
+          const p = spring(t, tb[k - 1] ?? 1e9, "pop"), ok = t >= (tr[k - 1] ?? 1e9);
+          set(r, { top: y + "px", opacity: clamp(p * 2), transform: `scale(${lerp(.7, 1, p)})` });
+          const bd = $(".bd", r); if (bd) { const v = ok ? "✓" : C[k][2]; if (bd.textContent !== v) bd.textContent = v; set(bd, { background: ok ? "var(--moss)" : "var(--green-soft)", color: ok ? "var(--paper)" : "var(--ink)" }); } });
+        const left = n - tr.filter((a) => t >= a).length, cp = spring(t, s.tcount, "pop");
+        if (cn.textContent !== String(left)) cn.textContent = String(left);
+        set(cn, { opacity: clamp(cp * 2) * (left > 0 ? 1 : 1 - prog(t, tr.at(-1), tr.at(-1) + .3)), transform: `scale(${cp})` });
+      };
+    },
+    // a mesa: agenda de amanhã (retorno confirmado), a nota da semana pendente e emitida, o post que fica para depois.
+    // cada pendência resolvida vai para a pilha embaixo
+    mesa(s, e) {
+      const PILE = s.pile || ["Anotações", "WhatsApp", "Exame"];
+      const pile = PILE.map((n) => nc(e, hd(n) + '<div class="bar2" style="width:86%"></div><div class="bar2" style="width:58%"></div>', 390, 1040, 300));
+      const A = nc(e, hd("Agenda · amanhã") + (s.agenda || ["Retorno · Carla", "1ª consulta · Paula", "Retorno · Bruna"]).map((x, k) => `<div class="rw" style="height:96px"><div class="blk${k ? "" : " on"}">${x}${k ? "" : '<span class="pill ok" style="margin-left:auto;padding:6px 16px;font-size:20px">confirmado</span>'}</div></div>`).join(""), 140, 470, 800);
+      const okA = $(".pill", A);
+      const N = nc(e, hd("Nota fiscal · semana") + '<div class="fld">Consultas da semana</div><div class="bar2" style="width:70%"></div><div class="fld">Valor</div><div class="bar2" style="width:40%"></div><div style="margin-top:26px"><span class="pill nst"><span class="mark">pendente</span></span></div>', 140, 470, 800);
+      const nst = $(".nst", N), nmk = $(".mark", N);
+      const Po = nc(e, hd("Gravar post · semana") + '<div class="thumb"></div><div class="bar2" style="width:64%"></div>', 240, 470, 600);
+      const st = el("div", "stk", "depois"); e.appendChild(st);
+      const slot = (k) => [390 + Math.sin(k * 2.1) * 26, 1040 - k * 16, Math.sin(k * 1.7) * 7];
+      const toPile = (n, k, a, x0, y0, w) => { const p = prog(t0, a, a + .5, ease.inOut), [x, y, r] = slot(k), sc = lerp(1, 300 / w, p);
+        set(n, { left: lerp(x0, x - (w - 300) / 2, p) + "px", top: lerp(y0, y, p) + "px", transform: `${n._tf || ""} rotate(${lerp(0, r, p)}deg) scale(${sc * (n._sc || 1)})`, transformOrigin: "50% 0", zIndex: 10 + k }); return p; };
+      let t0 = 0; const NP = PILE.length;
+      return (t) => {
+        t0 = t;
+        pile.forEach((c, k) => { const [x, y, r] = slot(k); set(c, { left: x + "px", top: y + "px", opacity: prog(t, s.at, s.at + .3), transform: `rotate(${r}deg) scale(.82)`, transformOrigin: "50% 0", zIndex: 10 + k }); });
+        // agenda
+        const pa = spring(t, s.at + .05, "pop"); A._tf = ""; A._sc = lerp(.6, 1, pa); set(A, { opacity: clamp(pa * 2) });
+        toPile(A, NP, s.tpa, 140, 470, 800);
+        const c = spring(t, s.tconf, "pop"); set(okA, { opacity: clamp(c * 2), transform: `scale(${lerp(.5, 1, c)})` });
+        // nota
+        const pn = spring(t, s.tnota, "settle"); N._tf = `translateY(${(1 - pn) * 500}px)`; set(N, { opacity: clamp(pn * 2) });
+        toPile(N, NP + 1, s.tpn, 140, 470, 800);
+        const em = t >= s.temite; nst.classList.toggle("ok", em); const lb = em ? "✓ emitida" : "pendente"; if (nmk.textContent !== lb) nmk.textContent = lb;
+        set(nmk, { backgroundSize: `${em ? 0 : prog(t, s.tpend, s.tpend + .35, ease.out) * 100}% 100%` }); set(nst, { transform: `scale(${1 + .12 * Math.sin(clamp((t - s.temite) / .3) * Math.PI)})` });
+        // post: cai de cima, leva o adesivo "depois" e vai para a pilha
+        const pp = spring(t, s.tpost, "settle"); Po._tf = `translateY(${(1 - pp) * -900}px) rotate(${(1 - pp) * 10}deg)`; set(Po, { opacity: t >= s.tpost ? 1 : 0 });
+        toPile(Po, NP + 2, s.tpp, 240, 470, 600);
+        const sp = spring(t, s.tdep, "pop"), sq = prog(t, s.tpp, s.tpp + .5, ease.inOut);
+        set(st, { left: lerp(620, 560, sq) + "px", top: lerp(500, 1000 - (NP + 2) * 16, sq) + "px", opacity: clamp(sp * 2) * (1 - sq * .3), transform: `rotate(${lerp(-12, -6, sp)}deg) scale(${lerp(1.8, 1, sp) * lerp(1, .6, sq)})`, zIndex: 20 });
+      };
+    },
+    // quando volta: a pilha sai de cima e o plano dela está lá, aberto, pela metade
+    metade(s, e) {
+      const M = s.meals || ["Café da manhã", "Almoço", "Lanche", "Lanche da tarde", "Jantar"], G = s.qty || ["2 fatias", "150 g", "1 fruta"], W = [100, 100, 100, 45, 0];
+      const P = nc(e, `<div class="nh"><i></i>${s.label || "Plano alimentar"}<b class="ab">aberto</b></div>` + M.map((m, k) => `<div class="rw"><em>${m}</em><div class="blk"><div class="fil" style="width:${W[k]}%"></div>${G[k] ? `<span class="g" style="opacity:1">${G[k]}</span>` : ""}${k === 3 ? '<div class="cur" style="left:45%"></div>' : ""}</div></div>`).join("") + '<div class="pg">metade<s><i></i></s></div>', 120, 560, 840, "pl");
+      const cur = $(".cur", P), ab = $(".ab", P), bar = $(".pg i", P), pg = $(".pg", P);
+      const ON = s.pile || ["Anotações", "WhatsApp", "Exame", "Agenda", "Nota fiscal", "Gravar post"];
+      const cards = ON.map((n, k) => nc(e, hd(n) + '<div class="bar2" style="width:86%"></div><div class="bar2" style="width:58%"></div>', 260 + Math.sin(k * 2.3) * 120, 640 + k * 70, 560));
+      return (t) => {
+        const tv = s.tvolta, ent = spring(t, s.at, "settle");
+        set(P, { opacity: 1, transform: `scale(${lerp(.94, 1, prog(t, tv, tv + .8, ease.out)) * (1 + .03 * Math.sin(clamp((t - s.tab) / .35) * Math.PI))})` });
+        cards.forEach((c, k) => { const a = tv + k * .1, p = prog(t, a, a + .5, ease.in), dir = k % 2 ? 1 : -1;
+          set(c, { opacity: clamp(ent * 2) * (1 - p), transform: `translate(${dir * p * 900}px, ${-p * 200}px) rotate(${Math.sin(k * 1.7) * 7 + dir * p * 30}deg)`, zIndex: 5 }); });
+        set(cur, { opacity: Math.floor((t - s.at) * 2.2) % 2 ? 0 : 1 });
+        const h = prog(t, s.tab, s.tab + .25) * (1 - prog(t, s.tab + .9, s.tab + 1.3)); set(ab, { background: `color-mix(in srgb, var(--marca-texto) ${h * 100}%, transparent)`, transform: `scale(${1 + h * .15})` });
+        set(pg, { opacity: prog(t, s.tmet - .1, s.tmet + .1) }); set(bar, { width: prog(t, s.tmet, s.tmet + .5, ease.out) * 50 + "%" });
+      };
+    },
+    // a câmera abre e mostra todas as janelas da tarde em volta do plano; arrumadas em grade (não é organização);
+    // empilhadas em cima de uma pessoa só; depois o peso some no escuro
+    janelas(s, e) {
+      const N = s.items || ["Anotações", "Exame", "WhatsApp", "Agenda", "Nota fiscal", "Gravar post"];
+      const L = svgLines(e, N.length);
+      const all = [nc(e, hd("Plano · metade") + '<div class="bar2" style="width:86%;background:var(--green-soft)"></div><div class="bar2" style="width:40%"></div>', 390, 820, 300), ...N.map((n) => nc(e, hd(n) + '<div class="bar2" style="width:86%"></div><div class="bar2" style="width:58%"></div>', 0, 0, 300))];
+      const R = [[390, 820, 0], [70, 470, -8], [700, 500, 7], [40, 800, 5], [730, 820, -6], [140, 1100, 4], [660, 1120, -5]];
+      const Gd = all.map((_, k) => [k === 0 ? 390 : k % 2 ? 165 : 615, k === 0 ? 470 : 470 + Math.ceil(k / 2) * 190 + 20, 0]);
+      const Pe = el("div", "pess", '<div class="hd"></div><div class="bd"></div>'); e.appendChild(Pe);
+      return (t) => {
+        const cam = prog(t, s.at, s.at + 1.1, ease.out), g = prog(t, s.torg, s.torg + .6, ease.inOut), k3 = s.tpeso, lift = prog(t, s.tleve, s.tleve + 1.1, ease.inOut);
+        const fig = spring(t, k3 - .35, "settle"), land = k3 + .15 + all.length * .07, sq = prog(t, k3 + .15, land + .1) * (1 - lift);
+        set(Pe, { opacity: clamp(fig * 2), transform: `translateY(${(1 - fig) * 120}px) scaleY(${1 - sq * .12})`, transformOrigin: "50% 290px" });
+        all.forEach((c, k) => { const p = k === 0 ? 1 : spring(t, s.at + .3 + k * .14, "pop"), [x0, y0, r0] = R[k], [x1, y1] = Gd[k];
+          const a = k3 + .15 + k * .07, d = spring(t, a, "settle"), sy = 1190 - 160 - k * 64, sx = 390 + Math.sin(k * 2.4) * 18, sr = Math.sin(k * 1.9) * 6;
+          const dx = Math.sin(t * .9 + k * 1.7) * 8 * (1 - g), dy = Math.cos(t * .7 + k) * 7 * (1 - g);
+          let x = lerp(lerp(x0, x1, g), sx, d), y = lerp(lerp(y0, y1, g), sy, d); y += t < a ? 0 : 0;
+          const fl = prog(t, s.tflash + k * .22, s.tflash + k * .22 + .1) * (1 - prog(t, s.tflash + k * .22 + .2, s.tflash + k * .22 + .5));
+          const z = lerp(1.6, 1, cam) * (k === 0 ? 1 : lerp(.6, 1, p));
+          set(c, { left: x + "px", top: y - lift * 260 + "px", opacity: clamp(p * 2) * (1 - lift), filter: lift > .01 ? `blur(${lift * 14}px)` : "none", zIndex: 2 + k,
+            transform: `translate(${dx}px, ${dy}px) rotate(${lerp(lerp(r0, 0, g), sr, d)}deg) scale(${z})`, boxShadow: `0 0 0 ${fl * 10}px var(--marca-texto), 0 40px 100px rgba(0,0,0,.55)` }); });
+        const P0 = [all[0].offsetLeft + 150, all[0].offsetTop + 90];
+        L.forEach((l, k) => { const c = all[k + 1], p = prog(t, s.at + .5 + k * .14, s.at + .9 + k * .14), B = [c.offsetLeft + 150, c.offsetTop + 90];
+          l.setAttribute("x1", P0[0]); l.setAttribute("y1", P0[1]); l.setAttribute("x2", lerp(P0[0], B[0], p)); l.setAttribute("y2", lerp(P0[1], B[1], p)); l.setAttribute("opacity", p > 0 ? 1 - g : 0); });
+      };
+    },
   };
 
   const S = [];
@@ -524,6 +698,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       const lg = el("div", "endlg"); e.appendChild(lg); Cauly.logo(lg, base, lt0 ? "dark" : "light"); s.lg = lg;
       s.h = el("div", "endh", s.handle || "@caulyapp"); e.appendChild(s.h);
       if (s.t2) { s.t2el = lineEl(s.t2, "endt big"); e.appendChild(s.t2el); }
+      if (s.campo) { s.cp = el("div", "campo", `<i></i><b></b>${s.campo}`); e.appendChild(s.cp); }
     }
   }
   // legendas palavra a palavra a partir das frases (vo)
@@ -700,6 +875,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         animWords($$(".w2", s.t1), t, s.at + .05, "rise", .06);
         // segunda frase (ex.: convite depois da pergunta): substitui a primeira, uma camada de texto por vez
         if (s.t2el) { set(s.t1, { opacity: 1 - prog(t, s.at2 - .25, s.at2 - .05) }); animWords($$(".w2", s.t2el), t, s.at2, "rise", .06); }
+        if (s.cp) { const c = spring(t, s.at + (s.tcampo ?? .5), "settle"); set(s.cp, { opacity: clamp(c * 2), transform: `translateY(${(1 - c) * 40}px)` }); set($("b", s.cp), { opacity: Math.floor((t - s.at) * 2.2) % 2 ? 0 : 1 }); }
         const tl = s.tlogo ?? s.at + .9, l = spring(t, tl, "settle"); set(s.lg, { opacity: clamp(l * 1.4), transform: `translateX(-50%) translateY(${(1 - l) * 30}px)` });
         set(s.h, { opacity: prog(t, tl + .4, tl + .8) });
         if (s.fade !== 0) set(s.el, { opacity: 1 - prog(t, DUR - (s.fade ?? 1.4), DUR, ease.inOut) }); // fecha no escuro junto com a trilha
