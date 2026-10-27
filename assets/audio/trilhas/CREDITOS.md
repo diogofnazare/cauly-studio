@@ -13,3 +13,5 @@ e não geradas por IA, para evitar reivindicação no Instagram/YouTube.
 Candidatas analisadas em 24/10/2026 (em `candidatas/`, fora do git): 576632 Emotional Trailer (AtlasAudio, reserva),
 620587 Cinematic Tension, 576612 Ambient, 491630 Cinematic, 571169 Cinematic Promo, 614874 Inspiring Interview,
 614905 Hopeful.
+
+Reels "Mas hoje você nem tem paciente" v1 (27/10/2026): Hopeful (Kulakovka, https://pixabay.com/music/beats-hopeful-614905/, arquivo no acervo `musica/pixabay/kulakovka-hopeful-614905.mp3`), trechos 0 s→0 s e 169,7 s→37,6 s (o final da faixa fecha sob a logo).
