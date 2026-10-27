@@ -1,0 +1,72 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2h-s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Pode trocar o arroz\npor batata? Respondo\nisso todo dia."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2h-s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Cada paciente me manda\numa troca diferente.",
+      "fotoB": "assets/acervo/foto/ia/2h-s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E quando elas\ncostumam pedir?"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2h-s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Quando saem da rotina. Almoço\nno trabalho, domingo na mãe.",
+      "fotoB": "assets/acervo/foto/ia/2h-s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Esses dias eu já deixo\nresolvidos no plano."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2h-s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Como, se eu não sei\nonde ela vai comer?",
+      "fotoB": "assets/acervo/foto/ia/2h-s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Eu pergunto: onde você come\nquando não é em casa?"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2h-s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "E aí ela para de\nmandar mensagem?",
+      "fotoB": "assets/acervo/foto/ia/2h-s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Não. Mas manda pra contar\ncomo foi, não pra pedir licença."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2h-s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "Quantas trocas\nvocê responde\nno WhatsApp\ntoda semana?",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "enxuta",
+    "instagram": "Pode trocar o arroz por batata? Toda nutri responde alguma versão dessa pergunta no WhatsApp.\n\nAs trocas quase sempre caem nos mesmos dias: almoço no trabalho, fim de semana, casa da família. Uma pergunta na consulta, \"onde você come quando não é em casa?\", deixa esses dias resolvidos no plano. Ela continua mandando mensagem, só que para contar como foi.\n\nQuantas trocas você responde no WhatsApp toda semana? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#consultoriodenutricao",
+      "#atendimentonutricional",
+      "#planoalimentar",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel com duas nutricionistas: a mais nova conta que responde pedidos de troca no WhatsApp todo dia; a mais experiente conta que pergunta na consulta onde a paciente come quando não está em casa e já deixa esses dias resolvidos no plano.",
+    "threads": "Pode trocar o arroz por batata? Eu respondia isso todo dia.\n\nHoje pergunto na consulta onde ela come quando não é em casa, e esses dias já saem resolvidos no plano. Ela continua mandando mensagem, só que para contar como foi.\n\nQuantas trocas você responde por semana?",
+    "threads_tag": "Nutricionistas"
+  }
+}
