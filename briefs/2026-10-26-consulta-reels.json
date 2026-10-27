@@ -5,7 +5,7 @@
   1920
  ],
  "fps": 30,
- "duration": 74.4,
+ "duration": 73.4,
  "vo": [
   {
    "at": 0.25,
@@ -73,58 +73,58 @@
    "text": "Você escolhe uma das duas e segue com a dúvida."
   },
   {
-   "at": 36.923,
-   "end": 38.413,
+   "at": 36.202,
+   "end": 37.692,
    "text": "E não é falta de atenção."
   },
   {
-   "at": 38.712,
-   "end": 41.779,
+   "at": 37.99,
+   "end": 41.058,
    "text": "Na consulta, você estava olhando pra ela, não pro papel."
   },
   {
-   "at": 42.817,
-   "end": 48.385,
+   "at": 41.808,
+   "end": 47.375,
    "text": "Agora imagina se a consulta ficasse gravada e virasse o contexto clínico da sua paciente."
   },
   {
-   "at": 48.683,
-   "end": 52.327,
+   "at": 47.673,
+   "end": 51.317,
    "text": "A queixa, a rotina, o que ela come e o que ela evita."
   },
   {
-   "at": 52.596,
-   "end": 53.519,
+   "at": 51.587,
+   "end": 52.51,
    "text": "Tudo organizado."
   },
   {
-   "at": 53.865,
-   "end": 55.096,
+   "at": 52.856,
+   "end": 54.087,
    "text": "Na Cauly é assim."
   },
   {
-   "at": 55.442,
-   "end": 59.375,
+   "at": 54.433,
+   "end": 58.365,
    "text": "Na hora de prescrever, esse contexto fica aberto numa aba do seu lado."
   },
   {
-   "at": 59.673,
-   "end": 62.981,
+   "at": 58.663,
+   "end": 61.971,
    "text": "Não toma café da manhã por falta de tempo, não de fome."
   },
   {
-   "at": 63.25,
-   "end": 63.692,
+   "at": 62.24,
+   "end": 62.683,
    "text": "Está lá."
   },
   {
-   "at": 64.038,
-   "end": 67.337,
+   "at": 63.029,
+   "end": 66.327,
    "text": "Você prescreve com o que ela disse, não com o que deu pra lembrar."
   },
   {
-   "at": 68.279,
-   "end": 72.365,
+   "at": 67.269,
+   "end": 71.356,
    "text": "Quantos planos você já montou em cima de um \"acho que ela disse\"?"
   }
  ],
@@ -271,17 +271,17 @@
    ]
   },
   {
-   "at": 36.85,
+   "at": 36.129,
    "kind": "cena",
    "scene": "cadeiras",
    "in": "zoom",
-   "tbeam": 39.9,
-   "tpaper": 41.15
+   "tbeam": 39.179,
+   "tpaper": 40.429
   },
   {
-   "at": 42.75,
+   "at": 41.741,
    "kind": "clareia",
-   "tlight": 43.2,
+   "tlight": 42.191,
    "dlight": 1.2,
    "words": [
     "Acho que ela disse.",
@@ -292,7 +292,7 @@
    ]
   },
   {
-   "at": 45.0,
+   "at": 43.991,
    "kind": "onda",
    "theme": "light",
    "in": "cut",
@@ -300,49 +300,49 @@
     {
      "who": "Juliana",
      "t": "Eu até sinto fome. Só não dá tempo de comer em casa.",
-     "at": 45.1
+     "at": 44.091
     }
    ]
   },
   {
-   "at": 46.6,
+   "at": 45.591,
    "kind": "cena",
    "scene": "contexto",
    "theme": "light",
    "in": "zoom",
    "hl": [
     null,
-    48.85,
-    49.5,
-    50.7,
-    51.85
+    47.841,
+    48.491,
+    49.691,
+    50.841
    ],
-   "tok": 52.7
+   "tok": 51.691
   },
   {
-   "at": 53.8,
+   "at": 52.791,
    "kind": "cena",
    "scene": "marca",
    "theme": "light",
    "in": "cut"
   },
   {
-   "at": 55.35,
+   "at": 54.341,
    "kind": "cena",
    "scene": "prescreve",
    "theme": "light",
    "in": "whip",
-   "tpanel": 57.8,
-   "thl": 60.0,
-   "tok": 63.25,
-   "tfill": 65.3
+   "tpanel": 56.791,
+   "thl": 58.991,
+   "tok": 62.241,
+   "tfill": 64.291
   },
   {
-   "at": 68.1,
+   "at": 67.091,
    "kind": "end",
    "in": "zoom",
    "t": "Quantos planos você já\nmontou em cima de um\n**\"acho que ela disse\"?**",
-   "tlogo": 72.3,
+   "tlogo": 71.291,
    "ty": 560,
    "tsize": 86
   }
@@ -406,15 +406,15 @@
    "g": 0.6
   },
   {
-   "at": 52.7,
+   "at": 51.691,
    "type": "pop"
   },
   {
-   "at": 63.25,
+   "at": 62.241,
    "type": "pop"
   },
   {
-   "at": 65.3,
+   "at": 64.291,
    "type": "click"
   }
  ]

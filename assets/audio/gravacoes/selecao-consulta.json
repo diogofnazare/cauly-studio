@@ -93,7 +93,7 @@
    "take": "B",
    "start": 34.41,
    "end": 37.08,
-   "gap": 1.1,
+   "gap": 0.35,
    "nota": "Você escolhe uma das duas e segue com a dúvida."
   },
   {
@@ -107,7 +107,7 @@
    "take": "B",
    "start": 39.36,
    "end": 42.55,
-   "gap": 0.9,
+   "gap": 0.6,
    "nota": "Na consulta, você estava olhando pra ela, não pro papel."
   },
   {

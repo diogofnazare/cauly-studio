@@ -590,7 +590,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       const beam = pc(370, 672, 340, 6, { background: "linear-gradient(90deg, transparent, var(--green-soft), transparent)", borderRadius: "3px", transformOrigin: "0 50%" });
       const tb = s.tbeam ?? s.at + 2, tp = s.tpaper ?? tb + 2.3;
       return (t) => {
-        const cam = prog(t, s.at, s.end, ease.linear); set(W, { opacity: prog(t, s.at, s.at + .4), transform: `scale(${lerp(1.02, 1.1, cam)})`, transformOrigin: "50% 45%" });
+        const cam = prog(t, s.at, s.end, ease.linear); set(W, { opacity: prog(t, s.at, s.at + .4), transform: `scale(${lerp(1.0, 1.16, cam)})`, transformOrigin: "50% 45%" });
         const b = prog(t, tb, tb + .6, ease.out); set(beam, { transform: `scaleX(${b})`, opacity: b * (.75 + .25 * Math.sin(t * 4)) });
         const dp = prog(t, tp, tp + .4); set(pad, { opacity: lerp(1, .35, dp) }); set(pen, { opacity: lerp(1, .35, dp) });
       };
