@@ -1,0 +1,421 @@
+{
+ "_nota": "Reels 'Aquela paciente tinha o quê mesmo?' (26/10/2026). Voz ElevenLabs Carla (take B, assets/audio/consulta-voz-v1.wav). Roteiro v5 no doc https://claude.ai/artifact/7r7wHKXpqMkCaf2ruxqF3g. Tudo em motion próprio; Juliana, Camila e o Resumo clínico são fictícios (réplica com os rótulos da tela real). A aba lateral da prescrição ainda não foi conferida com a tela real.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 74.4,
+ "vo": [
+  {
+   "at": 0.25,
+   "end": 2.51,
+   "text": "Aquela paciente tinha o quê mesmo?"
+  },
+  {
+   "at": 2.856,
+   "end": 5.577,
+   "text": "Era a do intestino preso ou a do refluxo?"
+  },
+  {
+   "at": 5.971,
+   "end": 7.49,
+   "text": "Você lembra do rosto dela."
+  },
+  {
+   "at": 7.76,
+   "end": 10.433,
+   "text": "Mas não lembra do detalhe que ia mudar o plano."
+  },
+  {
+   "at": 10.923,
+   "end": 12.817,
+   "text": "Aí você vai atrás das anotações."
+  },
+  {
+   "at": 13.087,
+   "end": 14.442,
+   "text": "Uma parte está no caderno."
+  },
+  {
+   "at": 14.712,
+   "end": 19.644,
+   "text": "Outra num post-it, numa nota do celular, num áudio que você gravou saindo da sala."
+  },
+  {
+   "at": 19.99,
+   "end": 22.279,
+   "text": "Cada lugar tem um pedaço da consulta."
+  },
+  {
+   "at": 22.548,
+   "end": 24.173,
+   "text": "Nenhum tem o que ela disse."
+  },
+  {
+   "at": 24.663,
+   "end": 26.663,
+   "text": "Ela contou que não toma café da manhã."
+  },
+  {
+   "at": 26.933,
+   "end": 29.644,
+   "text": "Mas era falta de fome ou falta de tempo?"
+  },
+  {
+   "at": 30.038,
+   "end": 32.827,
+   "text": "Parece detalhe, mas muda o plano inteiro."
+  },
+  {
+   "at": 33.125,
+   "end": 35.692,
+   "text": "Você escolhe uma das duas e segue com a dúvida."
+  },
+  {
+   "at": 36.923,
+   "end": 38.413,
+   "text": "E não é falta de atenção."
+  },
+  {
+   "at": 38.712,
+   "end": 41.779,
+   "text": "Na consulta, você estava olhando pra ela, não pro papel."
+  },
+  {
+   "at": 42.817,
+   "end": 48.385,
+   "text": "Agora imagina se a consulta ficasse gravada e virasse o contexto clínico da sua paciente."
+  },
+  {
+   "at": 48.683,
+   "end": 52.327,
+   "text": "A queixa, a rotina, o que ela come e o que ela evita."
+  },
+  {
+   "at": 52.596,
+   "end": 53.519,
+   "text": "Tudo organizado."
+  },
+  {
+   "at": 53.865,
+   "end": 55.096,
+   "text": "Na Cauly é assim."
+  },
+  {
+   "at": 55.442,
+   "end": 59.375,
+   "text": "Na hora de prescrever, esse contexto fica aberto numa aba do seu lado."
+  },
+  {
+   "at": 59.673,
+   "end": 62.981,
+   "text": "Não toma café da manhã por falta de tempo, não de fome."
+  },
+  {
+   "at": 63.25,
+   "end": 63.692,
+   "text": "Está lá."
+  },
+  {
+   "at": 64.038,
+   "end": 67.337,
+   "text": "Você prescreve com o que ela disse, não com o que deu pra lembrar."
+  },
+  {
+   "at": 68.279,
+   "end": 72.365,
+   "text": "Quantos planos você já montou em cima de um \"acho que ela disse\"?"
+  }
+ ],
+ "keywords": [
+  "mesmo",
+  "refluxo",
+  "detalhe",
+  "caderno",
+  "post-it",
+  "áudio",
+  "disse",
+  "fome",
+  "tempo",
+  "dúvida",
+  "atenção",
+  "gravada",
+  "contexto",
+  "cauly",
+  "aba",
+  "prescreve"
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "fichas",
+   "swaps": [
+    3.3,
+    4.75
+   ],
+   "tq": [
+    4.95,
+    3.45
+   ],
+   "lines": [
+    {
+     "t": "Ela tinha o\n**quê mesmo?**",
+     "at": 0.3,
+     "y": 250,
+     "out": 2.7
+    }
+   ],
+   "pacientes": [
+    [
+     "Camila",
+     "41 anos",
+     "refluxo?"
+    ],
+    [
+     "Juliana",
+     "34 anos",
+     "intestino preso?"
+    ]
+   ]
+  },
+  {
+   "at": 5.9,
+   "kind": "cena",
+   "scene": "rosto",
+   "in": "whip",
+   "pops": [
+    6.1,
+    6.35,
+    6.6
+   ],
+   "thot": 8.75,
+   "tdust": 9.6
+  },
+  {
+   "at": 10.85,
+   "kind": "cena",
+   "scene": "caderno",
+   "in": "cut",
+   "tpage": 13.05
+  },
+  {
+   "at": 14.65,
+   "kind": "cena",
+   "scene": "trio",
+   "in": "whip",
+   "pops": [
+    15.3,
+    16.1,
+    17.35
+   ],
+   "tcut": 19.3
+  },
+  {
+   "at": 19.95,
+   "kind": "cena",
+   "scene": "pecas",
+   "in": "zoom",
+   "tmove": 20.6,
+   "thole": 22.55,
+   "shake": [
+    21.35
+   ]
+  },
+  {
+   "at": 24.6,
+   "kind": "cena",
+   "scene": "cafe",
+   "in": "whip",
+   "tsplit": 26.9,
+   "thl": [
+    28.05,
+    29.2
+   ],
+   "lines": [
+    {
+     "t": "Fome?\n**Ou tempo?**",
+     "at": 27.3,
+     "y": 330,
+     "out": 29.85
+    }
+   ]
+  },
+  {
+   "at": 29.95,
+   "kind": "cena",
+   "scene": "plano",
+   "in": "cut",
+   "reorder": [
+    31.3,
+    31.9
+   ]
+  },
+  {
+   "at": 33.1,
+   "kind": "cena",
+   "scene": "plano",
+   "in": "cut",
+   "salvar": true,
+   "tclick": 34.45,
+   "tq": 35.25,
+   "orders": [
+    [
+     0,
+     2,
+     1,
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "at": 36.85,
+   "kind": "cena",
+   "scene": "cadeiras",
+   "in": "zoom",
+   "tbeam": 39.9,
+   "tpaper": 41.15
+  },
+  {
+   "at": 42.75,
+   "kind": "clareia",
+   "tlight": 43.2,
+   "dlight": 1.2,
+   "words": [
+    "Acho que ela disse.",
+    "Fome ou tempo?",
+    "Caderno.",
+    "Post-it.",
+    "Áudio."
+   ]
+  },
+  {
+   "at": 45.0,
+   "kind": "onda",
+   "theme": "light",
+   "in": "cut",
+   "transcript": [
+    {
+     "who": "Juliana",
+     "t": "Eu até sinto fome. Só não dá tempo de comer em casa.",
+     "at": 45.1
+    }
+   ]
+  },
+  {
+   "at": 46.6,
+   "kind": "cena",
+   "scene": "contexto",
+   "theme": "light",
+   "in": "zoom",
+   "hl": [
+    null,
+    48.85,
+    49.5,
+    50.7,
+    51.85
+   ],
+   "tok": 52.7
+  },
+  {
+   "at": 53.8,
+   "kind": "cena",
+   "scene": "marca",
+   "theme": "light",
+   "in": "cut"
+  },
+  {
+   "at": 55.35,
+   "kind": "cena",
+   "scene": "prescreve",
+   "theme": "light",
+   "in": "whip",
+   "tpanel": 57.8,
+   "thl": 60.0,
+   "tok": 63.25,
+   "tfill": 65.3
+  },
+  {
+   "at": 68.1,
+   "kind": "end",
+   "in": "zoom",
+   "t": "Quantos planos você já\nmontou em cima de um\n**\"acho que ela disse\"?**",
+   "tlogo": 72.3,
+   "ty": 560,
+   "tsize": 86
+  }
+ ],
+ "sfx": [
+  {
+   "at": 3.3,
+   "type": "whoosh",
+   "g": 0.5
+  },
+  {
+   "at": 4.75,
+   "type": "whoosh",
+   "g": 0.5
+  },
+  {
+   "at": 9.6,
+   "type": "riser",
+   "g": 0.3,
+   "d": 0.8
+  },
+  {
+   "at": 13.05,
+   "type": "pop"
+  },
+  {
+   "at": 15.3,
+   "type": "pop"
+  },
+  {
+   "at": 16.1,
+   "type": "buzz",
+   "g": 0.6
+  },
+  {
+   "at": 17.35,
+   "type": "pop"
+  },
+  {
+   "at": 22.55,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 31.3,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 31.9,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 34.45,
+   "type": "click"
+  },
+  {
+   "at": 35.25,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 52.7,
+   "type": "pop"
+  },
+  {
+   "at": 63.25,
+   "type": "pop"
+  },
+  {
+   "at": 65.3,
+   "type": "click"
+  }
+ ]
+}

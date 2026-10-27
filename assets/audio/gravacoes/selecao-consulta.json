@@ -1,0 +1,177 @@
+{
+ "_nota": "Reels 'Aquela paciente tinha o quê mesmo?' (26/10). Voz ElevenLabs Carla - Clear, Confident and Firm (7eUAxNOneHxqfyRS77mW), eleven_v4, take B. Respiro de 1,1 s antes da virada.",
+ "takes": {
+  "B": "assets/audio/gravacoes/consulta-carla-b.mp3",
+  "A": "assets/audio/gravacoes/consulta-carla-a.mp3"
+ },
+ "frases": [
+  {
+   "take": "B",
+   "start": 0.0,
+   "end": 2.41,
+   "gap": 0.18,
+   "nota": "Aquela paciente tinha o quê mesmo?"
+  },
+  {
+   "take": "B",
+   "start": 2.9,
+   "end": 5.73,
+   "gap": 0.23,
+   "nota": "Era a do intestino preso ou a do refluxo?"
+  },
+  {
+   "take": "B",
+   "start": 6.19,
+   "end": 7.77,
+   "gap": 0.1,
+   "nota": "Você lembra do rosto dela."
+  },
+  {
+   "take": "B",
+   "start": 8.09,
+   "end": 10.87,
+   "gap": 0.33,
+   "nota": "Mas não lembra do detalhe que ia mudar o plano."
+  },
+  {
+   "take": "B",
+   "start": 11.27,
+   "end": 13.24,
+   "gap": 0.1,
+   "nota": "Aí você vai atrás das anotações."
+  },
+  {
+   "take": "B",
+   "start": 13.54,
+   "end": 14.95,
+   "gap": 0.1,
+   "nota": "Uma parte está no caderno."
+  },
+  {
+   "take": "B",
+   "start": 15.27,
+   "end": 20.4,
+   "gap": 0.18,
+   "nota": "Outra num post-it, numa nota do celular, num áudio que você gravou saindo da sala."
+  },
+  {
+   "take": "B",
+   "start": 20.75,
+   "end": 23.13,
+   "gap": 0.1,
+   "nota": "Cada lugar tem um pedaço da consulta."
+  },
+  {
+   "take": "B",
+   "start": 23.44,
+   "end": 25.13,
+   "gap": 0.33,
+   "nota": "Nenhum tem o que ela disse."
+  },
+  {
+   "take": "B",
+   "start": 25.56,
+   "end": 27.64,
+   "gap": 0.1,
+   "nota": "Ela contou que não toma café da manhã."
+  },
+  {
+   "take": "B",
+   "start": 27.97,
+   "end": 30.79,
+   "gap": 0.23,
+   "nota": "Mas era falta de fome ou falta de tempo?"
+  },
+  {
+   "take": "B",
+   "start": 31.17,
+   "end": 34.07,
+   "gap": 0.13,
+   "nota": "Parece detalhe, mas muda o plano inteiro."
+  },
+  {
+   "take": "B",
+   "start": 34.41,
+   "end": 37.08,
+   "gap": 1.1,
+   "nota": "Você escolhe uma das duas e segue com a dúvida."
+  },
+  {
+   "take": "B",
+   "start": 37.49,
+   "end": 39.04,
+   "gap": 0.13,
+   "nota": "E não é falta de atenção."
+  },
+  {
+   "take": "B",
+   "start": 39.36,
+   "end": 42.55,
+   "gap": 0.9,
+   "nota": "Na consulta, você estava olhando pra ela, não pro papel."
+  },
+  {
+   "take": "B",
+   "start": 43.02,
+   "end": 48.81,
+   "gap": 0.13,
+   "nota": "Agora imagina se a consulta ficasse gravada e virasse o contexto clínico da sua paciente."
+  },
+  {
+   "take": "B",
+   "start": 49.12,
+   "end": 52.91,
+   "gap": 0.1,
+   "nota": "A queixa, a rotina, o que ela come e o que ela evita."
+  },
+  {
+   "take": "B",
+   "start": 53.22,
+   "end": 54.18,
+   "gap": 0.18,
+   "nota": "Tudo organizado."
+  },
+  {
+   "take": "B",
+   "start": 54.56,
+   "end": 55.84,
+   "gap": 0.18,
+   "nota": "Na Cauly é assim."
+  },
+  {
+   "take": "B",
+   "start": 56.17,
+   "end": 60.26,
+   "gap": 0.13,
+   "nota": "Na hora de prescrever, esse contexto fica aberto numa aba do seu lado."
+  },
+  {
+   "take": "B",
+   "start": 60.63,
+   "end": 64.17,
+   "gap": 0.1,
+   "nota": "Não toma café da manhã por falta de tempo, não de fome."
+  },
+  {
+   "take": "B",
+   "start": 64.54,
+   "end": 65.0,
+   "gap": 0.18,
+   "nota": "Está lá."
+  },
+  {
+   "take": "B",
+   "start": 65.31,
+   "end": 68.74,
+   "gap": 0.8,
+   "nota": "Você prescreve com o que ela disse, não com o que deu pra lembrar."
+  },
+  {
+   "take": "B",
+   "start": 69.15,
+   "end": 73.52,
+   "gap": 0.1,
+   "nota": "Quantos planos você já montou em cima de um \"acho que ela disse\"?"
+  }
+ ]
+}
