@@ -362,7 +362,21 @@ legenda palavra a palavra gerada da voz, texto na tela fora das faixas de 250 px
 ## Quando usar cada formato de edição
 - **Motion da plataforma:** o assunto é a Cauly fazendo algo. Câmera vai até o controle, ação real, resultado.
 - **Post animado (sem explicação):** uma cena de dor que se entende sozinha; ritmo pela música.
-- **Narrado:** precisa explicar, opinar ou contar bastidor. A voz conduz; imagem muda a cada 2–4 s.
+- **Narrado:** precisa explicar, opinar ou contar bastidor. A voz conduz; imagem muda a cada 2–4 s, com motion próprio
+  como base e b-roll de apoio (ver seção abaixo).
+
+## Motion próprio é pilar da edição (decisão do Diogo, 25/10/2026)
+O estilo da Cauly não é "b-roll do Pexels com legenda". O que mais funcionou no manifesto foram as cenas criadas
+em código: cenários, objetos, metáforas e animações próprias, **e não só a interface da plataforma**.
+- **Motion conta a história, b-roll dá clima.** Conceito, processo, comparação, metáfora ou o produto trabalhando:
+  cena de motion. Cena concreta do dia a dia (noite, teclado, celular vibrando): b-roll pode entrar.
+- **Proporção:** b-roll em no máximo um terço das batidas. Referência: manifesto v6, 5 clipes em 14 segmentos.
+- **Três tipos de motion, não só tela:** (1) objetos e cenários desenhados (cards de caderno, WhatsApp, planilha,
+  relógio, cenas 3D); (2) metáforas animadas (multidão, gigante, caos que vira ordem); (3) tela real da Cauly.
+- **Objetos persistentes:** o mesmo objeto atravessa cenas e muda de estado (os cards do caos viram o resumo).
+- **Cena nova quando nenhuma serve:** se a fala pede uma imagem que não existe em `docs/motion-cenas.md`,
+  desenhar um `kind` novo no template em vez de cair no b-roll genérico, e registrar no catálogo.
+- No roteiro, a coluna de imagem diz em cada batida **motion (qual cena)** ou **b-roll (qual clipe)**.
 
 ## Regras de edição (todas)
 - Primeiro frame já em movimento; gancho em texto grande no centro.
@@ -394,7 +408,9 @@ _Fonte: `docs/motion-cenas.md`_
 
 # Cenas de motion (templates/reels-dinamico)
 
-Regra de uso: **vídeo do Pexels para clima, motion desenhado em código para contar a história.**
+Regra de uso: **vídeo do Pexels para clima, motion desenhado em código para contar a história.** Motion próprio é
+pilar do estilo (decisão de 25/10/2026, detalhes em `docs/reels-modelos.md`): b-roll em no máximo um terço das batidas,
+e quando nenhuma cena abaixo serve, cria-se um `kind` novo em vez de cair no b-roll genérico.
 Sempre que a fala descreve algo abstrato (um conceito, um processo, uma comparação, o produto trabalhando),
 a cena é motion, não b-roll. B-roll entra quando a fala é uma cena do dia a dia (noite, teclado, relógio).
 
@@ -472,7 +488,9 @@ Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels
 1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e por quê, em uma linha.
 2. **3 ganchos** de tipos diferentes, cada um com: frase falada (≤ 12 palavras), texto na tela (≤ 8 palavras),
    o que aparece no primeiro frame (com movimento).
-3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem.
+3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem. Na imagem,
+   dizer se é **motion** (qual cena de `docs/motion-cenas.md`, ou cena nova a criar) ou **b-roll**; b-roll em no máximo
+   um terço das batidas, só para cena concreta do dia a dia.
 4. **Fecho**: uma ação só (comentar ou mandar para uma colega).
 5. **Pendências**: todo número sem fonte e toda afirmação que o fundador precisa confirmar.
 
@@ -568,6 +586,8 @@ Registre sempre o link de origem de cada arquivo.
 - Tudo é função pura de `t` (`seek(t)`): sem transição CSS, timers, `Math.random`, `Date`.
 - Número sem fonte → `"example": true`. Copy sem emoji, sem exclamação.
 - Não diga "pronto" sem ter aberto e checado o PNG / contact sheet.
+- Reels: motion próprio (cenários, objetos, metáforas, não só a interface) conta a história; b-roll só dá clima e
+  ocupa no máximo um terço das batidas. Ver `docs/reels-modelos.md` e `docs/motion-cenas.md`.
 - Músicas, fotos e b-roll só de fontes livres ou do próprio time. Nunca reaproveite marca, voz ou música de referência.
 
 ## Esforço sugerido (Opus)
