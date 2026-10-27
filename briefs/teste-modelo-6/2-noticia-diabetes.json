@@ -1,0 +1,48 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "manchete",
+      "foto": "assets/acervo/foto/pexels/multidao-aerea-quadro.jpg",
+      "foco": "50% 40%",
+      "titulo": "Mais de 250 milhões",
+      "tarja": "não sabem.",
+      "sub": "que têm diabetes →"
+    },
+    {
+      "t": "noticia",
+      "foto": "assets/acervo/foto/pexels/8518990.jpg",
+      "foco": "50% 40%",
+      "veiculo": "International Diabetes Federation · 7 de abril de 2025",
+      "manchete": "Mais de ==250 milhões de pessoas== em todo o mundo não sabem que têm diabetes",
+      "autores": "Comunicado da IDF sobre o Diabetes Atlas, 11ª edição",
+      "apoio": "Muitas chegam **sem saber.**",
+      "fonte": "Fonte: International Diabetes Federation. IDF Diabetes Atlas, 11ª ed., 2025."
+    },
+    {
+      "t": "numero",
+      "escuro": true,
+      "valor": "4 em 10",
+      "frase": "pessoas com diabetes ainda não têm diagnóstico.",
+      "fonte": "Fonte: International Diabetes Federation. IDF Diabetes Atlas, 11ª ed., 2025."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/acervo/foto/pexels/celular-mensagem-quadro.jpg",
+      "tag": "Na consulta",
+      "titulo": "Pergunte pelo\núltimo exame.",
+      "apoio": "Glicemia e hemoglobina glicada entram **no histórico** dela."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/pexels/abajur-quadro.jpg",
+      "foco": "50% 40%",
+      "titulo": "Salve para a próxima\nanamnese.",
+      "apoio": "E mande para quem atende com você."
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}
