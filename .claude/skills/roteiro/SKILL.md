@@ -5,8 +5,11 @@ description: Escreve gancho e roteiro de Reels e carrosséis da Cauly na voz do 
 
 # Roteiro (papel do roteirista)
 
-Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels-modelos.md` (R1–R5),
-`docs/ganchos.md` (o que já funcionou), `docs/legendas.md` (legenda e hashtags) e, para carrossel, `docs/carrossel-modelos.md`.
+Leia antes, nesta ordem: **`docs/guia-de-copy.md`** (persona, mensagens, voz, fórmulas por formato, modelo 2),
+`docs/ganchos.md` (banco de ganchos, aprovados e reprovados), `docs/estudo-dor-e-mercado.md` (o que dói por baixo
+de cada tarefa), `brand/brand.md` (voz), `brand/DORES.md` (cenas), `docs/reels-modelos.md` (R1–R5),
+`docs/legendas.md` (legenda e hashtags) e, para carrossel, `docs/carrossel-modelos.md`.
+Passe o checklist da seção 9 do guia antes de mostrar ao Diego.
 
 ## Entrega (sempre neste formato)
 1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e por quê, em uma linha.
@@ -34,6 +37,12 @@ Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels
   marca, personagem protegido ou campanha de outra empresa.
 
 ## Lições aprendidas (atualizar a cada roteiro revisado)
+- (26-27/10) Gancho é fala ou pensamento que dói na primeira frase ("Aquela paciente tinha o quê mesmo?"), nunca
+  manchete. Nada de horário ou relógio. Paciente comum, nunca caricata. Dores encadeadas, voltando ao ponto de
+  partida. Texto falado em frases completas, nada telegráfico. Fecho sem consolo: clímax + ferroada + pergunta
+  com ação clara. Reels curto (30-45 s) com dispositivo de retenção vence lista longa de rotina.
+- (27/10) Modelo 2 é legenda de filme: cada legenda é fala de uma personagem, quem fala fica claro, até 12 palavras
+  (guia, seção 8).
 - O gancho precisa dizer **o setor ou a nutri** nos 3 primeiros segundos. Metáfora sozinha ("Todo mundo conhece Davi e Golias") é abstrata demais: junte a metáfora ao contexto na mesma frase ("Todo mercado tem um Golias. Na nutrição, são dois.").
 - Compare pelo menos 6 ganchos em clareza, tensão, curiosidade e força visual (nota 1–5) antes de escolher.
 - Voz de fundador assume um lado ("Se os gigantes resolvessem isso, a gente nem existiria"); narrador só explica.

@@ -5,49 +5,49 @@
       "t": "capa",
       "foto": "assets/acervo/foto/ia/2f-s1-capa.jpg",
       "foco": "50% 40%",
-      "titulo": "Eu corria atrás\nde paciente nova.\nAs antigas sumiam."
+      "titulo": "Eu postava\ntodo dia. A agenda\nnão enchia."
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2f-s2-cima.jpg",
       "focoA": "50% 50%",
-      "a": "Ela postava todo dia\npara encher a agenda.",
+      "a": "Já gravei três vídeos hoje.\nNinguém marcou.",
       "fotoB": "assets/acervo/foto/ia/2f-s2-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "Eu pedi a lista de quem\nnão tinha voltado."
+      "b": "E as pacientes que você\njá atendeu? Cadê elas?"
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2f-s3-cima.jpg",
       "focoA": "50% 50%",
-      "a": "Cada nome ali já tinha confiado\nnela uma vez.",
+      "a": "Essas aqui vieram uma vez\ne sumiram.",
       "fotoB": "assets/acervo/foto/ia/2f-s3-baixo.jpg",
       "focoB": "50% 100%",
-      "b": "Ninguém ali precisava ser convencido\ndo zero."
+      "b": "Cada nome aí já confiou\nem você uma vez."
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2f-s4-cima.jpg",
       "focoA": "50% 50%",
-      "a": "Uma mensagem curta,\nsem promoção.",
+      "a": "E eu mando o quê?\nPromoção?",
       "fotoB": "assets/acervo/foto/ia/2f-s4-baixo.jpg",
       "focoB": "50% 100%",
-      "b": "Perguntando como ficou\no que ela queria mudar."
+      "b": "Pergunta como ficou aquele\njantar que ela queria mudar."
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2f-s5-cima.jpg",
       "focoA": "50% 50%",
-      "a": "Depois disso, passei a ver quem\nestava sumindo antes de sumir.",
+      "a": "Como você lembra do jantar\nde cada uma?",
       "fotoB": "assets/acervo/foto/ia/2f-s5-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "Na Cauly, a última consulta e o próximo\nretorno ficam na ficha da paciente."
+      "b": "Eu não lembro.\nTá tudo na ficha dela."
     },
     {
       "t": "fim",
       "foto": "assets/acervo/foto/ia/2f-s6-fim.jpg",
       "foco": "50% 50%",
-      "titulo": "Quantas pacientes\nsuas não voltaram\neste ano?",
+      "titulo": "Quantas pacientes\nsó estão esperando\numa mensagem sua?",
       "cta": "Conta nos comentários"
     }
   ],
@@ -57,7 +57,7 @@
   ],
   "legenda": {
     "densidade": "explicativa",
-    "instagram": "Agenda cheia nem sempre começa em paciente nova. Muitas vezes começa em quem já passou pela sua sala e só não voltou.\n\nEssas pacientes já confiaram em você uma vez. Uma mensagem curta, sem promoção, perguntando como ficou o que ela queria mudar, reabre a conversa sem parecer cobrança.\n\nQuantas pacientes suas não voltaram este ano? Conta nos comentários.",
+    "instagram": "Paciente nova dá trabalho para chegar. A antiga já confiou em você uma vez e só não voltou.\n\nUma mensagem sem promoção, lembrando do que ela queria mudar, reabre a conversa. Para isso, o que ela disse na consulta precisa estar guardado em algum lugar. Na Cauly, fica na ficha dela.\n\nQuantas pacientes só estão esperando uma mensagem sua? Conta nos comentários.",
     "hashtags": [
       "#nutricionista",
       "#nutricionistaempreendedora",
@@ -65,8 +65,8 @@
       "#gestaodeconsultorio",
       "#vidadenutricionista"
     ],
-    "alt": "Carrossel com duas nutricionistas: a mais nova posta todo dia para encher a agenda, e a mais experiente pede a lista das pacientes que não voltaram e mostra como retomar o contato com uma mensagem curta.",
-    "threads": "Eu corria atrás de paciente nova. As antigas sumiam.\n\nCada uma delas já tinha confiado em mim uma vez. Uma mensagem curta, sem promoção, perguntando como ficou o que ela queria mudar, trouxe de volta gente que eu já dava como perdida.\n\nQuantas pacientes suas não voltaram este ano?",
+    "alt": "Carrossel com duas nutricionistas: a mais nova posta todo dia e a agenda não enche; a mais experiente pergunta pelas pacientes que já vieram, sugere uma mensagem sobre o jantar que a paciente queria mudar e conta que não precisa lembrar, porque está tudo na ficha.",
+    "threads": "Eu postava todo dia. A agenda não enchia.\n\nEnquanto isso, a lista de quem veio uma vez e sumiu só crescia. Cada nome ali já confiou em você. Uma mensagem lembrando do que ela queria mudar vale mais que mais um vídeo.\n\nQuantas pacientes só estão esperando uma mensagem sua?",
     "threads_tag": "Nutricionistas"
   }
 }
