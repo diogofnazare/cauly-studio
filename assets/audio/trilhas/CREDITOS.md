@@ -12,3 +12,4 @@ e não geradas por IA, para evitar reivindicação no Instagram/YouTube.
 Candidatas analisadas em 24/10/2026 (em `candidatas/`, fora do git): 576632 Emotional Trailer (AtlasAudio, reserva),
 620587 Cinematic Tension, 576612 Ambient, 491630 Cinematic, 571169 Cinematic Promo, 614874 Inspiring Interview,
 614905 Hopeful.
+| prettyjohn1-cinematic-percussion-491630.mp3 | Cinematic Percussion | prettyjohn1 | https://pixabay.com/music/percussion-cinematic-cinematic-music-491630/ | Reels Prescrição v1 (trechos 4,2 s→0 s, 62,1 s→24,2 s e 91,7 s→49 s) |

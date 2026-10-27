@@ -187,6 +187,39 @@
 .sala .fig { width: 0; height: 0; }
 .sala .fig .hd { left: -42px; top: 0; width: 84px; height: 84px; border-radius: 50%; background: var(--night); }
 .sala .fig .bd { left: -62px; top: 92px; width: 124px; height: 170px; border-radius: 60px 60px 18px 18px; background: var(--night); }
+/* presc: as duas barras do gancho (consulta × prescrição) atravessam o vídeo; cada passo da montagem do plano cai como um bloco */
+.pbar { position: absolute; border-radius: 26px; will-change: left, width, opacity; }
+.pbar.c { background: rgba(255,255,255,.07); border: 3px solid rgba(255,255,255,.28); overflow: hidden; }
+.pbar.c .fl { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: rgba(255,255,255,.22); }
+.pbar.p { border: 3px dashed rgba(255,255,255,.38); }
+.pbar .cd { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 64px; border-radius: 16px; background: var(--green-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font: 800 24px var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: 0; will-change: transform, opacity, box-shadow; }
+.plab { position: absolute; font: 700 32px var(--sans); color: rgba(255,255,255,.7); text-align: center; letter-spacing: .02em; will-change: left, width, opacity; }
+.pval { position: absolute; font: 400 92px/1 var(--serif); color: var(--paper); text-align: center; letter-spacing: -.02em; will-change: left, width, opacity, transform; }
+.pc { position: absolute; left: 10px; right: 10px; border-radius: 16px; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; text-align: center; font: 800 27px/1.1 var(--sans); padding: 0 10px; will-change: transform, opacity, background; }
+.ptag { position: absolute; height: 72px; padding: 0 30px; border-radius: 36px; display: flex; align-items: center; font: 800 30px var(--sans); letter-spacing: .08em; text-transform: uppercase; transform-origin: 50% 0; will-change: transform, opacity; }
+.ptag.on { background: var(--green-soft); color: var(--ink); }
+.ptag.off { border: 3px dashed rgba(255,255,255,.55); color: rgba(255,255,255,.6); }
+.pk .rw2 { display: flex; align-items: center; gap: 16px; min-height: 76px; border-top: 1.5px solid var(--border); font: 600 28px var(--sans); color: var(--ink-2); position: relative; }
+.pk .rw2 em { font-style: normal; font: 700 20px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); width: 150px; flex: none; }
+.pk .rw2 .old, .pk .rw2 .new { position: relative; }
+.pk .rw2 .new { font-family: var(--hand); font-size: 44px; color: var(--moss); margin-left: 14px; }
+.pk .rw2 .old::after { content: ""; position: absolute; left: -4px; top: 50%; height: 5px; width: calc(var(--s, 0) * (100% + 8px)); background: var(--ink); border-radius: 3px; }
+.pk .src { display: inline-block; font: 700 20px var(--sans); color: var(--muted); background: var(--surface); border-radius: 10px; padding: 8px 14px; margin-bottom: 14px; }
+.pk .conv { font: 700 46px var(--sans); color: var(--ink); padding: 18px 0 8px; display: flex; align-items: center; gap: 20px; }
+.pk .conv s { text-decoration: none; position: relative; }
+.pk .ub { margin: 12px 0 0 auto; max-width: 92%; width: fit-content; background: var(--green-soft); border-radius: 22px 22px 6px 22px; padding: 14px 20px; font: 600 27px/1.3 var(--sans); color: var(--ink); will-change: transform, opacity; }
+.pk .ab { margin: 12px auto 0 0; width: 86%; background: var(--surface); border-radius: 22px 22px 22px 6px; padding: 16px 20px; will-change: transform, opacity; }
+.pk .ab i { display: block; height: 12px; border-radius: 6px; background: var(--border); margin: 9px 0; }
+.pk .paste { border: 2px dashed var(--border); border-radius: 16px; padding: 12px 16px; font: 700 22px var(--sans); color: var(--muted); }
+.pk .tg { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+.pk .tg i { height: 52px; border-radius: 8px; background: var(--surface); border: 1.5px solid var(--border); font: 700 20px var(--sans); color: var(--ink-2); font-style: normal; display: flex; align-items: center; padding-left: 12px; will-change: transform; }
+.pk .prg { height: 22px; border-radius: 11px; background: var(--surface); overflow: hidden; margin: 18px 0 6px; }
+.pk .prg b { display: block; height: 100%; width: 0; background: var(--moss); }
+.notif { position: absolute; left: 360px; width: 660px; padding: 24px 28px; border-radius: 30px; background: var(--ink-2); border: 1.5px solid rgba(255,255,255,.2); color: var(--paper); box-shadow: 0 40px 100px rgba(0,0,0,.6); will-change: transform, opacity; }
+.notif .nh2 { display: flex; align-items: center; gap: 16px; font: 700 26px var(--sans); }
+.notif .nh2 i { width: 58px; height: 58px; border-radius: 50%; background: var(--green-soft); flex: none; }
+.notif .nh2 span { margin-left: auto; font: 600 20px var(--sans); color: rgba(255,255,255,.5); }
+.notif .tx2 { font: 600 38px/1.25 var(--sans); margin-top: 14px; min-height: 48px; }
 </style>
 </head>
 <body>
@@ -221,6 +254,61 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
   const popIn = (n, t, a, extra = "") => { const p = spring(t, a, "pop"); set(n, { opacity: clamp(p * 2), transform: `${extra} scale(${lerp(.6, 1, p)})` }); return p; };
   const svgLines = (e, n) => { const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("class", "links"); sv.setAttribute("viewBox", "0 0 1080 1920"); e.appendChild(sv);
     return Array.from({ length: n }, () => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); l.setAttribute("stroke", "var(--marca-texto)"); l.setAttribute("stroke-opacity", ".7"); l.setAttribute("stroke-width", "4"); l.setAttribute("stroke-dasharray", "12 14"); sv.appendChild(l); return l; }); };
+  // cards do passo a passo (lado direito do layout "side"), um por frase
+  const CARDS = {
+    modelo(s, e) {
+      const R = [["Café", "pão francês", "tapioca"], ["Almoço", "arroz e feijão", ""], ["Lanche", "iogurte", "castanhas"], ["Jantar", "sopa de legumes", ""]];
+      const K = nc(e, hd("Plano alimentar · Júlia") + '<div class="src">cópia de plano_final_2.pdf</div>' + R.map(([m, o, n]) => `<div class="rw2"><em>${m}</em><span class="old">${o}</span>${n ? `<span class="new">${n}</span>` : ""}</div>`).join(""), 370, 520, 640, "pk");
+      const tg = el("div", "tagf", "dados fictícios"); e.appendChild(tg);
+      const olds = $$(".old", K).filter((x, i) => R[i][2]), news = $$(".new", K), ts = s.tstr || [];
+      return (t) => { popIn(K, t, s.tin ?? s.at + .1); set(tg, { opacity: prog(t, s.at + .3, s.at + .6) });
+        olds.forEach((o, i) => { const a = ts[i] ?? s.at + 1 + i; o.style.setProperty("--s", prog(t, a, a + .3, ease.out)); const n = prog(t, a + .25, a + .6, ease.out); set(news[i], { opacity: n, transform: `translateY(${(1 - n) * 14}px)` }); }); };
+    },
+    gramas(s, e) {
+      const A = nc(e, hd("Tabela de alimentos") + '<div class="rw2" style="border:0"><em>Aveia</em></div><div class="conv"><s class="g">30 g</s><span class="ar" style="color:var(--muted)">→</span><span class="cs">2 colheres de sopa</span></div>', 370, 470, 640, "pk");
+      const B = nc(e, hd("Lista de substituição") + Array.from({ length: 4 }, (_, k) => `<div class="rw2 sb"><em>Opção ${k + 1}</em><div class="bar2" style="flex:1;margin:0;width:${[86, 64, 78, 55][k]}%"></div></div>`).join(""), 370, 860, 640, "pk");
+      const g = $(".g", A), cs = $(".cs", A), ar = $(".ar", A), sb = $$(".sb", B);
+      return (t) => { popIn(A, t, s.tin ?? s.at + .1); const c = prog(t, s.tconv, s.tconv + .4, ease.out);
+        set(g, { opacity: lerp(1, .35, c) }); set(ar, { opacity: c }); set(cs, { opacity: c, transform: `translateX(${(1 - c) * 30}px)` });
+        popIn(B, t, s.tsub); sb.forEach((r, k) => { const p = prog(t, s.tsub + .3 + k * .28, s.tsub + .6 + k * .28, ease.out); set(r, { opacity: p, transform: `translateX(${(1 - p) * 40}px)` }); }); };
+    },
+    ia(s, e) {
+      const U2 = s.bubbles || ["Ela treina de manhã.", "Não come glúten.", "Almoça no trabalho."];
+      const K = nc(e, hd("Chat") + '<div class="paste">plano_alimentar_julia · colado</div>' + U2.map((u) => `<div class="ub">${u}</div>`).join("") + '<div class="ab"><i style="width:92%"></i><i style="width:70%"></i><i style="width:84%"></i></div>', 370, 470, 640, "pk");
+      const ps = $(".paste", K), ub = $$(".ub", K), ab = $(".ab", K), tb = s.tb || [];
+      return (t) => { popIn(K, t, s.tin ?? s.at + .1); const p = spring(t, s.tpaste, "pop"); set(ps, { opacity: clamp(p * 2), transform: `scale(${lerp(.7, 1, p)})` });
+        ub.forEach((b, i) => { const q = spring(t, tb[i] ?? s.at + 2 + i * .5, "pop"); set(b, { opacity: clamp(q * 2), transform: `translateY(${(1 - q) * 30}px) scale(${lerp(.8, 1, q)})`, transformOrigin: "100% 100%" }); });
+        const a = prog(t, s.tans, s.tans + .4, ease.out); set(ab, { opacity: a, transform: `translateY(${(1 - a) * 30}px)` }); };
+    },
+    ia2(s, e) {
+      const ans = '<div class="ab"><i style="width:92%"></i><i class="hl" style="width:70%"></i><i style="width:84%"></i><i style="width:60%"></i></div>';
+      const K1 = nc(e, hd("Chat") + ans, 370, 470, 600, "pk"), K2 = nc(e, hd("Outro chat") + '<div class="paste">resposta do primeiro · colada</div>' + '<div class="ab"><i style="width:80%"></i><i style="width:66%"></i></div>', 400, 900, 600, "pk");
+      const hl = $(".hl", K1), ps = $(".paste", K2), ab2 = $(".ab", K2);
+      const fly = el("div", "nc", '<div class="bar2" style="width:90%;margin:6px 0"></div><div class="bar2" style="width:70%;margin:6px 0"></div>'); set(fly, { left: "420px", top: "620px", width: "420px", padding: "14px 20px", opacity: 0 }); e.appendChild(fly);
+      return (t) => { popIn(K1, t, s.tin ?? s.at + .1); const h = prog(t, s.thl, s.thl + .3); set(hl, { background: `color-mix(in srgb, var(--moss) ${h * 100}%, var(--border))` });
+        popIn(K2, t, s.tk2); const f = prog(t, s.tpaste, s.tpaste + .5, ease.inOut);
+        set(fly, { opacity: f > 0 && f < 1 ? 1 : 0, transform: `translate(${f * 30}px, ${f * 420}px) scale(${lerp(1, .9, f)})` });
+        set(ps, { opacity: prog(t, s.tpaste + .45, s.tpaste + .6) }); const a = prog(t, s.tpaste + .8, s.tpaste + 1.2, ease.out); set(ab2, { opacity: a }); };
+    },
+    tabela(s, e) {
+      const M = ["Café", "Almoço", "Lanche", "Jantar"], cells = M.flatMap((m) => [`<i>${m}</i>`, "<i></i>", "<i></i>"]).join("");
+      const K = nc(e, hd("Seu modelo · plano") + `<div class="tg">${cells}</div>`, 370, 560, 640, "pk"), cs = $$(".tg i", K);
+      return (t) => { popIn(K, t, s.tin ?? s.at + .1); const d = spring(t, s.tdes, "pop"), j = t >= s.tdes ? Math.sin((t - s.tdes) * 30) * 4 * Math.exp(-(t - s.tdes) * 3) : 0;
+        cs.forEach((c, i) => set(c, { transform: `translate(${Math.sin(i * 1.7 + 1) * 46 * d}px, ${Math.cos(i * 2.3) * 26 * d}px) rotate(${Math.sin(i * 3.1) * 11 * d}deg)` }));
+        set(K, { transform: `rotate(${d * -1.5 + j * .3}deg) translateX(${j}px)` }); };
+    },
+    pdf(s, e) {
+      const K = nc(e, hd("Exportar PDF") + '<div class="rw2" style="border:0"><em>Arquivo</em>plano-julia.pdf</div><div class="prg"><b></b></div>', 370, 520, 640, "pk"), b = $(".prg b", K);
+      const ck = el("div", "chk", "✓"); e.appendChild(ck);
+      const N = el("div", "notif", '<div class="nh2"><i></i>Júlia<span>WhatsApp · agora</span></div><div class="tx2"></div>'); e.appendChild(N); const tx = $(".tx2", N), msg = s.msg || "Nutri, meu plano já saiu?";
+      return (t) => { const pk = spring(t, s.tin ?? s.at + .1, "pop"), dn = prog(t, s.tnot, s.tnot + .4, ease.inOut);
+        set(K, { opacity: clamp(pk * 2) * lerp(1, .45, dn), transform: `scale(${lerp(.6, 1, pk) * lerp(1, .9, dn)})` });
+        set(b, { width: prog(t, s.texp, s.texp + 1.3, ease.inOut) * 100 + "%" }); const c = spring(t, s.texp + 1.35, "pop"); set(ck, { left: "900px", top: "470px", opacity: clamp(c * 2) * lerp(1, .45, dn), transform: `scale(${c})` });
+        const n = spring(t, s.tnot, "settle"), k1 = t - s.tnot, k2 = t - s.tmsg, vb = (k1 > 0 && k1 < .5 ? Math.sin(k1 * 95) * 12 * (1 - k1 / .5) : 0) + (k2 > 0 && k2 < .5 ? Math.sin(k2 * 95) * 10 * (1 - k2 / .5) : 0);
+        set(N, { top: lerp(200, 860, n) + "px", opacity: clamp(n * 2), transform: `translateX(${vb}px)` });
+        const nchar = t < s.tmsg ? 0 : Math.min(msg.length, Math.floor((t - s.tmsg) / ((s.tmsgEnd - s.tmsg) / msg.length)) + 1); const txt = msg.slice(0, nchar); if (tx.textContent !== txt) tx.textContent = txt; };
+    },
+  };
   const CENAS = {
     // gancho: relógio grande vira 19:59 → 20:00, a luz da sala apaga e o relógio encolhe para o canto
     hook(s, e) {
@@ -395,6 +483,50 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         const n = clamp(Math.floor((t - s.tcount) / .13) + 1, 1, 6), last = s.tcount + (n - 1) * .13, cp = spring(t, s.tcount, "pop");
         if (cn.textContent !== String(n)) cn.textContent = String(n);
         set(cn, { opacity: clamp(cp * 2), transform: `scale(${cp * (1 + .12 * (1 - prog(t, last, last + .2)))})` });
+      };
+    },
+    // prescrição: barra da consulta (1 h) × barra da prescrição (4 h). As duas atravessam o vídeo; cada passo da montagem do
+    // plano cai como um bloco dentro da barra da prescrição, e o card ao lado mostra o passo (layout "side").
+    presc(s, e) {
+      const G = D.presc, BOT = G.bottom ?? 1240, U = G.unit ?? 210;
+      const W = { wide: { cx: 170, cw: 330, co: 1, px: 580, pw: 330 }, side: { cx: -420, cw: 330, co: 0, px: 80, pw: 240 } };
+      const lay = (t) => { const K = G.layout; let k = 0; K.forEach((x, i) => { if (t >= x.at) k = i; });
+        const A = W[K[Math.max(0, k - 1)].L], B = W[K[k].L], p = k === 0 ? 1 : prog(t, K[k].at, K[k].at + .6, ease.inOut), o = {};
+        for (const q in B) o[q] = lerp(A[q], B[q], p); return o; };
+      const C = el("div", "pbar c", '<div class="fl"></div><div class="cd">conduta</div>'), P = el("div", "pbar p"); e.append(C, P);
+      const lc = el("div", "plab", "Consulta"), lp = el("div", "plab", "Prescrição"), v1 = el("div", "pval", "1 h"), v4 = el("div", "pval", "4 h"); e.append(lc, lp, v1, v4);
+      let acc = 0; const pcs = G.pieces.map((pc) => { const d = el("div", "pc", pc.label); P.appendChild(d); const o = { ...pc, d, y0: acc }; acc += pc.h; return o; });
+      const tagC = el("div", "ptag on", "paga"), tagP = el("div", "ptag off", "&nbsp;"); tagP.style.width = "170px"; e.append(tagC, tagP);
+      const cc = G.condCard ? nc(e, hd("Conduta") + '<div class="bar2" style="width:90%"></div><div class="bar2" style="width:72%"></div><div class="bar2" style="width:80%"></div>', 140, 560, 400) : null;
+      const card = s.card && CARDS[s.card] ? CARDS[s.card](s, e) : null;
+      const cd = $(".cd", C);
+      return (t) => {
+        const L = lay(t), fc = prog(t, G.fillC[0], G.fillC[1], ease.out), gp = prog(t, G.growP[0], G.growP[1], ease.inOut);
+        const sh = G.shrink ? prog(t, G.shrink[0], G.shrink[1], ease.inOut) : 0, k = lerp(1, G.shrinkTo ?? .3, sh), ph = 4 * U * gp * k;
+        const pulse = G.pulse ? prog(t, G.pulse, G.pulse + .15) * (1 - prog(t, G.pulse + .4, G.pulse + .9)) : 0;
+        set(C, { left: L.cx + "px", width: L.cw + "px", top: BOT - U + "px", height: U + "px", opacity: L.co });
+        set($(".fl", C), { height: fc * 100 + "%" });
+        set(P, { left: L.px + "px", width: L.pw + "px", top: BOT - Math.max(ph, 6) + "px", height: Math.max(ph, 6) + "px", opacity: prog(t, G.growP[0] - .15, G.growP[0] + .05),
+          borderColor: `rgba(255,255,255,${.38 + pulse * .5})`, transform: `scale(${1 + pulse * .04})` });
+        set(lc, { left: L.cx + "px", width: L.cw + "px", top: BOT + 20 + "px", opacity: L.co * prog(t, G.fillC[0], G.fillC[0] + .3) });
+        set(lp, { left: L.px + "px", width: L.pw + "px", top: BOT + 20 + "px", opacity: prog(t, G.growP[0], G.growP[0] + .3) });
+        const a1 = spring(t, G.tval1, "pop"), a4 = spring(t, G.tval4, "pop");
+        set(v1, { left: L.cx + "px", width: L.cw + "px", top: BOT - U - 112 + "px", opacity: L.co * clamp(a1 * 2), transform: `scale(${lerp(.5, 1, a1)})` });
+        set(v4, { left: L.px + "px", width: L.pw + "px", top: BOT - ph - 112 + "px", opacity: clamp(a4 * 2) * (1 - sh), transform: `scale(${lerp(.5, 1, a4) * (1 + pulse * .12)})` });
+        // conduta: o card da cabeça da nutri encolhe para dentro da barra da consulta e vira a marca verde
+        if (cc) { const [ci, cin] = G.condCard, pi = spring(t, ci, "pop"), m = prog(t, cin, cin + .55, ease.inOut);
+          set(cc, { left: lerp(140, L.cx + 40, m) + "px", top: lerp(560, BOT - 90, m) + "px", opacity: clamp(pi * 2) * (1 - prog(t, cin + .4, cin + .55)), transform: `scale(${lerp(.6, 1, pi) * lerp(1, .25, m)})`, transformOrigin: "0 0" }); }
+        const gl = G.tgray ? prog(t, G.tgray, G.tgray + .5) * (.7 + .3 * Math.sin(t * 4)) : 0, pc0 = spring(t, G.tconduta, "pop");
+        set(cd, { opacity: clamp(pc0 * 2), transform: `scale(${lerp(.4, 1, pc0) * (1 + gl * .05)})`, boxShadow: `0 0 ${gl * 70}px ${gl * 18}px color-mix(in srgb, var(--green-soft) 60%, transparent)` });
+        const g = G.tgray ? prog(t, G.tgray, G.tgray + .6, ease.inOut) : 0;
+        pcs.forEach((pc) => { const d = spring(t, pc.at, "settle"), on = t >= pc.at - .02;
+          set(pc.d, { bottom: 6 + pc.y0 * k + "px", height: Math.max(0, pc.h * k - 8) + "px", opacity: on ? clamp(d * 3) : 0, fontSize: (k < .6 ? 0 : 27) + "px",
+            transform: `translateY(${-(1 - d) * 760}px) rotate(${(1 - d) * (pc.y0 % 2 ? 6 : -6)}deg)`,
+            background: `color-mix(in srgb, var(--paper) ${(1 - g * .78) * 100}%, var(--muted))`, color: `color-mix(in srgb, var(--ink) ${(1 - g * .6) * 100}%, var(--paper))` }); });
+        if (G.tpaga) { const a = spring(t, G.tpaga, "pop"); set(tagC, { left: L.cx + L.cw / 2 - 72 + "px", top: BOT - U + 26 + "px", opacity: L.co * clamp(a * 2), transform: `scale(${lerp(.4, 1, a)})` }); }
+        if (G.toff) { const a = spring(t, G.toff, "pop"), sw = Math.sin((t - G.toff) * 5.5) * 14 * Math.exp(-Math.max(0, t - G.toff) * .6);
+          set(tagP, { left: L.px + L.pw / 2 - 85 + "px", top: BOT - ph + 30 + "px", opacity: clamp(a * 2) * (1 - sh), transform: `rotate(${sw}deg) scale(${lerp(.4, 1, a)})` }); }
+        if (card) card(t);
       };
     },
   };

@@ -1,0 +1,440 @@
+{
+ "_nota": "Reels R1 da prescrição (26/10/2026): voz Carla (ElevenLabs, take 1) a pedido do Diego. Roteiro v7 no doc 'Roteiro · Reels Quatro horas de prescrição'. Tudo em motion próprio (cena presc + cards). Júlia e as horas são cena fictícia.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 58.93,
+ "vo": [
+  {
+   "at": 0.15,
+   "end": 1.91,
+   "text": "A consulta dura uma hora."
+  },
+  {
+   "at": 2.28,
+   "end": 4.08,
+   "text": "A prescrição leva quatro."
+  },
+  {
+   "at": 4.45,
+   "end": 6.37,
+   "text": "E não é por não saber o que prescrever."
+  },
+  {
+   "at": 6.71,
+   "end": 8.74,
+   "text": "Isso você já decidiu na consulta."
+  },
+  {
+   "at": 9.16,
+   "end": 11.44,
+   "text": "As quatro horas vão pra montar o plano."
+  },
+  {
+   "at": 11.81,
+   "end": 15.75,
+   "text": "Você abre o de uma paciente parecida e adapta item por item."
+  },
+  {
+   "at": 16.12,
+   "end": 19.35,
+   "text": "Recalcula as gramas e refaz a lista de substituição."
+  },
+  {
+   "at": 19.71,
+   "end": 23.5,
+   "text": "Pra ganhar tempo, cola numa IA e explica a paciente de novo."
+  },
+  {
+   "at": 23.84,
+   "end": 26.31,
+   "text": "E, pra conferir a IA, cola em outra."
+  },
+  {
+   "at": 26.63,
+   "end": 27.85,
+   "text": "Volta pro seu modelo,"
+  },
+  {
+   "at": 28.13,
+   "end": 29.73,
+   "text": "e a tabela desconfigura."
+  },
+  {
+   "at": 30.08,
+   "end": 32.47,
+   "text": "Você finalmente exporta o PDF."
+  },
+  {
+   "at": 32.85,
+   "end": 34.66,
+   "text": "E a paciente já mandou mensagem:"
+  },
+  {
+   "at": 35.01,
+   "end": 36.62,
+   "text": "Nutri, meu plano já saiu?"
+  },
+  {
+   "at": 37.69,
+   "end": 39.58,
+   "text": "Quatro horas pra um plano."
+  },
+  {
+   "at": 39.99,
+   "end": 42.83,
+   "text": "E quase nada disso foi trabalho de nutricionista."
+  },
+  {
+   "at": 43.2,
+   "end": 45.04,
+   "text": "A paciente paga pela consulta."
+  },
+  {
+   "at": 45.4,
+   "end": 48.32,
+   "text": "As quatro horas depois dela, ninguém paga."
+  },
+  {
+   "at": 49.24,
+   "end": 51.56,
+   "text": "Se você também perde horas na prescrição,"
+  },
+  {
+   "at": 51.82,
+   "end": 53.15,
+   "text": "comenta prescrição,"
+  },
+  {
+   "at": 53.33,
+   "end": 55.14,
+   "text": "que eu te ajudo a encurtar esse caminho."
+  }
+ ],
+ "keywords": [
+  "prescrição",
+  "quatro",
+  "consulta",
+  "montar",
+  "ia",
+  "outra",
+  "desconfigura",
+  "saiu?",
+  "nutricionista",
+  "ninguém",
+  "comenta"
+ ],
+ "presc": {
+  "layout": [
+   {
+    "at": 0,
+    "L": "wide"
+   },
+   {
+    "at": 11.75,
+    "L": "side"
+   },
+   {
+    "at": 37.45,
+    "L": "wide"
+   }
+  ],
+  "fillC": [
+   0.05,
+   1.5
+  ],
+  "tval1": 1.15,
+  "growP": [
+   2.5,
+   3.7
+  ],
+  "tval4": 3.5,
+  "condCard": [
+   5.0,
+   8.05
+  ],
+  "tconduta": 8.5,
+  "pulse": 9.6,
+  "pieces": [
+   {
+    "label": "adaptar modelo",
+    "h": 140,
+    "at": 12.6
+   },
+   {
+    "label": "gramas",
+    "h": 110,
+    "at": 16.9
+   },
+   {
+    "label": "substituição",
+    "h": 120,
+    "at": 18.4
+   },
+   {
+    "label": "IA",
+    "h": 136,
+    "at": 20.5
+   },
+   {
+    "label": "outra IA",
+    "h": 110,
+    "at": 25.2
+   },
+   {
+    "label": "modelo",
+    "h": 120,
+    "at": 28.7
+   },
+   {
+    "label": "PDF",
+    "h": 90,
+    "at": 31.4
+   }
+  ],
+  "tgray": 40.3,
+  "tpaga": 43.95,
+  "toff": 47.3,
+  "shrink": [
+   53.9,
+   55.0
+  ],
+  "shrinkTo": 0.28
+ },
+ "sfx": [
+  {
+   "at": 0.75,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 3.5,
+   "type": "pop"
+  },
+  {
+   "at": 5.0,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 8.5,
+   "type": "pop"
+  },
+  {
+   "at": 12.6,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 16.9,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 18.4,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 20.5,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 25.2,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 28.7,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 31.4,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 13.6,
+   "type": "click",
+   "g": 0.4
+  },
+  {
+   "at": 14.6,
+   "type": "click",
+   "g": 0.4
+  },
+  {
+   "at": 33.0,
+   "type": "buzz"
+  },
+  {
+   "at": 35.0,
+   "type": "buzz",
+   "g": 0.6
+  },
+  {
+   "at": 36.7,
+   "type": "riser",
+   "g": 0.35,
+   "d": 0.8
+  },
+  {
+   "at": 43.95,
+   "type": "pop"
+  },
+  {
+   "at": 47.3,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 53.9,
+   "type": "whoosh",
+   "g": 0.5
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Montar o plano.",
+     "at": 10.5,
+     "y": 1340,
+     "out": 11.6
+    }
+   ]
+  },
+  {
+   "at": 11.75,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "card": "modelo",
+   "tstr": [
+    13.6,
+    14.6
+   ]
+  },
+  {
+   "at": 16.05,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "card": "gramas",
+   "tconv": 16.9,
+   "tsub": 18.0
+  },
+  {
+   "at": 19.65,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "card": "ia",
+   "tpaste": 20.6,
+   "tb": [
+    21.7,
+    22.3,
+    22.9
+   ],
+   "tans": 23.2
+  },
+  {
+   "at": 23.8,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "card": "ia2",
+   "thl": 24.4,
+   "tk2": 24.9,
+   "tpaste": 25.2
+  },
+  {
+   "at": 26.55,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "card": "tabela",
+   "tdes": 28.7
+  },
+  {
+   "at": 30.0,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "card": "pdf",
+   "tin": 30.1,
+   "texp": 30.6,
+   "tnot": 33.0,
+   "tmsg": 35.0,
+   "tmsgEnd": 36.4
+  },
+  {
+   "at": 34.95,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "card": "pdf",
+   "tin": 30.1,
+   "texp": 30.6,
+   "tnot": 33.0,
+   "tmsg": 35.0,
+   "tmsgEnd": 36.4,
+   "caps": false
+  },
+  {
+   "at": 37.45,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Quase nada foi trabalho\nde **nutricionista**.",
+     "at": 40.4,
+     "y": 1340
+    }
+   ]
+  },
+  {
+   "at": 43.1,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Ninguém paga\nessas 4 horas.",
+     "at": 47.3,
+     "y": 1340
+    }
+   ]
+  },
+  {
+   "at": 49.1,
+   "kind": "cena",
+   "scene": "presc",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Comenta\n**PRESCRIÇÃO**",
+     "at": 51.85,
+     "y": 1340,
+     "out": 55.3
+    }
+   ]
+  },
+  {
+   "at": 55.4,
+   "kind": "end",
+   "in": "zoom",
+   "t": "Comenta\n**PRESCRIÇÃO**",
+   "tlogo": 55.7
+  }
+ ]
+}
