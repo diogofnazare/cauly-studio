@@ -1,0 +1,382 @@
+{
+ "_nota": "Reels R1 'Domingo 20h' (só dor, sem solução). Voz do Diego (take A tratado, assets/audio/domingo-voz-v1.wav). Roteiro: doc 'Roteiro · Reels Domingo 20h'. Tudo em motion próprio (cena), sem b-roll. Mariana e os horários são cena fictícia.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 58.8,
+ "vo": [
+  {
+   "at": 0.301,
+   "end": 1.777,
+   "text": "Seu domingo acaba às oito da noite."
+  },
+  {
+   "at": 2.485,
+   "end": 4.99,
+   "text": "A família vai pro sofá. Você vai pra mesa da sala."
+  },
+  {
+   "at": 5.505,
+   "end": 8.534,
+   "text": "A primeira paciente é segunda, às oito da manhã."
+  },
+  {
+   "at": 8.951,
+   "end": 11.893,
+   "text": "Pra revisar a prescrição, você precisa dos exames que ela mandou."
+  },
+  {
+   "at": 12.456,
+   "end": 13.689,
+   "text": "Estão no e-mail. Ou no WhatsApp."
+  },
+  {
+   "at": 14.039,
+   "end": 15.66,
+   "text": "Você procura nos dois."
+  },
+  {
+   "at": 16.272,
+   "end": 17.437,
+   "text": "Já são oito e quarenta."
+  },
+  {
+   "at": 17.903,
+   "end": 18.272,
+   "text": "Achou."
+  },
+  {
+   "at": 18.689,
+   "end": 21.087,
+   "text": "Mas falta o que ela te contou na última consulta."
+  },
+  {
+   "at": 21.748,
+   "end": 22.32,
+   "text": "Nove e meia."
+  },
+  {
+   "at": 22.738,
+   "end": 25.66,
+   "text": "Aí você lembra: ela pediu pra trocar o horário."
+  },
+  {
+   "at": 26.126,
+   "end": 28.903,
+   "text": "Ela vai pras duas. A das duas, pra quarta-feira."
+  },
+  {
+   "at": 29.369,
+   "end": 31.883,
+   "text": "Cada troca é uma mensagem esperando resposta."
+  },
+  {
+   "at": 32.544,
+   "end": 33.913,
+   "text": "Já são dez e quinze."
+  },
+  {
+   "at": 34.33,
+   "end": 35.417,
+   "text": "Será que ela já tinha pago?"
+  },
+  {
+   "at": 35.786,
+   "end": 37.369,
+   "text": "Você abre o extrato do lado da planilha."
+  },
+  {
+   "at": 38.078,
+   "end": 38.903,
+   "text": "Onze da noite."
+  },
+  {
+   "at": 39.272,
+   "end": 40.175,
+   "text": "Notebook fechado."
+  },
+  {
+   "at": 40.786,
+   "end": 41.816,
+   "text": "Foram três horas."
+  },
+  {
+   "at": 42.184,
+   "end": 43.078,
+   "text": "Boa parte delas"
+  },
+  {
+   "at": 43.369,
+   "end": 45.301,
+   "text": "procurando onde cada coisa estava."
+  },
+  {
+   "at": 46.01,
+   "end": 47.961,
+   "text": "O preparo da semana faz parte do trabalho."
+  },
+  {
+   "at": 48.427,
+   "end": 50.68,
+   "text": "O que pesa é ele estar em seis lugares."
+  },
+  {
+   "at": 51.825,
+   "end": 53.456,
+   "text": "Você realmente aproveita o seu domingo?"
+  },
+  {
+   "at": 54.019,
+   "end": 55.883,
+   "text": "Manda pra uma colega que tá assim agora."
+  }
+ ],
+ "keywords": [
+  "oito",
+  "whatsapp",
+  "última",
+  "trocar",
+  "esperando",
+  "planilha",
+  "fechado",
+  "horas",
+  "seis",
+  "domingo"
+ ],
+ "clockOn": [
+  2.3,
+  51.65
+ ],
+ "clock": [
+  {
+   "at": 0,
+   "h": "20:00"
+  },
+  {
+   "at": 16.6,
+   "h": "20:40"
+  },
+  {
+   "at": 21.8,
+   "h": "21:30"
+  },
+  {
+   "at": 32.9,
+   "h": "22:15"
+  },
+  {
+   "at": 38.15,
+   "h": "23:00"
+  }
+ ],
+ "sfx": [
+  {
+   "at": 1.06,
+   "type": "click"
+  },
+  {
+   "at": 10.75,
+   "type": "pop"
+  },
+  {
+   "at": 17.95,
+   "type": "pop"
+  },
+  {
+   "at": 22.85,
+   "type": "buzz"
+  },
+  {
+   "at": 26.8,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 28.1,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 29.05,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 48.75,
+   "type": "riser",
+   "g": 0.4,
+   "d": 1.0
+  },
+  {
+   "at": 49.15,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 49.28,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 49.41,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 49.54,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 49.67,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 49.8,
+   "type": "tick",
+   "g": 0.7
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "hook",
+   "tflip": 1.08,
+   "tcorner": 1.95,
+   "shake": [
+    1.08
+   ],
+   "lines": [
+    {
+     "t": "Seu domingo\nacaba às",
+     "at": 0.28,
+     "y": 430
+    }
+   ]
+  },
+  {
+   "at": 2.42,
+   "kind": "cena",
+   "scene": "sala",
+   "in": "cut",
+   "tmove": [
+    3.45,
+    4.1
+   ],
+   "topen": 4.25
+  },
+  {
+   "at": 5.4,
+   "kind": "cena",
+   "scene": "agenda",
+   "in": "whip",
+   "tpulse": 7.55,
+   "t2": 8.9,
+   "tex": 10.75
+  },
+  {
+   "at": 12.35,
+   "kind": "cena",
+   "scene": "busca",
+   "in": "whip",
+   "tw": 13.05,
+   "tsearch": 14.0
+  },
+  {
+   "at": 16.1,
+   "kind": "cena",
+   "scene": "pront",
+   "in": "zoom",
+   "tfound": 17.9,
+   "tpront": 18.65,
+   "tlast": 20.3
+  },
+  {
+   "at": 21.6,
+   "kind": "cena",
+   "scene": "msg",
+   "in": "whip",
+   "tmsg": 22.85,
+   "tmark": 24.6
+  },
+  {
+   "at": 25.95,
+   "kind": "cena",
+   "scene": "domino",
+   "in": "zoom",
+   "moves": [
+    26.45,
+    27.75,
+    28.7
+   ],
+   "chips": [
+    "Mariana · segunda, 14h?",
+    "Paula · quarta, 14h?",
+    "Ana · quarta, 8h?"
+   ],
+   "tesp": 30.4
+  },
+  {
+   "at": 32.4,
+   "kind": "cena",
+   "scene": "extrato",
+   "in": "whip",
+   "tq": 34.35,
+   "tex": 35.75,
+   "tscan": 36.35
+  },
+  {
+   "at": 37.9,
+   "kind": "cena",
+   "scene": "fecha",
+   "in": "zoom",
+   "tclose": 39.85,
+   "shake": [
+    39.85
+   ]
+  },
+  {
+   "at": 40.7,
+   "kind": "cena",
+   "scene": "barra",
+   "in": "cut",
+   "tfill": 41.0,
+   "tproc": 42.3,
+   "lines": [
+    {
+     "t": "3 horas.",
+     "at": 40.8,
+     "y": 560
+    }
+   ]
+  },
+  {
+   "at": 45.9,
+   "kind": "cena",
+   "scene": "seis",
+   "in": "whip",
+   "tscatter": 48.45,
+   "tcount": 49.15,
+   "lines": [
+    {
+     "t": "Seis **lugares.**",
+     "at": 49.8,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "at": 51.65,
+   "kind": "end",
+   "in": "zoom",
+   "t": "Você realmente\naproveita o seu\n**domingo?**",
+   "t2": "Manda pra uma colega\nque tá assim agora.",
+   "at2": 53.95,
+   "tlogo": 56.0
+  }
+ ]
+}
