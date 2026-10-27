@@ -3,49 +3,49 @@
   "slides": [
     {
       "t": "capa",
-      "foto": "assets/acervo/foto/ia/2e/s1-capa.jpg",
+      "foto": "assets/acervo/foto/ia/2e-s1-capa.jpg",
       "foco": "50% 40%",
       "titulo": "Eu atendia bem.\nEla é que\nnão percebia."
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2e/s2-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2e-s2-cima.jpg",
       "focoA": "50% 50%",
       "a": "Ela tinha feito tudo certo\ne a paciente não voltou.",
-      "fotoB": "assets/acervo/foto/ia/2e/s2-baixo.jpg",
+      "fotoB": "assets/acervo/foto/ia/2e-s2-baixo.jpg",
       "focoB": "50% 50%",
       "b": "Eu perguntei o que a paciente\ntinha levado para casa."
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2e/s3-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2e-s3-cima.jpg",
       "focoA": "50% 50%",
       "a": "Um plano de doze páginas\nque ela nunca mais abriu.",
-      "fotoB": "assets/acervo/foto/ia/2e/s3-baixo.jpg",
+      "fotoB": "assets/acervo/foto/ia/2e-s3-baixo.jpg",
       "focoB": "50% 50%",
       "b": "Poucas mudanças por vez.\nO resto, no retorno."
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2e/s4-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2e-s4-cima.jpg",
       "focoA": "50% 50%",
       "a": "E explico o porquê de cada uma,\nolhando para ela.",
-      "fotoB": "assets/acervo/foto/ia/2e/s4-baixo.jpg",
+      "fotoB": "assets/acervo/foto/ia/2e-s4-baixo.jpg",
       "focoB": "50% 50%",
       "b": "Plano que a paciente entende\naguenta a primeira semana difícil."
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2e/s5-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2e-s5-cima.jpg",
       "focoA": "50% 50%",
       "a": "No dia seguinte, mando um resumo curto\ndo que a gente combinou.",
-      "fotoB": "assets/acervo/foto/ia/2e/s5-baixo.jpg",
+      "fotoB": "assets/acervo/foto/ia/2e-s5-baixo.jpg",
       "focoB": "50% 50%",
       "b": "A Cauly monta o resumo da consulta.\nEu reviso antes de mandar."
     },
     {
       "t": "fim",
-      "foto": "assets/acervo/foto/ia/2e/s6-fim.jpg",
+      "foto": "assets/acervo/foto/ia/2e-s6-fim.jpg",
       "foco": "50% 50%",
       "titulo": "O que a paciente\nleva para casa\nda consulta?",
       "cta": "Conta nos comentários"

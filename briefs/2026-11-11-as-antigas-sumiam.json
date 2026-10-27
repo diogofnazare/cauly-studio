@@ -3,49 +3,49 @@
   "slides": [
     {
       "t": "capa",
-      "foto": "assets/acervo/foto/ia/2f/s1-capa.jpg",
+      "foto": "assets/acervo/foto/ia/2f-s1-capa.jpg",
       "foco": "50% 40%",
       "titulo": "Eu corria atrás\nde paciente nova.\nAs antigas sumiam."
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2f/s2-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2f-s2-cima.jpg",
       "focoA": "50% 50%",
       "a": "Ela postava todo dia\npara encher a agenda.",
-      "fotoB": "assets/acervo/foto/ia/2f/s2-baixo.jpg",
+      "fotoB": "assets/acervo/foto/ia/2f-s2-baixo.jpg",
       "focoB": "50% 50%",
       "b": "Eu pedi a lista de quem\nnão tinha voltado."
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2f/s3-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2f-s3-cima.jpg",
       "focoA": "50% 50%",
       "a": "Cada nome ali já tinha confiado\nnela uma vez.",
-      "fotoB": "assets/acervo/foto/ia/2f/s3-baixo.jpg",
-      "focoB": "50% 50%",
+      "fotoB": "assets/acervo/foto/ia/2f-s3-baixo.jpg",
+      "focoB": "50% 100%",
       "b": "Ninguém ali precisava ser convencido\ndo zero."
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2f/s4-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2f-s4-cima.jpg",
       "focoA": "50% 50%",
       "a": "Uma mensagem curta,\nsem promoção.",
-      "fotoB": "assets/acervo/foto/ia/2f/s4-baixo.jpg",
-      "focoB": "50% 50%",
+      "fotoB": "assets/acervo/foto/ia/2f-s4-baixo.jpg",
+      "focoB": "50% 100%",
       "b": "Perguntando como ficou\no que ela queria mudar."
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2f/s5-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2f-s5-cima.jpg",
       "focoA": "50% 50%",
       "a": "Depois disso, passei a ver quem\nestava sumindo antes de sumir.",
-      "fotoB": "assets/acervo/foto/ia/2f/s5-baixo.jpg",
+      "fotoB": "assets/acervo/foto/ia/2f-s5-baixo.jpg",
       "focoB": "50% 50%",
       "b": "Na Cauly, a última consulta e o próximo\nretorno ficam na ficha da paciente."
     },
     {
       "t": "fim",
-      "foto": "assets/acervo/foto/ia/2f/s6-fim.jpg",
+      "foto": "assets/acervo/foto/ia/2f-s6-fim.jpg",
       "foco": "50% 50%",
       "titulo": "Quantas pacientes\nsuas não voltaram\neste ano?",
       "cta": "Conta nos comentários"
