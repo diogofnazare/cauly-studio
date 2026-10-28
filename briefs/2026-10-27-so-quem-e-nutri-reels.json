@@ -1,248 +1,397 @@
 {
- "_nota": "Reels 'Só quem é nutri entende' (27/10/2026): lista de 5 cenas do cuidado que ninguém vê, contador 1/5 a 5/5, CTA de compartilhar. Voz Fernanda (ElevenLabs, take B). Roteiro: /mnt/project-files/roteiro/reels-toda-nutri-ja-fez.md. Tudo em motion próprio, sem tela da plataforma. Pacientes e exames são fictícios.",
+ "_nota": "Reels 'Só quem é nutri entende' v2 (28/10/2026): WhatsApp fiel (templates/_shared/whatsapp.js), gancho com as conversas chegando, respiro entre os itens. Voz Fernanda (take B com pausas, atempo 1,03). Pacientes, conversas e exames são fictícios.",
  "size": [
   1080,
   1920
  ],
  "fps": 30,
- "duration": 36.0,
+ "duration": 40.0,
  "vo": [
   {
    "at": 0.0,
-   "end": 2.17,
+   "end": 2.23,
    "text": "Coisas que só quem é nutri entende."
   },
   {
-   "at": 2.5,
-   "end": 2.8,
+   "at": 2.82,
+   "end": 3.12,
    "text": "Um."
   },
   {
-   "at": 3.15,
-   "end": 5.48,
+   "at": 3.48,
+   "end": 5.88,
    "text": "Receber foto de rótulo do mercado com um:"
   },
   {
-   "at": 5.75,
-   "end": 7.18,
+   "at": 6.16,
+   "end": 7.63,
    "text": "nutri, esse aqui pode?"
   },
   {
-   "at": 7.46,
-   "end": 8.04,
+   "at": 8.36,
+   "end": 8.95,
    "text": "Dois."
   },
   {
-   "at": 8.23,
-   "end": 12.07,
+   "at": 9.15,
+   "end": 13.1,
    "text": "Ouvir quatro minutos de áudio pra responder se a paciente pode comer pão."
   },
   {
-   "at": 12.39,
-   "end": 12.9,
+   "at": 13.87,
+   "end": 14.39,
    "text": "Três."
   },
   {
-   "at": 13.09,
-   "end": 15.73,
+   "at": 14.59,
+   "end": 17.3,
    "text": "Comemorar o exame da paciente como se fosse o seu."
   },
   {
-   "at": 16.01,
-   "end": 16.5,
+   "at": 18.03,
+   "end": 18.53,
    "text": "Quatro."
   },
   {
-   "at": 16.69,
-   "end": 20.54,
+   "at": 18.73,
+   "end": 22.69,
    "text": "Lembrar o nome do cachorro da paciente e ter que caçar o exame dela no WhatsApp."
   },
   {
-   "at": 20.95,
-   "end": 21.8,
+   "at": 23.7,
+   "end": 24.23,
    "text": "Cinco."
   },
   {
-   "at": 22.0,
-   "end": 25.4,
+   "at": 24.44,
+   "end": 27.94,
    "text": "Sair da consulta e continuar pensando nela o resto do dia."
   },
   {
-   "at": 25.72,
-   "end": 27.3,
+   "at": 28.75,
+   "end": 30.38,
    "text": "A consulta dura uma hora."
   },
   {
-   "at": 27.65,
-   "end": 29.35,
+   "at": 30.93,
+   "end": 32.68,
    "text": "O cuidado, o dia inteiro."
   },
   {
-   "at": 29.7,
-   "end": 31.44,
+   "at": 33.23,
+   "end": 35.03,
    "text": "E quase ninguém vê essa parte."
   },
   {
-   "at": 31.76,
-   "end": 33.56,
+   "at": 35.79,
+   "end": 37.64,
    "text": "Manda pra uma amiga nutri que entende."
   }
  ],
  "keywords": [
   "nutri",
-  "rótulo",
-  "pode",
-  "áudio",
-  "pão",
-  "exame",
-  "seu",
-  "cachorro",
-  "whatsapp",
   "pensando",
   "hora",
   "inteiro",
   "ninguém",
-  "amiga"
+  "amiga",
+  "comemorar",
+  "seu",
+  "cachorro"
  ],
  "contador": {
+  "pos": "left",
   "on": [
-   2.4,
-   25.6
+   2.8,
+   28.6
   ],
   "marks": [
-   2.5,
-   7.46,
-   12.39,
-   16.01,
-   20.95
+   2.82,
+   8.36,
+   13.87,
+   18.03,
+   23.7
   ]
  },
  "segments": [
   {
    "at": 0,
    "kind": "cena",
-   "scene": "vazio",
-   "lines": [
-    {
-     "t": "Coisas que só\nquem é **nutri**\nentende.",
-     "at": -0.3,
-     "y": 640,
-     "out": 2.25
-    }
-   ]
+   "scene": "zaphook",
+   "caps": false,
+   "tmark": 1.2,
+   "tgo": 2.35,
+   "y": 640,
+   "wa": {
+    "conversas": [
+     {
+      "nome": "Fernanda Lima",
+      "prev": "Combinado, até quinta",
+      "hora": "ontem"
+     },
+     {
+      "nome": "Mãe",
+      "prev": "Já almoçou?",
+      "hora": "ontem"
+     },
+     {
+      "nome": "Paula Ribeiro",
+      "prev": "Obrigada, nutri",
+      "hora": "ontem"
+     },
+     {
+      "nome": "Lúcia Prado",
+      "prev": "Obrigada pela consulta de hoje",
+      "n": 1,
+      "at": 0.35,
+      "hora": "agora"
+     },
+     {
+      "nome": "Bruna Costa",
+      "prev": "Nutri, comi pizza ontem",
+      "n": 7,
+      "at": 0.7,
+      "hora": "agora"
+     },
+     {
+      "nome": "Renata Souza",
+      "prev": "exame.pdf",
+      "ic": "doc",
+      "n": 1,
+      "at": 1.05,
+      "hora": "agora"
+     },
+     {
+      "nome": "Camila Rocha",
+      "prev": "4:02",
+      "ic": "audio",
+      "n": 1,
+      "at": 1.4,
+      "hora": "agora"
+     },
+     {
+      "nome": "Mariana Alves",
+      "prev": "Nutri, esse aqui pode?",
+      "ic": "foto",
+      "n": 2,
+      "at": 1.75,
+      "hora": "agora"
+     }
+    ],
+    "toque": [
+     2.3,
+     7
+    ]
+   }
   },
   {
-   "at": 2.4,
+   "at": 2.75,
    "kind": "cena",
-   "scene": "conversa",
-   "in": "whip",
-   "nome": "Mariana",
-   "msgs": [
-    {
-     "kind": "rotulo",
-     "at": 3.55
-    },
-    {
-     "txt": "Nutri, esse aqui pode?",
-     "at": 5.75,
-     "hl": 6.3
-    }
+   "scene": "zap2",
+   "caps": false,
+   "cont": true,
+   "zoom": [
+    4.1,
+    5.4,
+    1.16,
+    1250
    ],
-   "ptop": 380,
-   "pscale": 1.2
+   "wa": {
+    "contato": {
+     "nome": "Mariana Alves"
+    },
+    "data": "Hoje",
+    "digitando": [
+     5.0,
+     6.15
+    ],
+    "msgs": [
+     {
+      "txt": "Nutri, posso trocar o arroz por batata?",
+      "h": "09:12"
+     },
+     {
+      "txt": "Pode sim, Mariana. Mesma quantidade",
+      "me": true,
+      "h": "09:20"
+     },
+     {
+      "txt": "Obrigada",
+      "h": "09:21"
+     },
+     {
+      "k": "img",
+      "pic": "rotulo",
+      "at": 3.85,
+      "h": "10:41"
+     },
+     {
+      "txt": "Nutri, esse aqui pode?",
+      "at": 6.15,
+      "h": "10:41"
+     }
+    ]
+   }
   },
   {
-   "at": 7.35,
+   "at": 8.25,
    "kind": "cena",
-   "scene": "audio",
+   "scene": "zap2",
    "in": "whip",
-   "nome": "Camila",
-   "dur": "4:02",
-   "tplay": 8.3,
-   "tfim": 11.5,
-   "tq": 11.35,
-   "pergunta": "…e aí, nutri, posso comer pão?"
+   "caps": false,
+   "zoom": [
+    9.1,
+    10.2,
+    1.18,
+    1300
+   ],
+   "wa": {
+    "contato": {
+     "nome": "Camila Rocha"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "Nutri, posso te mandar um áudio?",
+      "h": "11:02"
+     },
+     {
+      "txt": "Claro, Camila",
+      "me": true,
+      "h": "11:05"
+     },
+     {
+      "k": "aud",
+      "dur": "4:02",
+      "at": 8.45,
+      "h": "11:09",
+      "play": [
+       9.3,
+       12.85
+      ],
+      "vel": "2x",
+      "trx": {
+       "at": 12.4,
+       "txt": "…então era isso, nutri. Resumindo: posso comer pão?"
+      }
+     }
+    ]
+   }
   },
   {
-   "at": 12.28,
+   "at": 13.75,
    "kind": "cena",
    "scene": "exame",
    "in": "whip",
    "label": "Exame · Renata",
-   "tval": 13.2,
-   "tok": 14.55
+   "tval": 14.7,
+   "tok": 16.0
   },
   {
-   "at": 15.9,
+   "at": 17.93,
    "kind": "cena",
    "scene": "ficha",
    "in": "whip",
    "nome": "Bruna Costa",
-   "tmark": 17.4
+   "tmark": 19.5
   },
   {
-   "at": 18.45,
+   "at": 20.45,
    "kind": "cena",
-   "scene": "conversa",
+   "scene": "zap2",
    "in": "whip",
-   "nome": "Bruna",
-   "scroll": [
-    18.75,
-    19.85,
-    420
-   ],
-   "msgs": [
-    {
-     "txt": "Nutri, comi pizza ontem",
-     "at": 18.45
+   "caps": false,
+   "wa": {
+    "contato": {
+     "nome": "Bruna Costa"
     },
-    {
-     "kind": "audio",
-     "txt": "1:48",
-     "at": 18.45
+    "busca": {
+     "t0": 20.85,
+     "t1": 22.1,
+     "alvo": 1
     },
-    {
-     "kind": "foto",
-     "at": 18.45
-    },
-    {
-     "txt": "Isso conta?",
-     "at": 18.45
-    },
-    {
-     "kind": "fig",
-     "at": 18.5
-    },
-    {
-     "kind": "audio",
-     "txt": "2:10",
-     "at": 18.6
-    },
-    {
-     "kind": "file",
-     "txt": "exame.pdf",
-     "at": 18.7,
-     "hl": 20.0
-    }
-   ],
-   "ptop": 380,
-   "pscale": 1.2
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Segunda-feira"
+     },
+     {
+      "k": "doc",
+      "nome": "exame-sangue-bruna.pdf",
+      "info": "2 páginas • PDF • 182 kB",
+      "h": "08:03",
+      "hl": 22.2
+     },
+     {
+      "txt": "Segue meu exame, nutri",
+      "h": "08:03"
+     },
+     {
+      "txt": "Recebi, Bruna. Vou olhar com calma",
+      "me": true,
+      "h": "08:30"
+     },
+     {
+      "k": "data",
+      "txt": "Ontem"
+     },
+     {
+      "k": "img",
+      "pic": "pizza",
+      "txt": "Fui num aniversário",
+      "h": "21:40"
+     },
+     {
+      "k": "aud",
+      "dur": "1:48",
+      "h": "21:41"
+     },
+     {
+      "k": "stk",
+      "pic": "nervoso",
+      "h": "21:41"
+     },
+     {
+      "txt": "Isso conta?",
+      "h": "21:42"
+     },
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "k": "img",
+      "pic": "prato",
+      "txt": "Almoço de hoje",
+      "h": "12:31"
+     },
+     {
+      "k": "aud",
+      "dur": "2:10",
+      "h": "12:33"
+     },
+     {
+      "txt": "Nutri, a gente vê o exame no retorno?",
+      "h": "12:34"
+     }
+    ]
+   }
   },
   {
-   "at": 20.85,
+   "at": 23.6,
    "kind": "cena",
    "scene": "pensa",
    "in": "zoom",
    "nome": "Lúcia",
-   "tbal": 23.2
+   "tbal": 25.9
   },
   {
-   "at": 25.6,
+   "at": 28.6,
    "kind": "cena",
    "scene": "iceberg",
    "in": "zoom",
-   "ttag": 25.9,
-   "tdown": 27.6,
+   "ttag": 28.9,
+   "tdown": 30.9,
    "items": [
     "Rótulo por foto",
     "Áudio de 4 minutos",
@@ -252,72 +401,107 @@
    ]
   },
   {
-   "at": 31.6,
+   "at": 35.6,
    "kind": "end",
    "in": "zoom",
    "t": "Manda pra uma amiga\nnutri que **entende.**",
    "campo": "Enviar para…",
-   "tlogo": 33.8
+   "tlogo": 37.9
   }
  ],
  "sfx": [
   {
-   "at": 2.5,
+   "at": 0.35,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 0.7,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 1.05,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 1.4,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 1.75,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 2.82,
    "type": "plim",
    "g": 0.9
   },
   {
-   "at": 7.46,
+   "at": 8.36,
    "type": "plim",
    "g": 0.9
   },
   {
-   "at": 12.39,
+   "at": 13.87,
    "type": "plim",
    "g": 0.9
   },
   {
-   "at": 16.01,
+   "at": 18.03,
    "type": "plim",
    "g": 0.9
   },
   {
-   "at": 20.95,
+   "at": 23.7,
    "type": "plim",
    "g": 0.9
   },
   {
-   "at": 3.55,
-   "type": "pop",
-   "g": 0.6
-  },
-  {
-   "at": 5.75,
-   "type": "pop",
-   "g": 0.6
-  },
-  {
-   "at": 11.35,
+   "at": 1.25,
    "type": "pop",
    "g": 0.5
   },
   {
-   "at": 14.55,
+   "at": 3.85,
+   "type": "notif",
+   "g": 0.5
+  },
+  {
+   "at": 6.15,
+   "type": "notif",
+   "g": 0.5
+  },
+  {
+   "at": 9.3,
+   "type": "click",
+   "g": 0.4
+  },
+  {
+   "at": 12.4,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 16.0,
    "type": "pop",
    "g": 0.8
   },
   {
-   "at": 17.4,
+   "at": 19.5,
    "type": "tick",
    "g": 0.6
   },
   {
-   "at": 20.0,
+   "at": 22.2,
    "type": "pop",
    "g": 0.6
   },
   {
-   "at": 23.2,
+   "at": 25.9,
    "type": "pop",
    "g": 0.5
   }

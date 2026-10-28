@@ -5,6 +5,7 @@
 <title>Cauly · Reels dinâmico (narrado com motion)</title>
 <link rel="stylesheet" href="../../brand/tokens.css">
 <link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/whatsapp.css">
 <style>
 /* REELS DINÂMICO — 1080×1920, voz do fundador + vídeo em movimento + tipografia cinética + telas da plataforma.
    Regras de edição (docs/reels-modelos.md): algo muda a cada 2–4 s, transição motivada em todo corte,
@@ -253,7 +254,9 @@
 #caps .bub2 span.k.on { color: var(--moss); }
 /* ===== "só quem é nutri entende" (27/10/2026) ===== */
 #ccount { position: absolute; top: 200px; right: 70px; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 12px 24px; border-radius: 44px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.2); font: 800 46px/1 var(--sans); color: var(--paper); font-variant-numeric: tabular-nums; opacity: 0; transform-origin: 100% 50%; will-change: transform, opacity; }
-#ccount .dots { display: flex; gap: 8px; } #ccount .dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.22); }
+#ccount .dots { display: flex; gap: 8px; }
+.zh .mark { background: linear-gradient(var(--marca-texto), var(--marca-texto)) no-repeat; background-size: 0% 100%; padding: 0 .1em; border-radius: 6px; }
+#ccount.left { top: 1180px; right: auto; left: 40px; flex-direction: column; gap: 14px; padding: 18px 16px; font-size: 40px; transform-origin: 0 50%; } #ccount.left .dots { flex-direction: column; } #ccount .dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.22); }
 #ccount .dots i.on { background: var(--green-soft); }
 .bb2 .rot { width: 300px; border-radius: 14px; background: var(--paper); border: 3px solid var(--ink); padding: 14px 16px; font: 800 19px var(--sans); color: var(--ink); }
 .bb2 .rot b { display: block; font: 900 20px var(--sans); letter-spacing: .04em; border-bottom: 6px solid var(--ink); padding-bottom: 6px; margin-bottom: 4px; }
@@ -305,6 +308,7 @@
 <body>
 <div id="frame"><div id="stage"></div><div id="vig"></div><div id="cclock"><i></i><small>DOM</small><b></b></div><div id="ccount"><b></b><span class="dots"></span></div><div id="caps"></div><div id="flash"></div><canvas class="grain screen"></canvas></div>
 <script src="../../engine/runtime.js"></script>
+<script src="../_shared/whatsapp.js"></script>
 <script>
 const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: [], segments: [] };
 (async () => {
@@ -724,6 +728,31 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       };
     },
     // ===== "só quem é nutri entende" (27/10/2026) =====
+    // WhatsApp fiel (templates/_shared/whatsapp.js): s.wa = opções do WA.phone; s.cont = continua do segmento anterior sem entrada;
+    // s.zoom = [t0, t1, escala, foco y em px do quadro] aproxima a câmera de um ponto da tela
+    zap2(s, e) {
+      const w = s.w ?? 700, ph = WA.phone(e, { ...s.wa, w, x: (1080 - w) / 2, y: s.y ?? 150 });
+      return (t) => {
+        ph.update(t);
+        const pe = s.cont ? 1 : spring(t, s.at, "settle"), z = s.zoom ? prog(t, s.zoom[0], s.zoom[1], ease.inOut) : 0, zs = s.zoom ? lerp(1, s.zoom[2], z) : 1, fy = s.zoom ? s.zoom[3] : 960;
+        set(ph.el, { transformOrigin: `50% ${fy - (s.y ?? 150)}px`, opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 260}px) scale(${lerp(.94, 1, clamp(pe)) * zs})` });
+      };
+    },
+    // gancho: frase com a palavra grifada em cima e a lista de conversas embaixo, chegando uma a uma (com som no brief)
+    zaphook(s, e) {
+      const T = el("div", "cap2 big zh", s.titulo || "Coisas que só quem é <span class=\"mark\">nutri</span> entende."); T.style.top = (s.ty ?? 250) + "px"; T.style.zIndex = 4; e.appendChild(T);
+      const W2 = [...T.childNodes]; T.innerHTML = ""; W2.forEach((n) => { if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((w) => { if (w.trim()) T.appendChild(el("span", "w2", w)); else if (w) T.appendChild(document.createTextNode(" ")); }); else { const sp = el("span", "w2"); sp.appendChild(n); T.appendChild(sp); } });
+      const ws = $$(".w2", T), mk = $(".mark", T);
+      const w = s.w ?? 700, y0 = s.y ?? 640, ph = WA.phone(e, { ...s.wa, tela: "lista", w, x: (1080 - w) / 2, y: y0 });
+      return (t) => {
+        ph.update(t);
+        animWords(ws, t, s.at - .3, "slam", .09);
+        if (mk) { const g = prog(t, s.tmark ?? 1.2, (s.tmark ?? 1.2) + .35, ease.out); set(mk, { backgroundSize: `${g * 100}% 100%`, color: g > .45 ? "var(--ink)" : "var(--paper)" }); }
+        const pe = spring(t, s.at, "settle"), go = prog(t, s.tgo ?? 1e9, s.end + .1, ease.inOut);
+        set(T, { opacity: 1 - prog(t, s.tgo ?? 1e9, (s.tgo ?? 1e9) + .2), transform: `translateY(${-go * 160}px)` });
+        set(ph.el, { transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px)` });
+      };
+    },
     // só o fundo: a frase de tela (lines) é a cena (ex.: gancho em texto grande)
     vazio() { return () => {}; },
     // player de áudio longo: a onda vai sendo tocada, o tempo corre até "dur" (acelerado) e no fim aparece a pergunta transcrita
@@ -1098,7 +1127,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       const bump = k > 0 ? prog(t, C[k].at - .05, C[k].at + .1) * (1 - prog(t, C[k].at + .6, C[k].at + 1)) : 0;
       set(cc, { opacity: prog(t, on[0], on[0] + .15) * (1 - prog(t, on[1] - .15, on[1])), transform: `scale(${1 + bump * .4})`, borderColor: `color-mix(in srgb, var(--marca-texto) ${bump * 100}%, rgba(255,255,255,.2))` }); }
     // contador do canto (lista "1 a 5"): D.contador = { on: [a, b], marks: [t1, t2, ...] }
-    if (D.contador) { const K = D.contador, cc = $("#ccount"), M = K.marks || [], n = M.filter((m) => t >= m).length, dots = $(".dots", cc);
+    if (D.contador) { const K = D.contador, cc = $("#ccount"), _l = cc.classList.toggle("left", K.pos === "left"), M = K.marks || [], n = M.filter((m) => t >= m).length, dots = $(".dots", cc);
       if (!dots.children.length) M.forEach(() => dots.appendChild(el("i")));
       const txt = n + "/" + M.length; if ($("b", cc).textContent !== txt) $("b", cc).textContent = txt;
       [...dots.children].forEach((d, k) => d.classList.toggle("on", k < n));
