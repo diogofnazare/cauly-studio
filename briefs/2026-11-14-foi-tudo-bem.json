@@ -3,51 +3,54 @@
   "slides": [
     {
       "t": "capa",
-      "foto": "assets/acervo/foto/ia/2g-s1-capa.jpg",
+      "foto": "assets/acervo/foto/ia/2g-v2-s1-capa.jpg",
       "foco": "50% 40%",
-      "titulo": "No retorno, ela sempre\ndiz que foi tudo bem."
+      "titulo": "No retorno, toda paciente\nme dizia que foi tudo bem."
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2g-s2-cima.jpg",
       "focoA": "50% 50%",
-      "a": "Pergunto como foi a semana.\nEla diz: tudo bem.",
-      "fotoB": "assets/acervo/foto/ia/2g-s2-baixo.jpg",
+      "a": "“Foi tudo bem, nutri.”",
+      "fotoB": "assets/acervo/foto/ia/2g-v2-s2-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "E quando aparece\no que não foi bem?"
+      "b": "E eu seguia a consulta\nacreditando nisso.",
+      "vozA": "outra"
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2g-s3-cima.jpg",
       "focoA": "50% 50%",
-      "a": "Na porta, saindo.\n\"Ah, e o fim de semana...\"",
+      "a": "“Ah, nutri, e o fim de semana...”",
       "fotoB": "assets/acervo/foto/ia/2g-s3-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "Comigo era igual.\nAté eu trocar a pergunta."
+      "b": "O que importava aparecia\nna porta, já saindo.",
+      "vozA": "outra"
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2g-s4-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2g-v2-s4-cima.jpg",
       "focoA": "50% 50%",
-      "a": "Trocar pela qual?",
+      "a": "Hoje eu não pergunto\ncomo foi a semana.",
       "fotoB": "assets/acervo/foto/ia/2g-s4-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "Qual foi o dia mais difícil\nda sua semana?"
+      "b": "Pergunto: qual foi o dia mais\ndifícil da sua semana?"
     },
     {
       "t": "duas",
-      "fotoA": "assets/acervo/foto/ia/2g-s5-cima.jpg",
+      "fotoA": "assets/acervo/foto/ia/2g-v2-s5-cima.jpg",
       "focoA": "50% 50%",
-      "a": "E se ela não lembrar\nna hora?",
+      "a": "“Quarta. Cheguei tarde\ne comi o que tinha.”",
       "fotoB": "assets/acervo/foto/ia/2g-s5-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "Mando na véspera. Ela já\nchega com a resposta."
+      "b": "Mando essa pergunta na véspera.\nEla chega com a resposta.",
+      "vozA": "outra"
     },
     {
       "t": "fim",
       "foto": "assets/acervo/foto/ia/2g-s6-fim.jpg",
       "foco": "50% 50%",
-      "titulo": "Quantos retornos\nseus começam com\n\"foi tudo bem\"?",
+      "titulo": "Quantos retornos\nseus começam com\n“foi tudo bem”?",
       "cta": "Conta nos comentários"
     }
   ],
@@ -65,7 +68,7 @@
       "#atendimentonutricional",
       "#vidadenutricionista"
     ],
-    "alt": "Carrossel com duas nutricionistas: a mais nova conta que no retorno a paciente sempre diz que foi tudo bem e só fala do que não foi na porta, saindo; a mais experiente conta que trocou a pergunta por qual foi o dia mais difícil da semana e que manda essa pergunta na véspera.",
+    "alt": "Carrossel em que uma nutricionista conta que, no retorno, a paciente sempre dizia que foi tudo bem e só falava do que não foi na porta, saindo. Hoje ela pergunta qual foi o dia mais difícil da semana e manda essa pergunta na véspera. As falas da nutricionista aparecem em amarelo e as da paciente em branco.",
     "threads": "No retorno, ela sempre diz que foi tudo bem. O que não foi aparece na porta, saindo.\n\nTroquei \"como foi a semana?\" por \"qual foi o dia mais difícil da sua semana?\". Ninguém lembra da semana inteira. Todo mundo lembra de um dia.\n\nQual pergunta abre o seu retorno?",
     "threads_tag": "Nutricionistas"
   }

@@ -173,7 +173,12 @@ dicas, e por isso soaram antinaturais:
 6. **Produto no máximo uma vez, como fala natural** ("Eu não lembro. Tá tudo na ficha dela."). O nome Cauly vai na
    legenda do post, não na boca da personagem, salvo pedido.
 7. **Capa é a fala que dói** (da Júlia, em primeira pessoa). **Fim é a pergunta para a leitora**, fora da cena.
-8. **Teste de voz alta:** leia os slides em sequência como diálogo de filme. Se parecer conversa, está certo.
+8. **Cor por voz (Diego, 28/10):** amarelo é sempre a nutri que conduz; a fala de outra pessoa (a paciente) vai
+   entre aspas e em branco (`"vozA": "outra"` ou `"vozB": "outra"` no slide `duas`). Padrão novo: **uma nutri só
+   dando a dica** (monólogo da Helena), com a paciente aparecendo nas próprias falas. Diálogo entre duas nutris com a
+   mesma cor confundia quem estava falando. Exemplos: `briefs/2026-11-14-foi-tudo-bem.json` e
+   `briefs/2026-11-18-trocar-o-arroz.json`.
+9. **Teste de voz alta:** leia os slides em sequência como diálogo de filme. Se parecer conversa, está certo.
 
 ### Três estruturas para o modelo 2
 - **Nutri ensina nutri** (diálogo Júlia × Helena): pergunta em cima, resposta embaixo.
