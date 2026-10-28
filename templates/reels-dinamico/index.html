@@ -303,6 +303,78 @@
 .pensa .bal small { display: block; font: 600 24px var(--sans); color: var(--muted); margin-top: 4px; }
 .pensa .bol { position: absolute; border-radius: 50%; background: var(--paper); will-change: opacity; }
 
+/* ===== "parei de prescrever com IA" (28/10/2026): a escada do que a IA não sabia, o chat solto, as duas anamneses
+   e a IA dentro da ficha (conceito) ===== */
+.stp { position: absolute; bottom: 0; width: 214px; border-radius: 18px 18px 6px 6px; border: 3px dashed rgba(255,255,255,.3); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 16px; font: 800 24px/1.1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.55); text-align: center; will-change: transform, opacity, background; }
+.stp.al { background: var(--marca-texto); border: 3px solid var(--marca-texto); color: var(--ink); }
+.stp.ok { background: var(--green-soft); border: 3px solid var(--moss); color: var(--ink); }
+.stp .ic { position: absolute; left: 50%; top: -74px; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 800 36px var(--sans); will-change: transform, opacity; }
+.stp.al .ic { background: var(--marca-texto); color: var(--ink); }
+.stp.ok .ic { background: var(--moss); color: var(--paper); }
+.esc { position: absolute; left: 76px; top: 330px; width: 928px; height: 250px; will-change: transform, opacity; }
+.chat { position: absolute; left: 90px; width: 900px; border-radius: 30px; background: var(--ink-2); border: 2px solid rgba(255,255,255,.14); box-shadow: 0 40px 100px rgba(0,0,0,.55); overflow: hidden; will-change: transform, opacity; }
+.chat .ch { height: 82px; display: flex; align-items: center; gap: 16px; padding: 0 30px; border-bottom: 1.5px solid rgba(255,255,255,.1); font: 700 24px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.chat .ch i { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.9), rgba(255,255,255,.25)); }
+.chat .ch u { margin-left: auto; text-decoration: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font: 700 30px var(--sans); color: rgba(255,255,255,.55); }
+.chat .bd { position: absolute; left: 0; right: 0; top: 82px; bottom: 112px; overflow: hidden; }
+.chat .inp { position: absolute; left: 24px; right: 24px; bottom: 22px; height: 70px; border-radius: 35px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.16); display: flex; align-items: center; padding: 0 28px; font: 500 28px var(--sans); color: rgba(255,255,255,.4); white-space: nowrap; overflow: hidden; }
+.chat .inp b { display: inline-block; width: 3px; height: 34px; background: var(--paper); margin-left: 4px; }
+.msg { position: absolute; max-width: 720px; padding: 22px 30px; border-radius: 28px 28px 28px 8px; background: rgba(255,255,255,.12); color: var(--paper); font: 600 38px/1.3 var(--sans); will-change: transform, opacity; }
+.msg.eu { right: 28px; background: var(--green-soft); color: var(--ink); border-radius: 28px 28px 8px 28px; }
+.msg.ia { left: 28px; }
+.msg small { display: block; font: 700 23px var(--sans); letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-bottom: 10px; }
+.msg s { display: block; height: 13px; border-radius: 7px; background: currentColor; opacity: .28; margin: 11px 0; text-decoration: none; }
+.msg .fl { display: flex; align-items: center; gap: 16px; padding: 10px 0; font: 700 32px var(--sans); will-change: transform, opacity; }
+.msg .fl i { width: 32px; height: 40px; border-radius: 6px; background: var(--paper); border: 2px solid var(--moss); flex: none; }
+.msg .pr { display: flex; justify-content: space-between; gap: 30px; padding: 10px 0; border-top: 1.5px solid rgba(255,255,255,.15); font: 600 32px var(--sans); position: relative; }
+.msg .pr em { font-style: normal; opacity: .6; font-weight: 700; }
+.msg .pr .rs { position: absolute; left: -6px; right: -6px; top: 50%; height: 5px; margin-top: -2px; border-radius: 3px; background: var(--ui-record); transform-origin: 0 50%; transform: scaleX(0); }
+.msg .pr .tg { position: absolute; right: -10px; top: -26px; padding: 4px 12px; border-radius: 10px; background: var(--ui-record); color: var(--paper); font: 800 18px var(--sans); letter-spacing: .08em; text-transform: uppercase; opacity: 0; }
+.qbig { position: absolute; left: 540px; top: 900px; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; background: var(--marca-texto); color: var(--ink); display: flex; align-items: center; justify-content: center; font: 800 150px/1 var(--serif); box-shadow: 0 30px 80px rgba(0,0,0,.5); will-change: transform, opacity; z-index: 3; }
+.corr { position: absolute; left: 90px; top: 280px; width: 900px; padding: 26px 30px; border-radius: 28px; background: var(--ink-2); border: 2px solid rgba(255,255,255,.14); will-change: transform, opacity; }
+.corr .nh { display: flex; align-items: center; gap: 14px; font: 700 22px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 14px; }
+.corr .nh i { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.corr .tx { display: flex; flex-wrap: wrap; gap: 12px 10px; }
+.corr .tx s { height: 18px; border-radius: 9px; background: rgba(255,255,255,.22); text-decoration: none; }
+.corr .tx s.pc { background: var(--marca-texto); }
+.pec { position: absolute; height: 34px; border-radius: 10px; background: var(--marca-texto); box-shadow: 0 10px 26px rgba(0,0,0,.35); will-change: transform, opacity; z-index: 3; }
+.mdl .rw em { width: 220px; font-size: 24px; }
+.mdl .blk.dl { background: transparent; border: 2px dashed var(--border); }
+.mdl .blk .fil2 { width: 0; height: 22px; border-radius: 8px; background: var(--marca-texto); }
+.mdl .blk .gr { margin-left: auto; font: 800 26px var(--sans); color: var(--ink); opacity: 0; }
+.pdf { position: absolute; right: 70px; top: 1150px; width: 170px; height: 200px; border-radius: 16px; background: var(--ui-record); color: var(--paper); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 26px; font: 800 44px var(--sans); box-shadow: 0 24px 60px rgba(0,0,0,.45); will-change: transform, opacity; z-index: 3; }
+.pdf::before { content: ""; position: absolute; right: 0; top: 0; border-left: 46px solid color-mix(in srgb, var(--paper) 45%, var(--ui-record)); border-bottom: 46px solid transparent; }
+.cbar { position: absolute; left: 90px; height: 220px; border-radius: 30px; display: flex; align-items: center; padding: 0 36px; font: 800 60px/1.05 var(--sans); white-space: nowrap; overflow: hidden; will-change: width, opacity; }
+.cbar.ia { background: rgba(255,255,255,.14); color: var(--paper); border: 2px solid rgba(255,255,255,.3); }
+.cbar.eu { background: repeating-linear-gradient(-45deg, var(--green-soft) 0 26px, color-mix(in srgb, var(--green-soft) 82%, var(--moss)) 26px 52px); color: var(--ink); }
+.cbar small { display: block; font: 700 26px var(--sans); margin-top: 6px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.cbl { position: absolute; left: 96px; font: 700 26px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.anm { position: absolute; top: 640px !important; width: 450px; }
+.anm .rw { height: auto; display: block; padding: 18px 0 16px; }
+.anm .rw em { display: block; width: auto; font-size: 24px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+.anm .rw s { display: block; height: 14px; border-radius: 7px; background: var(--border); text-decoration: none; transform-origin: 0 50%; }
+.anm.ia { outline: 0 solid var(--marca-texto); }
+.cons { position: absolute; left: 60px; top: 430px; width: 600px; height: 860px; border-radius: 40px; border: 3px dashed rgba(255,255,255,.3); will-change: transform, opacity; }
+.cons > b { position: absolute; left: 34px; top: -20px; padding: 0 16px; background: var(--night); font: 800 24px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.cons .nc { padding: 20px 24px; }
+.mini { position: absolute; width: 330px; will-change: transform, opacity; }
+.mini .zero { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font: 800 26px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); opacity: 0; }
+.ficha2 { position: absolute; left: 70px; top: 330px; width: 940px; }
+.ficha2 .ck { display: flex; align-items: center; gap: 22px; height: 92px; border-top: 1.5px solid var(--border); font: 700 34px var(--sans); color: var(--ink); will-change: opacity, transform; }
+.ficha2 .ck i { width: 54px; height: 54px; border-radius: 50%; background: var(--moss); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 800 30px var(--sans); font-style: normal; flex: none; }
+.ficha2 .ck small { margin-left: auto; font: 600 24px var(--sans); color: var(--muted); }
+.sug { position: absolute; left: 70px; top: 870px; width: 940px; }
+.sug .nh b { margin-left: auto; padding: 6px 16px; border-radius: 12px; background: var(--green-soft); color: var(--ink); font: 800 20px var(--sans); letter-spacing: .1em; }
+.sug .rw em { width: 220px; font-size: 24px; }
+.sug .blk { position: relative; }
+.sug .blk .nv { position: absolute; left: 20px; top: 50%; margin-top: -18px; height: 36px; display: flex; align-items: center; font: 700 28px var(--sans); color: var(--ink); opacity: 0; }
+.sug .btn { margin-top: 16px; height: 72px; border-radius: 36px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 800 30px var(--sans); will-change: transform, background; }
+.light .campo { background: var(--surface); border-color: var(--border); color: var(--muted); }
+.light .campo b { background: var(--ink); }
+.ctag { position: absolute; right: 70px; top: 236px; padding: 12px 24px; border-radius: 30px; background: var(--surface); border: 1.5px solid var(--border); font: 800 21px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); will-change: opacity; }
+.clg { position: absolute; left: 70px; top: 232px; font-size: 46px; color: var(--ink); will-change: opacity, transform; }
+.cursor { position: absolute; width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 56px solid var(--ink); transform-origin: 50% 0; will-change: transform, left, top; z-index: 5; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+
 </style>
 </head>
 <body>
@@ -806,6 +878,152 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         set(sol, { left: lerp(400, 120, d) + "px", top: lerp(80, 620, d) + "px", background: d < .6 ? "var(--marca-texto)" : "var(--paper)", opacity: 1 - prog(d, .55, .7) + prog(d, .75, .9) * .8, transform: `scale(${d > .7 ? .7 : 1})` });
         bols.forEach((b, k) => set(b, { opacity: prog(t, (s.tbal ?? s.at + .8) - .4 + k * .15, (s.tbal ?? s.at + .8) - .2 + k * .15) }));
         const pb = spring(t, s.tbal ?? s.at + .8, "pop"); set(bal, { opacity: clamp(pb * 2), transform: `translateY(${Math.sin(t * 2) * 8}px) scale(${lerp(.6, 1, pb)})` });
+      };
+    },
+    // ===== "parei de prescrever com IA" (28/10/2026) =====
+    // gancho: o chat de uma IA aberto com o pedido do plano; a aba fecha num corte seco
+    iachat(s, e) {
+      const C = el("div", "chat", `<div class="ch"><i></i>Chat · IA<u>×</u></div><div class="bd"></div><div class="inp"><span></span><b></b></div>`); e.appendChild(C); set(C, { top: (s.y ?? 760) + "px", height: "520px" });
+      const sp = $(".inp span", C), X = $("u", C), msg = s.texto || "Monta o plano da Marina", tc = s.tclose ?? s.end - .5;
+      return (t) => {
+        const pe = spring(t, s.at - .3, "settle"), n = Math.round(clamp((t - s.at) / .9) * msg.length);
+        if (sp.textContent !== msg.slice(0, n)) sp.textContent = msg.slice(0, n);
+        set($(".inp b", C), { opacity: Math.floor(t * 2.4) % 2 ? 0 : 1 });
+        const hx = prog(t, tc - .35, tc - .1); set(X, { background: `color-mix(in srgb, var(--ui-record) ${hx * 100}%, transparent)`, color: hx > .5 ? "var(--paper)" : "" });
+        const cl = prog(t, tc, tc + .16, ease.in);
+        set(C, { opacity: clamp(pe * 2) * (1 - cl), transform: `translateY(${(1 - pe) * 120}px) scale(${lerp(.94, 1, pe) * lerp(1, .7, cl)})` });
+      };
+    },
+    // a escada do que a IA não sabia (no topo) e o chat embaixo: o degrau acende em amarelo (?) quando falta algo
+    // e fica verde (✓) quando a nutri resolve na mão; as mensagens sobem como num chat
+    escada(s, e) {
+      const L = s.degraus || ["Eu", "A paciente", "Meus modelos", "Onde colocar"], H = [80, 130, 180, 230];
+      const E = el("div", "esc"); e.appendChild(E);
+      const st = L.map((l, k) => { const d = el("div", "stp", `<span class="ic"></span>${l}`); set(d, { left: k * 238 + "px", height: H[k] + "px", transformOrigin: "50% 100%" }); E.appendChild(d); return d; });
+      const C = el("div", "chat", `<div class="ch"><i></i>Chat · IA</div><div class="bd"></div><div class="inp">Escreva uma mensagem</div>`); e.appendChild(C); set(C, { top: "640px", height: "720px" });
+      const B = $(".bd", C), bars = (W) => W.map((w) => `<s style="width:${w}px"></s>`).join("");
+      const M = (s.msgs || []).map((m) => { let h = m.t || "";
+        if (m.tipo === "longo") h = `<small>${m.label}</small>` + bars([520, 470, 540, 380, 500]);
+        if (m.tipo === "arquivos") h = m.arquivos.map((f) => `<div class="fl"><i></i>${f}</div>`).join("");
+        if (m.tipo === "plano") h = `<small>${m.label}</small>` + m.linhas.map((r) => `<div class="pr"><em>${r[0]}</em>${r[1]}<i class="rs"></i>${r[2] ? `<b class="tg">${r[2]}</b>` : ""}</div>`).join("");
+        if (m.tipo === "corrido") h = bars([600, 580, 610, 540, 600, 570, 590, 420]);
+        const d = el("div", "msg " + (m.de || "ia"), h); B.appendChild(d); return { ...m, el: d, h: 0, fl: $$(".fl", d), rs: $$(".rs", d), tg: $$(".tg", d) }; });
+      return (t) => {
+        const pe = spring(t, s.at - .1, "settle");
+        set(C, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 100}px) scale(${lerp(.94, 1, pe)})` });
+        st.forEach((d, k) => { const g = (s.steps || [])[k] || {}, ap = spring(t, s.at + .25 + k * .12, "pop");
+          const al = g.al != null && t >= g.al, ok = g.ok != null && t >= g.ok;
+          d.classList.toggle("al", al && !ok); d.classList.toggle("ok", ok);
+          const ic = $(".ic", d), tx = ok ? "✓" : al ? "?" : ""; if (ic.textContent !== tx) ic.textContent = tx;
+          const last = ok ? g.ok : al ? g.al : -9, pp = spring(t, last, "pop");
+          set(ic, { opacity: al || ok ? 1 : 0, transform: `scale(${al || ok ? lerp(.3, 1, pp) : 0})` });
+          const bump = al || ok ? 1 + .07 * Math.sin(clamp(t - last) * 12) * (1 - prog(t, last, last + .6)) : 1;
+          set(d, { opacity: clamp(ap * 2), transform: `translateY(${(1 - clamp(ap)) * 60}px) scale(${bump})` }); });
+        // mensagens empilhadas de baixo para cima: cada nova empurra as antigas para cima, com mola
+        let y = 18; const vis = M.filter((m) => t >= m.at);
+        for (let k = vis.length - 1; k >= 0; k--) { const m = vis[k]; if (!m.h) m.h = m.el.offsetHeight; m.y = y; y += (m.h + 22) * clamp(spring(t, m.at, "settle")); }
+        M.forEach((m) => { if (t < m.at) { set(m.el, { opacity: 0 }); return; } const p = spring(t, m.at, "pop");
+          set(m.el, { bottom: m.y + "px", opacity: clamp(p * 2), transform: `translateY(${(1 - clamp(p)) * 40}px) scale(${lerp(.85, 1, p)})`, transformOrigin: m.de === "eu" ? "100% 100%" : "0 100%" });
+          m.fl.forEach((f, j) => { const q = spring(t, m.at + j * (m.passo ?? .35), "pop"); set(f, { opacity: clamp(q * 2), transform: `translateX(${(1 - clamp(q)) * 80}px)` }); });
+          (m.riscos || []).forEach((a, j) => { if (m.rs[j]) set(m.rs[j], { transform: `scaleX(${prog(t, a, a + .35, ease.out)})` }); if (m.tg[j]) set(m.tg[j], { opacity: prog(t, a + .2, a + .4) }); }); });
+      };
+    },
+    // "e onde entra isso?": o texto corrido da IA é recortado e encaixado à mão, refeição por refeição, no modelo;
+    // a porção é ajustada e vira PDF
+    encaixa(s, e) {
+      const W = [180, 240, 120, 300, 200, 150, 260, 190, 230, 170, 280, 140, 210, 250], PC = [1, 5, 8, 12];
+      const R = el("div", "corr", `<div class="nh"><i></i>Resposta da IA</div><div class="tx">${W.map((w, k) => `<s class="${PC.includes(k) ? "pc" : ""}" style="width:${w}px"></s>`).join("")}</div>`); e.appendChild(R);
+      const ref = s.refeicoes || [["Café da manhã", "120 g"], ["Almoço", "150 g"], ["Lanche", "80 g"], ["Jantar", "130 g"]];
+      const P = nc(e, hd(s.label || "Meu modelo · Marina") + ref.map((r) => `<div class="rw"><em>${r[0]}</em><div class="blk dl"><div class="fil2"></div><span class="gr">${r[1]}</span></div></div>`).join(""), 90, 760, 900, "mdl");
+      const blks = $$(".blk", P), fils = $$(".fil2", P), grs = $$(".gr", P), pcs = $$("s.pc", R);
+      const pec = ref.map(() => { const d = el("div", "pec"); e.appendChild(d); return d; });
+      const Q = el("div", "qbig", "?"); e.appendChild(Q); const pdf = el("div", "pdf", "PDF"); e.appendChild(pdf);
+      const T = s.tpecas || ref.map((_, k) => s.at + 1.5 + k * .7), TG = s.tporcao || ref.map((_, k) => s.at + 4.5 + k * .25), tq = s.tq ?? s.at + .1;
+      const box = (n) => { const r = n.getBoundingClientRect(), f = $("#frame").getBoundingClientRect(), k = f.width / 1080; return { x: (r.left - f.left) / k, y: (r.top - f.top) / k, w: r.width / k, h: r.height / k }; };
+      let geo = null;
+      return (t) => {
+        const pr = spring(t, s.at - .1, "settle"); set(R, { opacity: clamp(pr * 2), transform: `translateY(${(1 - pr) * -60}px)` });
+        popIn(P, t, s.at + .25);
+        const q = spring(t, tq, "pop"), qo = prog(t, T[0] - .45, T[0] - .15); set(Q, { opacity: clamp(q * 2) * (1 - qo), transform: `scale(${lerp(.3, 1, q)}) rotate(${Math.sin(t * 4) * 6}deg)` });
+        if (!geo && t >= T[0] - .2) geo = { src: pcs.map(box), dst: blks.map(box) };
+        pec.forEach((d, k) => { const a = T[k], m = prog(t, a, a + .55, ease.inOut);
+          if (!geo || t < a) { set(d, { opacity: 0 }); set(pcs[k], { opacity: 1 }); set(fils[k], { width: "0px" }); blks[k].classList.add("dl"); return; }
+          const S0 = geo.src[k], D0 = geo.dst[k], w = lerp(S0.w, Math.min(S0.w, D0.w - 160), m);
+          set(d, { left: lerp(S0.x, D0.x + 20, m) + "px", top: lerp(S0.y, D0.y + D0.h / 2 - 17, m) - Math.sin(m * Math.PI) * 90 + "px", width: w + "px", opacity: 1 - prog(t, a + .5, a + .62), transform: `rotate(${Math.sin(m * Math.PI) * -6}deg) scale(${1 + Math.sin(m * Math.PI) * .12})` });
+          set(pcs[k], { opacity: .25 });
+          const in2 = t >= a + .5; blks[k].classList.toggle("dl", !in2); set(fils[k], { width: in2 ? w + "px" : "0px" }); });
+        grs.forEach((g, k) => { const p = spring(t, TG[k], "pop"); set(g, { opacity: clamp(p * 2), transform: `scale(${lerp(.5, 1, p)})` }); });
+        const pp = spring(t, s.tpdf ?? s.end - 1, "pop"); set(pdf, { opacity: clamp(pp * 2), transform: `rotate(${lerp(-25, 8, clamp(pp))}deg) scale(${lerp(.4, 1, pp)})` });
+      };
+    },
+    // a conta: a parte da IA cabe num minuto; o resto, à mão
+    conta(s, e) {
+      const A = el("div", "cbar ia", `<div>IA<small>${s.ia || "um minuto"}</small></div>`), B = el("div", "cbar eu", `<div>Eu<small>${s.eu || "o resto, à mão"}</small></div>`);
+      e.appendChild(A); e.appendChild(B); set(A, { top: "600px" }); set(B, { top: "880px" });
+      return (t) => {
+        const a = spring(t, s.at + .1, "pop"); set(A, { width: lerp(0, 330, clamp(a)) + "px", opacity: a > 0 ? 1 : 0 });
+        const b = prog(t, s.tresto ?? s.at + 1.9, (s.tresto ?? s.at + 1.9) + 1.3, ease.inOut); set(B, { width: lerp(0, 900, b) + "px", opacity: b > 0 ? 1 : 0 });
+      };
+    },
+    // duas anamneses a cada paciente nova: a da paciente e a da IA (o que a IA precisa saber de novo)
+    anamnese(s, e) {
+      const card = (x, tt, F) => nc(e, hd(tt) + F.map((f, k) => `<div class="rw"><em>${f}</em><s style="width:${[88, 70, 80, 62, 76][k % 5]}%"></s></div>`).join(""), x, 470, 450, "anm");
+      const A = card(70, s.a || "Anamnese · Marina", s.camposA || ["Objetivo", "Rotina", "Exames", "Preferências", "Histórico"]);
+      const B = card(560, s.b || "Anamnese · IA", s.camposB || ["Quem eu sou", "Como prescrevo", "A paciente", "Os exames", "Meus modelos"]);
+      const SA = $$(".rw s", A), SB = $$(".rw s", B);
+      return (t) => {
+        popIn(A, t, s.at + .05);
+        const pb = spring(t, s.at + .3, "pop"), h = prog(t, s.tia ?? s.at + 3, (s.tia ?? s.at + 3) + .3);
+        set(B, { opacity: clamp(pb * 2), outline: `${h * 8}px solid var(--marca-texto)`, transform: `scale(${lerp(.6, 1, pb) * (1 + .04 * h)})` });
+        SA.forEach((x, k) => set(x, { transformOrigin: "0 50%", transform: `scaleX(${prog(t, s.at + .5 + k * .32, s.at + .9 + k * .32, ease.out)})` }));
+        SB.forEach((x, k) => set(x, { transformOrigin: "0 50%", transform: `scaleX(${prog(t, s.at + .7 + k * .32, s.at + 1.1 + k * .32, ease.out)})` }));
+      };
+    },
+    // o lugar: o consultório de um lado (ficha, exames, modelos) e a IA solta do lado de fora, que começa do zero
+    lugar(s, e) {
+      const K = el("div", "cons", `<b>${s.label || "Consultório"}</b>`); e.appendChild(K);
+      const it = (s.itens || ["Ficha · Marina", "Exames", "Meus modelos"]).map((n, k) => nc(K, hd(n) + '<div class="bar2" style="width:86%"></div><div class="bar2" style="width:56%"></div>', 40, 70 + k * 260, 520));
+      const old = [80, 62, 74, 50].map((w) => `<div class="ob" style="height:14px;border-radius:7px;background:rgba(255,255,255,.22);margin:18px 0;width:${w}%"></div>`).join("");
+      const W = el("div", "chat mini", `<div class="ch"><i></i>IA</div><div style="position:absolute;left:28px;right:28px;top:96px">${old}</div><div class="zero">Nova conversa</div>`); e.appendChild(W); set(W, { height: "380px" });
+      const Z = $(".zero", W), O = $$(".ob", W), tz = s.tzero ?? s.at + 1.6, td = s.tdock ?? 1e9;
+      return (t) => {
+        const pk = spring(t, s.at, "settle"); set(K, { opacity: clamp(pk * 2), transform: `scale(${lerp(.9, 1, pk)})` });
+        it.forEach((c, k) => popIn(c, t, s.at + .15 + k * .12));
+        const pw = spring(t, s.at + .4, "pop"), z = prog(t, tz, tz + .35), dock = prog(t, td, s.end + .15, ease.inOut);
+        set(W, { left: lerp(710, 260, dock) + "px", top: lerp(660 + Math.sin(t * 1.6) * 14, 760, dock) + "px", opacity: clamp(pw * 2), transform: `scale(${lerp(.6, 1, pw) * lerp(1, 1.15, dock)}) rotate(${(1 - dock) * Math.sin(t * 1.1) * 2.5}deg)` });
+        O.forEach((o, k) => set(o, { opacity: 1 - prog(t, tz + k * .06, tz + .2 + k * .06), transform: `translateX(${-prog(t, tz + k * .06, tz + .25 + k * .06) * 60}px)` }));
+        set(Z, { opacity: z });
+      };
+    },
+    // dentro do consultório (conceito): a IA na ficha da paciente já conhece a nutri, a paciente e os modelos;
+    // a sugestão sai no modelo dela e quem decide é a nutri (edita uma linha e envia)
+    dentro(s, e) {
+      const tg = el("div", "ctag", s.tag || "Conceito · em desenvolvimento"); e.appendChild(tg);
+      const lg = el("div", "clg"); e.appendChild(lg); Cauly.logo(lg, base, "dark");
+      const C = s.checks || [["Conhece o meu jeito", "como eu prescrevo"], ["Conhece a Marina", "consulta e exames"], ["Conhece os meus modelos", "porções e trocas"], ["No lugar certo", "direto no modelo"]];
+      const F = nc(e, hd(s.label || "Ficha · Marina") + C.map((c) => `<div class="ck"><i>✓</i>${c[0]}<small>${c[1]}</small></div>`).join(""), 70, 310, 940, "ficha2");
+      const ck = $$(".ck", F), TC = s.tchecks || C.map((_, k) => s.at + .5 + k * .8);
+      const RF = s.refeicoes || [["Café da manhã", "Iogurte natural com aveia"], ["Almoço", "Arroz, feijão e frango"], ["Lanche", "Fruta e castanhas"], ["Jantar", "Omelete com salada"]];
+      const G = nc(e, `<div class="nh"><i></i>Plano · Marina<b>Sugestão da IA</b></div>` + RF.map((r) => `<div class="rw"><em>${r[0]}</em><div class="blk"><span class="ov2">${r[1]}</span><span class="nv"></span></div></div>`).join("") + `<div class="btn">Revisar e enviar</div>`, 70, 770, 940, "sug");
+      const rows = $$(".blk", G), bdg = $(".nh b", G), btn = $(".btn", G), ed = s.edita || [2, "Banana com pasta de amendoim"];
+      const ov = $$(".ov2", rows[ed[0]])[0], nv = $(".nv", rows[ed[0]]); nv.textContent = ed[1];
+      const cur = el("div", "cursor"); e.appendChild(cur);
+      const tl = s.tlogo ?? s.at + 4.6, tsg = s.tsug ?? tl + .3, tb = s.tbadge ?? tsg + 2, te = s.tedit ?? tb + 1.5, tbt = s.tbtn ?? te + .9;
+      return (t) => {
+        set(tg, { opacity: prog(t, s.at + .2, s.at + .5) });
+        const pl = spring(t, tl, "pop"); set(lg, { opacity: clamp(pl * 2), transform: `scale(${lerp(.6, 1, pl)})` });
+        const pf = spring(t, s.at + .05, "settle"); set(F, { opacity: clamp(pf * 2), transform: `translateY(${(1 - pf) * 80}px) scale(${lerp(.92, 1, pf)})` });
+        ck.forEach((c, k) => { const p = spring(t, TC[k], "pop"); set(c, { opacity: lerp(.18, 1, clamp(p)), transform: `translateX(${(1 - clamp(p)) * 30}px)` }); set($("i", c), { transform: `scale(${lerp(.2, 1, p)})`, opacity: p > 0 ? 1 : 0 }); });
+        popIn(G, t, tsg);
+        rows.forEach((r, k) => set(r, { opacity: prog(t, tsg + .3 + k * .18, tsg + .55 + k * .18) }));
+        const pbg = prog(t, tb, tb + .2) * (1 - prog(t, tb + .6, tb + 1)); set(bdg, { transform: `scale(${1 + pbg * .25})`, background: `color-mix(in srgb, var(--marca-texto) ${pbg * 100}%, var(--green-soft))` });
+        // o cursor da nutri: vai até o lanche, troca o item e envia
+        const c1 = prog(t, te - .7, te - .1, ease.inOut), c2 = prog(t, tbt - .55, tbt - .05, ease.inOut), rr = rows[ed[0]];
+        const y1 = 770 + 108 + ed[0] * 84 + 40, y2 = 770 + 108 + RF.length * 84 + 60;
+        set(cur, { left: lerp(lerp(980, 640, c1), 540, c2) + "px", top: lerp(lerp(1300, y1, c1), y2, c2) + "px", opacity: prog(t, te - .8, te - .6) * (1 - prog(t, s.end - .3, s.end)), transform: `rotate(-24deg) scale(${1 - .15 * (prog(t, te, te + .08) * (1 - prog(t, te + .12, te + .25)) + prog(t, tbt, tbt + .08) * (1 - prog(t, tbt + .12, tbt + .25)))})` });
+        const sw = prog(t, te, te + .3); set(ov, { opacity: 1 - sw }); set(nv, { opacity: sw }); set(rr, { background: sw > 0 && t < te + 1.2 ? "var(--green-soft)" : "" });
+        const bp = t >= tbt; if (btn.textContent !== (bp ? "Enviado" : "Revisar e enviar")) btn.textContent = bp ? "Enviado" : "Revisar e enviar";
+        set(btn, { background: bp ? "var(--moss)" : "var(--ink)", transform: `scale(${1 - .05 * prog(t, tbt, tbt + .08) * (1 - prog(t, tbt + .1, tbt + .3))})` });
       };
     },
   };

@@ -1,0 +1,664 @@
+{
+ "_nota": "Reels 'Parei de prescrever com IA' (28/10/2026): a escada do que uma IA de fora não sabe (eu, a paciente, meus modelos, onde colocar), duas anamneses e a virada 'o problema era a IA ou o lugar onde ela estava?'. Prescrição com IA da Cauly ainda não existe: entra como conceito ('a gente tá construindo', etiqueta Conceito). Voz Carla (ElevenLabs, take A, atempo 1,06). Marina é paciente fictícia. Nenhuma marca de IA nomeada.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 79.0,
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 1.94,
+   "text": "Parei de prescrever com IA."
+  },
+  {
+   "at": 2.32,
+   "end": 4.08,
+   "text": "Não foi por medo de tecnologia."
+  },
+  {
+   "at": 4.42,
+   "end": 5.9,
+   "text": "Foi porque dava mais trabalho."
+  },
+  {
+   "at": 6.25,
+   "end": 9.48,
+   "text": "Eu pedia o plano da Marina, e a IA não me conhecia."
+  },
+  {
+   "at": 9.74,
+   "end": 11.19,
+   "text": "Não sabia como eu prescrevo."
+  },
+  {
+   "at": 11.47,
+   "end": 13.2,
+   "text": "Então eu explicava o meu jeito."
+  },
+  {
+   "at": 13.5,
+   "end": 15.12,
+   "text": "Aí a IA me conhecia."
+  },
+  {
+   "at": 15.4,
+   "end": 17.04,
+   "text": "Mas não conhecia a Marina."
+  },
+  {
+   "at": 17.28,
+   "end": 20.81,
+   "text": "Então eu colava o exame da Marina e o que ela contou na consulta."
+  },
+  {
+   "at": 21.05,
+   "end": 22.96,
+   "text": "Aí a IA conhecia a Marina."
+  },
+  {
+   "at": 23.23,
+   "end": 25.41,
+   "text": "Mas não conhecia os meus modelos."
+  },
+  {
+   "at": 25.64,
+   "end": 29.37,
+   "text": "O plano voltava com porção que eu não uso e troca que eu não faria."
+  },
+  {
+   "at": 29.62,
+   "end": 32.4,
+   "text": "Então eu mandava os meus modelos, um por um."
+  },
+  {
+   "at": 32.67,
+   "end": 34.22,
+   "text": "Aí a IA acertava."
+  },
+  {
+   "at": 34.45,
+   "end": 36.01,
+   "text": "E me devolvia um texto corrido."
+  },
+  {
+   "at": 36.38,
+   "end": 37.51,
+   "text": "E onde entra isso?"
+  },
+  {
+   "at": 37.87,
+   "end": 40.71,
+   "text": "Eu copiava refeição por refeição pro meu modelo,"
+  },
+  {
+   "at": 40.93,
+   "end": 43.29,
+   "text": "arrumava a porção, montava o PDF."
+  },
+  {
+   "at": 43.55,
+   "end": 45.16,
+   "text": "A IA fazia em um minuto."
+  },
+  {
+   "at": 45.41,
+   "end": 46.92,
+   "text": "O resto, eu fazia à mão."
+  },
+  {
+   "at": 47.19,
+   "end": 50.34,
+   "text": "A cada paciente nova, eu fazia duas anamneses."
+  },
+  {
+   "at": 50.56,
+   "end": 52.25,
+   "text": "A da paciente e a da IA."
+  },
+  {
+   "at": 52.54,
+   "end": 54.02,
+   "text": "Até que eu parei e pensei:"
+  },
+  {
+   "at": 54.31,
+   "end": 55.91,
+   "text": "será que o problema era a IA?"
+  },
+  {
+   "at": 56.23,
+   "end": 57.7,
+   "text": "Ou o lugar onde ela estava?"
+  },
+  {
+   "at": 57.98,
+   "end": 60.8,
+   "text": "Uma IA fora do consultório começa do zero."
+  },
+  {
+   "at": 61.05,
+   "end": 65.42,
+   "text": "Dentro dele, ela já me conheceria, conheceria a Marina e os meus modelos."
+  },
+  {
+   "at": 65.66,
+   "end": 67.76,
+   "text": "É isso que a gente tá construindo na Cauly."
+  },
+  {
+   "at": 68.01,
+   "end": 69.02,
+   "text": "A IA sugere."
+  },
+  {
+   "at": 69.27,
+   "end": 71.24,
+   "text": "Quem decide continua sendo você."
+  },
+  {
+   "at": 71.57,
+   "end": 73.02,
+   "text": "E aí, o que você acha?"
+  },
+  {
+   "at": 73.25,
+   "end": 75.98,
+   "text": "O problema é a IA ou o lugar onde ela está?"
+  },
+  {
+   "at": 76.24,
+   "end": 76.9,
+   "text": "Comenta aqui."
+  }
+ ],
+ "keywords": [
+  "ia",
+  "marina",
+  "modelos",
+  "pdf",
+  "mão",
+  "anamneses",
+  "lugar",
+  "zero",
+  "cauly",
+  "sugere",
+  "você",
+  "trabalho"
+ ],
+ "sfx": [
+  {
+   "at": 0.05,
+   "type": "pop"
+  },
+  {
+   "at": 1.62,
+   "type": "click"
+  },
+  {
+   "at": 1.8,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 2.35,
+   "type": "whoosh",
+   "g": 0.6
+  },
+  {
+   "at": 6.3,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 8.0,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 8.6,
+   "type": "tick"
+  },
+  {
+   "at": 11.6,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 12.9,
+   "type": "click"
+  },
+  {
+   "at": 15.5,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 15.9,
+   "type": "tick"
+  },
+  {
+   "at": 17.4,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 17.75,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 18.1,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 19.6,
+   "type": "click"
+  },
+  {
+   "at": 21.1,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 23.6,
+   "type": "tick"
+  },
+  {
+   "at": 25.7,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 27.0,
+   "type": "buzz",
+   "g": 0.6
+  },
+  {
+   "at": 28.3,
+   "type": "buzz",
+   "g": 0.6
+  },
+  {
+   "at": 29.7,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 30.2,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 30.7,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 31.6,
+   "type": "click"
+  },
+  {
+   "at": 32.7,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 34.5,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 35.0,
+   "type": "tick"
+  },
+  {
+   "at": 36.45,
+   "type": "pop"
+  },
+  {
+   "at": 37.9,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 38.6,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 39.3,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 40.0,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 42.4,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 43.6,
+   "type": "pop"
+  },
+  {
+   "at": 45.4,
+   "type": "whoosh",
+   "g": 0.5
+  },
+  {
+   "at": 47.3,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 47.55,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 50.5,
+   "type": "tick"
+  },
+  {
+   "at": 54.3,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 56.25,
+   "type": "whoosh",
+   "g": 0.5
+  },
+  {
+   "at": 58.0,
+   "type": "whoosh",
+   "g": 0.5
+  },
+  {
+   "at": 59.6,
+   "type": "click"
+  },
+  {
+   "at": 60.75,
+   "type": "whoosh",
+   "g": 0.6
+  },
+  {
+   "at": 61.5,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 62.6,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 63.5,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 64.4,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 65.0,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 65.85,
+   "type": "pop"
+  },
+  {
+   "at": 68.05,
+   "type": "tick"
+  },
+  {
+   "at": 69.9,
+   "type": "click"
+  },
+  {
+   "at": 70.8,
+   "type": "click"
+  },
+  {
+   "at": 71.6,
+   "type": "whoosh",
+   "g": 0.4
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "iachat",
+   "y": 760,
+   "tclose": 1.8,
+   "lines": [
+    {
+     "t": "Parei de prescrever\ncom **IA.**",
+     "at": 0.0,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 2.32,
+   "kind": "cena",
+   "scene": "escada",
+   "steps": [
+    {
+     "al": 8.3,
+     "ok": 12.9
+    },
+    {
+     "al": 15.6,
+     "ok": 19.6
+    },
+    {
+     "al": 23.5,
+     "ok": 31.6
+    },
+    {
+     "al": 34.6
+    }
+   ],
+   "msgs": [
+    {
+     "at": 6.3,
+     "de": "eu",
+     "t": "Monta o plano da Marina"
+    },
+    {
+     "at": 8.0,
+     "de": "ia",
+     "t": "Claro. Como você costuma prescrever?"
+    },
+    {
+     "at": 11.6,
+     "de": "eu",
+     "tipo": "longo",
+     "label": "Meu jeito de prescrever"
+    },
+    {
+     "at": 13.6,
+     "de": "ia",
+     "t": "Entendi o seu jeito."
+    },
+    {
+     "at": 15.5,
+     "de": "ia",
+     "t": "E quem é a Marina?"
+    },
+    {
+     "at": 17.4,
+     "de": "eu",
+     "tipo": "arquivos",
+     "arquivos": [
+      "Exame da Marina.pdf",
+      "Anotações da consulta",
+      "Áudio da consulta"
+     ]
+    },
+    {
+     "at": 21.1,
+     "de": "ia",
+     "t": "Entendi o caso da Marina."
+    },
+    {
+     "at": 25.7,
+     "de": "ia",
+     "tipo": "plano",
+     "label": "Plano · Marina",
+     "linhas": [
+      [
+       "Café",
+       "2 fatias de pão",
+       "porção"
+      ],
+      [
+       "Almoço",
+       "Arroz e frango"
+      ],
+      [
+       "Lanche",
+       "Barra de cereal",
+       "troca"
+      ]
+     ],
+     "riscos": [
+      27.0,
+      28.3
+     ]
+    },
+    {
+     "at": 29.7,
+     "de": "eu",
+     "tipo": "arquivos",
+     "passo": 0.5,
+     "arquivos": [
+      "Modelo · emagrecimento",
+      "Modelo · ganho de massa",
+      "Modelo · gestante"
+     ]
+    },
+    {
+     "at": 32.7,
+     "de": "ia",
+     "t": "Agora sim. Segue o plano."
+    },
+    {
+     "at": 34.5,
+     "de": "ia",
+     "tipo": "corrido"
+    }
+   ]
+  },
+  {
+   "at": 36.38,
+   "kind": "cena",
+   "scene": "encaixa",
+   "in": "zoom",
+   "tq": 36.45,
+   "tpecas": [
+    37.9,
+    38.6,
+    39.3,
+    40.0
+   ],
+   "tporcao": [
+    40.95,
+    41.25,
+    41.55,
+    41.85
+   ],
+   "tpdf": 42.4
+  },
+  {
+   "at": 43.55,
+   "kind": "cena",
+   "scene": "conta",
+   "in": "whip",
+   "tresto": 45.4
+  },
+  {
+   "at": 47.19,
+   "kind": "cena",
+   "scene": "anamnese",
+   "in": "whip",
+   "tia": 50.5
+  },
+  {
+   "at": 52.54,
+   "kind": "type",
+   "in": "zoom",
+   "lines": [
+    {
+     "t": "Até que eu parei\ne **pensei.**",
+     "at": 52.6,
+     "y": 760,
+     "out": 54.15
+    },
+    {
+     "t": "Será que o problema\nera a **IA?**",
+     "at": 54.3,
+     "y": 600,
+     "dimAt": 56.15
+    },
+    {
+     "t": "Ou o **lugar**\nonde ela estava?",
+     "at": 56.23,
+     "y": 1000
+    }
+   ],
+   "theme": "dark"
+  },
+  {
+   "at": 57.98,
+   "kind": "cena",
+   "scene": "lugar",
+   "in": "zoom",
+   "tzero": 59.55,
+   "tdock": 60.7
+  },
+  {
+   "at": 61.05,
+   "kind": "cena",
+   "scene": "dentro",
+   "theme": "light",
+   "in": "flash",
+   "tchecks": [
+    61.5,
+    62.6,
+    63.5,
+    64.4
+   ],
+   "tlogo": 65.85,
+   "tsug": 66.1,
+   "tbadge": 68.05,
+   "tedit": 69.9,
+   "tbtn": 70.8
+  },
+  {
+   "at": 71.57,
+   "kind": "end",
+   "theme": "light",
+   "in": "zoom",
+   "t": "E aí, o que\nvocê **acha?**",
+   "t2": "A IA ou o\n**lugar?**",
+   "at2": 73.25,
+   "campo": "Adicione um comentário…",
+   "tlogo": 76.3
+  }
+ ]
+}
