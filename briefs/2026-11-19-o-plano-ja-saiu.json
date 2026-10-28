@@ -1,0 +1,75 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2l-s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "“Nutri, o plano\njá saiu?” Eu ouvia\nisso toda semana."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2l-s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "“Oi, nutri. Só pra saber\nse o plano já saiu.”",
+      "fotoB": "assets/acervo/foto/ia/2l-s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E eu nunca tinha dito\nquando ia sair.",
+      "vozA": "outra"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2l-s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Ela esperava sem saber\naté quando.",
+      "fotoB": "assets/acervo/foto/ia/2l-s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Cada dia sem plano\nparecia esquecimento meu."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2l-s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Hoje eu falo antes de ela sair:\nseu plano chega quinta.",
+      "fotoB": "assets/acervo/foto/ia/2l-s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "“Quinta. Beleza, nutri.”",
+      "vozB": "outra"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2l-s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "E na quinta ele chega. Sem\nela precisar perguntar.",
+      "fotoB": "assets/acervo/foto/ia/2l-s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "“Chegou. Amanhã já\nvou no mercado.”",
+      "vozB": "outra"
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2l-s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "Quantas vezes\npor semana você ouve\n“o plano já saiu?”",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "“Oi, nutri. Só pra saber se o plano já saiu.” Essa mensagem quase nunca é sobre pressa. É sobre não saber até quando esperar.\n\nDizer o dia antes de ela sair da consulta, e mandar nesse dia, resolve a pergunta antes de ela existir. A paciente para de esperar no escuro e você para de responder a mesma mensagem.\n\nQuantas vezes por semana você ouve “o plano já saiu?”? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#planoalimentar",
+      "#consultoriodenutricao",
+      "#atendimentonutricional",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel em que uma nutricionista conta que as pacientes perguntavam toda semana se o plano já tinha saído, porque ela nunca dizia quando ia sair. Hoje ela diz o dia antes de a paciente sair da consulta e manda nesse dia. As falas da nutricionista aparecem em amarelo e as da paciente em branco.",
+    "threads": "“Nutri, o plano já saiu?” Eu ouvia isso toda semana, e nunca tinha dito quando ia sair.\n\nHoje eu falo o dia antes de ela sair da consulta, e mando nesse dia.\n\nQuantas vezes você ouve essa pergunta?",
+    "threads_tag": "Nutricionistas"
+  }
+}
