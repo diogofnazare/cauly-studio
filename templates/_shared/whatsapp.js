@@ -8,8 +8,9 @@
    chat:     contato: { nome, status: "online", foto: "caminho.jpg" }, data: "Hoje", msgs: [...], digitando: [t0, t1], busca: { t0, t1, alvo }
    lista:    conversas: [{ nome, foto, prev, ic: "foto" | "audio" | "doc", hora, n, at }]   (at ausente = já estava lá, na ordem dada)
              toque: [t, índice] destaca a conversa tocada
+   story:    story: { nome, foto, src, tempo: "2 min", texto, ty, tat, t0, dur, n, idx }  (story de rede social, sem logo; barra idx enche em [t0, t0+dur])
    bloqueio: relogio: "10:42" | false, dia: "terça-feira, 28 de outubro", notifs: [{ nome, txt, at, app }]
-   Mensagem: { at, me, h, k: "txt" | "img" | "aud" | "doc" | "stk" | "data", txt, hl, lido }
+   Mensagem: { at, me, h, de, cor (grupo: nome e cor 1–4 de quem mandou), k: "txt" | "img" | "aud" | "doc" | "stk" | "data", txt, hl, lido }
      img: src "caminho.jpg" (foto real ou gerada) ou pic "rotulo" | "pizza" | "prato" (desenhada) + txt (legenda opcional) · stk: pic "nervoso"
      aud: dur "4:02", play [t0, t1], vel "2x", trx { at, txt } (transcrição) · doc: nome, info */
 (() => {
@@ -80,6 +81,8 @@
         <div class="wa-aud-ft"><span class="cur">${m.dur || "0:42"}</span>${meta(m)}</div>${m.trx ? `<div class="wa-trx"><div><small>Transcrição</small>${m.trx.txt}</div></div>` : ""}</div>`; }
     else if (k === "doc") inner = `<div class="wa-b wa-do"><div class="wa-doc"><div class="fi">${svg(30, 38, '<path d="M2 1h18l9 9v26a1 1 0 01-1 1H2a1 1 0 01-1-1V2a1 1 0 011-1z" style="fill:var(--paper);stroke:var(--wa-line)" stroke-width="1.5"/><path d="M20 1v9h9" style="stroke:var(--wa-line)" stroke-width="1.5"/><rect x="0" y="20" width="22" height="11" rx="2" style="fill:var(--wa-pdf)"/><text x="11" y="28.5" text-anchor="middle" font-family="Inter UI" font-weight="800" font-size="7.5" style="fill:var(--paper)">PDF</text>')}</div><div style="min-width:0"><b>${m.nome || "exame.pdf"}</b><small>${m.info || "2 páginas • PDF • 182 kB"}</small></div></div>${meta(m)}</div>`;
     else inner = `<div class="wa-b"><span class="tx">${m.txt}</span>${meta(m)}</div>`;
+    // grupo: nome de quem mandou, colorido, em cima do conteúdo
+    if (m.de && !m.me) inner = inner.replace(/^<div class="wa-b([^"]*)">/, `<div class="wa-b$1"><b class="wa-de" style="color:var(--wa-grp-${m.cor || 1})">${m.de}</b>`);
     const d = el("div", "wa-m" + (m.me ? " me" : ""), inner);
     q(d, ".wa-b, .wa-stk").appendChild(el("div", "wa-hl"));
     return d;
@@ -92,10 +95,10 @@
     P.appendChild(el("div", "wa-btn")); set(P.lastChild, { top: H * .32 + "px", height: H * .05 + "px" });
     const G = el("div", "wa-glass"); set(G, { left: B + "px", top: B + "px", width: W - 2 * B + "px", height: H - 2 * B + "px" }); P.appendChild(G);
     const S = el("div", "wa-scr"); set(S, { transform: `scale(${K})` }); G.appendChild(S);
-    const tela = o.tela || "chat", lock = tela === "bloqueio";
-    const sb = el("div", "wa-sb" + (lock ? " sb2" : ""), `<span>${o.hora === false ? "" : o.hora || "10:42"}</span><span class="ic">${I.sig}${I.wifi}${bat(o.bateria ?? 78)}</span>`); S.appendChild(sb);
+    const tela = o.tela || "chat", lock = tela === "bloqueio", dark = lock || tela === "story";
+    const sb = el("div", "wa-sb" + (dark ? " sb2" : ""), `<span>${o.hora === false ? "" : o.hora || "10:42"}</span><span class="ic">${I.sig}${I.wifi}${bat(o.bateria ?? 78)}</span>`); S.appendChild(sb);
     S.appendChild(el("div", "wa-cam"));
-    const nav = el("div", "wa-nav", "<i></i>"); S.appendChild(nav); if (lock) set(nav, { background: "transparent" }), set(q(nav, "i"), { background: "var(--paper)" });
+    const nav = el("div", "wa-nav", "<i></i>"); S.appendChild(nav); if (dark) set(nav, { background: "transparent" }), set(q(nav, "i"), { background: "var(--paper)" });
     const api = { el: P, k: K, h: H, update: () => {} };
     parent.appendChild(P);
 
@@ -113,7 +116,7 @@
           aud: m.k === "aud" ? { bars: qa(d, ".wv i"), dot: q(d, ".wa-dot"), cur: q(d, ".cur"), pl: q(d, ".wa-pl"), av: q(d, ".av"), sp: q(d, ".sp"), mic: q(d, ".mic"), trx: q(d, ".wa-trx") } : null, hl: m.hl, hlEl: q(d, ".wa-hl") }; });
       const HM = 892 - 94 - 82;
       api.update = (t) => {
-        if (st) { const ty = o.digitando && t >= o.digitando[0] && t < o.digitando[1]; const tx = ty ? "digitando…" : c.status ?? "online"; if (st.textContent !== tx) st.textContent = tx; st.classList.toggle("on", ty); }
+        if (st) { const ty = o.digitando && t >= o.digitando[0] && t < o.digitando[1]; const tx = ty ? "digitando…" : c.status ?? "online"; if (st.textContent !== tx) st.textContent = tx; st.classList.toggle("on", !!ty); }
         // áudio: tocando acelerado, a bolinha corre e a duração vira a posição
         M.forEach((m) => { if (!m.aud) return; const A = m.aud, pl = m.play || [1e9, 1e9], on = t >= pl[0] && t < pl[1], p = prog(t, pl[0], pl[1], ease.linear), heard = t >= pl[0];
           A.bars.forEach((b, j) => b.classList.toggle("on", heard && (j + .5) / A.bars.length <= p));
@@ -152,6 +155,23 @@
           set(r.el, { top: y + "px", opacity: r.at < -1e8 ? 1 : p, transform: `translateY(${(1 - p) * -30}px)`, background: `color-mix(in srgb, var(--wa-green) ${f * 14}%, var(--wa-in))`, zIndex: Math.round(10 + r.at) });
           if (r.n) { const b = spring(t, r.at + .12, "pop"); set(r.n, { transform: `scale(${clamp(b, 0, 1.3)})` }); } });
         if (o.toque) { const r = R[o.toque[1]], k = prog(t, o.toque[0], o.toque[0] + .12) * (1 - prog(t, o.toque[0] + .3, o.toque[0] + .6)); if (k > 0) set(r.el, { background: `color-mix(in srgb, var(--wa-icon) ${k * 16}%, var(--wa-in))` }); }
+      };
+    }
+
+    if (tela === "story") {
+      // story de rede social genérico (sem logo de app): barras de progresso, autor, foto inteira, texto e campo de resposta
+      const st = o.story || {}, n = st.n || 1, idx = st.idx || 0;
+      const V = el("div", "wa-sty", `<div class="ph">${st.src ? img(st.src) : ""}</div><div class="sh"></div>
+        <div class="bars">${Array.from({ length: n }, (_, i) => `<i><b style="width:${i < idx ? 100 : 0}%"></b></i>`).join("")}</div>
+        <div class="au">${avatar(st.foto)}<b>${st.nome || "paciente"}</b><small>${st.tempo || "2 min"}</small><span class="r">${I.dots}${svg(22, 22, '<path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>')}</span></div>
+        ${st.texto ? `<div class="tx" style="top:${st.ty ?? 520}px"><span>${st.texto}</span></div>` : ""}
+        <div class="rp"><div class="fd">Enviar mensagem</div>${svg(26, 26, '<path d="M13 22s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0121 11c0 6-8 11-8 11z" stroke="currentColor" stroke-width="2"/>')}${svg(26, 26, '<path d="M22 4L3 11l7 3 3 7z M10 14l12-10" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>')}</div>`);
+      S.insertBefore(V, sb); const bar = qa(V, ".bars b")[idx], ph = q(V, ".ph"), tx = q(V, ".tx");
+      const t0 = st.t0 ?? 0, d = st.dur ?? 5;
+      api.update = (t) => {
+        set(bar, { width: prog(t, t0, t0 + d, ease.linear) * 100 + "%" });
+        set(ph, { transform: `scale(${lerp(1.08, 1, prog(t, t0, t0 + d, ease.out))})` });
+        if (tx) { const p = spring(t, st.tat ?? t0 + .5, "pop"); set(tx, { opacity: clamp(p * 2), transform: `translateX(-50%) rotate(-3deg) scale(${lerp(.7, 1, clamp(p, 0, 1.15))})` }); }
       };
     }
 

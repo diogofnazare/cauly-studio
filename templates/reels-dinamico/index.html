@@ -290,6 +290,12 @@
 .fch .pac b { font: 400 54px var(--serif); color: var(--ink); } .fch .pac small { display: block; font: 600 26px var(--sans); color: var(--muted); }
 .fch .nt { font: 600 34px/1.3 var(--sans); color: var(--ink-2); padding: 18px 0; border-top: 1.5px solid var(--border); }
 .fch .nt.dim { color: var(--muted); }
+.festa { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+.festa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
+.festa .sh { position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0,0,0,.55)); }
+.festa .fala { position: absolute; left: 90px; right: 90px; padding: 34px 40px 30px; border-radius: 40px; background: var(--paper); color: var(--ink); font: 600 58px/1.14 var(--sans); letter-spacing: -.01em; transform-origin: 20% 100%; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.festa .fala::after { content: ""; position: absolute; left: 90px; bottom: -34px; border: 20px solid transparent; border-top: 22px solid var(--paper); border-left: 28px solid var(--paper); }
+.festa .fala small { display: block; margin-top: 12px; font: 500 30px var(--sans); opacity: .6; }
 .pensa { position: absolute; inset: 0; will-change: opacity; }
 .pensa .jan { position: absolute; left: 230px; top: 380px; width: 620px; height: 760px; border-radius: 24px; border: 14px solid #2a2e27; overflow: hidden; }
 .pensa .jan .ceu { position: absolute; inset: 0; }
@@ -743,14 +749,26 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       const T = el("div", "cap2 big zh", s.titulo || "Coisas que só quem é <span class=\"mark\">nutri</span> entende."); T.style.top = (s.ty ?? 250) + "px"; T.style.zIndex = 4; e.appendChild(T);
       const W2 = [...T.childNodes]; T.innerHTML = ""; W2.forEach((n) => { if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((w) => { if (w.trim()) T.appendChild(el("span", "w2", w)); else if (w) T.appendChild(document.createTextNode(" ")); }); else { const sp = el("span", "w2"); sp.appendChild(n); T.appendChild(sp); } });
       const ws = $$(".w2", T), mk = $(".mark", T);
-      const w = s.w ?? 700, y0 = s.y ?? 640, ph = WA.phone(e, { ...s.wa, tela: "lista", w, x: (1080 - w) / 2, y: y0 });
+      const w = s.w ?? 700, y0 = s.y ?? 640, ph = WA.phone(e, { ...s.wa, tela: s.wa.tela || "lista", w, x: (1080 - w) / 2, y: y0 });
       return (t) => {
         ph.update(t);
         animWords(ws, t, s.at - .3, "slam", .09);
         if (mk) { const g = prog(t, s.tmark ?? 1.2, (s.tmark ?? 1.2) + .35, ease.out); set(mk, { backgroundSize: `${g * 100}% 100%` }); }
-        const pe = spring(t, s.at, "settle"), go = prog(t, s.tgo ?? 1e9, s.end + .1, ease.inOut);
+        const pe = spring(t, s.at, "settle"), go = s.tgo == null ? 0 : prog(t, s.tgo, s.end + .1, ease.inOut);
         set(T, { opacity: 1 - prog(t, s.tgo ?? 1e9, (s.tgo ?? 1e9) + .2), transform: `translateY(${-go * 160}px)` });
         set(ph.el, { transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px)` });
+      };
+    },
+    // foto real em tela cheia (festa, almoço de família) com o balão de fala de quem pergunta; a câmera aproxima devagar
+    festa(s, e) {
+      const F = el("div", "festa", `<img src="${base}${s.src}"><div class="sh"></div><div class="fala">${s.fala || ""}${s.quem ? `<small>${s.quem}</small>` : ""}</div>`); e.appendChild(F);
+      const im = $("img", F), fa = $(".fala", F); set(fa, { top: (s.fy ?? 1180) + "px" });
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), z = prog(t, s.at, s.end + .2, ease.linear);
+        set(F, { opacity: clamp(pe * 3) });
+        set(im, { transform: `scale(${lerp(1.04, 1.16, z)}) translateY(${lerp(0, -30, z)}px)` });
+        const p = spring(t, s.tfala ?? s.at + .6, "pop");
+        set(fa, { opacity: clamp(p * 2), transform: `rotate(-2deg) scale(${lerp(.6, 1, clamp(p, 0, 1.15))})` });
       };
     },
     // só o fundo: a frase de tela (lines) é a cena (ex.: gancho em texto grande)

@@ -111,5 +111,6 @@
   --wa-avatar:   #DFE5E7;  /* avatar sem foto */
   --wa-phone:    #1B1C1E;  /* corpo do celular */
   --wa-phone-edge: #3A3C40;
+  --wa-grp-1:   #1F7AEC; --wa-grp-2: #C4532D; --wa-grp-3: #7F66FF; --wa-grp-4: #027EB5; /* nomes no grupo */
   --wa-lock-1:   #2B3A33; --wa-lock-2: #8FA394; /* papel de parede da tela bloqueada */
 }
