@@ -90,6 +90,8 @@ html, body { margin: 0; }
 .t-duas .leg .em { font-weight: 400; }
 .t-duas .leg .accent { color: inherit; background: none; box-shadow: none; margin: 0; }
 .t-duas .meia.b .leg { bottom: 120px; }
+/* duas vozes: amarelo é sempre a nutri que conduz; "vozA"/"vozB": "outra" (paciente) fica em branco */
+.t-duas .leg.outra { color: var(--on-photo); }
 .t-duas .corte { position: absolute; left: 0; right: 0; top: 673px; height: 4px; background: var(--paper); }
 .t-arte .num { position: absolute; left: var(--m); top: 130px; font: 500 30px var(--sans); color: rgba(255,255,255,.7); }
 
@@ -468,7 +470,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     const claro = isPhoto && D.luz === "clara";
     const root = el("div", `s t-${t} ${claro ? "claro" : ""} ${isPhoto ? "on-photo" : ""} ${papel && !escuro ? fundo : ""} ${escuro ? "escuro" : ""}`);
     if (t === "duas") {
-      for (const k of ["a", "b"]) { const m = el("div", "meia " + k); await photo(m, s["foto" + k.toUpperCase()], s["foco" + k.toUpperCase()]); m.appendChild(el("div", "veu")); m.appendChild(el("div", "leg", rich(s[k] || ""))); root.appendChild(m); }
+      for (const k of ["a", "b"]) { const m = el("div", "meia " + k); await photo(m, s["foto" + k.toUpperCase()], s["foco" + k.toUpperCase()]); m.appendChild(el("div", "veu")); m.appendChild(el("div", "leg" + (s["voz" + k.toUpperCase()] === "outra" ? " outra" : ""), rich(s[k] || ""))); root.appendChild(m); }
       root.appendChild(el("div", "corte"));
     } else if (GRADES[t]) { // várias fotos: cada célula com a própria legenda (amarela nos modelos de pares)
       const g = el("div", "grade"); root.appendChild(g); if (s.unificar) root.classList.add("uni");
