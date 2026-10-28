@@ -127,31 +127,36 @@
      {
       "nome": "Fernanda Lima",
       "prev": "Combinado, até quinta",
-      "hora": "ontem"
+      "hora": "ontem",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-fernanda.jpg"
      },
      {
       "nome": "Mãe",
       "prev": "Já almoçou?",
-      "hora": "ontem"
+      "hora": "ontem",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-mae.jpg"
      },
      {
       "nome": "Paula Ribeiro",
       "prev": "Obrigada, nutri",
-      "hora": "ontem"
+      "hora": "ontem",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
      },
      {
       "nome": "Lúcia Prado",
       "prev": "Obrigada pela consulta de hoje",
       "n": 1,
       "at": 0.35,
-      "hora": "agora"
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-lucia.jpg"
      },
      {
       "nome": "Bruna Costa",
       "prev": "Nutri, comi pizza ontem",
       "n": 7,
       "at": 0.7,
-      "hora": "agora"
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-bruna.jpg"
      },
      {
       "nome": "Renata Souza",
@@ -159,7 +164,8 @@
       "ic": "doc",
       "n": 1,
       "at": 1.05,
-      "hora": "agora"
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-renata.jpg"
      },
      {
       "nome": "Camila Rocha",
@@ -167,7 +173,8 @@
       "ic": "audio",
       "n": 1,
       "at": 1.4,
-      "hora": "agora"
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-camila.jpg"
      },
      {
       "nome": "Mariana Alves",
@@ -175,7 +182,8 @@
       "ic": "foto",
       "n": 2,
       "at": 1.75,
-      "hora": "agora"
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg"
      }
     ],
     "toque": [
@@ -198,7 +206,8 @@
    ],
    "wa": {
     "contato": {
-     "nome": "Mariana Alves"
+     "nome": "Mariana Alves",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg"
     },
     "data": "Hoje",
     "digitando": [
@@ -223,7 +232,8 @@
       "k": "img",
       "pic": "rotulo",
       "at": 3.85,
-      "h": "10:41"
+      "h": "10:41",
+      "src": "../../assets/acervo/foto/ia/so-nutri/rotulo.jpg"
      },
      {
       "txt": "Nutri, esse aqui pode?",
@@ -247,7 +257,8 @@
    ],
    "wa": {
     "contato": {
-     "nome": "Camila Rocha"
+     "nome": "Camila Rocha",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-camila.jpg"
     },
     "data": "Hoje",
     "msgs": [
@@ -303,7 +314,8 @@
    "caps": false,
    "wa": {
     "contato": {
-     "nome": "Bruna Costa"
+     "nome": "Bruna Costa",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-bruna.jpg"
     },
     "busca": {
      "t0": 20.85,
@@ -339,7 +351,8 @@
       "k": "img",
       "pic": "pizza",
       "txt": "Fui num aniversário",
-      "h": "21:40"
+      "h": "21:40",
+      "src": "../../assets/acervo/foto/ia/so-nutri/pizza.jpg"
      },
      {
       "k": "aud",
@@ -363,7 +376,8 @@
       "k": "img",
       "pic": "prato",
       "txt": "Almoço de hoje",
-      "h": "12:31"
+      "h": "12:31",
+      "src": "../../assets/acervo/foto/ia/so-nutri/almoco.jpg"
      },
      {
       "k": "aud",

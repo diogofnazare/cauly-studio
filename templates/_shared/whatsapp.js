@@ -5,12 +5,12 @@
    const ph = WA.phone(parent, { x, y, w, tela: "chat" | "lista" | "bloqueio", ... });  // ph.el, ph.update(t)
 
    Comuns:   hora: "10:42" | false (esconde a hora da barra de status) · bateria: 0–100
-   chat:     contato: { nome, status: "online" }, data: "Hoje", msgs: [...], digitando: [t0, t1], busca: { t0, t1, alvo }
-   lista:    conversas: [{ nome, prev, ic: "foto" | "audio" | "doc", hora, n, at }]   (at ausente = já estava lá, na ordem dada)
+   chat:     contato: { nome, status: "online", foto: "caminho.jpg" }, data: "Hoje", msgs: [...], digitando: [t0, t1], busca: { t0, t1, alvo }
+   lista:    conversas: [{ nome, foto, prev, ic: "foto" | "audio" | "doc", hora, n, at }]   (at ausente = já estava lá, na ordem dada)
              toque: [t, índice] destaca a conversa tocada
    bloqueio: relogio: "10:42" | false, dia: "terça-feira, 28 de outubro", notifs: [{ nome, txt, at, app }]
    Mensagem: { at, me, h, k: "txt" | "img" | "aud" | "doc" | "stk" | "data", txt, hl, lido }
-     img: pic "rotulo" | "pizza" | "prato" + txt (legenda opcional) · stk: pic "nervoso"
+     img: src "caminho.jpg" (foto real ou gerada) ou pic "rotulo" | "pizza" | "prato" (desenhada) + txt (legenda opcional) · stk: pic "nervoso"
      aud: dur "4:02", play [t0, t1], vel "2x", trx { at, txt } (transcrição) · doc: nome, info */
 (() => {
   const { prog, ease, lerp, clamp, set, spring } = Cauly;
@@ -38,7 +38,8 @@
     wifi: svg(18, 14, '<path d="M9 13l2.4-3a3.9 3.9 0 00-4.8 0zM3.2 6.8a9 9 0 0111.6 0l-1.6 2a6.4 6.4 0 00-8.4 0zM.5 3.6a13 13 0 0117 0l-1.6 2a10.4 10.4 0 00-13.8 0z" fill="currentColor"/>'),
   };
   const bat = (p) => svg(26, 13, `<rect x=".75" y=".75" width="22" height="11.5" rx="3" stroke="currentColor" stroke-width="1.5" opacity=".5"/><rect x="2.5" y="2.5" width="${(18.5 * p / 100).toFixed(1)}" height="8" rx="1.5" fill="currentColor"/><rect x="24" y="4.2" width="1.6" height="4.6" rx=".8" fill="currentColor" opacity=".5"/>`);
-  const avatar = () => `<div class="wa-av">${svg(40, 40, '<circle cx="20" cy="15.5" r="7.2" style="fill:var(--paper)"/><path d="M5.5 37c1.6-8 7.4-12 14.5-12s12.9 4 14.5 12z" style="fill:var(--paper)"/>')}</div>`;
+  const img = (src) => `<img src="${src}" style="width:100%;height:100%;object-fit:cover;display:block">`;
+  const avatar = (foto) => foto ? `<div class="wa-av">${img(foto)}</div>` : `<div class="wa-av">${svg(40, 40, '<circle cx="20" cy="15.5" r="7.2" style="fill:var(--paper)"/><path d="M5.5 37c1.6-8 7.4-12 14.5-12s12.9 4 14.5 12z" style="fill:var(--paper)"/>')}</div>`;
   // papel de parede com rabiscos (padrão fixo, sem aleatório)
   const doodles = () => { let b = ""; const S = 'style="stroke:var(--wa-doodle)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
     for (let y = 0; y < 8; y++) for (let x = 0; x < 5; x++) { const cx = 40 + x * 88 + (y % 2) * 44, cy = 40 + y * 104, k = (x * 3 + y * 5) % 6;
@@ -72,9 +73,9 @@
     if (k === "data") return el("div", "wa-m ce", `<div class="wa-chip">${m.txt}</div>`);
     if (k === "stk") return el("div", "wa-m" + (m.me ? " me" : ""), `<div class="wa-stk">${(STK[m.pic] || STK.nervoso)()}${meta(m)}</div>`);
     let inner;
-    if (k === "img") inner = `<div class="wa-b wa-im"><div class="ph">${(PIC[m.pic] || PIC.prato)()}${m.txt ? "" : `<div class="wa-ov">${m.h || ""}</div>`}</div>${m.txt ? `<div class="cap"><span class="tx">${m.txt}</span>${meta(m)}</div>` : ""}</div>`;
+    if (k === "img") inner = `<div class="wa-b wa-im"><div class="ph">${m.src ? img(m.src) : (PIC[m.pic] || PIC.prato)()}${m.txt ? "" : `<div class="wa-ov">${m.h || ""}</div>`}</div>${m.txt ? `<div class="cap"><span class="tx">${m.txt}</span>${meta(m)}</div>` : ""}</div>`;
     else if (k === "aud") { const N = 34;
-      inner = `<div class="wa-b wa-au"><div class="wa-aud"><div class="av">${avatar()}<span class="mic" style="color:var(--wa-unheard)">${I.micS}</span></div><div class="sp" style="display:none"><span>${m.vel || "2x"}</span></div>
+      inner = `<div class="wa-b wa-au"><div class="wa-aud"><div class="av">${avatar(m.foto)}<span class="mic" style="color:var(--wa-unheard)">${I.micS}</span></div><div class="sp" style="display:none"><span>${m.vel || "2x"}</span></div>
         <div class="wa-pl" style="color:var(--wa-icon)">${I.play}</div><div class="wv">${Array.from({ length: N }, (_, j) => `<i style="height:${(5 + Math.round(Math.abs(Math.sin(j * 1.37 + 0.4) * Math.cos(j * .53)) * 24))}px"></i>`).join("")}<span class="wa-dot" style="left:0"></span></div></div>
         <div class="wa-aud-ft"><span class="cur">${m.dur || "0:42"}</span>${meta(m)}</div>${m.trx ? `<div class="wa-trx"><div><small>Transcrição</small>${m.trx.txt}</div></div>` : ""}</div>`; }
     else if (k === "doc") inner = `<div class="wa-b wa-do"><div class="wa-doc"><div class="fi">${svg(30, 38, '<path d="M2 1h18l9 9v26a1 1 0 01-1 1H2a1 1 0 01-1-1V2a1 1 0 011-1z" style="fill:var(--paper);stroke:var(--wa-line)" stroke-width="1.5"/><path d="M20 1v9h9" style="stroke:var(--wa-line)" stroke-width="1.5"/><rect x="0" y="20" width="22" height="11" rx="2" style="fill:var(--wa-pdf)"/><text x="11" y="28.5" text-anchor="middle" font-family="Inter UI" font-weight="800" font-size="7.5" style="fill:var(--paper)">PDF</text>')}</div><div style="min-width:0"><b>${m.nome || "exame.pdf"}</b><small>${m.info || "2 páginas • PDF • 182 kB"}</small></div></div>${meta(m)}</div>`;
@@ -101,11 +102,11 @@
     if (tela === "chat") {
       const c = o.contato || {};
       S.appendChild(el("div", "wa-wall", doodles()));
-      const hd = el("div", "wa-hd", `<span class="bk">${I.back}</span>${avatar()}<div class="nm"><b>${c.nome || "Paciente"}</b><small>${c.status ?? "online"}</small></div><div class="ac">${I.video}${I.call}${I.dots}</div>`); S.appendChild(hd);
+      const hd = el("div", "wa-hd", `<span class="bk">${I.back}</span>${avatar(c.foto)}<div class="nm"><b>${c.nome || "Paciente"}</b><small>${c.status ?? "online"}</small></div><div class="ac">${I.video}${I.call}${I.dots}</div>`); S.appendChild(hd);
       const st = q(hd, "small");
       const box = el("div", "wa-msgs"); S.appendChild(box);
       S.appendChild(el("div", "wa-in", `<div class="fld" style="color:var(--wa-icon)">${I.emoji}<span style="color:var(--wa-meta)">Mensagem</span><span class="r">${I.clip}${I.cam}</span></div><div class="mic" style="color:var(--paper)">${I.mic}</div>`));
-      const list = [...(o.data ? [{ k: "data", txt: o.data, at: -1e9 }] : []), ...(o.msgs || [])];
+      const list = [...(o.data ? [{ k: "data", txt: o.data, at: -1e9 }] : []), ...(o.msgs || []).map((m) => (m.k === "aud" && !m.me && !m.foto ? { ...m, foto: c.foto } : m))];
       const M = list.map((m, i) => { const d = bubble(m); box.appendChild(d); const pr = list[i - 1], first = !pr || pr.k === "data" || !!pr.me !== !!m.me || m.k === "data";
         if (first && m.k !== "data" && m.k !== "stk") d.classList.add("tail");
         return { ...m, el: d, gap: i === 0 ? 0 : first ? 10 : 3, at: m.at ?? -1e9,
@@ -142,7 +143,7 @@
         <div class="wa-tabs"><div class="on"><span>${I.chat}</span>Conversas</div><div><span>${svg(20, 20, '<circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 2"/>')}</span>Atualizações</div><div><span>${svg(20, 20, '<circle cx="7" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M2 17c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M10 13.2c.9-.5 2-.7 4-.7 2.4 0 4.4 1.5 5 4.5" stroke="currentColor" stroke-width="1.8"/>')}</span>Comunidades</div><div><span>${I.call}</span>Ligações</div></div>`);
       S.appendChild(home); const rows = q(home, ".wa-rows");
       const R = (o.conversas || []).map((r) => { const ic = r.ic === "foto" ? I.photo : r.ic === "audio" ? `<span style="color:var(--wa-green)">${I.micS}</span>` : r.ic === "doc" ? I.docS : "";
-        const d = el("div", "wa-row" + (r.n ? " un" : ""), `${avatar()}<div class="c"><div class="l1"><b>${r.nome}</b><small>${r.hora || "agora"}</small></div><div class="l2">${ic ? `<span style="flex:none;display:flex">${ic}</span>` : ""}<span>${r.prev}</span>${r.n ? `<b class="n">${r.n}</b>` : ""}</div></div>`);
+        const d = el("div", "wa-row" + (r.n ? " un" : ""), `${avatar(r.foto)}<div class="c"><div class="l1"><b>${r.nome}</b><small>${r.hora || "agora"}</small></div><div class="l2">${ic ? `<span style="flex:none;display:flex">${ic}</span>` : ""}<span>${r.prev}</span>${r.n ? `<b class="n">${r.n}</b>` : ""}</div></div>`);
         rows.appendChild(d); return { ...r, el: d, at: r.at ?? -1e9, n: q(d, ".n") }; });
       const old = R.filter((r) => r.at < -1e8); api.rows = R;
       api.update = (t) => {
@@ -167,5 +168,7 @@
     }
     return api;
   }
-  window.WA = { phone, icons: I };
+  // espera as fotos (perfil e mensagens) carregarem antes do primeiro quadro
+  const ready = () => Promise.all([...document.querySelectorAll(".wa-scr img")].map((i) => i.decode().catch(() => {})));
+  window.WA = { phone, icons: I, ready };
 })();

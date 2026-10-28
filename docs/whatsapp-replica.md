@@ -30,7 +30,7 @@ No `reels-dinamico` já existem duas cenas prontas:
   - `w` e `y`: tamanho e posição.
   - `cont: true`: continua do segmento anterior, sem entrada.
   - `zoom: [t0, t1, escala, foco_y]`: aproxima a câmera de um ponto da tela.
-- `zaphook`: o gancho. Uma frase com uma palavra grifada (`<span class="mark">`) fica em cima e a lista de conversas embaixo. As conversas chegam uma a uma, e o toque numa delas leva o celular para a posição da conversa (`tgo`).
+- `zaphook`: o gancho. Uma frase com uma palavra grifada em verde musgo (`<span class="mark">`) fica em cima e a lista de conversas embaixo. As conversas chegam uma a uma, e o toque numa delas leva o celular para a posição da conversa (`tgo`).
 
 Use `"caps": false` nos segmentos de celular. Quem conta a história é a própria conversa, uma camada de texto por vez.
 

@@ -255,7 +255,7 @@
 /* ===== "só quem é nutri entende" (27/10/2026) ===== */
 #ccount { position: absolute; top: 200px; right: 70px; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 12px 24px; border-radius: 44px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.2); font: 800 46px/1 var(--sans); color: var(--paper); font-variant-numeric: tabular-nums; opacity: 0; transform-origin: 100% 50%; will-change: transform, opacity; }
 #ccount .dots { display: flex; gap: 8px; }
-.zh .mark { background: linear-gradient(var(--marca-texto), var(--marca-texto)) no-repeat; background-size: 0% 100%; padding: 0 .1em; border-radius: 6px; }
+.zh .mark { background: linear-gradient(var(--moss), var(--moss)) no-repeat; background-size: 0% 100%; padding: 0 .1em; border-radius: 6px; }
 #ccount.left { top: 1180px; right: auto; left: 40px; flex-direction: column; gap: 14px; padding: 18px 16px; font-size: 40px; transform-origin: 0 50%; } #ccount.left .dots { flex-direction: column; } #ccount .dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.22); }
 #ccount .dots i.on { background: var(--green-soft); }
 .bb2 .rot { width: 300px; border-radius: 14px; background: var(--paper); border: 3px solid var(--ink); padding: 14px 16px; font: 800 19px var(--sans); color: var(--ink); }
@@ -747,7 +747,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       return (t) => {
         ph.update(t);
         animWords(ws, t, s.at - .3, "slam", .09);
-        if (mk) { const g = prog(t, s.tmark ?? 1.2, (s.tmark ?? 1.2) + .35, ease.out); set(mk, { backgroundSize: `${g * 100}% 100%`, color: g > .45 ? "var(--ink)" : "var(--paper)" }); }
+        if (mk) { const g = prog(t, s.tmark ?? 1.2, (s.tmark ?? 1.2) + .35, ease.out); set(mk, { backgroundSize: `${g * 100}% 100%` }); }
         const pe = spring(t, s.at, "settle"), go = prog(t, s.tgo ?? 1e9, s.end + .1, ease.inOut);
         set(T, { opacity: 1 - prog(t, s.tgo ?? 1e9, (s.tgo ?? 1e9) + .2), transform: `translateY(${-go * 160}px)` });
         set(ph.el, { transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px)` });
@@ -1150,6 +1150,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     Cauly.grain(g, Math.floor(t * 12), .05);
     await Promise.all(pending);
   }
+  if (window.WA) await WA.ready();
   await Cauly.stage({ width: 1080, height: 1920, duration: DUR, fps: D.fps, seek });
 })();
 </script>
