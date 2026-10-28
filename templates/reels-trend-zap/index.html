@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Reels trend com celular</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/whatsapp.css">
+<style>
+  #frame { position: relative; width: var(--w); height: var(--h); overflow: hidden; background: var(--night); }
+  .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  .bg { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(38px) brightness(.8); }
+  .photo { position: absolute; left: 0; top: 0; transform-origin: 0 0;
+           -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%); mask-image: linear-gradient(180deg, transparent 0, #000 9%); }
+  /* tela do celular da foto: a tela do componente WhatsApp entra por homografia nos 4 cantos */
+  .screen { position: absolute; left: 0; top: 0; width: 412px; height: 892px; transform-origin: 0 0; overflow: hidden; border-radius: 54px; }
+  .screen .wa-scr { transform: none !important; }
+  .screen .wa-cam { display: none; }
+  .screen .wa-sb.sb2 { background: transparent; color: var(--paper); }
+  .island { position: absolute; left: 50%; top: 13px; width: 124px; height: 36px; margin-left: -62px; border-radius: 18px; background: var(--ink); z-index: 9; }
+  .scrim { position: absolute; left: 0; right: 0; top: 0; height: 720px;
+           background: linear-gradient(180deg, var(--scrim) 0%, var(--scrim) 40%, rgba(14,14,14,0) 100%); }
+  .line { position: absolute; left: 96px; right: 96px; text-align: center; font-family: var(--serif);
+          color: var(--on-photo); font-size: 86px; line-height: 1.06; letter-spacing: -0.01em; top: 300px; }
+  .line .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+  .line .w > span { display: inline-block; }
+  .line .accent { color: var(--green-soft); }
+  .line.cta { font-family: var(--sans); font-weight: 600; font-size: 56px; line-height: 1.18; }
+  .logo-s { position: absolute; left: 0; right: 0; top: 520px; display: flex; justify-content: center; font-size: 46px; color: var(--on-photo); }
+  .grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script src="../../engine/runtime.js"></script>
+<script src="../_shared/whatsapp.js"></script>
+<script>
+/* REELS TREND COM CELULAR — formato curto de trend (9 a 11 s): foto real de um celular na mão, com a tela bloqueada
+   do WhatsApp fiel (templates/_shared/whatsapp.js) aplicada por homografia nos 4 cantos da tela da foto.
+   Texto na tela, sem voz e sem música de fundo (o áudio em alta entra no Instagram). A câmera vai até as notificações
+   quando elas chegam e volta para o CTA. Primeira peça: "Nunca ganhei na loteria" (28/10/2026).
+   python engine/render.py sheet templates/reels-trend-zap --data briefs/x.json --out out/x-sheet.png */
+const DEFAULTS = {
+  size: [1080, 1920], fps: 30, duration: 10.3,
+  photo: { src: "assets/acervo/foto/pexels/celular-mao-tela-34109328-jpg.jpg", w: 3000, s: 0.844, x: -1006, y: 231,
+           // cantos da tela na foto (px da foto): sup. esq., sup. dir., inf. dir., inf. esq.
+           tela: [[1637.3, 521.7], [2111.1, 563.2], [1899.9, 1665.2], [1394.3, 1509.4]] },
+  wa: { tela: "bloqueio", relogio: false, hora: false, notifs: [] },
+  lines: [],
+  // câmera: [t, foco_x_tela, foco_y_tela, zoom] em coordenadas da tela do celular (412 × 892) ou null = enquadramento aberto
+  cam: [],
+};
+
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const [W, H] = D.size;
+  const { prog, ease, set, lerp } = Cauly;
+  const frame = Cauly.$("#frame");
+  const T = {};
+
+  const cam = document.createElement("div"); cam.className = "cam"; frame.appendChild(cam);
+  const wait = (img) => { Cauly.__pending++; img.onload = img.onerror = () => Cauly.__pending--; };
+  const bg = document.createElement("img"); bg.className = "bg"; wait(bg); bg.src = "../../" + D.photo.src; cam.appendChild(bg);
+  const P = D.photo, ph = document.createElement("img"); ph.className = "photo"; wait(ph); ph.src = "../../" + P.src;
+  set(ph, { width: P.w + "px", transform: `translate(${P.x}px, ${P.y}px) scale(${P.s})` }); cam.appendChild(ph);
+
+  // cantos da tela no quadro
+  const toF = ([x, y]) => [x * P.s + P.x, y * P.s + P.y];
+  // a tela do componente cobre a tela branca da foto com uma folga pequena (P.folga) para não sobrar borda clara
+  const Q0 = P.tela.map(toF), cx = Q0.reduce((a, q) => a + q[0], 0) / 4, cy0 = Q0.reduce((a, q) => a + q[1], 0) / 4;
+  const Q = Q0.map(([x, y]) => [cx + (x - cx) * (1 + (P.folga ?? 0.012)), cy0 + (y - cy0) * (1 + (P.folga ?? 0.012))]);
+  // homografia do retângulo 412×892 para o quadrilátero Q (resolve o sistema 8×8)
+  function homog(w, h, q) {
+    const src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+    for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = q[i];
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
+    for (let c = 0; c < 8; c++) { let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+      for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; } }
+    const h8 = b.map((v, i) => v / A[i][i]); return h8;
+  }
+  const Hm = homog(412, 892, Q);
+  const apply = (x, y) => { const d = Hm[6] * x + Hm[7] * y + 1; return [(Hm[0] * x + Hm[1] * y + Hm[2]) / d, (Hm[3] * x + Hm[4] * y + Hm[5]) / d]; };
+
+  const screen = document.createElement("div"); screen.className = "screen";
+  set(screen, { transform: `matrix3d(${Hm[0]},${Hm[3]},0,${Hm[6]},${Hm[1]},${Hm[4]},0,${Hm[7]},0,0,1,0,${Hm[2]},${Hm[5]},0,1)` });
+  cam.appendChild(screen);
+  const hold = document.createElement("div"); hold.style.display = "none"; document.body.appendChild(hold);
+  const wa = WA.phone(hold, { w: 412, ...D.wa });
+  const scr = wa.el.querySelector(".wa-scr"); screen.appendChild(scr);
+  const isl = document.createElement("div"); isl.className = "island"; scr.appendChild(isl);
+
+  const scrim = document.createElement("div"); scrim.className = "scrim"; frame.appendChild(scrim);
+  const lines = D.lines.map((l, i) => {
+    const el = document.createElement("div"); el.className = "line" + (l.cta ? " cta" : "");
+    el.textContent = l.text; frame.appendChild(el); T["texto" + (i + 1)] = l.at;
+    return { el, spans: Cauly.words(el), ...l };
+  });
+  (D.wa.notifs || []).forEach((n, i) => (T["notif" + (i + 1)] = n.at));
+  const logoEl = document.createElement("div"); logoEl.className = "logo-s"; frame.appendChild(logoEl);
+  Cauly.logo(logoEl, "../../", "light");
+  const g = document.createElement("canvas"); g.className = "grain"; frame.appendChild(g);
+
+  // estado da câmera num instante: interpola entre chaves {t, f:[x,y] na tela | null, z, dur}
+  const OPEN = { fx: 540, fy: 960, z: 1, cy: 960 };
+  const camAt = (k) => { if (!k.f) return { ...OPEN, z: k.z ?? 1 }; const [fx, fy] = apply(k.f[0], k.f[1]); return { fx, fy, z: k.z, cy: k.cy ?? 980 }; };
+  const keys = D.cam.map((k) => ({ ...k, s: camAt(k) }));
+
+  function seek(t) {
+    let logoOn = 0, scrimOn = 0;
+    lines.forEach((l) => {
+      const on = t >= l.at - 0.01 && t < l.out + 0.5;
+      l.el.style.visibility = on ? "visible" : "hidden";
+      if (!on) return;
+      scrimOn = 1;
+      Cauly.revealWords(l.spans, t, l.at, { stagger: 0.07, dur: 0.6, out: l.out });
+      if (l.logo) logoOn = Math.min(prog(t, l.at + 0.3, l.at + 0.9), 1 - prog(t, l.out, l.out + 0.35, ease.in));
+    });
+    set(logoEl, { opacity: logoOn, transform: `translateY(${(1 - logoOn) * 16}px)` });
+    wa.update(t);
+    // loop: as notificações somem no fim para o último quadro ser igual ao primeiro (tela vazia)
+    if (D.limpa != null) { const k = 1 - prog(t, D.limpa, D.limpa + 0.4, ease.in); scr.querySelectorAll(".wa-nt").forEach((n) => { if (k < 1) n.style.opacity = Math.min(+n.style.opacity || 1, k); }); }
+
+    // câmera
+    let c = keys.length ? keys[0].s : OPEN;
+    for (let i = 1; i < keys.length; i++) { const k = keys[i]; const p = prog(t, k.t, k.t + (k.dur ?? 0.6), ease.inOut);
+      if (p > 0) c = { fx: lerp(c.fx, k.s.fx, p), fy: lerp(c.fy, k.s.fy, p), z: lerp(c.z, k.s.z, p), cy: lerp(c.cy, k.s.cy, p) }; }
+    // a mão treme de leve quando a notificação chega
+    let kick = 0; (D.wa.notifs || []).forEach((n) => { if (t > n.at) kick += Math.exp(-(t - n.at) * 8) * Math.sin((t - n.at) * 34) * 6; });
+    set(cam, { transform: `translate(${540 - c.fx * c.z + kick}px, ${c.cy - c.fy * c.z}px) scale(${c.z})` });
+    set(scrim, { opacity: scrimOn });
+    Cauly.grain(g, t, 0.035);
+  }
+  await Cauly.stage({ width: W, height: H, duration: D.duration, fps: D.fps, timeline: T, seek, posterAt: 0.8 });
+})();
+</script>
+</body>
+</html>
