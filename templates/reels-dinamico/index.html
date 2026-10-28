@@ -5,6 +5,7 @@
 <title>Cauly · Reels dinâmico (narrado com motion)</title>
 <link rel="stylesheet" href="../../brand/tokens.css">
 <link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/whatsapp.css">
 <style>
 /* REELS DINÂMICO — 1080×1920, voz do fundador + vídeo em movimento + tipografia cinética + telas da plataforma.
    Regras de edição (docs/reels-modelos.md): algo muda a cada 2–4 s, transição motivada em todo corte,
@@ -251,11 +252,63 @@
 .ice .it { position: absolute; left: 540px; font: 700 38px var(--sans); color: var(--paper); white-space: nowrap; will-change: transform, opacity; }
 #caps .bub2 { display: inline-block; background: var(--paper); color: var(--ink); text-shadow: none; padding: 16px 32px 18px; border-radius: 44px 44px 44px 12px; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
 #caps .bub2 span.k.on { color: var(--moss); }
+/* ===== "só quem é nutri entende" (27/10/2026) ===== */
+#ccount { position: absolute; top: 200px; right: 70px; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 12px 24px; border-radius: 44px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.2); font: 800 46px/1 var(--sans); color: var(--paper); font-variant-numeric: tabular-nums; opacity: 0; transform-origin: 100% 50%; will-change: transform, opacity; }
+#ccount .dots { display: flex; gap: 8px; }
+.zh .mark { background: linear-gradient(var(--marca-texto), var(--marca-texto)) no-repeat; background-size: 0% 100%; padding: 0 .1em; border-radius: 6px; }
+#ccount.left { top: 1180px; right: auto; left: 40px; flex-direction: column; gap: 14px; padding: 18px 16px; font-size: 40px; transform-origin: 0 50%; } #ccount.left .dots { flex-direction: column; } #ccount .dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.22); }
+#ccount .dots i.on { background: var(--green-soft); }
+.bb2 .rot { width: 300px; border-radius: 14px; background: var(--paper); border: 3px solid var(--ink); padding: 14px 16px; font: 800 19px var(--sans); color: var(--ink); }
+.bb2 .rot b { display: block; font: 900 20px var(--sans); letter-spacing: .04em; border-bottom: 6px solid var(--ink); padding-bottom: 6px; margin-bottom: 4px; }
+.bb2 .rot div { display: flex; justify-content: space-between; border-bottom: 1.5px solid var(--ink); padding: 5px 0; font-weight: 600; }
+.bb2.pic { padding: 12px; }
+.bb2 .foto { width: 300px; height: 220px; border-radius: 16px; background: radial-gradient(circle at 40% 45%, var(--green-soft) 0 22%, transparent 23%), radial-gradient(circle at 64% 40%, var(--marca-texto) 0 14%, transparent 15%), radial-gradient(circle at 52% 66%, var(--muted) 0 18%, transparent 19%), radial-gradient(circle at 50% 52%, var(--paper) 0 44%, var(--surface) 45% 52%, #3a3f36 53%); }
+.bb2 .fig { width: 150px; height: 150px; border-radius: 50%; background: var(--marca-texto); position: relative; }
+.bb2 .fig::before, .bb2 .fig::after { content: ""; position: absolute; top: 52px; width: 18px; height: 26px; border-radius: 50%; background: var(--ink); } .bb2 .fig::before { left: 44px; } .bb2 .fig::after { right: 44px; }
+.aud { position: absolute; left: 90px; right: 90px; top: 700px; padding: 40px 44px; border-radius: 44px; background: var(--paper); box-shadow: 0 40px 100px rgba(0,0,0,.55); will-change: transform, opacity; }
+.aud .row { display: flex; align-items: center; gap: 28px; }
+.aud .pb { width: 96px; height: 96px; border-radius: 50%; background: var(--moss); flex: none; position: relative; }
+.aud .pb::after { content: ""; position: absolute; left: 38px; top: 28px; border-left: 34px solid var(--paper); border-top: 20px solid transparent; border-bottom: 20px solid transparent; }
+.aud .wv { flex: 1; display: flex; align-items: center; gap: 5px; height: 110px; }
+.aud .wv i { flex: 1; border-radius: 4px; background: var(--border); }
+.aud .wv i.on { background: var(--moss); }
+.aud .tm { margin-top: 18px; display: flex; justify-content: space-between; font: 800 40px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.aud .tm small { font: 700 26px var(--sans); color: var(--muted); align-self: center; }
+.aud .tr { margin-top: 26px; padding: 22px 26px; border-radius: 22px; background: var(--surface); font: 600 34px/1.3 var(--sans); color: var(--ink-2); opacity: 0; }
+.exm { position: absolute; left: 110px; width: 860px; top: 600px; }
+.exm .rw { height: 100px; }
+.exm .rw em { width: 330px; font-size: 28px; color: var(--ink-2); }
+.exm .vo { font: 700 34px var(--sans); color: var(--muted); text-decoration: line-through; text-decoration-thickness: 3px; width: 120px; text-align: right; }
+.exm .ar { width: 50px; text-align: center; font: 800 34px var(--sans); color: var(--muted); }
+.exm .vn { font: 800 44px var(--serif); color: var(--ink); width: 130px; text-align: right; font-variant-numeric: tabular-nums; }
+.exm .un { font: 600 22px var(--sans); color: var(--muted); margin-left: 6px; }
+.exm .tag { font: 700 20px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 18px; }
+.cft { position: absolute; width: 22px; height: 34px; border-radius: 5px; will-change: transform, opacity; }
+.fch { position: absolute; left: 130px; width: 820px; top: 560px; }
+.fch .pac { display: flex; align-items: center; gap: 24px; margin-bottom: 18px; }
+.fch .pac i { width: 96px; height: 96px; border-radius: 50%; background: var(--green-soft); }
+.fch .pac b { font: 400 54px var(--serif); color: var(--ink); } .fch .pac small { display: block; font: 600 26px var(--sans); color: var(--muted); }
+.fch .nt { font: 600 34px/1.3 var(--sans); color: var(--ink-2); padding: 18px 0; border-top: 1.5px solid var(--border); }
+.fch .nt.dim { color: var(--muted); }
+.pensa { position: absolute; inset: 0; will-change: opacity; }
+.pensa .jan { position: absolute; left: 230px; top: 380px; width: 620px; height: 760px; border-radius: 24px; border: 14px solid #2a2e27; overflow: hidden; }
+.pensa .jan .ceu { position: absolute; inset: 0; }
+.pensa .jan .x { position: absolute; background: #2a2e27; } .pensa .jan .xv { left: 296px; top: 0; bottom: 0; width: 14px; } .pensa .jan .xh { top: 360px; left: 0; right: 0; height: 14px; }
+.pensa .sol { position: absolute; width: 130px; height: 130px; border-radius: 50%; }
+.pensa .cad { position: absolute; left: 400px; top: 1060px; width: 280px; height: 300px; }
+.pensa .cad .enc { position: absolute; left: 30px; top: 0; width: 220px; height: 190px; border-radius: 26px 26px 10px 10px; background: #3b4136; }
+.pensa .cad .ass { position: absolute; left: 0; top: 170px; width: 280px; height: 60px; border-radius: 16px; background: #4a5144; }
+.pensa .cad .pe { position: absolute; top: 230px; width: 16px; height: 80px; background: #2a2e27; } .pensa .cad .p1 { left: 30px; } .pensa .cad .p2 { right: 30px; }
+.pensa .bal { position: absolute; left: 470px; top: 640px; padding: 22px 30px; border-radius: 30px; background: var(--paper); font: 700 32px var(--sans); color: var(--ink); box-shadow: 0 30px 70px rgba(0,0,0,.45); will-change: transform, opacity; white-space: nowrap; }
+.pensa .bal small { display: block; font: 600 24px var(--sans); color: var(--muted); margin-top: 4px; }
+.pensa .bol { position: absolute; border-radius: 50%; background: var(--paper); will-change: opacity; }
+
 </style>
 </head>
 <body>
-<div id="frame"><div id="stage"></div><div id="vig"></div><div id="cclock"><i></i><small>DOM</small><b></b></div><div id="caps"></div><div id="flash"></div><canvas class="grain screen"></canvas></div>
+<div id="frame"><div id="stage"></div><div id="vig"></div><div id="cclock"><i></i><small>DOM</small><b></b></div><div id="ccount"><b></b><span class="dots"></span></div><div id="caps"></div><div id="flash"></div><canvas class="grain screen"></canvas></div>
 <script src="../../engine/runtime.js"></script>
+<script src="../_shared/whatsapp.js"></script>
 <script>
 const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: [], segments: [] };
 (async () => {
@@ -621,16 +674,17 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     },
     // uma conversa no WhatsApp: mensagens (texto, arquivo, áudio, resposta "me") chegam de cima para baixo; "hl" destaca uma
     conversa(s, e) {
-      const P = el("div", "phone", `<div class="scr"></div><div class="ph"><i></i>${s.nome || "Paciente"}</div>`); e.appendChild(P); set(P, { top: "300px" });
+      const P = el("div", "phone", `<div class="scr"></div><div class="ph"><i></i>${s.nome || "Paciente"}</div>`); e.appendChild(P); set(P, { top: (s.ptop ?? 300) + "px" });
       let y = 190;
       const M = (s.msgs || []).map((m, i) => {
-        const html = m.kind === "file" ? `<span class="fi"></span>${m.txt}` : m.kind === "audio" ? `<span class="pl"></span><span class="wv">${Array.from({ length: 16 }, (_, j) => `<i style="height:${10 + Math.round(Math.abs(Math.sin(j * 1.9 + i * 2.3)) * 34)}px"></i>`).join("")}</span><small>${m.txt}</small>` : m.txt;
-        const b = el("div", "bb2 " + (m.me ? "me" : ""), html); P.appendChild(b); const r = { ...m, el: b, y }; y += m.kind ? 112 : 104 + (m.txt.length > 22 ? 40 : 0); return r; });
+        const html = m.kind === "rotulo" ? `<div class="rot"><b>INFORMAÇÃO NUTRICIONAL</b><div><span>Porção</span><span>30 g</span></div><div><span>Valor energético</span><span>142 kcal</span></div><div><span>Carboidratos</span><span>18 g</span></div><div><span>Açúcares adicionados</span><span>9 g</span></div><div><span>Sódio</span><span>210 mg</span></div></div>` : m.kind === "foto" ? `<div class="foto"></div>` : m.kind === "fig" ? `<div class="fig"></div>` : m.kind === "file" ? `<span class="fi"></span>${m.txt}` : m.kind === "audio" ? `<span class="pl"></span><span class="wv">${Array.from({ length: 16 }, (_, j) => `<i style="height:${10 + Math.round(Math.abs(Math.sin(j * 1.9 + i * 2.3)) * 34)}px"></i>`).join("")}</span><small>${m.txt}</small>` : m.txt;
+        const b = el("div", "bb2 " + (m.me ? "me " : "") + (["rotulo", "foto", "fig"].includes(m.kind) ? "pic" : ""), html); P.appendChild(b); const r = { ...m, el: b, y }; y += m.kind === "rotulo" ? 300 : m.kind === "foto" ? 260 : m.kind === "fig" ? 190 : m.kind ? 112 : 104 + (m.txt.length > 22 ? 40 : 0); return r; });
       return (t) => {
         const pe = spring(t, s.at, "settle");
-        set(P, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 220}px) scale(1.3)` });
+        set(P, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 220}px) scale(${s.pscale ?? 1.3})` });
         M.forEach((m) => { const p = spring(t, m.at, "pop"), h = m.hl != null ? prog(t, m.hl, m.hl + .3) : 0, bump = m.hl != null ? Math.sin(clamp((t - m.hl) / .35) * Math.PI) * .06 : 0;
-          set(m.el, { top: m.y + "px", opacity: clamp(p * 2), transform: `scale(${lerp(.7, 1, p) + bump})`, boxShadow: `0 0 0 ${h * 8}px var(--marca-texto)` }); });
+          const sc = s.scroll ? prog(t, s.scroll[0], s.scroll[1], ease.inOut) * s.scroll[2] : 0;
+          set(m.el, { top: (m.y - sc) + "px", opacity: clamp(p * 2) * (sc ? clamp((m.y - sc - 110) / 70) : 1), transform: `scale(${lerp(.7, 1, p) + bump})`, boxShadow: `0 0 0 ${h * 8}px var(--marca-texto)` }); });
       };
     },
     // o almoço na mesa: o vapor sobe; no "já vou" entra o adesivo e o prato esfria (perde cor e vapor)
@@ -671,6 +725,87 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         mass.setAttribute("opacity", String(prog(t, s.tdown - .1, s.tdown + .9)));
         const tp = spring(t, s.ttag ?? s.at + .4, "pop"); set(tg, { opacity: clamp(tp * 2), transform: `scale(${lerp(.6, 1, tp)})` });
         items.forEach((d, k) => { const p = prog(t, s.tdown + .6 + k * .18, s.tdown + 1 + k * .18, ease.out); set(d, { opacity: p, transform: `translateX(-50%) translateY(${(1 - p) * 30}px)` }); });
+      };
+    },
+    // ===== "só quem é nutri entende" (27/10/2026) =====
+    // WhatsApp fiel (templates/_shared/whatsapp.js): s.wa = opções do WA.phone; s.cont = continua do segmento anterior sem entrada;
+    // s.zoom = [t0, t1, escala, foco y em px do quadro] aproxima a câmera de um ponto da tela
+    zap2(s, e) {
+      const w = s.w ?? 700, ph = WA.phone(e, { ...s.wa, w, x: (1080 - w) / 2, y: s.y ?? 150 });
+      return (t) => {
+        ph.update(t);
+        const pe = s.cont ? 1 : spring(t, s.at, "settle"), z = s.zoom ? prog(t, s.zoom[0], s.zoom[1], ease.inOut) : 0, zs = s.zoom ? lerp(1, s.zoom[2], z) : 1, fy = s.zoom ? s.zoom[3] : 960;
+        set(ph.el, { transformOrigin: `50% ${fy - (s.y ?? 150)}px`, opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 260}px) scale(${lerp(.94, 1, clamp(pe)) * zs})` });
+      };
+    },
+    // gancho: frase com a palavra grifada em cima e a lista de conversas embaixo, chegando uma a uma (com som no brief)
+    zaphook(s, e) {
+      const T = el("div", "cap2 big zh", s.titulo || "Coisas que só quem é <span class=\"mark\">nutri</span> entende."); T.style.top = (s.ty ?? 250) + "px"; T.style.zIndex = 4; e.appendChild(T);
+      const W2 = [...T.childNodes]; T.innerHTML = ""; W2.forEach((n) => { if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((w) => { if (w.trim()) T.appendChild(el("span", "w2", w)); else if (w) T.appendChild(document.createTextNode(" ")); }); else { const sp = el("span", "w2"); sp.appendChild(n); T.appendChild(sp); } });
+      const ws = $$(".w2", T), mk = $(".mark", T);
+      const w = s.w ?? 700, y0 = s.y ?? 640, ph = WA.phone(e, { ...s.wa, tela: "lista", w, x: (1080 - w) / 2, y: y0 });
+      return (t) => {
+        ph.update(t);
+        animWords(ws, t, s.at - .3, "slam", .09);
+        if (mk) { const g = prog(t, s.tmark ?? 1.2, (s.tmark ?? 1.2) + .35, ease.out); set(mk, { backgroundSize: `${g * 100}% 100%`, color: g > .45 ? "var(--ink)" : "var(--paper)" }); }
+        const pe = spring(t, s.at, "settle"), go = prog(t, s.tgo ?? 1e9, s.end + .1, ease.inOut);
+        set(T, { opacity: 1 - prog(t, s.tgo ?? 1e9, (s.tgo ?? 1e9) + .2), transform: `translateY(${-go * 160}px)` });
+        set(ph.el, { transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px)` });
+      };
+    },
+    // só o fundo: a frase de tela (lines) é a cena (ex.: gancho em texto grande)
+    vazio() { return () => {}; },
+    // player de áudio longo: a onda vai sendo tocada, o tempo corre até "dur" (acelerado) e no fim aparece a pergunta transcrita
+    audio(s, e) {
+      const N = 34, A = el("div", "aud", `<div class="row"><div class="pb"></div><div class="wv">${Array.from({ length: N }, (_, j) => `<i style="height:${18 + Math.round(Math.abs(Math.sin(j * 1.7) * Math.cos(j * .6)) * 88)}px"></i>`).join("")}</div></div><div class="tm"><span class="cur">0:00</span><small>${s.label || "áudio · " + (s.nome || "paciente")}</small><span>${s.dur || "4:02"}</span></div><div class="tr">${s.pergunta || "…e aí, nutri, posso comer pão?"}</div>`); e.appendChild(A);
+      const W = $$(".wv i", A), cur = $(".cur", A), tr = $(".tr", A), [m0, s0] = (s.dur || "4:02").split(":").map(Number), tot = m0 * 60 + s0;
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), pl = prog(t, s.tplay ?? s.at + .4, s.tfim ?? s.end - 1, ease.inOut), sec = Math.round(pl * tot), txt = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+        set(A, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 160}px) scale(${lerp(.92, 1, pe)})` });
+        if (cur.textContent !== txt) cur.textContent = txt;
+        W.forEach((w, j) => w.classList.toggle("on", j / N < pl));
+        const q = spring(t, s.tq ?? s.end - .9, "pop"); set(tr, { opacity: clamp(q * 2), transform: `scale(${lerp(.85, 1, q)})` });
+      };
+    },
+    // exame que melhorou: valores antigos riscados, os novos descem contando; "melhorou" estoura em confete
+    exame(s, e) {
+      const R = s.rows || [["Glicemia de jejum", 118, 92, "mg/dL"], ["LDL", 162, 121, "mg/dL"], ["Vitamina D", 18, 34, "ng/mL"]];
+      const C = nc(e, hd(s.label || "Exame · Mariana") + R.map((r) => `<div class="rw"><em>${r[0]}</em><span class="vo">${r[1]}</span><span class="ar">→</span><span class="vn">${r[1]}</span><span class="un">${r[3]}</span></div>`).join("") + `<div class="tag">${s.tag || "Paciente fictícia"}</div>`, 110, s.y ?? 600, 860, "exm");
+      const VN = $$(".vn", C), VO = $$(".vo", C);
+      const ok = el("span", "pill ok", s.ok || "melhorou"); e.appendChild(ok); set(ok, { position: "absolute", left: "390px", top: (s.y ?? 600) - 90 + "px", opacity: 0 });
+      const CF = Array.from({ length: 36 }, (_, k) => { const d = el("div", "cft"); d.style.background = ["var(--green-soft)", "var(--marca-texto)", "var(--paper)", "var(--moss)"][k % 4]; e.appendChild(d);
+        return { el: d, a: rand(k + 3) * 6.283, v: 500 + rand(k + 7) * 700, r: rand(k + 1) * 720 }; });
+      return (t) => {
+        const pe = spring(t, s.at, "settle"); set(C, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 160}px)` });
+        R.forEach((r, k) => { const p = prog(t, (s.tval ?? s.at + .6) + k * .25, (s.tval ?? s.at + .6) + k * .25 + .7, ease.out), v = Math.round(lerp(r[1], r[2], p));
+          if (VN[k].textContent !== String(v)) VN[k].textContent = v; set(VO[k], { opacity: p }); });
+        const tc = s.tok ?? s.at + 1.8, o = spring(t, tc, "pop"); set(ok, { opacity: clamp(o * 2), transform: `scale(${lerp(.4, 1, o) * (1 + .08 * Math.sin(clamp(t - tc) * 9) * (1 - prog(t, tc, tc + 1)))})` });
+        CF.forEach((c) => { const k = t - tc; if (k < 0) { set(c.el, { opacity: 0 }); return; } const x = 540 + Math.cos(c.a) * c.v * k, y = (s.y ?? 600) - 60 + Math.sin(c.a) * c.v * k + 900 * k * k;
+          set(c.el, { left: x + "px", top: y + "px", opacity: 1 - prog(k, .8, 1.6), transform: `rotate(${c.r * k}deg)` }); });
+      };
+    },
+    // ficha da paciente: o detalhe pessoal (o nome do cachorro) aparece grifado
+    ficha(s, e) {
+      const N = s.notas || [["Prefere café sem açúcar", 0], ["Cachorro: Thor", 1], ["Treina de manhã", 0]];
+      const F = nc(e, hd("Ficha da paciente") + `<div class="pac"><i></i><div><b>${s.nome || "Mariana Alves"}</b><small>${s.sub || "Retorno · 30 dias"}</small></div></div>` + N.map((n) => `<div class="nt ${n[1] ? "" : "dim"}">${n[1] ? `<span class="mark">${n[0]}</span>` : n[0]}</div>`).join(""), 130, s.y ?? 560, 820, "fch");
+      const mk = $(".mark", F);
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), out = prog(t, s.tout ?? 1e9, (s.tout ?? 1e9) + .5, ease.inOut);
+        set(F, { opacity: clamp(pe * 2) * (1 - out), transform: `translateY(${(1 - pe) * 160 - out * 200}px) scale(${lerp(.92, 1, pe)})` });
+        if (mk) set(mk, { backgroundSize: `${prog(t, s.tmark ?? s.at + .8, (s.tmark ?? s.at + .8) + .5, ease.out) * 100}% 100%` });
+      };
+    },
+    // o resto do dia: a janela vai do dia para a noite, a cadeira da consulta vazia e ela ainda pensando na paciente
+    pensa(s, e) {
+      const W = el("div", "pensa", `<div class="jan"><div class="ceu"></div><div class="sol"></div><div class="x xv"></div><div class="x xh"></div></div><div class="cad"><div class="enc"></div><div class="ass"></div><div class="pe p1"></div><div class="pe p2"></div></div><div class="bol" style="left:560px;top:960px;width:26px;height:26px"></div><div class="bol" style="left:590px;top:860px;width:40px;height:40px"></div><div class="bal">${s.pensamento || "Será que ela conseguiu jantar?"}<small>${s.nome || "Mariana"}</small></div>`); e.appendChild(W);
+      const ceu = $(".ceu", W), sol = $(".sol", W), bal = $(".bal", W), bols = $$(".bol", W);
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), d = prog(t, s.at + .3, s.end - .3, ease.inOut);
+        set(W, { opacity: clamp(pe * 2) });
+        set(ceu, { background: `linear-gradient(180deg, color-mix(in srgb, var(--green-soft) ${100 - d * 100}%, #0f1a24) 0%, color-mix(in srgb, var(--paper) ${100 - d * 100}%, #1c2a33) 100%)` });
+        set(sol, { left: lerp(400, 120, d) + "px", top: lerp(80, 620, d) + "px", background: d < .6 ? "var(--marca-texto)" : "var(--paper)", opacity: 1 - prog(d, .55, .7) + prog(d, .75, .9) * .8, transform: `scale(${d > .7 ? .7 : 1})` });
+        bols.forEach((b, k) => set(b, { opacity: prog(t, (s.tbal ?? s.at + .8) - .4 + k * .15, (s.tbal ?? s.at + .8) - .2 + k * .15) }));
+        const pb = spring(t, s.tbal ?? s.at + .8, "pop"); set(bal, { opacity: clamp(pb * 2), transform: `translateY(${Math.sin(t * 2) * 8}px) scale(${lerp(.6, 1, pb)})` });
       };
     },
   };
@@ -991,6 +1126,13 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       if ($("b", cc).textContent !== txt) $("b", cc).textContent = txt;
       const bump = k > 0 ? prog(t, C[k].at - .05, C[k].at + .1) * (1 - prog(t, C[k].at + .6, C[k].at + 1)) : 0;
       set(cc, { opacity: prog(t, on[0], on[0] + .15) * (1 - prog(t, on[1] - .15, on[1])), transform: `scale(${1 + bump * .4})`, borderColor: `color-mix(in srgb, var(--marca-texto) ${bump * 100}%, rgba(255,255,255,.2))` }); }
+    // contador do canto (lista "1 a 5"): D.contador = { on: [a, b], marks: [t1, t2, ...] }
+    if (D.contador) { const K = D.contador, cc = $("#ccount"), _l = cc.classList.toggle("left", K.pos === "left"), M = K.marks || [], n = M.filter((m) => t >= m).length, dots = $(".dots", cc);
+      if (!dots.children.length) M.forEach(() => dots.appendChild(el("i")));
+      const txt = n + "/" + M.length; if ($("b", cc).textContent !== txt) $("b", cc).textContent = txt;
+      [...dots.children].forEach((d, k) => d.classList.toggle("on", k < n));
+      const last = M[n - 1] ?? -9, bump = prog(t, last - .05, last + .1) * (1 - prog(t, last + .5, last + .9)), on = K.on || [0, DUR];
+      set(cc, { opacity: prog(t, on[0], on[0] + .2) * (1 - prog(t, on[1] - .2, on[1])), transform: `scale(${1 + bump * .35})`, borderColor: `color-mix(in srgb, var(--marca-texto) ${bump * 100}%, rgba(255,255,255,.2))` }); }
     // legendas
     const curS = [...S].reverse().find((s) => t >= s.at) || S[0];
     // regra: uma camada de texto por vez. Se o segmento tem frase de tela (não relógio), a legenda sai quando ela entra.

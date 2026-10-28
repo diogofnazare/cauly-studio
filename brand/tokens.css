@@ -78,3 +78,38 @@
 @font-face { font-family: "Caveat"; font-weight: 500; font-style: normal;
   src: url("./fonts/caveat-latin-500-normal.woff2") format("woff2"); }
 :root { --hand: "Caveat", "Comic Sans MS", cursive; --paper-note: #FBFAF5; --pen: #22251F; }
+
+/* ============================================================
+   Réplica do WhatsApp (Android, tema claro) — EXCEÇÃO aprovada (Diego, 28/10/2026):
+   cenas que falam de WhatsApp usam a interface fiel do app, num celular realista
+   (componente templates/_shared/whatsapp.js). Só dentro da tela do celular; nunca em
+   texto, título, logo ou elemento da Cauly. Sem a logo do WhatsApp.
+   Fonte da UI: Inter (OFL 1.1, rsms/inter), próxima da fonte de sistema do celular.
+   ============================================================ */
+@font-face { font-family: "Inter UI"; font-weight: 400; src: url("./fonts/inter-latin-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter UI"; font-weight: 500; src: url("./fonts/inter-latin-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Inter UI"; font-weight: 600; src: url("./fonts/inter-latin-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter UI"; font-weight: 700; src: url("./fonts/inter-latin-Bold.woff2") format("woff2"); }
+:root {
+  --wa-font:     "Inter UI", system-ui, sans-serif;
+  --wa-green:    #1DAB61;  /* botões, badge de não lidas, áudio tocado */
+  --wa-green-2:  #25D366;  /* contador de não lidas e hora em verde na lista */
+  --wa-wall:     #EFEAE2;  /* papel de parede da conversa */
+  --wa-doodle:   rgba(84,101,111,.07); /* desenhos do papel de parede */
+  --wa-in:       #FFFFFF;  /* balão recebido */
+  --wa-out:      #D9FDD3;  /* balão enviado */
+  --wa-text:     #111B21;
+  --wa-meta:     #667781;  /* hora, status, legenda de arquivo */
+  --wa-icon:     #54656F;
+  --wa-line:     #E9EDEF;
+  --wa-tick:     #53BDEB;  /* tique azul (lido) */
+  --wa-unheard:  #34B7F1;  /* microfone do áudio ainda não ouvido */
+  --wa-chip:     #FFFFFF;
+  --wa-hl:       rgba(255, 229, 143, .9); /* mensagem destacada ao buscar */
+  --wa-pdf:      #E2574C;
+  --wa-sticker:  #FFC83D;
+  --wa-avatar:   #DFE5E7;  /* avatar sem foto */
+  --wa-phone:    #1B1C1E;  /* corpo do celular */
+  --wa-phone-edge: #3A3C40;
+  --wa-lock-1:   #2B3A33; --wa-lock-2: #8FA394; /* papel de parede da tela bloqueada */
+}

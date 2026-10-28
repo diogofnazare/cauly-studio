@@ -15,3 +15,5 @@ Candidatas analisadas em 24/10/2026 (em `candidatas/`, fora do git): 576632 Emot
 614905 Hopeful.
 
 Reels "Mas hoje você nem tem paciente" v1 (27/10/2026): Hopeful (Kulakovka, https://pixabay.com/music/beats-hopeful-614905/, arquivo no acervo `musica/pixabay/kulakovka-hopeful-614905.mp3`), trechos 0 s→0 s e 169,7 s→37,6 s (o final da faixa fecha sob a logo).
+
+Reels "Só quem é nutri entende" v1 (27/10/2026) e v2 (28/10/2026, trechos 0 s→0 s e 145,5 s→35,6 s): Inspiring Interview (Kulakovka, https://pixabay.com/music/corporate-inspiring-interview-614874/, arquivo no acervo `musica/pixabay/kulakovka-inspiring-interview-614874.mp3`), trechos 3,1 s→0 s e 143,5 s→31,7 s (o final da faixa fecha sob a logo). O "plim" do contador é gerado em código (`engine/tools/sfx.py`).

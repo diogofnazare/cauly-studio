@@ -21,6 +21,10 @@ Formato: `"size": [1080,1920]` para Reels/Stories.
 Hold mínimo: 1 s + 0,25 s por palavra acima de 3. Cena de capa 2,4–3 s. Fechamento ≥ 3 s.
 Total ideal: 8–15 s.
 
+## Legenda (obrigatória)
+Post animado é peça enxuta: a legenda carrega o conteúdo (600 a 1.800 caracteres). Regras em `docs/legendas.md`; bloco `legenda` no brief,
+`python engine/tools/legenda.py checar briefs/X.json` e `exportar` para entregar `out/X-legenda.md` junto da peça.
+
 ## Passos
 1. Brief (modelo `briefs/_modelos/post-animado.json`).
 2. **Revise antes de renderizar o vídeo**:
