@@ -23,6 +23,8 @@
   .badge .card { position: absolute; width: 300px; height: 196px; left: -150px; background: var(--paper); border-radius: 20px;
                  box-shadow: 0 22px 44px rgba(14,14,14,.45); overflow: hidden; }
   .badge .strip { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: var(--ink-2); }
+  .badge.self .strip { background: var(--moss); }
+  .cam { position: absolute; inset: 0; }
   .badge .slot { position: absolute; left: 50%; top: 16px; width: 64px; height: 13px; margin-left: -32px; border-radius: 7px; background: var(--muted); }
   .badge .role { position: absolute; left: 18px; right: 18px; top: 50px; height: 104px; display: flex; align-items: center;
                  justify-content: center; text-align: center; font-family: var(--sans); font-weight: 700; font-size: 34px;
@@ -73,22 +75,23 @@ const DEFAULTS = {
   Cauly.__pending++; img.onload = img.onerror = () => Cauly.__pending--;
   img.src = "../../" + D.photo.src;
   set(img, { transform: `translate(${D.photo.x}px, ${D.photo.y}px) scale(${D.photo.scale})` });
-  frame.appendChild(img);
+  const cam = document.createElement("div"); cam.className = "cam"; frame.appendChild(cam);
+  cam.appendChild(img);
   const scrim = document.createElement("div"); scrim.className = "scrim"; frame.appendChild(scrim);
 
   const [hx, hy] = D.hook;
   // cordões numa camada abaixo de todos os crachás: nenhum cordão passa por cima de um nome
-  const mk = (html) => { const el = document.createElement("div"); el.className = "badge"; el.innerHTML = html;
+  const mk = (html, self) => { const el = document.createElement("div"); el.className = "badge" + (self ? " self" : ""); el.innerHTML = html;
     set(el, { left: hx + "px", top: hy + "px" }); return el; };
   const badges = D.badges.map((b, i) => {
     // cordão: duas linhas do gancho até os cantos de cima do crachá
     const cord = mk(`<svg class="cord" width="400" height="${b.len + 10}"><path d="M200 0 L90 ${b.len + 6} M200 0 L310 ${b.len + 6}" stroke="var(--surface)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`);
-    const card = mk(`<div class="card" style="top:${b.len}px"><div class="strip"></div><div class="slot"></div><div class="role">${b.role}</div></div>`);
+    const card = mk(`<div class="card" style="top:${b.len}px"><div class="strip"></div><div class="slot"></div><div class="role">${b.role}</div></div>`, b.self);
     T["cracha" + (i + 1)] = b.at;
     return { cord, card, ...b };
   });
-  badges.forEach((b) => frame.appendChild(b.cord));
-  badges.forEach((b) => frame.appendChild(b.card));
+  badges.forEach((b) => cam.appendChild(b.cord));
+  badges.forEach((b) => cam.appendChild(b.card));
 
   const lines = D.lines.map((l, i) => {
     const el = document.createElement("div"); el.className = "line" + (l.cta ? " cta" : "");
@@ -118,14 +121,24 @@ const DEFAULTS = {
     // na queda final escorregam do gancho e saem por baixo (loop)
     badges.forEach((b, i) => {
       const s = spring(t, b.at, "pop");
-      const fall = prog(t, D.drop + i * 0.07, D.drop + 0.6 + i * 0.07, ease.in);
+      // o crachá dela (self) já está no gancho no primeiro quadro e nunca cai
+      const fall = b.self ? 0 : prog(t, D.drop + i * 0.07, D.drop + 0.6 + i * 0.07, ease.in);
       const y = (1 - s) * -140 + fall * 1500;
       const dt = t - b.at;
       const sw = dt > 0 ? Math.exp(-dt * 2.4) * Math.sin(dt * 7.5) * 12 : 0;
       [b.cord, b.card].forEach((el) => set(el, { visibility: t >= b.at && fall < 1 ? "visible" : "hidden",
-                  opacity: prog(t, b.at, b.at + 0.1, ease.linear),
+                  opacity: prog(t, b.at, b.at + 0.1, ease.linear) * (1 - fall),
                   transform: `translateY(${y}px) rotate(${b.r * s + sw + fall * 14}deg)` }));
     });
+    // câmera: abre já se afastando do gancho (movimento no primeiro quadro), dá um tranco a cada crachá,
+    // aproxima na ferroada e volta ao enquadramento inicial no fim (loop)
+    const cm = D.cam;
+    let z = cm.z0 + (1 - cm.z0) * prog(t, 0, cm.open, ease.out);
+    z += 0.04 * Math.min(prog(t, cm.push[0], cm.push[1], ease.inOut), 1 - prog(t, D.drop, D.duration, ease.inOut));
+    z += (cm.z0 - 1) * prog(t, D.drop, D.duration, ease.inOut);
+    let kick = 0;
+    badges.forEach((b) => { if (!b.self && t > b.at + 0.1) kick += Math.exp(-(t - b.at - 0.1) * 9) * Math.sin((t - b.at - 0.1) * 30) * 10; });
+    set(cam, { transformOrigin: `${hx}px ${hy + 420}px`, transform: `translateY(${kick}px) scale(${z})` });
     Cauly.grain(g, t, 0.04);
   }
   await Cauly.stage({ width: W, height: H, duration: D.duration, fps: D.fps, timeline: T, seek, posterAt: 1.2 });
