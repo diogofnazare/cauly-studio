@@ -1,0 +1,69 @@
+{
+ "_nota": "Reels trend 'Ninguém me avisou' (27/10/2026): ironia da profissão, jaleco no cabide recebe um crachá por batida (secretária, designer, suporte de WhatsApp, financeiro). Sem voz, texto na tela + trilha livre; o áudio em alta pode ser trocado no Instagram. Roteiro aprovado pelo Diego no thread.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 13.5,
+ "lines": [
+  {
+   "text": "Fiz nutrição pra cuidar de gente.",
+   "at": -1,
+   "out": 2.9
+  },
+  {
+   "text": "Ninguém avisou que vinha junto:",
+   "at": 3.05,
+   "out": 4.05
+  },
+  {
+   "text": "Só o diploma diz **nutricionista.**",
+   "at": 7.3,
+   "out": 9.9
+  },
+  {
+   "text": "Manda pra uma nutri que também acumula cargo.",
+   "at": 10.05,
+   "out": 12.1,
+   "cta": true,
+   "logo": true
+  },
+  {
+   "text": "Fiz nutrição pra cuidar de gente.",
+   "at": 12.45,
+   "out": 99
+  }
+ ],
+ "badges": [
+  {
+   "role": "Secretária",
+   "at": 4.2,
+   "x": 70,
+   "y": 300,
+   "r": -5
+  },
+  {
+   "role": "Designer",
+   "at": 5.018,
+   "x": 415,
+   "y": 330,
+   "r": 5
+  },
+  {
+   "role": "Suporte de WhatsApp",
+   "at": 5.836,
+   "x": 75,
+   "y": 640,
+   "r": 4
+  },
+  {
+   "role": "Financeiro",
+   "at": 6.654,
+   "x": 410,
+   "y": 670,
+   "r": -4
+  }
+ ],
+ "drop": 12.15
+}
