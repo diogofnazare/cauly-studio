@@ -3,7 +3,16 @@
 Peça aprovada pelo Diogo → agendada no @caulyapp no horário da grade, com a legenda do `legenda.md`,
 sem subir à mão no Meta Business Suite.
 
-## Por que Postiz
+## Caminho escolhido (28/10/2026)
+Meta Business Suite pelo Chrome do Diogo (Remote Control). Ele diz no thread qual peça e quando publicar.
+1. `agendar.py checar <pasta>` para validar legenda e mídia.
+2. Copiar os arquivos da peça para uma pasta temporária no PC dele (única exceção à regra de nada no PC).
+3. No Business Suite: criar post, Instagram, subir os arquivos na ordem, colar a legenda do Instagram, agendar no dia e hora (Brasília).
+4. Apagar a pasta temporária e mandar print da lista de agendados.
+
+O Postiz abaixo fica como plano B, se o volume crescer.
+
+## Comparação
 | Caminho | Agenda sozinho | Carrossel e Reels | Arquivo no PC | Manutenção |
 |---|---|---|---|---|
 | **Postiz (nuvem)** | sim, nos servidores dele | sim | não | conta paga, uma chave de API |
