@@ -6,123 +6,104 @@
 <link rel="stylesheet" href="../../brand/tokens.css">
 <link rel="stylesheet" href="../../engine/base.css">
 <style>
-  #frame { position: relative; width: var(--w); height: var(--h); overflow: hidden; background: var(--green-soft); }
-  /* parede com luz suave de cima */
-  .wall { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 30%, var(--paper) 0%, var(--green-soft) 70%); opacity: .55; }
+  #frame { position: relative; width: var(--w); height: var(--h); overflow: hidden; background: var(--night); }
+  .photo { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  /* escurece o alto da foto para o texto branco ler sobre o azulejo e a faixa de sol */
+  .scrim { position: absolute; left: 0; right: 0; top: 0; height: 760px;
+           background: linear-gradient(180deg, var(--scrim) 0%, var(--scrim) 45%, rgba(14,14,14,0) 100%); }
   .line { position: absolute; left: 96px; right: 96px; text-align: center; font-family: var(--serif);
-          color: var(--ink); font-size: 92px; line-height: 1.06; letter-spacing: -0.01em; top: 330px; }
+          color: var(--on-photo); font-size: 86px; line-height: 1.06; letter-spacing: -0.01em; top: 300px; }
   .line .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
   .line .w > span { display: inline-block; }
-  .line.cta { font-family: var(--sans); font-weight: 600; font-size: 60px; line-height: 1.18; letter-spacing: -0.01em; }
-  .coat { position: absolute; left: 140px; top: 640px; width: 800px; height: 1120px; transform-origin: 50% 0%; }
-  .coat svg { width: 100%; height: 100%; overflow: visible; }
-  .badge { position: absolute; width: 312px; height: 224px; transform-origin: 50% 0%; }
-  .badge .card { position: absolute; inset: 0; background: var(--paper); border-radius: 22px;
-                 box-shadow: 0 18px 40px rgba(14,14,14,.18), 0 2px 0 var(--border) inset; overflow: hidden; }
-  .badge .strip { position: absolute; left: 0; right: 0; top: 0; height: 52px; background: var(--muted); }
-  .badge .slot { position: absolute; left: 50%; top: 18px; width: 70px; height: 14px; margin-left: -35px;
-                 border-radius: 7px; background: var(--green-soft); }
-  .badge .role { position: absolute; left: 22px; right: 22px; top: 64px; bottom: 16px; display: flex;
-                 align-items: center; justify-content: center; text-align: center; font-family: var(--sans);
-                 font-weight: 700; font-size: 38px; line-height: 1.12; letter-spacing: .03em; color: var(--ink); text-transform: uppercase; }
-  .badge .clip { position: absolute; left: 50%; top: -34px; width: 38px; height: 52px; margin-left: -19px;
-                 border-radius: 8px; background: var(--muted); }
-  .logo-s { position: absolute; left: 0; right: 0; top: 548px; display: flex; justify-content: center; font-size: 50px; color: var(--ink); }
-  .grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
+  .line .accent { color: var(--green-soft); }
+  .line.cta { font-family: var(--sans); font-weight: 600; font-size: 56px; line-height: 1.18; }
+  /* crachá pendurado pelo cordão no gancho da foto: gira em volta do gancho */
+  .badge { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+  .badge svg.cord { position: absolute; left: -200px; top: 0; overflow: visible; }
+  .badge .card { position: absolute; width: 300px; height: 196px; left: -150px; background: var(--paper); border-radius: 20px;
+                 box-shadow: 0 22px 44px rgba(14,14,14,.45); overflow: hidden; }
+  .badge .strip { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: var(--ink-2); }
+  .badge .slot { position: absolute; left: 50%; top: 16px; width: 64px; height: 13px; margin-left: -32px; border-radius: 7px; background: var(--muted); }
+  .badge .role { position: absolute; left: 18px; right: 18px; top: 50px; height: 104px; display: flex; align-items: center;
+                 justify-content: center; text-align: center; font-family: var(--sans); font-weight: 700; font-size: 34px;
+                 line-height: 1.12; letter-spacing: .03em; color: var(--ink); text-transform: uppercase; }
+  .logo-s { position: absolute; left: 0; right: 0; top: 520px; display: flex; justify-content: center; font-size: 46px; color: var(--on-photo); }
+  .grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
 </style>
 </head>
 <body>
-<div id="frame"><div class="wall"></div></div>
+<div id="frame"></div>
 <script src="../../engine/runtime.js"></script>
 <script>
-/* REELS TREND — formato curto de trend (10 a 15 s): texto na tela + objeto em motion + música, sem voz.
-   Primeira peça: "Ninguém me avisou" (27/10/2026). Jaleco no cabide recebe um crachá por batida.
-   Loop: o último quadro volta ao primeiro (jaleco limpo + frase de abertura).
+/* REELS TREND — formato curto de trend (10 a 15 s): texto na tela + foto real + objeto em motion, sem voz e sem
+   música de fundo (o áudio em alta entra no Instagram, na hora de postar). Primeira peça: "Ninguém me avisou" (27/10/2026).
+   Foto de um jaleco no gancho; a cada batida um crachá cai e fica pendurado pelo cordão no mesmo gancho.
+   Loop: o último quadro volta ao primeiro (jaleco sem crachá + frase de abertura).
    python engine/render.py sheet templates/reels-trend --data briefs/x.json --out out/x-sheet.png
-   python engine/render.py video templates/reels-trend --data briefs/x.json --out out/x.mp4 --audio mix.wav */
+   python engine/render.py video templates/reels-trend --data briefs/x.json --out out/x.mp4 --audio sfx.wav */
 const DEFAULTS = {
-  size: [1080, 1920], fps: 30, duration: 13.0,
+  size: [1080, 1920], fps: 30, duration: 13.5,
+  photo: { src: "assets/acervo/foto/pexels/jaleco-gancho-15124231-jpg.jpg", scale: 0.8997, x: -136, y: 0 },
+  hook: [535, 640],
   lines: [
     { text: "Fiz nutrição pra cuidar de gente.", at: -1, out: 2.9 },
     { text: "Ninguém avisou que vinha junto:", at: 3.05, out: 4.05 },
     { text: "Só o diploma diz **nutricionista.**", at: 7.3, out: 9.9 },
     { text: "Manda pra uma nutri que também acumula cargo.", at: 10.05, out: 12.1, cta: true, logo: true },
-    { text: "Fiz nutrição pra cuidar de gente.", at: 12.35, out: 99 },
+    { text: "Fiz nutrição pra cuidar de gente.", at: 12.45, out: 99 },
   ],
+  // len = distância do gancho ao topo do crachá; r = ângulo em que o crachá assenta
   badges: [
-    { role: "Secretária",          at: 4.2,  x: 175, y: 260, r: -7 },
-    { role: "Designer",            at: 5.03, x: 470, y: 330, r: 6 },
-    { role: "Suporte de WhatsApp", at: 5.87, x: 150, y: 600, r: 4 },
-    { role: "Financeiro",          at: 6.7,  x: 440, y: 690, r: -5 },
+    { role: "Secretária", at: 4.2, len: 300, r: -9 },
+    { role: "Designer", at: 5.02, len: 470, r: 7 },
+    { role: "Suporte de WhatsApp", at: 5.84, len: 640, r: -5 },
+    { role: "Financeiro", at: 6.65, len: 810, r: 4 },
   ],
-  drop: 12.15, // crachás caem para fora e o jaleco volta limpo (loop)
+  drop: 12.15,
 };
-
-const COAT = `
-<svg viewBox="0 0 800 1120">
-  <defs>
-    <linearGradient id="cloth" x1="0" x2="1"><stop offset="0" stop-color="var(--surface)"/><stop offset=".5" stop-color="var(--paper)"/><stop offset="1" stop-color="var(--surface)"/></linearGradient>
-  </defs>
-  <!-- cabide -->
-  <path d="M400 40 q0 -34 26 -34 q26 0 26 26 q0 18 -26 30 L400 70" fill="none" stroke="var(--muted)" stroke-width="10" stroke-linecap="round"/>
-  <path d="M400 70 L120 190 L680 190 Z" fill="none" stroke="var(--muted)" stroke-width="12" stroke-linejoin="round"/>
-  <!-- corpo do jaleco -->
-  <path d="M300 150 L130 205 Q70 230 60 300 L40 640 Q36 690 80 700 L120 705 L130 1080 Q132 1105 160 1105 L640 1105 Q668 1105 670 1080 L680 705 L720 700 Q764 690 760 640 L740 300 Q730 230 670 205 L500 150 Z"
-        fill="url(#cloth)" stroke="var(--border)" stroke-width="4" stroke-linejoin="round"/>
-  <!-- mangas (linha da costura) -->
-  <path d="M175 215 Q160 420 150 700" fill="none" stroke="var(--border)" stroke-width="4"/>
-  <path d="M625 215 Q640 420 650 700" fill="none" stroke="var(--border)" stroke-width="4"/>
-  <!-- abertura central e lapelas -->
-  <path d="M300 150 L400 470 L500 150" fill="var(--green-soft)" stroke="var(--border)" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M300 150 L250 205 L330 420 L400 470 Z" fill="var(--paper)" stroke="var(--border)" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M500 150 L550 205 L470 420 L400 470 Z" fill="var(--paper)" stroke="var(--border)" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M400 470 L400 1105" stroke="var(--border)" stroke-width="4"/>
-  <!-- botões -->
-  <circle cx="420" cy="560" r="11" fill="var(--border)"/><circle cx="420" cy="720" r="11" fill="var(--border)"/>
-  <circle cx="420" cy="880" r="11" fill="var(--border)"/><circle cx="420" cy="1030" r="11" fill="var(--border)"/>
-  <!-- bolso do peito com duas canetas -->
-  <rect x="528" y="282" width="16" height="96" rx="8" fill="var(--ink-2)"/>
-  <rect x="556" y="296" width="16" height="82" rx="8" fill="var(--muted)"/>
-  <rect x="490" y="330" width="150" height="120" rx="10" fill="var(--paper)" stroke="var(--border)" stroke-width="4"/>
-  <rect x="541" y="318" width="6" height="40" rx="3" fill="var(--border)"/>
-  <!-- bolsos de baixo -->
-  <rect x="180" y="800" width="170" height="150" rx="12" fill="var(--paper)" stroke="var(--border)" stroke-width="4"/>
-  <rect x="455" y="800" width="170" height="150" rx="12" fill="var(--paper)" stroke="var(--border)" stroke-width="4"/>
-</svg>`;
 
 (async () => {
   const D = await Cauly.loadData(DEFAULTS);
   const [W, H] = D.size;
-  const { prog, ease, set, spring, clamp } = Cauly;
+  const { prog, ease, set, spring } = Cauly;
   const frame = Cauly.$("#frame");
   const T = {};
 
-  const coat = document.createElement("div"); coat.className = "coat"; coat.innerHTML = COAT; frame.appendChild(coat);
+  const img = document.createElement("img"); img.className = "photo";
+  Cauly.__pending++; img.onload = img.onerror = () => Cauly.__pending--;
+  img.src = "../../" + D.photo.src;
+  set(img, { transform: `translate(${D.photo.x}px, ${D.photo.y}px) scale(${D.photo.scale})` });
+  frame.appendChild(img);
+  const scrim = document.createElement("div"); scrim.className = "scrim"; frame.appendChild(scrim);
 
+  const [hx, hy] = D.hook;
+  // cordões numa camada abaixo de todos os crachás: nenhum cordão passa por cima de um nome
+  const mk = (html) => { const el = document.createElement("div"); el.className = "badge"; el.innerHTML = html;
+    set(el, { left: hx + "px", top: hy + "px" }); return el; };
   const badges = D.badges.map((b, i) => {
-    const el = document.createElement("div"); el.className = "badge";
-    el.innerHTML = `<div class="clip"></div><div class="card"><div class="strip"></div><div class="slot"></div><div class="role">${b.role}</div></div>`;
-    coat.appendChild(el); set(el, { left: b.x + "px", top: b.y + "px" });
+    // cordão: duas linhas do gancho até os cantos de cima do crachá
+    const cord = mk(`<svg class="cord" width="400" height="${b.len + 10}"><path d="M200 0 L90 ${b.len + 6} M200 0 L310 ${b.len + 6}" stroke="var(--surface)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`);
+    const card = mk(`<div class="card" style="top:${b.len}px"><div class="strip"></div><div class="slot"></div><div class="role">${b.role}</div></div>`);
     T["cracha" + (i + 1)] = b.at;
-    return { el, ...b };
+    return { cord, card, ...b };
   });
+  badges.forEach((b) => frame.appendChild(b.cord));
+  badges.forEach((b) => frame.appendChild(b.card));
 
   const lines = D.lines.map((l, i) => {
     const el = document.createElement("div"); el.className = "line" + (l.cta ? " cta" : "");
     el.textContent = l.text; frame.appendChild(el);
-    const spans = Cauly.words(el);
     T["texto" + (i + 1)] = l.at;
-    return { el, spans, ...l };
+    return { el, spans: Cauly.words(el), ...l };
   });
 
   const logoEl = document.createElement("div"); logoEl.className = "logo-s"; frame.appendChild(logoEl);
-  Cauly.logo(logoEl, "../../", "dark");
+  Cauly.logo(logoEl, "../../", "light");
 
   const g = document.createElement("canvas"); g.className = "grain"; frame.appendChild(g);
   T.queda = D.drop;
 
   function seek(t) {
-    // textos: uma camada por vez, revelação por palavra e saída rápida
     let logoOn = 0;
     lines.forEach((l) => {
       const on = t >= l.at - 0.01 && t < l.out + 0.5;
@@ -133,25 +114,19 @@ const COAT = `
     });
     set(logoEl, { opacity: logoOn, transform: `translateY(${(1 - logoOn) * 16}px)` });
 
-    // crachás: caem de cima, assentam com mola e balançam até parar; na queda final descem para fora
+    // crachás: descem curtinho até o gancho, assentam com mola e balançam como pêndulo até parar;
+    // na queda final escorregam do gancho e saem por baixo (loop)
     badges.forEach((b, i) => {
       const s = spring(t, b.at, "pop");
-      const fall = prog(t, D.drop + i * 0.06, D.drop + 0.55 + i * 0.06, ease.in);
-      const y = (1 - s) * -260 + fall * 1700; // cai de pouco acima do jaleco: nunca cruza o texto
-      const sw = t > b.at ? Math.exp(-(t - b.at) * 3.2) * Math.sin((t - b.at) * 11) * 9 : 0;
-      set(b.el, { visibility: t >= b.at && fall < 1 ? "visible" : "hidden", opacity: prog(t, b.at, b.at + 0.1, ease.linear),
-                  transform: `translateY(${y}px) rotate(${b.r + sw + fall * 20}deg)` });
+      const fall = prog(t, D.drop + i * 0.07, D.drop + 0.6 + i * 0.07, ease.in);
+      const y = (1 - s) * -140 + fall * 1500;
+      const dt = t - b.at;
+      const sw = dt > 0 ? Math.exp(-dt * 2.4) * Math.sin(dt * 7.5) * 12 : 0;
+      [b.cord, b.card].forEach((el) => set(el, { visibility: t >= b.at && fall < 1 ? "visible" : "hidden",
+                  opacity: prog(t, b.at, b.at + 0.1, ease.linear),
+                  transform: `translateY(${y}px) rotate(${b.r * s + sw + fall * 14}deg)` }));
     });
-
-    // o jaleco sente cada crachá (pequeno tranco) e respira devagar
-    let kick = 0;
-    badges.forEach((b) => { if (t > b.at + 0.12) kick += Math.exp(-(t - b.at - 0.12) * 6) * Math.sin((t - b.at - 0.12) * 18) * 1.4; });
-    const breathe = Math.sin(t * 1.1) * 0.6;
-    // zoom leve na ferroada
-    const z = 1 + 0.035 * Math.min(prog(t, 7.0, 8.6, ease.inOut), 1 - prog(t, 11.6, 12.6, ease.inOut));
-    set(coat, { transform: `rotate(${kick + breathe}deg) scale(${z})` });
-
-    Cauly.grain(g, t, 0.05);
+    Cauly.grain(g, t, 0.04);
   }
   await Cauly.stage({ width: W, height: H, duration: D.duration, fps: D.fps, timeline: T, seek, posterAt: 1.2 });
 })();

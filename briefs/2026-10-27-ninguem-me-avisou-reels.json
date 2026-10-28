@@ -1,5 +1,5 @@
 {
- "_nota": "Reels trend 'Ninguém me avisou' (27/10/2026): ironia da profissão, jaleco no cabide recebe um crachá por batida (secretária, designer, suporte de WhatsApp, financeiro). Sem voz, texto na tela + trilha livre; o áudio em alta pode ser trocado no Instagram. Roteiro aprovado pelo Diego no thread.",
+ "_nota": "Reels trend 'Ninguém me avisou' (27/10/2026, v2 28/10): ironia da profissão. Foto real de jaleco no gancho (Pexels 15124231, beyzahzah); a cada batida um crachá (secretária, designer, suporte de WhatsApp, financeiro) cai e fica pendurado pelo cordão no gancho. Sem voz e sem música de fundo (pedido do Diego): só o plim de cada crachá; áudio em alta entra no Instagram.",
  "size": [
   1080,
   1920
@@ -8,7 +8,7 @@
  "duration": 13.5,
  "lines": [
   {
-   "text": "Fiz nutrição pra cuidar de gente.",
+   "text": "Fiz nutrição pra\ncuidar de gente.",
    "at": -1,
    "out": 2.9
   },
@@ -30,7 +30,7 @@
    "logo": true
   },
   {
-   "text": "Fiz nutrição pra cuidar de gente.",
+   "text": "Fiz nutrição pra\ncuidar de gente.",
    "at": 12.45,
    "out": 99
   }
@@ -39,31 +39,37 @@
   {
    "role": "Secretária",
    "at": 4.2,
-   "x": 70,
-   "y": 300,
-   "r": -5
+   "r": -9,
+   "len": 300
   },
   {
    "role": "Designer",
    "at": 5.018,
-   "x": 415,
-   "y": 330,
-   "r": 5
+   "r": 7,
+   "len": 470
   },
   {
    "role": "Suporte de WhatsApp",
    "at": 5.836,
-   "x": 75,
-   "y": 640,
-   "r": 4
+   "r": -5,
+   "len": 640
   },
   {
    "role": "Financeiro",
    "at": 6.654,
-   "x": 410,
-   "y": 670,
-   "r": -4
+   "r": 4,
+   "len": 810
   }
  ],
- "drop": 12.15
+ "drop": 12.15,
+ "photo": {
+  "src": "assets/acervo/foto/pexels/jaleco-gancho-15124231-jpg.jpg",
+  "scale": 0.8997,
+  "x": -136,
+  "y": 0
+ },
+ "hook": [
+  535,
+  640
+ ]
 }
