@@ -6,7 +6,7 @@ Começo de toda conversa neste projeto
 3. O repositório diogofnazare/cauly-content-studio é só referência de marca e produto: consulte, nunca importe código nem envie nada para ele.
 4. Ao terminar um trabalho, faça commit e push no cauly-studio e no cauly-acervo, para nada se perder (a sessão na nuvem é temporária).
 
-O que produzimos (5 famílias): post estático, carrossel (6 modelos aprovados), post animado, motion da plataforma e Reels narrados com a minha voz (template reels-dinamico, motion em código, trilha e efeitos).
+O que produzimos (5 famílias): post estático, carrossel (modelos 1, 2 e 6), post animado, motion da plataforma e Reels narrados com a minha voz (template reels-dinamico, motion em código, trilha e efeitos).
 
 Como trabalhar
 - Fluxo: pauta, roteiro (skill roteiro), brief JSON, me mostrar o plano, render, revisão quadro a quadro (contact sheet), correção, entrega.
