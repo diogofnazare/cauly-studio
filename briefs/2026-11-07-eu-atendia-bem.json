@@ -5,49 +5,49 @@
       "t": "capa",
       "foto": "assets/acervo/foto/ia/2e-s1-capa.jpg",
       "foco": "50% 40%",
-      "titulo": "Eu atendia bem.\nEla é que\nnão percebia."
+      "titulo": "Ela amou a consulta.\nE nunca mais voltou."
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2e-s2-cima.jpg",
       "focoA": "50% 50%",
-      "a": "Ela tinha feito tudo certo\ne a paciente não voltou.",
+      "a": "Ela saiu daqui dizendo\nque tinha amado.",
       "fotoB": "assets/acervo/foto/ia/2e-s2-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "Eu perguntei o que a paciente\ntinha levado para casa."
+      "b": "E o que ela\nlevou pra casa?"
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2e-s3-cima.jpg",
       "focoA": "50% 50%",
-      "a": "Um plano de doze páginas\nque ela nunca mais abriu.",
+      "a": "Um plano completo.\nDoze páginas.",
       "fotoB": "assets/acervo/foto/ia/2e-s3-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "Poucas mudanças por vez.\nO resto, no retorno."
+      "b": "Ela vai lembrar de três coisas.\nEscolhe quais."
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2e-s4-cima.jpg",
       "focoA": "50% 50%",
-      "a": "E explico o porquê de cada uma,\nolhando para ela.",
+      "a": "E se ela precisar\nde mais coisa?",
       "fotoB": "assets/acervo/foto/ia/2e-s4-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "Plano que a paciente entende\naguenta a primeira semana difícil."
+      "b": "Fica pro retorno. Se ela\nentender essas, ela volta."
     },
     {
       "t": "duas",
       "fotoA": "assets/acervo/foto/ia/2e-s5-cima.jpg",
       "focoA": "50% 50%",
-      "a": "No dia seguinte, mando um resumo curto\ndo que a gente combinou.",
+      "a": "Você manda mensagem\ndepois?",
       "fotoB": "assets/acervo/foto/ia/2e-s5-baixo.jpg",
       "focoB": "50% 50%",
-      "b": "A Cauly monta o resumo da consulta.\nEu reviso antes de mandar."
+      "b": "No dia seguinte. Com as palavras\nque ela mesma usou."
     },
     {
       "t": "fim",
       "foto": "assets/acervo/foto/ia/2e-s6-fim.jpg",
       "foco": "50% 50%",
-      "titulo": "O que a paciente\nleva para casa\nda consulta?",
+      "titulo": "Quantas pacientes\namaram a consulta\ne não voltaram?",
       "cta": "Conta nos comentários"
     }
   ],
@@ -57,7 +57,7 @@
   ],
   "legenda": {
     "densidade": "explicativa",
-    "instagram": "Atender bem e a paciente perceber que foi bem atendida são coisas diferentes.\n\nEla lembra do que entendeu, não do que recebeu. Poucas mudanças por vez, o porquê de cada uma explicado olhando para ela e um resumo curto no dia seguinte fazem a consulta continuar dentro de casa.\n\nO que a paciente leva para casa da consulta? Conta nos comentários.",
+    "instagram": "Ela saiu dizendo que tinha amado. Levou um plano completo para casa. E não voltou.\n\nA paciente não lembra do que recebeu, lembra do que entendeu. E sente quando a nutri lembra do que ela disse.\n\nQuantas pacientes amaram a consulta e não voltaram? Conta nos comentários.",
     "hashtags": [
       "#nutricionista",
       "#nutricaoclinica",
@@ -65,8 +65,8 @@
       "#atendimentonutricional",
       "#vidadenutricionista"
     ],
-    "alt": "Carrossel com duas nutricionistas: a mais nova não entende por que a paciente não voltou, e a mais experiente mostra como entrega poucas mudanças por vez, explica cada uma e manda um resumo no dia seguinte.",
-    "threads": "Eu atendia bem. Ela é que não percebia.\n\nEla saía com um plano de doze páginas e nunca mais abria. Hoje entrego poucas mudanças por vez, explico o porquê de cada uma e mando um resumo curto no dia seguinte.\n\nO que a paciente leva para casa da consulta?",
+    "alt": "Carrossel com duas nutricionistas: a mais nova conta que a paciente amou a consulta e não voltou; a mais experiente pergunta o que ela levou para casa, sugere escolher três mudanças e conta que no dia seguinte manda uma mensagem com as palavras da própria paciente.",
+    "threads": "Ela amou a consulta. E nunca mais voltou.\n\nSaiu com um plano completo de doze páginas. Lembrou de quase nada. A paciente lembra do que entendeu, e sente quando a nutri lembra do que ela disse.\n\nQuantas pacientes amaram a consulta e não voltaram?",
     "threads_tag": "Nutricionistas"
   }
 }

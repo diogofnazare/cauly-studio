@@ -59,6 +59,8 @@ Registre sempre o link de origem de cada arquivo.
 - Toda peça sai com legenda (`docs/legendas.md`): tamanho inverso ao quanto a peça já explica, CTA igual ao da peça,
   fonte de todo número, até 5 hashtags de nutricionista e do tema. Nada de #reels, #viral, #explore.
 - Não diga "pronto" sem ter aberto e checado o PNG / contact sheet.
+- Reels: motion próprio (cenários, objetos, metáforas, não só a interface) conta a história; b-roll só dá clima e
+  ocupa no máximo um terço das batidas. Ver `docs/reels-modelos.md` e `docs/motion-cenas.md`.
 - Músicas, fotos e b-roll só de fontes livres ou do próprio time. Nunca reaproveite marca, voz ou música de referência.
 
 ## Esforço sugerido (Opus)

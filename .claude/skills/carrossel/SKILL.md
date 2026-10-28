@@ -10,7 +10,8 @@ Template único: `templates/carrossel-editorial`. Os modelos em uso (1, 2 e 6) e
 O template antigo `templates/carrossel` não é mais usado para feed.
 
 ## Fluxo (sempre nesta ordem)
-1. **Decidir com o usuário:** tema, o que falar e como falar (roteiro/copy slide a slide).
+1. **Decidir com o usuário:** tema, o que falar e como falar (roteiro/copy slide a slide). A copy segue
+   `docs/guia-de-copy.md` (fórmula do modelo na seção 7; modelo 2, seção 8) e a skill `roteiro`.
 2. **Escolher o modelo:**
 
 | Conteúdo | Modelo |
