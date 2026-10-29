@@ -76,6 +76,44 @@ Nunca dizemos: "trabalhe menos", "descanse", "deixa pra amanhã", "você merece"
   volta ao ponto de partida (o plano que ficou aberto pela metade).
 - Sem emoji, sem exclamação, sem itálico. Número só com fonte.
 
+## 4b. Fluidez: o roteiro é uma história, não uma lista (Diego, 29/10)
+
+O Diego reprovou 4 versões seguidas do Reels "sair da consulta com tudo pronto" pelo mesmo motivo: as frases eram
+boas sozinhas, mas não se ligavam. Cada uma abria um assunto novo, e a narrativa não prendia. Regra: **escreva o
+roteiro inteiro como texto corrido antes de cortar em batidas**, e só mostre quando ele se ler de uma vez.
+
+**Como ligar as frases**
+- **Palavra-fio:** uma ideia atravessa o vídeo e volta no gancho, na virada e no CTA ("a consulta dura uma hora"
+  → "a consulta não acabou" → "sair da consulta com tudo pronto" → "que a consulta acabe quando ela vai embora").
+- **Conectivos de fala**, um por transição:
+  | Função | Conectivos | Exemplo |
+  |---|---|---|
+  | Contrariar o que todo mundo acha | mas, só que, na verdade | "Dizem que a consulta dura uma hora. Mas ela começa antes." |
+  | Avançar na cena | aí, e quando, depois que, enquanto | "Aí a paciente chega, e eu escuto tudo." |
+  | Explicar a dor | porque, é que | "Porque à noite, com a casa dormindo, eu tento lembrar cada palavra." |
+  | Virar para o desejo | por isso, foi aí que, então | "Por isso o meu sonho é sair da consulta com tudo pronto." |
+  | Abrir a solução (conceito) | e se, imagina | "E se a consulta fosse transcrita...?" |
+- **Palavra-ponte:** a frase seguinte repete ou responde uma palavra da anterior ("ela vai embora feliz. Só que a
+  consulta não acabou.").
+- **Um só tempo e um só ponto de vista:** a mesma paciente, o mesmo dia, a mesma voz (eu ou você, nunca alternando
+  sem motivo; a troca para "você" só na solução e no CTA, quando a nutri da Cauly fala com quem assiste).
+
+**Testes antes de mostrar**
+1. Leitura corrida em voz alta, sem a tabela: soa como alguém contando, não como slides.
+2. Teste do "e aí?": cada frase responde a pergunta que a anterior deixou.
+3. Teste da troca: se duas frases podem trocar de lugar sem perda, não estão ligadas.
+4. Teste do corte: se uma frase pode sair sem fazer falta, ela sai.
+5. Nota de 1 a 5 por transição; tudo 4 ou mais.
+
+**Antes e depois** (Reels "tudo pronto", 29/10)
+- Antes (v4, frases soltas): "Eu atendo cada paciente duas vezes. A primeira, ela vê. [...] Ela sai e manda: amei,
+  nutri. Quando chega meu plano? A segunda é à noite." A mensagem da paciente interrompe a ideia das duas consultas,
+  e a frase seguinte não responde a ela.
+- Depois (v5, texto corrido): "Dizem que a consulta dura uma hora. Mas ela começa antes, no WhatsApp, marcando
+  horário e confirmando pagamento. Aí a paciente chega, e eu escuto tudo, até o que ela quase não contou. Ela vai
+  embora feliz. Só que a consulta não acabou. Porque à noite, com a casa dormindo, eu tento lembrar cada palavra
+  dela pra montar o plano. Por isso o meu sonho é sair da consulta com tudo pronto."
+
 ## 5. Ganchos
 
 Regra: **a primeira frase é algo que alguém diria ou pensaria naquela cena, e já dói.** Não é manchete, não é
@@ -201,6 +239,7 @@ As versões novas de 2D, 2E e 2F estão nos briefs `briefs/2026-11-04-minha-agen
 ---
 
 ## 9. Checklist antes de mostrar ao Diego
+- [ ] Escrevi o texto corrido antes da tabela, e ele passa nos 5 testes de fluidez (seção 4b)?
 - [ ] O gancho é uma fala ou pensamento e dói na primeira frase?
 - [ ] Uma nutri comum se reconhece? Alguma paciente ficou caricata?
 - [ ] Li em voz alta: alguma frase soa escrita, telegráfica ou de manual?
