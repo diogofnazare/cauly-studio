@@ -11,7 +11,25 @@ de cada tarefa), `brand/brand.md` (voz), `brand/DORES.md` (cenas), `docs/reels-m
 `docs/legendas.md` (legenda e hashtags) e, para carrossel, `docs/carrossel-modelos.md`.
 Passe o checklist da seção 9 do guia antes de mostrar ao Diego.
 
+## Passo obrigatório: fluidez antes da tabela (Diego, 29/10)
+O roteiro nasce como **um texto corrido**, falado de ponta a ponta, e só depois é cortado em batidas. Frases soltas
+empilhadas numa tabela não conectam (foram 4 versões reprovadas do Reels "tudo pronto" por isso). Siga a seção 4b
+do `docs/guia-de-copy.md`:
+1. Escolha a **palavra-fio** (a ideia que atravessa o vídeo inteiro, ex.: "a consulta") e o arco em uma linha:
+   o que a nutri acredita no começo, o que ela descobre, o que ela quer no fim.
+2. Escreva o texto corrido. Cada frase pega algo da anterior: um **conectivo** (mas, só que, aí, e quando, porque,
+   por isso, e se) ou uma **palavra-ponte** repetida. Nenhuma frase pode ser apagada sem fazer falta.
+3. Teste do "e aí?": entre cada par de frases, a segunda responde a pergunta que a primeira deixou.
+   Se a ordem de duas frases pode ser trocada sem perda, elas não estão ligadas: reescreva.
+4. Dê nota de 1 a 5 a cada transição. Só mostre ao Diego com todas em 4 ou mais.
+5. Rascunhe 3 versões internamente e mostre **uma** (a melhor), com o texto corrido em cima e a tabela embaixo.
+   No máximo uma alternativa, e só de gancho.
+Vale igual para carrossel: a última frase de um slide puxa a primeira do próximo.
+Com mais de um personagem, a tabela ganha a coluna "Quem" e a passagem entre eles é marcada em voz, som e tela
+(guia, seção 4b).
+
 ## Entrega (sempre neste formato)
+0. **Texto corrido** do roteiro inteiro, com a palavra-fio destacada, antes de qualquer tabela.
 1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e por quê, em uma linha.
 2. **3 ganchos** de tipos diferentes, cada um com: frase falada (≤ 12 palavras), texto na tela (≤ 8 palavras),
    o que aparece no primeiro frame (com movimento).
@@ -60,6 +78,9 @@ Passe o checklist da seção 9 do guia antes de mostrar ao Diego.
 - Voz, tela e som travam a mesma ideia nos 3 primeiros segundos; descrever os três no roteiro.
 
 ## Autochecagem antes de entregar
+- Li o texto corrido em voz alta, de uma vez: soa como uma pessoa contando uma história, ou como frases de post
+  coladas? Toda transição tem conectivo ou palavra-ponte e nota 4 ou mais?
+- A palavra-fio aparece no gancho, na virada e no CTA (o fim fecha o círculo do começo)?
 - O gancho para o dedo sem precisar de som?
 - Dá para trocar a Cauly por outra marca e o roteiro continuar igual? Se sim, está genérico: reescreva.
 - Cada batida tem uma imagem que muda? Alguma tela parada passa de 4 s?
