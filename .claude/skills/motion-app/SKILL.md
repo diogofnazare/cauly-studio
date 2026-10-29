@@ -38,6 +38,10 @@ Fluxo verificado: ficha da paciente → **Iniciar consulta** → **Painel de con
 - `index.html`: `TIMELINE` (todas as batidas), `K` (câmera), trajetória do cursor e estados em `seek(t)`.
 - Brief (`briefs/_modelos/motion-app.json`): hook, legendas, paciente, formulários, histórico, falas da transcrição.
 
+## Legenda (obrigatória)
+Motion sem voz é peça enxuta: a legenda explica o que a tela mostra, sem inventar funcionalidade. Regras em `docs/legendas.md`; bloco `legenda` no brief,
+`python engine/tools/legenda.py checar briefs/X.json` e `exportar` para entregar `out/X-legenda.md` junto da peça.
+
 ## Para uma feature nova
 1. Confirme no product map que a feature é `available`. Leia a réplica correspondente no Cauly Video Studio.
 2. Escreva o roteiro em batidas: tela → alvo → ação → estado → (pico) → resultado → assinatura. Máx. ~25 s.

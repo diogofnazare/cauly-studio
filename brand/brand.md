@@ -35,10 +35,11 @@ Valores: Simplicidade · Conexão · Inteligência.
 **Carolina, 28 anos, nutricionista com consultório próprio.** Atende bem, mas perde noite com
 planilha, prontuário atrasado, mensagem de paciente e financeiro. Quer eficiência sem perder
 o cuidado. Desconfia de software "revolucionário".
+Persona detalhada, mapa de dores e mercado: `docs/estudo-dor-e-mercado.md`. Como escrever: `docs/guia-de-copy.md`.
 
 ## Dores que usamos (banco de temas)
 
-1. Prontuário feito depois das 22h.
+1. Prontuário feito depois que a casa já dormiu.
 2. Paciente que some antes do 3º retorno.
 3. Plano alimentar refeito do zero toda consulta.
 4. Agenda, WhatsApp, planilha e PDF espalhados.

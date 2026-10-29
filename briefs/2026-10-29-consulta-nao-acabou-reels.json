@@ -1,0 +1,596 @@
+{
+ "_nota": "Reels 'A consulta não acabou' (29/10/2026): a consulta começa antes (WhatsApp, Pix, Instagram) e não acaba depois (plano à noite); a IA de fora não sabe como ela prescreve, não conhece a paciente e não entra no software; 'Imagina se não fosse assim.' Fundador responde: 'A gente tá prestes a mudar isso. Comenta CAULY.' Nutri = Carla (ElevenLabs, take A, atempo 1,08); fundador = Arnold (take B, atempo 1,04). Renata Lopes é paciente fictícia. Fotos Pexels 12673988, 15319040 e avatar 5379785. Nenhuma marca de IA nomeada.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 40.7,
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 2.12,
+   "text": "Dizem que a consulta leva uma hora."
+  },
+  {
+   "at": 2.36,
+   "end": 4.12,
+   "text": "Mas ela começa muito antes:"
+  },
+  {
+   "at": 4.39,
+   "end": 6.21,
+   "text": "no WhatsApp, marcando horário,"
+  },
+  {
+   "at": 6.51,
+   "end": 8.39,
+   "text": "no Instagram, gravando conteúdo."
+  },
+  {
+   "at": 8.69,
+   "end": 9.93,
+   "text": "Aí a paciente chega,"
+  },
+  {
+   "at": 10.16,
+   "end": 11.49,
+   "text": "e eu escuto tudo,"
+  },
+  {
+   "at": 11.7,
+   "end": 13.5,
+   "text": "até o que ela quase não contou."
+  },
+  {
+   "at": 13.76,
+   "end": 14.95,
+   "text": "Ela vai embora feliz."
+  },
+  {
+   "at": 15.15,
+   "end": 16.88,
+   "text": "Só que a consulta não acabou."
+  },
+  {
+   "at": 17.16,
+   "end": 19.13,
+   "text": "Porque à noite ainda tem o plano dela,"
+  },
+  {
+   "at": 19.31,
+   "end": 20.63,
+   "text": "alimento por alimento."
+  },
+  {
+   "at": 20.78,
+   "end": 21.55,
+   "text": "Aí eu pensei:"
+  },
+  {
+   "at": 21.8,
+   "end": 23.13,
+   "text": "joga tudo numa IA."
+  },
+  {
+   "at": 23.35,
+   "end": 25.15,
+   "text": "Só que ela não sabe como eu prescrevo."
+  },
+  {
+   "at": 25.3,
+   "end": 26.76,
+   "text": "Não conhece a minha paciente."
+  },
+  {
+   "at": 26.98,
+   "end": 29.83,
+   "text": "E não entra no meu software pra escrever do jeito que eu quero."
+  },
+  {
+   "at": 30.1,
+   "end": 32.49,
+   "text": "No fim, sou eu reescrevendo tudo."
+  },
+  {
+   "at": 33.11,
+   "end": 34.73,
+   "text": "Imagina se não fosse assim."
+  },
+  {
+   "at": 35.48,
+   "end": 37.97,
+   "text": "Pois é. A gente tá prestes a mudar isso.",
+   "voz": "fundador"
+  },
+  {
+   "at": 38.18,
+   "end": 39.82,
+   "text": "Comenta CAULY pra saber mais.",
+   "voz": "fundador"
+  }
+ ],
+ "keywords": [
+  "consulta",
+  "antes",
+  "whatsapp",
+  "instagram",
+  "tudo",
+  "feliz",
+  "acabou",
+  "plano",
+  "ia",
+  "prescrevo",
+  "paciente",
+  "software",
+  "reescrevendo"
+ ],
+ "sfx": [
+  {
+   "at": 0.05,
+   "type": "thump"
+  },
+  {
+   "at": 0.0,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 2.75,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 3.15,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 3.55,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 3.95,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 4.5,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 5.6,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 6.0,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 13.95,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 15.3,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 5.1,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 6.6,
+   "type": "click"
+  },
+  {
+   "at": 19.35,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 19.55,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 19.75,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 21.0,
+   "type": "tick"
+  },
+  {
+   "at": 23.6,
+   "type": "buzz",
+   "g": 0.6
+  },
+  {
+   "at": 25.45,
+   "type": "buzz",
+   "g": 0.6
+  },
+  {
+   "at": 27.2,
+   "type": "buzz",
+   "g": 0.6
+  },
+  {
+   "at": 25.75,
+   "type": "click"
+  },
+  {
+   "at": 27.35,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 28.25,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 30.55,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 30.95,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 31.35,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 31.75,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 32.75,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 35.2,
+   "type": "riser",
+   "g": 0.6
+  },
+  {
+   "at": 38.18,
+   "type": "pop",
+   "g": 0.5
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "antes",
+   "caps": false,
+   "shake": [
+    0.05,
+    2.75,
+    3.15,
+    3.55,
+    3.95
+   ],
+   "blocos": [
+    {
+     "t": "WhatsApp",
+     "d": "marcar horário",
+     "at": 2.75
+    },
+    {
+     "t": "Pagamento",
+     "d": "confirmar o Pix",
+     "at": 3.15
+    },
+    {
+     "t": "Instagram",
+     "d": "gravar conteúdo",
+     "at": 3.55
+    },
+    {
+     "t": "Dúvidas",
+     "d": "antes de ela chegar",
+     "at": 3.95
+    }
+   ],
+   "lines": [
+    {
+     "t": "Dizem que a consulta\nleva **uma hora.**",
+     "at": 0.0,
+     "y": 250,
+     "out": 2.25
+    },
+    {
+     "t": "Mas ela começa\nmuito **antes.**",
+     "at": 2.36,
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 4.39,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "contato": {
+     "nome": "Renata Lopes",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/pexels/avatar-renata-5379785-jpg.jpg"
+    },
+    "data": "Segunda-feira",
+    "msgs": [
+     {
+      "txt": "Oi, nutri. Tem horário essa semana?",
+      "at": 4.5,
+      "h": "09:12"
+     },
+     {
+      "txt": "Tenho quinta de manhã. Pode ser?",
+      "me": true,
+      "at": 5.1,
+      "h": "09:20"
+     },
+     {
+      "txt": "Pode sim. Já te mando o Pix",
+      "at": 5.6,
+      "h": "09:21"
+     },
+     {
+      "k": "doc",
+      "nome": "comprovante-pix.pdf",
+      "info": "1 página • PDF • 84 kB",
+      "at": 6.0,
+      "h": "09:23"
+     }
+    ]
+   }
+  },
+  {
+   "at": 6.51,
+   "kind": "cena",
+   "scene": "festa",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/12673988-jpg.jpg",
+   "rec": true,
+   "rec0": 3
+  },
+  {
+   "at": 8.69,
+   "kind": "cena",
+   "scene": "festa",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319040-jpg.jpg",
+   "fala": "Tenho vergonha de contar, mas eu como escondido à noite.",
+   "quem": "Renata, na consulta",
+   "tfala": 11.75,
+   "fy": 1120
+  },
+  {
+   "at": 13.76,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "zoom": [
+    15.4,
+    16.6,
+    1.16,
+    1250
+   ],
+   "wa": {
+    "contato": {
+     "nome": "Renata Lopes",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/pexels/avatar-renata-5379785-jpg.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Segunda-feira"
+     },
+     {
+      "txt": "Tenho quinta de manhã. Pode ser?",
+      "me": true,
+      "h": "09:20"
+     },
+     {
+      "txt": "Pode sim. Já te mando o Pix",
+      "h": "09:21"
+     },
+     {
+      "k": "doc",
+      "nome": "comprovante-pix.pdf",
+      "info": "1 página • PDF • 84 kB",
+      "h": "09:23"
+     },
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "txt": "Amei a consulta, nutri",
+      "at": 13.95,
+      "h": "11:42"
+     },
+     {
+      "txt": "Quando chega o meu plano?",
+      "at": 15.3,
+      "h": "11:42",
+      "hl": 15.7
+     }
+    ]
+   }
+  },
+  {
+   "at": 17.16,
+   "kind": "cena",
+   "scene": "plano",
+   "in": "whip",
+   "label": "Plano alimentar · Renata",
+   "tfill": 17.45,
+   "tqty": 19.35,
+   "tadj": 20.0,
+   "tex": 99
+  },
+  {
+   "at": 20.78,
+   "kind": "cena",
+   "scene": "iachat",
+   "in": "whip",
+   "y": 700,
+   "texto": "Monta o plano da Renata com tudo o que ela contou",
+   "tclose": 99
+  },
+  {
+   "at": 23.35,
+   "kind": "cena",
+   "scene": "escada",
+   "in": "whip",
+   "marca": "×",
+   "degraus": [
+    "Como eu prescrevo",
+    "A paciente",
+    "Meu software"
+   ],
+   "steps": [
+    {
+     "al": 23.6
+    },
+    {
+     "al": 25.45
+    },
+    {
+     "al": 27.2
+    }
+   ],
+   "msgs": [
+    {
+     "at": 23.45,
+     "de": "ia",
+     "tipo": "plano",
+     "label": "Plano · Renata",
+     "linhas": [
+      [
+       "Café",
+       "Pão com manteiga"
+      ],
+      [
+       "Almoço",
+       "Arroz, feijão e frango"
+      ],
+      [
+       "Noite",
+       "Lanche da noite",
+       "ela belisca à noite"
+      ]
+     ],
+     "riscos": [
+      null,
+      null,
+      25.75
+     ]
+    },
+    {
+     "at": 27.35,
+     "de": "eu",
+     "t": "Coloca no meu modelo"
+    },
+    {
+     "at": 28.25,
+     "de": "ia",
+     "t": "Não tenho acesso ao seu software. Copie e cole o texto."
+    }
+   ]
+  },
+  {
+   "at": 30.1,
+   "kind": "cena",
+   "scene": "encaixa",
+   "in": "whip",
+   "label": "Meu software · Renata",
+   "tq": 30.2,
+   "tpecas": [
+    30.55,
+    30.95,
+    31.35,
+    31.75
+   ],
+   "tporcao": [
+    32.1,
+    32.3,
+    32.5,
+    32.7
+   ],
+   "tpdf": 32.75
+  },
+  {
+   "at": 33.11,
+   "kind": "type",
+   "in": "zoom",
+   "caps": false,
+   "theme": "dark",
+   "lines": [
+    {
+     "t": "Imagina se não\nfosse **assim.**",
+     "at": 33.15,
+     "y": 780
+    }
+   ]
+  },
+  {
+   "at": 35.48,
+   "kind": "end",
+   "theme": "light",
+   "in": "flash",
+   "caps": false,
+   "fade": 0,
+   "quem": "Fundador da Cauly",
+   "qy": 500,
+   "t": "A gente tá prestes\na **mudar isso.**",
+   "ty": 620,
+   "t2": "Comenta **CAULY**\npra saber mais.",
+   "at2": 38.18,
+   "campo": "CAULY",
+   "tcampo": 2.8,
+   "tlogo": 38.7
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "A consulta da nutricionista não acaba quando a paciente vai embora.\n\nDepois vem o plano alimentar, à noite, e a IA genérica não ajuda: ela não sabe como você prescreve nem conhece a sua paciente.\n\nComenta CAULY pra saber mais.",
+  "hashtags": [
+   "#nutricionista",
+   "#planoalimentar",
+   "#atendimentonutricional",
+   "#rotinadenutricionista",
+   "#consultoriodenutricao"
+  ],
+  "alt": "Reels narrado por uma nutricionista: a consulta leva uma hora, mas começa antes, no WhatsApp e no Instagram. Ela escuta a paciente, que vai embora feliz e pergunta quando chega o plano. À noite, ela monta o plano alimento por alimento, tenta uma IA que não conhece seu jeito de prescrever, a paciente nem o software dela, e acaba reescrevendo tudo. No fim, o fundador da Cauly diz que estão prestes a mudar isso e pede para comentar CAULY.",
+  "tiktok": "Nutricionista: a consulta não acaba quando a paciente vai embora. Comenta CAULY pra saber mais.",
+  "tiktok_hashtags": [
+   "#nutricionista",
+   "#nutri",
+   "#planoalimentar",
+   "#rotinadenutricionista"
+  ]
+ }
+}

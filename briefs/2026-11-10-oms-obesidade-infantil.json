@@ -1,0 +1,88 @@
+{
+ "fundo": "grao",
+ "slides": [
+  {
+   "t": "manchete",
+   "foto": "assets/acervo/foto/pexels/8443281-jpg.jpg",
+   "foco": "50% 50%",
+   "titulo": "Na consulta da criança,",
+   "tarja": "quem fala é a mãe.",
+   "sub": "A OMS publicou a primeira diretriz →"
+  },
+  {
+   "t": "recorte",
+   "titulo": "Saiu a primeira\ndiretriz.",
+   "veiculo": "OPAS · outubro de 2026",
+   "manchete": "WHO issues ==first global guidelines== on child and adolescent obesity",
+   "autores": "Organização Mundial da Saúde",
+   "fonte": "Fonte: OMS. WHO issues first global guidelines on child and adolescent obesity, outubro de 2026 (via OPAS)."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/acervo/foto/pexels/5905683-jpg.jpg",
+   "tag": "Na consulta",
+   "titulo": "A criança conta\noutra coisa.",
+   "apoio": "O que ela come na escola **a mãe nem sempre sabe.**"
+  },
+  {
+   "t": "numero",
+   "escuro": true,
+   "valor": "8%",
+   "frase": "de 5 a 19 anos vivem com obesidade. Eram 2% em 1990.",
+   "fonte": "Fonte: OMS. WHO issues first global guidelines on child and adolescent obesity, outubro de 2026 (via OPAS)."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/acervo/foto/pexels/7492948-jpg.jpg",
+   "tag": "O cuidado",
+   "titulo": "O tratamento\né longo.",
+   "apoio": "A base é alimentação, atividade física e **acompanhamento.**"
+  },
+  {
+   "t": "fluxo",
+   "escuro": false,
+   "titulo": "Onde você entra.",
+   "etapas": [
+    [
+     "Antes",
+     "Escute a família inteira."
+    ],
+    [
+     "Durante",
+     "**Registre o que cada um contou.**",
+     true
+    ],
+    [
+     "Depois",
+     "Retome na próxima consulta."
+    ]
+   ],
+   "fonte": "Base: OMS, diretriz sobre obesidade em crianças e adolescentes, 2026."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/acervo/foto/pexels/5905436-jpg.jpg",
+   "foco": "50% 50%",
+   "titulo": "Mande para uma colega\nque atende criança.",
+   "apoio": "E salve para a próxima consulta."
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A OMS publicou em outubro a primeira diretriz global sobre obesidade em crianças e adolescentes.\n\nA obesidade de 5 a 19 anos passou de 2% em 1990 para 8%. A base do tratamento é alimentação, atividade física e mudança de comportamento, com acompanhamento. Na consulta, a mãe conta uma parte e a criança conta outra, e as duas precisam voltar com você no retorno.\n\nFonte: Organização Mundial da Saúde, via OPAS, outubro de 2026.\n\nManda para uma colega que atende criança.",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoinfantil",
+   "#obesidade",
+   "#acompanhamentonutricional",
+   "#nutricaoclinica"
+  ],
+  "alt": "Carrossel: mão de criança segurando a de um adulto, recorte da notícia da OMS, número 8% de 5 a 19 anos com obesidade, lancheiras, adulto ajudando criança no prato.",
+  "threads": "A OMS publicou a primeira diretriz global sobre obesidade em crianças e adolescentes. De 5 a 19 anos, a obesidade foi de 2% em 1990 para 8%.\n\nA base é alimentação, atividade física e acompanhamento. Na consulta, a mãe conta uma coisa e a criança outra.\n\nComo você registra o que cada um contou?",
+  "threads_tag": "Nutrição"
+ }
+}

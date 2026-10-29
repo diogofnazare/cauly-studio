@@ -5,6 +5,7 @@
 <title>Cauly · Reels dinâmico (narrado com motion)</title>
 <link rel="stylesheet" href="../../brand/tokens.css">
 <link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/whatsapp.css">
 <style>
 /* REELS DINÂMICO — 1080×1920, voz do fundador + vídeo em movimento + tipografia cinética + telas da plataforma.
    Regras de edição (docs/reels-modelos.md): algo muda a cada 2–4 s, transição motivada em todo corte,
@@ -91,11 +92,312 @@
 .arena ~ .cap2 { text-shadow: 0 0 28px var(--night), 0 0 60px var(--night); }
 .engr { display: flex; align-items: center; justify-content: center; font-family: var(--serif); color: rgba(255,255,255,.85); letter-spacing: -.03em; }
 .glow { filter: drop-shadow(0 0 40px color-mix(in srgb, var(--green-soft) 70%, transparent)); }
+/* mundo claro: depois da virada, tudo que fala da Cauly acontece em fundo claro e arejado */
+.seg.light { background: radial-gradient(ellipse 95% 70% at 50% 38%, var(--paper) 0%, var(--paper) 45%, var(--surface) 100%); }
+.light .cap2, .light .ov { color: var(--ink); text-shadow: none; }
+.light .tl { color: var(--ink); } .light .tl b { color: var(--moss); }
+.light .rec { color: var(--ink); } .light .bar { background: var(--moss); }
+.light .tagf { color: var(--muted); }
+.light .mcard { box-shadow: 0 24px 60px rgba(0,0,0,.10); border: 1.5px solid var(--border); }
+.light .mcard .ic { background: var(--moss); }
+.light .resumo { box-shadow: 0 40px 100px rgba(0,0,0,.14), 0 0 0 1.5px var(--border); }
+.light .device { box-shadow: 0 50px 110px rgba(0,0,0,.16), 0 0 0 1.5px var(--border); }
+.light .endlg { color: var(--ink); } .light .endh { color: var(--moss); }
+/* clareia: a luz da Cauly abre o escuro e desembaraça as linhas */
+.sun { position: absolute; left: 540px; top: 960px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: var(--paper); will-change: transform; }
+.halo { position: absolute; left: 540px; top: 960px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: radial-gradient(circle, transparent 58%, color-mix(in srgb, var(--green-soft) 80%, transparent) 70%, transparent 74%); will-change: transform, opacity; }
+/* semana: a mesma rotina se repete todo dia (agenda desenhada em código) */
+.wk { position: absolute; left: 90px; width: 900px; border-radius: 28px; background: var(--paper); color: var(--ink); padding: 34px 30px 36px; box-shadow: 0 40px 100px rgba(0,0,0,.5); will-change: transform, opacity; }
+.wk .k { display: flex; align-items: center; gap: 12px; font: 700 24px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+.wk .k i { width: 34px; height: 34px; border-radius: 10px; background: var(--green-soft); }
+.wk .cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.wk .d { font: 700 26px var(--sans); letter-spacing: .1em; color: var(--muted); text-align: center; padding-bottom: 12px; border-bottom: 1.5px solid var(--border); margin-bottom: 12px; }
+.wk .b { height: 112px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--border); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; text-align: center; font: 600 25px/1.12 var(--sans); color: var(--ink-2); will-change: transform, opacity; }
+.wk .b.late { background: var(--night); color: var(--paper); border-color: var(--night); font-size: 36px; font-weight: 800; }
+.wk.ghost { box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.shard { position: absolute; left: 540px; top: 960px; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; will-change: transform, opacity; }
+.peso { position: absolute; font-family: var(--serif); font-size: 64px; line-height: 1; letter-spacing: -.02em; color: rgba(255,255,255,.55); white-space: nowrap; will-change: transform, opacity, filter; }
+/* relógio desenhado em código: a noite extra (18h–22h) some quando o ponteiro volta */
+.dial { position: absolute; left: 540px; width: 760px; height: 760px; will-change: transform, opacity; filter: drop-shadow(0 30px 60px rgba(0,0,0,.12)); }
+.leafx { position: absolute; left: 540px; top: 960px; width: 220px; height: 220px; will-change: transform; }
+.leafx img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* cena: objetos da noite de trabalho desenhados em código (Reels de dor, escuro do começo ao fim) */
+#cclock { position: absolute; top: 200px; right: 70px; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 12px 26px 12px 20px; border-radius: 44px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.2); font: 800 48px/1 var(--sans); color: var(--paper); font-variant-numeric: tabular-nums; opacity: 0; transform-origin: 100% 50%; will-change: transform, opacity; }
+#cclock small { font: 700 20px var(--sans); letter-spacing: .16em; color: rgba(255,255,255,.55); }
+#cclock i { width: 26px; height: 26px; border-radius: 50%; border: 3.5px solid rgba(255,255,255,.7); position: relative; }
+#cclock i::after { content: ""; position: absolute; left: 8px; top: 3px; width: 3.5px; height: 8px; background: rgba(255,255,255,.7); border-radius: 2px; }
+.lamp { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 42% at 50% 16%, color-mix(in srgb, var(--marca-texto) 40%, transparent) 0%, color-mix(in srgb, var(--marca-texto) 10%, transparent) 45%, transparent 75%); will-change: opacity; }
+.bigclock { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font: 800 300px/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.04em; color: var(--paper); white-space: nowrap; will-change: transform; }
+.bigclock .dg { display: inline-block; position: relative; overflow: hidden; height: 310px; vertical-align: top; }
+.bigclock .dg b { display: block; font-weight: 800; }
+.bigclock .dg b + b { position: absolute; left: 0; top: 0; }
+.nc { position: absolute; border-radius: 28px; background: var(--paper); color: var(--ink); padding: 28px 30px 30px; box-shadow: 0 40px 100px rgba(0,0,0,.55); will-change: transform, opacity; }
+.nc .nh { display: flex; align-items: center; gap: 14px; font: 700 22px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+.nc .nh i { width: 36px; height: 36px; border-radius: 10px; background: var(--green-soft); flex: none; }
+.nc .rw { display: flex; align-items: center; gap: 20px; height: 84px; border-top: 1.5px solid var(--border); font: 600 30px var(--sans); color: var(--ink-2); }
+.nc .rw em { font-style: normal; font: 700 26px var(--sans); color: var(--muted); width: 90px; flex: none; font-variant-numeric: tabular-nums; }
+.nc .blk { flex: 1; height: 60px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--border); display: flex; align-items: center; padding: 0 20px; font: 700 28px var(--sans); color: var(--ink); will-change: transform, background; }
+.nc .blk.on { background: var(--green-soft); border-color: var(--moss); }
+.nc .bar2 { height: 16px; border-radius: 8px; background: var(--border); margin: 14px 0; }
+.nc .fld { font: 700 20px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.nc .box { height: 64px; border-radius: 14px; border: 2px dashed var(--border); position: relative; }
+.nc .cur { position: absolute; left: 22px; top: 14px; width: 4px; height: 36px; background: var(--ink); }
+.nc .file { display: flex; align-items: center; gap: 16px; height: 70px; font: 600 28px var(--sans); color: var(--ink-2); border-top: 1.5px solid var(--border); }
+.nc .file i { width: 34px; height: 42px; border-radius: 6px; background: var(--surface); border: 2px solid var(--border); flex: none; }
+.nc.dash { background: rgba(255,255,255,.06); color: var(--paper); border: 3px dashed rgba(255,255,255,.35); box-shadow: none; }
+.nc .q { font: 800 150px/1 var(--serif); text-align: center; color: rgba(255,255,255,.55); padding: 10px 0 0; }
+.chk { position: absolute; width: 84px; height: 84px; border-radius: 50%; background: var(--moss); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 800 46px var(--sans); box-shadow: 0 10px 30px rgba(0,0,0,.35); will-change: transform; }
+.list { position: relative; height: 470px; overflow: hidden; }
+.list .ln2 { position: absolute; left: 0; right: 0; height: 94px; display: flex; align-items: center; gap: 18px; border-top: 1.5px solid var(--border); }
+.list .av { width: 58px; height: 58px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); flex: none; }
+.list .tx { flex: 1; } .list .tx b { display: block; font: 700 26px var(--sans); color: var(--ink); margin-bottom: 8px; } .list .tx s { display: block; height: 14px; border-radius: 7px; background: var(--border); text-decoration: none; }
+.lupa { position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 12px solid var(--paper); box-shadow: 0 0 0 3px rgba(0,0,0,.25), 0 20px 50px rgba(0,0,0,.4); will-change: transform; }
+.lupa::after { content: ""; position: absolute; left: 118px; top: 118px; width: 70px; height: 22px; border-radius: 11px; background: var(--paper); transform: rotate(45deg); transform-origin: 0 50%; }
+.phone { position: absolute; left: 290px; top: 420px; width: 500px; height: 900px; border-radius: 64px; background: var(--night); border: 3px solid rgba(255,255,255,.22); overflow: hidden; will-change: transform; }
+.phone .scr { position: absolute; inset: 14px; border-radius: 52px; background: var(--ink-2); }
+.phone .ph { position: absolute; left: 40px; right: 40px; top: 70px; display: flex; align-items: center; gap: 18px; font: 700 30px var(--sans); color: var(--paper); padding-bottom: 26px; border-bottom: 1.5px solid rgba(255,255,255,.12); }
+.phone .ph i { width: 64px; height: 64px; border-radius: 50%; background: var(--green-soft); }
+.phone .bb { position: absolute; left: 40px; max-width: 380px; padding: 20px 26px; border-radius: 28px 28px 28px 8px; background: var(--paper); color: var(--ink); font: 600 34px/1.25 var(--sans); will-change: transform, opacity; }
+.phone .bb.old { background: rgba(255,255,255,.14); color: rgba(255,255,255,.75); }
+.mark { background: linear-gradient(transparent 55%, var(--marca-texto) 55%) no-repeat; background-size: 0% 100%; }
+.chip { position: absolute; left: 140px; width: 800px; height: 96px; border-radius: 48px; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2); display: flex; align-items: center; gap: 20px; padding: 0 30px; font: 600 30px var(--sans); color: var(--paper); will-change: transform, opacity; }
+.chip .cl { width: 40px; height: 40px; border-radius: 50%; border: 4px solid rgba(255,255,255,.6); position: relative; flex: none; }
+.chip .cl::after { content: ""; position: absolute; left: 14px; top: 4px; width: 4px; height: 13px; background: rgba(255,255,255,.75); border-radius: 2px; transform-origin: 50% 100%; transform: rotate(var(--r, 0deg)); }
+.chip span { margin-left: auto; font: 600 24px var(--sans); color: rgba(255,255,255,.5); }
+.wk3 .cols { display: grid; grid-template-columns: 90px repeat(3, 1fr); gap: 14px; position: relative; }
+.wk3 .d { font: 700 24px var(--sans); letter-spacing: .12em; color: var(--muted); text-align: center; padding-bottom: 12px; border-bottom: 1.5px solid var(--border); }
+.wk3 .h { font: 700 26px var(--sans); color: var(--muted); height: 130px; display: flex; align-items: center; font-variant-numeric: tabular-nums; }
+.wk3 .mv { position: absolute; height: 106px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font: 700 28px var(--sans); color: var(--ink); will-change: left, top; }
+.wk3 .mv.on { background: var(--green-soft); border-color: var(--moss); }
+.grid2 { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; }
+.grid2 i { height: 34px; border-radius: 4px; background: var(--surface); border: 1.5px solid var(--border); }
+.scan { position: absolute; left: 60px; right: 60px; height: 70px; border-radius: 12px; background: color-mix(in srgb, var(--marca-texto) 45%, transparent); mix-blend-mode: multiply; will-change: transform; }
+.lap { position: absolute; left: 540px; top: 1160px; width: 0; height: 0; perspective: 1400px; }
+.lap .lid { position: absolute; left: -330px; top: -440px; width: 660px; height: 440px; border-radius: 26px 26px 6px 6px; background: var(--ink-2); border: 4px solid rgba(255,255,255,.18); transform-origin: 50% 100%; will-change: transform; overflow: hidden; }
+.lap .lid .sc { position: absolute; inset: 18px; border-radius: 12px; background: var(--paper); will-change: opacity; }
+.lap .deck { position: absolute; left: -380px; top: 0; width: 760px; height: 46px; border-radius: 6px 6px 24px 24px; background: linear-gradient(180deg, var(--muted), var(--ink-2)); }
+.lglow { position: absolute; left: 540px; top: 900px; width: 1400px; height: 1000px; margin: -500px 0 0 -700px; background: radial-gradient(ellipse at center, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 60%); will-change: opacity; }
+.tbar { position: absolute; left: 110px; width: 860px; top: 880px; height: 130px; border-radius: 26px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.2); overflow: hidden; }
+.tbar .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--green-soft); }
+.tbar .pr { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: repeating-linear-gradient(-45deg, var(--muted) 0 16px, var(--ink-2) 16px 32px); display: flex; align-items: center; padding-left: 30px; font: 800 34px var(--sans); color: var(--paper); white-space: nowrap; overflow: hidden; }
+.tbar .pp { position: absolute; right: 26px; top: 0; bottom: 0; display: flex; align-items: center; font: 800 30px var(--sans); color: var(--ink); white-space: nowrap; }
+.tlab { position: absolute; top: 1040px; font: 700 30px var(--sans); color: rgba(255,255,255,.6); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.cnt { position: absolute; left: 540px; top: 850px; width: 210px; height: 210px; margin: -105px 0 0 -105px; border-radius: 50%; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; font: 400 150px/1 var(--serif); box-shadow: 0 0 0 14px rgba(255,255,255,.12), 0 30px 80px rgba(0,0,0,.6); will-change: transform; z-index: 2; }
+.sala { position: absolute; left: 0; top: 0; width: 1520px; height: 1920px; will-change: transform; }
+.sala div { position: absolute; }
+.sala .fig { width: 0; height: 0; }
+.sala .fig .hd { left: -42px; top: 0; width: 84px; height: 84px; border-radius: 50%; background: var(--night); }
+.sala .fig .bd { left: -62px; top: 92px; width: 124px; height: 170px; border-radius: 60px 60px 18px 18px; background: var(--night); }
+/* "uma hora de consulta": blocos de tempo, plano alimentar pela metade, conversas, pilha de pendências, uma pessoa só */
+.tblk { position: absolute; left: 90px; height: 170px; border-radius: 26px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.3); display: flex; align-items: center; padding-left: 34px; font: 700 38px var(--sans); color: var(--paper); overflow: hidden; white-space: nowrap; will-change: transform, width, height, top; }
+.tblk.ab { width: 900px; justify-content: space-between; padding: 0 46px; font: 700 46px var(--sans); }
+.tblk.ab .hr { font: 800 84px/1 var(--sans); letter-spacing: -.02em; }
+.tblk.ab.cmain { font-size: 54px; } .tblk.ab.cmain span { position: relative; } .tblk.ab.cmain .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(0,0,0,.09); }
+.tblk.ab.cmain { background: var(--green-soft); border-color: var(--moss); color: var(--ink); height: 210px; }
+.tblk.ab.pre { background: rgba(255,255,255,.12); }
+.tblk.ab.pre small { font: 600 30px var(--sans); color: rgba(255,255,255,.6); }
+.festa .rec { position: absolute; left: 90px; top: 230px; padding: 16px 30px; border-radius: 44px; background: rgba(0,0,0,.55); color: var(--paper); font: 700 36px var(--sans); letter-spacing: .04em; display: flex; gap: 16px; align-items: center; }
+.festa .rec i { width: 24px; height: 24px; border-radius: 50%; background: var(--ui-record); }
+.endq { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font: 700 30px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--green-soft); }
+.light .endq { color: var(--moss); }
+.tblk.p3 { background: var(--green-soft); border-color: var(--moss); color: var(--ink); align-items: flex-start; padding-top: 58px; }
+.hw { font-family: var(--hand); font-size: 60px; line-height: 1.05; color: var(--ink); }
+.hw div { padding: 14px 0 16px; border-top: 1.5px solid var(--border); will-change: transform, opacity; }
+.pl .rw { position: relative; will-change: transform; }
+.pl .rw em { width: 250px; font-size: 25px; }
+.pl .blk { position: relative; overflow: hidden; padding: 0; }
+.pl .blk .fil { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--green-soft); }
+.pl .blk .g { position: absolute; right: 14px; top: 50%; margin-top: -21px; height: 42px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: var(--paper); font: 700 23px var(--sans); color: var(--ink); opacity: 0; }
+.pl .blk .cur { left: 0; top: 12px; }
+.pl .nh b { margin-left: auto; display: flex; align-items: center; gap: 10px; font: 700 20px var(--sans); letter-spacing: .12em; color: var(--moss); padding: 6px 14px; border-radius: 12px; }
+.pl .nh b::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--moss); }
+.pl .pg { display: flex; align-items: center; gap: 18px; margin-top: 22px; font: 700 22px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pl .pg s { flex: 1; height: 16px; border-radius: 8px; background: var(--surface); border: 1.5px solid var(--border); overflow: hidden; text-decoration: none; position: relative; }
+.pl .pg s i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--moss); }
+.zr { position: absolute; left: 30px; right: 30px; height: 112px; display: flex; align-items: center; gap: 18px; padding: 0 14px; border-radius: 22px; border-bottom: 1.5px solid rgba(255,255,255,.1); will-change: transform, opacity; }
+.zr .av { width: 66px; height: 66px; border-radius: 50%; background: rgba(255,255,255,.22); flex: none; }
+.zr .tx { flex: 1; min-width: 0; } .zr .tx b { display: block; font: 700 30px var(--sans); color: var(--paper); margin-bottom: 6px; } .zr .tx span { font: 500 25px var(--sans); color: rgba(255,255,255,.6); white-space: nowrap; }
+.zr .bd { width: 46px; height: 46px; border-radius: 50%; background: var(--green-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font: 800 25px var(--sans); flex: none; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 30px; font: 800 24px var(--sans); letter-spacing: .1em; text-transform: uppercase; background: var(--surface); color: var(--ink-2); border: 1.5px solid var(--border); }
+.pill.ok { background: var(--moss); color: var(--paper); border-color: var(--moss); }
+.thumb { height: 230px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--border); position: relative; margin-bottom: 8px; }
+.thumb::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -30px 0 0 -18px; border-left: 52px solid var(--muted); border-top: 30px solid transparent; border-bottom: 30px solid transparent; }
+.stk { position: absolute; padding: 10px 26px; background: var(--marca-texto); color: var(--ink); font: 400 52px/1 var(--hand); border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.3); will-change: transform, opacity; }
+.pess { position: absolute; left: 540px; top: 1190px; width: 0; height: 0; will-change: transform; }
+.pess div { position: absolute; background: rgba(255,255,255,.88); }
+.pess .hd { left: -46px; top: 0; width: 92px; height: 92px; border-radius: 50%; }
+.pess .bd { left: -68px; top: 102px; width: 136px; height: 190px; border-radius: 66px 66px 20px 20px; }
+.campo { position: absolute; left: 110px; right: 110px; top: 1010px; height: 104px; border-radius: 52px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.25); display: flex; align-items: center; gap: 22px; padding: 0 30px; font: 500 32px var(--sans); color: rgba(255,255,255,.5); will-change: opacity, transform; }
+.campo i { width: 58px; height: 58px; border-radius: 50%; background: var(--green-soft); flex: none; }
+.campo b { width: 4px; height: 46px; background: var(--paper); margin-right: -14px; }
+/* "hoje você nem tem paciente" (27/10/2026): agenda vazia que se enche, conversa no WhatsApp, prato esfriando,
+   notebook desde cedo e o iceberg da consulta; a fala do marido aparece em balão */
+.nc .blk.dl { background: transparent; border: 2px dashed var(--border); color: var(--muted); font-weight: 600; }
+.nc .blk.dl.on { background: var(--green-soft); border: 1.5px solid var(--moss); color: var(--ink); font-weight: 700; }
+.nc .blk .pill { margin-left: auto; padding: 6px 16px; font-size: 20px; }
+.bb2 { position: absolute; left: 36px; max-width: 400px; padding: 18px 24px; border-radius: 26px 26px 26px 8px; background: var(--paper); color: var(--ink); font: 600 30px/1.25 var(--sans); display: flex; align-items: center; gap: 14px; will-change: transform, opacity; }
+.bb2.me { left: auto; right: 36px; background: var(--green-soft); border-radius: 26px 26px 8px 26px; }
+.bb2 .fi { width: 34px; height: 42px; border-radius: 6px; background: var(--surface); border: 2px solid var(--border); flex: none; }
+.bb2 .pl { width: 0; height: 0; border-left: 22px solid var(--ink); border-top: 14px solid transparent; border-bottom: 14px solid transparent; flex: none; }
+.bb2 .wv { display: flex; align-items: center; gap: 4px; height: 50px; }
+.bb2 .wv i { width: 5px; border-radius: 3px; background: var(--muted); }
+.bb2 small { font: 700 22px var(--sans); color: var(--muted); }
+.prato { position: absolute; left: 190px; top: 640px; width: 700px; height: 700px; will-change: transform, opacity, filter; }
+.prato .pt { position: absolute; left: 50px; top: 50px; width: 600px; height: 600px; border-radius: 50%; background: var(--paper); box-shadow: 0 40px 100px rgba(0,0,0,.55), inset 0 0 0 44px var(--surface); }
+.prato .pt i { position: absolute; border-radius: 50%; }
+.prato .f1 { left: 130px; top: 140px; width: 210px; height: 190px; background: var(--green-soft); }
+.prato .f2 { left: 330px; top: 170px; width: 150px; height: 150px; background: var(--marca-texto); }
+.prato .f3 { left: 170px; top: 330px; width: 270px; height: 140px; border-radius: 80px !important; background: var(--muted); }
+.prato .gf, .prato .fc { position: absolute; top: 160px; width: 26px; height: 400px; border-radius: 13px; background: rgba(255,255,255,.7); }
+.prato .gf { left: -46px; } .prato .fc { right: -46px; }
+.win { position: absolute; width: 330px; padding: 14px 18px 16px; border-radius: 12px; background: var(--paper); border: 2px solid var(--border); box-shadow: 0 10px 24px rgba(0,0,0,.18); will-change: transform, opacity; }
+.win b { display: block; font: 700 19px var(--sans); color: var(--ink); }
+.win s { display: block; height: 10px; border-radius: 5px; background: var(--border); margin-top: 10px; text-decoration: none; }
+.ice { position: absolute; left: 0; top: 0; width: 1080px; height: 2000px; will-change: transform, opacity; }
+.ice svg { position: absolute; left: 0; top: 0; }
+.ice .tip { fill: var(--paper); }
+.ice .mass { fill: color-mix(in srgb, var(--paper) 10%, transparent); stroke: rgba(255,255,255,.35); stroke-width: 3; }
+.ice .agua { position: absolute; left: 0; right: 0; top: 1000px; height: 1000px; background: linear-gradient(180deg, color-mix(in srgb, var(--moss) 40%, transparent), transparent 75%); border-top: 4px solid rgba(255,255,255,.45); }
+.ice .tg { position: absolute; left: 730px; top: 850px; padding: 12px 26px; border-radius: 30px; background: var(--green-soft); color: var(--ink); font: 800 30px var(--sans); letter-spacing: .06em; will-change: transform, opacity; }
+.ice .it { position: absolute; left: 540px; font: 700 38px var(--sans); color: var(--paper); white-space: nowrap; will-change: transform, opacity; }
+#caps .bub2 { display: inline-block; background: var(--paper); color: var(--ink); text-shadow: none; padding: 16px 32px 18px; border-radius: 44px 44px 44px 12px; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+#caps .bub2 span.k.on { color: var(--moss); }
+/* ===== "só quem é nutri entende" (27/10/2026) ===== */
+#ccount { position: absolute; top: 200px; right: 70px; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 12px 24px; border-radius: 44px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.2); font: 800 46px/1 var(--sans); color: var(--paper); font-variant-numeric: tabular-nums; opacity: 0; transform-origin: 100% 50%; will-change: transform, opacity; }
+#ccount .dots { display: flex; gap: 8px; }
+.zh .mark { background: linear-gradient(var(--moss), var(--moss)) no-repeat; background-size: 0% 100%; padding: 0 .1em; border-radius: 6px; }
+#ccount.left { top: 1180px; right: auto; left: 40px; flex-direction: column; gap: 14px; padding: 18px 16px; font-size: 40px; transform-origin: 0 50%; } #ccount.left .dots { flex-direction: column; } #ccount .dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.22); }
+#ccount .dots i.on { background: var(--green-soft); }
+.bb2 .rot { width: 300px; border-radius: 14px; background: var(--paper); border: 3px solid var(--ink); padding: 14px 16px; font: 800 19px var(--sans); color: var(--ink); }
+.bb2 .rot b { display: block; font: 900 20px var(--sans); letter-spacing: .04em; border-bottom: 6px solid var(--ink); padding-bottom: 6px; margin-bottom: 4px; }
+.bb2 .rot div { display: flex; justify-content: space-between; border-bottom: 1.5px solid var(--ink); padding: 5px 0; font-weight: 600; }
+.bb2.pic { padding: 12px; }
+.bb2 .foto { width: 300px; height: 220px; border-radius: 16px; background: radial-gradient(circle at 40% 45%, var(--green-soft) 0 22%, transparent 23%), radial-gradient(circle at 64% 40%, var(--marca-texto) 0 14%, transparent 15%), radial-gradient(circle at 52% 66%, var(--muted) 0 18%, transparent 19%), radial-gradient(circle at 50% 52%, var(--paper) 0 44%, var(--surface) 45% 52%, #3a3f36 53%); }
+.bb2 .fig { width: 150px; height: 150px; border-radius: 50%; background: var(--marca-texto); position: relative; }
+.bb2 .fig::before, .bb2 .fig::after { content: ""; position: absolute; top: 52px; width: 18px; height: 26px; border-radius: 50%; background: var(--ink); } .bb2 .fig::before { left: 44px; } .bb2 .fig::after { right: 44px; }
+.aud { position: absolute; left: 90px; right: 90px; top: 700px; padding: 40px 44px; border-radius: 44px; background: var(--paper); box-shadow: 0 40px 100px rgba(0,0,0,.55); will-change: transform, opacity; }
+.aud .row { display: flex; align-items: center; gap: 28px; }
+.aud .pb { width: 96px; height: 96px; border-radius: 50%; background: var(--moss); flex: none; position: relative; }
+.aud .pb::after { content: ""; position: absolute; left: 38px; top: 28px; border-left: 34px solid var(--paper); border-top: 20px solid transparent; border-bottom: 20px solid transparent; }
+.aud .wv { flex: 1; display: flex; align-items: center; gap: 5px; height: 110px; }
+.aud .wv i { flex: 1; border-radius: 4px; background: var(--border); }
+.aud .wv i.on { background: var(--moss); }
+.aud .tm { margin-top: 18px; display: flex; justify-content: space-between; font: 800 40px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.aud .tm small { font: 700 26px var(--sans); color: var(--muted); align-self: center; }
+.aud .tr { margin-top: 26px; padding: 22px 26px; border-radius: 22px; background: var(--surface); font: 600 34px/1.3 var(--sans); color: var(--ink-2); opacity: 0; }
+.exm { position: absolute; left: 110px; width: 860px; top: 600px; }
+.exm .rw { height: 100px; }
+.exm .rw em { width: 330px; font-size: 28px; color: var(--ink-2); }
+.exm .vo { font: 700 34px var(--sans); color: var(--muted); text-decoration: line-through; text-decoration-thickness: 3px; width: 120px; text-align: right; }
+.exm .ar { width: 50px; text-align: center; font: 800 34px var(--sans); color: var(--muted); }
+.exm .vn { font: 800 44px var(--serif); color: var(--ink); width: 130px; text-align: right; font-variant-numeric: tabular-nums; }
+.exm .un { font: 600 22px var(--sans); color: var(--muted); margin-left: 6px; }
+.exm .tag { font: 700 20px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 18px; }
+.cft { position: absolute; width: 22px; height: 34px; border-radius: 5px; will-change: transform, opacity; }
+.fch { position: absolute; left: 130px; width: 820px; top: 560px; }
+.fch .pac { display: flex; align-items: center; gap: 24px; margin-bottom: 18px; }
+.fch .pac i { width: 96px; height: 96px; border-radius: 50%; background: var(--green-soft); }
+.fch .pac b { font: 400 54px var(--serif); color: var(--ink); } .fch .pac small { display: block; font: 600 26px var(--sans); color: var(--muted); }
+.fch .nt { font: 600 34px/1.3 var(--sans); color: var(--ink-2); padding: 18px 0; border-top: 1.5px solid var(--border); }
+.fch .nt.dim { color: var(--muted); }
+.festa { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+.festa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
+.festa .sh { position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0,0,0,.55)); }
+.festa .fala { position: absolute; left: 90px; right: 90px; padding: 34px 40px 30px; border-radius: 40px; background: var(--paper); color: var(--ink); font: 600 58px/1.14 var(--sans); letter-spacing: -.01em; transform-origin: 20% 100%; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.festa .fala::after { content: ""; position: absolute; left: 90px; bottom: -34px; border: 20px solid transparent; border-top: 22px solid var(--paper); border-left: 28px solid var(--paper); }
+.festa .fala small { display: block; margin-top: 12px; font: 500 30px var(--sans); opacity: .6; }
+.pensa { position: absolute; inset: 0; will-change: opacity; }
+.pensa .jan { position: absolute; left: 230px; top: 380px; width: 620px; height: 760px; border-radius: 24px; border: 14px solid #2a2e27; overflow: hidden; }
+.pensa .jan .ceu { position: absolute; inset: 0; }
+.pensa .jan .x { position: absolute; background: #2a2e27; } .pensa .jan .xv { left: 296px; top: 0; bottom: 0; width: 14px; } .pensa .jan .xh { top: 360px; left: 0; right: 0; height: 14px; }
+.pensa .sol { position: absolute; width: 130px; height: 130px; border-radius: 50%; }
+.pensa .cad { position: absolute; left: 400px; top: 1060px; width: 280px; height: 300px; }
+.pensa .cad .enc { position: absolute; left: 30px; top: 0; width: 220px; height: 190px; border-radius: 26px 26px 10px 10px; background: #3b4136; }
+.pensa .cad .ass { position: absolute; left: 0; top: 170px; width: 280px; height: 60px; border-radius: 16px; background: #4a5144; }
+.pensa .cad .pe { position: absolute; top: 230px; width: 16px; height: 80px; background: #2a2e27; } .pensa .cad .p1 { left: 30px; } .pensa .cad .p2 { right: 30px; }
+.pensa .bal { position: absolute; left: 470px; top: 640px; padding: 22px 30px; border-radius: 30px; background: var(--paper); font: 700 32px var(--sans); color: var(--ink); box-shadow: 0 30px 70px rgba(0,0,0,.45); will-change: transform, opacity; white-space: nowrap; }
+.pensa .bal small { display: block; font: 600 24px var(--sans); color: var(--muted); margin-top: 4px; }
+.pensa .bol { position: absolute; border-radius: 50%; background: var(--paper); will-change: opacity; }
+
+/* ===== "parei de prescrever com IA" (28/10/2026): a escada do que a IA não sabia, o chat solto, as duas anamneses
+   e a IA dentro da ficha (conceito) ===== */
+.stp { position: absolute; bottom: 0; width: 214px; border-radius: 18px 18px 6px 6px; border: 3px dashed rgba(255,255,255,.3); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 16px; font: 800 24px/1.1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.55); text-align: center; will-change: transform, opacity, background; }
+.stp.al { background: var(--marca-texto); border: 3px solid var(--marca-texto); color: var(--ink); }
+.stp.ok { background: var(--green-soft); border: 3px solid var(--moss); color: var(--ink); }
+.stp .ic { position: absolute; left: 50%; top: -74px; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 800 36px var(--sans); will-change: transform, opacity; }
+.stp.al .ic { background: var(--marca-texto); color: var(--ink); }
+.stp.ok .ic { background: var(--moss); color: var(--paper); }
+.esc { position: absolute; left: 76px; top: 330px; width: 928px; height: 250px; will-change: transform, opacity; }
+.chat { position: absolute; left: 90px; width: 900px; border-radius: 30px; background: var(--ink-2); border: 2px solid rgba(255,255,255,.14); box-shadow: 0 40px 100px rgba(0,0,0,.55); overflow: hidden; will-change: transform, opacity; }
+.chat .ch { height: 82px; display: flex; align-items: center; gap: 16px; padding: 0 30px; border-bottom: 1.5px solid rgba(255,255,255,.1); font: 700 24px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.chat .ch i { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.9), rgba(255,255,255,.25)); }
+.chat .ch u { margin-left: auto; text-decoration: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font: 700 30px var(--sans); color: rgba(255,255,255,.55); }
+.chat .bd { position: absolute; left: 0; right: 0; top: 82px; bottom: 112px; overflow: hidden; }
+.chat .inp { position: absolute; left: 24px; right: 24px; bottom: 22px; height: 70px; border-radius: 35px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.16); display: flex; align-items: center; padding: 0 28px; font: 500 28px var(--sans); color: rgba(255,255,255,.4); white-space: nowrap; overflow: hidden; }
+.chat .inp b { display: inline-block; width: 3px; height: 34px; background: var(--paper); margin-left: 4px; }
+.msg { position: absolute; max-width: 720px; padding: 22px 30px; border-radius: 28px 28px 28px 8px; background: rgba(255,255,255,.12); color: var(--paper); font: 600 38px/1.3 var(--sans); will-change: transform, opacity; }
+.msg.eu { right: 28px; background: var(--green-soft); color: var(--ink); border-radius: 28px 28px 8px 28px; }
+.msg.ia { left: 28px; }
+.msg small { display: block; font: 700 23px var(--sans); letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-bottom: 10px; }
+.msg s { display: block; height: 13px; border-radius: 7px; background: currentColor; opacity: .28; margin: 11px 0; text-decoration: none; }
+.msg .fl { display: flex; align-items: center; gap: 16px; padding: 10px 0; font: 700 32px var(--sans); will-change: transform, opacity; }
+.msg .fl i { width: 32px; height: 40px; border-radius: 6px; background: var(--paper); border: 2px solid var(--moss); flex: none; }
+.msg .pr { display: flex; justify-content: space-between; gap: 30px; padding: 10px 0; border-top: 1.5px solid rgba(255,255,255,.15); font: 600 32px var(--sans); position: relative; }
+.msg .pr em { font-style: normal; opacity: .6; font-weight: 700; }
+.msg .pr .rs { position: absolute; left: -6px; right: -6px; top: 50%; height: 5px; margin-top: -2px; border-radius: 3px; background: var(--ui-record); transform-origin: 0 50%; transform: scaleX(0); }
+.msg .pr.ctg { margin-bottom: 30px; }
+.msg .pr .tg { position: absolute; right: -10px; bottom: -30px; padding: 4px 12px; border-radius: 10px; background: var(--ui-record); color: var(--paper); font: 800 18px var(--sans); letter-spacing: .08em; text-transform: uppercase; opacity: 0; }
+.qbig { position: absolute; left: 540px; top: 900px; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; background: var(--marca-texto); color: var(--ink); display: flex; align-items: center; justify-content: center; font: 800 150px/1 var(--serif); box-shadow: 0 30px 80px rgba(0,0,0,.5); will-change: transform, opacity; z-index: 3; }
+.corr { position: absolute; left: 90px; top: 280px; width: 900px; padding: 26px 30px; border-radius: 28px; background: var(--ink-2); border: 2px solid rgba(255,255,255,.14); will-change: transform, opacity; }
+.corr .nh { display: flex; align-items: center; gap: 14px; font: 700 22px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 14px; }
+.corr .nh i { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.corr .tx { display: flex; flex-wrap: wrap; gap: 12px 10px; }
+.corr .tx s { height: 18px; border-radius: 9px; background: rgba(255,255,255,.22); text-decoration: none; }
+.corr .tx s.pc { background: var(--marca-texto); }
+.pec { position: absolute; height: 34px; border-radius: 10px; background: var(--marca-texto); box-shadow: 0 10px 26px rgba(0,0,0,.35); will-change: transform, opacity; z-index: 3; }
+.mdl .rw em { width: 220px; font-size: 24px; }
+.mdl .blk.dl { background: transparent; border: 2px dashed var(--border); }
+.mdl .blk .fil2 { width: 0; height: 22px; border-radius: 8px; background: var(--marca-texto); }
+.mdl .blk .gr { margin-left: auto; font: 800 26px var(--sans); color: var(--ink); opacity: 0; }
+.pdf { position: absolute; right: 70px; top: 1150px; width: 170px; height: 200px; border-radius: 16px; background: var(--ui-record); color: var(--paper); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 26px; font: 800 44px var(--sans); box-shadow: 0 24px 60px rgba(0,0,0,.45); will-change: transform, opacity; z-index: 3; }
+.pdf::before { content: ""; position: absolute; right: 0; top: 0; border-left: 46px solid color-mix(in srgb, var(--paper) 45%, var(--ui-record)); border-bottom: 46px solid transparent; }
+.cbar { position: absolute; left: 90px; height: 220px; border-radius: 30px; display: flex; align-items: center; padding: 0 36px; font: 800 60px/1.05 var(--sans); white-space: nowrap; overflow: hidden; will-change: width, opacity; }
+.cbar.ia { background: rgba(255,255,255,.14); color: var(--paper); border: 2px solid rgba(255,255,255,.3); }
+.cbar.eu { background: repeating-linear-gradient(-45deg, var(--green-soft) 0 26px, color-mix(in srgb, var(--green-soft) 82%, var(--moss)) 26px 52px); color: var(--ink); }
+.cbar small { display: block; font: 700 26px var(--sans); margin-top: 6px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.cbl { position: absolute; left: 96px; font: 700 26px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.anm { position: absolute; top: 640px !important; width: 450px; }
+.anm .rw { height: auto; display: block; padding: 18px 0 16px; }
+.anm .rw em { display: block; width: auto; font-size: 24px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+.anm .rw s { display: block; height: 14px; border-radius: 7px; background: var(--border); text-decoration: none; transform-origin: 0 50%; }
+.anm.ia { outline: 0 solid var(--marca-texto); }
+.cons { position: absolute; left: 60px; top: 430px; width: 600px; height: 860px; border-radius: 40px; border: 3px dashed rgba(255,255,255,.3); will-change: transform, opacity; }
+.cons > b { position: absolute; left: 34px; top: -20px; padding: 0 16px; background: var(--night); font: 800 24px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.cons .nc { padding: 20px 24px; }
+.mini { position: absolute; width: 330px; will-change: transform, opacity; }
+.mini .zero { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font: 800 26px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); opacity: 0; }
+.ficha2 { position: absolute; left: 70px; top: 330px; width: 940px; }
+.ficha2 .ck { display: flex; align-items: center; gap: 22px; height: 92px; border-top: 1.5px solid var(--border); font: 700 34px var(--sans); color: var(--ink); will-change: opacity, transform; }
+.ficha2 .ck i { width: 54px; height: 54px; border-radius: 50%; background: var(--moss); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 800 30px var(--sans); font-style: normal; flex: none; }
+.ficha2 .ck small { margin-left: auto; font: 600 24px var(--sans); color: var(--muted); }
+.sug { position: absolute; left: 70px; top: 870px; width: 940px; }
+.sug .nh b { margin-left: auto; padding: 6px 16px; border-radius: 12px; background: var(--green-soft); color: var(--ink); font: 800 20px var(--sans); letter-spacing: .1em; }
+.sug .rw em { width: 220px; font-size: 24px; }
+.sug .blk { position: relative; }
+.sug .blk .nv { position: absolute; left: 20px; top: 50%; margin-top: -18px; height: 36px; display: flex; align-items: center; font: 700 28px var(--sans); color: var(--ink); opacity: 0; }
+.sug .btn { margin-top: 16px; height: 72px; border-radius: 36px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 800 30px var(--sans); will-change: transform, background; }
+.light .campo { background: var(--surface); border-color: var(--border); color: var(--muted); }
+.light .campo b { background: var(--ink); }
+.ctag { position: absolute; right: 70px; top: 236px; padding: 12px 24px; border-radius: 30px; background: var(--surface); border: 1.5px solid var(--border); font: 800 21px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); will-change: opacity; }
+.clg { position: absolute; left: 70px; top: 232px; font-size: 46px; color: var(--ink); will-change: opacity, transform; }
+.cursor { position: absolute; width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 56px solid var(--ink); transform-origin: 50% 0; will-change: transform, left, top; z-index: 5; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+
 </style>
 </head>
 <body>
-<div id="frame"><div id="stage"></div><div id="vig"></div><div id="caps"></div><div id="flash"></div><canvas class="grain screen"></canvas></div>
+<div id="frame"><div id="stage"></div><div id="vig"></div><div id="cclock"><i></i><small>DOM</small><b></b></div><div id="ccount"><b></b><span class="dots"></span></div><div id="caps"></div><div id="flash"></div><canvas class="grain screen"></canvas></div>
 <script src="../../engine/runtime.js"></script>
+<script src="../_shared/whatsapp.js"></script>
 <script>
 const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: [], segments: [] };
 (async () => {
@@ -119,10 +421,668 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
   const exists = async (src) => { try { return (await fetch(base + src, { method: "HEAD" })).ok; } catch { return false; } };
   const media = async (host, s) => { if (s.src && await exists(s.src)) { const v = videoEl(s.src); host.appendChild(v); return v; } const m = el("div", "miss"); m.dataset.src = s.src || ""; host.appendChild(m); return null; };
 
+  // ===== cena: objetos da noite de trabalho desenhados em código; cada cena ilustra literalmente a frase falada =====
+  const nc = (host, html, x, y, w, cls = "") => { const c = el("div", "nc " + cls, html); set(c, { left: x + "px", top: y + "px", width: w + "px", opacity: 0 }); host.appendChild(c); return c; };
+  const hd = (txt) => `<div class="nh"><i></i>${txt}</div>`;
+  const popIn = (n, t, a, extra = "") => { const p = spring(t, a, "pop"); set(n, { opacity: clamp(p * 2), transform: `${extra} scale(${lerp(.6, 1, p)})` }); return p; };
+  const svgLines = (e, n) => { const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("class", "links"); sv.setAttribute("viewBox", "0 0 1080 1920"); e.appendChild(sv);
+    return Array.from({ length: n }, () => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); l.setAttribute("stroke", "var(--marca-texto)"); l.setAttribute("stroke-opacity", ".7"); l.setAttribute("stroke-width", "4"); l.setAttribute("stroke-dasharray", "12 14"); sv.appendChild(l); return l; }); };
+  const CENAS = {
+    // gancho: relógio grande vira 19:59 → 20:00, a luz da sala apaga e o relógio encolhe para o canto
+    hook(s, e) {
+      const lamp = el("div", "lamp"); e.appendChild(lamp);
+      const a = s.from || "19:59", b = s.to || "20:00";
+      const bc = el("div", "bigclock", [...b].map((ch, k) => `<span class="dg"><b>${a[k]}</b><b>${ch}</b></span>`).join("")); e.appendChild(bc);
+      const cells = $$(".dg", bc).map((c, k) => ({ o: c.children[0], n: c.children[1], ch: a[k] !== b[k] }));
+      const tf = s.tflip, tc = s.tcorner ?? s.end - .5;
+      return (t) => {
+        let j = 0;
+        cells.forEach((c) => { if (!c.ch) { set(c.n, { opacity: 0 }); return; } const p = prog(t, tf + j * .05, tf + j * .05 + .26, ease.inOut); j++;
+          set(c.o, { transform: `translateY(${-p * 100}%)`, opacity: 1 - p }); set(c.n, { transform: `translateY(${(1 - p) * 100}%)`, opacity: p }); });
+        const off = prog(t, tf, tf + .08); set(lamp, { opacity: (1 - off) * (.93 + .07 * Math.sin(t * 9)) });
+        const m = prog(t, tc, s.end + .02, ease.inOut);
+        set(bc, { color: `color-mix(in srgb, var(--paper) ${lerp(72, 100, off)}%, transparent)`, opacity: 1 - prog(t, s.end - .05, s.end),
+          transform: `translate(${m * 330}px, ${-m * 674}px) scale(${lerp(lerp(.94, 1, prog(t, s.at, tf)) * (1 + .06 * prog(t, tf, tf + .1) * (1 - prog(t, tf + .1, tf + .4))), .16, m)})` });
+        (s.texts || []).forEach((x) => set(x.el, { opacity: 1 - m }));
+      };
+    },
+    // a família no sofá; uma pessoa levanta e vai para a mesa, onde o notebook abre
+    sala(s, e) {
+      const W = el("div", "sala"); e.appendChild(W);
+      const box = (x, y, w, h, css = {}) => { const d = el("div"); set(d, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", ...css }); W.appendChild(d); return d; };
+      const sofa = "color-mix(in srgb, var(--ink-2) 72%, var(--muted))";
+      box(0, 1180, 1520, 740, { background: "linear-gradient(180deg, var(--ink-2), var(--night))" });
+      const tv = box(-560, 420, 1200, 1200, { background: "radial-gradient(circle, color-mix(in srgb, var(--green-soft) 34%, transparent) 0%, transparent 62%)" });
+      box(100, 880, 560, 200, { background: sofa, borderRadius: "44px" });
+      box(840, 960, 22, 330, { background: sofa, borderRadius: "8px" }); box(840, 1150, 170, 22, { background: sofa, borderRadius: "8px" }); box(985, 1172, 18, 120, { background: sofa });
+      const figs = [190, 320, 450, 580].map((x) => { const f = el("div", "fig", '<div class="hd"></div><div class="bd"></div>'); W.appendChild(f); set(f, { left: x + "px", top: "800px" }); return f; });
+      box(70, 1040, 620, 130, { background: sofa, borderRadius: "30px", filter: "brightness(1.18)" });
+      box(40, 960, 90, 210, { background: sofa, borderRadius: "40px" }); box(630, 960, 90, 210, { background: sofa, borderRadius: "40px" });
+      box(1040, 1050, 420, 24, { background: "var(--muted)", borderRadius: "6px" }); box(1070, 1074, 18, 230, { background: "var(--muted)" }); box(1420, 1074, 18, 230, { background: "var(--muted)" });
+      const glow = box(760, 640, 760, 640, { background: "radial-gradient(ellipse at 72% 60%, rgba(255,255,255,.34) 0%, transparent 58%)" });
+      box(1150, 1036, 250, 14, { background: "var(--border)", borderRadius: "4px" });
+      const lid = box(1388, 806, 14, 230, { background: "var(--border)", borderRadius: "7px", transformOrigin: "50% 100%" });
+      const f4 = figs[3], [m0, m1] = s.tmove || [s.at + 1, s.at + 1.7], to = s.topen ?? m1 + .15;
+      return (t) => {
+        const cam = prog(t, m0 - .15, m1 + .15, ease.inOut);
+        set(W, { transform: `translateX(${lerp(30, -440, cam) - (t - s.at) * 8}px)` });
+        set(tv, { opacity: .72 + .28 * Math.sin(t * 13) * Math.sin(t * 5.3) });
+        const m = prog(t, m0, m1, ease.inOut);
+        set(f4, { left: lerp(580, 935, m) + "px", top: (lerp(800, 900, m) - Math.sin(m * Math.PI) * 70) + "px", zIndex: m > 0 ? 3 : 0 });
+        const op = prog(t, to, to + .55, ease.out);
+        set(lid, { transform: `rotate(${lerp(-90, 14, op)}deg)` }); set(glow, { opacity: op });
+      };
+    },
+    // segunda, 8h: a agenda; para prescrever faltam os exames
+    agenda(s, e) {
+      const A = nc(e, hd("Agenda · segunda") + [["08:00", "Mariana · retorno", 1], ["09:00", ""], ["10:00", "Paula · 1ª consulta"], ["11:00", ""]].map(([h, n, on]) => `<div class="rw"><em>${h}</em><div class="blk${on ? " on" : ""}"${n ? "" : ' style="opacity:.45"'}>${n}</div></div>`).join(""), 140, 470, 800);
+      const blk = $(".blk.on", A), t2 = s.t2 ?? s.at + 3.5;
+      const B = nc(e, hd("Prescrição · Mariana") + '<div class="bar2" style="width:92%"></div><div class="bar2" style="width:70%"></div><div class="fld">Exames</div><div class="box"></div>', 110, 800, 540);
+      const C = nc(e, '<div class="q">?</div>', 700, 860, 270, "dash"); C.style.height = "300px";
+      return (t) => {
+        const pa = spring(t, s.at + .1, "pop"), sh = prog(t, t2, t2 + .5, ease.inOut);
+        set(A, { opacity: clamp(pa * 2) * lerp(1, .5, sh), transform: `translateY(${-sh * 120}px) scale(${lerp(.6, 1, pa) * lerp(1, .82, sh)})` });
+        const pu = prog(t, s.tpulse, s.tpulse + .2) * (1 - prog(t, s.tpulse + .6, s.tpulse + 1)); set(blk, { transform: `scale(${1 + pu * .07})` });
+        popIn(B, t, t2 + .15); popIn(C, t, s.tex, `rotate(${Math.sin(t * 3) * 3}deg)`);
+      };
+    },
+    // e-mail ou WhatsApp: as duas caixas se alternam e a lupa procura
+    busca(s, e) {
+      const MAIL = ["Laboratório", "Mariana", "Promoções", "Banco", "Paula", "Congresso"], CHAT = ["Mariana", "Família", "Paula", "Lucas", "Ana", "Condomínio"];
+      const rows = (L) => Array.from({ length: 12 }, (_, k) => `<div class="ln2" style="top:${k * 94}px"><div class="av"></div><div class="tx"><b>${L[k % 6]}</b><s style="width:${50 + (k * 23) % 42}%"></s></div></div>`).join("");
+      const M = nc(e, hd("E-mail") + `<div class="list"><div class="lst" style="position:absolute;inset:0">${rows(MAIL)}</div></div>`, 110, 500, 640);
+      const Wp = nc(e, hd("WhatsApp") + `<div class="list"><div class="lst" style="position:absolute;inset:0">${rows(CHAT)}</div></div>`, 330, 650, 640);
+      const lp = el("div", "lupa"); e.appendChild(lp);
+      const a1 = s.tw ?? s.at + .8, ts = s.tsearch ?? s.at + 1.7;
+      return (t) => {
+        const w = t < ts ? 0 : .5 - .5 * Math.cos(Math.PI * (t - ts) / .5), pm = spring(t, s.at + .1, "pop"), pw = spring(t, a1, "pop");
+        set(M, { left: lerp(110, 330, w) + "px", top: lerp(500, 650, w) + "px", zIndex: w < .5 ? 1 : 2, opacity: clamp(pm * 2) * lerp(1, .7, w), transform: `scale(${lerp(.6, 1, pm) * lerp(1, .94, w)})` });
+        set(Wp, { left: lerp(330, 110, w) + "px", top: lerp(650, 500, w) + "px", zIndex: w < .5 ? 2 : 1, opacity: clamp(pw * 2) * lerp(.7, 1, w), transform: `scale(${lerp(.6, 1, pw) * lerp(.94, 1, w)})` });
+        const sc = -((Math.max(0, t - ts) * 260) % 564); $$(".lst", e).forEach((l) => set(l, { transform: `translateY(${sc}px)` }));
+        set(lp, { left: (430 + Math.sin(t * 2.3) * 170) + "px", top: (860 + Math.cos(t * 1.7) * 150) + "px", opacity: prog(t, ts - .25, ts + .05), zIndex: 3, transform: `scale(${lerp(.6, 1, prog(t, ts - .25, ts + .1, ease.out))})` });
+      };
+    },
+    // achou os exames; mas falta o que ela contou na última consulta
+    pront(s, e) {
+      const X = nc(e, hd("Exames · Mariana") + '<div class="xq" style="font:400 120px/1 var(--serif);text-align:center;color:var(--border);padding:6px 0 10px">?</div><div class="xf">' + ["hemograma.pdf", "glicemia.pdf", "perfil-lipidico.pdf"].map((f) => `<div class="file"><i></i>${f}</div>`).join("") + "</div>", 140, 470, 800);
+      const ck = el("div", "chk", "✓"); e.appendChild(ck);
+      const P = nc(e, hd("Prontuário · Mariana") + '<div class="fld">Queixa principal</div><div class="bar2" style="width:88%"></div><div class="bar2" style="width:62%"></div><div class="fld">Exames</div><div class="bar2" style="width:46%;background:var(--green-soft)"></div><div class="fld">Última consulta</div><div class="box lc"><div class="cur"></div></div><div class="fld">Conduta</div><div class="box"></div>', 140, 730, 800);
+      const lc = $(".lc", P), cur = $(".cur", P);
+      return (t) => {
+        const fd = t >= s.tfound; $(".xq", X).style.display = fd ? "none" : "block"; $(".xf", X).style.display = fd ? "block" : "none";
+        const pe = spring(t, s.at + .05, "pop"), sh = prog(t, s.tpront, s.tpront + .5, ease.inOut), bump = Math.sin(clamp((t - s.tfound) / .3) * Math.PI);
+        set(X, { opacity: clamp(pe * 2) * lerp(1, .55, sh), transform: `translateY(${-sh * 160}px) scale(${lerp(.7, 1, pe) * lerp(1, .78, sh) * (1 + .05 * bump)})` });
+        const c = spring(t, s.tfound + .05, "pop"); set(ck, { left: "860px", top: lerp(430, 300, sh) + "px", opacity: clamp(c * 2) * lerp(1, .7, sh), transform: `scale(${c * lerp(1, .8, sh)})` });
+        const pp = spring(t, s.tpront, "settle"); set(P, { opacity: clamp(pp * 2), transform: `translateY(${(1 - pp) * 300}px)` });
+        set(cur, { opacity: Math.floor((t - s.at) * 2.4) % 2 ? 0 : 1 });
+        const hl = prog(t, s.tlast, s.tlast + .3); set(lc, { borderColor: `color-mix(in srgb, var(--marca-texto) ${hl * 100}%, var(--border))`, background: `color-mix(in srgb, var(--marca-texto) ${hl * 25}%, transparent)` });
+      };
+    },
+    // 21:30: chega a mensagem dela pedindo para trocar o horário
+    msg(s, e) {
+      const P = el("div", "phone", '<div class="scr"></div><div class="ph"><i></i>Mariana</div><div class="bb old" style="top:220px">Obrigada pela consulta</div>' +
+        '<div class="bb nw" style="top:360px;transform-origin:0 100%">Consigo <span class="mark">mudar segunda?</span></div><div style="position:absolute;left:40px;right:40px;bottom:50px;height:84px;border-radius:42px;background:rgba(255,255,255,.1)"></div>'); e.appendChild(P);
+      const nw = $(".nw", P), mk = $(".mark", P);
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), k = t - s.tmsg, vb = k > 0 && k < .5 ? Math.sin(k * 95) * 10 * (1 - k / .5) : 0;
+        set(P, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 220}px) translateX(${vb}px) rotate(${vb * .25}deg)` });
+        const b = spring(t, s.tmsg, "pop"); set(nw, { opacity: clamp(b * 2), transform: `scale(${lerp(.5, 1, b)})` });
+        set(mk, { backgroundSize: `${prog(t, s.tmark, s.tmark + .4, ease.out) * 100}% 100%` });
+      };
+    },
+    // dominó na agenda: cada troca de horário vira uma mensagem esperando resposta
+    domino(s, e) {
+      const C = nc(e, hd("Agenda da semana") + '<div class="cols"><div></div><div class="d">SEG</div><div class="d">TER</div><div class="d">QUA</div><div class="h">08h</div><div></div><div></div><div></div><div class="h">14h</div><div></div><div></div><div></div></div>', 90, 470, 900, "wk3");
+      const cols = $(".cols", C), cx = (c) => 104 + c * 250, ry = (r) => 66 + r * 144;
+      const B = (s.blocks || [["Mariana", 0, 0, 0, 1], ["Lucas", 1, 0], ["Paula", 0, 1, 2, 1], ["Ana", 1, 1, 2, 0]]).map(([n, c0, r0, c1, r1]) => { const d = el("div", "mv" + (n === "Mariana" ? " on" : ""), n); d.style.width = "236px"; cols.appendChild(d); return { d, c0, r0, c1: c1 ?? c0, r1: r1 ?? r0 }; });
+      const moves = s.moves || [];
+      const chips = (s.chips || []).map((txt, k) => { const d = el("div", "chip", `<div class="cl"></div>${txt}<span>enviando</span>`); d.style.top = (1000 + k * 112) + "px"; e.appendChild(d); return d; });
+      return (t) => {
+        popIn(C, t, s.at + .05);
+        let mi = 0; B.forEach((b) => { if (b.c1 === b.c0 && b.r1 === b.r0) { set(b.d, { left: cx(b.c0) + "px", top: ry(b.r0) + "px" }); return; } const a = moves[mi++] ?? s.at + 1; const p = prog(t, a, a + .45, ease.inOut);
+          set(b.d, { left: lerp(cx(b.c0), cx(b.c1), p) + "px", top: lerp(ry(b.r0), ry(b.r1), p) + "px", zIndex: p > 0 && p < 1 ? 3 : 1, transform: `scale(${1 + .1 * Math.sin(p * Math.PI)}) rotate(${Math.sin(p * Math.PI) * -3}deg)`, boxShadow: p > 0 && p < 1 ? "0 20px 40px rgba(0,0,0,.25)" : "none" }); });
+        chips.forEach((d, k) => { const a = (moves[k] ?? s.at + 1) + .35; const p = spring(t, a, "settle"); const w = t >= s.tesp;
+          set(d, { opacity: clamp(p * 2), transform: `translateY(${(1 - p) * 60}px)`, borderColor: w ? `color-mix(in srgb, var(--marca-texto) ${prog(t, s.tesp, s.tesp + .3) * 70}%, rgba(255,255,255,.2))` : "" });
+          d.lastChild.textContent = w ? "esperando resposta" : "enviando"; $(".cl", d).style.setProperty("--r", (Math.max(0, t - a) * (w ? 260 : 90)) % 360 + "deg"); });
+      };
+    },
+    // 22:15: já tinha pago? extrato do lado da planilha, a busca percorre os dois e não encontra
+    extrato(s, e) {
+      const T = nc(e, hd("Mariana · retorno") + '<div class="rw" style="border:0;height:64px">Pagamento<span class="pq" style="margin-left:auto;font:400 60px/1 var(--serif);padding:2px 22px;border-radius:14px">?</span></div>', 240, 470, 600);
+      const ex = nc(e, hd("Extrato") + Array.from({ length: 7 }, (_, k) => `<div class="rw" style="height:64px;font-size:24px">PIX recebido<span style="margin-left:auto;width:${70 + (k * 37) % 60}px;height:14px;border-radius:7px;background:var(--border)"></span></div>`).join(""), 60, 760, 470);
+      const pl = nc(e, hd("Planilha") + '<div class="grid2">' + "<i></i>".repeat(33) + "</div>", 550, 760, 470);
+      const sa = el("div", "scan"), sb = el("div", "scan"); ex.appendChild(sa); pl.appendChild(sb);
+      return (t) => {
+        const pt = spring(t, s.at + .1, "pop"), sh = prog(t, s.tex, s.tex + .45, ease.inOut);
+        set(T, { opacity: clamp(pt * 2), transform: `translateY(${-sh * 90}px) scale(${lerp(.6, 1, pt) * lerp(1, .85, sh)})` });
+        const q = prog(t, s.tq, s.tq + .2); set($(".pq", T), { background: `color-mix(in srgb, var(--marca-texto) ${q * 100}%, transparent)`, transform: `scale(${1 + .15 * q * (1 - prog(t, s.tq + .3, s.tq + .7))})` });
+        popIn(ex, t, s.tex); popIn(pl, t, s.tex + .15);
+        const k = Math.max(0, t - s.tscan) / 1.1, tri = 1 - Math.abs((k % 2) - 1), k2 = Math.max(0, t - s.tscan - .3) / 1.1, tri2 = 1 - Math.abs((k2 % 2) - 1);
+        set(sa, { top: lerp(84, 500, tri) + "px", opacity: prog(t, s.tscan, s.tscan + .2) }); set(sb, { top: lerp(84, 380, tri2) + "px", opacity: prog(t, s.tscan + .3, s.tscan + .5) });
+      };
+    },
+    // 23h: notebook fechado
+    fecha(s, e) {
+      const gl = el("div", "lglow"); e.appendChild(gl);
+      const L = el("div", "lap", '<div class="lid"><div class="sc"><div style="position:absolute;inset:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">' + '<i style="border-radius:12px;background:var(--surface);border:2px solid var(--border)"></i>'.repeat(6) + '</div></div></div><div class="deck"></div>'); e.appendChild(L);
+      L.style.perspectiveOrigin = "0 -520px";
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), c = prog(t, s.tclose - .34, s.tclose, ease.in);
+        set(L, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 120}px) scale(${lerp(.9, 1, pe)})` });
+        set($(".lid", L), { transform: `rotateX(${lerp(-6, -90, c)}deg)` }); set($(".sc", L), { opacity: 1 - c * .85 });
+        set(gl, { opacity: (1 - c) * (.85 + .15 * Math.sin(t * 3)) });
+      };
+    },
+    // foram três horas: a barra das 20h às 23h, quase toda "procurando"
+    barra(s, e) {
+      const B = el("div", "tbar", '<div class="fl"></div><div class="pr">procurando</div><div class="pp">preparo</div>'); e.appendChild(B);
+      const labs = ["20h", "21h", "22h", "23h"].map((h, k) => { const d = el("div", "tlab", h); d.style.left = (110 + k * 860 / 3) + "px"; e.appendChild(d); return d; });
+      return (t) => {
+        const f = prog(t, s.tfill, s.tfill + .9, ease.inOut), p = prog(t, s.tproc, s.tproc + 1.6, ease.inOut);
+        set(B, { opacity: prog(t, s.at, s.at + .25), transform: `scaleX(${lerp(.9, 1, prog(t, s.at, s.at + .4, ease.out))})` });
+        set($(".fl", B), { width: f * 100 + "%" }); set($(".pr", B), { width: p * (s.share ?? 72) + "%" }); set($(".pp", B), { opacity: prog(t, s.tproc + 1.1, s.tproc + 1.5) });
+        labs.forEach((d, k) => set(d, { opacity: prog(t, s.tfill + k * .28, s.tfill + k * .28 + .2) }));
+      };
+    },
+    // seis lugares: os seis cards da noite se espalham, ligados, e o contador chega a 6
+    seis(s, e) {
+      const N = s.items || ["Agenda", "E-mail", "WhatsApp", "Prontuário", "Extrato", "Planilha"];
+      const G = [[150, 470], [600, 470], [150, 730], [600, 730], [150, 990], [600, 990]], X = [[50, 470, -9], [720, 500, 8], [70, 790, 6], [710, 830, -7], [160, 1140, 4], [650, 1160, -5]];
+      const L = svgLines(e, 6), ring = [0, 1, 3, 5, 4, 2];
+      const cards = N.map((n, k) => nc(e, hd(n) + '<div class="bar2" style="width:86%"></div><div class="bar2" style="width:58%"></div>', G[k][0], G[k][1], 300));
+      const cn = el("div", "cnt", "1"); e.appendChild(cn);
+      return (t) => {
+        const sc = prog(t, s.tscatter, s.tscatter + .6, ease.inOut), P = [];
+        cards.forEach((c, k) => { const p = spring(t, s.at + .1 + k * .08, "pop"), [x0, y0] = G[k], [x1, y1, r] = X[k], dx = Math.sin(t * .9 + k * 1.7) * 10 * sc, dy = Math.cos(t * .7 + k) * 8 * sc;
+          const a = s.tcount + k * .13, fl = prog(t, a, a + .08) * (1 - prog(t, a + .15, a + .45)), x = lerp(x0, x1, sc), y = lerp(y0, y1, sc); P.push([x + 150 + dx, y + 100 + dy]);
+          set(c, { left: x + "px", top: y + "px", opacity: clamp(p * 2), transform: `translate(${dx}px, ${dy}px) rotate(${r * sc}deg) scale(${lerp(.6, 1, p) * (1 + fl * .08)})`, boxShadow: `0 0 0 ${fl * 10}px var(--marca-texto), 0 40px 100px rgba(0,0,0,.55)` }); });
+        L.forEach((l, k) => { const A = P[ring[k]], B = P[ring[(k + 1) % 6]], p = prog(t, s.tcount + k * .13, s.tcount + k * .13 + .3);
+          l.setAttribute("x1", A[0]); l.setAttribute("y1", A[1]); l.setAttribute("x2", lerp(A[0], B[0], p)); l.setAttribute("y2", lerp(A[1], B[1], p)); l.setAttribute("opacity", p > 0 ? 1 : 0); });
+        const n = clamp(Math.floor((t - s.tcount) / .13) + 1, 1, 6), last = s.tcount + (n - 1) * .13, cp = spring(t, s.tcount, "pop");
+        if (cn.textContent !== String(n)) cn.textContent = String(n);
+        set(cn, { opacity: clamp(cp * 2), transform: `scale(${cp * (1 + .12 * (1 - prog(t, last, last + .2)))})` });
+      };
+    },
+    // ===== "uma hora de consulta" (27/10/2026): o plano dela, interrompido pelo resto do dia =====
+    // gancho: o bloco da consulta (1h) e o do plano (3h, três vezes maior) que cresce e empurra o outro para fora
+    // ===== "a consulta não acabou" (29/10/2026) =====
+    // gancho: o bloco da consulta (1h) cai com impacto; em "mas ela começa muito antes" caem em cima dele, um a um,
+    // os blocos do que vem antes (WhatsApp, agenda, pagamento, Instagram), cada um com tranco
+    antes(s, e) {
+      const yb = s.yb ?? 1400, gap = s.passo ?? 182;
+      const C = el("div", "tblk ab cmain", `<i class="fl"></i><span>${s.consulta || "Consulta"}</span><span class="hr">${s.dur || "1h"}</span>`); e.appendChild(C);
+      const FL = $(".fl", C);
+      const L = (s.blocos || []).map((b) => { const d = el("div", "tblk ab pre", `${b.t}${b.d ? `<small>${b.d}</small>` : ""}`); e.appendChild(d); return { ...b, el: d }; });
+      return (t) => {
+        // a consulta já entra caindo no frame 0 (começa 0,1 s antes do corte)
+        const pc = spring(t, s.at - .1, "pop"), k0 = clamp(pc, 0, 1.15);
+        const sq = L.reduce((a, b) => a + (t >= b.at ? Math.sin(clamp((t - b.at) / .22) * Math.PI) * .7 : 0), 0) + (t < s.at + .25 ? Math.sin(clamp((t - s.at + .02) / .25) * Math.PI) : 0);
+        set(C, { top: yb + "px", opacity: 1, transform: `scale(${lerp(2.3, 1, k0) * (1 + sq * .05)}, ${lerp(2.3, 1, k0) * (1 - sq * .1)}) rotate(${lerp(-8, 0, clamp(pc))}deg)`, transformOrigin: "50% 100%" });
+        // a hora "correndo" dentro do bloco enquanto a frase fala de uma hora
+        set(FL, { width: prog(t, s.at + .5, ((L[0] || {}).at ?? s.end) - .35, ease.inOut) * 100 + "%" });
+        // os blocos de "antes" entram de lado (alternando), batem na pilha e assentam; nunca cruzam o texto do topo
+        L.forEach((b, k) => { const f = prog(t, b.at - .18, b.at, ease.in), land = t >= b.at ? spring(t, b.at, "settle") : 0, dir = k % 2 ? 1 : -1;
+          set(b.el, { top: yb - (k + 1) * gap + "px", opacity: f > 0 ? 1 : 0, transform: `translateX(${lerp(dir * 1150, 0, f) + (t >= b.at ? dir * -26 * (1 - clamp(land)) : 0)}px) rotate(${dir * lerp(9, 0, clamp(land || f * .3))}deg) scaleY(${t >= b.at ? 1 - .14 * Math.sin(clamp((t - b.at) / .2) * Math.PI) : 1})` }); });
+      };
+    },
+    blocos(s, e) {
+      const A = el("div", "tblk", "consulta"), B = el("div", "tblk p3", "plano"); e.appendChild(A); e.appendChild(B);
+      const tp = s.tplano, tq = s.tpush ?? s.end - .6;
+      return (t) => {
+        const pa = spring(t, s.at - .5, "pop"), g = prog(t, tp, tp + .75, ease.out), q = prog(t, tq, s.end + .1, ease.inOut);
+        const bt = lerp(1080, 160, q), bh = lerp(170, 1300, q);
+        set(B, { width: lerp(0, 840, g) + lerp(0, 220, q) + "px", left: lerp(90, -20, q) + "px", top: bt + "px", height: bh + "px", opacity: g > 0 ? 1 : 0, paddingLeft: g > .2 ? "34px" : "0" });
+        set(A, { width: "280px", top: Math.min(870, bt - 210) - q * 700 + "px", opacity: clamp(pa * 2), transform: `scale(${lerp(.6, 1, pa)}) rotate(${-q * 8}deg)` });
+      };
+    },
+    // as anotações da consulta: uma palavra marcada sem contexto ("café") e a dúvida
+    notas(s, e) {
+      const L = s.notes || ["fome no fim da tarde", '<span class="mark">café</span> →', "doce depois do almoço", "água: pouca"];
+      const N = nc(e, hd(s.label || "Anotações · consulta") + '<div class="hw">' + L.map((x) => `<div>${x}</div>`).join("") + "</div>", 140, 500, 800);
+      const rows = $$(".hw div", N), mk = $(".mark", N);
+      const Q = nc(e, '<div class="q">?</div>', 700, 1000, 250, "dash"); Q.style.height = "270px";
+      return (t) => {
+        const pe = spring(t, s.at + .05, "settle"), zz = prog(t, s.tcafe, s.tcafe + .8, ease.inOut);
+        set(N, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 200}px) rotate(${lerp(-3, -1, pe)}deg) scale(${1 + zz * .04})` });
+        rows.forEach((r, k) => { const p = prog(t, s.at + .35 + k * .28, s.at + .75 + k * .28, ease.out); set(r, { opacity: p, transform: `translateX(${(1 - p) * 40}px)` }); });
+        set(mk, { backgroundSize: `${prog(t, s.tcafe, s.tcafe + .4, ease.out) * 100}% 100%` });
+        popIn(Q, t, s.tq ?? s.tcafe + .5, `rotate(${Math.sin(t * 3) * 4}deg)`);
+      };
+    },
+    // o plano alimentar: preenche, confere as quantidades, ajusta à rotina dela; o exame pisca no canto
+    plano(s, e) {
+      const M = s.meals || ["Café da manhã", "Lanche", "Almoço", "Lanche da tarde", "Jantar"], G = s.qty || ["2 fatias", "1 fruta", "150 g"];
+      const P = nc(e, hd(s.label || "Plano alimentar") + M.map((m, k) => `<div class="rw"><em>${m}</em><div class="blk"><div class="fil"></div>${G[k] ? `<span class="g">${G[k]}</span>` : ""}${k === 3 ? '<div class="cur"></div>' : ""}</div></div>`).join(""), 120, 470, 840, "pl");
+      const R = $$(".rw", P), F = $$(".fil", P), T = $$(".g", P), cur = $(".cur", P);
+      const X = nc(e, '<div class="nh" style="color:rgba(255,255,255,.75)"><i></i>Exame</div><div class="q" style="font-size:120px">?</div>', 650, 1030, 300, "dash"); X.style.height = "250px";
+      const tf = s.tfill, ta = s.tadj, tx = s.tex;
+      return (t) => {
+        const pe = spring(t, s.at + .05, "settle"), dm = prog(t, tx - .1, tx + .4, ease.inOut);
+        set(P, { opacity: clamp(pe * 2) * lerp(1, .55, dm), transform: `translateY(${(1 - pe) * 160}px) scale(${lerp(1, .9, dm)})` });
+        F.forEach((f, k) => { const w = k < 3 ? prog(t, tf + k * .35, tf + k * .35 + .45, ease.out) * 100 : k === 3 ? prog(t, tf + 1.1, tf + 1.6, ease.out) * 45 : 0; set(f, { width: w + "%" }); });
+        T.forEach((g, k) => { const p = spring(t, s.tqty + k * .2, "pop"); set(g, { opacity: clamp(p * 2), transform: `scale(${lerp(.5, 1, p)})` }); });
+        const sw = prog(t, ta, ta + .55, ease.inOut), ar = Math.sin(sw * Math.PI);
+        set(R[1], { transform: `translateY(${sw * 84}px) translateX(${ar * 30}px)`, zIndex: 2 }); set(R[2], { transform: `translateY(${-sw * 84}px) translateX(${-ar * 30}px)` });
+        set(cur, { left: (t < tf + 1.1 ? 0 : prog(t, tf + 1.1, tf + 1.6, ease.out) * 45) + "%", opacity: Math.floor((t - s.at) * 2.4) % 2 ? 0 : 1 });
+        popIn(X, t, tx, `rotate(${Math.sin(t * 3) * 3}deg)`); if (t > tx + .4) X.style.opacity = String(.55 + .45 * (Math.floor((t - tx) * 3) % 2));
+      };
+    },
+    // o exame está no WhatsApp; chegam três conversas esperando; ela responde as três
+    zap(s, e) {
+      const P = el("div", "phone", '<div class="scr"></div><div class="ph"><i></i>WhatsApp</div>'); e.appendChild(P);
+      const C = [[s.nome || "Paciente", "exame.pdf", ""], ...(s.chats || [["Carla", "Consigo remarcar?", "1"], ["Bruna", "Posso trocar o almoço?", "2"], ["Renata", "Oi, tudo bem?", "1"]])];
+      const rows = C.map(([n, m, b], k) => { const r = el("div", "zr", `<div class="av"></div><div class="tx"><b>${n}</b><span>${m}</span></div>${b ? `<div class="bd">${b}</div>` : ""}`); P.appendChild(r); return r; });
+      const cn = el("div", "cnt", "3"); e.appendChild(cn); set(cn, { left: "830px", top: "430px" });
+      const tb = s.tbadges || [], tr = s.treply || [];
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), k0 = t - tb[0], vb = k0 > 0 && k0 < .5 ? Math.sin(k0 * 95) * 10 * (1 - k0 / .5) : 0;
+        set(P, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 220}px) translateX(${vb}px) scale(1.22)` });
+        const n = tb.filter((a) => t >= a).length;
+        rows.forEach((r, k) => { const y = k === 0 ? 200 + n * 118 : 200 + (n - k) * 118;
+          if (k === 0) { const h = prog(t, s.tfound, s.tfound + .3); set(r, { top: y + "px", background: `color-mix(in srgb, var(--marca-texto) ${h * 35}%, transparent)` }); return; }
+          const p = spring(t, tb[k - 1] ?? 1e9, "pop"), ok = t >= (tr[k - 1] ?? 1e9);
+          set(r, { top: y + "px", opacity: clamp(p * 2), transform: `scale(${lerp(.7, 1, p)})` });
+          const bd = $(".bd", r); if (bd) { const v = ok ? "✓" : C[k][2]; if (bd.textContent !== v) bd.textContent = v; set(bd, { background: ok ? "var(--moss)" : "var(--green-soft)", color: ok ? "var(--paper)" : "var(--ink)" }); } });
+        const left = n - tr.filter((a) => t >= a).length, cp = spring(t, s.tcount, "pop");
+        if (cn.textContent !== String(left)) cn.textContent = String(left);
+        set(cn, { opacity: clamp(cp * 2) * (left > 0 ? 1 : 1 - prog(t, tr.at(-1), tr.at(-1) + .3)), transform: `scale(${cp})` });
+      };
+    },
+    // a mesa: agenda de amanhã (retorno confirmado), a nota da semana pendente e emitida, o post que fica para depois.
+    // cada pendência resolvida vai para a pilha embaixo
+    mesa(s, e) {
+      const PILE = s.pile || ["Anotações", "WhatsApp", "Exame"];
+      const pile = PILE.map((n) => nc(e, hd(n) + '<div class="bar2" style="width:86%"></div><div class="bar2" style="width:58%"></div>', 390, 1040, 300));
+      const A = nc(e, hd("Agenda · amanhã") + (s.agenda || ["Retorno · Carla", "1ª consulta · Paula", "Retorno · Bruna"]).map((x, k) => `<div class="rw" style="height:96px"><div class="blk${k ? "" : " on"}">${x}${k ? "" : '<span class="pill ok" style="margin-left:auto;padding:6px 16px;font-size:20px">confirmado</span>'}</div></div>`).join(""), 140, 470, 800);
+      const okA = $(".pill", A);
+      const N = nc(e, hd("Nota fiscal · semana") + '<div class="fld">Consultas da semana</div><div class="bar2" style="width:70%"></div><div class="fld">Valor</div><div class="bar2" style="width:40%"></div><div style="margin-top:26px"><span class="pill nst"><span class="mark">pendente</span></span></div>', 140, 470, 800);
+      const nst = $(".nst", N), nmk = $(".mark", N);
+      const Po = nc(e, hd("Gravar post · semana") + '<div class="thumb"></div><div class="bar2" style="width:64%"></div>', 240, 470, 600);
+      const st = el("div", "stk", "depois"); e.appendChild(st);
+      const slot = (k) => [390 + Math.sin(k * 2.1) * 26, 1040 - k * 16, Math.sin(k * 1.7) * 7];
+      const toPile = (n, k, a, x0, y0, w) => { const p = prog(t0, a, a + .5, ease.inOut), [x, y, r] = slot(k), sc = lerp(1, 300 / w, p);
+        set(n, { left: lerp(x0, x - (w - 300) / 2, p) + "px", top: lerp(y0, y, p) + "px", transform: `${n._tf || ""} rotate(${lerp(0, r, p)}deg) scale(${sc * (n._sc || 1)})`, transformOrigin: "50% 0", zIndex: 10 + k }); return p; };
+      let t0 = 0; const NP = PILE.length;
+      return (t) => {
+        t0 = t;
+        pile.forEach((c, k) => { const [x, y, r] = slot(k); set(c, { left: x + "px", top: y + "px", opacity: prog(t, s.at, s.at + .3), transform: `rotate(${r}deg) scale(.82)`, transformOrigin: "50% 0", zIndex: 10 + k }); });
+        // agenda
+        const pa = spring(t, s.at + .05, "pop"); A._tf = ""; A._sc = lerp(.6, 1, pa); set(A, { opacity: clamp(pa * 2) });
+        toPile(A, NP, s.tpa, 140, 470, 800);
+        const c = spring(t, s.tconf, "pop"); set(okA, { opacity: clamp(c * 2), transform: `scale(${lerp(.5, 1, c)})` });
+        // nota
+        const pn = spring(t, s.tnota, "settle"); N._tf = `translateY(${(1 - pn) * 500}px)`; set(N, { opacity: clamp(pn * 2) });
+        toPile(N, NP + 1, s.tpn, 140, 470, 800);
+        const em = t >= s.temite; nst.classList.toggle("ok", em); const lb = em ? "✓ emitida" : "pendente"; if (nmk.textContent !== lb) nmk.textContent = lb;
+        set(nmk, { backgroundSize: `${em ? 0 : prog(t, s.tpend, s.tpend + .35, ease.out) * 100}% 100%` }); set(nst, { transform: `scale(${1 + .12 * Math.sin(clamp((t - s.temite) / .3) * Math.PI)})` });
+        // post: cai de cima, leva o adesivo "depois" e vai para a pilha
+        const pp = spring(t, s.tpost, "settle"); Po._tf = `translateY(${(1 - pp) * -900}px) rotate(${(1 - pp) * 10}deg)`; set(Po, { opacity: t >= s.tpost ? 1 : 0 });
+        toPile(Po, NP + 2, s.tpp, 240, 470, 600);
+        const sp = spring(t, s.tdep, "pop"), sq = prog(t, s.tpp, s.tpp + .5, ease.inOut);
+        set(st, { left: lerp(620, 560, sq) + "px", top: lerp(500, 1000 - (NP + 2) * 16, sq) + "px", opacity: clamp(sp * 2) * (1 - sq * .3), transform: `rotate(${lerp(-12, -6, sp)}deg) scale(${lerp(1.8, 1, sp) * lerp(1, .6, sq)})`, zIndex: 20 });
+      };
+    },
+    // quando volta: a pilha sai de cima e o plano dela está lá, aberto, pela metade
+    metade(s, e) {
+      const M = s.meals || ["Café da manhã", "Almoço", "Lanche", "Lanche da tarde", "Jantar"], G = s.qty || ["2 fatias", "150 g", "1 fruta"], W = [100, 100, 100, 45, 0];
+      const P = nc(e, `<div class="nh"><i></i>${s.label || "Plano alimentar"}<b class="ab">aberto</b></div>` + M.map((m, k) => `<div class="rw"><em>${m}</em><div class="blk"><div class="fil" style="width:${W[k]}%"></div>${G[k] ? `<span class="g" style="opacity:1">${G[k]}</span>` : ""}${k === 3 ? '<div class="cur" style="left:45%"></div>' : ""}</div></div>`).join("") + '<div class="pg">metade<s><i></i></s></div>', 120, 560, 840, "pl");
+      const cur = $(".cur", P), ab = $(".ab", P), bar = $(".pg i", P), pg = $(".pg", P);
+      const ON = s.pile || ["Anotações", "WhatsApp", "Exame", "Agenda", "Nota fiscal", "Gravar post"];
+      const cards = ON.map((n, k) => nc(e, hd(n) + '<div class="bar2" style="width:86%"></div><div class="bar2" style="width:58%"></div>', 260 + Math.sin(k * 2.3) * 120, 640 + k * 70, 560));
+      return (t) => {
+        const tv = s.tvolta, ent = spring(t, s.at, "settle");
+        set(P, { opacity: 1, transform: `scale(${lerp(.94, 1, prog(t, tv, tv + .8, ease.out)) * (1 + .03 * Math.sin(clamp((t - s.tab) / .35) * Math.PI))})` });
+        cards.forEach((c, k) => { const a = tv + k * .1, p = prog(t, a, a + .5, ease.in), dir = k % 2 ? 1 : -1;
+          set(c, { opacity: clamp(ent * 2) * (1 - p), transform: `translate(${dir * p * 900}px, ${-p * 200}px) rotate(${Math.sin(k * 1.7) * 7 + dir * p * 30}deg)`, zIndex: 5 }); });
+        set(cur, { opacity: Math.floor((t - s.at) * 2.2) % 2 ? 0 : 1 });
+        const h = prog(t, s.tab, s.tab + .25) * (1 - prog(t, s.tab + .9, s.tab + 1.3)); set(ab, { background: `color-mix(in srgb, var(--marca-texto) ${h * 100}%, transparent)`, transform: `scale(${1 + h * .15})` });
+        set(pg, { opacity: prog(t, s.tmet - .1, s.tmet + .1) }); set(bar, { width: prog(t, s.tmet, s.tmet + .5, ease.out) * 50 + "%" });
+      };
+    },
+    // a câmera abre e mostra todas as janelas da tarde em volta do plano; arrumadas em grade (não é organização);
+    // empilhadas em cima de uma pessoa só; depois o peso some no escuro
+    janelas(s, e) {
+      const N = s.items || ["Anotações", "Exame", "WhatsApp", "Agenda", "Nota fiscal", "Gravar post"];
+      const L = svgLines(e, N.length);
+      const all = [nc(e, hd("Plano · metade") + '<div class="bar2" style="width:86%;background:var(--green-soft)"></div><div class="bar2" style="width:40%"></div>', 390, 820, 300), ...N.map((n) => nc(e, hd(n) + '<div class="bar2" style="width:86%"></div><div class="bar2" style="width:58%"></div>', 0, 0, 300))];
+      const R = [[390, 820, 0], [70, 470, -8], [700, 500, 7], [40, 800, 5], [730, 820, -6], [140, 1100, 4], [660, 1120, -5]];
+      const Gd = all.map((_, k) => [k === 0 ? 390 : k % 2 ? 165 : 615, k === 0 ? 470 : 470 + Math.ceil(k / 2) * 190 + 20, 0]);
+      const Pe = el("div", "pess", '<div class="hd"></div><div class="bd"></div>'); e.appendChild(Pe);
+      return (t) => {
+        const cam = prog(t, s.at, s.at + 1.1, ease.out), g = prog(t, s.torg, s.torg + .6, ease.inOut), k3 = s.tpeso, lift = prog(t, s.tleve, s.tleve + 1.1, ease.inOut);
+        const fig = spring(t, k3 - .35, "settle"), land = k3 + .15 + all.length * .07, sq = prog(t, k3 + .15, land + .1) * (1 - lift);
+        set(Pe, { opacity: clamp(fig * 2), transform: `translateY(${(1 - fig) * 120}px) scaleY(${1 - sq * .12})`, transformOrigin: "50% 290px" });
+        all.forEach((c, k) => { const p = k === 0 ? 1 : spring(t, s.at + .3 + k * .14, "pop"), [x0, y0, r0] = R[k], [x1, y1] = Gd[k];
+          const a = k3 + .15 + k * .07, d = spring(t, a, "settle"), sy = 1190 - 160 - k * 64, sx = 390 + Math.sin(k * 2.4) * 18, sr = Math.sin(k * 1.9) * 6;
+          const dx = Math.sin(t * .9 + k * 1.7) * 8 * (1 - g), dy = Math.cos(t * .7 + k) * 7 * (1 - g);
+          let x = lerp(lerp(x0, x1, g), sx, d), y = lerp(lerp(y0, y1, g), sy, d); y += t < a ? 0 : 0;
+          const fl = prog(t, s.tflash + k * .22, s.tflash + k * .22 + .1) * (1 - prog(t, s.tflash + k * .22 + .2, s.tflash + k * .22 + .5));
+          const z = lerp(1.6, 1, cam) * (k === 0 ? 1 : lerp(.6, 1, p));
+          set(c, { left: x + "px", top: y - lift * 260 + "px", opacity: clamp(p * 2) * (1 - lift), filter: lift > .01 ? `blur(${lift * 14}px)` : "none", zIndex: 2 + k,
+            transform: `translate(${dx}px, ${dy}px) rotate(${lerp(lerp(r0, 0, g), sr, d)}deg) scale(${z})`, boxShadow: `0 0 0 ${fl * 10}px var(--marca-texto), 0 40px 100px rgba(0,0,0,.55)` }); });
+        const P0 = [all[0].offsetLeft + 150, all[0].offsetTop + 90];
+        L.forEach((l, k) => { const c = all[k + 1], p = prog(t, s.at + .5 + k * .14, s.at + .9 + k * .14), B = [c.offsetLeft + 150, c.offsetTop + 90];
+          l.setAttribute("x1", P0[0]); l.setAttribute("y1", P0[1]); l.setAttribute("x2", lerp(P0[0], B[0], p)); l.setAttribute("y2", lerp(P0[1], B[1], p)); l.setAttribute("opacity", p > 0 ? 1 - g : 0); });
+      };
+    },
+    // ===== "hoje você nem tem paciente" (27/10/2026) =====
+    // agenda do dia: linhas "livre" (tracejadas); "fill" preenche cada linha num tempo; "flag" marca uma linha (ex.: não revisado)
+    dia(s, e) {
+      const R = s.rows || 5, F = s.fill || [];
+      const A = nc(e, `<div class="nh"><i></i>${s.label || "Agenda · hoje"}${s.badge ? `<span class="pill dz" style="margin-left:auto;padding:6px 16px;font-size:20px">${s.badge}</span>` : ""}</div>` + Array.from({ length: R }, () => '<div class="rw" style="height:104px"><div class="blk dl"><span>livre</span></div></div>').join(""), 120, s.y ?? 560, 840);
+      const B = $$(".blk", A), SP = $$(".blk > span", A), P = $(".dz", A);
+      let fl = null; if (s.flag) { fl = el("span", "pill", `<span class="mark">${s.flag[1]}</span>`); B[s.flag[0]].appendChild(fl); }
+      return (t) => {
+        const pe = spring(t, s.at + (s.tin ?? .05), "settle");
+        set(A, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 160}px) scale(${lerp(.92, 1, pe)})` });
+        if (P) { const pz = spring(t, s.tzero ?? s.at, "pop"); set(P, { opacity: clamp(pz * 2), transform: `scale(${lerp(.5, 1, pz)})` }); }
+        B.forEach((b, k) => { const f = F[k], on = !!f && t >= f[1], lab = on ? f[0] : "livre"; if (SP[k].textContent !== lab) SP[k].textContent = lab; b.classList.toggle("on", on);
+          const p = f ? spring(t, f[1], "pop") : 1; set(b, { transform: `scale(${on && f[1] > s.at + .2 ? lerp(1.1, 1, clamp(p)) : 1})` }); });
+        if (fl) { const p = spring(t, s.flag[2], "pop"); set(fl, { opacity: clamp(p * 2), transform: `scale(${lerp(.5, 1, p)})` }); set($(".mark", fl), { backgroundSize: `${prog(t, s.flag[2] + .2, s.flag[2] + .6, ease.out) * 100}% 100%` }); }
+      };
+    },
+    // uma conversa no WhatsApp: mensagens (texto, arquivo, áudio, resposta "me") chegam de cima para baixo; "hl" destaca uma
+    conversa(s, e) {
+      const P = el("div", "phone", `<div class="scr"></div><div class="ph"><i></i>${s.nome || "Paciente"}</div>`); e.appendChild(P); set(P, { top: (s.ptop ?? 300) + "px" });
+      let y = 190;
+      const M = (s.msgs || []).map((m, i) => {
+        const html = m.kind === "rotulo" ? `<div class="rot"><b>INFORMAÇÃO NUTRICIONAL</b><div><span>Porção</span><span>30 g</span></div><div><span>Valor energético</span><span>142 kcal</span></div><div><span>Carboidratos</span><span>18 g</span></div><div><span>Açúcares adicionados</span><span>9 g</span></div><div><span>Sódio</span><span>210 mg</span></div></div>` : m.kind === "foto" ? `<div class="foto"></div>` : m.kind === "fig" ? `<div class="fig"></div>` : m.kind === "file" ? `<span class="fi"></span>${m.txt}` : m.kind === "audio" ? `<span class="pl"></span><span class="wv">${Array.from({ length: 16 }, (_, j) => `<i style="height:${10 + Math.round(Math.abs(Math.sin(j * 1.9 + i * 2.3)) * 34)}px"></i>`).join("")}</span><small>${m.txt}</small>` : m.txt;
+        const b = el("div", "bb2 " + (m.me ? "me " : "") + (["rotulo", "foto", "fig"].includes(m.kind) ? "pic" : ""), html); P.appendChild(b); const r = { ...m, el: b, y }; y += m.kind === "rotulo" ? 300 : m.kind === "foto" ? 260 : m.kind === "fig" ? 190 : m.kind ? 112 : 104 + (m.txt.length > 22 ? 40 : 0); return r; });
+      return (t) => {
+        const pe = spring(t, s.at, "settle");
+        set(P, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 220}px) scale(${s.pscale ?? 1.3})` });
+        M.forEach((m) => { const p = spring(t, m.at, "pop"), h = m.hl != null ? prog(t, m.hl, m.hl + .3) : 0, bump = m.hl != null ? Math.sin(clamp((t - m.hl) / .35) * Math.PI) * .06 : 0;
+          const sc = s.scroll ? prog(t, s.scroll[0], s.scroll[1], ease.inOut) * s.scroll[2] : 0;
+          set(m.el, { top: (m.y - sc) + "px", opacity: clamp(p * 2) * (sc ? clamp((m.y - sc - 110) / 70) : 1), transform: `scale(${lerp(.7, 1, p) + bump})`, boxShadow: `0 0 0 ${h * 8}px var(--marca-texto)` }); });
+      };
+    },
+    // o almoço na mesa: o vapor sobe; no "já vou" entra o adesivo e o prato esfria (perde cor e vapor)
+    prato(s, e) {
+      const W = el("div", "prato", '<div class="pt"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div><b class="gf"></b><b class="fc"></b>'); e.appendChild(W);
+      const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("class", "links"); sv.setAttribute("viewBox", "0 0 1080 1920"); e.appendChild(sv);
+      const ST = [0, 1, 2].map(() => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("fill", "none"); p.setAttribute("stroke", "rgba(255,255,255,.6)"); p.setAttribute("stroke-width", "10"); p.setAttribute("stroke-linecap", "round"); sv.appendChild(p); return p; });
+      const st = el("div", "stk", s.sticker || "já vou"); e.appendChild(st);
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), c = prog(t, s.tcold, s.tcold + 1.2, ease.inOut);
+        set(W, { opacity: clamp(pe * 2) * lerp(1, .55, c), transform: `translateY(${(1 - pe) * 200}px) scale(${lerp(.9, 1, pe) * lerp(1, .94, c)})`, filter: c > .01 ? `saturate(${lerp(1, .25, c)})` : "none" });
+        ST.forEach((p, k) => { const x0 = 440 + k * 100, y0 = 860, ph = t * 2.2 + k * 1.3; let d = `M${x0} ${y0}`;
+          for (let j = 1; j <= 8; j++) d += ` L${(x0 + Math.sin(ph + j * .8) * 22).toFixed(1)} ${y0 - j * 40}`;
+          p.setAttribute("d", d); p.setAttribute("opacity", String(clamp(pe) * (1 - c) * (.55 + .35 * Math.sin(t * 3 + k)))); });
+        const sp = spring(t, s.tvou ?? 1e9, "pop"); set(st, { left: "620px", top: "560px", opacity: clamp(sp * 2), transform: `rotate(-8deg) scale(${lerp(1.8, 1, sp)})`, zIndex: 3 });
+      };
+    },
+    // o notebook aberto: as janelas do dia vão se acumulando na tela
+    note(s, e) {
+      const gl = el("div", "lglow"); e.appendChild(gl);
+      const L = el("div", "lap", '<div class="lid"><div class="sc"></div></div><div class="deck"></div>'); e.appendChild(L);
+      const sc = $(".sc", L), ws = (s.wins || ["Plano · Ana", "WhatsApp", "Exame", "Agenda · amanhã"]).map((n) => { const w = el("div", "win", `<b>${n}</b><s></s><s style="width:55%"></s>`); sc.appendChild(w); return w; });
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), z = prog(t, s.at, s.end, ease.inOut);
+        set(L, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 120}px) scale(${lerp(1, 1.22, z)})` });
+        set($(".lid", L), { transform: "rotateX(-6deg)" }); set(gl, { opacity: .85 + .15 * Math.sin(t * 3) });
+        ws.forEach((w, k) => { const p = spring(t, (s.twins || [])[k] ?? s.at + .3 + k * .35, "pop"); set(w, { left: 20 + k * 62 + "px", top: 18 + k * 60 + "px", opacity: clamp(p * 2), transform: `scale(${lerp(.6, 1, p)})` }); });
+      };
+    },
+    // o iceberg: só a ponta (a consulta) aparece; a câmera desce e mostra o resto do trabalho embaixo d'água
+    iceberg(s, e) {
+      const Wd = el("div", "ice", '<div class="agua"></div><svg viewBox="0 0 1080 2000" width="1080" height="2000"><polygon class="tip" points="540,740 615,830 700,1000 380,1000 455,850"/><polygon class="mass" points="380,1000 700,1000 860,1120 980,1380 900,1700 700,1880 420,1900 180,1720 100,1420 200,1140"/></svg><span class="tg">consulta</span>'); e.appendChild(Wd);
+      const items = (s.items || ["Plano pela metade", "Exame no WhatsApp", "Áudios de paciente", "Retorno de amanhã", "Nota da semana"]).map((n, k) => { const d = el("div", "it", n); Wd.appendChild(d); set(d, { top: 1110 + k * 120 + "px" }); return d; });
+      const mass = $(".mass", Wd), tg = $(".tg", Wd);
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), dn = prog(t, s.tdown, s.tdown + 1.2, ease.inOut);
+        set(Wd, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 120 - dn * 620}px)` });
+        mass.setAttribute("opacity", String(prog(t, s.tdown - .1, s.tdown + .9)));
+        const tp = spring(t, s.ttag ?? s.at + .4, "pop"); set(tg, { opacity: clamp(tp * 2), transform: `scale(${lerp(.6, 1, tp)})` });
+        items.forEach((d, k) => { const p = prog(t, s.tdown + .6 + k * .18, s.tdown + 1 + k * .18, ease.out); set(d, { opacity: p, transform: `translateX(-50%) translateY(${(1 - p) * 30}px)` }); });
+      };
+    },
+    // ===== "só quem é nutri entende" (27/10/2026) =====
+    // WhatsApp fiel (templates/_shared/whatsapp.js): s.wa = opções do WA.phone; s.cont = continua do segmento anterior sem entrada;
+    // s.zoom = [t0, t1, escala, foco y em px do quadro] aproxima a câmera de um ponto da tela
+    zap2(s, e) {
+      const w = s.w ?? 700, ph = WA.phone(e, { ...s.wa, w, x: (1080 - w) / 2, y: s.y ?? 150 });
+      return (t) => {
+        ph.update(t);
+        const pe = s.cont ? 1 : spring(t, s.at, "settle"), z = s.zoom ? prog(t, s.zoom[0], s.zoom[1], ease.inOut) : 0, zs = s.zoom ? lerp(1, s.zoom[2], z) : 1, fy = s.zoom ? s.zoom[3] : 960;
+        set(ph.el, { transformOrigin: `50% ${fy - (s.y ?? 150)}px`, opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 260}px) scale(${lerp(.94, 1, clamp(pe)) * zs})` });
+      };
+    },
+    // gancho: frase com a palavra grifada em cima e a lista de conversas embaixo, chegando uma a uma (com som no brief)
+    zaphook(s, e) {
+      const T = el("div", "cap2 big zh", s.titulo || "Coisas que só quem é <span class=\"mark\">nutri</span> entende."); T.style.top = (s.ty ?? 250) + "px"; T.style.zIndex = 4; e.appendChild(T);
+      const W2 = [...T.childNodes]; T.innerHTML = ""; W2.forEach((n) => { if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((w) => { if (w.trim()) T.appendChild(el("span", "w2", w)); else if (w) T.appendChild(document.createTextNode(" ")); }); else { const sp = el("span", "w2"); sp.appendChild(n); T.appendChild(sp); } });
+      const ws = $$(".w2", T), mk = $(".mark", T);
+      const w = s.w ?? 700, y0 = s.y ?? 640, ph = WA.phone(e, { ...s.wa, tela: s.wa.tela || "lista", w, x: (1080 - w) / 2, y: y0 });
+      return (t) => {
+        ph.update(t);
+        animWords(ws, t, s.at - .3, "slam", .09);
+        if (mk) { const g = prog(t, s.tmark ?? 1.2, (s.tmark ?? 1.2) + .35, ease.out); set(mk, { backgroundSize: `${g * 100}% 100%` }); }
+        const pe = spring(t, s.at, "settle"), go = s.tgo == null ? 0 : prog(t, s.tgo, s.end + .1, ease.inOut);
+        set(T, { opacity: 1 - prog(t, s.tgo ?? 1e9, (s.tgo ?? 1e9) + .2), transform: `translateY(${-go * 160}px)` });
+        set(ph.el, { transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px)` });
+      };
+    },
+    // foto real em tela cheia (festa, almoço de família) com o balão de fala de quem pergunta; a câmera aproxima devagar
+    festa(s, e) {
+      const F = el("div", "festa", `<img src="${base}${s.src}"><div class="sh"></div>${s.fala ? `<div class="fala">${s.fala}${s.quem ? `<small>${s.quem}</small>` : ""}</div>` : ""}${s.rec ? `<div class="rec"><i></i>REC <span>00:00</span></div>` : ""}`); e.appendChild(F);
+      const im = $("img", F), fa = $(".fala", F), rc = $(".rec", F), rs = rc && $("span", rc); if (fa) set(fa, { top: (s.fy ?? 1180) + "px" });
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), z = prog(t, s.at, s.end + .2, ease.linear);
+        set(F, { opacity: clamp(pe * 3) });
+        set(im, { transform: `scale(${lerp(1.04, 1.16, z)}) translateY(${lerp(0, -30, z)}px)` });
+        const p = spring(t, s.tfala ?? s.at + .6, "pop");
+        if (fa) set(fa, { opacity: clamp(p * 2), transform: `rotate(-2deg) scale(${lerp(.6, 1, clamp(p, 0, 1.15))})` });
+        if (rc) { const sec = Math.max(0, Math.floor((t - s.at) * 4)) + (s.rec0 ?? 12), tx = "00:" + String(sec % 60).padStart(2, "0"); if (rs.textContent !== tx) rs.textContent = tx; set($("i", rc), { opacity: Math.floor(t * 2) % 2 ? .25 : 1 }); set(rc, { opacity: clamp(spring(t, s.at + .2, "pop") * 2) }); }
+      };
+    },
+    // só o fundo: a frase de tela (lines) é a cena (ex.: gancho em texto grande)
+    vazio() { return () => {}; },
+    // player de áudio longo: a onda vai sendo tocada, o tempo corre até "dur" (acelerado) e no fim aparece a pergunta transcrita
+    audio(s, e) {
+      const N = 34, A = el("div", "aud", `<div class="row"><div class="pb"></div><div class="wv">${Array.from({ length: N }, (_, j) => `<i style="height:${18 + Math.round(Math.abs(Math.sin(j * 1.7) * Math.cos(j * .6)) * 88)}px"></i>`).join("")}</div></div><div class="tm"><span class="cur">0:00</span><small>${s.label || "áudio · " + (s.nome || "paciente")}</small><span>${s.dur || "4:02"}</span></div><div class="tr">${s.pergunta || "…e aí, nutri, posso comer pão?"}</div>`); e.appendChild(A);
+      const W = $$(".wv i", A), cur = $(".cur", A), tr = $(".tr", A), [m0, s0] = (s.dur || "4:02").split(":").map(Number), tot = m0 * 60 + s0;
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), pl = prog(t, s.tplay ?? s.at + .4, s.tfim ?? s.end - 1, ease.inOut), sec = Math.round(pl * tot), txt = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+        set(A, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 160}px) scale(${lerp(.92, 1, pe)})` });
+        if (cur.textContent !== txt) cur.textContent = txt;
+        W.forEach((w, j) => w.classList.toggle("on", j / N < pl));
+        const q = spring(t, s.tq ?? s.end - .9, "pop"); set(tr, { opacity: clamp(q * 2), transform: `scale(${lerp(.85, 1, q)})` });
+      };
+    },
+    // exame que melhorou: valores antigos riscados, os novos descem contando; "melhorou" estoura em confete
+    exame(s, e) {
+      const R = s.rows || [["Glicemia de jejum", 118, 92, "mg/dL"], ["LDL", 162, 121, "mg/dL"], ["Vitamina D", 18, 34, "ng/mL"]];
+      const C = nc(e, hd(s.label || "Exame · Mariana") + R.map((r) => `<div class="rw"><em>${r[0]}</em><span class="vo">${r[1]}</span><span class="ar">→</span><span class="vn">${r[1]}</span><span class="un">${r[3]}</span></div>`).join("") + `<div class="tag">${s.tag || "Paciente fictícia"}</div>`, 110, s.y ?? 600, 860, "exm");
+      const VN = $$(".vn", C), VO = $$(".vo", C);
+      const ok = el("span", "pill ok", s.ok || "melhorou"); e.appendChild(ok); set(ok, { position: "absolute", left: "390px", top: (s.y ?? 600) - 90 + "px", opacity: 0 });
+      const CF = Array.from({ length: 36 }, (_, k) => { const d = el("div", "cft"); d.style.background = ["var(--green-soft)", "var(--marca-texto)", "var(--paper)", "var(--moss)"][k % 4]; e.appendChild(d);
+        return { el: d, a: rand(k + 3) * 6.283, v: 500 + rand(k + 7) * 700, r: rand(k + 1) * 720 }; });
+      return (t) => {
+        const pe = spring(t, s.at, "settle"); set(C, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 160}px)` });
+        R.forEach((r, k) => { const p = prog(t, (s.tval ?? s.at + .6) + k * .25, (s.tval ?? s.at + .6) + k * .25 + .7, ease.out), v = Math.round(lerp(r[1], r[2], p));
+          if (VN[k].textContent !== String(v)) VN[k].textContent = v; set(VO[k], { opacity: p }); });
+        const tc = s.tok ?? s.at + 1.8, o = spring(t, tc, "pop"); set(ok, { opacity: clamp(o * 2), transform: `scale(${lerp(.4, 1, o) * (1 + .08 * Math.sin(clamp(t - tc) * 9) * (1 - prog(t, tc, tc + 1)))})` });
+        CF.forEach((c) => { const k = t - tc; if (k < 0) { set(c.el, { opacity: 0 }); return; } const x = 540 + Math.cos(c.a) * c.v * k, y = (s.y ?? 600) - 60 + Math.sin(c.a) * c.v * k + 900 * k * k;
+          set(c.el, { left: x + "px", top: y + "px", opacity: 1 - prog(k, .8, 1.6), transform: `rotate(${c.r * k}deg)` }); });
+      };
+    },
+    // ficha da paciente: o detalhe pessoal (o nome do cachorro) aparece grifado
+    ficha(s, e) {
+      const N = s.notas || [["Prefere café sem açúcar", 0], ["Cachorro: Thor", 1], ["Treina de manhã", 0]];
+      const F = nc(e, hd("Ficha da paciente") + `<div class="pac"><i></i><div><b>${s.nome || "Mariana Alves"}</b><small>${s.sub || "Retorno · 30 dias"}</small></div></div>` + N.map((n) => `<div class="nt ${n[1] ? "" : "dim"}">${n[1] ? `<span class="mark">${n[0]}</span>` : n[0]}</div>`).join(""), 130, s.y ?? 560, 820, "fch");
+      const mk = $(".mark", F);
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), out = prog(t, s.tout ?? 1e9, (s.tout ?? 1e9) + .5, ease.inOut);
+        set(F, { opacity: clamp(pe * 2) * (1 - out), transform: `translateY(${(1 - pe) * 160 - out * 200}px) scale(${lerp(.92, 1, pe)})` });
+        if (mk) set(mk, { backgroundSize: `${prog(t, s.tmark ?? s.at + .8, (s.tmark ?? s.at + .8) + .5, ease.out) * 100}% 100%` });
+      };
+    },
+    // o resto do dia: a janela vai do dia para a noite, a cadeira da consulta vazia e ela ainda pensando na paciente
+    pensa(s, e) {
+      const W = el("div", "pensa", `<div class="jan"><div class="ceu"></div><div class="sol"></div><div class="x xv"></div><div class="x xh"></div></div><div class="cad"><div class="enc"></div><div class="ass"></div><div class="pe p1"></div><div class="pe p2"></div></div><div class="bol" style="left:560px;top:960px;width:26px;height:26px"></div><div class="bol" style="left:590px;top:860px;width:40px;height:40px"></div><div class="bal">${s.pensamento || "Será que ela conseguiu jantar?"}<small>${s.nome || "Mariana"}</small></div>`); e.appendChild(W);
+      const ceu = $(".ceu", W), sol = $(".sol", W), bal = $(".bal", W), bols = $$(".bol", W);
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), d = prog(t, s.at + .3, s.end - .3, ease.inOut);
+        set(W, { opacity: clamp(pe * 2) });
+        set(ceu, { background: `linear-gradient(180deg, color-mix(in srgb, var(--green-soft) ${100 - d * 100}%, #0f1a24) 0%, color-mix(in srgb, var(--paper) ${100 - d * 100}%, #1c2a33) 100%)` });
+        set(sol, { left: lerp(400, 120, d) + "px", top: lerp(80, 620, d) + "px", background: d < .6 ? "var(--marca-texto)" : "var(--paper)", opacity: 1 - prog(d, .55, .7) + prog(d, .75, .9) * .8, transform: `scale(${d > .7 ? .7 : 1})` });
+        bols.forEach((b, k) => set(b, { opacity: prog(t, (s.tbal ?? s.at + .8) - .4 + k * .15, (s.tbal ?? s.at + .8) - .2 + k * .15) }));
+        const pb = spring(t, s.tbal ?? s.at + .8, "pop"); set(bal, { opacity: clamp(pb * 2), transform: `translateY(${Math.sin(t * 2) * 8}px) scale(${lerp(.6, 1, pb)})` });
+      };
+    },
+    // ===== "parei de prescrever com IA" (28/10/2026) =====
+    // gancho: o chat de uma IA aberto com o pedido do plano; a aba fecha num corte seco
+    iachat(s, e) {
+      const C = el("div", "chat", `<div class="ch"><i></i>Chat · IA<u>×</u></div><div class="bd"></div><div class="inp"><span></span><b></b></div>`); e.appendChild(C); set(C, { top: (s.y ?? 760) + "px", height: "520px" });
+      const sp = $(".inp span", C), X = $("u", C), msg = s.texto || "Monta o plano da Marina", tc = s.tclose ?? s.end - .5;
+      return (t) => {
+        const pe = spring(t, s.at - .3, "settle"), n = Math.round(clamp((t - s.at) / .9) * msg.length);
+        if (sp.textContent !== msg.slice(0, n)) sp.textContent = msg.slice(0, n);
+        set($(".inp b", C), { opacity: Math.floor(t * 2.4) % 2 ? 0 : 1 });
+        const hx = prog(t, tc - .35, tc - .1); set(X, { background: `color-mix(in srgb, var(--ui-record) ${hx * 100}%, transparent)`, color: hx > .5 ? "var(--paper)" : "" });
+        const cl = prog(t, tc, tc + .16, ease.in);
+        set(C, { opacity: clamp(pe * 2) * (1 - cl), transform: `translateY(${(1 - pe) * 120}px) scale(${lerp(.94, 1, pe) * lerp(1, .7, cl)})` });
+      };
+    },
+    // a escada do que a IA não sabia (no topo) e o chat embaixo: o degrau acende em amarelo (?) quando falta algo
+    // e fica verde (✓) quando a nutri resolve na mão; as mensagens sobem como num chat
+    escada(s, e) {
+      const L = s.degraus || ["Eu", "A paciente", "Meus modelos", "Onde colocar"], H = [80, 130, 180, 230], off = (4 - L.length) * 119;
+      const E = el("div", "esc"); e.appendChild(E);
+      const st = L.map((l, k) => { const d = el("div", "stp", `<span class="ic"></span>${l}`); set(d, { left: off + k * 238 + "px", height: H[k] + "px", transformOrigin: "50% 100%" }); E.appendChild(d); return d; });
+      const C = el("div", "chat", `<div class="ch"><i></i>Chat · IA</div><div class="bd"></div><div class="inp">Escreva uma mensagem</div>`); e.appendChild(C); set(C, { top: "640px", height: "720px" });
+      const B = $(".bd", C), bars = (W) => W.map((w) => `<s style="width:${w}px"></s>`).join("");
+      const M = (s.msgs || []).map((m) => { let h = m.t || "";
+        if (m.tipo === "longo") h = `<small>${m.label}</small>` + bars([520, 470, 540, 380, 500]);
+        if (m.tipo === "arquivos") h = m.arquivos.map((f) => `<div class="fl"><i></i>${f}</div>`).join("");
+        if (m.tipo === "plano") h = `<small>${m.label}</small>` + m.linhas.map((r) => `<div class="pr${r[2] ? " ctg" : ""}"><em>${r[0]}</em>${r[1]}<i class="rs"></i>${r[2] ? `<b class="tg">${r[2]}</b>` : ""}</div>`).join("");
+        if (m.tipo === "corrido") h = bars([600, 580, 610, 540, 600, 570, 590, 420]);
+        const d = el("div", "msg " + (m.de || "ia"), h); B.appendChild(d); return { ...m, el: d, h: 0, fl: $$(".fl", d), rs: $$(".rs", d), tg: $$(".tg", d) }; });
+      return (t) => {
+        const pe = spring(t, s.at - .1, "settle");
+        set(C, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 100}px) scale(${lerp(.94, 1, pe)})` });
+        st.forEach((d, k) => { const g = (s.steps || [])[k] || {}, ap = spring(t, s.at + .25 + k * .12, "pop");
+          const al = g.al != null && t >= g.al, ok = g.ok != null && t >= g.ok;
+          d.classList.toggle("al", al && !ok); d.classList.toggle("ok", ok);
+          const ic = $(".ic", d), tx = ok ? "✓" : al ? (s.marca || "?") : ""; if (ic.textContent !== tx) ic.textContent = tx;
+          const last = ok ? g.ok : al ? g.al : -9, pp = spring(t, last, "pop");
+          set(ic, { opacity: al || ok ? 1 : 0, transform: `scale(${al || ok ? lerp(.3, 1, pp) : 0})` });
+          const bump = al || ok ? 1 + .07 * Math.sin(clamp(t - last) * 12) * (1 - prog(t, last, last + .6)) : 1;
+          set(d, { opacity: clamp(ap * 2), transform: `translateY(${(1 - clamp(ap)) * 60}px) scale(${bump})` }); });
+        // mensagens empilhadas de baixo para cima: cada nova empurra as antigas para cima, com mola
+        let y = 18; const vis = M.filter((m) => t >= m.at);
+        for (let k = vis.length - 1; k >= 0; k--) { const m = vis[k]; if (!m.h) m.h = m.el.offsetHeight; m.y = y; y += (m.h + 22) * clamp(spring(t, m.at, "settle")); }
+        M.forEach((m) => { if (t < m.at) { set(m.el, { opacity: 0 }); return; } const p = spring(t, m.at, "pop");
+          set(m.el, { bottom: m.y + "px", opacity: clamp(p * 2), transform: `translateY(${(1 - clamp(p)) * 40}px) scale(${lerp(.85, 1, p)})`, transformOrigin: m.de === "eu" ? "100% 100%" : "0 100%" });
+          m.fl.forEach((f, j) => { const q = spring(t, m.at + j * (m.passo ?? .35), "pop"); set(f, { opacity: clamp(q * 2), transform: `translateX(${(1 - clamp(q)) * 80}px)` }); });
+          // riscos[j] é o instante do risco na linha j (null = linha sem risco); a etiqueta é a da própria linha
+          (m.riscos || []).forEach((a, j) => { if (a == null || !m.rs[j]) return; set(m.rs[j], { transform: `scaleX(${prog(t, a, a + .35, ease.out)})` }); const g = $(".tg", m.rs[j].parentNode); if (g) set(g, { opacity: prog(t, a + .2, a + .4) }); }); });
+      };
+    },
+    // "e onde entra isso?": o texto corrido da IA é recortado e encaixado à mão, refeição por refeição, no modelo;
+    // a porção é ajustada e vira PDF
+    encaixa(s, e) {
+      const W = [180, 240, 120, 300, 200, 150, 260, 190, 230, 170, 280, 140, 210, 250], PC = [1, 5, 8, 12];
+      const R = el("div", "corr", `<div class="nh"><i></i>Resposta da IA</div><div class="tx">${W.map((w, k) => `<s class="${PC.includes(k) ? "pc" : ""}" style="width:${w}px"></s>`).join("")}</div>`); e.appendChild(R);
+      const ref = s.refeicoes || [["Café da manhã", "120 g"], ["Almoço", "150 g"], ["Lanche", "80 g"], ["Jantar", "130 g"]];
+      const P = nc(e, hd(s.label || "Meu modelo · Marina") + ref.map((r) => `<div class="rw"><em>${r[0]}</em><div class="blk dl"><div class="fil2"></div><span class="gr">${r[1]}</span></div></div>`).join(""), 90, 760, 900, "mdl");
+      const blks = $$(".blk", P), fils = $$(".fil2", P), grs = $$(".gr", P), pcs = $$("s.pc", R);
+      const pec = ref.map(() => { const d = el("div", "pec"); e.appendChild(d); return d; });
+      const Q = el("div", "qbig", "?"); e.appendChild(Q); const pdf = el("div", "pdf", "PDF"); e.appendChild(pdf);
+      const T = s.tpecas || ref.map((_, k) => s.at + 1.5 + k * .7), TG = s.tporcao || ref.map((_, k) => s.at + 4.5 + k * .25), tq = s.tq ?? s.at + .1;
+      const box = (n) => { const r = n.getBoundingClientRect(), f = $("#frame").getBoundingClientRect(), k = f.width / 1080; return { x: (r.left - f.left) / k, y: (r.top - f.top) / k, w: r.width / k, h: r.height / k }; };
+      let geo = null;
+      return (t) => {
+        const pr = spring(t, s.at - .1, "settle"); set(R, { opacity: clamp(pr * 2), transform: `translateY(${(1 - pr) * -60}px)` });
+        popIn(P, t, s.at + .25);
+        const q = spring(t, tq, "pop"), qo = prog(t, T[0] - .45, T[0] - .15); set(Q, { opacity: clamp(q * 2) * (1 - qo), transform: `scale(${lerp(.3, 1, q)}) rotate(${Math.sin(t * 4) * 6}deg)` });
+        if (!geo && t >= T[0] - .2) geo = { src: pcs.map(box), dst: blks.map(box) };
+        pec.forEach((d, k) => { const a = T[k], m = prog(t, a, a + .55, ease.inOut);
+          if (!geo || t < a) { set(d, { opacity: 0 }); set(pcs[k], { opacity: 1 }); set(fils[k], { width: "0px" }); blks[k].classList.add("dl"); return; }
+          const S0 = geo.src[k], D0 = geo.dst[k], w = lerp(S0.w, Math.min(S0.w, D0.w - 160), m);
+          set(d, { left: lerp(S0.x, D0.x + 20, m) + "px", top: lerp(S0.y, D0.y + D0.h / 2 - 17, m) - Math.sin(m * Math.PI) * 90 + "px", width: w + "px", opacity: 1 - prog(t, a + .5, a + .62), transform: `rotate(${Math.sin(m * Math.PI) * -6}deg) scale(${1 + Math.sin(m * Math.PI) * .12})` });
+          set(pcs[k], { opacity: .25 });
+          const in2 = t >= a + .5; blks[k].classList.toggle("dl", !in2); set(fils[k], { width: in2 ? w + "px" : "0px" }); });
+        grs.forEach((g, k) => { const p = spring(t, TG[k], "pop"); set(g, { opacity: clamp(p * 2), transform: `scale(${lerp(.5, 1, p)})` }); });
+        const pp = spring(t, s.tpdf ?? s.end - 1, "pop"); set(pdf, { opacity: clamp(pp * 2), transform: `rotate(${lerp(-25, 8, clamp(pp))}deg) scale(${lerp(.4, 1, pp)})` });
+      };
+    },
+    // a conta: a parte da IA cabe num minuto; o resto, à mão
+    conta(s, e) {
+      const A = el("div", "cbar ia", `<div>IA<small>${s.ia || "um minuto"}</small></div>`), B = el("div", "cbar eu", `<div>Eu<small>${s.eu || "o resto, à mão"}</small></div>`);
+      e.appendChild(A); e.appendChild(B); set(A, { top: "600px" }); set(B, { top: "880px" });
+      return (t) => {
+        const a = spring(t, s.at + .1, "pop"); set(A, { width: lerp(0, 330, clamp(a)) + "px", opacity: a > 0 ? 1 : 0 });
+        const b = prog(t, s.tresto ?? s.at + 1.9, (s.tresto ?? s.at + 1.9) + 1.3, ease.inOut); set(B, { width: lerp(0, 900, b) + "px", opacity: b > 0 ? 1 : 0 });
+      };
+    },
+    // duas anamneses a cada paciente nova: a da paciente e a da IA (o que a IA precisa saber de novo)
+    anamnese(s, e) {
+      const card = (x, tt, F) => nc(e, hd(tt) + F.map((f, k) => `<div class="rw"><em>${f}</em><s style="width:${[88, 70, 80, 62, 76][k % 5]}%"></s></div>`).join(""), x, 470, 450, "anm");
+      const A = card(70, s.a || "Anamnese · Marina", s.camposA || ["Objetivo", "Rotina", "Exames", "Preferências", "Histórico"]);
+      const B = card(560, s.b || "Anamnese · IA", s.camposB || ["Quem eu sou", "Como prescrevo", "A paciente", "Os exames", "Meus modelos"]);
+      const SA = $$(".rw s", A), SB = $$(".rw s", B);
+      return (t) => {
+        popIn(A, t, s.at + .05);
+        const pb = spring(t, s.at + .3, "pop"), h = prog(t, s.tia ?? s.at + 3, (s.tia ?? s.at + 3) + .3);
+        set(B, { opacity: clamp(pb * 2), outline: `${h * 8}px solid var(--marca-texto)`, transform: `scale(${lerp(.6, 1, pb) * (1 + .04 * h)})` });
+        SA.forEach((x, k) => set(x, { transformOrigin: "0 50%", transform: `scaleX(${prog(t, s.at + .5 + k * .32, s.at + .9 + k * .32, ease.out)})` }));
+        SB.forEach((x, k) => set(x, { transformOrigin: "0 50%", transform: `scaleX(${prog(t, s.at + .7 + k * .32, s.at + 1.1 + k * .32, ease.out)})` }));
+      };
+    },
+    // o lugar: o consultório de um lado (ficha, exames, modelos) e a IA solta do lado de fora, que começa do zero
+    lugar(s, e) {
+      const K = el("div", "cons", `<b>${s.label || "Consultório"}</b>`); e.appendChild(K);
+      const it = (s.itens || ["Ficha · Marina", "Exames", "Meus modelos"]).map((n, k) => nc(K, hd(n) + '<div class="bar2" style="width:86%"></div><div class="bar2" style="width:56%"></div>', 40, 70 + k * 260, 520));
+      const old = [80, 62, 74, 50].map((w) => `<div class="ob" style="height:14px;border-radius:7px;background:rgba(255,255,255,.22);margin:18px 0;width:${w}%"></div>`).join("");
+      const W = el("div", "chat mini", `<div class="ch"><i></i>IA</div><div style="position:absolute;left:28px;right:28px;top:96px">${old}</div><div class="zero">Nova conversa</div>`); e.appendChild(W); set(W, { height: "380px" });
+      const Z = $(".zero", W), O = $$(".ob", W), tz = s.tzero ?? s.at + 1.6, td = s.tdock ?? 1e9;
+      return (t) => {
+        const pk = spring(t, s.at, "settle"); set(K, { opacity: clamp(pk * 2), transform: `scale(${lerp(.9, 1, pk)})` });
+        it.forEach((c, k) => popIn(c, t, s.at + .15 + k * .12));
+        const pw = spring(t, s.at + .4, "pop"), z = prog(t, tz, tz + .35), dock = prog(t, td, s.end + .15, ease.inOut);
+        set(W, { left: lerp(710, 260, dock) + "px", top: lerp(660 + Math.sin(t * 1.6) * 14, 760, dock) + "px", opacity: clamp(pw * 2), transform: `scale(${lerp(.6, 1, pw) * lerp(1, 1.15, dock)}) rotate(${(1 - dock) * Math.sin(t * 1.1) * 2.5}deg)` });
+        O.forEach((o, k) => set(o, { opacity: 1 - prog(t, tz + k * .06, tz + .2 + k * .06), transform: `translateX(${-prog(t, tz + k * .06, tz + .25 + k * .06) * 60}px)` }));
+        set(Z, { opacity: z });
+      };
+    },
+    // dentro do consultório (conceito): a IA na ficha da paciente já conhece a nutri, a paciente e os modelos;
+    // a sugestão sai no modelo dela e quem decide é a nutri (edita uma linha e envia)
+    dentro(s, e) {
+      const tg = el("div", "ctag", s.tag || "Conceito · em desenvolvimento"); e.appendChild(tg);
+      const lg = el("div", "clg"); e.appendChild(lg); Cauly.logo(lg, base, "dark");
+      const C = s.checks || [["Conhece o meu jeito", "como eu prescrevo"], ["Conhece a Marina", "consulta e exames"], ["Conhece os meus modelos", "porções e trocas"], ["No lugar certo", "direto no modelo"]];
+      const F = nc(e, hd(s.label || "Ficha · Marina") + C.map((c) => `<div class="ck"><i>✓</i>${c[0]}<small>${c[1]}</small></div>`).join(""), 70, 310, 940, "ficha2");
+      const ck = $$(".ck", F), TC = s.tchecks || C.map((_, k) => s.at + .5 + k * .8);
+      const RF = s.refeicoes || [["Café da manhã", "Iogurte natural com aveia"], ["Almoço", "Arroz, feijão e frango"], ["Lanche", "Fruta e castanhas"], ["Jantar", "Omelete com salada"]];
+      const G = nc(e, `<div class="nh"><i></i>Plano · Marina<b>Sugestão da IA</b></div>` + RF.map((r) => `<div class="rw"><em>${r[0]}</em><div class="blk"><span class="ov2">${r[1]}</span><span class="nv"></span></div></div>`).join("") + `<div class="btn">Revisar e enviar</div>`, 70, 770, 940, "sug");
+      const rows = $$(".blk", G), bdg = $(".nh b", G), btn = $(".btn", G), ed = s.edita || [2, "Banana com pasta de amendoim"];
+      const ov = $$(".ov2", rows[ed[0]])[0], nv = $(".nv", rows[ed[0]]); nv.textContent = ed[1];
+      const cur = el("div", "cursor"); e.appendChild(cur);
+      const tl = s.tlogo ?? s.at + 4.6, tsg = s.tsug ?? tl + .3, tb = s.tbadge ?? tsg + 2, te = s.tedit ?? tb + 1.5, tbt = s.tbtn ?? te + .9;
+      return (t) => {
+        set(tg, { opacity: prog(t, s.at + .2, s.at + .5) });
+        const pl = spring(t, tl, "pop"); set(lg, { opacity: clamp(pl * 2), transform: `scale(${lerp(.6, 1, pl)})` });
+        const pf = spring(t, s.at + .05, "settle"); set(F, { opacity: clamp(pf * 2), transform: `translateY(${(1 - pf) * 80}px) scale(${lerp(.92, 1, pf)})` });
+        ck.forEach((c, k) => { const p = spring(t, TC[k], "pop"); set(c, { opacity: lerp(.18, 1, clamp(p)), transform: `translateX(${(1 - clamp(p)) * 30}px)` }); set($("i", c), { transform: `scale(${lerp(.2, 1, p)})`, opacity: p > 0 ? 1 : 0 }); });
+        popIn(G, t, tsg);
+        rows.forEach((r, k) => set(r, { opacity: prog(t, tsg + .3 + k * .18, tsg + .55 + k * .18) }));
+        const pbg = prog(t, tb, tb + .2) * (1 - prog(t, tb + .6, tb + 1)); set(bdg, { transform: `scale(${1 + pbg * .25})`, background: `color-mix(in srgb, var(--marca-texto) ${pbg * 100}%, var(--green-soft))` });
+        // o cursor da nutri: vai até o lanche, troca o item e envia
+        const c1 = prog(t, te - .7, te - .1, ease.inOut), c2 = prog(t, tbt - .55, tbt - .05, ease.inOut), rr = rows[ed[0]];
+        const y1 = 770 + 108 + ed[0] * 84 + 40, y2 = 770 + 108 + RF.length * 84 + 60;
+        set(cur, { left: lerp(lerp(980, 640, c1), 540, c2) + "px", top: lerp(lerp(1300, y1, c1), y2, c2) + "px", opacity: prog(t, te - .8, te - .6) * (1 - prog(t, s.end - .3, s.end)), transform: `rotate(-24deg) scale(${1 - .15 * (prog(t, te, te + .08) * (1 - prog(t, te + .12, te + .25)) + prog(t, tbt, tbt + .08) * (1 - prog(t, tbt + .12, tbt + .25)))})` });
+        const sw = prog(t, te, te + .3); set(ov, { opacity: 1 - sw }); set(nv, { opacity: sw }); set(rr, { background: sw > 0 && t < te + 1.2 ? "var(--green-soft)" : "" });
+        const bp = t >= tbt; if (btn.textContent !== (bp ? "Enviado" : "Revisar e enviar")) btn.textContent = bp ? "Enviado" : "Revisar e enviar";
+        set(btn, { background: bp ? "var(--moss)" : "var(--ink)", transform: `scale(${1 - .05 * prog(t, tbt, tbt + .08) * (1 - prog(t, tbt + .1, tbt + .3))})` });
+      };
+    },
+  };
+
   const S = [];
   for (let i = 0; i < D.segments.length; i++) {
     const s = D.segments[i]; s.end = D.segments[i + 1]?.at ?? DUR;
-    const e = el("div", "seg " + (s.theme || (["clip", "screen", "golias", "crowd", "end", "caos", "ordem", "onda", "arena"].includes(s.kind) ? "dark" : "light")));
+    const e = el("div", "seg " + (s.theme || (["clip", "screen", "golias", "crowd", "end", "caos", "ordem", "onda", "arena", "clareia", "cena"].includes(s.kind) ? "dark" : "light")));
     s.el = e; stage.appendChild(e); S.push(s);
     if (s.kind === "clip") {
       s.v = await media(e, s);
@@ -198,15 +1158,58 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       e.appendChild(el("div", "tagf", "Na Cauly · dados fictícios"));
       s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 150) + "px"; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
     }
+    if (s.kind === "clareia") {
+      // o peso da rotina: as frases de dor, apagadas, flutuando no escuro; a luz as dissolve
+      s.pesos = (s.words || ["Plano do zero.", "O que ela disse?", "Cinco lugares.", "22:00", "Faz parte da rotina."]).map((w, k) => {
+        const P = [[300, 640], [760, 760], [250, 1240], [800, 1210], [540, 1520]][k % 5]; const d = el("div", "peso", w); e.appendChild(d);
+        return { el: d, x: P[0], y: P[1], k, dist: Math.hypot(P[0] - 540, P[1] - 960) }; });
+      s.halo = el("div", "halo"); e.appendChild(s.halo);
+      // explosão de luz: estilhaços saindo da folha no instante da virada
+      s.shards = Array.from({ length: 28 }, (_, k) => { const d = el("div", "shard"); d.style.background = k % 3 ? "var(--paper)" : "var(--green-soft)"; e.appendChild(d);
+        return { el: d, a: k / 28 * 6.283 + rand(k + 11) * .3, v: 700 + rand(k + 5) * 900, sz: .5 + rand(k + 9) * 1.4 }; });
+      s.sun = el("div", "sun"); e.appendChild(s.sun); s.pesos.forEach((w) => e.appendChild(w.el));
+      s.lx = el("div", "leafx", `<img class="lxl" src="${base}brand/logo/cauly-logo-mark-light.png"><img class="lxd" src="${base}brand/logo/cauly-logo-mark.png">`); e.appendChild(s.lx);
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 230) + "px"; d.style.zIndex = 3; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "semana") {
+      const items = s.items || ["Plano do zero", "Mensagens", "22h"], days = ["SEG", "TER", "QUA", "QUI", "SEX"];
+      const card = (ghost) => { const c = el("div", "wk" + (ghost ? " ghost" : ""));
+        c.innerHTML = `<div class="k"><i></i>${s.label || "Agenda da semana"}</div><div class="cols">` + days.map((dd) => `<div><div class="d">${dd}</div>` + items.map((it, j) => `<div class="b${j === items.length - 1 ? " late" : ""}">${it}</div>`).join("") + "</div>").join("") + "</div>";
+        c.style.top = ((s.y ?? 860)) + "px"; e.appendChild(c); return c; };
+      s.ghosts = [card(true), card(true)]; s.wk = card(false);
+      s.blocks = [...s.wk.querySelectorAll(".cols > div")].map((col) => [...col.querySelectorAll(".b")]);
+      s.ghosts.forEach((g) => g.querySelectorAll(".b").forEach((b) => (b.style.opacity = 1)));
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 300) + "px"; d.style.zIndex = 3; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "relogio") {
+      const NS = "http://www.w3.org/2000/svg", mk = (tag, at) => { const n = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
+      const sv = mk("svg", { class: "dial", viewBox: "-320 -320 640 640" }); sv.style.top = ((s.y ?? 1130) - 380) + "px"; sv.style.marginLeft = "-380px"; e.appendChild(sv); s.dial = sv;
+      const lit = s.theme === "light", fg = lit ? "var(--ink)" : "var(--paper)";
+      sv.appendChild(mk("circle", { r: 300, fill: lit ? "var(--paper)" : "var(--ink-2)", stroke: lit ? "var(--border)" : "rgba(255,255,255,.18)", "stroke-width": 3 }));
+      s.wedge = mk("path", lit ? { fill: "var(--night)", "fill-opacity": .9 } : { fill: "var(--green-soft)", "fill-opacity": .22 }); sv.appendChild(s.wedge);
+      for (let k = 0; k < 60; k++) { const a = k / 60 * 2 * Math.PI, big = k % 5 === 0, r1 = big ? 248 : 262; sv.appendChild(mk("line", { x1: Math.sin(a) * r1, y1: -Math.cos(a) * r1, x2: Math.sin(a) * 280, y2: -Math.cos(a) * 280, stroke: big ? fg : (lit ? "var(--border)" : "rgba(255,255,255,.25)"), "stroke-width": big ? 7 : 3, "stroke-linecap": "round" })); }
+      s.hh = mk("line", { x1: 0, y1: 22, x2: 0, y2: -150, stroke: fg, "stroke-width": 16, "stroke-linecap": "round" }); sv.appendChild(s.hh);
+      s.mh = mk("line", { x1: 0, y1: 30, x2: 0, y2: -228, stroke: fg, "stroke-width": 8, "stroke-linecap": "round" }); sv.appendChild(s.mh);
+      sv.appendChild(mk("circle", { r: 16, fill: "var(--moss)" }));
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 big"); d.style.top = (tx.y ?? 260) + "px"; d.style.zIndex = 3; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
+    if (s.kind === "cena") {
+      s.upd = CENAS[s.scene](s, e);
+      s.texts = (s.lines || []).map((tx) => { const d = lineEl(tx.t, "cap2 " + (tx.size || "big")); d.style.top = (tx.y ?? 360) + "px"; d.style.zIndex = 4; e.appendChild(d); return { ...tx, el: d, spans: $$(".w2", d) }; });
+    }
     if (s.kind === "end") {
-      if (s.src) { s.v = await media(e, s); const tn = el("div", "tint"); tn.style.background = "rgba(14,14,14,.62)"; e.appendChild(tn); }
-      s.t1 = lineEl(s.t || "", "endt big"); e.appendChild(s.t1);
-      const lg = el("div", "endlg"); e.appendChild(lg); Cauly.logo(lg, base, "light"); s.lg = lg;
+      const lt0 = s.theme === "light";
+      if (s.src) { s.v = await media(e, s); const tn = el("div", "tint"); tn.style.background = lt0 ? "linear-gradient(180deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.74) 50%, rgba(255,255,255,.9) 100%)" : "rgba(14,14,14,.62)"; e.appendChild(tn); }
+      s.t1 = lineEl(s.t || "", "endt big"); e.appendChild(s.t1); if (s.ty != null) s.t1.style.top = s.ty + "px";
+      const lg = el("div", "endlg"); e.appendChild(lg); Cauly.logo(lg, base, lt0 ? "dark" : "light"); s.lg = lg;
       s.h = el("div", "endh", s.handle || "@caulyapp"); e.appendChild(s.h);
+      if (s.t2) { s.t2el = lineEl(s.t2, "endt big"); e.appendChild(s.t2el); }
+      if (s.quem) { s.q = el("div", "endq", s.quem); e.appendChild(s.q); if (s.qy != null) s.q.style.top = s.qy + "px"; }
+      if (s.campo) { s.cp = el("div", "campo", `<i></i><b></b>${s.campo}`); e.appendChild(s.cp); }
     }
   }
   // legendas palavra a palavra a partir das frases (vo)
-  const WORDS = []; D.vo.forEach((seg) => { const toks = seg.text.split(" "), wts = toks.map((t) => t.length + 2), tot = wts.reduce((a, b) => a + b, 0); let c = seg.at; toks.forEach((tk, i) => { const d = (seg.end - seg.at) * wts[i] / tot; WORDS.push({ w: tk, start: c, end: c + d, k: D.keywords.includes(tk.toLowerCase().replace(/[.,:?]/g, "")) }); c += d; }); });
+  const WORDS = []; D.vo.forEach((seg) => { const toks = seg.text.split(" "), wts = toks.map((t) => t.length + 2), tot = wts.reduce((a, b) => a + b, 0); let c = seg.at; toks.forEach((tk, i) => { const d = (seg.end - seg.at) * wts[i] / tot; WORDS.push({ w: tk, start: c, end: c + d, voz: seg.voz, k: D.keywords.includes(tk.toLowerCase().replace(/[.,:?]/g, "")) }); c += d; }); });
   const lines = []; let cur = []; WORDS.forEach((w) => { cur.push(w); if (cur.length >= 3 || /[.?!,:]$/.test(w.w)) { lines.push(cur); cur = []; } }); if (cur.length) lines.push(cur);
   const impacts = D.segments.flatMap((s) => s.shake || []);
   const g = $("canvas.grain");
@@ -232,6 +1235,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       if (tout === "whip") { tx -= po * 110; bl += po * 40; }
       if (tout === "zoom") { sc *= lerp(1, 2.2, po); op *= 1 - po; }
       if (tin === "flash") flash = Math.max(flash, 1 - Math.abs(t - s.at) / .22);
+      if (s.kind === "clareia") flash = Math.max(flash, 1 - Math.abs(t - s.tlight - .1) / .13);
       set(s.el, { transform: `translateX(${tx}%) scale(${sc})`, opacity: op, filter: bl > .5 ? `blur(${bl}px)` : "none", zIndex: i });
       if (s.v) { const target = (s.from || 0) + Math.max(0, lt) * (s.speed || 1) + (s.cuts ? 0 : 0);
         let tgt = target; if (s.cuts) { const c = [...s.cuts].reverse().find((c) => t >= c.at); if (c) tgt = c.from + (t - c.at) * (s.speed || 1); }
@@ -325,31 +1329,99 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         s.tls.forEach((x) => { set(x.el, { opacity: prog(t, x.at - .1, x.at + .1) }); animWords(x.spans, t, x.at, "rise", .09); });
         (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "rise"); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
       }
+      if (s.kind === "clareia") {
+        // 1) a folha pulsa no escuro; 2) a luz abre a partir dela e cobre a tela; 3) as frases de dor se dissolvem na luz
+        const lp = prog(t, s.tlight, s.tlight + (s.dlight || 1.3), ease.inOut); s.lp = lp;
+        const R = lerp(0, 24, lp); // escala do círculo de 200 px (cobre 1080×1920 em ~22)
+        set(s.sun, { transform: `scale(${R})` });
+        set(s.halo, { transform: `scale(${R * 1.06 + .9})`, opacity: lp > 0 && lp < 1 ? 1 - lp * .8 : 0 });
+        const pulse = 1 + .05 * Math.sin(Math.max(0, lt) * 5) * (1 - lp);
+        const up = prog(t, s.tlight + .8, s.tlight + 1.9, ease.inOut);
+        const br = 1 + .04 * Math.sin(Math.max(0, t - s.tlight - 1.9) * 2.2) * up;
+        set(s.lx, { transform: `translate(-50%, -50%) translateY(${lerp(0, -40, up)}px) scale(${lerp(1.3, 1.05, up) * pulse * br * lerp(1, 1.12, prog(t, s.tlight + 1.9, s.end, ease.linear))})` });
+        const dk = prog(t, s.tlight + .25, s.tlight + .6);
+        set($(".lxl", s.lx), { opacity: 1 - dk }); set($(".lxd", s.lx), { opacity: dk });
+        s.lx.style.filter = `drop-shadow(0 0 ${lerp(36, 0, dk)}px color-mix(in srgb, var(--green-soft) 70%, transparent))`;
+        s.shards.forEach((p) => { const k = prog(t, s.tlight, s.tlight + .7, ease.out); const r = p.v * k;
+          set(p.el, { opacity: k > 0 ? (1 - k) : 0, transform: `translate(${Math.cos(p.a) * r}px, ${Math.sin(p.a) * r}px) scale(${p.sz * (1 - k * .6)})` }); });
+        s.pesos.forEach((w) => { const ap = prog(t, s.at - .1 + w.k * .07, s.at + .35 + w.k * .07, ease.out);
+          const hit = prog(R * 100, w.dist - 40, w.dist + 420); // a frente da luz alcança a frase
+          const dx = Math.sin(t * .8 + w.k * 2) * 12, dy = Math.cos(t * .6 + w.k) * 10 - hit * 50;
+          set(w.el, { left: w.x + "px", top: w.y + "px", color: `color-mix(in srgb, var(--muted) ${clamp(hit * 4) * 100}%, rgba(255,255,255,.55))`, opacity: ap * (1 - hit), filter: `blur(${1 + hit * 16}px)`, transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${lerp(.92, 1, ap) * (1 + hit * .15)})` }); });
+        // texto: muda de claro para escuro quando a luz o alcança
+        const tc = prog(t, s.tlight + .45, s.tlight + .8) * 100;
+        (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "slam", .07); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) });
+          x.el.style.color = `color-mix(in srgb, var(--ink) ${tc}%, var(--paper))`;
+          $$(".accent2", x.el).forEach((a) => (a.style.color = `color-mix(in srgb, var(--moss) ${tc}%, var(--green-soft))`)); });
+      }
+      if (s.kind === "semana") {
+        const ent = spring(t, s.at, "settle"), step = s.step ?? .34, t0 = s.at + .35;
+        set(s.wk, { opacity: clamp(ent * 2), transform: `translateY(${(1 - ent) * 80}px) scale(${lerp(.92, 1, ent)})` });
+        // cada dia recebe as mesmas tarefas, um depois do outro: a rotina se repete
+        s.blocks.forEach((col, k) => col.forEach((b, j) => { const p = spring(t, t0 + k * step + j * .09, "pop"); set(b, { opacity: clamp(p * 2), transform: `scale(${lerp(.6, 1, p)})` }); }));
+        // e a semana se repete: outras semanas iguais se empilham atrás
+        const tg = t0 + 5 * step + .2;
+        s.ghosts.forEach((g, k) => { const p = spring(t, tg + k * .18, "settle"); set(g, { opacity: clamp(p) * (.55 - k * .2), transform: `translateY(${-p * (46 + k * 44)}px) scale(${1 - p * (.05 + k * .05)})`, zIndex: 0 }); });
+        set(s.wk, { zIndex: 1 });
+        (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "slam", .07); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+      }
+      if (s.kind === "relogio") {
+        const ent = spring(t, s.at + (s.tin ?? .35), "settle");
+        // h0 → h1 (o minuto corre até chegar em h1, ex.: 22:00) e, se houver trw, volta para 18:00
+        const fwd = prog(t, s.at + .4, s.tarr ?? (s.trw - .2), ease.inOut), back = s.trw ? prog(t, s.trw, s.trw + (s.drw || 1.1), ease.inOut) : 0;
+        const h = lerp(lerp(s.h0 ?? 21, s.h1 ?? 22, fwd), 18, back);
+        set(s.dial, { opacity: clamp(ent * 2), transform: `scale(${lerp(.8, 1, ent)}) rotate(${(1 - ent) * -6}deg)` });
+        s.hh.setAttribute("transform", `rotate(${(h % 12) / 12 * 360})`); s.mh.setAttribute("transform", `rotate(${(h % 1) * 360})`);
+        const a0 = Math.PI, R = 232, sweep = Math.max(0, h - 18) / 12 * 2 * Math.PI;
+        s.wedge.setAttribute("d", sweep > .001 ? `M0,0 L${Math.sin(a0) * R},${-Math.cos(a0) * R} A${R},${R} 0 ${sweep > Math.PI ? 1 : 0} 1 ${Math.sin(a0 + sweep) * R},${-Math.cos(a0 + sweep) * R} Z` : "");
+        (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "slam", .07); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); });
+      }
+      if (s.kind === "cena") { s.upd(t); (s.texts || []).forEach((x) => { animWords(x.spans, t, x.at ?? s.at, x.style || "slam", x.stagger ?? .07); if (x.out) set(x.el, { opacity: 1 - prog(t, x.out, x.out + .2) }); }); }
       if (s.kind === "end") {
         if (s.v) set(s.v, { transform: `scale(${lerp(1.12, 1.0, lt / len)})` });
         animWords($$(".w2", s.t1), t, s.at + .05, "rise", .06);
-        const l = spring(t, s.at + .9, "settle"); set(s.lg, { opacity: clamp(l * 1.4), transform: `translateX(-50%) translateY(${(1 - l) * 30}px)` });
-        set(s.h, { opacity: prog(t, s.at + 1.3, s.at + 1.7) });
+        // segunda frase (ex.: convite depois da pergunta): substitui a primeira, uma camada de texto por vez
+        if (s.t2el) { set(s.t1, { opacity: 1 - prog(t, s.at2 - .25, s.at2 - .05) }); animWords($$(".w2", s.t2el), t, s.at2, "rise", .06); }
+        if (s.q) { const q = spring(t, s.at + .1, "settle"); set(s.q, { opacity: clamp(q * 2), transform: `translateY(${(1 - clamp(q)) * 20}px)` }); }
+        if (s.cp) { const c = spring(t, s.at + (s.tcampo ?? .5), "settle"); set(s.cp, { opacity: clamp(c * 2), transform: `translateY(${(1 - c) * 40}px)` }); set($("b", s.cp), { opacity: Math.floor((t - s.at) * 2.2) % 2 ? 0 : 1 }); }
+        const tl = s.tlogo ?? s.at + .9, l = spring(t, tl, "settle"); set(s.lg, { opacity: clamp(l * 1.4), transform: `translateX(-50%) translateY(${(1 - l) * 30}px)` });
+        set(s.h, { opacity: prog(t, tl + .4, tl + .8) });
+        if (s.fade !== 0) set(s.el, { opacity: 1 - prog(t, DUR - (s.fade ?? 1.4), DUR, ease.inOut) }); // fecha no escuro junto com a trilha
       }
     });
     set($("#flash"), { opacity: Math.max(0, flash) * .85 });
+    // relógio do canto: acompanha os horários falados (D.clock = [{at, h: "20:40"}]); os minutos correm até o novo horário
+    if (D.clock) { const C = D.clock, on = D.clockOn || [0, DUR], cc = $("#cclock"), mn = (h) => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
+      let k = 0; C.forEach((c, i) => { if (t >= c.at) k = i; });
+      const p = prog(t, C[k].at, C[k].at + .5, ease.inOut), mins = Math.round(lerp(mn(C[Math.max(0, k - 1)].h), mn(C[k].h), p)), txt = String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0");
+      if ($("b", cc).textContent !== txt) $("b", cc).textContent = txt;
+      const bump = k > 0 ? prog(t, C[k].at - .05, C[k].at + .1) * (1 - prog(t, C[k].at + .6, C[k].at + 1)) : 0;
+      set(cc, { opacity: prog(t, on[0], on[0] + .15) * (1 - prog(t, on[1] - .15, on[1])), transform: `scale(${1 + bump * .4})`, borderColor: `color-mix(in srgb, var(--marca-texto) ${bump * 100}%, rgba(255,255,255,.2))` }); }
+    // contador do canto (lista "1 a 5"): D.contador = { on: [a, b], marks: [t1, t2, ...] }
+    if (D.contador) { const K = D.contador, cc = $("#ccount"), _l = cc.classList.toggle("left", K.pos === "left"), M = K.marks || [], n = M.filter((m) => t >= m).length, dots = $(".dots", cc);
+      if (!dots.children.length) M.forEach(() => dots.appendChild(el("i")));
+      const txt = n + "/" + M.length; if ($("b", cc).textContent !== txt) $("b", cc).textContent = txt;
+      [...dots.children].forEach((d, k) => d.classList.toggle("on", k < n));
+      const last = M[n - 1] ?? -9, bump = prog(t, last - .05, last + .1) * (1 - prog(t, last + .5, last + .9)), on = K.on || [0, DUR];
+      set(cc, { opacity: prog(t, on[0], on[0] + .2) * (1 - prog(t, on[1] - .2, on[1])), transform: `scale(${1 + bump * .35})`, borderColor: `color-mix(in srgb, var(--marca-texto) ${bump * 100}%, rgba(255,255,255,.2))` }); }
     // legendas
     const curS = [...S].reverse().find((s) => t >= s.at) || S[0];
     // regra: uma camada de texto por vez. Se o segmento tem frase de tela (não relógio), a legenda sai quando ela entra.
-    const head = (curS.texts || []).some((x) => !x.clock && t >= (x.at ?? curS.at) - .35);
-    const hide = curS.caps === false || head || ["type", "golias", "crowd", "end", "caos", "ordem", "onda", "arena"].includes(curS.kind);
-    $("#frame").classList.toggle("lcaps", curS.el.classList.contains("light"));
-    set($("#vig"), { opacity: curS.el.classList.contains("light") ? 0 : 1 });
+    const head = (curS.texts || []).some((x) => !x.clock && t >= (x.at ?? curS.at) - .35 && !(x.out && t > x.out + .1));
+    const hide = curS.caps === false || head || ["type", "golias", "crowd", "end", "caos", "ordem", "onda", "arena", "clareia", "relogio", "semana"].includes(curS.kind);
     const scr = curS.kind === "screen";
+    $("#frame").classList.toggle("lcaps", curS.el.classList.contains("light") && !scr);
+    set($("#vig"), { opacity: curS.kind === "clareia" ? clamp(1 - (curS.lp || 0) * 2) : curS.el.classList.contains("light") ? 0 : 1 });
     set($("#caps"), { top: scr ? "1660px" : "1400px", background: scr && !hide ? "rgba(14,14,14,.86)" : "none", borderRadius: "22px", padding: scr && !hide ? "16px 26px" : "0", left: scr ? "120px" : "80px", right: scr ? "120px" : "80px" });
     const line = lines.find((l) => t >= l[0].start - .04 && t < l[l.length - 1].end + .12);
     const cap = $("#caps");
     if (!line || hide) { cap.innerHTML = ""; cap.dataset.k = ""; }
-    else { const k = line[0].start.toFixed(3); if (cap.dataset.k !== k) { cap.dataset.k = k; cap.innerHTML = line.map((w) => `<span class="${w.k ? "k" : ""}">${w.w}</span>`).join(" "); }
+    else { const k = line[0].start.toFixed(3); if (cap.dataset.k !== k) { cap.dataset.k = k; const ws = line.map((w) => `<span class="${w.k ? "k" : ""}">${w.w}</span>`).join(" "); cap.innerHTML = line[0].voz === "marido" ? `<div class="bub2">${ws}</div>` : ws; }
       $$("span", cap).forEach((sp, i) => { sp.classList.toggle("on", t >= line[i].start); const p = prog(t, line[i].start - .03, line[i].start + .12); sp.style.transform = `scale(${lerp(.92, 1, p)})`; }); }
     Cauly.grain(g, Math.floor(t * 12), .05);
     await Promise.all(pending);
   }
+  if (window.WA) await WA.ready();
   await Cauly.stage({ width: 1080, height: 1920, duration: DUR, fps: D.fps, seek });
 })();
 </script>

@@ -1,0 +1,93 @@
+{
+ "fundo": "grao",
+ "slides": [
+  {
+   "t": "capa",
+   "foto": "assets/acervo/foto/pexels/15988187-jpg.jpg",
+   "foco": "50% 50%",
+   "titulo": "Você chega no consultório\njá cansada de trabalhar."
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/11296286-jpg.jpg",
+   "foco": "50% 50%",
+   "a": "As mensagens de ontem **ainda estão lá.**",
+   "b": "Uma pergunta se pode trocar o jantar, um áudio longo, uma foto de rótulo **no mercado.**"
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/planilha-laptop-quadro.jpg",
+   "foco": "50% 50%",
+   "a": "O plano que você **prometeu para sexta.**",
+   "b": "Ela já perguntou duas vezes se **está pronto.**"
+  },
+  {
+   "t": "lista",
+   "foto": "assets/acervo/foto/pexels/4201957-jpg.jpg",
+   "foco": "50% 50%",
+   "a": "O que já foi feito **antes de abrir a porta.**",
+   "itens": [
+    [
+     "Confirmar quem vem hoje",
+     true
+    ],
+    [
+     "Responder as mensagens",
+     true
+    ],
+    [
+     "Mandar o plano da semana passada",
+     false
+    ],
+    [
+     "Conferir quem pagou",
+     false
+    ],
+    [
+     "Postar alguma coisa",
+     false
+    ]
+   ],
+   "b": "E o que vai ficar para **depois da última paciente.**"
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/7648049-jpg.jpg",
+   "foco": "50% 50%",
+   "a": "A primeira paciente **chega.**",
+   "b": "E a ficha dela é a única coisa que você **ainda não abriu.**"
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/amanhecer-cortina-quadro.jpg",
+   "foco": "50% 50%",
+   "a": "Não é falta de **organização.**",
+   "b": "É um expediente inteiro antes do expediente, espalhado em quatro lugares. **Não precisava ser assim.**"
+  },
+  {
+   "t": "fim",
+   "foto": "assets/acervo/foto/pexels/9955027-jpg.jpg",
+   "foco": "50% 50%",
+   "titulo": "Quanto do seu trabalho acontece\nantes da primeira consulta?",
+   "cta": "Conta nos comentários"
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Antes da primeira paciente, o dia de trabalho já começou faz tempo.\n\nMensagem de ontem, plano atrasado, agenda para confirmar, pagamento para conferir. Tudo isso acontece antes de abrir a porta, e cada coisa mora num lugar diferente.\n\nConta nos comentários: quanto do seu trabalho acontece antes da primeira consulta?",
+  "hashtags": [
+   "#nutricionista",
+   "#rotinadenutricionista",
+   "#consultoriodenutricao",
+   "#gestaodeconsultorio",
+   "#vidadenutricionista"
+  ],
+  "alt": "Carrossel de fotos do consultório: celular com mensagens, planilha aberta, lista de tarefas riscadas e pendentes, pasta da paciente fechada.",
+  "threads": "Você chega no consultório e já está cansada de trabalhar.\n\nRespondeu as mensagens de ontem, confirmou quem vem hoje, lembrou do plano que prometeu para sexta. E a ficha da primeira paciente ainda nem foi aberta.\n\nQuanto do seu trabalho acontece antes da primeira consulta?",
+  "threads_tag": "Nutricionistas"
+ }
+}

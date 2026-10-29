@@ -21,6 +21,10 @@ Leia antes: skill `cauly-marca`.
 
 Comuns: `label` (kicker em caixa alta), `theme: "dark" | "surface"`.
 
+## Legenda (obrigatória)
+Post de frase é peça enxuta: legenda longa (600 a 1.800 caracteres). Post de número é média: contexto e fonte. Regras em `docs/legendas.md`; bloco `legenda` no brief,
+`python engine/tools/legenda.py checar briefs/X.json` e `exportar` para entregar `out/X-legenda.md` junto da peça.
+
 ## Passos
 1. Brief em `briefs/` com `{ "slide": { ... } }` (modelo: `briefs/_modelos/post-estatico.json`).
 2. Render: `python engine/render.py still templates/post-estatico --data briefs/X.json --out out/X.png`

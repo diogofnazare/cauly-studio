@@ -1,0 +1,110 @@
+{
+ "fundo": "grao",
+ "slides": [
+  {
+   "t": "manchete",
+   "foto": "assets/acervo/foto/pexels/14574070-jpg.jpg",
+   "foco": "50% 40%",
+   "titulo": "Ele só veio",
+   "tarja": "porque a esposa marcou.",
+   "sub": "Novembro Azul →"
+  },
+  {
+   "t": "objeto",
+   "titulo": "Começou o\nNovembro Azul.",
+   "mesLabel": "NOVEMBRO",
+   "dia": "1",
+   "objTop": 720
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/acervo/foto/pexels/8276216-jpg.jpg",
+   "tag": "Na consulta",
+   "titulo": "Tudo é normal.",
+   "apoio": "Sono normal, intestino normal, comida normal. **O detalhe só aparece se você perguntar.**"
+  },
+  {
+   "t": "regua",
+   "escuro": true,
+   "titulo": "Homens vão menos\nao médico.",
+   "escala": [
+    0,
+    100
+   ],
+   "marcas": [
+    0,
+    100
+   ],
+   "pontos": [
+    69.4,
+    82.3
+   ],
+   "rotulos": [
+    [
+     69.4,
+     "69,4%<small>dos homens</small>",
+     "baixo",
+     "esq"
+    ],
+    [
+     82.3,
+     "82,3%<small>das mulheres</small>",
+     "cima"
+    ]
+   ],
+   "fonte": "Fonte: IBGE, Pesquisa Nacional de Saúde 2019. Consulta médica nos 12 meses anteriores à entrevista."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/acervo/foto/pexels/97079-jpg.jpg",
+   "tag": "O risco",
+   "titulo": "Ele some antes\ndo retorno.",
+   "apoio": "O pouco que ele contou é **o que segura a próxima consulta.**"
+  },
+  {
+   "t": "fluxo",
+   "escuro": false,
+   "titulo": "Onde você entra.",
+   "etapas": [
+    [
+     "Antes",
+     "Pergunte a rotina, não só o peso."
+    ],
+    [
+     "Durante",
+     "Anote o que ele contou."
+    ],
+    [
+     "Depois",
+     "**Retorno marcado na hora.**",
+     true
+    ]
+   ]
+  },
+  {
+   "t": "fim",
+   "foto": "assets/acervo/foto/pexels/21404971-jpg.jpg",
+   "foco": "50% 50%",
+   "titulo": "Mande para uma colega\nque atende homens.",
+   "apoio": "E salve para novembro."
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Novembro Azul começou, e com ele chega o paciente que só veio porque alguém marcou por ele.\n\nNa Pesquisa Nacional de Saúde de 2019, 69,4% dos homens tinham ido ao médico nos 12 meses anteriores, contra 82,3% das mulheres. Na consulta, isso aparece como respostas curtas: tudo é normal. O detalhe que muda o plano só vem quando você pergunta da rotina, e o que ele contou precisa estar com você no retorno.\n\nFonte: IBGE, Pesquisa Nacional de Saúde 2019.\n\nManda para uma colega que atende homens.",
+  "hashtags": [
+   "#nutricionista",
+   "#novembroazul",
+   "#atendimentonutricional",
+   "#anamnese",
+   "#acompanhamentonutricional"
+  ],
+  "alt": "Carrossel: homem sentado olhando o celular, calendário em 1 de novembro, régua com 69,4% dos homens e 82,3% das mulheres que foram ao médico em 12 meses (IBGE, PNS 2019) e etapas antes, durante e depois da consulta.",
+  "threads": "Novembro Azul começou. Segundo a Pesquisa Nacional de Saúde (IBGE, 2019), 69,4% dos homens foram ao médico em 12 meses, contra 82,3% das mulheres.\n\nNo consultório, é o paciente que veio porque a esposa marcou e responde tudo com \"normal\".\n\nQual pergunta faz ele falar de verdade na sua anamnese?",
+  "threads_tag": "Nutrição"
+ }
+}
