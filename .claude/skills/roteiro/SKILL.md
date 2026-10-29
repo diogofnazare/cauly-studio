@@ -25,6 +25,8 @@ do `docs/guia-de-copy.md`:
 5. Rascunhe 3 versões internamente e mostre **uma** (a melhor), com o texto corrido em cima e a tabela embaixo.
    No máximo uma alternativa, e só de gancho.
 Vale igual para carrossel: a última frase de um slide puxa a primeira do próximo.
+Com mais de um personagem, a tabela ganha a coluna "Quem" e a passagem entre eles é marcada em voz, som e tela
+(guia, seção 4b).
 
 ## Entrega (sempre neste formato)
 0. **Texto corrido** do roteiro inteiro, com a palavra-fio destacada, antes de qualquer tabela.

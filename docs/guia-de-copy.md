@@ -98,6 +98,11 @@ roteiro inteiro como texto corrido antes de cortar em batidas**, e só mostre qu
 - **Um só tempo e um só ponto de vista:** a mesma paciente, o mesmo dia, a mesma voz (eu ou você, nunca alternando
   sem motivo; a troca para "você" só na solução e no CTA, quando a nutri da Cauly fala com quem assiste).
 
+- **Personagens claros:** se mais de uma pessoa fala (a nutri na dor, o fundador na solução), a tabela tem a coluna
+  "Quem" e a passagem de uma para a outra é marcada em voz (outra voz, uma palavra-ponte que passa de uma fala para
+  a outra), som (a trilha para ou muda) e tela (legenda curta de quem entra). Nunca trocar de quem fala no meio de
+  um "a gente" sem aviso (Diego, 29/10).
+
 **Testes antes de mostrar**
 1. Leitura corrida em voz alta, sem a tabela: soa como alguém contando, não como slides.
 2. Teste do "e aí?": cada frase responde a pergunta que a anterior deixou.
