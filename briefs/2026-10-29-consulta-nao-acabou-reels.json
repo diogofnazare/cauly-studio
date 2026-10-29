@@ -1,11 +1,11 @@
 {
- "_nota": "Reels 'A consulta não acabou' (29/10/2026): a consulta começa antes (WhatsApp, Pix, Instagram) e não acaba depois (plano à noite); a IA de fora não sabe como ela prescreve, não conhece a paciente e não entra no software; 'Imagina se não fosse assim.' Fundador responde: 'A gente tá prestes a mudar isso. Comenta CAULY.' Nutri = Carla (ElevenLabs, take A, atempo 1,08); fundador = Arnold (take B, atempo 1,04). Renata Lopes é paciente fictícia. Fotos Pexels 12673988, 15319040 e avatar 5379785. Nenhuma marca de IA nomeada.",
+ "_nota": "Reels 'A consulta não acabou' (29/10/2026): a consulta começa antes (WhatsApp, Pix, Instagram) e não acaba depois (plano à noite); a IA de fora não sabe como ela prescreve, não conhece a paciente e não entra no software; 'Imagina se não fosse assim.' A nutri fecha: 'A gente tá prestes a mudar isso. Comenta CAULY.' Nutri = Carla (ElevenLabs, take A, atempo 1,08); final também na Carla (take carla-fim-A, 29/10, pedido do Diego; sem rótulo de fundador). Renata Lopes é paciente fictícia. Fotos Pexels 12673988, 15319040 e avatar 5379785. Nenhuma marca de IA nomeada.",
  "size": [
   1080,
   1920
  ],
  "fps": 30,
- "duration": 40.7,
+ "duration": 40.62,
  "vo": [
   {
    "at": 0.0,
@@ -99,15 +99,13 @@
   },
   {
    "at": 35.48,
-   "end": 37.97,
-   "text": "Pois é. A gente tá prestes a mudar isso.",
-   "voz": "fundador"
+   "end": 38.16,
+   "text": "Pois é. A gente tá prestes a mudar isso."
   },
   {
-   "at": 38.18,
-   "end": 39.82,
-   "text": "Comenta CAULY pra saber mais.",
-   "voz": "fundador"
+   "at": 38.42,
+   "end": 39.99,
+   "text": "Comenta CAULY pra saber mais."
   }
  ],
  "keywords": [
@@ -127,13 +125,13 @@
  ],
  "sfx": [
   {
-   "at": 0.05,
-   "type": "thump"
-  },
-  {
    "at": 0.0,
    "type": "pop",
    "g": 0.6
+  },
+  {
+   "at": 0.05,
+   "type": "thump"
   },
   {
    "at": 2.75,
@@ -161,6 +159,11 @@
    "g": 0.6
   },
   {
+   "at": 5.1,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
    "at": 5.6,
    "type": "notif",
    "g": 0.6
@@ -168,6 +171,50 @@
   {
    "at": 6.0,
    "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 6.6,
+   "type": "click"
+  },
+  {
+   "at": 8.75,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 10.2,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 10.42,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 10.64,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 10.86,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 11.08,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 11.3,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 12.6,
+   "type": "click",
    "g": 0.6
   },
   {
@@ -179,15 +226,6 @@
    "at": 15.3,
    "type": "notif",
    "g": 0.6
-  },
-  {
-   "at": 5.1,
-   "type": "pop",
-   "g": 0.5
-  },
-  {
-   "at": 6.6,
-   "type": "click"
   },
   {
    "at": 19.35,
@@ -219,13 +257,13 @@
    "g": 0.6
   },
   {
+   "at": 25.75,
+   "type": "click"
+  },
+  {
    "at": 27.2,
    "type": "buzz",
    "g": 0.6
-  },
-  {
-   "at": 25.75,
-   "type": "click"
   },
   {
    "at": 27.35,
@@ -268,7 +306,7 @@
    "g": 0.6
   },
   {
-   "at": 38.18,
+   "at": 38.42,
    "type": "pop",
    "g": 0.5
   }
@@ -375,14 +413,43 @@
   {
    "at": 8.69,
    "kind": "cena",
-   "scene": "festa",
+   "scene": "escuta",
    "in": "whip",
    "caps": false,
-   "src": "assets/acervo/foto/pexels/15319040-jpg.jpg",
-   "fala": "Tenho vergonha de contar, mas eu como escondido à noite.",
-   "quem": "Renata, na consulta",
-   "tfala": 11.75,
-   "fy": 1120
+   "foto": "assets/acervo/foto/pexels/avatar-renata-5379785-jpg.jpg",
+   "nome": "Renata Lopes",
+   "sub": "chegou",
+   "falas": [
+    {
+     "t": "trabalho até tarde",
+     "at": 10.2
+    },
+    {
+     "t": "durmo mal",
+     "at": 10.42
+    },
+    {
+     "t": "pulo o café",
+     "at": 10.64
+    },
+    {
+     "t": "ansiedade",
+     "at": 10.86
+    },
+    {
+     "t": "almoço na rua",
+     "at": 11.08
+    },
+    {
+     "t": "doce depois do almoço",
+     "at": 11.3
+    }
+   ],
+   "segredo": {
+    "t": "eu como escondido à noite",
+    "at": 11.75,
+    "hl": 12.6
+   }
   },
   {
    "at": 13.76,
@@ -563,15 +630,13 @@
    "in": "flash",
    "caps": false,
    "fade": 0,
-   "quem": "Fundador da Cauly",
-   "qy": 500,
    "t": "A gente tá prestes\na **mudar isso.**",
    "ty": 620,
    "t2": "Comenta **CAULY**\npra saber mais.",
-   "at2": 38.18,
+   "at2": 38.42,
    "campo": "CAULY",
    "tcampo": 2.8,
-   "tlogo": 38.7
+   "tlogo": 38.95
   }
  ],
  "legenda": {
@@ -584,7 +649,7 @@
    "#rotinadenutricionista",
    "#consultoriodenutricao"
   ],
-  "alt": "Reels narrado por uma nutricionista: a consulta leva uma hora, mas começa antes, no WhatsApp e no Instagram. Ela escuta a paciente, que vai embora feliz e pergunta quando chega o plano. À noite, ela monta o plano alimento por alimento, tenta uma IA que não conhece seu jeito de prescrever, a paciente nem o software dela, e acaba reescrevendo tudo. No fim, o fundador da Cauly diz que estão prestes a mudar isso e pede para comentar CAULY.",
+  "alt": "Reels narrado por uma nutricionista: a consulta leva uma hora, mas começa antes, no WhatsApp e no Instagram. Ela escuta a paciente, que vai embora feliz e pergunta quando chega o plano. À noite, ela monta o plano alimento por alimento, tenta uma IA que não conhece seu jeito de prescrever, a paciente nem o software dela, e acaba reescrevendo tudo. No fim, ela diz que a Cauly está prestes a mudar isso e pede para comentar CAULY.",
   "tiktok": "Nutricionista: a consulta não acaba quando a paciente vai embora. Comenta CAULY pra saber mais.",
   "tiktok_hashtags": [
    "#nutricionista",
