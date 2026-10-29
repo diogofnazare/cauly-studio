@@ -1,0 +1,122 @@
+{
+ "takes": {
+  "A": "assets/audio/se-eu-parar/takeA.mp3",
+  "B": "assets/audio/se-eu-parar/takeB.mp3"
+ },
+ "frases": [
+  {
+   "take": "A",
+   "start": 0.0,
+   "end": 0.9,
+   "gap": 0.22
+  },
+  {
+   "take": "A",
+   "start": 1.29,
+   "end": 2.05,
+   "gap": 0.35
+  },
+  {
+   "take": "A",
+   "start": 2.51,
+   "end": 3.95,
+   "gap": 0.28
+  },
+  {
+   "take": "A",
+   "start": 4.37,
+   "end": 10.65,
+   "gap": 0.26
+  },
+  {
+   "take": "A",
+   "start": 11.03,
+   "end": 13.49,
+   "gap": 0.24
+  },
+  {
+   "take": "A",
+   "start": 13.85,
+   "end": 17.84,
+   "gap": 0.24
+  },
+  {
+   "take": "A",
+   "start": 18.2,
+   "end": 22.34,
+   "gap": 0.28
+  },
+  {
+   "take": "A",
+   "start": 22.72,
+   "end": 25.61,
+   "gap": 0.24
+  },
+  {
+   "take": "A",
+   "start": 25.98,
+   "end": 29.71,
+   "gap": 0.2
+  },
+  {
+   "take": "A",
+   "start": 30.01,
+   "end": 31.11,
+   "gap": 0.32
+  },
+  {
+   "take": "A",
+   "start": 31.44,
+   "end": 34.51,
+   "gap": 0.2
+  },
+  {
+   "take": "A",
+   "start": 34.83,
+   "end": 37.56,
+   "gap": 0.4
+  },
+  {
+   "take": "A",
+   "start": 37.94,
+   "end": 38.79,
+   "gap": 0.2
+  },
+  {
+   "take": "A",
+   "start": 39.13,
+   "end": 39.84,
+   "gap": 0.3
+  },
+  {
+   "take": "B",
+   "start": 39.47,
+   "end": 40.89,
+   "gap": 0.25
+  },
+  {
+   "take": "A",
+   "start": 41.51,
+   "end": 42.38,
+   "gap": 0.45
+  },
+  {
+   "take": "A",
+   "start": 42.86,
+   "end": 44.42,
+   "gap": 0.2
+  },
+  {
+   "take": "A",
+   "start": 44.72,
+   "end": 45.78,
+   "gap": 0.25
+  },
+  {
+   "take": "A",
+   "start": 46.16,
+   "end": 47.28,
+   "gap": 0
+  }
+ ]
+}

@@ -392,6 +392,16 @@
 .clg { position: absolute; left: 70px; top: 232px; font-size: 46px; color: var(--ink); will-change: opacity, transform; }
 .cursor { position: absolute; width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 56px solid var(--ink); transform-origin: 50% 0; will-change: transform, left, top; z-index: 5; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
 
+.dom { position: absolute; width: 140px; height: 300px; border-radius: 20px; background: var(--paper); color: var(--ink); border: 3px solid var(--border); box-shadow: 0 30px 60px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 10px; font: 800 25px/1.18 var(--sans); transform-origin: 100% 100%; will-change: transform, opacity; }
+.dom::before { content: ""; position: absolute; left: 22px; right: 22px; top: 50%; height: 3px; margin-top: 64px; background: var(--border); }
+.dom.eu { background: var(--moss); color: var(--paper); border-color: var(--moss); font-size: 27px; letter-spacing: .08em; }
+.dom.eu::before { background: color-mix(in srgb, var(--paper) 40%, transparent); }
+.dom span { position: relative; top: -34px; will-change: opacity; }
+.chao { position: absolute; left: 0; right: 0; height: 4px; background: rgba(255,255,255,.14); }
+.termo { position: absolute; left: 290px; top: 840px; width: 500px; height: 260px; border-radius: 130px; background: var(--paper); box-shadow: 0 40px 100px rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; will-change: transform, opacity; }
+.termo::after { content: ""; position: absolute; left: 470px; top: 110px; width: 380px; height: 40px; border-radius: 20px; background: var(--border); }
+.termo .lcd { width: 300px; height: 150px; border-radius: 24px; background: var(--surface); border: 3px solid var(--border); display: flex; align-items: center; justify-content: center; font: 800 92px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.termo .lcd small { font-size: 46px; margin-left: 6px; }
 </style>
 </head>
 <body>
@@ -428,6 +438,43 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
   const svgLines = (e, n) => { const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("class", "links"); sv.setAttribute("viewBox", "0 0 1080 1920"); e.appendChild(sv);
     return Array.from({ length: n }, () => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); l.setAttribute("stroke", "var(--marca-texto)"); l.setAttribute("stroke-opacity", ".7"); l.setAttribute("stroke-width", "4"); l.setAttribute("stroke-dasharray", "12 14"); sv.appendChild(l); return l; }); };
   const CENAS = {
+    // dominós: a primeira peça é a nutri; cada tarefa do consultório vira uma peça atrás dela.
+    // treme (ttreme), cai em cadeia (tfall) e a peça da nutri se levanta e segura as outras (trise)
+    pecas(s, e) {
+      const P = s.pecas || [], w = s.w ?? 140, gap = s.gap ?? 22, y0 = s.y ?? 980, W = P.length * w + (P.length - 1) * gap, x0 = (1080 - W) / 2;
+      const R = el("div"); set(R, { position: "absolute", inset: 0, transformOrigin: `${x0 + W / 2}px ${y0 + 300}px` }); e.appendChild(R);
+      const ch = el("div", "chao"); ch.style.top = (y0 + 300) + "px"; R.appendChild(ch);
+      const D = P.map((p, k) => { const d = el("div", "dom" + (k === 0 ? " eu" : ""), `<span>${p.t || ""}</span>`); set(d, { left: x0 + k * (w + gap) + "px", top: y0 + "px" }); R.appendChild(d); return { ...p, el: d, sp: $("span", d) }; });
+      const TT = s.ttreme || [], TP = s.tpulse || [], tf = s.tfall ?? 1e9, tr = s.trise ?? 1e9, st = s.passo ?? .14;
+      return (t) => {
+        const cam = 1 + (t - s.at) * (s.zoom ?? .004);
+        // na queda a câmera recua para a fileira caída caber no quadro; volta quando ela se levanta
+        const cq = prog(t, tf - .1, tf + .6, ease.inOut) * (1 - prog(t, tr + .2, tr + 1.2, ease.inOut));
+        set(R, { transform: `translateX(${-cq * 150}px) scale(${lerp(1, .8, cq)})` });
+        D.forEach((d, k) => {
+          // treme: oscilação curta que decai, um pouco atrasada peça a peça
+          let r = 0; TT.forEach((a) => { const u = t - a - k * .03; if (u > 0 && u < .9) r += Math.sin(u * 38) * 4.5 * (1 - u / .9); });
+          if (t > tr + .5) { const u = t - tr - .5; r += Math.sin(u * 30 + k) * 1.2 * Math.exp(-u * .6); }
+          // queda em cadeia e volta (a nutri primeiro na volta também)
+          const fa = tf + k * st, f = prog(t, fa, fa + .32, ease.in), ang = k === D.length - 1 ? 90 : 72;
+          const ra = tr + (k === 0 ? 0 : .35 + k * .07), up = t >= ra ? spring(t, ra, "settle") : 0;
+          const fall = f * ang * (1 - clamp(up, 0, 1.2)) ;
+          const ent = d.at == null || d.at < s.at ? 1 : spring(t, d.at, "pop");
+          const pu = TP.filter((x) => x[1] === k).reduce((a, x) => a + Math.sin(clamp((t - x[0]) / .35) * Math.PI), 0);
+          set(d.el, { opacity: d.at == null || t >= d.at - .05 || !d.drop ? 1 : 0, transform: `translateY(${d.drop && d.at != null ? (1 - clamp(ent)) * -420 : 0}px) rotate(${r + fall}deg) scale(${cam * (1 + pu * .06)})` });
+          set(d.sp, { opacity: d.lab == null ? 1 : prog(t, d.lab, d.lab + .2) });
+          if (d.lab != null) { const g = prog(t, d.lab, d.lab + .2) * (1 - prog(t, d.lab + .5, d.lab + 1)); set(d.el, { borderColor: `color-mix(in srgb, var(--marca-texto) ${g * 100}%, var(--border))` }); }
+        });
+      };
+    },
+    // termômetro digital: a febre aparece no visor e pisca
+    termometro(s, e) {
+      const T = el("div", "termo", `<div class="lcd"><b>--,-</b><small>°</small></div>`); e.appendChild(T); const v = $("b", T);
+      return (t) => {
+        const pe = spring(t, s.at, "settle"); set(T, { opacity: clamp(pe * 2), transform: `translateX(${-110 + (1 - pe) * 300}px) rotate(${lerp(-14, -6, clamp(pe))}deg)` });
+        const on = t >= s.tval; v.textContent = on ? (s.valor || "38,5") : "--,-"; set(v, { opacity: on && t < s.tval + 1.2 ? (Math.floor((t - s.tval) * 5) % 2 ? .25 : 1) : 1 });
+      };
+    },
     // gancho: relógio grande vira 19:59 → 20:00, a luz da sala apaga e o relógio encolhe para o canto
     hook(s, e) {
       const lamp = el("div", "lamp"); e.appendChild(lamp);
