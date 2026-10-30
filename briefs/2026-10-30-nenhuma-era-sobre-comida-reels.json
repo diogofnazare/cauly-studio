@@ -1,0 +1,461 @@
+{
+ "_nota": "Reels 'Nenhuma era sobre comida' (30/10/2026), tipo COMENTAR, dor D8 (troca de alimento todo dia), estrutura de cinco tempos: gancho com pergunta (três trocas, nenhuma sobre comida: sobre o que, então?), escada das três trocas no WhatsApp fiel (etapas 1 de 3 no alto), virada com meio segundo sem música (foi aí que eu entendi), fecho que responde o gancho (quase nunca é sobre o arroz) e CTA de uma palavra com o comentário digitado na tela (cena comenta). Voz Fernanda (eleven_v4, take B inteiro, atempo 1,06, pausas de 0,2 a 0,45 s). Paciente e conversa fictícias, contato sem foto. Foto nova: Pexels 12253095 (bufê self-service).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 35.0,
+ "vo": [
+  {
+   "at": 0.1,
+   "end": 2.6,
+   "text": "A Paula me pediu três trocas essa semana."
+  },
+  {
+   "at": 2.85,
+   "end": 4.27,
+   "text": "E nenhuma era sobre comida."
+  },
+  {
+   "at": 4.75,
+   "end": 6.43,
+   "text": "Primeiro, o arroz pela batata."
+  },
+  {
+   "at": 6.7,
+   "end": 7.59,
+   "text": "Eu disse que podia."
+  },
+  {
+   "at": 8.0,
+   "end": 11.66,
+   "text": "Depois, o frango pelo ovo, e eu mandei a lista de substituições."
+  },
+  {
+   "at": 12.07,
+   "end": 14.88,
+   "text": "Só que a terceira foi o almoço inteiro por um lanche."
+  },
+  {
+   "at": 15.28,
+   "end": 16.95,
+   "text": "Então eu perguntei o que tinha mudado."
+  },
+  {
+   "at": 17.25,
+   "end": 18.96,
+   "text": "Ela tinha começado num emprego novo."
+  },
+  {
+   "at": 19.16,
+   "end": 21.38,
+   "text": "E lá, o almoço é o que tiver no bandejão."
+  },
+  {
+   "at": 21.77,
+   "end": 22.93,
+   "text": "Foi aí que eu entendi:"
+  },
+  {
+   "at": 23.29,
+   "end": 26.44,
+   "text": "toda troca que chega no WhatsApp tem uma rotina por trás."
+  },
+  {
+   "at": 26.79,
+   "end": 28.25,
+   "text": "Quase nunca é sobre o arroz."
+  },
+  {
+   "at": 28.67,
+   "end": 31.25,
+   "text": "E aí, qual troca mais chega no seu WhatsApp?"
+  },
+  {
+   "at": 31.52,
+   "end": 32.62,
+   "text": "Comenta numa palavra."
+  }
+ ],
+ "keywords": [
+  "paula",
+  "trocas",
+  "comida",
+  "arroz",
+  "frango",
+  "terceira",
+  "lanche",
+  "mudado",
+  "emprego",
+  "bandejão",
+  "rotina",
+  "palavra"
+ ],
+ "etapas": {
+  "on": [
+   4.7,
+   15.2
+  ],
+  "marks": [
+   4.75,
+   8.0,
+   12.07
+  ],
+  "labels": [
+   "arroz por batata",
+   "frango por ovo",
+   "almoço por lanche"
+  ],
+  "antes": "3 trocas"
+ },
+ "sfx": [
+  {
+   "at": 0.25,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 2.9,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 4.75,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 6.75,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 8.0,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 8.15,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 10.4,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 12.07,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 12.6,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 16.2,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 17.6,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 21.75,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 29.8,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 31.6,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.8,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.0,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.55,
+   "type": "pop",
+   "g": 0.8
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zaphook",
+   "caps": false,
+   "pre": 0.45,
+   "ty": 110,
+   "y": 490,
+   "w": 720,
+   "tmark": 3.1,
+   "titulo": "Três trocas. Nenhuma era <span class=\"mark\">sobre comida.</span>",
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paula Martins",
+     "status": "online"
+    },
+    "digitando": [
+     15.0,
+     16.1
+    ],
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Segunda-feira"
+     },
+     {
+      "txt": "Nutri, posso trocar o arroz por batata?",
+      "h": "12:04",
+      "at": 0.25
+     },
+     {
+      "txt": "Pode sim, Paula. Na mesma quantidade",
+      "me": true,
+      "h": "12:10",
+      "at": 6.75
+     },
+     {
+      "k": "data",
+      "txt": "Quarta-feira",
+      "at": 8.0
+     },
+     {
+      "txt": "E o frango, posso trocar por ovo?",
+      "h": "19:32",
+      "at": 8.15
+     },
+     {
+      "k": "doc",
+      "nome": "Lista de substituições.pdf",
+      "info": "3 páginas • PDF • 214 kB",
+      "me": true,
+      "h": "19:40",
+      "at": 10.4
+     },
+     {
+      "k": "data",
+      "txt": "Sexta-feira",
+      "at": 12.07
+     },
+     {
+      "txt": "Nutri, posso trocar o almoço por um lanche?",
+      "h": "11:48",
+      "at": 12.6,
+      "hl": 13.9
+     },
+     {
+      "txt": "Paula, o que mudou na sua rotina?",
+      "me": true,
+      "h": "11:55",
+      "at": 16.2
+     },
+     {
+      "txt": "Comecei num emprego novo",
+      "h": "12:02",
+      "at": 17.6
+     }
+    ]
+   },
+   "tgo": 4.3
+  },
+  {
+   "at": 4.7,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "cont": true,
+   "caps": false,
+   "w": 720,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paula Martins",
+     "status": "online"
+    },
+    "digitando": [
+     15.0,
+     16.1
+    ],
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Segunda-feira"
+     },
+     {
+      "txt": "Nutri, posso trocar o arroz por batata?",
+      "h": "12:04",
+      "at": 0.25
+     },
+     {
+      "txt": "Pode sim, Paula. Na mesma quantidade",
+      "me": true,
+      "h": "12:10",
+      "at": 6.75
+     },
+     {
+      "k": "data",
+      "txt": "Quarta-feira",
+      "at": 8.0
+     },
+     {
+      "txt": "E o frango, posso trocar por ovo?",
+      "h": "19:32",
+      "at": 8.15
+     },
+     {
+      "k": "doc",
+      "nome": "Lista de substituições.pdf",
+      "info": "3 páginas • PDF • 214 kB",
+      "me": true,
+      "h": "19:40",
+      "at": 10.4
+     },
+     {
+      "k": "data",
+      "txt": "Sexta-feira",
+      "at": 12.07
+     },
+     {
+      "txt": "Nutri, posso trocar o almoço por um lanche?",
+      "h": "11:48",
+      "at": 12.6,
+      "hl": 13.9
+     },
+     {
+      "txt": "Paula, o que mudou na sua rotina?",
+      "me": true,
+      "h": "11:55",
+      "at": 16.2
+     },
+     {
+      "txt": "Comecei num emprego novo",
+      "h": "12:02",
+      "at": 17.6
+     }
+    ]
+   },
+   "zoom": [
+    4.75,
+    5.5,
+    1.42,
+    1380
+   ]
+  },
+  {
+   "at": 19.05,
+   "kind": "cena",
+   "scene": "festa",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/fotos/pexels/12253095-story.jpg",
+   "fala": "O almoço é o que tiver.",
+   "quem": "Paula",
+   "tfala": 19.6,
+   "fy": 1240
+  },
+  {
+   "at": 21.7,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Foi aí que eu entendi:",
+     "at": 21.77,
+     "size": "med",
+     "y": 640,
+     "dimAt": 23.2
+    },
+    {
+     "t": "toda troca tem",
+     "at": 23.29,
+     "size": "big",
+     "y": 800
+    },
+    {
+     "t": "uma **rotina** por trás.",
+     "at": 24.7,
+     "size": "big",
+     "y": 920
+    }
+   ]
+  },
+  {
+   "at": 26.7,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Quase nunca é",
+     "at": 26.79,
+     "size": "big",
+     "y": 780
+    },
+    {
+     "t": "sobre o **arroz.**",
+     "at": 27.55,
+     "size": "big",
+     "y": 900
+    }
+   ]
+  },
+  {
+   "at": 28.55,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Qual troca mais chega<br>no seu WhatsApp?",
+   "palavra": "pão",
+   "ttoque": 29.8,
+   "tdig": [
+    31.55,
+    32.05
+   ],
+   "tpub": 32.55
+  },
+  {
+   "at": 33.4,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 33.55,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "A Paula me pediu três trocas numa semana: o arroz pela batata, o frango pelo ovo e, por fim, o almoço inteiro por um lanche.\n\nNa terceira eu perguntei o que tinha mudado. Ela tinha começado num emprego novo, e lá o almoço é o que tiver no bandejão.\n\nToda troca que chega no WhatsApp tem uma rotina por trás. Quase nunca é sobre o arroz.\n\nE no seu WhatsApp, qual troca mais chega? Comenta numa palavra.",
+  "hashtags": [
+   "#nutricionista",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#vidadenutricionista",
+   "#nutri"
+  ],
+  "alt": "Reels animado. Numa conversa de WhatsApp, a paciente Paula pede à nutricionista três trocas na mesma semana: arroz por batata, frango por ovo e o almoço inteiro por um lanche. A nutricionista responde, manda a lista de substituições e, na terceira, pergunta o que mudou na rotina. Paula conta que começou num emprego novo. Aparece um bufê self-service. Fecha com: toda troca tem uma rotina por trás, quase nunca é sobre o arroz. No fim, uma folha de comentários recebe a palavra pão.",
+  "primeiro_comentario": "Aqui no time a campeã é o pão. E aí?"
+ }
+}

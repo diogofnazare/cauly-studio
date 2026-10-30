@@ -18,7 +18,7 @@ prescrição com IA só como conceito).
 | D5 | Paciente que desmarca e some | "Essa semana não vai dar, nutri." | 0 | F2 |
 | D6 | Retorno que não é marcado | "Depois eu vejo minha agenda e te falo." | 0 | F6, F9, N3 |
 | D7 | Retorno que começa vazio | "Foi tudo bem." | 0 | F4, F8, N2 |
-| D8 | Troca de alimento todo dia | "Pode trocar o arroz por batata?" | 0 | N1 |
+| D8 | Troca de alimento todo dia | "Pode trocar o arroz por batata?" | 1 (Nenhuma era sobre comida, 30/10) | N1 feito |
 | D9 | Trabalho que ninguém vê | "Mas hoje você nem tem paciente." | 4 | F5 |
 | D10 | Todo mundo dá palpite | "Me passa uma dieta rapidinho?" | 1 | F5 |
 | D11 | Tudo depende dela | "Se eu parar, tudo para." | 2 | N6 |
