@@ -1,0 +1,437 @@
+{
+ "_nota": "Reels 'Só quem é nutri entende', versão retenção (30/10/2026): teste da estrutura de cinco tempos contra a versão de 28/10. Mesma voz (Fernanda, eleven_v4, take A cortado, atempo 1,10), mesma trilha e mesmas pacientes; muda só a estrutura: 3 itens, gancho com promessa ('a última é a que mais pesa'), etapas 1-2-? no alto, silêncio antes da virada, faixa do dia e compartilhar na tela. Pacientes e conversas fictícias.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 39.0,
+ "vo": [
+  {
+   "at": 0.04,
+   "end": 3.63,
+   "text": "Tem três coisas que toda nutri faz e ninguém vê."
+  },
+  {
+   "at": 4.0,
+   "end": 5.9,
+   "text": "E a última é a que mais pesa."
+  },
+  {
+   "at": 6.57,
+   "end": 10.91,
+   "text": "A primeira chega no seu WhatsApp: a Mariana manda a foto do rótulo do mercado e pergunta"
+  },
+  {
+   "at": 11.13,
+   "end": 12.52,
+   "text": "\"nutri, esse aqui pode?\""
+  },
+  {
+   "at": 13.1,
+   "end": 13.98,
+   "text": "Aí vem a segunda."
+  },
+  {
+   "at": 14.27,
+   "end": 19.04,
+   "text": "A Camila manda um áudio de quatro minutos, e no fim ela só queria saber se pode comer pão."
+  },
+  {
+   "at": 20.17,
+   "end": 22.53,
+   "text": "Só que a terceira não chega por mensagem."
+  },
+  {
+   "at": 23.25,
+   "end": 25.08,
+   "text": "É quando a Lúcia vai embora da consulta,"
+  },
+  {
+   "at": 25.35,
+   "end": 28.35,
+   "text": "e você passa o resto do dia pensando se ela conseguiu jantar."
+  },
+  {
+   "at": 28.97,
+   "end": 30.77,
+   "text": "Porque a consulta dura uma hora."
+  },
+  {
+   "at": 31.15,
+   "end": 32.8,
+   "text": "O cuidado, o dia inteiro."
+  },
+  {
+   "at": 33.52,
+   "end": 36.54,
+   "text": "Manda pra aquela amiga nutri que também leva as pacientes pra casa."
+  }
+ ],
+ "keywords": [
+  "ninguém",
+  "terceira",
+  "lúcia",
+  "jantar",
+  "cuidado",
+  "inteiro",
+  "amiga"
+ ],
+ "etapas": {
+  "on": [
+   4.0,
+   33.3
+  ],
+  "marks": [
+   6.57,
+   13.1,
+   23.25
+  ],
+  "labels": [
+   "no WhatsApp",
+   "no áudio",
+   "na sua cabeça"
+  ],
+  "q": true,
+  "antes": "a última pesa mais"
+ },
+ "sfx": [
+  {
+   "at": 0.15,
+   "type": "notif",
+   "g": 0.9
+  },
+  {
+   "at": 0.75,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 4.0,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 6.57,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 8.2,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 12.6,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 13.1,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 13.45,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 15.2,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 18.25,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 20.12,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 23.25,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 26.3,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 29.3,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 30.3,
+   "type": "riser",
+   "g": 0.45
+  },
+  {
+   "at": 34.95,
+   "type": "pop",
+   "g": 0.7
+  },
+  {
+   "at": 36.05,
+   "type": "notif",
+   "g": 0.7
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zaphook",
+   "caps": false,
+   "titulo": "3 coisas que toda nutri faz e <span class=\"mark\">ninguém vê.</span>",
+   "tmark": 2.5,
+   "tgo": 6.3,
+   "y": 640,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Mariana Alves",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg"
+    },
+    "data": "Hoje",
+    "digitando": [
+     11.3,
+     12.6
+    ],
+    "msgs": [
+     {
+      "txt": "Nutri, posso trocar o arroz por batata?",
+      "h": "09:12"
+     },
+     {
+      "txt": "Pode sim, Mariana. Mesma quantidade",
+      "me": true,
+      "h": "09:20"
+     },
+     {
+      "txt": "Obrigada",
+      "h": "09:21"
+     },
+     {
+      "k": "img",
+      "pic": "rotulo",
+      "at": 0.15,
+      "h": "10:41",
+      "src": "../../assets/acervo/foto/ia/so-nutri/rotulo.jpg"
+     },
+     {
+      "txt": "Nutri, esse aqui pode?",
+      "at": 0.75,
+      "h": "10:41"
+     },
+     {
+      "txt": "Deixa eu ver a tabela",
+      "me": true,
+      "at": 12.6,
+      "h": "10:43"
+     }
+    ]
+   },
+   "pre": 0.45
+  },
+  {
+   "at": 6.45,
+   "kind": "cena",
+   "scene": "zap2",
+   "caps": false,
+   "cont": true,
+   "zoom": [
+    8.2,
+    9.0,
+    1.32,
+    1150
+   ],
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Mariana Alves",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg"
+    },
+    "data": "Hoje",
+    "digitando": [
+     11.3,
+     12.6
+    ],
+    "msgs": [
+     {
+      "txt": "Nutri, posso trocar o arroz por batata?",
+      "h": "09:12"
+     },
+     {
+      "txt": "Pode sim, Mariana. Mesma quantidade",
+      "me": true,
+      "h": "09:20"
+     },
+     {
+      "txt": "Obrigada",
+      "h": "09:21"
+     },
+     {
+      "k": "img",
+      "pic": "rotulo",
+      "at": 0.15,
+      "h": "10:41",
+      "src": "../../assets/acervo/foto/ia/so-nutri/rotulo.jpg"
+     },
+     {
+      "txt": "Nutri, esse aqui pode?",
+      "at": 0.75,
+      "h": "10:41"
+     },
+     {
+      "txt": "Deixa eu ver a tabela",
+      "me": true,
+      "at": 12.6,
+      "h": "10:43"
+     }
+    ]
+   }
+  },
+  {
+   "at": 13.0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "zoom": [
+    15.0,
+    15.8,
+    1.2,
+    1300
+   ],
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Camila Rocha",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-camila.jpg"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "Nutri, posso te mandar um áudio?",
+      "h": "11:02"
+     },
+     {
+      "txt": "Claro, Camila",
+      "me": true,
+      "h": "11:05"
+     },
+     {
+      "k": "aud",
+      "dur": "4:02",
+      "at": 13.45,
+      "h": "11:09",
+      "play": [
+       15.2,
+       18.4
+      ],
+      "vel": "2x",
+      "trx": {
+       "at": 18.25,
+       "txt": "…então era isso, nutri. Resumindo: posso comer pão?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "at": 19.45,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Só que a terceira",
+     "at": 20.17,
+     "size": "big",
+     "y": 780
+    },
+    {
+     "t": "não chega por **mensagem.**",
+     "at": 21.25,
+     "size": "big",
+     "y": 900
+    }
+   ]
+  },
+  {
+   "at": 23.1,
+   "kind": "cena",
+   "scene": "pensa",
+   "in": "zoom",
+   "nome": "Lúcia",
+   "pensamento": "Será que ela conseguiu jantar?",
+   "tbal": 26.3
+  },
+  {
+   "at": 28.85,
+   "kind": "cena",
+   "scene": "dia",
+   "in": "whip",
+   "tcon": 29.3,
+   "tdia": 31.15,
+   "lc": "consulta · 1 hora",
+   "lk": "o cuidado · o dia inteiro",
+   "caps": false
+  },
+  {
+   "at": 33.35,
+   "kind": "cena",
+   "scene": "envia",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Manda pra aquela<br>amiga nutri.",
+   "alvo": 1,
+   "ttoque": 34.95,
+   "tenvia": 36.05,
+   "pessoas": [
+    {
+     "nome": "Mãe",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-mae.jpg"
+    },
+    {
+     "nome": "Paula<br>nutri",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
+    },
+    {
+     "nome": "Fernanda",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-fernanda.jpg"
+    },
+    {
+     "nome": "Carol",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-extra-churrasco.jpg"
+    }
+   ]
+  },
+  {
+   "at": 36.9,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 37.05
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "A consulta dura uma hora. O cuidado, o dia inteiro.\n\nManda pra aquela amiga nutri que também leva as pacientes pra casa.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#rotinadenutricionista",
+   "#consultoriodenutricao",
+   "#nutri"
+  ],
+  "alt": "Reels animado com três coisas que a nutricionista faz e ninguém vê: a foto do rótulo do mercado no WhatsApp, o áudio de quatro minutos que só queria saber se pode comer pão, e pensar na paciente o resto do dia. Uma faixa mostra a consulta de uma hora e o cuidado ocupando o dia inteiro. Fecha com o convite para mandar a uma amiga nutri.",
+  "primeiro_comentario": "Pra gente, a terceira é a que mais pesa. E pra você?"
+ }
+}

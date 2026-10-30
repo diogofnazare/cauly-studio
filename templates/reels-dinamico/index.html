@@ -442,10 +442,34 @@
 .termo::after { content: ""; position: absolute; left: 470px; top: 110px; width: 380px; height: 40px; border-radius: 20px; background: var(--border); }
 .termo .lcd { width: 300px; height: 150px; border-radius: 24px; background: var(--surface); border: 3px solid var(--border); display: flex; align-items: center; justify-content: center; font: 800 92px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
 .termo .lcd small { font-size: 46px; margin-left: 6px; }
+/* ===== estrutura de retenção (30/10/2026): etapas no alto, o dia inteiro, compartilhar na tela ===== */
+#etapas { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 22px; padding: 14px 30px 14px 16px; border-radius: 30px; background: rgba(14,14,14,.88); box-shadow: 0 10px 30px rgba(0,0,0,.3); opacity: 0; will-change: opacity; }
+#etapas .bx { display: flex; gap: 12px; }
+#etapas .bx i { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font: 800 32px/1 var(--sans); font-style: normal; color: rgba(255,255,255,.55); background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.22); will-change: transform; }
+#etapas .bx i.on { background: var(--green-soft); color: var(--ink); border-color: var(--green-soft); }
+#etapas .bx i.feito { background: rgba(255,255,255,.18); color: var(--paper); border-color: transparent; }
+#etapas .lb { font: 700 34px/1 var(--sans); color: var(--paper); white-space: nowrap; will-change: opacity, transform; }
+.dia { position: absolute; left: 90px; right: 90px; top: 760px; height: 400px; will-change: opacity, transform; }
+.dia .trk { position: absolute; left: 0; right: 0; top: 150px; height: 150px; border-radius: 24px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.18); overflow: hidden; }
+.dia .cui { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: color-mix(in srgb, var(--moss) 85%, transparent); }
+.dia .con { position: absolute; top: 0; bottom: 0; width: 9%; border-radius: 0; background: var(--green-soft); }
+.dia .lc { position: absolute; top: 60px; font: 800 44px var(--sans); color: var(--green-soft); white-space: nowrap; will-change: opacity; }
+.dia .lk { position: absolute; top: 350px; left: 0; right: 0; text-align: center; font: 400 76px/1.1 var(--serif); color: var(--paper); will-change: opacity; }
+.dia .tk { position: absolute; top: 280px; font: 600 26px var(--sans); color: rgba(255,255,255,.45); }
+.envia { position: absolute; inset: 0; }
+.envia .sh { position: absolute; left: 60px; right: 60px; top: 1000px; border-radius: 44px; background: var(--paper); padding: 40px 40px 46px; box-shadow: 0 -20px 80px rgba(0,0,0,.5); will-change: transform; }
+.envia .sh h4 { margin: 0 0 30px; font: 800 36px var(--sans); color: var(--ink); text-align: center; }
+.envia .ps { display: flex; justify-content: space-between; }
+.envia .pp { width: 200px; text-align: center; font: 600 26px/1.25 var(--sans); color: var(--ink); }
+.envia .pp .av { width: 132px; height: 132px; margin: 0 auto 14px; border-radius: 50%; background-size: cover; background-position: center; position: relative; border: 5px solid transparent; }
+.envia .pp .av b { position: absolute; right: -6px; bottom: -6px; width: 48px; height: 48px; border-radius: 50%; background: var(--moss); border: 4px solid var(--paper); opacity: 0; }
+.envia .bt { margin-top: 36px; height: 96px; border-radius: 48px; display: grid; place-items: center; font: 800 36px var(--sans); color: var(--paper); background: var(--ink); will-change: transform; }
+.envia .dedo { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid var(--paper); box-shadow: 0 10px 30px rgba(0,0,0,.35); will-change: transform, opacity, left, top; }
+.envia .tt { position: absolute; left: 80px; right: 80px; top: 330px; text-align: center; font: 400 76px/1.12 var(--serif); color: var(--paper); will-change: opacity, transform; }
 </style>
 </head>
 <body>
-<div id="frame"><div id="stage"></div><div id="vig"></div><div id="cclock"><i></i><small>DOM</small><b></b></div><div id="ccount"><b></b><span class="dots"></span></div><div id="caps"></div><div id="flash"></div><canvas class="grain screen"></canvas></div>
+<div id="frame"><div id="stage"></div><div id="vig"></div><div id="cclock"><i></i><small>DOM</small><b></b></div><div id="ccount"><b></b><span class="dots"></span></div><div id="etapas"><span class="bx"></span><span class="lb"></span></div><div id="caps"></div><div id="flash"></div><canvas class="grain screen"></canvas></div>
 <script src="../../engine/runtime.js"></script>
 <script src="../_shared/whatsapp.js"></script>
 <script>
@@ -923,6 +947,36 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         items.forEach((d, k) => { const p = prog(t, s.tdown + .6 + k * .18, s.tdown + 1 + k * .18, ease.out); set(d, { opacity: p, transform: `translateX(-50%) translateY(${(1 - p) * 30}px)` }); });
       };
     },
+    // ===== estrutura de retenção (30/10/2026) =====
+    // o dia inteiro: uma faixa do dia; a consulta é um bloco pequeno, depois o cuidado preenche o resto
+    dia(s, e) {
+      const D2 = el("div", "dia", `<div class="lc">${s.lc || "consulta · 1 hora"}</div><div class="trk"><div class="cui"></div><div class="con"></div></div><div class="lk">${s.lk || "o cuidado · o dia inteiro"}</div>`); e.appendChild(D2);
+      const con = $(".con", D2), cui = $(".cui", D2), lc = $(".lc", D2), lk = $(".lk", D2), x0 = s.x0 ?? 38;
+      set(con, { left: x0 + "%" }); set(lc, { left: `calc(${x0}% - 20px)` });
+      return (t) => {
+        const pe = spring(t, s.at, "settle"); set(D2, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 80}px)` });
+        const c = spring(t, s.tcon ?? s.at + .3, "pop"); set(con, { transform: `scaleY(${clamp(c, 0, 1.2)})`, opacity: c > 0 ? 1 : 0 }); set(lc, { opacity: prog(t, (s.tcon ?? s.at + .3) + .1, (s.tcon ?? s.at + .3) + .4) });
+        const f = prog(t, s.tdia, s.tdia + 1.4, ease.inOut); set(cui, { left: lerp(x0, 0, f) + "%", width: f * 100 + "%" }); set(lk, { opacity: prog(t, s.tdia + .5, s.tdia + 1) });
+      };
+    },
+    // compartilhar feito na tela: a folha "Enviar para" sobe, o dedo toca na amiga e em Enviar
+    envia(s, e) {
+      const P = s.pessoas || [], E = el("div", "envia", `${s.titulo ? `<div class="tt">${s.titulo}</div>` : ""}<div class="sh"><h4>Enviar para</h4><div class="ps">${P.map((p) => `<div class="pp"><div class="av" style="background-image:url('${base}${p.foto}')"><b></b></div>${p.nome}</div>`).join("")}</div><div class="bt">Enviar</div></div><div class="dedo"></div>`); e.appendChild(E);
+      const sh = $(".sh", E), bt = $(".bt", E), dedo = $(".dedo", E), alvo = $$(".pp", E)[s.alvo ?? 1], tt = $(".tt", E);
+      return (t) => {
+        const ps = spring(t, s.at + .1, "settle"); set(sh, { transform: `translateY(${(1 - clamp(ps)) * 900}px)` });
+        if (tt) { const pt = spring(t, s.at + .2, "settle"); set(tt, { opacity: clamp(pt * 2), transform: `translateY(${(1 - clamp(pt)) * 40}px)` }); }
+        const ta = s.ttoque, tb = s.tenvia;
+        // posições fixas no quadro (o layout da folha não muda): pessoa alvo e botão
+        const xa = 60 + 40 + (s.alvo ?? 1) * ((1080 - 200 - 200) / Math.max(1, P.length - 1)) + 100 - 45, ya = 1000 + 40 + 66 + 30 + 66 - 45, xb = 540 - 45, yb = 1000 + 40 + 66 + 30 + 132 + 14 + 60 + 36 + 48 - 45;
+        const m1 = prog(t, ta - .6, ta - .05, ease.inOut), m2 = prog(t, tb - .55, tb - .05, ease.inOut);
+        const press = (a) => prog(t, a, a + .08) * (1 - prog(t, a + .12, a + .3));
+        set(dedo, { left: lerp(lerp(900, xa, m1), xb, m2) + "px", top: lerp(lerp(1800, ya, m1), yb, m2) + "px", opacity: prog(t, ta - .7, ta - .5) * (1 - prog(t, tb + .5, tb + .8)), transform: `scale(${1 - .2 * (press(ta) + press(tb))})` });
+        if (alvo) { const on = t >= ta; set($(".av", alvo), { borderColor: on ? "var(--moss)" : "transparent" }); set($(".av b", alvo), { opacity: on ? 1 : 0 }); }
+        const env = t >= tb; if (bt.textContent !== (env ? "Enviado" : "Enviar")) bt.textContent = env ? "Enviado" : "Enviar";
+        set(bt, { background: env ? "var(--moss)" : "var(--ink)", transform: `scale(${1 - .05 * press(tb)})` });
+      };
+    },
     // ===== "só quem é nutri entende" (27/10/2026) =====
     // WhatsApp fiel (templates/_shared/whatsapp.js): s.wa = opções do WA.phone; s.cont = continua do segmento anterior sem entrada;
     // s.zoom = [t0, t1, escala, foco y em px do quadro] aproxima a câmera de um ponto da tela
@@ -944,7 +998,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         ph.update(t);
         animWords(ws, t, s.at - .3, "slam", .09);
         if (mk) { const g = prog(t, s.tmark ?? 1.2, (s.tmark ?? 1.2) + .35, ease.out); set(mk, { backgroundSize: `${g * 100}% 100%` }); }
-        const pe = spring(t, s.at, "settle"), go = s.tgo == null ? 0 : prog(t, s.tgo, s.end + .1, ease.inOut);
+        const pe = spring(t, s.at - (s.pre || 0), "settle"), go = s.tgo == null ? 0 : prog(t, s.tgo, s.end + .1, ease.inOut);
         set(T, { opacity: 1 - prog(t, s.tgo ?? 1e9, (s.tgo ?? 1e9) + .2), transform: `translateY(${-go * 160}px)` });
         set(ph.el, { transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px)` });
       };
@@ -1413,7 +1467,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     S.forEach((s, i) => {
       const nx = S[i + 1]; const tin = s.in || "cut", tout = nx ? (nx.in || "cut") : "cut";
       const vis = t >= s.at - (tin === "cut" ? 0 : TR) && t < s.end + (tout === "cut" ? 0 : TR);
-      s.el.style.visibility = vis ? "visible" : "hidden"; if (!vis) return;
+      s.el.style.visibility = vis ? "visible" : "hidden"; if (!vis) { s.el.style.opacity = 0; return; } // opacidade também: filhos com visibility própria (balões do WhatsApp) vazariam
       const lt = t - s.at, len = s.end - s.at;
       // transição de entrada (este) e de saída (definida pelo próximo)
       const pi = prog(t, s.at - TR, s.at + TR, ease.inOut), po = nx ? prog(t, s.end - TR, s.end + TR, ease.inOut) : 0;
@@ -1587,6 +1641,15 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       if ($("b", cc).textContent !== txt) $("b", cc).textContent = txt;
       const bump = k > 0 ? prog(t, C[k].at - .05, C[k].at + .1) * (1 - prog(t, C[k].at + .6, C[k].at + 1)) : 0;
       set(cc, { opacity: prog(t, on[0], on[0] + .15) * (1 - prog(t, on[1] - .15, on[1])), transform: `scale(${1 + bump * .4})`, borderColor: `color-mix(in srgb, var(--marca-texto) ${bump * 100}%, rgba(255,255,255,.2))` }); }
+    // etapas no alto (estrutura de retenção): D.etapas = { on: [a, b], marks: [t1, t2, t3], labels: [...], q: true, off: [[a, b]] }
+    if (D.etapas) { const K = D.etapas, E2 = $("#etapas"), bx = $(".bx", E2), lb = $(".lb", E2), M = K.marks || [], n = M.filter((m) => t >= m).length;
+      if (!bx.children.length) M.forEach(() => bx.appendChild(el("i")));
+      [...bx.children].forEach((d, k) => { const tx = k < n || !K.q || k < M.length - 1 ? String(k + 1) : "?"; if (d.textContent !== tx) d.textContent = tx; d.classList.toggle("on", k === n - 1); d.classList.toggle("feito", k < n - 1);
+        const b = prog(t, M[k] - .05, M[k] + .1) * (1 - prog(t, M[k] + .4, M[k] + .8)); set(d, { transform: `scale(${1 + b * .3})` }); });
+      const L = K.labels || [], lt2 = n ? `${n} de ${M.length} · ${L[n - 1] || ""}` : (K.antes || ""); if (lb.textContent !== lt2) lb.textContent = lt2;
+      set(lb, { opacity: n ? prog(t, M[n - 1], M[n - 1] + .25) : 1 });
+      const on = K.on || [0, DUR], off = (K.off || []).some(([a, b]) => t >= a && t < b);
+      set(E2, { opacity: off ? 0 : prog(t, on[0], on[0] + .25) * (1 - prog(t, on[1] - .2, on[1])) }); }
     // contador do canto (lista "1 a 5"): D.contador = { on: [a, b], marks: [t1, t2, ...] }
     if (D.contador) { const K = D.contador, cc = $("#ccount"), _l = cc.classList.toggle("left", K.pos === "left"), M = K.marks || [], n = M.filter((m) => t >= m).length, dots = $(".dots", cc);
       if (!dots.children.length) M.forEach(() => dots.appendChild(el("i")));
