@@ -67,7 +67,16 @@ def notif(d=0.32):  # aviso de mensagem: duas notas curtas subindo (som próprio
     f = np.where(t < 0.11, 1320, 1760)
     return np.sin(2 * np.pi * f * t) * (a * np.exp(-t * 30) + b * np.exp(-(t - 0.11) * 18)) * np.minimum(1, t / 0.003) * 0.55
 
-SONS = {"plim": plim, "notif": notif, "tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser}
+def clack(d=0.12):  # dominó batendo: estalo seco de madeira (ruído curto + duas ressonâncias)
+    n = int(d * SR); t = np.arange(n) / SR; x = rng.standard_normal(n) * np.exp(-t * 160)
+    r = np.sin(2 * np.pi * 1150 * t) * np.exp(-t * 55) + np.sin(2 * np.pi * 2300 * t) * np.exp(-t * 80) * 0.6
+    return (x * 0.6 + r) * np.minimum(1, t / 0.0008) * 0.8
+
+def beep(d=0.5):  # termômetro digital: três bipes curtos e agudos
+    n = int(d * SR); t = np.arange(n) / SR; g = ((t % 0.16) < 0.08).astype(float)
+    return np.sin(2 * np.pi * 3100 * t) * g * np.minimum(1, (t % 0.16) / 0.002) * 0.35
+
+SONS = {"plim": plim, "notif": notif, "tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser, "clack": clack, "beep": beep}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("brief"); ap.add_argument("--voice", required=True); ap.add_argument("--out", required=True)
