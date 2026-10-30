@@ -30,4 +30,7 @@ salvar quando a dor tem um antídoto prático.
 ## 3. Peças feitas assim
 - "Só quem é nutri entende", versão retenção (compartilhar), 30/10: `briefs/2026-10-30-so-nutri-entende-retencao.json`.
 - "Três mensagens" (salvar), 30/10: `briefs/2026-10-30-tres-mensagens-reels.json`.
+- "Nenhuma era sobre comida" (comentar), 30/10: `briefs/2026-10-30-nenhuma-era-sobre-comida-reels.json`. Lista incompleta
+  (três trocas) e CTA de uma palavra com o comentário digitado na tela (cena `comenta`). Pausas entre falas de 0,2 a 0,45 s:
+  pausa longa no meio da fala derruba o ritmo (feedback de 30/10); o único respiro maior é o corte da música antes da virada.
 Medir 48 h depois de publicar (views, retenção em 3 s, tempo médio, envios, salvamentos) e registrar em `docs/ganchos.md`.

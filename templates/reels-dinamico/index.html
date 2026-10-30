@@ -25,6 +25,7 @@
 .ov.top { top: 330px; } .ov.mid { top: 50%; transform: translateY(-50%); }
 .ov .ln, .cap2 .ln, .endt .ln { display: block; }
 .big { font-family: var(--serif); font-size: 104px; line-height: 1.02; letter-spacing: -.02em; }
+.med { font-family: var(--serif); font-size: 66px; line-height: 1.1; letter-spacing: -.01em; opacity: .85; }
 .huge { font-family: var(--serif); font-size: 300px; line-height: .9; letter-spacing: -.04em; }
 .sansbig { font: 800 92px/1.05 var(--sans); letter-spacing: -.03em; }
 .w2 { display: inline-block; will-change: transform, opacity, filter; }
@@ -478,6 +479,20 @@
 .salva svg { position: absolute; left: 50%; top: 900px; margin-left: -120px; width: 240px; height: 300px; overflow: visible; will-change: transform; }
 .salva .dedo { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid var(--paper); box-shadow: 0 10px 30px rgba(0,0,0,.35); will-change: transform, opacity, left, top; }
 .salva .ok { position: absolute; left: 0; right: 0; top: 1290px; text-align: center; font: 700 38px var(--sans); color: var(--green-soft); will-change: opacity; }
+/* fecho do tipo comentar: folha de comentários genérica (sem logo de app), a palavra é digitada e publicada */
+.comenta { position: absolute; inset: 0; }
+.comenta .tt { position: absolute; left: 80px; right: 80px; top: 400px; text-align: center; font: 400 80px/1.1 var(--serif); color: var(--paper); will-change: opacity, transform; }
+.comenta .sh { position: absolute; left: 60px; right: 60px; top: 960px; border-radius: 44px; background: var(--paper); padding: 22px 40px 44px; box-shadow: 0 -20px 80px rgba(0,0,0,.5); will-change: transform; }
+.comenta .hd { display: block; width: 90px; height: 10px; border-radius: 5px; background: var(--border); margin: 0 auto 24px; }
+.comenta h4 { margin: 0 0 28px; font: 800 34px var(--sans); color: var(--ink); text-align: center; }
+.comenta .cm { display: flex; align-items: center; gap: 22px; height: 110px; margin-bottom: 26px; will-change: opacity, transform; }
+.comenta .cm b { display: block; font: 800 28px var(--sans); color: var(--ink); } .comenta .cm span { font: 500 36px var(--sans); color: var(--ink); }
+.comenta .av { width: 84px; height: 84px; flex: none; border-radius: 50%; background: var(--green-soft); }
+.comenta .in { display: flex; align-items: center; gap: 20px; height: 110px; border-top: 2px solid var(--border); padding-top: 24px; }
+.comenta .fd { flex: 1; height: 84px; border-radius: 42px; border: 2px solid var(--border); padding: 0 30px; display: flex; align-items: center; font: 500 34px var(--sans); color: var(--ink); }
+.comenta .ph { color: var(--muted); } .comenta .cur { display: inline-block; width: 3px; height: 40px; background: var(--moss); margin-left: 3px; }
+.comenta .pb { font: 800 32px var(--sans); color: var(--moss); will-change: opacity, transform; }
+.comenta .dedo { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); will-change: transform, opacity, left, top; }
 </style>
 </head>
 <body>
@@ -1012,6 +1027,26 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         const on = t >= ta; bk.setAttribute("fill", on ? "var(--green-soft)" : "none"); bk.setAttribute("stroke", on ? "var(--green-soft)" : "var(--paper)");
         const m = prog(t, ta - .6, ta - .05, ease.inOut); set(dd, { left: lerp(860, 492, m) + "px", top: lerp(1700, 1010, m) + "px", opacity: prog(t, ta - .7, ta - .5) * (1 - prog(t, ta + .4, ta + .7)), transform: `scale(${1 - .2 * hit})` });
         set(ok, { opacity: prog(t, ta + .15, ta + .4) });
+      };
+    },
+    // fecho do tipo comentar: a folha de comentários sobe, o dedo toca o campo, a palavra é digitada e publicada
+    // (s.palavra, s.ttoque, s.tdig = [início, fim] da digitação, s.tpub)
+    comenta(s, e) {
+      const wd = s.palavra || "pão", C = el("div", "comenta", `${s.titulo ? `<div class="tt">${s.titulo}</div>` : ""}<div class="sh"><i class="hd"></i><h4>Comentários</h4><div class="cm"><div class="av"></div><div><b>${s.quem || "você"}</b><span>${wd}</span></div></div><div class="in"><div class="av"></div><div class="fd"><span class="ph">Adicione um comentário...</span><span class="tx"></span><i class="cur"></i></div><div class="pb">Publicar</div></div></div><div class="dedo"></div>`); e.appendChild(C);
+      const sh = $(".sh", C), tt = $(".tt", C), cm = $(".cm", C), fd = $(".fd", C), ph = $(".ph", C), tx = $(".tx", C), cur = $(".cur", C), pb = $(".pb", C), dd = $(".dedo", C);
+      const ta = s.ttoque ?? s.at + 1, d0 = s.tdig ? s.tdig[0] : ta + .4, d1 = s.tdig ? s.tdig[1] : d0 + .5, tp = s.tpub ?? d1 + .5;
+      let P = null; // centros do campo e do botão no quadro (o layout da folha é fixo; só a subida usa transform)
+      return (t) => {
+        if (!P) { const o = (n) => { let x = 0, y = 0; for (let k = n; k && k !== C; k = k.offsetParent) { x += k.offsetLeft; y += k.offsetTop; } return [x + n.offsetWidth / 2 - 45, y + n.offsetHeight / 2 - 45]; }; P = { f: o(fd), b: o(pb) }; }
+        const ps = spring(t, s.at + .1, "settle"); set(sh, { transform: `translateY(${(1 - ps) * 1000}px)` });
+        if (tt) { const pt = spring(t, s.at + .2, "settle"); set(tt, { opacity: clamp(pt * 2), transform: `translateY(${(1 - clamp(pt)) * 40}px)` }); }
+        const n = t >= tp ? 0 : Math.round(prog(t, d0, d1) * wd.length), tv = wd.slice(0, n); if (tx.textContent !== tv) tx.textContent = tv;
+        set(ph, { display: t >= ta ? "none" : "inline" }); set(cur, { opacity: t >= ta && t < tp && Math.floor(t * 3) % 2 === 0 ? 1 : 0 });
+        const press = (a) => prog(t, a, a + .08) * (1 - prog(t, a + .12, a + .3));
+        set(pb, { opacity: n === wd.length || t >= tp ? 1 : .35, transform: `scale(${1 - .08 * press(tp)})` });
+        const pc = spring(t, tp + .05, "pop"); set(cm, { opacity: t >= tp ? clamp(pc * 2) : 0, transform: `translateY(${(1 - clamp(pc)) * 30}px)` });
+        const m1 = prog(t, ta - .6, ta - .05, ease.inOut), m2 = prog(t, tp - .5, tp - .05, ease.inOut);
+        set(dd, { left: lerp(lerp(880, P.f[0], m1), P.b[0], m2) + "px", top: lerp(lerp(1800, P.f[1], m1), P.b[1], m2) + "px", opacity: prog(t, ta - .7, ta - .5) * (1 - prog(t, tp + .4, tp + .7)), transform: `scale(${1 - .2 * (press(ta) + press(tp))})` });
       };
     },
     // ===== "só quem é nutri entende" (27/10/2026) =====
