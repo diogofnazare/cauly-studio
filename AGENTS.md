@@ -13,13 +13,14 @@ qualquer agente que leia este arquivo / `AGENTS.md`.
 | Família | Template | Saída | Skill |
 |---|---|---|---|
 | Post estático | `templates/post-estatico` | PNG 1080×1350 | `post-estatico` |
-| Carrossel | `templates/carrossel-editorial` (6 modelos em `briefs/modelos/`, guia em `docs/carrossel-modelos.md`) | PNGs 1080×1350 | `carrossel` |
+| Carrossel | `templates/carrossel-editorial` (modelos 1, 2 e 6 em `briefs/modelos/`, guia em `docs/carrossel-modelos.md`) | PNGs 1080×1350 | `carrossel` |
 | Post animado | `templates/post-animado` | MP4 4:5 ou 9:16 | `post-animado` |
 | Motion no app | `templates/motion-app` | MP4 9:16 | `motion-app` |
 | Vídeo narrado com b-roll | `templates/video-narrado` | MP4 9:16 + áudio | `video-narrado` |
 
 ## Fluxo padrão
-pauta → brief JSON em `briefs/` → **mostrar o plano ao usuário** → render → `revisao-de-frames` → corrigir → entregar em `out/`.
+pauta → brief JSON em `briefs/` (com o bloco `legenda`) → **mostrar o plano ao usuário** (copy, peça e legenda) → render →
+`revisao-de-frames` → corrigir → `legenda.py checar` → entregar em `out/` a peça e `out/X-legenda.md`.
 
 ## Comandos
 ```
@@ -27,6 +28,8 @@ python engine/render.py still  templates/post-estatico --data briefs/X.json --ou
 python engine/render.py slides templates/carrossel-editorial --data briefs/X.json --outdir out/X --sheet
 python engine/render.py sheet  templates/<família>     --data briefs/X.json --out out/X-sheet.png [--every 0.5] [--from 9 --to 12]
 python engine/render.py video  templates/<família>     --data briefs/X.json --out out/X.mp4 [--draft] [--audio voz.wav] [--music trilha.mp3]
+python engine/tools/legenda.py checar briefs/X.json      # regras da legenda (docs/legendas.md)
+python engine/tools/legenda.py exportar briefs/X.json    # out/X-legenda.md pronto para copiar
 python engine/serve.py         # preview no navegador com play/scrub
 ```
 - **Início de sessão (nuvem ou local):** rode `./setup.sh`. Ele instala o que falta, clona o acervo, cria os atalhos
@@ -53,7 +56,11 @@ Registre sempre o link de origem de cada arquivo.
 - Nada de hex, fonte ou logo fora de `brand/`. Logo nunca redesenhado de memória.
 - Tudo é função pura de `t` (`seek(t)`): sem transição CSS, timers, `Math.random`, `Date`.
 - Número sem fonte → `"example": true`. Copy sem emoji, sem exclamação.
+- Toda peça sai com legenda (`docs/legendas.md`): tamanho inverso ao quanto a peça já explica, CTA igual ao da peça,
+  fonte de todo número, até 5 hashtags de nutricionista e do tema. Nada de #reels, #viral, #explore.
 - Não diga "pronto" sem ter aberto e checado o PNG / contact sheet.
+- Reels: motion próprio (cenários, objetos, metáforas, não só a interface) conta a história; b-roll só dá clima e
+  ocupa no máximo um terço das batidas. Ver `docs/reels-modelos.md` e `docs/motion-cenas.md`.
 - Músicas, fotos e b-roll só de fontes livres ou do próprio time. Nunca reaproveite marca, voz ou música de referência.
 
 ## Esforço sugerido (Opus)

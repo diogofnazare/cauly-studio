@@ -1,0 +1,77 @@
+{
+ "fundo": "grao",
+ "slides": [
+  {
+   "t": "capa",
+   "foto": "assets/acervo/foto/pexels/15124231-jpg.jpg",
+   "foco": "50% 50%",
+   "titulo": "Ninguém te ensinou a cuidar\ndo consultório."
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/2946974-jpg.jpg",
+   "foco": "50% 50%",
+   "a": "Você estudou **anos** para isso.",
+   "b": "Bioquímica, avaliação, dietoterapia, conduta. Saiu sabendo **cuidar de gente.**"
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/5239867-jpg.jpg",
+   "foco": "50% 50%",
+   "a": "Ninguém te ensinou **a cobrar.** Nem a ouvir \"tá caro\" sem achar que deve uma explicação."
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/2381848-jpg.jpg",
+   "foco": "50% 50%",
+   "a": "Nem a encher **a agenda.**",
+   "b": "Muito menos a virar fotógrafa, redatora e **social media** do próprio consultório."
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/37100690-jpg.jpg",
+   "foco": "50% 50%",
+   "a": "Nem a guardar o que **trinta pacientes** contaram.",
+   "b": "Cada uma com a sua história, o seu remédio e **a sua semana difícil.**"
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/39108306-jpg.jpg",
+   "foco": "50% 50%",
+   "a": "E não tem colega **na sala ao lado.**",
+   "b": "Para perguntar, para dividir, para dizer que **com ela também é assim.**"
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/31296628-jpg.jpg",
+   "foco": "50% 50%",
+   "a": "Não é falta **de preparo.**",
+   "b": "É um segundo trabalho que ninguém pôs no currículo. **E não precisava pesar tanto.**"
+  },
+  {
+   "t": "fim",
+   "foto": "assets/acervo/foto/pexels/8112200-jpg.jpg",
+   "foco": "50% 50%",
+   "titulo": "O que você aprendeu\nsozinha no consultório?",
+   "cta": "Conta nos comentários"
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "A faculdade forma nutricionista. O consultório pede também gestora, vendedora e social media.\n\nCobrar, encher a agenda, guardar a história de cada paciente e decidir tudo sozinha, sem colega na sala ao lado. É um segundo trabalho que ninguém colocou no currículo.\n\nConta nos comentários: o que você aprendeu sozinha no consultório?",
+  "hashtags": [
+   "#nutricionista",
+   "#consultorioproprio",
+   "#nutricionistaempreendedora",
+   "#gestaodeconsultorio",
+   "#vidadenutricionista"
+  ],
+  "alt": "Carrossel de fotos: jaleco pendurado, estante de livros, maquininha de cartão, agenda em branco, pilha de pastas, corredor com porta fechada e diploma na parede.",
+  "threads": "A faculdade te ensinou a cuidar da paciente. Ninguém te ensinou a cobrar, a encher a agenda ou a guardar o que trinta pacientes contaram.\n\nE no consultório não tem colega na sala ao lado para perguntar.\n\nO que você aprendeu sozinha no consultório?",
+  "threads_tag": "Nutricionistas"
+ }
+}

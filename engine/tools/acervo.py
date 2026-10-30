@@ -9,6 +9,11 @@ fonte, licença e etiquetas) e depois é apagado do computador do Diogo.
   python engine/tools/acervo.py adicionar ARQUIVO --tipo video --fonte pexels --url URL --autor NOME \
       --tags noite,teclado,dor --desc "mãos digitando à noite" [--licenca pexels] [--nome noite-teclado] [--max 12]
   python engine/tools/acervo.py salvar "mensagem"               # commit + push do acervo
+  python engine/tools/acervo.py checar briefs/X.json             # antes do render: nenhuma foto já publicada
+  python engine/tools/acervo.py publicar briefs/X.json           # depois de publicar: marca as fotos como usadas
+
+Regra (Diego, 25/10/2026): foto que já saiu num post publicado não volta em outro post. `checar` falha se o brief
+usar uma delas; `publicar` grava o post em `publicado_em` de cada foto do brief.
 
 Tipos e pastas: video/ (webm VP9 1080 de largura, até --max s), foto/ (jpg 1600 px), musica/ (mp3), sfx/,
 referencia/ (Pinterest e afins: SÓ inspiração, nunca entra numa peça). No brief, use o caminho `assets/acervo/<arquivo>`
@@ -86,6 +91,48 @@ def adicionar(a):
     save(c); link()
     print(f"✓ {rel} ({c[-1]['mb']} MB). Caminho no brief: assets/acervo/{rel}")
 
+def fotos_do_brief(brief):
+    """Caminhos de foto citados no brief, convertidos para o caminho do acervo (foto/pexels/ID.jpg)."""
+    txt = Path(brief).read_text(encoding="utf-8")
+    achadas = []
+    for m in re.findall(r'"(assets/[^"]+\.(?:jpe?g|png|webp))"', txt):
+        if m.startswith("assets/acervo/"):
+            achadas.append(m[len("assets/acervo/"):])
+        elif m.startswith("assets/fotos/pexels/"):
+            achadas.append("foto/pexels/" + Path(m).stem.removesuffix("-q") + ".jpg")
+        else:
+            achadas.append(m)  # mockup ou foto fora do acervo
+    return list(dict.fromkeys(achadas))
+
+def checar(a):
+    cat = {x["arquivo"]: x for x in load()}
+    repetidas = []
+    for f in fotos_do_brief(a.brief):
+        pub = cat.get(f, {}).get("publicado_em", [])
+        if pub:
+            repetidas.append((f, pub))
+    if not repetidas:
+        print(f"✓ nenhuma foto de {a.brief} saiu em post publicado"); return
+    for f, pub in repetidas:
+        print(f"✗ {f} já saiu em: {', '.join(pub)}")
+    sys.exit("Troque essas fotos por outras do acervo (buscar) ou baixe novas antes de renderizar.")
+
+def publicar(a):
+    c = load(); idx = {x["arquivo"]: x for x in c}
+    post = a.post or Path(a.brief).stem
+    fora = []
+    for f in fotos_do_brief(a.brief):
+        if f not in idx:
+            fora.append(f); continue
+        it = idx[f]
+        it["publicado_em"] = list(dict.fromkeys(it.get("publicado_em", []) + [post]))
+        it["usado_em"] = list(dict.fromkeys(it.get("usado_em", []) + [post]))
+    save(c)
+    print(f"✓ fotos de {post} marcadas como publicadas no catálogo")
+    for f in fora:
+        print(f"  (fora do acervo, não marcada: {f})")
+    print("Falta: python engine/tools/acervo.py salvar \"Publicado: " + post + "\"")
+
 def salvar(a):
     g = lambda *x: subprocess.run(["git", "-C", str(ACERVO), *x], check=True)
     g("add", "-A"); r = subprocess.run(["git", "-C", str(ACERVO), "diff", "--cached", "--quiet"])
@@ -99,6 +146,8 @@ d.add_argument("--fonte", required=True); d.add_argument("--url"); d.add_argumen
 d.add_argument("--tags"); d.add_argument("--desc"); d.add_argument("--nome"); d.add_argument("--max", type=float, default=12); d.add_argument("--inicio", type=float, default=0)
 d.set_defaults(f=adicionar)
 s = sp.add_parser("salvar"); s.add_argument("msg"); s.set_defaults(f=salvar)
+k = sp.add_parser("checar"); k.add_argument("brief"); k.set_defaults(f=checar)
+u = sp.add_parser("publicar"); u.add_argument("brief"); u.add_argument("--post"); u.set_defaults(f=publicar)
 a = ap.parse_args()
 if not ACERVO.exists(): sys.exit(f"Acervo não encontrado em {ACERVO}. Clone: git clone https://github.com/diogofnazare/cauly-acervo {ACERVO}")
 link()

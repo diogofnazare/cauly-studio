@@ -1,0 +1,514 @@
+{
+ "_nota": "Reels 'Ninguém me avisou' (29/10/2026): a faculdade ensinou bioquímica, avaliação e dietoterapia; o consultório pediu cobrar, o WhatsApp antes e depois da consulta e ser nutri, secretária e financeira. 'Tudo isso eu aprendi na raça.' CTA: 'Fala com a gente. Usa a Cauly.' Voz Carla (ElevenLabs, take B, atempo 1,1). Camila Souza (paciente) e Júlia Prado (crachá) são fictícias. Avatar Pexels 774909.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 40.6,
+ "vo": [
+  {
+   "at": 0,
+   "end": 2.82,
+   "text": "Anos de faculdade, e ninguém me avisou disso."
+  },
+  {
+   "at": 3.04,
+   "end": 8.16,
+   "text": "Lá, me ensinaram bioquímica, avaliação, dietoterapia, e eu estudei tudo."
+  },
+  {
+   "at": 8.4,
+   "end": 12.18,
+   "text": "Só que, quando eu abri o meu consultório, precisei de outra coisa."
+  },
+  {
+   "at": 12.43,
+   "end": 14.46,
+   "text": "Ninguém me avisou que eu ia ter que cobrar,"
+  },
+  {
+   "at": 14.69,
+   "end": 18.27,
+   "text": "e que o primeiro \"tá caro\" ia doer mais que qualquer prova."
+  },
+  {
+   "at": 18.52,
+   "end": 21.69,
+   "text": "Ninguém me avisou que metade da consulta acontece no WhatsApp,"
+  },
+  {
+   "at": 21.84,
+   "end": 24.26,
+   "text": "antes de ela chegar e depois que ela vai embora."
+  },
+  {
+   "at": 24.51,
+   "end": 29.77,
+   "text": "E ninguém me avisou que eu ia ser a nutri, a secretária e a financeira, tudo no mesmo dia."
+  },
+  {
+   "at": 30.03,
+   "end": 33.13,
+   "text": "Tudo isso eu aprendi na raça, entre uma paciente e outra."
+  },
+  {
+   "at": 33.38,
+   "end": 34.95,
+   "text": "E não precisava ser assim."
+  },
+  {
+   "at": 35.19,
+   "end": 37.96,
+   "text": "Se você quer gerir o seu consultório com mais agilidade,"
+  },
+  {
+   "at": 38.14,
+   "end": 39.95,
+   "text": "fala com a gente. Usa a Cauly."
+  }
+ ],
+ "keywords": [
+  "faculdade",
+  "avisou",
+  "consultório",
+  "cobrar",
+  "caro",
+  "whatsapp",
+  "nutri",
+  "secretária",
+  "financeira",
+  "raça",
+  "assim",
+  "agilidade",
+  "cauly"
+ ],
+ "contador": {
+  "pos": "left",
+  "on": [
+   12.43,
+   30.0
+  ],
+  "marks": [
+   12.5,
+   18.55,
+   24.55
+  ]
+ },
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "caderno",
+   "caps": false,
+   "shake": [
+    0.05,
+    7.72
+   ],
+   "itens": [
+    {
+     "t": "Bioquímica",
+     "at": 4.35
+    },
+    {
+     "t": "Avaliação nutricional",
+     "at": 5.25
+    },
+    {
+     "t": "Dietoterapia",
+     "at": 6.25
+    },
+    {
+     "t": "Fisiologia"
+    },
+    {
+     "t": "Patologia"
+    },
+    {
+     "t": "Saúde coletiva"
+    }
+   ],
+   "tudo": 7.72,
+   "tpag": 9.3,
+   "tq": 10.9,
+   "lines": [
+    {
+     "t": "Ninguém me\n**avisou disso.**",
+     "at": 0.05,
+     "y": 250,
+     "out": 3.0
+    },
+    {
+     "t": "Precisei de\n**outra coisa.**",
+     "at": 10.85,
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 12.43,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "shake": [
+    15.62
+   ],
+   "zoom": [
+    13.0,
+    13.9,
+    1.3,
+    1250
+   ],
+   "wa": {
+    "contato": {
+     "nome": "Camila Souza",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/pexels/avatar-camila-774909-jpg.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "txt": "Oi, Camila. Te mandei os valores da consulta.",
+      "me": true,
+      "h": "10:02",
+      "at": 12.6
+     },
+     {
+      "k": "doc",
+      "nome": "valores-consulta.pdf",
+      "info": "1 página • PDF • 62 kB",
+      "h": "10:02",
+      "me": true,
+      "at": 13.2
+     },
+     {
+      "txt": "Nossa, nutri, tá caro",
+      "h": "10:15",
+      "at": 15.55,
+      "hl": 15.95
+     },
+     {
+      "txt": "Vou pensar e te aviso",
+      "h": "10:15",
+      "at": 16.9
+     }
+    ]
+   }
+  },
+  {
+   "at": 18.52,
+   "kind": "cena",
+   "scene": "meio",
+   "in": "whip",
+   "caps": false,
+   "tmeio": 20.6,
+   "shake": [
+    20.62
+   ],
+   "antes": [
+    {
+     "t": "Tem horário essa semana?",
+     "at": 21.9
+    },
+    {
+     "t": "Qual é o endereço?",
+     "at": 22.22
+    },
+    {
+     "t": "Mandei o Pix",
+     "at": 22.54
+    }
+   ],
+   "depois": [
+    {
+     "t": "Chegou meu plano?",
+     "at": 23.12
+    },
+    {
+     "t": "Posso trocar o arroz?",
+     "at": 23.46
+    },
+    {
+     "t": "Esqueci de te contar uma coisa",
+     "at": 23.8
+    }
+   ]
+  },
+  {
+   "at": 24.51,
+   "kind": "cena",
+   "scene": "cracha",
+   "in": "whip",
+   "caps": false,
+   "nome": "Júlia Prado",
+   "topo": "Consultório",
+   "tleque": 28.8,
+   "shake": [
+    28.82
+   ],
+   "funcoes": [
+    {
+     "t": "Nutricionista",
+     "at": 24.51
+    },
+    {
+     "t": "Secretária",
+     "at": 27.05
+    },
+    {
+     "t": "Financeiro",
+     "at": 27.85
+    }
+   ]
+  },
+  {
+   "at": 30.03,
+   "kind": "cena",
+   "scene": "entre",
+   "in": "whip",
+   "caps": false,
+   "label": "Agenda de hoje",
+   "pacientes": [
+    "Beatriz",
+    "Carol",
+    "Marina",
+    "Paula"
+   ],
+   "tarefas": [
+    {
+     "t": "Cobrar",
+     "at": 31.5
+    },
+    {
+     "t": "Responder o WhatsApp",
+     "at": 31.85
+    },
+    {
+     "t": "Fechar o caixa",
+     "at": 32.2
+    }
+   ]
+  },
+  {
+   "at": 33.38,
+   "kind": "type",
+   "in": "zoom",
+   "caps": false,
+   "theme": "dark",
+   "lines": [
+    {
+     "t": "E não precisava\nser **assim.**",
+     "at": 33.42,
+     "y": 780
+    }
+   ]
+  },
+  {
+   "at": 35.19,
+   "kind": "end",
+   "theme": "light",
+   "in": "flash",
+   "caps": false,
+   "fade": 0,
+   "t": "Quer gerir o consultório\ncom mais **agilidade?**",
+   "ty": 620,
+   "t2": "Fala com a gente.\nUsa a **Cauly.**",
+   "at2": 38.14,
+   "tlogo": 38.95
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0.0,
+   "type": "thump"
+  },
+  {
+   "at": 0.05,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 0.3,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 0.54,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 0.78,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 1.02,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 4.35,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 5.25,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 6.25,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 7.72,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 9.3,
+   "type": "click",
+   "g": 0.6
+  },
+  {
+   "at": 10.9,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 12.6,
+   "type": "notif",
+   "g": 0.5
+  },
+  {
+   "at": 13.2,
+   "type": "notif",
+   "g": 0.4
+  },
+  {
+   "at": 15.55,
+   "type": "buzz",
+   "g": 0.6
+  },
+  {
+   "at": 15.62,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 16.9,
+   "type": "notif",
+   "g": 0.4
+  },
+  {
+   "at": 18.6,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 20.6,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 21.9,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 22.22,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 22.54,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 23.12,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 23.46,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 23.8,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 24.6,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 27.05,
+   "type": "click",
+   "g": 0.6
+  },
+  {
+   "at": 27.85,
+   "type": "click",
+   "g": 0.6
+  },
+  {
+   "at": 28.82,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 31.5,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 31.85,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 32.2,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 34.9,
+   "type": "riser",
+   "g": 0.6
+  },
+  {
+   "at": 38.14,
+   "type": "pop",
+   "g": 0.5
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "A faculdade forma a nutricionista. O consultório pede também quem cobra, quem responde o WhatsApp e quem fecha o caixa.\n\nQuase tudo isso a gente aprende na raça, entre uma paciente e outra. E não precisava ser assim.\n\nFala com a gente: o link está na bio.",
+  "hashtags": [
+   "#nutricionista",
+   "#gestaodeconsultorio",
+   "#consultorioproprio",
+   "#rotinadenutricionista",
+   "#nutri"
+  ],
+  "alt": "Reels narrado por uma nutricionista: um caderno da faculdade com bioquímica, avaliação e dietoterapia marcadas, e a página do consultório em branco com um ponto de interrogação. Depois, três coisas que ninguém avisou: o primeiro 'tá caro' no WhatsApp, a consulta espremida entre mensagens antes e depois dela, e um crachá que troca de nutricionista para secretária e financeiro. Fecha com a agenda cheia de tarefas entre as pacientes e o convite: fala com a gente, usa a Cauly.",
+  "tiktok": "Ninguém me avisou disso na faculdade de nutrição. Fala com a gente: link na bio.",
+  "tiktok_hashtags": [
+   "#nutricionista",
+   "#nutri",
+   "#consultorioproprio",
+   "#gestaodeconsultorio"
+  ]
+ }
+}

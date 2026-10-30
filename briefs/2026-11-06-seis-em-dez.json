@@ -1,0 +1,87 @@
+{
+ "fundo": "grao",
+ "slides": [
+  {
+   "t": "manchete",
+   "foto": "assets/acervo/foto/pexels/5824550-jpg.jpg",
+   "foco": "50% 50%",
+   "titulo": "Seis em cada dez",
+   "tarja": "não voltaram.",
+   "sub": "Depois da primeira consulta →"
+  },
+  {
+   "t": "recorte",
+   "titulo": "Um estudo contou\nquem não voltou.",
+   "veiculo": "Nutrición Hospitalaria · 2016",
+   "manchete": "==Abandonment to therapeutic diet== on patients at risk cardiovascular in a health care clinic",
+   "autores": "Galdino TP, Lima VCO, Souza IM, Fayh APT",
+   "fonte": "Fonte: Galdino TP, Lima VCO, Souza IM, Fayh APT. Nutrición Hospitalaria, 2016;33(6):1400-1404."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/acervo/foto/pexels/7845315-jpg.jpg",
+   "tag": "O que aconteceu",
+   "titulo": "Não foi\no atendimento.",
+   "apoio": "Quase todos disseram que **gostaram da consulta.**"
+  },
+  {
+   "t": "numero",
+   "escuro": true,
+   "valor": "61%",
+   "frase": "não voltaram depois da primeira consulta.",
+   "fonte": "Fonte: Galdino TP, Lima VCO, Souza IM, Fayh APT. Nutrición Hospitalaria, 2016;33(6):1400-1404. 142 pacientes com risco cardiovascular."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/acervo/foto/pexels/5971291-jpg.jpg",
+   "tag": "O motivo",
+   "titulo": "O plano não coube\nna semana.",
+   "apoio": "O mais citado foi a **dificuldade de organizar a dieta** no dia a dia."
+  },
+  {
+   "t": "fluxo",
+   "escuro": false,
+   "titulo": "Onde você entra.",
+   "etapas": [
+    [
+     "Antes",
+     "Pergunte como é a semana real."
+    ],
+    [
+     "Durante",
+     "**Combine o retorno ali.**",
+     true
+    ],
+    [
+     "Depois",
+     "Volte no que ela contou."
+    ]
+   ]
+  },
+  {
+   "t": "fim",
+   "foto": "assets/acervo/foto/pexels/19921278-jpg.jpg",
+   "foco": "50% 50%",
+   "titulo": "Salve para a próxima\nprimeira consulta.",
+   "apoio": "E mande para quem atende com você."
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Seis em cada dez pacientes não voltaram depois da primeira consulta.\n\nO estudo acompanhou 142 pacientes com risco cardiovascular numa clínica de saúde no Brasil. 61% não voltaram ao serviço depois da primeira consulta, e quase todos disseram que estavam satisfeitos com o atendimento. O motivo mais citado foi a dificuldade de organizar a dieta na rotina. O plano precisa nascer da semana real dela, e o retorno precisa sair marcado da primeira consulta.\n\nFonte: Galdino TP et al. Nutrición Hospitalaria, 2016;33(6):1400-1404.\n\nSalve para a próxima primeira consulta.",
+  "hashtags": [
+   "#nutricionista",
+   "#adesaoaotratamento",
+   "#acompanhamentonutricional",
+   "#nutricaoclinica",
+   "#atendimentonutricional"
+  ],
+  "alt": "Carrossel: cadeira vazia no consultório, recorte do artigo científico, 61% de pacientes que não voltaram depois da primeira consulta e etapas antes, durante e depois.",
+  "threads": "Num estudo com 142 pacientes com risco cardiovascular, 61% não voltaram depois da primeira consulta (Nutrición Hospitalaria, 2016). Quase todos tinham gostado do atendimento.\n\nO motivo mais citado: não conseguir organizar a dieta na semana.\n\nO que você pergunta na primeira consulta para o plano caber na rotina dela?",
+  "threads_tag": "Nutrição"
+ }
+}

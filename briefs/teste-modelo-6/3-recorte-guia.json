@@ -1,0 +1,39 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "manchete",
+      "foto": "assets/acervo/foto/pexels/pratos-mesa-quadro.jpg",
+      "foco": "50% 50%",
+      "titulo": "A regra de ouro",
+      "tarja": "do Guia.",
+      "sub": "Ainda vale para a sua paciente →"
+    },
+    {
+      "t": "recorte",
+      "titulo": "Uma frase resume\no Guia inteiro.",
+      "veiculo": "Ministério da Saúde · 2014",
+      "manchete": "==Prefira sempre alimentos in natura ou minimamente processados== e preparações culinárias a alimentos ultraprocessados.",
+      "autores": "Guia alimentar para a população brasileira, 2ª ed.",
+      "fonte": "Fonte: Ministério da Saúde. Guia alimentar para a população brasileira, 2ª ed., 2014."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/acervo/foto/pexels/30215680.jpg",
+      "tag": "Na consulta",
+      "titulo": "Pergunte o que\nela cozinha.",
+      "apoio": "O plano começa pelo que **já está na cozinha** dela."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/pexels/23842197.jpg",
+      "foco": "50% 40%",
+      "titulo": "Salve para mandar\npara a paciente.",
+      "apoio": "Ou para quem atende com você."
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}
