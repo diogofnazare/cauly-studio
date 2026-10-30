@@ -5,7 +5,7 @@
   1920
  ],
  "fps": 30,
- "duration": 37.6,
+ "duration": 36.9,
  "vo": [
   {
    "at": 0.04,
@@ -58,18 +58,18 @@
    "text": "A terceira, antes do retorno, lembra algo que ela me contou."
   },
   {
-   "at": 28.07,
-   "end": 30.37,
+   "at": 27.37,
+   "end": 29.67,
    "text": "Porque paciente não volta pelo plano."
   },
   {
-   "at": 30.85,
-   "end": 33.04,
+   "at": 30.15,
+   "end": 32.34,
    "text": "Volta quando sente que você lembrou dela."
   },
   {
-   "at": 33.61,
-   "end": 35.5,
+   "at": 32.91,
+   "end": 34.8,
    "text": "Salva pra sua próxima paciente."
   }
  ],
@@ -88,7 +88,7 @@
  "etapas": {
   "on": [
    9.47,
-   27.9
+   27.2
   ],
   "marks": [
    12.38,
@@ -174,12 +174,12 @@
    "g": 0.7
   },
   {
-   "at": 28.0,
+   "at": 27.3,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 34.75,
+   "at": 34.05,
    "type": "pop",
    "g": 0.8
   }
@@ -331,60 +331,60 @@
    ]
   },
   {
-   "at": 27.95,
+   "at": 27.25,
    "kind": "type",
    "theme": "dark",
    "in": "cut",
    "lines": [
     {
      "t": "Paciente não volta",
-     "at": 28.07,
+     "at": 27.37,
      "size": "big",
      "y": 780
     },
     {
      "t": "pelo **plano.**",
-     "at": 29.2,
+     "at": 28.5,
      "size": "big",
      "y": 900
     }
    ]
   },
   {
-   "at": 30.7,
+   "at": 30.0,
    "kind": "type",
    "theme": "dark",
    "in": "cut",
    "lines": [
     {
      "t": "Volta quando sente",
-     "at": 30.85,
+     "at": 30.15,
      "size": "big",
      "y": 780
     },
     {
      "t": "que você **lembrou dela.**",
-     "at": 31.9,
+     "at": 31.2,
      "size": "big",
      "y": 900
     }
    ]
   },
   {
-   "at": 33.45,
+   "at": 32.75,
    "kind": "cena",
    "scene": "salva",
    "in": "whip",
    "caps": false,
-   "ttoque": 34.75,
+   "ttoque": 34.05,
    "titulo": "Salva pra sua<br>próxima paciente."
   },
   {
-   "at": 35.75,
+   "at": 35.05,
    "kind": "end",
    "in": "zoom",
    "t": "",
-   "tlogo": 35.9,
+   "tlogo": 35.2,
    "fade": 0.6
   }
  ],
