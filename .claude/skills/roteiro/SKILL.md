@@ -10,6 +10,8 @@ Leia antes, nesta ordem: **`docs/guia-de-copy.md`** (persona, mensagens, voz, f�
 de cada tarefa), `brand/brand.md` (voz), `brand/DORES.md` (cenas), `docs/reels-modelos.md` (R1–R5),
 `docs/legendas.md` (legenda e hashtags) e, para carrossel, `docs/carrossel-modelos.md`.
 Passe o checklist da seção 9 do guia antes de mostrar ao Diego.
+Para Reels, leia também `docs/reels-retencao.md`: defina primeiro o **objetivo** (salvar, compartilhar, curtir ou comentar)
+e monte o roteiro nos **cinco tempos** (promessa, momento, escada, virada com silêncio, fecho que paga o gancho).
 
 ## Passo obrigatório: fluidez antes da tabela (Diego, 29/10)
 O roteiro nasce como **um texto corrido**, falado de ponta a ponta, e só depois é cortado em batidas. Frases soltas
@@ -30,7 +32,7 @@ Com mais de um personagem, a tabela ganha a coluna "Quem" e a passagem entre ele
 
 ## Entrega (sempre neste formato)
 0. **Texto corrido** do roteiro inteiro, com a palavra-fio destacada, antes de qualquer tabela.
-1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e por quê, em uma linha.
+1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e **objetivo** (salvar, compartilhar, curtir ou comentar), em uma linha.
 2. **3 ganchos** de tipos diferentes, cada um com: frase falada (≤ 12 palavras), texto na tela (≤ 8 palavras),
    o que aparece no primeiro frame (com movimento).
 3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem. Na imagem,
@@ -81,6 +83,7 @@ Com mais de um personagem, a tabela ganha a coluna "Quem" e a passagem entre ele
 - Li o texto corrido em voz alta, de uma vez: soa como uma pessoa contando uma história, ou como frases de post
   coladas? Toda transição tem conectivo ou palavra-ponte e nota 4 ou mais?
 - A palavra-fio aparece no gancho, na virada e no CTA (o fim fecha o círculo do começo)?
-- O gancho para o dedo sem precisar de som?
+- O gancho para o dedo sem precisar de som? Que pergunta ele deixa, e o fim responde essa pergunta?
+- O fecho pede um gesto só, o do objetivo, e mostra o gesto na tela?
 - Dá para trocar a Cauly por outra marca e o roteiro continuar igual? Se sim, está genérico: reescreva.
 - Cada batida tem uma imagem que muda? Alguma tela parada passa de 4 s?

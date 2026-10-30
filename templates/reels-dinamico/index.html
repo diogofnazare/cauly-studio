@@ -466,6 +466,18 @@
 .envia .bt { margin-top: 36px; height: 96px; border-radius: 48px; display: grid; place-items: center; font: 800 36px var(--sans); color: var(--paper); background: var(--ink); will-change: transform; }
 .envia .dedo { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid var(--paper); box-shadow: 0 10px 30px rgba(0,0,0,.35); will-change: transform, opacity, left, top; }
 .envia .tt { position: absolute; left: 80px; right: 80px; top: 330px; text-align: center; font: 400 76px/1.12 var(--serif); color: var(--paper); will-change: opacity, transform; }
+.soz { position: absolute; left: 70px; right: 70px; top: 560px; height: 560px; will-change: opacity, transform; }
+.soz .cs { position: absolute; top: 0; width: 210px; height: 120px; border-radius: 22px; display: grid; place-items: center; font: 800 32px var(--sans); }
+.soz .c1 { left: 0; background: var(--green-soft); color: var(--ink); } .soz .c2 { right: 0; background: transparent; color: rgba(255,255,255,.55); border: 3px dashed rgba(255,255,255,.35); }
+.soz .dd { position: absolute; left: 0; right: 0; top: 230px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; padding: 0 30px; }
+.soz .dd i { width: 92px; height: 92px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14); will-change: opacity, transform; }
+.soz .pdf { position: absolute; left: 50%; top: 150px; width: 150px; height: 190px; margin-left: -75px; border-radius: 14px; background: var(--paper); box-shadow: 0 20px 50px rgba(0,0,0,.5); padding: 18px 16px; will-change: transform, opacity; }
+.soz .pdf b { display: block; font: 800 22px var(--sans); color: var(--ink); margin-bottom: 12px; } .soz .pdf s { display: block; height: 10px; border-radius: 5px; background: var(--border); margin: 0 0 10px; }
+.salva { position: absolute; inset: 0; }
+.salva .tt { position: absolute; left: 80px; right: 80px; top: 420px; text-align: center; font: 400 84px/1.1 var(--serif); color: var(--paper); will-change: opacity, transform; }
+.salva svg { position: absolute; left: 50%; top: 900px; margin-left: -120px; width: 240px; height: 300px; overflow: visible; will-change: transform; }
+.salva .dedo { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid var(--paper); box-shadow: 0 10px 30px rgba(0,0,0,.35); will-change: transform, opacity, left, top; }
+.salva .ok { position: absolute; left: 0; right: 0; top: 1290px; text-align: center; font: 700 38px var(--sans); color: var(--green-soft); will-change: opacity; }
 </style>
 </head>
 <body>
@@ -977,6 +989,31 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         set(bt, { background: env ? "var(--moss)" : "var(--ink)", transform: `scale(${1 - .05 * press(tb)})` });
       };
     },
+    // entre uma consulta e outra: os dias passam um a um e o plano fica sozinho no meio
+    sozinha(s, e) {
+      const n = s.dias ?? 21, Z = el("div", "soz", `<div class="cs c1">consulta</div><div class="cs c2">retorno</div><div class="dd">${"<i></i>".repeat(n)}</div><div class="pdf"><b>plano.pdf</b><s></s><s style="width:70%"></s><s></s><s style="width:55%"></s></div>`); e.appendChild(Z);
+      const ds = $$(".dd i", Z), pdf = $(".pdf", Z), c2 = $(".c2", Z);
+      return (t) => {
+        const pe = spring(t, s.at, "settle"); set(Z, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 80}px)` });
+        const t0 = s.tdias ?? s.at + .4, t1 = s.tfim ?? s.end - .4;
+        ds.forEach((d, k) => { const a = t0 + (t1 - t0) * k / n, on = prog(t, a, a + .12); set(d, { background: `rgba(255,255,255,${.07 + on * .2})`, transform: `scale(${1 + .12 * on * (1 - prog(t, a + .12, a + .3))})` }); });
+        const pp = spring(t, s.at + .2, "pop"); set(pdf, { opacity: clamp(pp * 2), transform: `translateY(${Math.sin(t * 1.6) * 6 + (1 - pp) * 40}px) rotate(${-3 + Math.sin(t * 1.1) * 1.5}deg)` });
+        set(c2, { opacity: .5 + .5 * Math.abs(Math.sin(t * 2.4)) * prog(t, t1 - .3, t1) });
+      };
+    },
+    // fecho do tipo salvar: o ícone de salvar do Instagram é tocado e se preenche
+    salva(s, e) {
+      const S2 = el("div", "salva", `<div class="tt">${s.titulo || "Salva pra sua<br>próxima paciente."}</div><svg viewBox="0 0 24 30"><path class="bk" d="M3 2h18v26l-9-7-9 7z" fill="none" stroke="var(--paper)" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="dedo"></div><div class="ok">${s.ok || "Salvo"}</div>`); e.appendChild(S2);
+      const tt = $(".tt", S2), sv = $("svg", S2), bk = $(".bk", S2), dd = $(".dedo", S2), ok = $(".ok", S2);
+      return (t) => {
+        const pt = spring(t, s.at + .1, "settle"); set(tt, { opacity: clamp(pt * 2), transform: `translateY(${(1 - clamp(pt)) * 40}px)` });
+        const pi = spring(t, s.at + .3, "pop"); const ta = s.ttoque ?? s.at + 1.2, hit = prog(t, ta, ta + .08) * (1 - prog(t, ta + .12, ta + .35));
+        set(sv, { opacity: clamp(pi * 2), transform: `scale(${lerp(.6, 1, clamp(pi, 0, 1.1)) * (1 - .12 * hit + .18 * prog(t, ta + .1, ta + .25) * (1 - prog(t, ta + .25, ta + .55)))})` });
+        const on = t >= ta; bk.setAttribute("fill", on ? "var(--green-soft)" : "none"); bk.setAttribute("stroke", on ? "var(--green-soft)" : "var(--paper)");
+        const m = prog(t, ta - .6, ta - .05, ease.inOut); set(dd, { left: lerp(860, 492, m) + "px", top: lerp(1700, 1010, m) + "px", opacity: prog(t, ta - .7, ta - .5) * (1 - prog(t, ta + .4, ta + .7)), transform: `scale(${1 - .2 * hit})` });
+        set(ok, { opacity: prog(t, ta + .15, ta + .4) });
+      };
+    },
     // ===== "só quem é nutri entende" (27/10/2026) =====
     // WhatsApp fiel (templates/_shared/whatsapp.js): s.wa = opções do WA.phone; s.cont = continua do segmento anterior sem entrada;
     // s.zoom = [t0, t1, escala, foco y em px do quadro] aproxima a câmera de um ponto da tela
@@ -1000,7 +1037,8 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         if (mk) { const g = prog(t, s.tmark ?? 1.2, (s.tmark ?? 1.2) + .35, ease.out); set(mk, { backgroundSize: `${g * 100}% 100%` }); }
         const pe = spring(t, s.at - (s.pre || 0), "settle"), go = s.tgo == null ? 0 : prog(t, s.tgo, s.end + .1, ease.inOut);
         set(T, { opacity: 1 - prog(t, s.tgo ?? 1e9, (s.tgo ?? 1e9) + .2), transform: `translateY(${-go * 160}px)` });
-        set(ph.el, { transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px)` });
+        const z = s.zoom ? prog(t, s.zoom[0], s.zoom[1], ease.inOut) : 0; // s.zoom = [t0, t1, escala, foco y no quadro], como no zap2
+        set(ph.el, { transformOrigin: `50% ${(s.zoom ? s.zoom[3] : 960) - y0}px`, transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px) scale(${s.zoom ? lerp(1, s.zoom[2], z) : 1})` });
       };
     },
     // foto real em tela cheia (festa, almoço de família) com o balão de fala de quem pergunta; a câmera aproxima devagar
