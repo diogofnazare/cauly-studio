@@ -5,46 +5,46 @@
   1920
  ],
  "fps": 30,
- "duration": 34.86,
+ "duration": 34.24,
  "vo": [
   {
-   "at": 0.14,
-   "end": 3.4,
+   "at": 0.09,
+   "end": 3.44,
    "text": "Peso, altura, idade, fator de atividade."
   },
   {
-   "at": 3.84,
-   "end": 6.12,
+   "at": 3.72,
+   "end": 6.2,
    "text": "E lá vou eu fazer a mesma conta de novo."
   },
   {
-   "at": 6.55,
+   "at": 6.47,
    "end": 13.31,
    "text": "Toda consulta é igual: abro a planilha, confiro a fórmula, digito os números e torço pra não ter apagado nenhuma célula."
   },
   {
-   "at": 13.74,
-   "end": 16.89,
+   "at": 13.58,
+   "end": 16.84,
    "text": "Porque se a conta sai errada, o plano inteiro sai errado junto."
   },
   {
-   "at": 17.6,
-   "end": 20.07,
+   "at": 17.39,
+   "end": 19.89,
    "text": "E a paciente nem sabe que essa conta existe."
   },
   {
-   "at": 20.78,
-   "end": 24.05,
+   "at": 20.44,
+   "end": 23.73,
    "text": "Na Cauly, o cálculo energético fica dentro da prescrição:"
   },
   {
-   "at": 24.49,
-   "end": 29.83,
+   "at": 24.0,
+   "end": 29.36,
    "text": "você escolhe o protocolo e o fator de atividade, e o gasto aparece na hora, registrado com a fórmula."
   },
   {
-   "at": 30.26,
-   "end": 31.66,
+   "at": 29.64,
+   "end": 31.25,
    "text": "Comenta CAULY pra conhecer."
   }
  ],
@@ -56,17 +56,17 @@
    "g": 0.9
   },
   {
-   "at": 0.14,
+   "at": 0.09,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 0.63,
+   "at": 0.59,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 1.28,
+   "at": 1.26,
    "type": "tick",
    "g": 0.4
   },
@@ -76,102 +76,102 @@
    "g": 0.4
   },
   {
-   "at": 6.4,
+   "at": 6.32,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 7.7,
+   "at": 7.63,
    "type": "whoosh",
    "g": 0.35
   },
   {
-   "at": 8.66,
+   "at": 8.6,
    "type": "whoosh",
    "g": 0.35
   },
   {
-   "at": 9.73,
+   "at": 9.68,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 9.88,
+   "at": 9.83,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 10.13,
+   "at": 10.08,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 10.27,
+   "at": 10.23,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 10.38,
+   "at": 10.33,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 11.0,
+   "at": 10.97,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 12.01,
+   "at": 12.0,
    "type": "buzz",
    "g": 0.8
   },
   {
-   "at": 12.01,
+   "at": 12.0,
    "type": "thump",
    "g": 0.6
   },
   {
-   "at": 17.4,
+   "at": 17.19,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 20.63,
+   "at": 20.29,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 30.11,
+   "at": 29.49,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 30.71,
+   "at": 30.09,
    "type": "click",
    "g": 0.55
   },
   {
-   "at": 31.26,
+   "at": 30.64,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 31.43,
+   "at": 30.81,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 31.6,
+   "at": 30.98,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 32.16,
+   "at": 31.54,
    "type": "pop",
    "g": 0.8
   },
   {
-   "at": 33.41,
+   "at": 32.79,
    "type": "plim",
    "g": 0.6
   }
@@ -194,17 +194,17 @@
    ],
    "celulas": [
     {
-     "at": 0.14,
+     "at": 0.09,
      "c": "B1",
      "v": "62"
     },
     {
-     "at": 0.63,
+     "at": 0.59,
      "c": "B2",
      "v": "165"
     },
     {
-     "at": 1.28,
+     "at": 1.26,
      "c": "B3",
      "v": "24"
     },
@@ -217,20 +217,20 @@
    "lines": [
     {
      "t": "A mesma **conta**",
-     "at": 3.84,
+     "at": 3.72,
      "size": "big",
      "y": 250
     },
     {
      "t": "de novo.",
-     "at": 5.66,
+     "at": 5.7,
      "size": "med",
      "y": 350
     }
    ]
   },
   {
-   "at": 6.45,
+   "at": 6.37,
    "kind": "cena",
    "scene": "repete",
    "caps": false,
@@ -243,23 +243,23 @@
    ],
    "frase": "TMB = (10 × peso) + (6,25 × altura) − (5 × idade) − 161",
    "vezes": [
-    6.6,
-    7.85,
-    8.81
+    6.52,
+    7.78,
+    8.75
    ],
    "rotuloContador": "{n}ª consulta",
    "cps": 60,
    "lines": [
     {
      "t": "Toda consulta **é igual.**",
-     "at": 6.6,
+     "at": 6.52,
      "size": "big",
      "y": 250
     }
    ]
   },
   {
-   "at": 9.78,
+   "at": 9.73,
    "kind": "cena",
    "scene": "planilha",
    "caps": false,
@@ -274,84 +274,84 @@
     "GET"
    ],
    "formula": {
-    "at": 9.88,
+    "at": 9.83,
     "t": "=(10*B1)+(6,25*B2)-(5*B3)-161",
     "cps": 34
    },
    "celulas": [
     {
-     "at": 9.88,
+     "at": 9.83,
      "c": "B1",
      "v": "62"
     },
     {
-     "at": 10.13,
+     "at": 10.08,
      "c": "B2",
      "v": "165"
     },
     {
-     "at": 10.38,
+     "at": 10.33,
      "c": "B3",
      "v": "24"
     },
     {
-     "at": 10.27,
+     "at": 10.23,
      "c": "B4",
      "v": "1,2"
     },
     {
-     "at": 11.0,
+     "at": 10.97,
      "c": "B6",
      "v": "1.687"
     }
    ],
    "quebra": {
-    "at": 12.01,
+    "at": 12.0,
     "c": "B5"
    },
    "lines": [
     {
      "t": "Conta **errada,**",
-     "at": 13.74,
+     "at": 13.58,
      "size": "big",
      "y": 250
     },
     {
      "t": "plano errado junto.",
-     "at": 15.24,
+     "at": 15.14,
      "size": "med",
      "y": 350
     }
    ]
   },
   {
-   "at": 17.45,
+   "at": 17.24,
    "kind": "type",
    "theme": "dark",
    "in": "cut",
    "lines": [
     {
      "t": "E a paciente",
-     "at": 17.6,
+     "at": 17.39,
      "size": "med",
      "y": 720
     },
     {
      "t": "nem sabe que essa",
-     "at": 18.33,
+     "at": 18.13,
      "size": "med",
      "y": 810
     },
     {
      "t": "**conta existe.**",
-     "at": 19.34,
+     "at": 19.15,
      "size": "big",
      "y": 900
     }
    ]
   },
   {
-   "at": 20.68,
+   "at": 20.34,
    "kind": "cena",
    "scene": "tela",
    "theme": "light",
@@ -361,7 +361,7 @@
    "from": 98.4,
    "quadros": [
     {
-     "at": 20.68,
+     "at": 20.34,
      "x": 95,
      "y": 90,
      "w": 1440
@@ -370,27 +370,27 @@
    "lines": [
     {
      "t": "Dentro da",
-     "at": 20.83,
+     "at": 20.49,
      "size": "med",
      "y": 250,
-     "out": 24.389999999999997
+     "out": 23.9
     },
     {
      "t": "**prescrição.**",
-     "at": 23.42,
+     "at": 23.09,
      "size": "big",
      "y": 330,
-     "out": 24.389999999999997
+     "out": 23.9
     },
     {
      "t": "O gasto aparece",
-     "at": 24.59,
+     "at": 24.1,
      "size": "med",
      "y": 250
     },
     {
      "t": "**na hora.**",
-     "at": 28.03,
+     "at": 27.56,
      "size": "big",
      "y": 330
     }
@@ -400,26 +400,26 @@
    "speed": 0.45
   },
   {
-   "at": 30.16,
+   "at": 29.54,
    "kind": "cena",
    "scene": "comenta",
    "in": "whip",
    "caps": false,
    "titulo": "Comenta CAULY<br>pra conhecer.",
    "palavra": "CAULY",
-   "ttoque": 30.71,
+   "ttoque": 30.09,
    "tdig": [
-    31.26,
-    31.76
+    30.64,
+    31.14
    ],
-   "tpub": 32.16
+   "tpub": 31.54
   },
   {
-   "at": 33.26,
+   "at": 32.64,
    "kind": "end",
    "in": "zoom",
    "t": "",
-   "tlogo": 33.41,
+   "tlogo": 32.79,
    "fade": 0.6
   }
  ],

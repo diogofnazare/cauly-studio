@@ -5,51 +5,51 @@
   1920
  ],
  "fps": 30,
- "duration": 34.02,
+ "duration": 33.37,
  "vo": [
   {
-   "at": 0.14,
-   "end": 2.16,
+   "at": 0.09,
+   "end": 2.35,
    "text": "Nutri, eu melhorei desde o começo?"
   },
   {
-   "at": 2.6,
-   "end": 5.96,
+   "at": 2.62,
+   "end": 6.01,
    "text": "Você sabe que sim, mas na hora não tem o número na mão."
   },
   {
-   "at": 6.39,
-   "end": 10.27,
+   "at": 6.28,
+   "end": 10.2,
    "text": "O peso da primeira consulta tá no caderno, o da segunda numa planilha,"
   },
   {
-   "at": 10.71,
-   "end": 13.46,
+   "at": 10.47,
+   "end": 13.32,
    "text": "e o de agora você só lembra mais ou menos."
   },
   {
-   "at": 13.89,
-   "end": 15.45,
+   "at": 13.59,
+   "end": 15.35,
    "text": "Aí você responde que tá indo bem,"
   },
   {
-   "at": 15.88,
-   "end": 18.0,
+   "at": 15.62,
+   "end": 17.8,
    "text": "e ela sai sem ver o quanto andou."
   },
   {
-   "at": 18.71,
-   "end": 21.27,
+   "at": 18.34,
+   "end": 20.92,
    "text": "E era isso que ela precisava ver pra continuar."
   },
   {
-   "at": 21.98,
-   "end": 28.98,
+   "at": 21.46,
+   "end": 28.5,
    "text": "Na Cauly, as consultas anteriores e a análise evolutiva ficam na ficha dela, pra você mostrar ali, durante a consulta."
   },
   {
-   "at": 29.42,
-   "end": 31.13,
+   "at": 28.77,
+   "end": 30.64,
    "text": "Comenta CAULY que a gente te mostra."
   }
  ],
@@ -66,82 +66,82 @@
    "g": 0.55
   },
   {
-   "at": 2.4,
+   "at": 2.42,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 6.24,
+   "at": 6.13,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 6.69,
+   "at": 6.58,
    "type": "pop",
    "g": 0.55
   },
   {
-   "at": 9.05,
+   "at": 8.97,
    "type": "pop",
    "g": 0.55
   },
   {
-   "at": 12.54,
+   "at": 12.37,
    "type": "pop",
    "g": 0.55
   },
   {
-   "at": 13.99,
+   "at": 13.69,
    "type": "whoosh",
    "g": 0.4
   },
   {
-   "at": 14.99,
+   "at": 14.69,
    "type": "thump",
    "g": 0.6
   },
   {
-   "at": 18.51,
+   "at": 18.14,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 21.83,
+   "at": 21.31,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 29.27,
+   "at": 28.62,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 29.87,
+   "at": 29.22,
    "type": "click",
    "g": 0.55
   },
   {
-   "at": 30.42,
+   "at": 29.77,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 30.59,
+   "at": 29.94,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 30.76,
+   "at": 30.11,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 31.32,
+   "at": 30.67,
    "type": "pop",
    "g": 0.8
   },
   {
-   "at": 32.57,
+   "at": 31.92,
    "type": "plim",
    "g": 0.6
   }
@@ -177,33 +177,33 @@
    ]
   },
   {
-   "at": 2.45,
+   "at": 2.47,
    "kind": "type",
    "theme": "dark",
    "in": "cut",
    "lines": [
     {
      "t": "Você sabe que **sim.**",
-     "at": 2.6,
+     "at": 2.62,
      "size": "big",
      "y": 720
     },
     {
      "t": "Mas o número",
-     "at": 3.76,
+     "at": 3.79,
      "size": "med",
      "y": 860
     },
     {
      "t": "não tá **na mão.**",
-     "at": 4.49,
+     "at": 4.53,
      "size": "big",
      "y": 950
     }
    ]
   },
   {
-   "at": 6.29,
+   "at": 6.18,
    "kind": "cena",
    "scene": "dados",
    "caps": false,
@@ -214,7 +214,7 @@
      "onde": "caderno",
      "rotulo": "1ª consulta",
      "v": "72 kg",
-     "at": 6.6899999999999995,
+     "at": 6.58,
      "x": 110,
      "y": 470
     },
@@ -222,7 +222,7 @@
      "onde": "planilha",
      "rotulo": "2ª consulta",
      "v": "70,4 kg",
-     "at": 9.05,
+     "at": 8.97,
      "x": 600,
      "y": 520
     },
@@ -230,56 +230,56 @@
      "onde": "cabeca",
      "rotulo": "agora",
      "v": "uns 68?",
-     "at": 12.54,
+     "at": 12.37,
      "x": 360,
      "y": 710
     }
    ],
-   "tgraf": 13.99,
+   "tgraf": 13.69,
    "lines": [
     {
      "t": "Tá indo **bem.**",
-     "at": 13.99,
+     "at": 13.69,
      "size": "big",
      "y": 250,
-     "out": 15.780000000000001
+     "out": 15.52
     },
     {
      "t": "E ela sai sem **ver.**",
-     "at": 15.88,
+     "at": 15.62,
      "size": "big",
      "y": 250
     }
    ]
   },
   {
-   "at": 18.56,
+   "at": 18.19,
    "kind": "type",
    "theme": "dark",
    "in": "cut",
    "lines": [
     {
      "t": "E era isso que ela",
-     "at": 18.71,
+     "at": 18.34,
      "size": "med",
      "y": 720
     },
     {
      "t": "precisava **ver**",
-     "at": 19.75,
+     "at": 19.39,
      "size": "big",
      "y": 810
     },
     {
      "t": "pra continuar.",
-     "at": 20.51,
+     "at": 20.15,
      "size": "med",
      "y": 950
     }
    ]
   },
   {
-   "at": 21.88,
+   "at": 21.36,
    "kind": "cena",
    "scene": "tela",
    "theme": "light",
@@ -289,13 +289,13 @@
    "from": 90.0,
    "quadros": [
     {
-     "at": 21.88,
+     "at": 21.36,
      "x": 660,
      "y": 230,
      "w": 1000
     },
     {
-     "at": 24.12,
+     "at": 23.61,
      "x": 660,
      "y": 470,
      "w": 800,
@@ -305,14 +305,14 @@
    "lines": [
     {
      "t": "Consultas **anteriores**",
-     "at": 22.03,
+     "at": 21.51,
      "size": "big",
      "y": 250,
-     "out": 24.02
+     "out": 23.509999999999998
     },
     {
      "t": "e a **evolução** dela.",
-     "at": 24.12,
+     "at": 23.61,
      "size": "big",
      "y": 250
     }
@@ -322,26 +322,26 @@
    "speed": 0.35
   },
   {
-   "at": 29.32,
+   "at": 28.67,
    "kind": "cena",
    "scene": "comenta",
    "in": "whip",
    "caps": false,
    "titulo": "Comenta CAULY<br>que a gente te mostra.",
    "palavra": "CAULY",
-   "ttoque": 29.87,
+   "ttoque": 29.22,
    "tdig": [
-    30.42,
-    30.92
+    29.77,
+    30.27
    ],
-   "tpub": 31.32
+   "tpub": 30.67
   },
   {
-   "at": 32.42,
+   "at": 31.77,
    "kind": "end",
    "in": "zoom",
    "t": "",
-   "tlogo": 32.57,
+   "tlogo": 31.92,
    "fade": 0.6
   }
  ],

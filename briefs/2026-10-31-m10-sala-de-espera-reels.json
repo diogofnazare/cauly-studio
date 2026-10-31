@@ -5,41 +5,41 @@
   1920
  ],
  "fps": 30,
- "duration": 31.76,
+ "duration": 31.05,
  "vo": [
   {
-   "at": 0.14,
-   "end": 4.0,
+   "at": 0.09,
+   "end": 4.17,
    "text": "Ela já tá na sala de espera, e você ainda tá relendo a última conversa."
   },
   {
-   "at": 4.44,
-   "end": 9.65,
+   "at": 4.45,
+   "end": 9.67,
    "text": "Abre o WhatsApp pra lembrar o que ela contou, o caderno pra ver o que mudou e o PDF pra achar o exame."
   },
   {
-   "at": 10.09,
-   "end": 13.26,
+   "at": 9.95,
+   "end": 13.14,
    "text": "Tudo correndo, enquanto ela espera do outro lado da porta."
   },
   {
-   "at": 13.96,
-   "end": 17.46,
+   "at": 13.69,
+   "end": 17.22,
    "text": "E aí você começa a consulta já atrasada na própria cabeça."
   },
   {
-   "at": 18.17,
-   "end": 21.94,
+   "at": 17.76,
+   "end": 21.55,
    "text": "Na Cauly, o resumo clínico dela tá pronto quando você abre a ficha:"
   },
   {
-   "at": 22.37,
-   "end": 26.72,
+   "at": 21.83,
+   "end": 26.18,
    "text": "hábitos, preferências, alergias e exames revisados, num lugar só."
   },
   {
-   "at": 27.16,
-   "end": 28.93,
+   "at": 26.45,
+   "end": 28.3,
    "text": "Comenta CAULY que a gente te mostra."
   }
  ],
@@ -61,77 +61,77 @@
    "g": 0.35
   },
   {
-   "at": 4.29,
+   "at": 4.3,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 4.79,
+   "at": 4.8,
    "type": "whoosh",
    "g": 0.35
   },
   {
-   "at": 6.89,
+   "at": 6.91,
    "type": "whoosh",
    "g": 0.35
   },
   {
-   "at": 8.53,
+   "at": 8.55,
    "type": "whoosh",
    "g": 0.35
   },
   {
-   "at": 9.94,
+   "at": 9.8,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 10.14,
+   "at": 10.0,
    "type": "click",
    "g": 0.8
   },
   {
-   "at": 13.76,
+   "at": 13.49,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 18.02,
+   "at": 17.61,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 27.01,
+   "at": 26.3,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 27.61,
+   "at": 26.9,
    "type": "click",
    "g": 0.55
   },
   {
-   "at": 28.16,
+   "at": 27.45,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 28.33,
+   "at": 27.62,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 28.5,
+   "at": 27.79,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 29.06,
+   "at": 28.35,
    "type": "pop",
    "g": 0.8
   },
   {
-   "at": 30.31,
+   "at": 29.6,
    "type": "plim",
    "g": 0.6
   }
@@ -158,7 +158,7 @@
    "lines": []
   },
   {
-   "at": 4.34,
+   "at": 4.35,
    "kind": "cena",
    "scene": "apps",
    "caps": false,
@@ -168,98 +168,98 @@
     {
      "tipo": "whatsapp",
      "rotulo": "WhatsApp",
-     "at": 4.79
+     "at": 4.8
     },
     {
      "tipo": "caderno",
      "rotulo": "Caderno",
-     "at": 6.89
+     "at": 6.91
     },
     {
      "tipo": "pdf",
      "rotulo": "Exames.pdf",
-     "at": 8.53
+     "at": 8.55
     }
    ],
    "lines": [
     {
      "t": "o que ela **contou**,",
-     "at": 5.87,
+     "at": 5.88,
      "size": "big",
      "y": 250,
-     "out": 7.61
+     "out": 7.630000000000001
     },
     {
      "t": "o que **mudou**,",
-     "at": 7.71,
+     "at": 7.73,
      "size": "big",
      "y": 250,
-     "out": 8.84
+     "out": 8.860000000000001
     },
     {
      "t": "cadê o **exame**?",
-     "at": 8.94,
+     "at": 8.96,
      "size": "big",
      "y": 250
     }
    ]
   },
   {
-   "at": 9.99,
+   "at": 9.85,
    "kind": "cena",
    "scene": "cadeira",
    "caps": false,
    "in": "cut",
-   "tluz": 10.14,
+   "tluz": 10.0,
    "lines": [
     {
      "t": "Tudo **correndo.**",
-     "at": 10.09,
+     "at": 9.95,
      "size": "big",
      "y": 250
     },
     {
      "t": "E ela do outro lado da porta.",
-     "at": 10.91,
+     "at": 10.77,
      "size": "med",
      "y": 350
     }
    ]
   },
   {
-   "at": 13.81,
+   "at": 13.54,
    "kind": "type",
    "theme": "dark",
    "in": "cut",
    "lines": [
     {
      "t": "E você começa",
-     "at": 13.96,
+     "at": 13.69,
      "size": "med",
      "y": 640
     },
     {
      "t": "a consulta já",
-     "at": 14.99,
+     "at": 14.72,
      "size": "med",
      "y": 730
     },
     {
      "t": "**atrasada**",
-     "at": 15.83,
+     "at": 15.58,
      "size": "big",
      "y": 820
     },
     {
      "t": "na própria cabeça.",
-     "at": 16.38,
+     "at": 16.12,
      "size": "med",
      "y": 960
     }
    ]
   },
   {
-   "at": 18.07,
+   "at": 17.66,
    "kind": "cena",
    "scene": "tela",
    "theme": "light",
@@ -269,20 +269,20 @@
    "from": 89.2,
    "quadros": [
     {
-     "at": 18.07,
+     "at": 17.66,
      "x": 0,
      "y": 40,
      "w": 1220
     },
     {
-     "at": 22.37,
+     "at": 21.83,
      "x": 140,
      "y": 40,
      "w": 640,
      "dur": 0.8
     },
     {
-     "at": 24.65,
+     "at": 24.11,
      "x": 140,
      "y": 480,
      "w": 640,
@@ -292,14 +292,14 @@
    "lines": [
     {
      "t": "O **resumo** dela,",
-     "at": 18.22,
+     "at": 17.81,
      "size": "big",
      "y": 250,
-     "out": 22.27
+     "out": 21.729999999999997
     },
     {
      "t": "**num lugar só.**",
-     "at": 25.85,
+     "at": 25.31,
      "size": "big",
      "y": 250
     }
@@ -309,26 +309,26 @@
    "speed": 0.25
   },
   {
-   "at": 27.06,
+   "at": 26.35,
    "kind": "cena",
    "scene": "comenta",
    "in": "whip",
    "caps": false,
    "titulo": "Comenta CAULY<br>que a gente te mostra.",
    "palavra": "CAULY",
-   "ttoque": 27.61,
+   "ttoque": 26.9,
    "tdig": [
-    28.16,
-    28.66
+    27.45,
+    27.95
    ],
-   "tpub": 29.06
+   "tpub": 28.35
   },
   {
-   "at": 30.16,
+   "at": 29.45,
    "kind": "end",
    "in": "zoom",
    "t": "",
-   "tlogo": 30.31,
+   "tlogo": 29.6,
    "fade": 0.6
   }
  ],

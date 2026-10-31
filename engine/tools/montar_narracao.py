@@ -24,10 +24,10 @@ import soundfile as sf
 SR = 48000
 
 
-def decode(path, start, end):
+def decode(path, start, end, pre=0.06, post=0.12):
     with tempfile.TemporaryDirectory() as d:
         w = Path(d) / "a.wav"
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{max(0, start - 0.06):.3f}", "-to", f"{end + 0.12:.3f}", "-i", str(path),
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{max(0, start - pre):.3f}", "-to", f"{end + post:.3f}", "-i", str(path),
                         "-ac", "1", "-ar", str(SR), "-af", "highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120", str(w)], check=True)
         a, _ = sf.read(w, dtype="float32")
     return a
@@ -61,16 +61,19 @@ def main():
     p.add_argument("selecao"); p.add_argument("--out", required=True); p.add_argument("--max-pause", type=float, default=0.32)
     p.add_argument("--gap", type=float, default=1.0); p.add_argument("--lead", type=float, default=None)
     p.add_argument("--master", action="store_true"); p.add_argument("--tempo", type=float, default=1.0, help="acelera a fala sem mudar o tom (ex.: 1.06)")
+    # margem antes/depois de cada corte. Com frases cortadas em sequência no mesmo take, use 0 e corte nos silêncios:
+    # margem > 0 repete o começo da frase seguinte no fim da anterior (o áudio "repica").
+    p.add_argument("--pre", type=float, default=0.06); p.add_argument("--post", type=float, default=0.12)
     a = p.parse_args()
     sel = json.loads(Path(a.selecao).read_text(encoding="utf-8"))
     sil = lambda t: np.zeros(int(t * SR), dtype=np.float32)
     parts = [sil(a.gap if a.lead is None else a.lead)]
     fade = int(0.012 * SR); marks = []
     for k, f in enumerate(sel["frases"]):
-        clip = squeeze_pauses(decode(sel["takes"][f["take"]], f["start"], f["end"]), a.max_pause)
+        clip = squeeze_pauses(decode(sel["takes"][f["take"]], f["start"], f["end"], a.pre, a.post), a.max_pause)
         clip[:fade] *= np.linspace(0, 1, fade); clip[-fade:] *= np.linspace(1, 0, fade)
         t0 = sum(len(x) for x in parts) / SR
-        marks.append({"at": round((t0 + 0.06) / a.tempo, 3), "end": round((t0 + len(clip) / SR - 0.12) / a.tempo, 3), "text": f.get("nota", "")})
+        marks.append({"at": round((t0 + a.pre) / a.tempo, 3), "end": round((t0 + len(clip) / SR - a.post) / a.tempo, 3), "text": f.get("nota", "")})
         parts += [clip, sil(f.get("gap", a.gap))]
         print(f"  frase {k+1}: take {f['take']} {f['start']:.2f}-{f['end']:.2f}s → {len(clip)/SR:.2f}s  {f.get('nota','')}")
     out = np.concatenate(parts)

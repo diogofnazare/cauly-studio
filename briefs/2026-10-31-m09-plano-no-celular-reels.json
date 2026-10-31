@@ -5,51 +5,51 @@
   1920
  ],
  "fps": 30,
- "duration": 35.18,
+ "duration": 34.2,
  "vo": [
   {
-   "at": 0.14,
-   "end": 4.07,
+   "at": 0.09,
+   "end": 4.06,
    "text": "Ela abriu o plano no celular e precisou dar zoom pra ler o café da manhã."
   },
   {
-   "at": 4.51,
-   "end": 10.55,
+   "at": 4.34,
+   "end": 10.46,
    "text": "O PDF que você caprichou, com tabela e substituições, vira uma folha minúscula na tela dela."
   },
   {
-   "at": 10.99,
-   "end": 14.12,
+   "at": 10.74,
+   "end": 13.9,
    "text": "Aí ela tira print, o print se perde na galeria,"
   },
   {
-   "at": 14.55,
-   "end": 16.61,
+   "at": 14.17,
+   "end": 16.32,
    "text": "e no meio da semana chega a pergunta:"
   },
   {
-   "at": 17.05,
-   "end": 18.82,
+   "at": 16.59,
+   "end": 18.4,
    "text": "nutri, o que era o lanche?"
   },
   {
-   "at": 19.53,
-   "end": 20.66,
+   "at": 18.95,
+   "end": 20.09,
    "text": "O plano tava certo."
   },
   {
-   "at": 21.1,
-   "end": 23.29,
+   "at": 20.36,
+   "end": 22.61,
    "text": "O lugar onde ele chegou é que não ajudava."
   },
   {
-   "at": 24.0,
-   "end": 30.14,
+   "at": 23.16,
+   "end": 29.33,
    "text": "Na Cauly, a prescrição vai pro portal da paciente, e ela abre o plano no celular, refeição por refeição."
   },
   {
-   "at": 30.58,
-   "end": 32.23,
+   "at": 29.6,
+   "end": 31.39,
    "text": "Comenta CAULY que a gente te mostra."
   }
  ],
@@ -61,92 +61,92 @@
    "g": 0.9
   },
   {
-   "at": 2.31,
+   "at": 2.29,
    "type": "whoosh",
    "g": 0.3
   },
   {
-   "at": 4.36,
+   "at": 4.19,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 7.91,
+   "at": 7.78,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 10.84,
+   "at": 10.59,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 11.66,
+   "at": 11.41,
    "type": "click",
    "g": 0.8
   },
   {
-   "at": 12.79,
+   "at": 12.55,
    "type": "whoosh",
    "g": 0.4
   },
   {
-   "at": 14.25,
+   "at": 13.87,
    "type": "pop",
    "g": 0.55
   },
   {
-   "at": 14.4,
+   "at": 14.02,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 17.05,
+   "at": 16.59,
    "type": "notif",
    "g": 0.55
   },
   {
-   "at": 19.33,
+   "at": 18.75,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 23.85,
+   "at": 23.01,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 30.43,
+   "at": 29.45,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 31.03,
+   "at": 30.05,
    "type": "click",
    "g": 0.55
   },
   {
-   "at": 31.58,
+   "at": 30.6,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 31.75,
+   "at": 30.77,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 31.92,
+   "at": 30.94,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 32.48,
+   "at": 31.5,
    "type": "pop",
    "g": 0.8
   },
   {
-   "at": 33.73,
+   "at": 32.75,
    "type": "plim",
    "g": 0.6
   }
@@ -160,12 +160,12 @@
    "in": "cut",
    "cont": true,
    "zoom": [
-    2.3099999999999996,
-    3.6199999999999997
+    2.29,
+    3.5999999999999996
    ]
   },
   {
-   "at": 4.41,
+   "at": 4.24,
    "kind": "cena",
    "scene": "repete",
    "caps": false,
@@ -176,21 +176,21 @@
    ],
    "frase": "Café da manhã: 2 fatias de pão integral, 1 ovo e meio mamão. Substituições na página 4.",
    "vezes": [
-    4.56
+    4.39
    ],
    "contador": false,
    "cps": 40,
    "lines": [
     {
      "t": "O PDF que você **caprichou**",
-     "at": 4.51,
+     "at": 4.34,
      "size": "big",
      "y": 250
     }
    ]
   },
   {
-   "at": 7.96,
+   "at": 7.83,
    "kind": "cena",
    "scene": "pdfcel",
    "caps": false,
@@ -200,23 +200,23 @@
    "lines": [
     {
      "t": "vira uma folha **minúscula.**",
-     "at": 8.06,
+     "at": 7.93,
      "size": "big",
      "y": 250
     }
    ]
   },
   {
-   "at": 10.89,
+   "at": 10.64,
    "kind": "cena",
    "scene": "pdfcel",
    "caps": false,
    "in": "cut",
-   "print": 11.66,
-   "galeria": 12.79
+   "print": 11.41,
+   "galeria": 12.55
   },
   {
-   "at": 14.45,
+   "at": 14.07,
    "kind": "cena",
    "scene": "zap2",
    "in": "whip",
@@ -233,57 +233,57 @@
       "me": true,
       "nome": "Plano_alimentar_Paula.pdf",
       "info": "6 páginas • PDF • 1,2 MB",
-      "at": 14.25,
+      "at": 13.87,
       "h": "Seg"
      },
      {
       "txt": "Nutri, o que era o lanche?",
-      "at": 17.05,
+      "at": 16.59,
       "h": "15:47"
      }
     ],
     "digitando": [
-     14.850000000000001,
-     17.05
+     14.47,
+     16.59
     ],
     "data": "Quarta"
    },
    "zoom": [
-    17.3,
-    17.9,
+    16.84,
+    17.44,
     1.1,
     900
    ]
   },
   {
-   "at": 19.38,
+   "at": 18.8,
    "kind": "type",
    "theme": "dark",
    "in": "cut",
    "lines": [
     {
      "t": "O plano tava **certo.**",
-     "at": 19.53,
+     "at": 18.95,
      "size": "big",
      "y": 700,
-     "dimAt": 21.0
+     "dimAt": 20.259999999999998
     },
     {
      "t": "O lugar onde ele chegou",
-     "at": 21.1,
+     "at": 20.36,
      "size": "med",
      "y": 880
     },
     {
      "t": "é que **não ajudava.**",
-     "at": 22.35,
+     "at": 21.65,
      "size": "big",
      "y": 970
     }
    ]
   },
   {
-   "at": 23.9,
+   "at": 23.06,
    "kind": "cena",
    "scene": "tela",
    "theme": "light",
@@ -293,13 +293,13 @@
    "from": 124.2,
    "quadros": [
     {
-     "at": 23.9,
+     "at": 23.06,
      "x": 380,
      "y": 100,
      "w": 1160
     },
     {
-     "at": 28.85,
+     "at": 28.02,
      "x": 700,
      "y": 260,
      "w": 560,
@@ -309,14 +309,14 @@
    "lines": [
     {
      "t": "No **portal** da paciente,",
-     "at": 24.05,
+     "at": 23.21,
      "size": "big",
      "y": 250,
-     "out": 28.75
+     "out": 27.919999999999998
     },
     {
      "t": "**refeição** por refeição.",
-     "at": 28.85,
+     "at": 28.02,
      "size": "big",
      "y": 250
     }
@@ -326,26 +326,26 @@
    "speed": 0.35
   },
   {
-   "at": 30.48,
+   "at": 29.5,
    "kind": "cena",
    "scene": "comenta",
    "in": "whip",
    "caps": false,
    "titulo": "Comenta CAULY<br>que a gente te mostra.",
    "palavra": "CAULY",
-   "ttoque": 31.03,
+   "ttoque": 30.05,
    "tdig": [
-    31.58,
-    32.08
+    30.6,
+    31.1
    ],
-   "tpub": 32.48
+   "tpub": 31.5
   },
   {
-   "at": 33.58,
+   "at": 32.6,
    "kind": "end",
    "in": "zoom",
    "t": "",
-   "tlogo": 33.73,
+   "tlogo": 32.75,
    "fade": 0.6
   }
  ],

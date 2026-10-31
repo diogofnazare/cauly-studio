@@ -5,56 +5,56 @@
   1920
  ],
  "fps": 30,
- "duration": 33.51,
+ "duration": 32.93,
  "vo": [
   {
-   "at": 0.14,
-   "end": 3.43,
+   "at": 0.09,
+   "end": 3.59,
    "text": "Abro o notebook e a primeira pergunta é sempre a mesma:"
   },
   {
    "at": 3.86,
-   "end": 5.06,
+   "end": 5.23,
    "text": "por onde eu começo hoje?"
   },
   {
    "at": 5.5,
-   "end": 11.62,
+   "end": 11.65,
    "text": "Aí abro a agenda pra ver quem vem, o WhatsApp pra ver quem respondeu e o caderno pra lembrar o que ficou pendente."
   },
   {
-   "at": 12.05,
-   "end": 14.19,
+   "at": 11.93,
+   "end": 14.26,
    "text": "E mesmo assim alguma coisa escapa,"
   },
   {
-   "at": 14.63,
-   "end": 16.75,
+   "at": 14.54,
+   "end": 16.71,
    "text": "e só aparece quando a paciente cobra."
   },
   {
-   "at": 17.45,
-   "end": 18.81,
+   "at": 17.25,
+   "end": 18.71,
    "text": "Não é desorganização."
   },
   {
-   "at": 19.25,
-   "end": 21.49,
+   "at": 18.98,
+   "end": 21.32,
    "text": "É o dia espalhado em lugar demais."
   },
   {
-   "at": 22.2,
-   "end": 24.9,
+   "at": 21.86,
+   "end": 24.6,
    "text": "Na Cauly, você abre e o dia já tá ali:"
   },
   {
-   "at": 25.34,
-   "end": 28.47,
+   "at": 24.87,
+   "end": 28.05,
    "text": "as próximas consultas e as pendências, numa tela só."
   },
   {
-   "at": 28.91,
-   "end": 30.62,
+   "at": 28.33,
+   "end": 30.21,
    "text": "Comenta CAULY que a gente te mostra."
   }
  ],
@@ -106,67 +106,67 @@
    "g": 0.35
   },
   {
-   "at": 7.49,
+   "at": 7.5,
    "type": "whoosh",
    "g": 0.35
   },
   {
-   "at": 9.42,
+   "at": 9.44,
    "type": "whoosh",
    "g": 0.35
   },
   {
-   "at": 11.9,
+   "at": 11.78,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 14.91,
+   "at": 14.83,
    "type": "notif",
    "g": 0.55
   },
   {
-   "at": 17.25,
+   "at": 17.05,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 22.05,
+   "at": 21.71,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 28.76,
+   "at": 28.18,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 29.36,
+   "at": 28.78,
    "type": "click",
    "g": 0.55
   },
   {
-   "at": 29.91,
+   "at": 29.33,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 30.08,
+   "at": 29.5,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 30.25,
+   "at": 29.67,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 30.81,
+   "at": 30.23,
    "type": "pop",
    "g": 0.8
   },
   {
-   "at": 32.06,
+   "at": 31.48,
    "type": "plim",
    "g": 0.6
   }
@@ -238,39 +238,39 @@
     {
      "tipo": "whatsapp",
      "rotulo": "WhatsApp",
-     "at": 7.49
+     "at": 7.5
     },
     {
      "tipo": "caderno",
      "rotulo": "Caderno",
-     "at": 9.42
+     "at": 9.44
     }
    ],
    "lines": [
     {
      "t": "quem vem,",
-     "at": 6.84,
+     "at": 6.85,
      "size": "med",
      "y": 250,
-     "out": 8.3
+     "out": 8.32
     },
     {
      "t": "quem respondeu,",
-     "at": 8.4,
+     "at": 8.42,
      "size": "med",
      "y": 250,
-     "out": 10.39
+     "out": 10.42
     },
     {
      "t": "o que ficou **pendente.**",
-     "at": 10.49,
+     "at": 10.52,
      "size": "big",
      "y": 250
     }
    ]
   },
   {
-   "at": 11.95,
+   "at": 11.83,
    "kind": "cena",
    "scene": "zap2",
    "in": "whip",
@@ -290,58 +290,58 @@
      },
      {
       "txt": "Nutri, e a lista de compras?",
-      "at": 14.91,
+      "at": 14.83,
       "h": "sex"
      }
     ],
     "digitando": [
-     12.450000000000001,
-     14.91
+     12.33,
+     14.83
     ],
     "data": "Esta semana"
    },
    "zoom": [
-    15.16,
-    15.76,
+    15.08,
+    15.68,
     1.1,
     900
    ]
   },
   {
-   "at": 17.3,
+   "at": 17.1,
    "kind": "type",
    "theme": "dark",
    "in": "cut",
    "lines": [
     {
      "t": "Não é",
-     "at": 17.45,
+     "at": 17.25,
      "size": "med",
      "y": 640
     },
     {
      "t": "**desorganização.**",
-     "at": 17.84,
+     "at": 17.67,
      "size": "big",
      "y": 730,
-     "dimAt": 19.15
+     "dimAt": 18.88
     },
     {
      "t": "É o dia espalhado",
-     "at": 19.25,
+     "at": 18.98,
      "size": "med",
      "y": 900
     },
     {
      "t": "em **lugar demais.**",
-     "at": 20.63,
+     "at": 20.42,
      "size": "big",
      "y": 990
     }
    ]
   },
   {
-   "at": 22.1,
+   "at": 21.76,
    "kind": "cena",
    "scene": "tela",
    "theme": "light",
@@ -351,13 +351,13 @@
    "from": 45.6,
    "quadros": [
     {
-     "at": 22.099999999999998,
+     "at": 21.759999999999998,
      "x": 510,
      "y": 240,
      "w": 900
     },
     {
-     "at": 25.34,
+     "at": 24.87,
      "x": 500,
      "y": 400,
      "w": 920,
@@ -367,13 +367,13 @@
    "lines": [
     {
      "t": "Você abre e o dia",
-     "at": 22.25,
+     "at": 21.91,
      "size": "med",
      "y": 250
     },
     {
      "t": "**já tá ali.**",
-     "at": 24.19,
+     "at": 23.88,
      "size": "big",
      "y": 330
     }
@@ -383,26 +383,26 @@
    "speed": 0.4
   },
   {
-   "at": 28.81,
+   "at": 28.23,
    "kind": "cena",
    "scene": "comenta",
    "in": "whip",
    "caps": false,
    "titulo": "Comenta CAULY<br>que a gente te mostra.",
    "palavra": "CAULY",
-   "ttoque": 29.36,
+   "ttoque": 28.78,
    "tdig": [
-    29.91,
-    30.41
+    29.33,
+    29.83
    ],
-   "tpub": 30.81
+   "tpub": 30.23
   },
   {
-   "at": 31.91,
+   "at": 31.33,
    "kind": "end",
    "in": "zoom",
    "t": "",
-   "tlogo": 32.06,
+   "tlogo": 31.48,
    "fade": 0.6
   }
  ],

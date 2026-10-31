@@ -5,41 +5,41 @@
   1920
  ],
  "fps": 30,
- "duration": 31.96,
+ "duration": 31.27,
  "vo": [
   {
-   "at": 0.14,
-   "end": 1.61,
+   "at": 0.09,
+   "end": 1.6,
    "text": "Nutri, é essa aqui?"
   },
   {
-   "at": 2.04,
-   "end": 5.25,
+   "at": 1.87,
+   "end": 5.1,
    "text": "E vem a foto de um pote de creatina na prateleira da farmácia."
   },
   {
-   "at": 5.69,
-   "end": 9.56,
+   "at": 5.37,
+   "end": 9.26,
    "text": "Você indicou a dose, explicou o horário e falou a marca na consulta."
   },
   {
-   "at": 10.0,
-   "end": 13.46,
+   "at": 9.53,
+   "end": 13.03,
    "text": "Mas, na hora da compra, ela só lembrava que começava com C."
   },
   {
-   "at": 14.08,
-   "end": 19.37,
+   "at": 13.48,
+   "end": 18.86,
    "text": "Aí você amplia a foto, confere o rótulo e responde no meio do atendimento da próxima paciente."
   },
   {
-   "at": 20.08,
-   "end": 26.92,
+   "at": 19.41,
+   "end": 26.4,
    "text": "Na Cauly, a recomendação de suplemento vai na prescrição com posologia, marcas e a foto do produto, pra ela comprar certo."
   },
   {
-   "at": 27.36,
-   "end": 29.05,
+   "at": 26.67,
+   "end": 28.52,
    "text": "Comenta CAULY que a gente te mostra."
   }
  ],
@@ -56,62 +56,82 @@
    "g": 0.55
   },
   {
-   "at": 5.54,
+   "at": 5.22,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 5.69,
+   "at": 5.37,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 5.77,
+   "at": 5.45,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 5.84,
+   "at": 5.52,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 5.92,
+   "at": 5.6,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 6.55,
+   "at": 6.23,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 6.63,
+   "at": 6.31,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 6.7,
+   "at": 6.38,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 6.78,
+   "at": 6.46,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 6.86,
+   "at": 6.54,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 6.93,
+   "at": 6.61,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 7.01,
+   "at": 6.69,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.2,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.28,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.35,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.43,
    "type": "tick",
    "g": 0.28
   },
@@ -121,7 +141,7 @@
    "g": 0.28
   },
   {
-   "at": 7.59,
+   "at": 7.58,
    "type": "tick",
    "g": 0.28
   },
@@ -131,22 +151,22 @@
    "g": 0.28
   },
   {
-   "at": 7.74,
+   "at": 8.23,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 7.82,
+   "at": 8.31,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 7.89,
+   "at": 8.38,
    "type": "tick",
    "g": 0.28
   },
   {
-   "at": 7.97,
+   "at": 8.46,
    "type": "tick",
    "g": 0.28
   },
@@ -156,7 +176,7 @@
    "g": 0.28
   },
   {
-   "at": 8.62,
+   "at": 8.61,
    "type": "tick",
    "g": 0.28
   },
@@ -166,77 +186,57 @@
    "g": 0.28
   },
   {
-   "at": 8.77,
-   "type": "tick",
-   "g": 0.28
-  },
-  {
-   "at": 8.85,
-   "type": "tick",
-   "g": 0.28
-  },
-  {
-   "at": 8.92,
-   "type": "tick",
-   "g": 0.28
-  },
-  {
-   "at": 9.0,
-   "type": "tick",
-   "g": 0.28
-  },
-  {
-   "at": 9.8,
+   "at": 9.33,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 13.93,
+   "at": 13.33,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 16.45,
+   "at": 15.89,
    "type": "pop",
    "g": 0.55
   },
   {
-   "at": 19.93,
+   "at": 19.26,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 27.21,
+   "at": 26.52,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 27.81,
+   "at": 27.12,
    "type": "click",
    "g": 0.55
   },
   {
-   "at": 28.36,
+   "at": 27.67,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 28.53,
+   "at": 27.84,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 28.7,
+   "at": 28.01,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 29.26,
+   "at": 28.57,
    "type": "pop",
    "g": 0.8
   },
   {
-   "at": 30.51,
+   "at": 29.82,
    "type": "plim",
    "g": 0.6
   }
@@ -267,14 +267,14 @@
    },
    "cont": true,
    "zoom": [
-    2.46,
-    3.26,
+    2.29,
+    3.09,
     1.15,
     1150
    ]
   },
   {
-   "at": 5.59,
+   "at": 5.27,
    "kind": "cena",
    "scene": "form",
    "caps": false,
@@ -285,61 +285,61 @@
     {
      "l": "Suplemento",
      "v": "Creatina",
-     "at": 5.69
+     "at": 5.37
     },
     {
      "l": "Dose",
      "v": "1 dose por dia",
-     "at": 6.55
+     "at": 6.23
     },
     {
      "l": "Horário",
      "v": "depois do treino",
-     "at": 7.51
+     "at": 7.2
     },
     {
      "l": "Marca",
      "v": "a de rótulo preto",
-     "at": 8.54
+     "at": 8.23
     }
    ],
    "lines": [
     {
      "t": "Você explicou **tudo.**",
-     "at": 5.74,
+     "at": 5.42,
      "size": "big",
      "y": 250
     }
    ]
   },
   {
-   "at": 9.85,
+   "at": 9.38,
    "kind": "type",
    "theme": "dark",
    "in": "cut",
    "lines": [
     {
      "t": "Na hora da compra,",
-     "at": 10.0,
+     "at": 9.53,
      "size": "med",
      "y": 640
     },
     {
      "t": "ela só lembrava",
-     "at": 11.41,
+     "at": 10.95,
      "size": "med",
      "y": 730
     },
     {
      "t": "que começava com **C.**",
-     "at": 12.35,
+     "at": 11.9,
      "size": "big",
      "y": 840
     }
    ]
   },
   {
-   "at": 13.98,
+   "at": 13.38,
    "kind": "cena",
    "scene": "zap2",
    "in": "whip",
@@ -360,7 +360,7 @@
      {
       "me": true,
       "txt": "É essa sim, a de rótulo preto.",
-      "at": 16.45,
+      "at": 15.89,
       "h": "18:52",
       "lido": true
      }
@@ -368,14 +368,14 @@
     "data": "Hoje"
    },
    "zoom": [
-    14.53,
-    15.229999999999999,
+    13.94,
+    14.639999999999999,
     1.15,
     1150
    ]
   },
   {
-   "at": 19.98,
+   "at": 19.31,
    "kind": "cena",
    "scene": "tela",
    "theme": "light",
@@ -385,20 +385,20 @@
    "from": 116.4,
    "quadros": [
     {
-     "at": 19.979999999999997,
+     "at": 19.31,
      "x": 440,
      "y": 160,
      "w": 880
     },
     {
-     "at": 24.52,
+     "at": 23.95,
      "x": 380,
      "y": 100,
      "w": 1160,
      "dur": 0.01
     },
     {
-     "at": 25.69,
+     "at": 25.14,
      "x": 720,
      "y": 360,
      "w": 560,
@@ -408,14 +408,14 @@
    "lines": [
     {
      "t": "Posologia e **marcas**",
-     "at": 20.13,
+     "at": 19.46,
      "size": "big",
      "y": 250,
-     "out": 24.470000000000002
+     "out": 23.900000000000002
     },
     {
      "t": "e a **foto do produto.**",
-     "at": 24.62,
+     "at": 24.05,
      "size": "big",
      "y": 250
     }
@@ -424,33 +424,33 @@
    "ch": 760,
    "cuts": [
     {
-     "at": 24.52,
+     "at": 23.95,
      "from": 128.6
     }
    ],
    "speed": 0.4
   },
   {
-   "at": 27.26,
+   "at": 26.57,
    "kind": "cena",
    "scene": "comenta",
    "in": "whip",
    "caps": false,
    "titulo": "Comenta CAULY<br>que a gente te mostra.",
    "palavra": "CAULY",
-   "ttoque": 27.81,
+   "ttoque": 27.12,
    "tdig": [
-    28.36,
-    28.86
+    27.67,
+    28.17
    ],
-   "tpub": 29.26
+   "tpub": 28.57
   },
   {
-   "at": 30.36,
+   "at": 29.67,
    "kind": "end",
    "in": "zoom",
    "t": "",
-   "tlogo": 30.51,
+   "tlogo": 29.82,
    "fade": 0.6
   }
  ],

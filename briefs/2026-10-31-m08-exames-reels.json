@@ -5,46 +5,46 @@
   1920
  ],
  "fps": 30,
- "duration": 30.02,
+ "duration": 29.26,
  "vo": [
   {
-   "at": 0.14,
-   "end": 2.0,
+   "at": 0.09,
+   "end": 2.03,
    "text": "Nutri, te mandei meus exames."
   },
   {
-   "at": 2.53,
-   "end": 3.67,
+   "at": 2.39,
+   "end": 3.62,
    "text": "E lá vai você:"
   },
   {
-   "at": 4.11,
-   "end": 8.44,
+   "at": 3.89,
+   "end": 8.42,
    "text": "baixa o PDF, renomeia, salva numa pasta e abre do lado da planilha."
   },
   {
-   "at": 8.87,
-   "end": 13.04,
+   "at": 8.69,
+   "end": 12.86,
    "text": "Aí digita valor por valor, a glicemia, o colesterol, a vitamina D,"
   },
   {
-   "at": 13.47,
-   "end": 15.14,
+   "at": 13.13,
+   "end": 14.82,
    "text": "conferindo a unidade de cada um."
   },
   {
-   "at": 15.57,
-   "end": 18.42,
+   "at": 15.09,
+   "end": 17.98,
    "text": "Quando termina, a próxima paciente já mandou os dela."
   },
   {
-   "at": 19.13,
-   "end": 24.98,
+   "at": 18.53,
+   "end": 24.39,
    "text": "Na Cauly, você envia o PDF e os valores aparecem numa tabela, pra você revisar antes de salvar na ficha."
   },
   {
-   "at": 25.42,
-   "end": 27.08,
+   "at": 24.66,
+   "end": 26.47,
    "text": "Comenta CAULY que a gente te mostra."
   }
  ],
@@ -66,162 +66,162 @@
    "g": 0.55
   },
   {
-   "at": 2.38,
+   "at": 2.24,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 2.48,
+   "at": 2.34,
    "type": "notif",
    "g": 0.5
   },
   {
-   "at": 4.81,
+   "at": 4.59,
    "type": "pop",
    "g": 0.5
   },
   {
-   "at": 4.95,
+   "at": 4.77,
    "type": "tick",
    "g": 0.3
   },
   {
-   "at": 5.06,
+   "at": 4.88,
    "type": "tick",
    "g": 0.3
   },
   {
-   "at": 5.17,
+   "at": 4.99,
    "type": "tick",
    "g": 0.3
   },
   {
-   "at": 5.28,
+   "at": 5.1,
    "type": "tick",
    "g": 0.3
   },
   {
-   "at": 5.39,
+   "at": 5.21,
    "type": "tick",
    "g": 0.3
   },
   {
-   "at": 5.5,
+   "at": 5.32,
    "type": "tick",
    "g": 0.3
   },
   {
-   "at": 5.61,
+   "at": 5.43,
    "type": "tick",
    "g": 0.3
   },
   {
-   "at": 5.72,
+   "at": 5.54,
    "type": "tick",
    "g": 0.3
   },
   {
-   "at": 5.99,
+   "at": 5.85,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 6.67,
+   "at": 6.58,
    "type": "thump",
    "g": 0.7
   },
   {
-   "at": 10.7,
+   "at": 10.52,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 11.0,
+   "at": 10.82,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 11.46,
+   "at": 11.28,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 11.76,
+   "at": 11.58,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 12.34,
+   "at": 12.16,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 12.64,
+   "at": 12.46,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 14.15,
+   "at": 13.81,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 14.72,
+   "at": 14.4,
    "type": "tick",
    "g": 0.4
   },
   {
-   "at": 15.42,
+   "at": 14.94,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 15.92,
+   "at": 15.44,
    "type": "notif",
    "g": 0.55
   },
   {
-   "at": 17.45,
+   "at": 17.0,
    "type": "notif",
    "g": 0.55
   },
   {
-   "at": 18.98,
+   "at": 18.38,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 25.27,
+   "at": 24.51,
    "type": "whoosh",
    "g": 0.45
   },
   {
-   "at": 25.87,
+   "at": 25.11,
    "type": "click",
    "g": 0.55
   },
   {
-   "at": 26.42,
+   "at": 25.66,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 26.59,
+   "at": 25.83,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 26.76,
+   "at": 26.0,
    "type": "tick",
    "g": 0.35
   },
   {
-   "at": 27.32,
+   "at": 26.56,
    "type": "pop",
    "g": 0.8
   },
   {
-   "at": 28.57,
+   "at": 27.81,
    "type": "plim",
    "g": 0.6
   }
@@ -264,7 +264,7 @@
    ]
   },
   {
-   "at": 2.43,
+   "at": 2.29,
    "kind": "cena",
    "scene": "pdfvoa",
    "caps": false,
@@ -273,20 +273,20 @@
    "arquivo": "Exames_Camila.pdf",
    "nome": "camila_exames_out.pdf",
    "pasta": "Pacientes",
-   "tbaixa": 4.11,
-   "trenomeia": 4.95,
-   "tpasta": 5.59,
+   "tbaixa": 3.89,
+   "trenomeia": 4.77,
+   "tpasta": 5.45,
    "lines": [
     {
      "t": "E lá vai **você.**",
-     "at": 2.53,
+     "at": 2.39,
      "size": "big",
      "y": 250
     }
    ]
   },
   {
-   "at": 6.72,
+   "at": 6.63,
    "kind": "cena",
    "scene": "planilha",
    "caps": false,
@@ -302,42 +302,42 @@
    ],
    "celulas": [
     {
-     "at": 10.7,
+     "at": 10.52,
      "c": "B1",
      "v": "89"
     },
     {
-     "at": 11.0,
+     "at": 10.82,
      "c": "C1",
      "v": "mg/dL"
     },
     {
-     "at": 11.46,
+     "at": 11.28,
      "c": "B2",
      "v": "176"
     },
     {
-     "at": 11.760000000000002,
+     "at": 11.58,
      "c": "C2",
      "v": "mg/dL"
     },
     {
-     "at": 12.34,
+     "at": 12.16,
      "c": "B3",
      "v": "31"
     },
     {
-     "at": 12.64,
+     "at": 12.46,
      "c": "C3",
      "v": "ng/mL"
     },
     {
-     "at": 14.15,
+     "at": 13.81,
      "c": "B4",
      "v": "54"
     },
     {
-     "at": 14.72,
+     "at": 14.4,
      "c": "C4",
      "v": "ng/mL"
     }
@@ -345,14 +345,14 @@
    "lines": [
     {
      "t": "Valor por **valor.**",
-     "at": 8.87,
+     "at": 8.69,
      "size": "big",
      "y": 250
     }
    ]
   },
   {
-   "at": 15.47,
+   "at": 14.99,
    "kind": "cena",
    "scene": "zap2",
    "in": "whip",
@@ -368,26 +368,26 @@
       "k": "doc",
       "nome": "exames_bruna.pdf",
       "info": "5 páginas • PDF • 690 kB",
-      "at": 15.92,
+      "at": 15.44,
       "h": "08:31"
      },
      {
       "txt": "Nutri, mandei os meus também",
-      "at": 17.45,
+      "at": 17.0,
       "h": "08:31"
      }
     ],
     "data": "Hoje"
    },
    "zoom": [
-    17.7,
-    18.3,
+    17.25,
+    17.85,
     1.1,
     900
    ]
   },
   {
-   "at": 19.03,
+   "at": 18.43,
    "kind": "cena",
    "scene": "tela",
    "theme": "light",
@@ -397,13 +397,13 @@
    "from": 53.4,
    "quadros": [
     {
-     "at": 19.029999999999998,
+     "at": 18.43,
      "x": 440,
      "y": 220,
      "w": 1040
     },
     {
-     "at": 20.65,
+     "at": 20.05,
      "x": 300,
      "y": 100,
      "w": 1320,
@@ -413,14 +413,14 @@
    "lines": [
     {
      "t": "Você envia o **PDF**",
-     "at": 19.18,
+     "at": 18.58,
      "size": "big",
      "y": 250,
-     "out": 20.5
+     "out": 19.900000000000002
     },
     {
      "t": "e **revisa** antes de salvar.",
-     "at": 20.65,
+     "at": 20.05,
      "size": "big",
      "y": 250
     }
@@ -429,33 +429,33 @@
    "ch": 760,
    "cuts": [
     {
-     "at": 20.65,
+     "at": 20.05,
      "from": 57.6
     }
    ],
    "speed": 0.45
   },
   {
-   "at": 25.32,
+   "at": 24.56,
    "kind": "cena",
    "scene": "comenta",
    "in": "whip",
    "caps": false,
    "titulo": "Comenta CAULY<br>que a gente te mostra.",
    "palavra": "CAULY",
-   "ttoque": 25.87,
+   "ttoque": 25.11,
    "tdig": [
-    26.42,
-    26.92
+    25.66,
+    26.16
    ],
-   "tpub": 27.32
+   "tpub": 26.56
   },
   {
-   "at": 28.42,
+   "at": 27.66,
    "kind": "end",
    "in": "zoom",
    "t": "",
-   "tlogo": 28.57,
+   "tlogo": 27.81,
    "fade": 0.6
   }
  ],
