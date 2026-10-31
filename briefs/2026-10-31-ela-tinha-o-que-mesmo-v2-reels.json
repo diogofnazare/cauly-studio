@@ -1,5 +1,5 @@
 {
- "_nota": "Reels 'Ela tinha o quê mesmo?' v2 (31/10/2026), refação do Reels da consulta publicado em 27/10 ('Você ainda prescreve tentando lembrar...', 74 s, 249 views). Tipo COMPARTILHAR. Diagnóstico em https://claude.ai/artifact/9hDiWYAfA78e6HFQU5HnhH: v1 longo (74 s), fichas e silhuetas desenhadas, solução de produto no fim. v2: 33 s, só a dor, foto real da mesa bagunçada já no quadro 1 com o gancho, três anotações que não dizem nada (seta, post-it, áudio), fecho volta à foto do gancho (sobrou isso), CTA de envio com o gesto na tela. Voz Fernanda eleven_v4 take A, atempo 1,06. Fotos Pexels novas: 5185078, 9430880, 7128770, 12911220. Avatares do envio: acervo foto/ia/nutri-escuta.",
+ "_nota": "Reels 'Ela tinha o quê mesmo?' v2 (31/10/2026), refação do Reels da consulta publicado em 27/10 ('Você ainda prescreve tentando lembrar...', 74 s, 249 views). Tipo COMPARTILHAR. Diagnóstico em https://claude.ai/artifact/9hDiWYAfA78e6HFQU5HnhH: v1 longo (74 s), fichas e silhuetas desenhadas, solução de produto no fim. v2: 33 s, só a dor, foto real da mesa bagunçada já no quadro 1 com o gancho, três anotações que não dizem nada (seta, post-it, áudio), fecho volta à foto do gancho (sobrou isso), CTA de envio com o gesto na tela. Voz Fernanda eleven_v4 take A, atempo 1,06. Fotos Pexels novas: 5185078, 9430880, 7128770, 12911220. Avatares do envio: acervo foto/ia/nutri-escuta. 31/10 tarde: frase vetada 'acho que ela disse' trocada por 'Agora o plano dela vai sair em cima do que eu consegui lembrar' (take C, Fernanda).",
  "size": [
   1080,
   1920
@@ -44,12 +44,12 @@
   },
   {
    "at": 23.57,
-   "end": 26.74,
-   "text": "Agora eu vou montar o plano em cima de um acho que ela disse."
+   "end": 26.68,
+   "text": "Agora o plano dela vai sair em cima do que eu consegui lembrar."
   },
   {
-   "at": 27.24,
-   "end": 30.47,
+   "at": 27.18,
+   "end": 30.41,
    "text": "Manda pra aquela amiga nutri que também anota tudo e não acha nada."
   }
  ],
@@ -376,20 +376,20 @@
    "in": "cut",
    "lines": [
     {
-     "t": "Montar o plano",
-     "at": 23.57,
+     "t": "O plano dela vai sair",
+     "at": 23.6,
      "size": "med",
      "y": 700
     },
     {
-     "t": "em cima de um",
-     "at": 24.5,
+     "t": "em cima do que eu",
+     "at": 24.95,
      "size": "med",
      "y": 800
     },
     {
-     "t": "**acho que ela disse.**",
-     "at": 25.45,
+     "t": "**consegui lembrar.**",
+     "at": 25.75,
      "size": "big",
      "y": 930
     }
@@ -443,7 +443,7 @@
    "#vidadenutricionista",
    "#nutri"
   ],
-  "alt": "Reels com fotos reais anotadas à mão. Uma mesa bagunçada com cadernos e post-its e a frase Ela tinha o quê mesmo?, com as etiquetas intestino preso e refluxo. Depois, uma mão escrevendo no caderno: plano alimentar da Camila, café da manhã com interrogações. Uma seta desenhada sobre papéis soltos não aponta para nada. Um post-it amarelo diz só café. No WhatsApp, um áudio de 12 segundos que ela mandou para si mesma. A mesa do começo volta: ela contou tudo em uma hora de consulta, e sobrou isso. Fecha com montar o plano em cima de um acho que ela disse e uma folha de envio para uma amiga nutri.",
+  "alt": "Reels com fotos reais anotadas à mão. Uma mesa bagunçada com cadernos e post-its e a frase Ela tinha o quê mesmo?, com as etiquetas intestino preso e refluxo. Depois, uma mão escrevendo no caderno: plano alimentar da Camila, café da manhã com interrogações. Uma seta desenhada sobre papéis soltos não aponta para nada. Um post-it amarelo diz só café. No WhatsApp, um áudio de 12 segundos que ela mandou para si mesma. A mesa do começo volta: ela contou tudo em uma hora de consulta, e sobrou isso. Fecha com o plano dela vai sair em cima do que eu consegui lembrar e uma folha de envio para uma amiga nutri.",
   "primeiro_comentario": "Qual é o seu esconderijo de anotação: caderno, post-it ou áudio pra si mesma?"
  }
 }

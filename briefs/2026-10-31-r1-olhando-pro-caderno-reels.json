@@ -1,0 +1,542 @@
+{
+ "_nota": "Reels 1 de 5 (31/10/2026), série 'a dor e a Cauly': a nutri anota no caderno em vez de olhar a paciente; Cauly grava e transcreve a consulta e gera o resumo clínico. Tipo COMENTAR (Comenta CAULY). Voz Carla eleven_v4, atempo 1,08. Fotos Pexels 15319021, 15319046, 15319019, 7128758. Tela: demo aprovada 27/10 (transcrição ~80 s, contexto após a consulta ~91,6 s).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 39.9,
+ "vo": [
+  {
+   "at": 0.15,
+   "end": 2.81,
+   "text": "Eu passava a consulta inteira olhando pro caderno."
+  },
+  {
+   "at": 3.24,
+   "end": 4.09,
+   "text": "E não pra ela."
+  },
+  {
+   "at": 4.52,
+   "end": 10.96,
+   "text": "A Juliana me contava da rotina, do intestino, do café que ela pula, e eu tentando escrever tudo antes de esquecer."
+  },
+  {
+   "at": 11.39,
+   "end": 14.83,
+   "text": "Só que, enquanto eu anotava uma frase, ela já tava na próxima."
+  },
+  {
+   "at": 15.26,
+   "end": 19.87,
+   "text": "E à noite, na hora do plano, eu tinha meia página de setas e nenhuma certeza."
+  },
+  {
+   "at": 20.59,
+   "end": 21.81,
+   "text": "Não era falta de atenção."
+  },
+  {
+   "at": 22.23,
+   "end": 24.36,
+   "text": "Era eu fazendo duas coisas ao mesmo tempo."
+  },
+  {
+   "at": 24.99,
+   "end": 33.11,
+   "text": "Na Cauly, a consulta é gravada e transcrita enquanto você atende. E no fim, o que ela contou vira o resumo clínico da paciente, pronto pra hora do plano."
+  },
+  {
+   "at": 33.54,
+   "end": 34.75,
+   "text": "Agora eu olho pra ela."
+  },
+  {
+   "at": 35.18,
+   "end": 36.09,
+   "text": "Quer ver como funciona?"
+  },
+  {
+   "at": 36.52,
+   "end": 37.39,
+   "text": "Comenta CAULY."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 3.24,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 4.4,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.9,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 6.25,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 7.2,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.9,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 11.25,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 11.6,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 12.7,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 13.8,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 15.15,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 16.6,
+   "type": "clack",
+   "g": 0.35
+  },
+  {
+   "at": 17.3,
+   "type": "clack",
+   "g": 0.35
+  },
+  {
+   "at": 18.0,
+   "type": "clack",
+   "g": 0.35
+  },
+  {
+   "at": 18.75,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 20.45,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 24.85,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 33.4,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 35.05,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 35.6,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 36.5,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 36.67,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 36.84,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 37.4,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 38.0,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319021-jpg.jpg",
+   "topo": true,
+   "cont": true,
+   "escuro": 0.2,
+   "zoom": [
+    1.06,
+    1.18
+   ],
+   "origem": "30% 45%",
+   "lines": [
+    {
+     "t": "Eu passava a consulta",
+     "at": -0.25,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "olhando pro **caderno.**",
+     "at": -0.1,
+     "size": "big",
+     "y": 345
+    }
+   ],
+   "notas": [
+    {
+     "at": 3.24,
+     "t": "e não pra ela.",
+     "x": 110,
+     "y": 1520,
+     "rot": -4,
+     "size": 84
+    }
+   ]
+  },
+  {
+   "at": 4.45,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319046-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.25,
+   "zoom": [
+    1.04,
+    1.14
+   ],
+   "notas": [
+    {
+     "at": 4.9,
+     "t": "rotina",
+     "x": 110,
+     "y": 250,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 6.25,
+     "t": "intestino",
+     "x": 110,
+     "y": 360,
+     "rot": 2,
+     "tipo": "chip"
+    },
+    {
+     "at": 7.2,
+     "t": "pula o café",
+     "x": 110,
+     "y": 470,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 8.9,
+     "t": "antes de esquecer...",
+     "x": 120,
+     "y": 1560,
+     "rot": -4,
+     "size": 78
+    }
+   ]
+  },
+  {
+   "at": 11.3,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319019-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.3,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "notas": [
+    {
+     "at": 11.6,
+     "t": "intestino preso desde...",
+     "x": 100,
+     "y": 260,
+     "rot": -3,
+     "size": 70
+    },
+    {
+     "at": 12.7,
+     "t": "dorme tarde porque...",
+     "x": 100,
+     "y": 400,
+     "rot": -2,
+     "size": 70
+    },
+    {
+     "at": 13.8,
+     "t": "no trabalho ela...",
+     "x": 100,
+     "y": 540,
+     "rot": -4,
+     "size": 70
+    }
+   ]
+  },
+  {
+   "at": 15.2,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/7128758-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.45,
+   "zoom": [
+    1.02,
+    1.1
+   ],
+   "setas": [
+    {
+     "at": 16.6,
+     "dur": 0.6,
+     "d": "M 180 760 C 320 640, 520 820, 640 700 M 640 700 l -40 -40 M 640 700 l -54 18"
+    },
+    {
+     "at": 17.3,
+     "dur": 0.6,
+     "d": "M 760 980 C 620 1100, 420 1000, 300 1140 M 300 1140 l 10 -56 M 300 1140 l 56 -6"
+    },
+    {
+     "at": 18.0,
+     "dur": 0.6,
+     "d": "M 220 1320 C 400 1260, 560 1420, 820 1330 M 820 1330 l -52 -24 M 820 1330 l -30 46"
+    }
+   ],
+   "notas": [
+    {
+     "at": 18.75,
+     "t": "nenhuma certeza.",
+     "x": 140,
+     "y": 1560,
+     "rot": -3,
+     "size": 90
+    }
+   ],
+   "lines": [
+    {
+     "t": "À noite, na hora",
+     "at": 15.3,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "do **plano...**",
+     "at": 16.1,
+     "size": "big",
+     "y": 345
+    }
+   ]
+  },
+  {
+   "at": 20.5,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Não era falta",
+     "at": 20.59,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "de **atenção.**",
+     "at": 21.1,
+     "size": "big",
+     "y": 800,
+     "dimAt": 22.1
+    },
+    {
+     "t": "Era eu fazendo",
+     "at": 22.23,
+     "size": "med",
+     "y": 960
+    },
+    {
+     "t": "**duas coisas** ao mesmo tempo.",
+     "at": 23.0,
+     "size": "med",
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "at": 24.9,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 80.0,
+   "quadros": [
+    {
+     "at": 24.9,
+     "x": 980,
+     "y": 0,
+     "w": 940
+    },
+    {
+     "at": 26.3,
+     "x": 1390,
+     "y": 110,
+     "w": 530,
+     "dur": 0.9
+    },
+    {
+     "at": 28.6,
+     "x": 140,
+     "y": 40,
+     "w": 480,
+     "dur": 0.01
+    },
+    {
+     "at": 30.2,
+     "x": 140,
+     "y": 120,
+     "w": 480,
+     "dur": 2.5
+    }
+   ],
+   "lines": [
+    {
+     "t": "Gravada e **transcrita.**",
+     "at": 25.0,
+     "size": "big",
+     "y": 250,
+     "out": 28.45
+    },
+    {
+     "t": "Vira o **resumo clínico.**",
+     "at": 28.75,
+     "size": "big",
+     "y": 210
+    }
+   ],
+   "cuts": [
+    {
+     "at": 28.6,
+     "from": 91.6
+    }
+   ],
+   "cy": 540
+  },
+  {
+   "at": 33.45,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319021-jpg.jpg",
+   "topo": true,
+   "in": "cut",
+   "escuro": 0.35,
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "origem": "30% 40%",
+   "lines": [
+    {
+     "t": "Agora eu olho",
+     "at": 33.54,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "**pra ela.**",
+     "at": 34.1,
+     "size": "big",
+     "y": 365
+    }
+   ]
+  },
+  {
+   "at": 35.1,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Quer ver como<br>funciona?",
+   "palavra": "CAULY",
+   "ttoque": 35.6,
+   "tdig": [
+    36.5,
+    37.0
+   ],
+   "tpub": 37.4
+  },
+  {
+   "at": 37.85,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 38.0,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Eu passava a consulta inteira olhando pro caderno. E não pra paciente.\n\nEnquanto anotava uma frase, ela já estava na próxima. À noite, na hora do plano, sobrava meia página de setas e nenhuma certeza. Não era falta de atenção: era fazer duas coisas ao mesmo tempo.\n\nNa Cauly, a consulta é gravada e transcrita enquanto você atende, e o que a paciente contou vira o resumo clínico dela, pronto pra hora do plano.\n\nQuer ver como funciona? Comenta CAULY.",
+  "hashtags": [
+   "#nutricionista",
+   "#consultanutricional",
+   "#vidadenutricionista",
+   "#anamnesenutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos reais e telas da plataforma. Uma nutricionista anota num caderno enquanto o paciente fala, com a frase Eu passava a consulta olhando pro caderno. Etiquetas aparecem: rotina, intestino, pula o café; anotações ficam pela metade; à noite, uma folha cheia de setas e a nota nenhuma certeza. Depois, a tela da Cauly grava e transcreve a consulta e mostra o contexto da paciente após a consulta, com a etiqueta Demonstração com paciente fictícia. No fim, a nutricionista olha para a paciente e uma folha de comentários recebe a palavra CAULY.",
+  "primeiro_comentario": "Você anota durante a consulta ou depois que a paciente sai?"
+ }
+}

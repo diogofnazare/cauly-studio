@@ -504,10 +504,16 @@
 .fn { position: absolute; font: 400 74px/1.05 var(--hand); color: var(--paper); white-space: nowrap; text-shadow: 0 4px 18px rgba(0,0,0,.6); transform-origin: 0 50%; will-change: transform, opacity; }
 .fn.postit { width: 330px; height: 330px; padding: 46px 34px; white-space: normal; background: var(--marca-texto); color: var(--ink); text-shadow: none; box-shadow: 0 30px 60px rgba(0,0,0,.45); border-radius: 4px; transform-origin: 50% 50%; }
 .fn.check b { display: inline-block; margin-right: 22px; color: var(--marca-texto); }
-.fn.chip { padding: 12px 30px; background: var(--paper); color: var(--ink); text-shadow: none; border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+.fn.chip { width: auto; height: auto; display: block; border: 0; gap: 0; font: 600 46px/1.2 var(--sans); letter-spacing: -.01em; padding: 16px 30px; background: var(--paper); color: var(--ink); text-shadow: none; border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,.4); }
 .msg .lt { margin: 8px 0 0; font: 500 30px/1.32 var(--sans); opacity: .9; }
 .escbg { position: absolute; inset: 0; overflow: hidden; }
 .escbg img { width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(.38); transform: scale(1.1); }
+.tela { position: absolute; left: 60px; width: 960px; border-radius: 26px; overflow: hidden; background: var(--paper); box-shadow: 0 50px 110px rgba(0,0,0,.18), 0 0 0 1.5px var(--border); will-change: transform, opacity; }
+.tela .tb { height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 20px; background: var(--surface); border-bottom: 1.5px solid var(--border); font: 600 20px var(--sans); color: var(--muted); }
+.tela .tb i { width: 13px; height: 13px; border-radius: 50%; background: var(--border); }
+.tela .tb span { margin-left: 14px; }
+.tela .vp { position: relative; overflow: hidden; }
+.tela .tv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 </style>
 </head>
 <body>
@@ -1089,6 +1095,24 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         set(T, { opacity: 1 - prog(t, s.tgo ?? 1e9, (s.tgo ?? 1e9) + .2), transform: `translateY(${-go * 160}px)` });
         const z = s.zoom ? prog(t, s.zoom[0], s.zoom[1], ease.inOut) : 0; // s.zoom = [t0, t1, escala, foco y no quadro], como no zap2
         set(ph.el, { transformOrigin: `50% ${(s.zoom ? s.zoom[3] : 960) - y0}px`, transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px) scale(${s.zoom ? lerp(1, s.zoom[2], z) : 1})` });
+      };
+    },
+    // ===== 31/10/2026: tela real da Cauly (trecho da demo aprovada, 1920x1080) num cartão de navegador; a câmera
+    // enquadra regiões da tela (s.quadros [{at, x, y, w}] em px da demo) e o vídeo segue s.from / s.cuts como os clipes.
+    // Use com theme "light". s.ch = altura do cartão; s.cy = topo do cartão; s.etiqueta = rodapé.
+    tela(s, e) {
+      const CW = 960, CH = s.ch ?? 1100, CY = s.cy ?? 470;
+      const C = el("div", "tela", `<div class="tb"><i></i><i></i><i></i><span>app.cauly.co</span></div><div class="vp"></div>`); e.appendChild(C);
+      set(C, { top: CY + "px", height: CH + 46 + "px" });
+      const vp = $(".vp", C); set(vp, { height: CH + "px" });
+      s.v = videoEl(s.src); s.v.className = "tv"; vp.appendChild(s.v);
+      const TG = el("div", "tagf", s.etiqueta || "Demonstração com paciente fictícia"); e.appendChild(TG); set(TG, { top: Math.max(1700, CY + CH + 46 + 28) + "px", bottom: "auto" });
+      const Q = s.quadros || [{ at: s.at, x: 0, y: 0, w: 1920 }];
+      return (t) => {
+        const pe = spring(t, s.at, "settle");
+        set(C, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 160}px) scale(${lerp(.94, 1, clamp(pe))})` });
+        let q = { ...Q[0] }; for (let k = 1; k < Q.length; k++) { const p = prog(t, Q[k].at, Q[k].at + (Q[k].dur ?? .7), ease.inOut); if (p <= 0) break; q = { x: lerp(q.x, Q[k].x, p), y: lerp(q.y, Q[k].y, p), w: lerp(q.w, Q[k].w, p) }; }
+        const sc = CW / q.w; set(s.v, { transform: `translate(${-q.x * sc}px, ${-q.y * sc}px) scale(${sc})` });
       };
     },
     // ===== refação 31/10/2026: foto real em tela cheia já no quadro 1, anotada à mão (notas, post-it, setas desenhadas) =====
