@@ -1,0 +1,449 @@
+{
+ "_nota": "Reels 'Ela tinha o quê mesmo?' v2 (31/10/2026), refação do Reels da consulta publicado em 27/10 ('Você ainda prescreve tentando lembrar...', 74 s, 249 views). Tipo COMPARTILHAR. Diagnóstico em https://claude.ai/artifact/9hDiWYAfA78e6HFQU5HnhH: v1 longo (74 s), fichas e silhuetas desenhadas, solução de produto no fim. v2: 33 s, só a dor, foto real da mesa bagunçada já no quadro 1 com o gancho, três anotações que não dizem nada (seta, post-it, áudio), fecho volta à foto do gancho (sobrou isso), CTA de envio com o gesto na tela. Voz Fernanda eleven_v4 take A, atempo 1,06. Fotos Pexels novas: 5185078, 9430880, 7128770, 12911220. Avatares do envio: acervo foto/ia/nutri-escuta.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 33.0,
+ "vo": [
+  {
+   "at": 0.15,
+   "end": 3.9,
+   "text": "Ela tinha o quê mesmo? Intestino preso ou refluxo?"
+  },
+  {
+   "at": 4.35,
+   "end": 8.1,
+   "text": "Eu tô montando o plano da Camila, e não lembro o que ela disse sobre o café da manhã."
+  },
+  {
+   "at": 8.56,
+   "end": 11.65,
+   "text": "Aí eu abro o caderno, e tem uma seta que não aponta pra nada."
+  },
+  {
+   "at": 12.03,
+   "end": 14.7,
+   "text": "Vou no post-it, e tá escrito só a palavra café."
+  },
+  {
+   "at": 15.07,
+   "end": 18.64,
+   "text": "E o áudio que eu gravei pra mim mesma tem mais barulho de rua do que paciente."
+  },
+  {
+   "at": 19.38,
+   "end": 21.77,
+   "text": "Ela me contou tudo em uma hora de consulta."
+  },
+  {
+   "at": 22.13,
+   "end": 22.97,
+   "text": "E sobrou isso."
+  },
+  {
+   "at": 23.57,
+   "end": 26.74,
+   "text": "Agora eu vou montar o plano em cima de um acho que ela disse."
+  },
+  {
+   "at": 27.24,
+   "end": 30.47,
+   "text": "Manda pra aquela amiga nutri que também anota tudo e não acha nada."
+  }
+ ],
+ "keywords": [
+  "quê",
+  "refluxo",
+  "camila",
+  "café",
+  "caderno",
+  "seta",
+  "post-it",
+  "áudio",
+  "rua",
+  "tudo",
+  "isso",
+  "acho",
+  "amiga"
+ ],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 1.85,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 2.6,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 4.3,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.5,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 6.9,
+   "type": "tick",
+   "g": 0.5
+  },
+  {
+   "at": 8.5,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 9.5,
+   "type": "riser",
+   "g": 0.3
+  },
+  {
+   "at": 11.0,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 11.97,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 15.25,
+   "type": "notif",
+   "g": 0.5
+  },
+  {
+   "at": 15.9,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 19.3,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 22.13,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 28.6,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 29.6,
+   "type": "pop",
+   "g": 0.7
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "cont": true,
+   "src": "assets/acervo/foto/pexels/5185078-jpg.jpg",
+   "escuro": 0.32,
+   "topo": true,
+   "zoom": [
+    1.06,
+    1.16
+   ],
+   "lines": [
+    {
+     "t": "Ela tinha o",
+     "at": -0.25,
+     "size": "big",
+     "y": 240
+    },
+    {
+     "t": "**quê** mesmo?",
+     "at": -0.1,
+     "size": "big",
+     "y": 355
+    }
+   ],
+   "notas": [
+    {
+     "at": 1.85,
+     "t": "intestino preso?",
+     "tipo": "chip",
+     "x": 110,
+     "y": 1250,
+     "rot": -4,
+     "size": 64
+    },
+    {
+     "at": 2.6,
+     "t": "refluxo?",
+     "tipo": "chip",
+     "x": 560,
+     "y": 1420,
+     "rot": 3,
+     "size": 64
+    }
+   ]
+  },
+  {
+   "at": 4.3,
+   "kind": "cena",
+   "scene": "foto",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/9430880-jpg.jpg",
+   "escuro": 0.35,
+   "topo": true,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "notas": [
+    {
+     "at": 4.5,
+     "t": "Plano alimentar · Camila",
+     "tipo": "chip",
+     "x": 110,
+     "y": 230,
+     "rot": -2,
+     "size": 56
+    },
+    {
+     "at": 6.9,
+     "t": "café da manhã: ???",
+     "x": 120,
+     "y": 380,
+     "rot": -3,
+     "size": 86
+    }
+   ]
+  },
+  {
+   "at": 8.5,
+   "kind": "cena",
+   "scene": "foto",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/7128770-jpg.jpg",
+   "escuro": 0.3,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "setas": [
+    {
+     "at": 9.5,
+     "dur": 0.9,
+     "d": "M 230 1050 C 380 760, 640 1180, 800 830 C 860 700, 760 620, 700 700 M 700 700 l 8 -62 M 700 700 l 58 22"
+    }
+   ],
+   "notas": [
+    {
+     "at": 11.0,
+     "t": "pra onde?",
+     "x": 560,
+     "y": 520,
+     "rot": -6,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "at": 11.9,
+   "kind": "cena",
+   "scene": "foto",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/12911220-jpg.jpg",
+   "escuro": 0.2,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "origem": "40% 45%",
+   "notas": [
+    {
+     "at": 11.95,
+     "t": "café",
+     "tipo": "postit",
+     "x": 330,
+     "y": 650,
+     "rot": -5,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "at": 14.95,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Eu (Você)",
+     "status": "Mensagem para você mesma"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "lembrar: Camila retorno em 30 dias",
+      "me": true,
+      "h": "09:58"
+     },
+     {
+      "k": "aud",
+      "dur": "0:12",
+      "me": true,
+      "at": 15.25,
+      "h": "10:42",
+      "play": [
+       15.9,
+       18.6
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "t": "mais barulho de rua",
+     "at": 16.6,
+     "size": "med",
+     "y": 1730
+    },
+    {
+     "t": "do que paciente.",
+     "at": 17.4,
+     "size": "med",
+     "y": 1820
+    }
+   ]
+  },
+  {
+   "at": 19.3,
+   "kind": "cena",
+   "scene": "foto",
+   "in": "cut",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/5185078-jpg.jpg",
+   "escuro": 0.55,
+   "topo": true,
+   "zoom": [
+    1.16,
+    1.3
+   ],
+   "lines": [
+    {
+     "t": "Ela me contou **tudo**",
+     "at": 19.38,
+     "size": "big",
+     "y": 260
+    },
+    {
+     "t": "em uma hora de consulta.",
+     "at": 20.5,
+     "size": "med",
+     "y": 380,
+     "dimAt": 22.0
+    },
+    {
+     "t": "E sobrou **isso.**",
+     "at": 22.13,
+     "size": "big",
+     "y": 560
+    }
+   ]
+  },
+  {
+   "at": 23.5,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Montar o plano",
+     "at": 23.57,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "em cima de um",
+     "at": 24.5,
+     "size": "med",
+     "y": 800
+    },
+    {
+     "t": "**acho que ela disse.**",
+     "at": 25.45,
+     "size": "big",
+     "y": 930
+    }
+   ]
+  },
+  {
+   "at": 27.1,
+   "kind": "cena",
+   "scene": "envia",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Manda pra amiga nutri<br>que anota tudo e<br>não acha nada.",
+   "alvo": 1,
+   "ttoque": 28.6,
+   "tenvia": 29.6,
+   "pessoas": [
+    {
+     "nome": "Mãe",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-mae.jpg"
+    },
+    {
+     "nome": "Juliana<br>nutri",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-juliana.jpg"
+    },
+    {
+     "nome": "Renata",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-renata.jpg"
+    },
+    {
+     "nome": "Carol",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-carol.jpg"
+    }
+   ]
+  },
+  {
+   "at": 30.6,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 30.75,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Ela tinha o quê mesmo? Intestino preso ou refluxo?\n\nVocê abre o caderno e acha uma seta que não aponta pra nada. O post-it diz só café. E o áudio que você gravou pra si mesma tem mais barulho de rua do que paciente.\n\nEla contou tudo em uma hora de consulta. E sobrou isso.\n\nManda pra aquela amiga nutri que também anota tudo e não acha nada.",
+  "hashtags": [
+   "#nutricionista",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#vidadenutricionista",
+   "#nutri"
+  ],
+  "alt": "Reels com fotos reais anotadas à mão. Uma mesa bagunçada com cadernos e post-its e a frase Ela tinha o quê mesmo?, com as etiquetas intestino preso e refluxo. Depois, uma mão escrevendo no caderno: plano alimentar da Camila, café da manhã com interrogações. Uma seta desenhada sobre papéis soltos não aponta para nada. Um post-it amarelo diz só café. No WhatsApp, um áudio de 12 segundos que ela mandou para si mesma. A mesa do começo volta: ela contou tudo em uma hora de consulta, e sobrou isso. Fecha com montar o plano em cima de um acho que ela disse e uma folha de envio para uma amiga nutri.",
+  "primeiro_comentario": "Qual é o seu esconderijo de anotação: caderno, post-it ou áudio pra si mesma?"
+ }
+}

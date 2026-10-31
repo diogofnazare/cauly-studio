@@ -34,3 +34,16 @@ salvar quando a dor tem um antídoto prático.
   (três trocas) e CTA de uma palavra com o comentário digitado na tela (cena `comenta`). Pausas entre falas de 0,2 a 0,45 s:
   pausa longa no meio da fala derruba o ritmo (feedback de 30/10); o único respiro maior é o corte da música antes da virada.
 Medir 48 h depois de publicar (views, retenção em 3 s, tempo médio, envios, salvamentos) e registrar em `docs/ganchos.md`.
+
+## 4. O que os números de 09 a 30/10 mostraram (31/10/2026)
+Lidos no Insights do Instagram e do Business Suite (diagnóstico completo: https://claude.ai/artifact/9hDiWYAfA78e6HFQU5HnhH).
+Os Reels narrados em motion de 25 a 30/10 tiveram 51 a 273 views e tempo médio de 7 a 9 s em vídeos de 57 a 79 s;
+os três melhores da conta (761 a 1.053 views) têm uma pessoa real falando. Daqui em diante:
+- 30 a 33 s, nunca acima de 40 s.
+- Quadro 1 é uma foto real com o gancho já escrito (cena `foto` com `cont: true` e `lines` com `at` negativo). Nada de
+  caixa vazia, linha-esqueleto ou silhueta: chat e WhatsApp com texto de verdade (`escada` aceita `texto`).
+- Gente na tela: mãos, mesa, rosto de foto de banco; anotação à mão por cima (`notas`: nota, chip, post-it, check; `setas`).
+- CTA de uma palavra ou de envio, com o gesto na tela. Sem pitch de produto em Reels de dor.
+- Não repetir o mesmo tema dois dias seguidos.
+Refações feitas assim: `briefs/2026-10-31-parei-de-prescrever-ia-v2-reels.json` (comentar) e
+`briefs/2026-10-31-ela-tinha-o-que-mesmo-v2-reels.json` (compartilhar).

@@ -36,7 +36,8 @@ def main():
     _, beats = librosa.beat.beat_track(y=librosa.resample(mono, orig_sr=SR, target_sr=22050), sr=22050)
     bt = librosa.frames_to_time(beats, sr=22050)
     period = float(np.median(np.diff(bt)))
-    snap = lambda s: float(bt[np.argmin(abs(bt - s))])
+    # encaixa na batida mais próxima só se houver uma perto (o detector às vezes perde as batidas do fim da faixa)
+    snap = lambda s: (lambda b: b if abs(b - s) <= period else s)(float(bt[np.argmin(abs(bt - s))]))
 
     segs = []
     for s in a.seg:

@@ -493,6 +493,21 @@
 .comenta .ph { color: var(--muted); } .comenta .cur { display: inline-block; width: 3px; height: 40px; background: var(--moss); margin-left: 3px; }
 .comenta .pb { font: 800 32px var(--sans); color: var(--moss); will-change: opacity, transform; }
 .comenta .dedo { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); will-change: transform, opacity, left, top; }
+
+/* ===== refação 31/10/2026: cena foto (foto real anotada à mão) ===== */
+.fto { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+.fto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
+.fto .dk { position: absolute; inset: 0; background: var(--ink); }
+.fto .tp { position: absolute; left: 0; right: 0; top: 0; height: 900px; background: linear-gradient(rgba(0,0,0,.72), transparent); }
+.fto .fsv { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.fto .fsv path { fill: none; stroke: var(--marca-texto); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.fn { position: absolute; font: 400 74px/1.05 var(--hand); color: var(--paper); white-space: nowrap; text-shadow: 0 4px 18px rgba(0,0,0,.6); transform-origin: 0 50%; will-change: transform, opacity; }
+.fn.postit { width: 330px; height: 330px; padding: 46px 34px; white-space: normal; background: var(--marca-texto); color: var(--ink); text-shadow: none; box-shadow: 0 30px 60px rgba(0,0,0,.45); border-radius: 4px; transform-origin: 50% 50%; }
+.fn.check b { display: inline-block; margin-right: 22px; color: var(--marca-texto); }
+.fn.chip { padding: 12px 30px; background: var(--paper); color: var(--ink); text-shadow: none; border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+.msg .lt { margin: 8px 0 0; font: 500 30px/1.32 var(--sans); opacity: .9; }
+.escbg { position: absolute; inset: 0; overflow: hidden; }
+.escbg img { width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(.38); transform: scale(1.1); }
 </style>
 </head>
 <body>
@@ -1076,6 +1091,27 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         set(ph.el, { transformOrigin: `50% ${(s.zoom ? s.zoom[3] : 960) - y0}px`, transform: `translateY(${(1 - pe) * 500 - go * (y0 - 150)}px) scale(${s.zoom ? lerp(1, s.zoom[2], z) : 1})` });
       };
     },
+    // ===== refação 31/10/2026: foto real em tela cheia já no quadro 1, anotada à mão (notas, post-it, setas desenhadas) =====
+    // s.src, s.escuro (0-1), s.zoom [de, até], s.origem, s.topo (sombra em cima para frase), s.notas [{at, t, x, y, rot, size, tipo: nota|postit|check, out}],
+    // s.setas [{at, d (path SVG no quadro 1080x1920), dur}]
+    foto(s, e) {
+      const F = el("div", "fto", `<img src="${base}${s.src}"><div class="dk"></div>${s.topo ? '<div class="tp"></div>' : ""}`); e.appendChild(F);
+      const im = $("img", F); set($(".dk", F), { opacity: s.escuro ?? .25 }); if (s.origem) im.style.transformOrigin = s.origem;
+      const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("viewBox", "0 0 1080 1920"); sv.setAttribute("class", "fsv"); F.appendChild(sv);
+      const SE = (s.setas || []).map((a) => { const pa = document.createElementNS("http://www.w3.org/2000/svg", "path"); pa.setAttribute("d", a.d); sv.appendChild(pa); const L = pa.getTotalLength ? pa.getTotalLength() : 1200; pa.style.strokeDasharray = L; pa.style.strokeDashoffset = L; return { ...a, el: pa, L }; });
+      const N = (s.notas || []).map((n) => { const tp = n.tipo || "nota"; const d = el("div", "fn " + tp, tp === "check" ? `<b>✓</b>${n.t}` : n.t);
+        set(d, { left: n.x + "px", top: n.y + "px", fontSize: n.size ? n.size + "px" : "" }); if (n.w) d.style.width = n.w + "px"; F.appendChild(d); return { ...n, el: d, tp }; });
+      const z0 = (s.zoom || [1.04, 1.14])[0], z1 = (s.zoom || [1.04, 1.14])[1];
+      return (t) => {
+        const pe = spring(t, s.at, "settle"), z = prog(t, s.at, s.end + .2, ease.linear);
+        set(F, { opacity: s.cont ? 1 : clamp(pe * 3) });
+        set(im, { transform: `scale(${lerp(z0, z1, z)}) translateY(${lerp(0, -24, z)}px)` });
+        SE.forEach((a) => set(a.el, { strokeDashoffset: a.L * (1 - prog(t, a.at, a.at + (a.dur ?? .5), ease.out)) }));
+        N.forEach((n) => { const p = spring(t, n.at, "pop"), o = n.out ? 1 - prog(t, n.out, n.out + .2) : 1;
+          set(n.el, { opacity: clamp(p * 2) * o, transform: `rotate(${n.rot ?? -3}deg) scale(${lerp(n.tp === "postit" ? 1.6 : .5, 1, clamp(p, 0, 1.15))})` });
+          if (n.tp === "check") { const q = spring(t, n.at + .25, "pop"); set($("b", n.el), { opacity: clamp(q * 2), transform: `scale(${lerp(.2, 1, clamp(q, 0, 1.2))})` }); } });
+      };
+    },
     // foto real em tela cheia (festa, almoço de família) com o balão de fala de quem pergunta; a câmera aproxima devagar
     festa(s, e) {
       const F = el("div", "festa", `<img src="${base}${s.src}"><div class="sh"></div>${s.fala ? `<div class="fala">${s.fala}${s.quem ? `<small>${s.quem}</small>` : ""}</div>` : ""}${s.rec ? `<div class="rec"><i></i>REC <span>00:00</span></div>` : ""}`); e.appendChild(F);
@@ -1264,13 +1300,14 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     // a escada do que a IA não sabia (no topo) e o chat embaixo: o degrau acende em amarelo (?) quando falta algo
     // e fica verde (✓) quando a nutri resolve na mão; as mensagens sobem como num chat
     escada(s, e) {
-      const L = s.degraus || ["Eu", "A paciente", "Meus modelos", "Onde colocar"], H = [80, 130, 180, 230], off = (4 - L.length) * 119;
+      const L = s.degraus || ["Eu", "A paciente", "Meus modelos", "Onde colocar"], H = s.alturas || [80, 130, 180, 230], off = (4 - L.length) * 119;
+      if (s.bg) { const G = el("div", "escbg", `<img src="${base}${s.bg}">`); e.appendChild(G); }
       const E = el("div", "esc"); e.appendChild(E);
       const st = L.map((l, k) => { const d = el("div", "stp", `<span class="ic"></span>${l}`); set(d, { left: off + k * 238 + "px", height: H[k] + "px", transformOrigin: "50% 100%" }); E.appendChild(d); return d; });
-      const C = el("div", "chat", `<div class="ch"><i></i>Chat · IA</div><div class="bd"></div><div class="inp">Escreva uma mensagem</div>`); e.appendChild(C); set(C, { top: "640px", height: "720px" });
+      const C = el("div", "chat", `<div class="ch"><i></i>Chat · IA</div><div class="bd"></div><div class="inp">Escreva uma mensagem</div>`); e.appendChild(C); set(C, { top: (s.chatY ?? 640) + "px", height: (s.chatH ?? 720) + "px" });
       const B = $(".bd", C), bars = (W) => W.map((w) => `<s style="width:${w}px"></s>`).join("");
       const M = (s.msgs || []).map((m) => { let h = m.t || "";
-        if (m.tipo === "longo") h = `<small>${m.label}</small>` + bars([520, 470, 540, 380, 500]);
+        if (m.tipo === "longo") h = `<small>${m.label}</small>` + (m.texto ? `<p class="lt">${m.texto}</p>` : bars([520, 470, 540, 380, 500]));
         if (m.tipo === "arquivos") h = m.arquivos.map((f) => `<div class="fl"><i></i>${f}</div>`).join("");
         if (m.tipo === "plano") h = `<small>${m.label}</small>` + m.linhas.map((r) => `<div class="pr${r[2] ? " ctg" : ""}"><em>${r[0]}</em>${r[1]}<i class="rs"></i>${r[2] ? `<b class="tg">${r[2]}</b>` : ""}</div>`).join("");
         if (m.tipo === "corrido") h = bars([600, 580, 610, 540, 600, 570, 590, 420]);
