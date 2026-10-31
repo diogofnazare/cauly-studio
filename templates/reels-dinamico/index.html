@@ -496,14 +496,23 @@
 
 /* ===== refação 31/10/2026: cena foto (foto real anotada à mão) ===== */
 .fto { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
-.fto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
+.fto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
 .fto .dk { position: absolute; inset: 0; background: var(--ink); }
 .fto .tp { position: absolute; left: 0; right: 0; top: 0; height: 900px; background: linear-gradient(rgba(0,0,0,.72), transparent); }
 .fto .fsv { position: absolute; inset: 0; width: 1080px; height: 1920px; }
-.fto .fsv path { fill: none; stroke: var(--marca-texto); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.fto .fsv path { fill: none; stroke: var(--paper); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .fn { position: absolute; font: 400 74px/1.05 var(--hand); color: var(--paper); white-space: nowrap; text-shadow: 0 4px 18px rgba(0,0,0,.6); transform-origin: 0 50%; will-change: transform, opacity; }
 .fn.postit { width: 330px; height: 330px; padding: 46px 34px; white-space: normal; background: var(--marca-texto); color: var(--ink); text-shadow: none; box-shadow: 0 30px 60px rgba(0,0,0,.45); border-radius: 4px; transform-origin: 50% 50%; }
 .fn.check b { display: inline-block; margin-right: 22px; color: var(--marca-texto); }
+.fn.stamp { font: 800 64px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--paper); padding: 18px 34px; border: 8px solid var(--paper); border-radius: 14px; background: rgba(0,0,0,.28); text-shadow: none; transform-origin: 50% 50%; }
+.fn.stamp.moss { background: var(--moss); border-color: var(--moss); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.fban { position: absolute; left: 40px; right: 40px; display: flex; gap: 22px; align-items: center; padding: 26px 30px; border-radius: 38px; background: rgba(245,245,245,.94); box-shadow: 0 24px 60px rgba(0,0,0,.35); font-family: var(--sans); color: var(--ink); will-change: transform, opacity; }
+.fban .av { flex: none; width: 92px; height: 92px; border-radius: 50%; overflow: hidden; background: #25D366; display: flex; align-items: center; justify-content: center; }
+.fban .av img { width: 100%; height: 100%; object-fit: cover; }
+.fban .c { min-width: 0; flex: 1; }
+.fban .h { display: flex; justify-content: space-between; font: 500 26px var(--sans); color: rgba(0,0,0,.5); }
+.fban b { display: block; font: 700 36px/1.2 var(--sans); margin-top: 2px; }
+.fban p { margin: 4px 0 0; font: 400 34px/1.25 var(--sans); }
 .fn.chip { width: auto; height: auto; display: block; border: 0; gap: 0; font: 600 46px/1.2 var(--sans); letter-spacing: -.01em; padding: 16px 30px; background: var(--paper); color: var(--ink); text-shadow: none; border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,.4); }
 .msg .lt { margin: 8px 0 0; font: 500 30px/1.32 var(--sans); opacity: .9; }
 .escbg { position: absolute; inset: 0; overflow: hidden; }
@@ -992,7 +1001,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
         set(Wd, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 120 - dn * 620}px)` });
         mass.setAttribute("opacity", String(prog(t, s.tdown - .1, s.tdown + .9)));
         const tp = spring(t, s.ttag ?? s.at + .4, "pop"); set(tg, { opacity: clamp(tp * 2), transform: `scale(${lerp(.6, 1, tp)})` });
-        items.forEach((d, k) => { const p = prog(t, s.tdown + .6 + k * .18, s.tdown + 1 + k * .18, ease.out); set(d, { opacity: p, transform: `translateX(-50%) translateY(${(1 - p) * 30}px)` }); });
+        items.forEach((d, k) => { const a = s.tits ? s.tits[k] : s.tdown + .6 + k * .18, p = prog(t, a, a + .4, ease.out); /* s.tits: instante de cada item (opcional) */ set(d, { opacity: p, transform: `translateX(-50%) translateY(${(1 - p) * 30}px)` }); });
       };
     },
     // ===== estrutura de retenção (30/10/2026) =====
@@ -1120,19 +1129,25 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     // s.setas [{at, d (path SVG no quadro 1080x1920), dur}]
     foto(s, e) {
       const F = el("div", "fto", `<img src="${base}${s.src}"><div class="dk"></div>${s.topo ? '<div class="tp"></div>' : ""}`); e.appendChild(F);
-      const im = $("img", F); set($(".dk", F), { opacity: s.escuro ?? .25 }); if (s.origem) im.style.transformOrigin = s.origem;
+      const im = $(":scope > img", F); set($(".dk", F), { opacity: s.escuro ?? .25 }); if (s.origem) im.style.transformOrigin = s.origem;
       const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("viewBox", "0 0 1080 1920"); sv.setAttribute("class", "fsv"); F.appendChild(sv);
       const SE = (s.setas || []).map((a) => { const pa = document.createElementNS("http://www.w3.org/2000/svg", "path"); pa.setAttribute("d", a.d); sv.appendChild(pa); const L = pa.getTotalLength ? pa.getTotalLength() : 1200; pa.style.strokeDasharray = L; pa.style.strokeDashoffset = L; return { ...a, el: pa, L }; });
       const N = (s.notas || []).map((n) => { const tp = n.tipo || "nota"; const d = el("div", "fn " + tp, tp === "check" ? `<b>✓</b>${n.t}` : n.t);
         set(d, { left: n.x + "px", top: n.y + "px", fontSize: n.size ? n.size + "px" : "" }); if (n.w) d.style.width = n.w + "px"; F.appendChild(d); return { ...n, el: d, tp }; });
+      // 31/10: banners de notificação que caem do topo (s.banners [{at, nome, txt, foto, app, out, y}]) e soco de zoom (s.punch [t])
+      const BN = (s.banners || []).map((b, k) => { const d = el("div", "fban", `<div class="av">${b.foto ? `<img src="${base}${b.foto}">` : ""}</div><div class="c"><div class="h"><span>${b.app || "WhatsApp"}</span><span>agora</span></div><b>${b.nome}</b><p>${b.txt}</p></div>`);
+        set(d, { top: (b.y ?? 90 + k * 210) + "px" }); F.appendChild(d); return { ...b, el: d }; });
       const z0 = (s.zoom || [1.04, 1.14])[0], z1 = (s.zoom || [1.04, 1.14])[1];
       return (t) => {
         const pe = spring(t, s.at, "settle"), z = prog(t, s.at, s.end + .2, ease.linear);
-        set(F, { opacity: s.cont ? 1 : clamp(pe * 3) });
-        set(im, { transform: `scale(${lerp(z0, z1, z)}) translateY(${lerp(0, -24, z)}px)` });
+        set(F, { opacity: s.cont || (s.in || "cut") === "cut" ? 1 : clamp(pe * 3) });
+        let pk = 0; (s.punch || []).forEach((a) => { const k = t - a; if (k >= 0 && k < .6) pk += .09 * Math.exp(-k * 7) * Math.min(1, k * 25); });
+        set(im, { transform: `scale(${lerp(z0, z1, z) + pk}) translateY(${lerp(0, -24, z)}px)` });
+        BN.forEach((b) => { const p = spring(t, b.at, "settle"), o = b.out ? 1 - prog(t, b.out, b.out + .25) : 1;
+          set(b.el, { opacity: clamp(p * 3) * o, transform: `translateY(${(1 - clamp(p, 0, 1.1)) * -260}px) scale(${lerp(.96, 1, clamp(p))})` }); });
         SE.forEach((a) => set(a.el, { strokeDashoffset: a.L * (1 - prog(t, a.at, a.at + (a.dur ?? .5), ease.out)) }));
         N.forEach((n) => { const p = spring(t, n.at, "pop"), o = n.out ? 1 - prog(t, n.out, n.out + .2) : 1;
-          set(n.el, { opacity: clamp(p * 2) * o, transform: `rotate(${n.rot ?? -3}deg) scale(${lerp(n.tp === "postit" ? 1.6 : .5, 1, clamp(p, 0, 1.15))})` });
+          set(n.el, { opacity: clamp(p * 2) * o, transform: `rotate(${n.rot ?? -3}deg) scale(${lerp(n.tp === "postit" ? 1.6 : n.tp.startsWith("stamp") ? 2.6 : .5, 1, clamp(p, 0, 1.15))})` });
           if (n.tp === "check") { const q = spring(t, n.at + .25, "pop"); set($("b", n.el), { opacity: clamp(q * 2), transform: `scale(${lerp(.2, 1, clamp(q, 0, 1.2))})` }); } });
       };
     },

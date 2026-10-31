@@ -38,6 +38,19 @@ em código: cenários, objetos, metáforas e animações próprias, **e não só
 - Fecho: pergunta para comentar ou "manda para uma colega nutri".
 - Identidade: DM Serif + Jakarta; preto, branco, verde moss; @caulyapp. Sem emoji, sem exclamação.
 
+## Ritmo dinâmico (Diego, 31/10/2026)
+- Duração de 20 a 40 s, com cerca de 75 palavras e voz em `--tempo 1.10`. A pausa é de 0,3 s entre frases, 0,6 s antes da virada e 0,5 s antes do CTA.
+- Gancho de 0 a 3 s com movimento e som desde o quadro 1. Pode ser uma notificação caindo sobre a foto, uma mensagem que bate com tremor, itens que pulam um por um ou um carimbo. Texto parado não serve.
+- Uma troca de imagem a cada 2 ou 3 s. Toda batida tem som: pop em etiqueta, thump em carimbo, notif em mensagem e whoosh em corte.
+- Recursos da cena `foto`:
+  - `notas` com `tipo: "stamp"` ou `"stamp moss"`, um carimbo que bate e chama thump no `sfx`.
+  - `banners`, notificações que caem do topo com nome, foto e texto.
+  - `punch: [t]`, um soco de zoom.
+  - `shake: [t]`, um tremor.
+- A cena `iceberg` aceita `tits`, o instante de cada item.
+- As imagens específicas vêm do ChatGPT (`docs/imagens-ia.md`). Pessoa e ambiente vêm do Pexels.
+- Exemplos: os 10 Reels de 31/10 (`briefs/2026-10-31-n01..n10`).
+
 ## Template de edição dinâmica (`templates/reels-dinamico`)
 Primeiro uso: manifesto (`briefs/2026-10-24-manifesto-dinamico.json`). Segmentos:
 `golias` (gancho tipográfico com impacto), `clip` (vídeo em movimento + texto cinético), `type` (tipografia cinética),

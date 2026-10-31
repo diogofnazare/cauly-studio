@@ -12,6 +12,9 @@ de cada tarefa), `brand/brand.md` (voz), `brand/DORES.md` (cenas), `docs/reels-m
 Passe o checklist da seção 9 do guia antes de mostrar ao Diego.
 Para Reels, leia também `docs/reels-retencao.md`: defina primeiro o **objetivo** (salvar, compartilhar, curtir ou comentar)
 e monte o roteiro nos **cinco tempos** (promessa, momento, escada, virada com silêncio, fecho que paga o gancho).
+Desde 31/10: Reels de 20 a 40 s (~75 palavras), gancho que já dói e já se mexe nos 3 primeiros segundos, uma troca de
+imagem a cada 2 ou 3 s, e para cada batida a imagem certa: ChatGPT para objeto específico da história (skill `imagem-ia`),
+Pexels para pessoa e ambiente. Ver `docs/reels-modelos.md` (Ritmo dinâmico).
 
 ## Passo obrigatório: fluidez antes da tabela (Diego, 29/10)
 O roteiro nasce como **um texto corrido**, falado de ponta a ponta, e só depois é cortado em batidas. Frases soltas

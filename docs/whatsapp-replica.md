@@ -62,13 +62,16 @@ Mensagens (`msgs`). O que vale para todas:
 | `data` | selo de data no meio da conversa | `txt` ("Ontem", "Segunda-feira") |
 
 As mensagens empilham de baixo para cima, como no app: a nova entra em cima da barra de digitação e empurra as
-outras para cima. Para uma foto nova, desenhe em `PIC` no `whatsapp.js` (nunca foto de terceiros).
+outras para cima. Foto mandada na conversa e foto de perfil são imagens geradas no ChatGPT (`docs/imagens-ia.md`,
+skill `imagem-ia`), salvas em `assets/acervo/foto/ia/<série>/` e usadas com `src`. As fotos desenhadas em `PIC`
+ficam só para peças antigas.
 
 ## Boas práticas
 
 - O celular ocupa cerca de 700 px de largura com o topo em y 150. A barra de digitação termina perto de y 1600, dentro da área segura do Reels.
 - O contador de lista fica à esquerda do celular (`contador.pos: "left"`).
-- Para ler um detalhe, use `zoom` de 1,15 a 1,2 no ponto da mensagem. Não diminua a fonte.
+- Para ler um detalhe, use `zoom` de 1,15 a 1,25 no ponto da mensagem. Não diminua a fonte. No gerador de briefs
+  da série de 31/10, o `zap2` aproxima sozinho na última mensagem que chega.
 - Nomes e conteúdo são sempre fictícios e comuns (Mariana Alves, Camila Rocha...). Nenhuma paciente caricata.
 - Foto real em tela cheia com balão de fala de quem pergunta: cena `festa` (`src`, `fala`, `quem`, `tfala`, `fy`).
 - Segundo uso: Reels "Só nutri escuta" (`briefs/2026-10-28-so-nutri-escuta-reels.json`), com tela bloqueada, grupo da família e story.

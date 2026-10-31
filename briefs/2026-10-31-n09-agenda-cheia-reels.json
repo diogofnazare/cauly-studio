@@ -1,0 +1,571 @@
+{
+ "_nota": "Reels 9 de 10 dinâmicos (31/10/2026): agenda cheia e conta que não fecha; na Cauly o Meu Negócio mostra receitas, despesas e saldo. Tipo COMENTAR (Comenta CAULY). Voz Carla eleven_v4, atempo 1,10. ChatGPT r9-contas; Pexels 6927532, 12912083, 5239869. Tela: demo aprovada (Meu Negócio ~135 s, velocidade 0,3).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 33.8,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 1.55,
+   "text": "Minha agenda tá cheia."
+  },
+  {
+   "at": 1.99,
+   "end": 3.91,
+   "text": "E a conta, no fim do mês, não fecha."
+  },
+  {
+   "at": 4.34,
+   "end": 11.36,
+   "text": "Atendo a semana inteira, encaixo paciente na hora do almoço, dou desconto pra quem pede e faço retorno sem cobrar, porque fica chato."
+  },
+  {
+   "at": 11.79,
+   "end": 16.77,
+   "text": "Aí sento pra fazer as contas: aluguel, sistema, contador, o curso que eu paguei."
+  },
+  {
+   "at": 17.21,
+   "end": 19.1,
+   "text": "E sobra bem menos do que parecia."
+  },
+  {
+   "at": 19.81,
+   "end": 22.86,
+   "text": "Consultório cheio não quer dizer consultório que dá lucro."
+  },
+  {
+   "at": 23.47,
+   "end": 28.86,
+   "text": "Na Cauly, o Meu Negócio mostra o que entrou, o que saiu e o saldo do mês num painel só."
+  },
+  {
+   "at": 29.38,
+   "end": 30.74,
+   "text": "Comenta CAULY pra conhecer."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.12,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 0.45,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 0.78,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 1.11,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 1.85,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 3.38,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 4.2,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.34,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 5.66,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 7.41,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 7.56,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 9.09,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 10.41,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 11.65,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 13.66,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 14.22,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 14.78,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 15.4,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 17.05,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 19.65,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 23.3,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 29.2,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 29.75,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 30.35,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.52,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.69,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.86,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.3,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 31.9,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/6927532-jpg.jpg",
+   "topo": false,
+   "cont": true,
+   "escuro": 0.35,
+   "zoom": [
+    1.08,
+    1.16
+   ],
+   "origem": "50% 30%",
+   "punch": [
+    0.12,
+    0.45,
+    0.78,
+    1.11
+   ],
+   "notas": [
+    {
+     "at": 0.12,
+     "t": "Segunda · cheia",
+     "x": 90,
+     "y": 260,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 0.45,
+     "t": "Terça · cheia",
+     "x": 90,
+     "y": 380,
+     "rot": 2,
+     "tipo": "chip"
+    },
+    {
+     "at": 0.78,
+     "t": "Quarta · cheia",
+     "x": 90,
+     "y": 500,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 1.11,
+     "t": "Quinta · cheia",
+     "x": 90,
+     "y": 620,
+     "rot": 2,
+     "tipo": "chip"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Minha agenda",
+     "at": -0.25,
+     "size": "med",
+     "y": 1440
+    },
+    {
+     "t": "tá **cheia.**",
+     "at": 0.98,
+     "size": "big",
+     "y": 1540
+    }
+   ]
+  },
+  {
+   "at": 1.9,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r9-contas.jpg",
+   "topo": true,
+   "escuro": 0.4,
+   "zoom": [
+    1.08,
+    1.18
+   ],
+   "shake": [
+    3.38
+   ],
+   "punch": [
+    3.38
+   ],
+   "lines": [
+    {
+     "t": "E a conta, no fim do mês,",
+     "at": 1.99,
+     "size": "med",
+     "y": 250
+    }
+   ],
+   "notas": [
+    {
+     "at": 3.38,
+     "t": "Não fecha",
+     "x": 190,
+     "y": 1300,
+     "rot": -6,
+     "tipo": "stamp moss"
+    }
+   ]
+  },
+  {
+   "at": 4.25,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/12912083-jpg.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.4,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "notas": [
+    {
+     "at": 4.34,
+     "t": "a semana inteira",
+     "x": 90,
+     "y": 300,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 5.66,
+     "t": "paciente no almoço",
+     "x": 90,
+     "y": 430,
+     "rot": 2,
+     "tipo": "chip"
+    }
+   ]
+  },
+  {
+   "at": 7.46,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/5239869-jpg.jpg",
+   "topo": false,
+   "escuro": 0.4,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "notas": [
+    {
+     "at": 7.56,
+     "t": "desconto pra quem pede",
+     "x": 90,
+     "y": 300,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 9.09,
+     "t": "retorno sem cobrar",
+     "x": 90,
+     "y": 430,
+     "rot": 2,
+     "tipo": "chip"
+    },
+    {
+     "at": 10.41,
+     "t": "porque fica chato.",
+     "x": 110,
+     "y": 1540,
+     "rot": -3,
+     "size": 80
+    }
+   ]
+  },
+  {
+   "at": 11.7,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r9-contas.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.5,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "origem": "50% 55%",
+   "punch": [
+    13.66,
+    14.22,
+    14.78,
+    15.4
+   ],
+   "notas": [
+    {
+     "at": 13.66,
+     "t": "− aluguel",
+     "x": 110,
+     "y": 300,
+     "rot": -2,
+     "size": 84
+    },
+    {
+     "at": 14.22,
+     "t": "− sistema",
+     "x": 110,
+     "y": 420,
+     "rot": 2,
+     "size": 84
+    },
+    {
+     "at": 14.78,
+     "t": "− contador",
+     "x": 110,
+     "y": 540,
+     "rot": -3,
+     "size": 84
+    },
+    {
+     "at": 15.4,
+     "t": "− o curso",
+     "x": 110,
+     "y": 660,
+     "rot": 1,
+     "size": 84
+    }
+   ]
+  },
+  {
+   "at": 17.1,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/6927532-jpg.jpg",
+   "topo": true,
+   "escuro": 0.55,
+   "zoom": [
+    1.3,
+    1.4
+   ],
+   "origem": "45% 40%",
+   "lines": [
+    {
+     "t": "E sobra bem **menos**",
+     "at": 17.21,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "do que parecia.",
+     "at": 18.24,
+     "size": "med",
+     "y": 360
+    }
+   ]
+  },
+  {
+   "at": 19.7,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Consultório **cheio**",
+     "at": 19.81,
+     "size": "big",
+     "y": 700,
+     "dimAt": 20.7
+    },
+    {
+     "t": "não quer dizer",
+     "at": 20.75,
+     "size": "med",
+     "y": 860
+    },
+    {
+     "t": "consultório que dá **lucro.**",
+     "at": 21.54,
+     "size": "big",
+     "y": 960
+    }
+   ]
+  },
+  {
+   "at": 23.35,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 135.6,
+   "quadros": [
+    {
+     "at": 23.35,
+     "x": 150,
+     "y": 80,
+     "w": 1100
+    },
+    {
+     "at": 26.0,
+     "x": 250,
+     "y": 160,
+     "w": 900,
+     "dur": 1.5
+    }
+   ],
+   "lines": [
+    {
+     "t": "Entrou, saiu",
+     "at": 23.5,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "e o **saldo do mês.**",
+     "at": 27.06,
+     "size": "big",
+     "y": 345
+    }
+   ],
+   "ch": 760,
+   "cy": 560,
+   "speed": 0.3
+  },
+  {
+   "at": 29.25,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>pra conhecer.",
+   "palavra": "CAULY",
+   "ttoque": 29.75,
+   "tdig": [
+    30.35,
+    30.9
+   ],
+   "tpub": 31.3
+  },
+  {
+   "at": 31.75,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 31.9,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Minha agenda está cheia. E a conta, no fim do mês, não fecha.\n\nA semana inteira atendendo, paciente encaixada no almoço, desconto pra quem pede, retorno sem cobrar porque fica chato. Aí vêm aluguel, sistema, contador, o curso. Consultório cheio não quer dizer consultório que dá lucro.\n\nNa Cauly, o Meu Negócio mostra o que entrou, o que saiu e o saldo do mês num painel só. Comenta CAULY pra conhecer.",
+  "hashtags": [
+   "#nutricionista",
+   "#gestaodeconsultorio",
+   "#consultorionutricional",
+   "#empreendedorismonanutricao",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos reais e geradas e telas da plataforma. Sobre uma mulher fazendo contas saltam etiquetas segunda, terça, quarta e quinta cheias. O carimbo não fecha bate sobre boletos e calculadora. Etiquetas: a semana inteira, paciente no almoço, desconto pra quem pede, retorno sem cobrar, porque fica chato. Sobre as contas aparecem menos aluguel, menos sistema, menos contador, menos o curso. Frase: consultório cheio não quer dizer consultório que dá lucro. Na tela da Cauly, o painel Meu Negócio mostra entradas, saídas e saldo, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você sabe quanto sobrou no consultório no mês passado?"
+ }
+}

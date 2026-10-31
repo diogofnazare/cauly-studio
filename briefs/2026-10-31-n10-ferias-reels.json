@@ -1,0 +1,592 @@
+{
+ "_nota": "Reels 10 de 10 dinâmicos (31/10/2026): paciente até nas férias. Tipo COMPARTILHAR. Voz Fernanda eleven_v4, atempo 1,10. ChatGPT r10-praia e r10-quiosque; Pexels 8157529 e 8052817. Avatares fictícios so-nutri.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 28.7,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 1.48,
+   "text": "Postei uma foto da praia."
+  },
+  {
+   "at": 1.92,
+   "end": 5.09,
+   "text": "Em dez minutos, chegaram sete mensagens de paciente."
+  },
+  {
+   "at": 5.53,
+   "end": 7.42,
+   "text": "Nutri, posso comer isso aqui no quiosque?"
+  },
+  {
+   "at": 7.86,
+   "end": 10.03,
+   "text": "Nutri, perdi o plano, me manda de novo?"
+  },
+  {
+   "at": 10.46,
+   "end": 12.39,
+   "text": "Nutri, quando você volta a gente remarca?"
+  },
+  {
+   "at": 12.83,
+   "end": 18.33,
+   "text": "E eu, de pé na areia, respondendo uma por uma, porque se eu demoro, parece que abandonei."
+  },
+  {
+   "at": 19.04,
+   "end": 20.59,
+   "text": "Férias de nutri não é parar."
+  },
+  {
+   "at": 21.03,
+   "end": 22.32,
+   "text": "É atender de outro lugar."
+  },
+  {
+   "at": 22.94,
+   "end": 26.19,
+   "text": "Manda pra aquela amiga nutri que responde paciente até de férias."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 1.95,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 2.4,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 2.85,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 3.3,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 3.75,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 4.2,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 4.65,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 5.4,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 5.53,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 7.7,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 7.86,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 10.3,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 10.46,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 12.7,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 14.19,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 14.57,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 14.95,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 15.33,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 15.58,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 15.709999999999999,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 16.09,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 16.47,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 17.03,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 18.85,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 22.8,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 25.4,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 26.2,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 26.85,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r10-praia.jpg",
+   "topo": false,
+   "cont": true,
+   "escuro": 0.2,
+   "zoom": [
+    1.05,
+    1.12
+   ],
+   "punch": [
+    0.1
+   ],
+   "lines": [
+    {
+     "t": "Postei uma foto",
+     "at": -0.25,
+     "size": "med",
+     "y": 1600
+    },
+    {
+     "t": "**da praia.**",
+     "at": 1.0,
+     "size": "big",
+     "y": 1700
+    }
+   ],
+   "banners": [
+    {
+     "at": 1.95,
+     "nome": "Camila",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-camila.jpg",
+     "txt": "Nutri, posso comer isso aqui?",
+     "y": 80
+    },
+    {
+     "at": 2.4,
+     "nome": "Paula",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-paula.jpg",
+     "txt": "Perdi o plano",
+     "y": 280
+    },
+    {
+     "at": 2.85,
+     "nome": "Mariana",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg",
+     "txt": "Quando você volta?",
+     "y": 480
+    },
+    {
+     "at": 3.3,
+     "nome": "Lúcia",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-lucia.jpg",
+     "txt": "Nutri, uma dúvida rápida",
+     "y": 680
+    },
+    {
+     "at": 3.75,
+     "nome": "Bruna",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-bruna.jpg",
+     "txt": "Mandei a foto do almoço",
+     "y": 880
+    },
+    {
+     "at": 4.2,
+     "nome": "Renata",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-renata.jpg",
+     "txt": "Posso trocar o arroz?",
+     "y": 1080
+    },
+    {
+     "at": 4.65,
+     "nome": "Fernanda",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-fernanda.jpg",
+     "txt": "Nutri, tá aí?",
+     "y": 1280
+    }
+   ],
+   "shake": [
+    4.65
+   ]
+  },
+  {
+   "at": 5.45,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Camila",
+     "status": "online",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-camila.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "k": "img",
+      "src": "assets/acervo/foto/ia/reels-10/r10-quiosque.jpg",
+      "txt": "Nutri, posso comer isso aqui no quiosque?",
+      "at": 5.53,
+      "hl": 7.0,
+      "h": "15:40"
+     }
+    ]
+   },
+   "zoom": [
+    6.3,
+    7.0,
+    1.12,
+    1250
+   ]
+  },
+  {
+   "at": 7.75,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paula",
+     "status": "online",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "txt": "Nutri, perdi o plano, me manda de novo?",
+      "at": 7.86,
+      "hl": 9.08,
+      "h": "15:40"
+     }
+    ]
+   },
+   "zoom": [
+    8.11,
+    8.71,
+    1.22,
+    1450
+   ]
+  },
+  {
+   "at": 10.35,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Mariana",
+     "status": "online",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "txt": "Nutri, quando você volta a gente remarca?",
+      "at": 10.46,
+      "hl": 12.02,
+      "h": "15:40"
+     }
+    ]
+   },
+   "zoom": [
+    10.71,
+    11.31,
+    1.22,
+    1450
+   ]
+  },
+  {
+   "at": 12.75,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/8157529-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.3,
+   "zoom": [
+    1.08,
+    1.16
+   ],
+   "origem": "60% 50%",
+   "lines": [
+    {
+     "t": "De pé na **areia,**",
+     "at": 12.83,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "notas": [
+    {
+     "at": 14.19,
+     "t": "1 de 7",
+     "x": 640,
+     "y": 1520,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 14.540000000000001
+    },
+    {
+     "at": 14.57,
+     "t": "2 de 7",
+     "x": 640,
+     "y": 1520,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 14.92
+    },
+    {
+     "at": 14.95,
+     "t": "3 de 7",
+     "x": 640,
+     "y": 1520,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 15.3
+    },
+    {
+     "at": 15.33,
+     "t": "4 de 7",
+     "x": 640,
+     "y": 1520,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 15.68
+    },
+    {
+     "at": 15.709999999999999,
+     "t": "5 de 7",
+     "x": 640,
+     "y": 1520,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 16.06
+    },
+    {
+     "at": 16.09,
+     "t": "6 de 7",
+     "x": 640,
+     "y": 1520,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 16.439999999999998
+    },
+    {
+     "at": 16.47,
+     "t": "7 de 7",
+     "x": 640,
+     "y": 1520,
+     "rot": 3,
+     "tipo": "chip"
+    }
+   ]
+  },
+  {
+   "at": 15.63,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/8052817-jpg.jpg",
+   "topo": false,
+   "escuro": 0.4,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "origem": "35% 50%",
+   "notas": [
+    {
+     "at": 17.03,
+     "t": "parece que abandonei.",
+     "x": 90,
+     "y": 1540,
+     "rot": -3,
+     "size": 82
+    }
+   ]
+  },
+  {
+   "at": 18.9,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Férias de nutri",
+     "at": 19.04,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "não é **parar.**",
+     "at": 19.92,
+     "size": "big",
+     "y": 800,
+     "dimAt": 20.93
+    },
+    {
+     "t": "É atender de",
+     "at": 21.03,
+     "size": "med",
+     "y": 960
+    },
+    {
+     "t": "**outro lugar.**",
+     "at": 21.7,
+     "size": "big",
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "at": 22.85,
+   "kind": "cena",
+   "scene": "envia",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Manda pra aquela amiga nutri<br>que responde paciente<br>até de férias.",
+   "alvo": 1,
+   "ttoque": 25.4,
+   "tenvia": 26.2,
+   "pessoas": [
+    {
+     "nome": "Mãe",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-mae.jpg"
+    },
+    {
+     "nome": "Juliana<br>nutri",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-juliana.jpg"
+    },
+    {
+     "nome": "Renata",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-renata.jpg"
+    },
+    {
+     "nome": "Carol",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-carol.jpg"
+    }
+   ]
+  },
+  {
+   "at": 26.7,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 26.85,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Postei uma foto da praia. Em dez minutos, sete mensagens de paciente.\n\nNutri, posso comer isso aqui no quiosque? Perdi o plano, me manda de novo? Quando você volta, a gente remarca? E eu, de pé na areia, respondendo uma por uma, porque se demoro parece que abandonei.\n\nFérias de nutri não é parar. É atender de outro lugar. Manda pra aquela amiga nutri que responde paciente até de férias.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#nutriemferias",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos geradas e reais e WhatsApp. Uma foto dos pés na areia da praia recebe, uma atrás da outra, sete notificações de pacientes. No WhatsApp: a foto de uma porção de camarão com a pergunta posso comer isso aqui no quiosque, perdi o plano me manda de novo, quando você volta a gente remarca. Uma mulher na praia olha o celular com o contador 1 de 7 até 7 de 7 e a nota parece que abandonei. Frase: férias de nutri não é parar, é atender de outro lugar. No fim, a folha Enviar para manda o vídeo para uma amiga nutri.",
+  "primeiro_comentario": "Você responde paciente nas férias?"
+ }
+}

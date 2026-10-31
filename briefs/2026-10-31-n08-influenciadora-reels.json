@@ -1,0 +1,558 @@
+{
+ "_nota": "Reels 8 de 10 dinâmicos (31/10/2026): gravar conteúdo entre uma consulta e outra. Tipo COMPARTILHAR. Voz Fernanda eleven_v4, atempo 1,10. ChatGPT r8-story e r8-celular; Pexels 15319037 e 8037010.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 28.7,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 2.82,
+   "text": "Entre uma paciente e outra, eu viro influenciadora."
+  },
+  {
+   "at": 3.25,
+   "end": 9.05,
+   "text": "Arrumo o cabelo no espelho do consultório, apoio o celular nos livros e gravo a mesma frase seis vezes."
+  },
+  {
+   "at": 9.49,
+   "end": 12.2,
+   "text": "Aí a próxima paciente chega, e eu volto a ser nutri."
+  },
+  {
+   "at": 12.64,
+   "end": 18.44,
+   "text": "À noite, edito, escrevo a legenda e respondo comentário, porque se eu não posto, ninguém me encontra."
+  },
+  {
+   "at": 19.14,
+   "end": 22.77,
+   "text": "Ninguém me contou que, pra atender, eu ia ter que aparecer todo dia."
+  },
+  {
+   "at": 23.39,
+   "end": 26.18,
+   "text": "Manda pra aquela nutri que grava story entre uma consulta e outra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.3,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 0.95,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 1.6,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 2.25,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 3.1,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 3.25,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 5.68,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 7.16,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 7.31,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 7.63,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 7.95,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.27,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.59,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.91,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 9.21,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 9.35,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 12.5,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 13.15,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 13.55,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 14.7,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 15.76,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 18.95,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 23.25,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 25.4,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 26.2,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 26.85,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r8-story.jpg",
+   "topo": true,
+   "cont": true,
+   "escuro": 0.3,
+   "zoom": [
+    1.08,
+    1.16
+   ],
+   "origem": "50% 35%",
+   "punch": [
+    0.3,
+    0.95,
+    1.6,
+    2.25
+   ],
+   "lines": [
+    {
+     "t": "Entre uma paciente e outra,",
+     "at": -0.25,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "eu viro **influenciadora.**",
+     "at": 1.61,
+     "size": "big",
+     "y": 345
+    }
+   ],
+   "notas": [
+    {
+     "at": 0.3,
+     "t": "take 1",
+     "x": 700,
+     "y": 1560,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 0.8999999999999999
+    },
+    {
+     "at": 0.95,
+     "t": "take 2",
+     "x": 700,
+     "y": 1560,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 1.55
+    },
+    {
+     "at": 1.6,
+     "t": "take 3",
+     "x": 700,
+     "y": 1560,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 2.2
+    },
+    {
+     "at": 2.25,
+     "t": "take 4",
+     "x": 700,
+     "y": 1560,
+     "rot": 3,
+     "tipo": "chip"
+    }
+   ]
+  },
+  {
+   "at": 3.15,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r8-celular.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.35,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "notas": [
+    {
+     "at": 3.25,
+     "t": "cabelo no espelho",
+     "x": 110,
+     "y": 300,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 5.68,
+     "t": "celular nos livros",
+     "x": 110,
+     "y": 430,
+     "rot": 2,
+     "tipo": "chip"
+    }
+   ]
+  },
+  {
+   "at": 7.21,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r8-story.jpg",
+   "topo": false,
+   "escuro": 0.4,
+   "zoom": [
+    1.25,
+    1.35
+   ],
+   "origem": "50% 30%",
+   "punch": [
+    7.31,
+    7.63,
+    7.95,
+    8.27,
+    8.59,
+    8.91
+   ],
+   "shake": [
+    9.21
+   ],
+   "notas": [
+    {
+     "at": 7.31,
+     "t": "take 1",
+     "x": 700,
+     "y": 300,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 7.6
+    },
+    {
+     "at": 7.63,
+     "t": "take 2",
+     "x": 700,
+     "y": 300,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 7.92
+    },
+    {
+     "at": 7.95,
+     "t": "take 3",
+     "x": 700,
+     "y": 300,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 8.24
+    },
+    {
+     "at": 8.27,
+     "t": "take 4",
+     "x": 700,
+     "y": 300,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 8.56
+    },
+    {
+     "at": 8.59,
+     "t": "take 5",
+     "x": 700,
+     "y": 300,
+     "rot": 3,
+     "tipo": "chip",
+     "out": 8.88
+    },
+    {
+     "at": 8.91,
+     "t": "take 6",
+     "x": 700,
+     "y": 300,
+     "rot": 3,
+     "tipo": "chip"
+    },
+    {
+     "at": 9.21,
+     "t": "6 vezes",
+     "x": 200,
+     "y": 1400,
+     "rot": -6,
+     "tipo": "stamp moss"
+    }
+   ]
+  },
+  {
+   "at": 9.4,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319037-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.35,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "origem": "60% 40%",
+   "lines": [
+    {
+     "t": "A paciente **chega.**",
+     "at": 9.49,
+     "size": "big",
+     "y": 250,
+     "out": 10.95
+    },
+    {
+     "t": "E eu volto a ser **nutri.**",
+     "at": 11.0,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 12.55,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/8037010.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.35,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "lines": [
+    {
+     "t": "À **noite...**",
+     "at": 12.64,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "notas": [
+    {
+     "at": 13.15,
+     "t": "editar",
+     "x": 110,
+     "y": 1250,
+     "rot": -2,
+     "tipo": "check",
+     "size": 70
+    },
+    {
+     "at": 13.55,
+     "t": "legenda",
+     "x": 110,
+     "y": 1380,
+     "rot": -2,
+     "tipo": "check",
+     "size": 70
+    },
+    {
+     "at": 14.7,
+     "t": "comentários",
+     "x": 110,
+     "y": 1510,
+     "rot": -2,
+     "tipo": "check",
+     "size": 70
+    }
+   ]
+  },
+  {
+   "at": 15.81,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Se eu não posto,",
+     "at": 16.31,
+     "size": "med",
+     "y": 760
+    },
+    {
+     "t": "ninguém me **encontra.**",
+     "at": 17.29,
+     "size": "big",
+     "y": 860
+    }
+   ]
+  },
+  {
+   "at": 19.0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r8-story.jpg",
+   "topo": true,
+   "escuro": 0.6,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "origem": "50% 35%",
+   "lines": [
+    {
+     "t": "Ninguém me contou",
+     "at": 19.14,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "que eu ia ter que",
+     "at": 21.07,
+     "size": "med",
+     "y": 345
+    },
+    {
+     "t": "**aparecer todo dia.**",
+     "at": 21.81,
+     "size": "big",
+     "y": 440
+    }
+   ]
+  },
+  {
+   "at": 23.3,
+   "kind": "cena",
+   "scene": "envia",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Manda pra aquela nutri<br>que grava story entre<br>uma consulta e outra.",
+   "alvo": 1,
+   "ttoque": 25.4,
+   "tenvia": 26.2,
+   "pessoas": [
+    {
+     "nome": "Mãe",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-mae.jpg"
+    },
+    {
+     "nome": "Juliana<br>nutri",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-juliana.jpg"
+    },
+    {
+     "nome": "Renata",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-renata.jpg"
+    },
+    {
+     "nome": "Carol",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-carol.jpg"
+    }
+   ]
+  },
+  {
+   "at": 26.7,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 26.85,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Entre uma paciente e outra, eu viro influenciadora.\n\nCabelo arrumado no espelho do consultório, celular apoiado nos livros, a mesma frase gravada seis vezes. A próxima paciente chega e eu volto a ser nutri. À noite, edição, legenda e comentários, porque se eu não posto, ninguém me encontra.\n\nManda pra aquela nutri que grava story entre uma consulta e outra.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#marketingparanutricionistas",
+   "#nutrinoinstagram",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos geradas e reais. Uma nutricionista de jaleco grava um story com o contador take 1, take 2, take 3. O celular está apoiado numa pilha de livros com etiquetas cabelo no espelho e celular nos livros. O contador vai até take 6 e o carimbo 6 vezes. A nutricionista volta a atender. À noite, no notebook, editar, legenda e comentários recebem um visto. Frase: se eu não posto, ninguém me encontra; e ninguém me contou que eu ia ter que aparecer todo dia. No fim, a folha Enviar para manda o vídeo para uma amiga nutri.",
+  "primeiro_comentario": "Quantas vezes você grava o mesmo story até gostar?"
+ }
+}
