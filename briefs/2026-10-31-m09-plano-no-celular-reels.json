@@ -1,0 +1,365 @@
+{
+ "_nota": "Reels m09 (31/10/2026): o plano em PDF vira folha minúscula no celular; zoom, print perdido na galeria e a pergunta do lanche. Na Cauly, a prescrição vai para o portal da paciente e o plano abre no celular refeição por refeição (demo ~124-128 s). Motion: celular com PDF e pinça de zoom, print com flash indo para a galeria, documento digitado, WhatsApp fiel. Tipo COMENTAR. Voz Carla.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 35.18,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 4.07,
+   "text": "Ela abriu o plano no celular e precisou dar zoom pra ler o café da manhã."
+  },
+  {
+   "at": 4.51,
+   "end": 10.55,
+   "text": "O PDF que você caprichou, com tabela e substituições, vira uma folha minúscula na tela dela."
+  },
+  {
+   "at": 10.99,
+   "end": 14.12,
+   "text": "Aí ela tira print, o print se perde na galeria,"
+  },
+  {
+   "at": 14.55,
+   "end": 16.61,
+   "text": "e no meio da semana chega a pergunta:"
+  },
+  {
+   "at": 17.05,
+   "end": 18.82,
+   "text": "nutri, o que era o lanche?"
+  },
+  {
+   "at": 19.53,
+   "end": 20.66,
+   "text": "O plano tava certo."
+  },
+  {
+   "at": 21.1,
+   "end": 23.29,
+   "text": "O lugar onde ele chegou é que não ajudava."
+  },
+  {
+   "at": 24.0,
+   "end": 30.14,
+   "text": "Na Cauly, a prescrição vai pro portal da paciente, e ela abre o plano no celular, refeição por refeição."
+  },
+  {
+   "at": 30.58,
+   "end": 32.23,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 2.31,
+   "type": "whoosh",
+   "g": 0.3
+  },
+  {
+   "at": 4.36,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 7.91,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 10.84,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 11.66,
+   "type": "click",
+   "g": 0.8
+  },
+  {
+   "at": 12.79,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 14.25,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 14.4,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 17.05,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 19.33,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 23.85,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 30.43,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 31.03,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 31.58,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.75,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.92,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.48,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 33.73,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "pdfcel",
+   "caps": false,
+   "in": "cut",
+   "cont": true,
+   "zoom": [
+    2.3099999999999996,
+    3.6199999999999997
+   ]
+  },
+  {
+   "at": 4.41,
+   "kind": "cena",
+   "scene": "repete",
+   "caps": false,
+   "in": "whip",
+   "y": 470,
+   "rotulos": [
+    "Plano alimentar · Paula"
+   ],
+   "frase": "Café da manhã: 2 fatias de pão integral, 1 ovo e meio mamão. Substituições na página 4.",
+   "vezes": [
+    4.56
+   ],
+   "contador": false,
+   "cps": 40,
+   "lines": [
+    {
+     "t": "O PDF que você **caprichou**",
+     "at": 4.51,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 7.96,
+   "kind": "cena",
+   "scene": "pdfcel",
+   "caps": false,
+   "in": "cut",
+   "esc": 0.55,
+   "dy": 280,
+   "lines": [
+    {
+     "t": "vira uma folha **minúscula.**",
+     "at": 8.06,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 10.89,
+   "kind": "cena",
+   "scene": "pdfcel",
+   "caps": false,
+   "in": "cut",
+   "print": 11.66,
+   "galeria": 12.79
+  },
+  {
+   "at": 14.45,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paula Lima",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "k": "doc",
+      "me": true,
+      "nome": "Plano_alimentar_Paula.pdf",
+      "info": "6 páginas • PDF • 1,2 MB",
+      "at": 14.25,
+      "h": "Seg"
+     },
+     {
+      "txt": "Nutri, o que era o lanche?",
+      "at": 17.05,
+      "h": "15:47"
+     }
+    ],
+    "digitando": [
+     14.850000000000001,
+     17.05
+    ],
+    "data": "Quarta"
+   },
+   "zoom": [
+    17.3,
+    17.9,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 19.38,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "O plano tava **certo.**",
+     "at": 19.53,
+     "size": "big",
+     "y": 700,
+     "dimAt": 21.0
+    },
+    {
+     "t": "O lugar onde ele chegou",
+     "at": 21.1,
+     "size": "med",
+     "y": 880
+    },
+    {
+     "t": "é que **não ajudava.**",
+     "at": 22.35,
+     "size": "big",
+     "y": 970
+    }
+   ]
+  },
+  {
+   "at": 23.9,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 124.2,
+   "quadros": [
+    {
+     "at": 23.9,
+     "x": 380,
+     "y": 100,
+     "w": 1160
+    },
+    {
+     "at": 28.85,
+     "x": 700,
+     "y": 260,
+     "w": 560,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "No **portal** da paciente,",
+     "at": 24.05,
+     "size": "big",
+     "y": 250,
+     "out": 28.75
+    },
+    {
+     "t": "**refeição** por refeição.",
+     "at": 28.85,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "speed": 0.35
+  },
+  {
+   "at": 30.48,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 31.03,
+   "tdig": [
+    31.58,
+    32.08
+   ],
+   "tpub": 32.48
+  },
+  {
+   "at": 33.58,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 33.73,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Ela abriu o plano no celular e precisou dar zoom pra ler o café da manhã.\n\nO PDF que você caprichou, com tabela e substituições, vira uma folha minúscula na tela dela. Aí ela tira print, o print se perde na galeria, e no meio da semana chega a pergunta: nutri, o que era o lanche? O plano tava certo. O lugar onde ele chegou é que não ajudava.\n\nNa Cauly, a prescrição vai pro portal da paciente, e ela abre o plano no celular, refeição por refeição. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#planoalimentar",
+   "#adesaoaotratamento",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Um celular mostra um plano alimentar em PDF minúsculo e dois dedos fazem pinça para ampliar o café da manhã. Um documento do plano é digitado com capricho e depois encolhe dentro do celular. A tela pisca com um print, que vai para a galeria e some entre muitas fotos. No WhatsApp, a paciente pergunta nutri, o que era o lanche?. Frase: o plano tava certo, o lugar onde ele chegou é que não ajudava. Na tela da Cauly, o portal da paciente no celular com as refeições do plano, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Sua paciente já te pediu o plano de novo essa semana?"
+ }
+}

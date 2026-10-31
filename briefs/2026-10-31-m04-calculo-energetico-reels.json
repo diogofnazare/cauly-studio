@@ -1,0 +1,439 @@
+{
+ "_nota": "Reels m04 (31/10/2026): refazer a conta de gasto energético na planilha a cada consulta, com medo de apagar uma célula. Na Cauly, o cálculo energético fica dentro da prescrição, com protocolo, fator e fórmula registrados (demo ~98-102 s). Motion: planilha digitada, fórmula, célula quebrando (#REF!), consultas empilhando. Fórmula mostrada: Mifflin-St Jeor (1990), feminina, a mesma do protocolo da demo. Tipo COMENTAR. Voz Fernanda.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 34.86,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 3.4,
+   "text": "Peso, altura, idade, fator de atividade."
+  },
+  {
+   "at": 3.84,
+   "end": 6.12,
+   "text": "E lá vou eu fazer a mesma conta de novo."
+  },
+  {
+   "at": 6.55,
+   "end": 13.31,
+   "text": "Toda consulta é igual: abro a planilha, confiro a fórmula, digito os números e torço pra não ter apagado nenhuma célula."
+  },
+  {
+   "at": 13.74,
+   "end": 16.89,
+   "text": "Porque se a conta sai errada, o plano inteiro sai errado junto."
+  },
+  {
+   "at": 17.6,
+   "end": 20.07,
+   "text": "E a paciente nem sabe que essa conta existe."
+  },
+  {
+   "at": 20.78,
+   "end": 24.05,
+   "text": "Na Cauly, o cálculo energético fica dentro da prescrição:"
+  },
+  {
+   "at": 24.49,
+   "end": 29.83,
+   "text": "você escolhe o protocolo e o fator de atividade, e o gasto aparece na hora, registrado com a fórmula."
+  },
+  {
+   "at": 30.26,
+   "end": 31.66,
+   "text": "Comenta CAULY pra conhecer."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.14,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 0.63,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 1.28,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 1.85,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 6.4,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 7.7,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 8.66,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 9.73,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 9.88,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 10.13,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 10.27,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 10.38,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 11.0,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 12.01,
+   "type": "buzz",
+   "g": 0.8
+  },
+  {
+   "at": 12.01,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 17.4,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 20.63,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 30.11,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 30.71,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 31.26,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.43,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.6,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.16,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 33.41,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "planilha",
+   "caps": false,
+   "in": "cut",
+   "y": 470,
+   "rotulos": [
+    "Peso",
+    "Altura",
+    "Idade",
+    "Fator",
+    "TMB",
+    "GET"
+   ],
+   "celulas": [
+    {
+     "at": 0.14,
+     "c": "B1",
+     "v": "62"
+    },
+    {
+     "at": 0.63,
+     "c": "B2",
+     "v": "165"
+    },
+    {
+     "at": 1.28,
+     "c": "B3",
+     "v": "24"
+    },
+    {
+     "at": 1.85,
+     "c": "B4",
+     "v": "1,2"
+    }
+   ],
+   "lines": [
+    {
+     "t": "A mesma **conta**",
+     "at": 3.84,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "de novo.",
+     "at": 5.66,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 6.45,
+   "kind": "cena",
+   "scene": "repete",
+   "caps": false,
+   "in": "whip",
+   "y": 690,
+   "rotulos": [
+    "Consulta · Mariana",
+    "Consulta · Bruna",
+    "Consulta · Paula"
+   ],
+   "frase": "TMB = (10 × peso) + (6,25 × altura) − (5 × idade) − 161",
+   "vezes": [
+    6.6,
+    7.85,
+    8.81
+   ],
+   "rotuloContador": "{n}ª consulta",
+   "cps": 60,
+   "lines": [
+    {
+     "t": "Toda consulta **é igual.**",
+     "at": 6.6,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 9.78,
+   "kind": "cena",
+   "scene": "planilha",
+   "caps": false,
+   "in": "cut",
+   "y": 470,
+   "rotulos": [
+    "Peso",
+    "Altura",
+    "Idade",
+    "Fator",
+    "TMB",
+    "GET"
+   ],
+   "formula": {
+    "at": 9.88,
+    "t": "=(10*B1)+(6,25*B2)-(5*B3)-161",
+    "cps": 34
+   },
+   "celulas": [
+    {
+     "at": 9.88,
+     "c": "B1",
+     "v": "62"
+    },
+    {
+     "at": 10.13,
+     "c": "B2",
+     "v": "165"
+    },
+    {
+     "at": 10.38,
+     "c": "B3",
+     "v": "24"
+    },
+    {
+     "at": 10.27,
+     "c": "B4",
+     "v": "1,2"
+    },
+    {
+     "at": 11.0,
+     "c": "B6",
+     "v": "1.687"
+    }
+   ],
+   "quebra": {
+    "at": 12.01,
+    "c": "B5"
+   },
+   "lines": [
+    {
+     "t": "Conta **errada,**",
+     "at": 13.74,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "plano errado junto.",
+     "at": 15.24,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 17.45,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "E a paciente",
+     "at": 17.6,
+     "size": "med",
+     "y": 720
+    },
+    {
+     "t": "nem sabe que essa",
+     "at": 18.33,
+     "size": "med",
+     "y": 810
+    },
+    {
+     "t": "**conta existe.**",
+     "at": 19.34,
+     "size": "big",
+     "y": 900
+    }
+   ]
+  },
+  {
+   "at": 20.68,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 98.4,
+   "quadros": [
+    {
+     "at": 20.68,
+     "x": 95,
+     "y": 90,
+     "w": 1440
+    }
+   ],
+   "lines": [
+    {
+     "t": "Dentro da",
+     "at": 20.83,
+     "size": "med",
+     "y": 250,
+     "out": 24.389999999999997
+    },
+    {
+     "t": "**prescrição.**",
+     "at": 23.42,
+     "size": "big",
+     "y": 330,
+     "out": 24.389999999999997
+    },
+    {
+     "t": "O gasto aparece",
+     "at": 24.59,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**na hora.**",
+     "at": 28.03,
+     "size": "big",
+     "y": 330
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "speed": 0.45
+  },
+  {
+   "at": 30.16,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>pra conhecer.",
+   "palavra": "CAULY",
+   "ttoque": 30.71,
+   "tdig": [
+    31.26,
+    31.76
+   ],
+   "tpub": 32.16
+  },
+  {
+   "at": 33.26,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 33.41,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Peso, altura, idade, fator de atividade. E lá vou eu fazer a mesma conta de novo.\n\nToda consulta é igual: abro a planilha, confiro a fórmula, digito os números e torço pra não ter apagado nenhuma célula. Porque se a conta sai errada, o plano inteiro sai errado junto. E a paciente nem sabe que essa conta existe.\n\nNa Cauly, o cálculo energético fica dentro da prescrição: você escolhe o protocolo e o fator de atividade, e o gasto aparece na hora, registrado com a fórmula. Comenta CAULY pra conhecer.\n\nFórmula do vídeo: Mifflin-St Jeor (1990).",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoclinica",
+   "#gastoenergetico",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Uma planilha recebe peso 62, altura 165, idade 24 e fator 1,2. Três fichas de consulta se empilham com a mesma fórmula digitada de novo. Na planilha, a fórmula de Mifflin-St Jeor é digitada e uma célula quebra com erro de referência, com a frase conta errada, plano errado junto. Frase: e a paciente nem sabe que essa conta existe. Na tela da Cauly, o Cálculo energético dentro da prescrição mostra taxa metabólica basal e gasto energético total, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você ainda calcula o GET na planilha?"
+ }
+}

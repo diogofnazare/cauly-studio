@@ -53,7 +53,7 @@
 .endlg { position: absolute; left: 50%; top: 1180px; transform: translateX(-50%); font-size: 74px; color: var(--paper); }
 .endh { position: absolute; left: 0; right: 0; top: 1300px; text-align: center; font: 600 36px var(--sans); color: var(--green-soft); letter-spacing: .02em; }
 /* legenda */
-#caps { position: absolute; left: 80px; right: 80px; top: 1400px; text-align: center; font: 800 66px/1.18 var(--sans); color: var(--paper); letter-spacing: -.015em; text-shadow: 0 3px 22px rgba(0,0,0,.45); z-index: 5; }
+#caps { position: absolute; left: 90px; right: 150px; bottom: 540px; /* área segura: termina em y 1380, longe da legenda/botões do Reels (docs/area-segura.md) */ text-align: center; font: 800 66px/1.18 var(--sans); color: var(--paper); letter-spacing: -.015em; text-shadow: 0 3px 22px rgba(0,0,0,.45); z-index: 5; }
 #caps span { display: inline-block; margin: 0 .1em; opacity: .5; }
 #caps span.on { opacity: 1; }
 #caps span.k.on { color: var(--green-soft); }
@@ -73,7 +73,7 @@
 .links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .resumo { position: absolute; left: 50%; top: 52%; width: 900px; border-radius: 28px; overflow: hidden; background: var(--paper); box-shadow: 0 50px 120px rgba(0,0,0,.55); will-change: transform, opacity; }
 .resumo img { display: block; width: 100%; }
-.tagf { position: absolute; left: 0; right: 0; bottom: 230px; text-align: center; font: 600 20px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.tagf { position: absolute; left: 0; right: 0; bottom: 560px; text-align: center; font: 600 20px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 .bar { position: absolute; width: 16px; border-radius: 8px; background: var(--green-soft); will-change: transform; }
 .rec { position: absolute; left: 50%; top: 360px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; font: 600 26px var(--sans); color: var(--paper); letter-spacing: .04em; }
 .rec i { width: 18px; height: 18px; border-radius: 50%; background: var(--ui-record); }
@@ -268,7 +268,7 @@
 .pess div { position: absolute; background: rgba(255,255,255,.88); }
 .pess .hd { left: -46px; top: 0; width: 92px; height: 92px; border-radius: 50%; }
 .pess .bd { left: -68px; top: 102px; width: 136px; height: 190px; border-radius: 66px 66px 20px 20px; }
-.campo { position: absolute; left: 110px; right: 110px; top: 1010px; height: 104px; border-radius: 52px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.25); display: flex; align-items: center; gap: 22px; padding: 0 30px; font: 500 32px var(--sans); color: rgba(255,255,255,.5); will-change: opacity, transform; }
+.campo { position: absolute; left: 110px; right: 150px; top: 1010px; height: 104px; border-radius: 52px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.25); display: flex; align-items: center; gap: 22px; padding: 0 30px; font: 500 32px var(--sans); color: rgba(255,255,255,.5); will-change: opacity, transform; }
 .campo i { width: 58px; height: 58px; border-radius: 50%; background: var(--green-soft); flex: none; }
 .campo b { width: 4px; height: 46px; background: var(--paper); margin-right: -14px; }
 /* "hoje você nem tem paciente" (27/10/2026): agenda vazia que se enche, conversa no WhatsApp, prato esfriando,
@@ -458,7 +458,7 @@
 .dia .lk { position: absolute; top: 350px; left: 0; right: 0; text-align: center; font: 400 76px/1.1 var(--serif); color: var(--paper); will-change: opacity; }
 .dia .tk { position: absolute; top: 280px; font: 600 26px var(--sans); color: rgba(255,255,255,.45); }
 .envia { position: absolute; inset: 0; }
-.envia .sh { position: absolute; left: 60px; right: 60px; top: 1000px; border-radius: 44px; background: var(--paper); padding: 40px 40px 46px; box-shadow: 0 -20px 80px rgba(0,0,0,.5); will-change: transform; }
+.envia .sh { position: absolute; left: 60px; right: 60px; top: 700px; border-radius: 44px; background: var(--paper); padding: 40px 40px 46px; box-shadow: 0 -20px 80px rgba(0,0,0,.5); will-change: transform; }
 .envia .sh h4 { margin: 0 0 30px; font: 800 36px var(--sans); color: var(--ink); text-align: center; }
 .envia .ps { display: flex; justify-content: space-between; }
 .envia .pp { width: 200px; text-align: center; font: 600 26px/1.25 var(--sans); color: var(--ink); }
@@ -466,7 +466,7 @@
 .envia .pp .av b { position: absolute; right: -6px; bottom: -6px; width: 48px; height: 48px; border-radius: 50%; background: var(--moss); border: 4px solid var(--paper); opacity: 0; }
 .envia .bt { margin-top: 36px; height: 96px; border-radius: 48px; display: grid; place-items: center; font: 800 36px var(--sans); color: var(--paper); background: var(--ink); will-change: transform; }
 .envia .dedo { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid var(--paper); box-shadow: 0 10px 30px rgba(0,0,0,.35); will-change: transform, opacity, left, top; }
-.envia .tt { position: absolute; left: 80px; right: 80px; top: 330px; text-align: center; font: 400 76px/1.12 var(--serif); color: var(--paper); will-change: opacity, transform; }
+.envia .tt { position: absolute; left: 80px; right: 80px; top: 260px; text-align: center; font: 400 76px/1.12 var(--serif); color: var(--paper); will-change: opacity, transform; }
 .soz { position: absolute; left: 70px; right: 70px; top: 560px; height: 560px; will-change: opacity, transform; }
 .soz .cs { position: absolute; top: 0; width: 210px; height: 120px; border-radius: 22px; display: grid; place-items: center; font: 800 32px var(--sans); }
 .soz .c1 { left: 0; background: var(--green-soft); color: var(--ink); } .soz .c2 { right: 0; background: transparent; color: rgba(255,255,255,.55); border: 3px dashed rgba(255,255,255,.35); }
@@ -481,8 +481,8 @@
 .salva .ok { position: absolute; left: 0; right: 0; top: 1290px; text-align: center; font: 700 38px var(--sans); color: var(--green-soft); will-change: opacity; }
 /* fecho do tipo comentar: folha de comentários genérica (sem logo de app), a palavra é digitada e publicada */
 .comenta { position: absolute; inset: 0; }
-.comenta .tt { position: absolute; left: 80px; right: 80px; top: 400px; text-align: center; font: 400 80px/1.1 var(--serif); color: var(--paper); will-change: opacity, transform; }
-.comenta .sh { position: absolute; left: 60px; right: 60px; top: 960px; border-radius: 44px; background: var(--paper); padding: 22px 40px 44px; box-shadow: 0 -20px 80px rgba(0,0,0,.5); will-change: transform; }
+.comenta .tt { position: absolute; left: 80px; right: 80px; top: 260px; text-align: center; font: 400 80px/1.1 var(--serif); color: var(--paper); will-change: opacity, transform; }
+.comenta .sh { position: absolute; left: 60px; right: 170px; /* área segura: Publicar fora da coluna de botões */ top: 720px; border-radius: 44px; background: var(--paper); padding: 22px 40px 44px; box-shadow: 0 -20px 80px rgba(0,0,0,.5); will-change: transform; }
 .comenta .hd { display: block; width: 90px; height: 10px; border-radius: 5px; background: var(--border); margin: 0 auto 24px; }
 .comenta h4 { margin: 0 0 28px; font: 800 34px var(--sans); color: var(--ink); text-align: center; }
 .comenta .cm { display: flex; align-items: center; gap: 22px; height: 110px; margin-bottom: 26px; will-change: opacity, transform; }
@@ -521,14 +521,103 @@
 .tela .tb { height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 20px; background: var(--surface); border-bottom: 1.5px solid var(--border); font: 600 20px var(--sans); color: var(--muted); }
 .tela .tb i { width: 13px; height: 13px; border-radius: 50%; background: var(--border); }
 .tela .tb span { margin-left: 14px; }
+.tela .tb em { margin-left: auto; font: 700 17px var(--sans); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--moss); }
 .tela .vp { position: relative; overflow: hidden; }
 .tela .tv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+/* área segura do Reels (docs/area-segura.md): ?guia=1 desenha as zonas que a interface do Instagram cobre */
+#guia { position: absolute; inset: 0; pointer-events: none; z-index: 99; display: none; }
+#guia i { position: absolute; background: rgba(220,40,40,.28); outline: 2px dashed rgba(255,80,80,.9); }
+
+/* ===== Motion 2 (cenas-motion.js, 31/10/2026): objetos desenhados em código, dentro da área segura ===== */
+:root { --kcap-edge: var(--obj-tecla-sombra); }
+.mc { position: absolute; border-radius: 30px; background: var(--paper); color: var(--ink); box-shadow: 0 40px 100px rgba(0,0,0,.55); will-change: transform, opacity; font-family: var(--sans); }
+.mc .mh { display: flex; align-items: center; gap: 14px; font: 700 24px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+.mc .mh i { width: 36px; height: 36px; border-radius: 10px; background: var(--green-soft); flex: none; }
+.mc .bar2 { height: 16px; border-radius: 8px; background: var(--border); margin: 14px 0; }
+.kcap { position: absolute; height: 140px; border-radius: 26px; background: linear-gradient(180deg, var(--paper), var(--obj-tecla-2)); border: 2px solid var(--obj-tecla-borda); display: grid; place-items: center; box-shadow: 0 16px 0 var(--kcap-edge), 0 30px 40px rgba(0,0,0,.45); will-change: transform, opacity; z-index: 6; }
+.kcap b { font: 700 46px var(--sans); color: var(--ink); }
+.kcap.big { height: 200px; border-radius: 34px; } .kcap.big b { font-size: 68px; }
+.mcount { position: absolute; left: 0; right: 0; text-align: center; font: 800 44px var(--sans); color: var(--marca-texto); letter-spacing: .02em; will-change: transform, opacity; }
+.mcount.big { font-size: 92px; }
+.mc.form { padding: 34px 40px 20px; }
+.form .fl { margin-bottom: 20px; border-radius: 18px; transition: none; }
+.form .fl small { display: block; font: 700 22px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px 4px; }
+.form .in { height: 78px; border-radius: 16px; border: 2px solid var(--border); background: var(--surface); display: flex; align-items: center; padding: 0 24px; font: 600 38px var(--sans); color: var(--ink); white-space: nowrap; overflow: hidden; }
+.form .in u { display: inline-block; width: 4px; height: 44px; background: var(--moss); margin-left: 4px; text-decoration: none; }
+.form .fl.on .in { border-color: var(--moss); background: var(--paper); box-shadow: 0 0 0 6px rgba(118,140,98,.18); }
+.form .fl.err .in { border-color: var(--ui-record); background: var(--obj-erro-bg); color: var(--ui-record); }
+.mc.plan { padding: 22px; border-radius: 22px; }
+.plan .fx { display: flex; align-items: center; gap: 18px; height: 76px; border: 2px solid var(--border); border-radius: 12px; padding: 0 20px; font: 600 32px ui-monospace, monospace; color: var(--ink); margin-bottom: 18px; white-space: nowrap; overflow: hidden; }
+.plan .fx b { font: italic 700 30px var(--serif); color: var(--muted); } .plan .fx u { width: 3px; height: 40px; background: var(--ink); text-decoration: none; display: inline-block; margin-left: -14px; }
+.plan .pr { display: grid; grid-template-columns: 60px 1.5fr 1fr 1fr; }
+.plan .pc { height: 76px; border-right: 1.5px solid var(--border); border-bottom: 1.5px solid var(--border); display: flex; align-items: center; padding: 0 14px; font: 600 32px var(--sans); color: var(--ink); white-space: nowrap; overflow: hidden; }
+.plan .pc.hd { background: var(--surface); color: var(--muted); font-size: 24px; justify-content: center; }
+.plan .pc.sel { outline: 4px solid var(--moss); outline-offset: -4px; background: rgba(118,140,98,.12); }
+.plan .pc.bad { background: var(--obj-erro-bg); color: var(--ui-record); font-weight: 800; outline: 4px solid var(--ui-record); outline-offset: -4px; }
+.plan .pc.dim { color: var(--muted); }
+.mc.conf { padding: 30px 30px 14px; }
+.conf .cr { display: flex; align-items: center; gap: 22px; height: 128px; border-top: 1.5px solid var(--border); border-radius: 18px; padding: 0 10px; will-change: transform, opacity; transform-origin: 50% 50%; }
+.conf .av { width: 78px; height: 78px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); display: grid; place-items: center; font: 700 28px var(--sans); color: var(--muted); flex: none; }
+.conf .cn { flex: 1; min-width: 0; } .conf .cn b { display: block; font: 700 34px var(--sans); }
+.conf .cn p { margin: 6px 0 0; display: flex; align-items: center; gap: 10px; font: 500 30px var(--sans); color: var(--muted); }
+.conf .tk { color: var(--obj-tique); display: inline-flex; } .conf .tk.lido { color: var(--wa-tick); }
+.conf .rs { padding: 8px 18px; border-radius: 999px; background: var(--green-soft); color: var(--ink); font: 700 24px var(--sans); }
+.conf .cr.foco { background: rgba(232,201,90,.22); outline: 3px solid var(--marca-texto); }
+.mcad { position: absolute; inset: 0; width: 1080px; height: 1920px; will-change: transform; }
+.mc.app { border-radius: 40px; overflow: hidden; transform-origin: 50% 0; box-shadow: 0 50px 120px rgba(0,0,0,.6); }
+.app .ah { height: 110px; display: flex; align-items: center; padding: 0 40px; font: 800 40px var(--sans); color: var(--ink); background: var(--surface); border-bottom: 2px solid var(--border); }
+.app.whatsapp .ah { background: var(--wa-green); color: var(--paper); } .app.whatsapp .ab { background: var(--wa-wall); height: 100%; }
+.app .ab { padding: 30px; }
+.app .ag { display: flex; gap: 12px; } .app .ag > div { flex: 1; } .app .ag small { display: block; text-align: center; font: 700 22px var(--sans); color: var(--muted); margin-bottom: 12px; }
+.app .ag i { display: block; height: 120px; border-radius: 12px; background: var(--surface); border: 1.5px dashed var(--border); margin-bottom: 12px; } .app .ag i.on { background: var(--green-soft); border: 0; }
+.app .wz p { margin: 0 0 18px; max-width: 78%; padding: 16px 22px; border-radius: 18px; background: var(--paper); font: 500 30px var(--sans); color: var(--obj-celular); box-shadow: 0 1px 1px rgba(0,0,0,.1); }
+.app .wz p.me { margin-left: auto; background: var(--wa-out); }
+.app.caderno .ab { background: repeating-linear-gradient(var(--obj-caderno) 0 63px, var(--obj-pauta) 63px 65px); height: 100%; } .app .cd p { margin: 0; height: 65px; display: flex; align-items: flex-end; padding-bottom: 6px; font: 400 46px var(--hand); color: var(--obj-tinta); }
+.app .pl { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1.5px solid var(--border); border-top: 1.5px solid var(--border); }
+.app .pl i { height: 86px; border-right: 1.5px solid var(--border); border-bottom: 1.5px solid var(--border); font: 600 26px var(--sans); font-style: normal; display: flex; align-items: center; padding: 0 10px; color: var(--ink); }
+.app .pf b { display: inline-block; padding: 8px 18px; border-radius: 8px; background: var(--wa-pdf); color: var(--paper); font: 800 26px var(--sans); margin-bottom: 26px; } .app .pf p { height: 18px; border-radius: 9px; background: var(--border); margin: 0 0 22px; }
+.app .em p { display: flex; align-items: center; gap: 18px; height: 96px; border-bottom: 1.5px solid var(--border); margin: 0; font: 600 30px var(--sans); color: var(--ink); } .app .em b { width: 22px; height: 22px; border-radius: 50%; background: var(--moss); flex: none; }
+.maviso { position: absolute; left: 90px; right: 150px; top: 260px; display: flex; gap: 22px; align-items: center; padding: 26px 30px; border-radius: 34px; background: rgba(245,245,245,.96); box-shadow: 0 24px 60px rgba(0,0,0,.45); font-family: var(--sans); color: var(--ink); z-index: 20; will-change: transform, opacity; }
+.maviso i { width: 72px; height: 72px; border-radius: 20px; background: var(--moss); flex: none; } .maviso small { display: block; font: 600 24px var(--sans); color: var(--muted); } .maviso b { font: 700 36px var(--sans); }
+.mphone { position: absolute; left: 250px; top: 260px; width: 580px; height: 1150px; border-radius: 76px; background: var(--obj-celular); padding: 18px; box-shadow: 0 50px 120px rgba(0,0,0,.6), inset 0 0 0 3px var(--obj-celular-borda); will-change: transform, opacity; }
+.mphone .scr { position: relative; width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: var(--obj-tela); }
+.mphone .pg { position: absolute; left: 40px; top: 160px; width: 464px; transform-origin: 30% 22%; will-change: transform; }
+.pp { background: var(--paper); padding: 26px 24px; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.pp b { display: block; font: 800 15px var(--sans); letter-spacing: .1em; color: var(--moss); } .pp small { display: block; font: 600 11px var(--sans); color: var(--muted); margin-bottom: 10px; }
+.pp h6 { margin: 10px 0 5px; font: 700 12px var(--sans); color: var(--ink); } .pp p { height: 6px; border-radius: 3px; background: var(--obj-linha); margin: 0 0 5px; }
+.mphone .gal { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 120px 6px 6px; background: var(--night); opacity: 0; will-change: transform, opacity; }
+.mphone .gal i { aspect-ratio: 1; border-radius: 4px; }
+.mphone .fl { position: absolute; inset: 0; background: var(--paper); opacity: 0; }
+.mphone .f1, .mphone .f2 { position: absolute; left: 270px; top: 520px; width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,.5); border: 4px solid var(--paper); box-shadow: 0 8px 20px rgba(0,0,0,.35); opacity: 0; }
+.mshot { position: absolute; left: 290px; top: 420px; width: 500px; opacity: 0; transform-origin: 50% 50%; box-shadow: 0 30px 70px rgba(0,0,0,.5); border: 6px solid var(--paper); border-radius: 12px; overflow: hidden; will-change: transform, opacity; }
+.mc.pdfb { display: flex; align-items: center; gap: 26px; padding: 30px 34px; border-radius: 26px; background: var(--wa-out); }
+.pdfb .ic, .pdff .ic { width: 82px; height: 100px; border-radius: 10px; background: var(--wa-pdf); color: var(--paper); font: 800 24px var(--sans); font-style: normal; display: grid; place-items: center; flex: none; }
+.pdfb b { display: block; font: 700 36px var(--sans); } .pdfb small { font: 500 26px var(--sans); color: rgba(0,0,0,.55); }
+.pdfb .dl { margin-left: auto; width: 84px; height: 84px; } .pdfb .dl svg { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.pdfb .dl .rg { stroke: var(--moss); stroke-dasharray: 107; stroke-dashoffset: 107; transform: rotate(-90deg); transform-origin: 20px 20px; }
+.mc.pdff { display: flex; flex-direction: column; align-items: center; gap: 26px; padding: 40px; background: transparent; box-shadow: none; }
+.pdff .ic.big { width: 190px; height: 236px; font-size: 48px; border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+.pdff .nm { min-width: 440px; height: 78px; border-radius: 14px; background: var(--paper); border: 3px solid var(--moss); display: flex; align-items: center; justify-content: center; font: 600 34px var(--sans); color: var(--ink); white-space: nowrap; }
+.pdff .nm u { width: 3px; height: 40px; background: var(--ink); text-decoration: none; display: inline-block; margin-left: 3px; }
+.mc.pasta { background: transparent; box-shadow: none; height: 330px; }
+.pasta .tab { width: 190px; height: 50px; border-radius: 18px 18px 0 0; background: var(--obj-pasta-aba); } .pasta .bd { height: 280px; border-radius: 0 22px 22px 22px; background: linear-gradient(var(--obj-pasta), var(--obj-pasta-2)); display: flex; align-items: flex-end; padding: 30px; box-shadow: 0 40px 80px rgba(0,0,0,.5); }
+.pasta .bd b { font: 700 36px var(--sans); color: var(--obj-pasta-tinta); }
+.mc.dado { padding: 26px 30px; border-radius: 18px; }
+.dado small { display: block; font: 700 22px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; } .dado b { font: 800 56px var(--sans); }
+.dado.caderno { background: repeating-linear-gradient(var(--obj-caderno) 0 47px, var(--obj-pauta) 47px 49px); } .dado.caderno b { font: 400 66px var(--hand); color: var(--obj-tinta); }
+.dado.planilha { background: var(--paper); border: 3px solid var(--obj-planilha); } .dado.cabeca { border-radius: 120px; background: rgba(255,255,255,.12); color: var(--paper); border: 3px dashed rgba(255,255,255,.5); box-shadow: none; text-align: center; } .dado.cabeca small { color: rgba(255,255,255,.6); }
+.mc.graf { padding: 30px; background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.18); box-shadow: none; }
+.graf svg { width: 100%; display: block; } .graf .ax { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 4; } .graf .ln { fill: none; stroke: var(--marca-texto); stroke-width: 8; stroke-dasharray: 900; stroke-dashoffset: 900; stroke-linecap: round; opacity: .35; }
+.graf b { position: absolute; left: 50%; top: 40%; margin: -90px 0 0 -50px; font: 400 180px/1 var(--serif); color: var(--paper); opacity: 0; }
+.mc.rdoc { padding: 34px 40px; min-height: 420px; }
+.rdoc p { margin: 18px 0; font: 600 40px/1.3 var(--sans); color: var(--ink); min-height: 104px; } .rdoc p u { display: inline-block; width: 4px; height: 44px; background: var(--moss); text-decoration: none; vertical-align: middle; margin-left: 4px; }
 </style>
 </head>
 <body>
-<div id="frame"><div id="stage"></div><div id="vig"></div><div id="cclock"><i></i><small>DOM</small><b></b></div><div id="ccount"><b></b><span class="dots"></span></div><div id="etapas"><span class="bx"></span><span class="lb"></span></div><div id="caps"></div><div id="flash"></div><canvas class="grain screen"></canvas></div>
+<div id="frame"><div id="stage"></div><div id="vig"></div><div id="cclock"><i></i><small>DOM</small><b></b></div><div id="ccount"><b></b><span class="dots"></span></div><div id="etapas"><span class="bx"></span><span class="lb"></span></div><div id="caps"></div><div id="flash"></div><div id="guia"><i style="left:0;top:0;width:1080px;height:220px"></i><i style="left:0;top:1420px;width:1080px;height:500px"></i><i style="left:940px;top:940px;width:140px;height:480px"></i></div><canvas class="grain screen"></canvas></div>
 <script src="../../engine/runtime.js"></script>
 <script src="../_shared/whatsapp.js"></script>
+<script src="cenas-motion.js"></script>
 <script>
 const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: [], segments: [] };
 (async () => {
@@ -1083,11 +1172,11 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     // WhatsApp fiel (templates/_shared/whatsapp.js): s.wa = opções do WA.phone; s.cont = continua do segmento anterior sem entrada;
     // s.zoom = [t0, t1, escala, foco y em px do quadro] aproxima a câmera de um ponto da tela
     zap2(s, e) {
-      const w = s.w ?? 700, ph = WA.phone(e, { ...s.wa, w, x: (1080 - w) / 2, y: s.y ?? 150 });
+      const w = s.w ?? 600, ph = WA.phone(e, { ...s.wa, w, x: (1080 - w) / 2, y: s.y ?? 240 }); // área segura: 600 px de largura termina em ~1500, com a conversa acima de 1400
       return (t) => {
         ph.update(t);
         const pe = s.cont ? 1 : spring(t, s.at, "settle"), z = s.zoom ? prog(t, s.zoom[0], s.zoom[1], ease.inOut) : 0, zs = s.zoom ? lerp(1, s.zoom[2], z) : 1, fy = s.zoom ? s.zoom[3] : 960;
-        set(ph.el, { transformOrigin: `50% ${fy - (s.y ?? 150)}px`, opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 260}px) scale(${lerp(.94, 1, clamp(pe)) * zs})` });
+        set(ph.el, { transformOrigin: `50% ${fy - (s.y ?? 240)}px`, opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 260}px) scale(${lerp(.94, 1, clamp(pe)) * zs})` });
       };
     },
     // gancho: frase com a palavra grifada em cima e a lista de conversas embaixo, chegando uma a uma (com som no brief)
@@ -1110,13 +1199,12 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     // enquadra regiões da tela (s.quadros [{at, x, y, w}] em px da demo) e o vídeo segue s.from / s.cuts como os clipes.
     // Use com theme "light". s.ch = altura do cartão; s.cy = topo do cartão; s.etiqueta = rodapé.
     tela(s, e) {
-      const CW = 960, CH = s.ch ?? 1100, CY = s.cy ?? 470;
-      const C = el("div", "tela", `<div class="tb"><i></i><i></i><i></i><span>app.cauly.co</span></div><div class="vp"></div>`); e.appendChild(C);
+      const CW = 960, CH = s.ch ?? 860, CY = s.cy ?? 250; // área segura: o cartão termina em ~1160 e a legenda cabe embaixo
+      const C = el("div", "tela", `<div class="tb"><i></i><i></i><i></i><span>app.cauly.co</span><em>${s.etiqueta || "Demonstração com paciente fictícia"}</em></div><div class="vp"></div>`); e.appendChild(C);
       set(C, { top: CY + "px", height: CH + 46 + "px" });
       const vp = $(".vp", C); set(vp, { height: CH + "px" });
       s.v = videoEl(s.src); s.v.className = "tv"; vp.appendChild(s.v);
-      const TG = el("div", "tagf", s.etiqueta || "Demonstração com paciente fictícia"); e.appendChild(TG); set(TG, { top: Math.max(1700, CY + CH + 46 + 28) + "px", bottom: "auto" });
-      const Q = s.quadros || [{ at: s.at, x: 0, y: 0, w: 1920 }];
+            const Q = s.quadros || [{ at: s.at, x: 0, y: 0, w: 1920 }];
       return (t) => {
         const pe = spring(t, s.at, "settle");
         set(C, { opacity: clamp(pe * 2), transform: `translateY(${(1 - pe) * 160}px) scale(${lerp(.94, 1, clamp(pe))})` });
@@ -1471,6 +1559,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       };
     },
   };
+  if (window.CENAS_MOTION) Object.assign(CENAS, window.CENAS_MOTION({ el, set, prog, ease, lerp, clamp, spring, $, $$ }));
 
   const S = [];
   for (let i = 0; i < D.segments.length; i++) {
@@ -1814,7 +1903,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     const scr = curS.kind === "screen";
     $("#frame").classList.toggle("lcaps", curS.el.classList.contains("light") && !scr);
     set($("#vig"), { opacity: curS.kind === "clareia" ? clamp(1 - (curS.lp || 0) * 2) : curS.el.classList.contains("light") ? 0 : 1 });
-    set($("#caps"), { top: scr ? "1660px" : "1400px", background: scr && !hide ? "rgba(14,14,14,.86)" : "none", borderRadius: "22px", padding: scr && !hide ? "16px 26px" : "0", left: scr ? "120px" : "80px", right: scr ? "120px" : "80px" });
+    set($("#caps"), { background: scr && !hide ? "rgba(14,14,14,.86)" : "none", borderRadius: "22px", padding: scr && !hide ? "16px 26px" : "0" });
     const line = lines.find((l) => t >= l[0].start - .04 && t < l[l.length - 1].end + .12);
     const cap = $("#caps");
     if (!line || hide) { cap.innerHTML = ""; cap.dataset.k = ""; }
@@ -1824,6 +1913,18 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
     await Promise.all(pending);
   }
   if (window.WA) await WA.ready();
+  // área segura: frase de tela que passaria de y 1400 (ou entraria na coluna de botões) sobe sozinha
+  await document.fonts.ready;
+  const SAFE = { bottom: 1400, right: 940, btnTop: 940 };
+  $$(".cap2, .type, .endt").forEach((d) => { const h = d.offsetHeight; if (!h) return;
+    const centered = getComputedStyle(d).top === "50%" || d.classList.contains("type") && !d.style.top;
+    let top = centered ? d.offsetTop - h / 2 : d.offsetTop;
+    if (top + h > SAFE.bottom) { const nt = Math.max(240, SAFE.bottom - h); d.style.top = nt + "px"; if (centered) d.style.transform = "none"; d.dataset.safeFit = "1"; top = nt; }
+    if (top + h > SAFE.btnTop && d.offsetLeft + d.offsetWidth > SAFE.right) d.style.right = (1080 - SAFE.right) + "px"; });
+  $$(".fn, .fban").forEach((d) => { const h = d.offsetHeight, w = d.offsetWidth; if (!h) return; let top = d.offsetTop;
+    if (top + h > SAFE.bottom) { top = Math.max(240, SAFE.bottom - h); d.style.top = top + "px"; d.dataset.safeFit = "1"; }
+    if (top + h > SAFE.btnTop && d.offsetLeft + w > SAFE.right && !d.classList.contains("fban")) d.style.left = Math.max(60, SAFE.right - w) + "px"; });
+  if (new URLSearchParams(location.search).has("guia")) $("#guia").style.display = "block";
   await Cauly.stage({ width: 1080, height: 1920, duration: DUR, fps: D.fps, seek });
 })();
 </script>

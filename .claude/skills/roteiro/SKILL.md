@@ -15,6 +15,9 @@ e monte o roteiro nos **cinco tempos** (promessa, momento, escada, virada com si
 Desde 31/10: Reels de 20 a 40 s (~75 palavras), gancho que já dói e já se mexe nos 3 primeiros segundos, uma troca de
 imagem a cada 2 ou 3 s, e para cada batida a imagem certa: ChatGPT para objeto específico da história (skill `imagem-ia`),
 Pexels para pessoa e ambiente. Ver `docs/reels-modelos.md` (Ritmo dinâmico).
+Desde 31/10 (noite): **motion em código vem primeiro** (cenas "Motion 2" em `docs/motion-cenas.md`); imagem pronta só
+quando nenhuma cena conta a batida. Cada Reels liga uma dor da nutri a um recurso real da Cauly (dor → virada → tela
+da plataforma). Todo texto na tela cabe na área segura (`docs/area-segura.md`).
 
 ## Passo obrigatório: fluidez antes da tabela (Diego, 29/10)
 O roteiro nasce como **um texto corrido**, falado de ponta a ponta, e só depois é cortado em batidas. Frases soltas

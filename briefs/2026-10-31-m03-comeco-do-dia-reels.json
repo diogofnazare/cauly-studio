@@ -1,0 +1,422 @@
+{
+ "_nota": "Reels m03 (31/10/2026): o dia espalhado em agenda, WhatsApp e caderno; algo escapa e a paciente cobra. Na Cauly, o Início mostra próximas consultas e pendências (demo ~44 s). Motion: telas de apps empilhando e abrindo em leque, WhatsApp fiel. Tipo COMENTAR. Voz Carla.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 33.51,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 3.43,
+   "text": "Abro o notebook e a primeira pergunta é sempre a mesma:"
+  },
+  {
+   "at": 3.86,
+   "end": 5.06,
+   "text": "por onde eu começo hoje?"
+  },
+  {
+   "at": 5.5,
+   "end": 11.62,
+   "text": "Aí abro a agenda pra ver quem vem, o WhatsApp pra ver quem respondeu e o caderno pra lembrar o que ficou pendente."
+  },
+  {
+   "at": 12.05,
+   "end": 14.19,
+   "text": "E mesmo assim alguma coisa escapa,"
+  },
+  {
+   "at": 14.63,
+   "end": 16.75,
+   "text": "e só aparece quando a paciente cobra."
+  },
+  {
+   "at": 17.45,
+   "end": 18.81,
+   "text": "Não é desorganização."
+  },
+  {
+   "at": 19.25,
+   "end": 21.49,
+   "text": "É o dia espalhado em lugar demais."
+  },
+  {
+   "at": 22.2,
+   "end": 24.9,
+   "text": "Na Cauly, você abre e o dia já tá ali:"
+  },
+  {
+   "at": 25.34,
+   "end": 28.47,
+   "text": "as próximas consultas e as pendências, numa tela só."
+  },
+  {
+   "at": 28.91,
+   "end": 30.62,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.05,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 0.6,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 1.2,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 1.8,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 2.4,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 3.66,
+   "type": "whoosh",
+   "g": 0.5
+  },
+  {
+   "at": 5.35,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 6.04,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 7.49,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 9.42,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 11.9,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 14.91,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 17.25,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 22.05,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 28.76,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 29.36,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 29.91,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.08,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.25,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.81,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 32.06,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "cut",
+   "y": 520,
+   "cards": [
+    {
+     "tipo": "email",
+     "rotulo": "E-mail",
+     "at": 0.05
+    },
+    {
+     "tipo": "planilha",
+     "rotulo": "Planilha",
+     "at": 0.6
+    },
+    {
+     "tipo": "pdf",
+     "rotulo": "Exames.pdf",
+     "at": 1.2
+    },
+    {
+     "tipo": "agenda",
+     "rotulo": "Agenda",
+     "at": 1.8
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "WhatsApp",
+     "at": 2.4
+    }
+   ],
+   "leque": 3.6599999999999997,
+   "lines": [
+    {
+     "t": "A primeira pergunta:",
+     "at": 0.1,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "por onde eu **começo hoje?**",
+     "at": 3.86,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 5.4,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "whip",
+   "y": 500,
+   "cards": [
+    {
+     "tipo": "agenda",
+     "rotulo": "Agenda",
+     "at": 6.04
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "WhatsApp",
+     "at": 7.49
+    },
+    {
+     "tipo": "caderno",
+     "rotulo": "Caderno",
+     "at": 9.42
+    }
+   ],
+   "lines": [
+    {
+     "t": "quem vem,",
+     "at": 6.84,
+     "size": "med",
+     "y": 250,
+     "out": 8.3
+    },
+    {
+     "t": "quem respondeu,",
+     "at": 8.4,
+     "size": "med",
+     "y": 250,
+     "out": 10.39
+    },
+    {
+     "t": "o que ficou **pendente.**",
+     "at": 10.49,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 11.95,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paula Lima",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "me": true,
+      "txt": "Combinado, te mando a lista de compras essa semana.",
+      "h": "seg",
+      "lido": true
+     },
+     {
+      "txt": "Nutri, e a lista de compras?",
+      "at": 14.91,
+      "h": "sex"
+     }
+    ],
+    "digitando": [
+     12.450000000000001,
+     14.91
+    ],
+    "data": "Esta semana"
+   },
+   "zoom": [
+    15.16,
+    15.76,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 17.3,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Não é",
+     "at": 17.45,
+     "size": "med",
+     "y": 640
+    },
+    {
+     "t": "**desorganização.**",
+     "at": 17.84,
+     "size": "big",
+     "y": 730,
+     "dimAt": 19.15
+    },
+    {
+     "t": "É o dia espalhado",
+     "at": 19.25,
+     "size": "med",
+     "y": 900
+    },
+    {
+     "t": "em **lugar demais.**",
+     "at": 20.63,
+     "size": "big",
+     "y": 990
+    }
+   ]
+  },
+  {
+   "at": 22.1,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 45.6,
+   "quadros": [
+    {
+     "at": 22.099999999999998,
+     "x": 510,
+     "y": 240,
+     "w": 900
+    },
+    {
+     "at": 25.34,
+     "x": 500,
+     "y": 400,
+     "w": 920,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "Você abre e o dia",
+     "at": 22.25,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**já tá ali.**",
+     "at": 24.19,
+     "size": "big",
+     "y": 330
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "speed": 0.4
+  },
+  {
+   "at": 28.81,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 29.36,
+   "tdig": [
+    29.91,
+    30.41
+   ],
+   "tpub": 30.81
+  },
+  {
+   "at": 31.91,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 32.06,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Abro o notebook e a primeira pergunta é sempre a mesma: por onde eu começo hoje?\n\nAgenda pra ver quem vem, WhatsApp pra ver quem respondeu, caderno pra lembrar o que ficou pendente. E mesmo assim alguma coisa escapa e só aparece quando a paciente cobra. Não é desorganização. É o dia espalhado em lugar demais.\n\nNa Cauly, você abre e o dia já tá ali: as próximas consultas e as pendências, numa tela só. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#rotinadenutricionista",
+   "#consultorionutricional",
+   "#gestaodeconsultorio",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Telas de e-mail, planilha, PDF de exames, agenda e WhatsApp entram uma sobre a outra e se abrem em leque, com a frase por onde eu começo hoje?. Depois agenda, WhatsApp e caderno, com quem vem, quem respondeu e o que ficou pendente. No WhatsApp, a paciente pergunta nutri, e a lista de compras?. Frase: não é desorganização, é o dia espalhado em lugar demais. Na tela da Cauly, o Início com bom dia, próximas consultas e pendências, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quantos apps você abre antes da primeira consulta?"
+ }
+}

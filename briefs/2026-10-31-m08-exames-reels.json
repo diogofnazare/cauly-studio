@@ -1,0 +1,475 @@
+{
+ "_nota": "Reels m08 (31/10/2026): exame chega em PDF no WhatsApp; baixar, renomear, salvar e digitar valor por valor com unidade. Na Cauly, você envia o PDF e os valores aparecem numa tabela para revisar antes de salvar (demo ~53-58 s). Motion: WhatsApp fiel com PDF, download com anel, arquivo renomeado caindo na pasta, planilha digitada. Valores fictícios. Tipo COMENTAR. Voz Fernanda.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 30.02,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 2.0,
+   "text": "Nutri, te mandei meus exames."
+  },
+  {
+   "at": 2.53,
+   "end": 3.67,
+   "text": "E lá vai você:"
+  },
+  {
+   "at": 4.11,
+   "end": 8.44,
+   "text": "baixa o PDF, renomeia, salva numa pasta e abre do lado da planilha."
+  },
+  {
+   "at": 8.87,
+   "end": 13.04,
+   "text": "Aí digita valor por valor, a glicemia, o colesterol, a vitamina D,"
+  },
+  {
+   "at": 13.47,
+   "end": 15.14,
+   "text": "conferindo a unidade de cada um."
+  },
+  {
+   "at": 15.57,
+   "end": 18.42,
+   "text": "Quando termina, a próxima paciente já mandou os dela."
+  },
+  {
+   "at": 19.13,
+   "end": 24.98,
+   "text": "Na Cauly, você envia o PDF e os valores aparecem numa tabela, pra você revisar antes de salvar na ficha."
+  },
+  {
+   "at": 25.42,
+   "end": 27.08,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.1,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 0.55,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 2.38,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 2.48,
+   "type": "notif",
+   "g": 0.5
+  },
+  {
+   "at": 4.81,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 4.95,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 5.06,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 5.17,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 5.28,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 5.39,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 5.5,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 5.61,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 5.72,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 5.99,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 6.67,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 10.7,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 11.0,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 11.46,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 11.76,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 12.34,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 12.64,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 14.15,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 14.72,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 15.42,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 15.92,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 17.45,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 18.98,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 25.27,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 25.87,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 26.42,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 26.59,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 26.76,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 27.32,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 28.57,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Camila Rocha",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "k": "doc",
+      "nome": "Exames_Camila.pdf",
+      "info": "3 páginas • PDF • 412 kB",
+      "at": 0.1,
+      "h": "08:12"
+     },
+     {
+      "txt": "Nutri, te mandei meus exames",
+      "at": 0.55,
+      "h": "08:12"
+     }
+    ],
+    "data": "Hoje"
+   },
+   "cont": true,
+   "zoom": [
+    0.8,
+    1.4,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 2.43,
+   "kind": "cena",
+   "scene": "pdfvoa",
+   "caps": false,
+   "in": "whip",
+   "y": 450,
+   "arquivo": "Exames_Camila.pdf",
+   "nome": "camila_exames_out.pdf",
+   "pasta": "Pacientes",
+   "tbaixa": 4.11,
+   "trenomeia": 4.95,
+   "tpasta": 5.59,
+   "lines": [
+    {
+     "t": "E lá vai **você.**",
+     "at": 2.53,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 6.72,
+   "kind": "cena",
+   "scene": "planilha",
+   "caps": false,
+   "in": "cut",
+   "y": 470,
+   "rotulos": [
+    "Glicemia",
+    "Colesterol",
+    "Vitamina D",
+    "Ferritina",
+    "Hemoglobina",
+    "Creatinina"
+   ],
+   "celulas": [
+    {
+     "at": 10.7,
+     "c": "B1",
+     "v": "89"
+    },
+    {
+     "at": 11.0,
+     "c": "C1",
+     "v": "mg/dL"
+    },
+    {
+     "at": 11.46,
+     "c": "B2",
+     "v": "176"
+    },
+    {
+     "at": 11.760000000000002,
+     "c": "C2",
+     "v": "mg/dL"
+    },
+    {
+     "at": 12.34,
+     "c": "B3",
+     "v": "31"
+    },
+    {
+     "at": 12.64,
+     "c": "C3",
+     "v": "ng/mL"
+    },
+    {
+     "at": 14.15,
+     "c": "B4",
+     "v": "54"
+    },
+    {
+     "at": 14.72,
+     "c": "C4",
+     "v": "ng/mL"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Valor por **valor.**",
+     "at": 8.87,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 15.47,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Bruna Costa",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "k": "doc",
+      "nome": "exames_bruna.pdf",
+      "info": "5 páginas • PDF • 690 kB",
+      "at": 15.92,
+      "h": "08:31"
+     },
+     {
+      "txt": "Nutri, mandei os meus também",
+      "at": 17.45,
+      "h": "08:31"
+     }
+    ],
+    "data": "Hoje"
+   },
+   "zoom": [
+    17.7,
+    18.3,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 19.03,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 53.4,
+   "quadros": [
+    {
+     "at": 19.029999999999998,
+     "x": 440,
+     "y": 220,
+     "w": 1040
+    },
+    {
+     "at": 20.65,
+     "x": 300,
+     "y": 100,
+     "w": 1320,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Você envia o **PDF**",
+     "at": 19.18,
+     "size": "big",
+     "y": 250,
+     "out": 20.5
+    },
+    {
+     "t": "e **revisa** antes de salvar.",
+     "at": 20.65,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 20.65,
+     "from": 57.6
+    }
+   ],
+   "speed": 0.45
+  },
+  {
+   "at": 25.32,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 25.87,
+   "tdig": [
+    26.42,
+    26.92
+   ],
+   "tpub": 27.32
+  },
+  {
+   "at": 28.42,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 28.57,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Nutri, te mandei meus exames.\n\nE lá vai você: baixa o PDF, renomeia, salva numa pasta e abre do lado da planilha. Aí digita valor por valor, a glicemia, o colesterol, a vitamina D, conferindo a unidade de cada um. Quando termina, a próxima paciente já mandou os dela.\n\nNa Cauly, você envia o PDF e os valores aparecem numa tabela, pra você revisar antes de salvar na ficha. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#examesbioquimicos",
+   "#nutricaoclinica",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. No WhatsApp chega um PDF de exames com a mensagem nutri, te mandei meus exames. O arquivo é baixado, renomeado letra por letra e cai numa pasta amarela chamada Pacientes. Uma planilha recebe glicemia, colesterol, vitamina D e ferritina, com a unidade de cada um, todos valores fictícios. Outra paciente manda o PDF dela em seguida. Na tela da Cauly, o envio do exame e a tabela para revisar antes de salvar, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quanto tempo você leva passando exame pra planilha?"
+ }
+}

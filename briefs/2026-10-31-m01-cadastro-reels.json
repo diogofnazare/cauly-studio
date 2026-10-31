@@ -1,0 +1,818 @@
+{
+ "_nota": "Reels m01 (31/10/2026, leva dor + plataforma): copiar dados do WhatsApp para o cadastro, campo por campo. Na Cauly, a conversa vira o cadastro (demo ~16-22 s). Motion: formulário digitado, teclas Ctrl+C/Ctrl+V, WhatsApp fiel, campo com erro. Tipo COMENTAR. Voz Carla eleven_v4, atempo 1,10.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 34.53,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 4.13,
+   "text": "Me passa seu nome completo, CPF e data de nascimento?"
+  },
+  {
+   "at": 4.56,
+   "end": 7.46,
+   "text": "Toda paciente nova começa com essa pergunta no WhatsApp."
+  },
+  {
+   "at": 7.9,
+   "end": 12.29,
+   "text": "Aí ela manda tudo numa mensagem só, e você copia campo por campo pra ficha:"
+  },
+  {
+   "at": 12.73,
+   "end": 16.14,
+   "text": "o nome, o CPF, o telefone, o e-mail."
+  },
+  {
+   "at": 16.57,
+   "end": 20.34,
+   "text": "E se um número sai trocado, é você que vai caçar o erro lá na frente."
+  },
+  {
+   "at": 21.05,
+   "end": 23.54,
+   "text": "Você estudou nutrição, não digitação."
+  },
+  {
+   "at": 24.25,
+   "end": 26.55,
+   "text": "Na Cauly, a conversa vira o cadastro:"
+  },
+  {
+   "at": 26.98,
+   "end": 29.49,
+   "text": "os dados que ela mandou já entram na ficha, e você só confere."
+  },
+  {
+   "at": 29.93,
+   "end": 32.54,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 1.12,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.2,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.27,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.35,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.43,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.5,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.58,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.25,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.33,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.4,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.48,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.56,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.63,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.7,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.78,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.85,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.93,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.01,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 4.41,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.71,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.31,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 10.22,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 10.42,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 10.52,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 10.77,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 10.87,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 10.97,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 11.07,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 11.22,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 11.71,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 11.81,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 12.58,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 12.82,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 12.92,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 12.94,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 13.0,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.07,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.15,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.23,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.3,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.38,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.57,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 13.67,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.69,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 13.75,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.82,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.9,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 13.98,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.05,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.13,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.24,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 14.34,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.36,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 14.42,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.49,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.57,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.65,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.72,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.8,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 15.37,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 15.47,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 15.49,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 15.55,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 15.62,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 15.7,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 15.78,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 15.85,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 15.93,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 16.42,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 17.61,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 20.85,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 24.1,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 29.78,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 30.38,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 30.93,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.1,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.27,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.83,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 33.08,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Novo paciente",
+   "y": 560,
+   "campos": [
+    {
+     "l": "Nome completo",
+     "v": "Mariana Alves",
+     "at": 1.12
+    },
+    {
+     "l": "CPF",
+     "v": "111.444.777-35",
+     "at": 2.25
+    },
+    {
+     "l": "Data de nascimento",
+     "v": "07/05/2002",
+     "at": 2.7
+    }
+   ],
+   "lines": [
+    {
+     "t": "Me passa seu nome,",
+     "at": 0.1,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**CPF** e nascimento?",
+     "at": 2.25,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 4.46,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Mariana Alves",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "me": true,
+      "txt": "Oi, Mariana. Pra fazer seu cadastro, me passa seu nome completo, CPF e data de nascimento?",
+      "at": 4.71,
+      "h": "09:13",
+      "lido": true
+     },
+     {
+      "txt": "Claro. Nome: Mariana Alves<br>CPF: 111.444.777-35<br>Nascimento: 07/05/2002<br>Telefone: (11) 99999-0124<br>E-mail: mariana@exemplo.com",
+      "at": 8.31,
+      "h": "09:14"
+     }
+    ],
+    "digitando": [
+     5.56,
+     8.31
+    ],
+    "data": "Hoje"
+   },
+   "zoom": [
+    8.56,
+    9.16,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 10.27,
+   "kind": "cena",
+   "scene": "teclas",
+   "caps": false,
+   "in": "whip",
+   "seq": [
+    {
+     "at": 10.42,
+     "k": [
+      "Ctrl",
+      "C"
+     ]
+    },
+    {
+     "at": 10.97,
+     "k": [
+      "Ctrl",
+      "V"
+     ]
+    },
+    {
+     "at": 10.77,
+     "k": [
+      "Ctrl",
+      "C"
+     ]
+    },
+    {
+     "at": 11.12,
+     "k": [
+      "Ctrl",
+      "V"
+     ]
+    },
+    {
+     "at": 11.71,
+     "k": [
+      "Ctrl",
+      "C"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "campo por **campo**",
+     "at": 10.77,
+     "size": "big",
+     "y": 300
+    }
+   ]
+  },
+  {
+   "at": 12.63,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Novo paciente",
+   "y": 330,
+   "ky": 1180,
+   "campos": [
+    {
+     "l": "Nome",
+     "v": "Mariana Alves",
+     "at": 12.92
+    },
+    {
+     "l": "CPF",
+     "v": "111.444.777-35",
+     "at": 13.67
+    },
+    {
+     "l": "Telefone",
+     "v": "(11) 99999-0124",
+     "at": 14.34
+    },
+    {
+     "l": "E-mail",
+     "v": "mariana@exemplo.com",
+     "at": 15.47
+    }
+   ],
+   "teclas": [
+    {
+     "at": 12.82,
+     "k": [
+      "Ctrl",
+      "V"
+     ],
+     "out": 13.47
+    },
+    {
+     "at": 13.57,
+     "k": [
+      "Ctrl",
+      "V"
+     ],
+     "out": 14.14
+    },
+    {
+     "at": 14.24,
+     "k": [
+      "Ctrl",
+      "V"
+     ],
+     "out": 15.270000000000001
+    },
+    {
+     "at": 15.370000000000001,
+     "k": [
+      "Ctrl",
+      "V"
+     ]
+    }
+   ]
+  },
+  {
+   "at": 16.47,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Novo paciente",
+   "y": 520,
+   "campos": [
+    {
+     "l": "Nome",
+     "v": "Mariana Alves",
+     "at": 16.47,
+     "cps": 400
+    },
+    {
+     "l": "CPF",
+     "v": "111.444.777-53",
+     "at": 16.47,
+     "cps": 400
+    },
+    {
+     "l": "Telefone",
+     "v": "(11) 99999-0124",
+     "at": 16.47,
+     "cps": 400
+    }
+   ],
+   "erros": [
+    {
+     "campo": 1,
+     "at": 17.61
+    }
+   ],
+   "lines": [
+    {
+     "t": "Um número **trocado**",
+     "at": 17.01,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "e o erro aparece lá na frente.",
+     "at": 18.92,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 20.9,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Você estudou",
+     "at": 21.05,
+     "size": "med",
+     "y": 720
+    },
+    {
+     "t": "**nutrição,**",
+     "at": 21.93,
+     "size": "big",
+     "y": 810
+    },
+    {
+     "t": "não digitação.",
+     "at": 22.6,
+     "size": "big",
+     "y": 950
+    }
+   ]
+  },
+  {
+   "at": 24.15,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 15.6,
+   "quadros": [
+    {
+     "at": 24.15,
+     "x": 150,
+     "y": 0,
+     "w": 1360
+    },
+    {
+     "at": 26.98,
+     "x": 960,
+     "y": 40,
+     "w": 780,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "A conversa",
+     "at": 24.3,
+     "size": "med",
+     "y": 250,
+     "out": 26.88
+    },
+    {
+     "t": "vira o **cadastro.**",
+     "at": 25.55,
+     "size": "big",
+     "y": 330,
+     "out": 26.88
+    },
+    {
+     "t": "Você só **confere.**",
+     "at": 28.75,
+     "size": "big",
+     "y": 290
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "speed": 0.75
+  },
+  {
+   "at": 29.83,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 30.38,
+   "tdig": [
+    30.93,
+    31.43
+   ],
+   "tpub": 31.83
+  },
+  {
+   "at": 32.93,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 33.08,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Me passa seu nome completo, CPF e data de nascimento?\n\nToda paciente nova começa assim. Ela manda tudo numa mensagem só, e você copia campo por campo pra ficha: nome, CPF, telefone, e-mail. E se um número sai trocado, é você que vai caçar o erro depois.\n\nNa Cauly, a conversa vira o cadastro: os dados que ela mandou entram na ficha, e você só confere. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#consultorionutricional",
+   "#gestaodeconsultorio",
+   "#nutricaoclinica",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Um formulário de novo paciente é preenchido letra por letra: nome, CPF e data de nascimento. No WhatsApp, a nutricionista pede os dados e a paciente manda tudo numa mensagem só. Teclas Ctrl C e Ctrl V batem várias vezes enquanto os campos se preenchem. Um CPF com dois números trocados fica vermelho e treme. Frase: você estudou nutrição, não digitação. Na tela da Cauly, a conversa ao lado do cadastro já preenchido, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quantos cadastros você digita por semana?"
+ }
+}

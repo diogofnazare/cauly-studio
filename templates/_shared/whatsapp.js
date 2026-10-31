@@ -50,6 +50,13 @@
     return `<svg viewBox="0 0 412 820" preserveAspectRatio="xMidYMin slice">${b}</svg>`; };
   // fotos desenhadas (nada de foto de terceiros)
   const PIC = {
+    // prateleira de farmácia com potes de suplemento genéricos (sem marca), o do meio em foco (31/10/2026)
+    pote: () => { const jar = (x, w, h, c, lb, op = 1) => `<div style="position:absolute;left:${x}px;bottom:62px;width:${w}px;height:${h}px;opacity:${op}"><div style="position:absolute;left:8%;right:8%;top:0;height:16%;border-radius:6px 6px 2px 2px;background:rgba(40,40,40,1)"></div><div style="position:absolute;left:0;right:0;top:14%;bottom:0;border-radius:10px;background:${c};box-shadow:inset -8px 0 14px rgba(0,0,0,.18)"></div><div style="position:absolute;left:6%;right:6%;top:36%;height:40%;border-radius:4px;background:rgba(250,248,242,1);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 ${Math.round(w / 6.4)}px Inter UI,sans-serif;letter-spacing:.04em;color:rgba(30,30,30,1)">${lb}<i style="display:block;width:60%;height:4px;margin-top:5px;border-radius:2px;background:rgba(0,0,0,.18)"></i></div></div>`;
+      return `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(236,233,226,1),rgba(214,210,200,1))"></div>
+      <div style="position:absolute;left:0;right:0;bottom:44px;height:18px;background:rgba(180,174,162,1)"></div><div style="position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(150,144,132,1)"></div>
+      ${jar(-30, 96, 150, "rgba(96,120,150,1)", "WHEY", .9)}${jar(196, 96, 150, "rgba(170,90,70,1)", "BCAA", .9)}${jar(66, 132, 196, "rgba(46,46,46,1)", "CREATINA")}
+      <div style="position:absolute;left:88px;bottom:48px;width:86px;height:16px;border-radius:3px;background:rgba(232,201,90,1)"></div>
+      <div style="position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(rgba(0,0,0,.18),transparent)"></div>`; },
     rotulo: () => `<div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(120,112,98,1),rgba(64,60,54,1))"></div>
       <div style="position:absolute;left:0;right:0;top:40px;height:10px;background:rgba(0,0,0,.25)"></div><div style="position:absolute;left:0;right:0;top:250px;height:10px;background:rgba(0,0,0,.25)"></div>
       <div style="position:absolute;left:30px;top:22px;width:212px;height:262px;transform:rotate(-5deg);background:var(--paper);border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.45);padding:12px 12px;font:600 10.5px/1.25 var(--wa-font);color:var(--ink)">
@@ -90,13 +97,13 @@
 
   function phone(parent, o) {
     const W = o.w || 700, B = Math.round(W * .021), K = (W - 2 * B) / 412, H = Math.round(892 * K + 2 * B);
-    const P = el("div", "wa-phone"); set(P, { left: (o.x ?? (1080 - W) / 2) + "px", top: (o.y ?? 160) + "px", width: W + "px", height: H + "px" });
+    const P = el("div", "wa-phone"); P.dataset.ui = "1"; // interface do celular: área segura só confere base e botões set(P, { left: (o.x ?? (1080 - W) / 2) + "px", top: (o.y ?? 160) + "px", width: W + "px", height: H + "px" });
     P.appendChild(el("div", "wa-btn")); set(P.lastChild, { top: H * .2 + "px", height: H * .09 + "px" });
     P.appendChild(el("div", "wa-btn")); set(P.lastChild, { top: H * .32 + "px", height: H * .05 + "px" });
     const G = el("div", "wa-glass"); set(G, { left: B + "px", top: B + "px", width: W - 2 * B + "px", height: H - 2 * B + "px" }); P.appendChild(G);
     const S = el("div", "wa-scr"); set(S, { transform: `scale(${K})` }); G.appendChild(S);
     const tela = o.tela || "chat", lock = tela === "bloqueio", dark = lock || tela === "story";
-    const sb = el("div", "wa-sb" + (dark ? " sb2" : ""), `<span>${o.hora === false ? "" : o.hora || "10:42"}</span><span class="ic">${I.sig}${I.wifi}${bat(o.bateria ?? 78)}</span>`); S.appendChild(sb);
+    const sb = el("div", "wa-sb" + (dark ? " sb2" : ""), `<span>${o.hora === false ? "" : o.hora || "10:42"}</span><span class="ic">${I.sig}${I.wifi}${bat(o.bateria ?? 78)}</span>`); S.appendChild(sb); sb.dataset.safe = "livre"; // barra de status: decorativa, pode ficar sob a interface do Reels
     S.appendChild(el("div", "wa-cam"));
     const nav = el("div", "wa-nav", "<i></i>"); S.appendChild(nav); if (dark) set(nav, { background: "transparent" }), set(q(nav, "i"), { background: "var(--paper)" });
     const api = { el: P, k: K, h: H, update: () => {} };
@@ -108,7 +115,7 @@
       const hd = el("div", "wa-hd", `<span class="bk">${I.back}</span>${avatar(c.foto)}<div class="nm"><b>${c.nome || "Paciente"}</b><small>${c.status ?? "online"}</small></div><div class="ac">${I.video}${I.call}${I.dots}</div>`); S.appendChild(hd);
       const st = q(hd, "small");
       const box = el("div", "wa-msgs"); S.appendChild(box);
-      S.appendChild(el("div", "wa-in", `<div class="fld" style="color:var(--wa-icon)">${I.emoji}<span style="color:var(--wa-meta)">Mensagem</span><span class="r">${I.clip}${I.cam}</span></div><div class="mic" style="color:var(--paper)">${I.mic}</div>`));
+      S.appendChild(el("div", "wa-in", `<div class="fld" style="color:var(--wa-icon)">${I.emoji}<span style="color:var(--wa-meta)">Mensagem</span><span class="r">${I.clip}${I.cam}</span></div><div class="mic" style="color:var(--paper)">${I.mic}</div>`)); S.lastChild.dataset.safe = "livre";
       const list = [...(o.data ? [{ k: "data", txt: o.data, at: -1e9 }] : []), ...(o.msgs || []).map((m) => (m.k === "aud" && !m.me && !m.foto ? { ...m, foto: c.foto } : m))];
       const M = list.map((m, i) => { const d = bubble(m); box.appendChild(d); const pr = list[i - 1], first = !pr || pr.k === "data" || !!pr.me !== !!m.me || m.k === "data";
         if (first && m.k !== "data" && m.k !== "stk") d.classList.add("tail");

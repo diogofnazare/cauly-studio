@@ -62,3 +62,24 @@ Dados na tela: transcrição e resumo são fictícios e levam "Na Cauly · dados
 3D: nunca aplicar `opacity` < 1, `filter` ou `will-change: opacity` num grupo com `preserve-3d` (achata o 3D). Opacidade vai por face.
 
 Cores dos dois sistemas grandes (`--rival-*`): exceção aprovada pelo Diogo em 24/10/2026 só para cenas de comparação; nada de nome, logo ou texto dos concorrentes.
+
+## Motion 2: dor contada em código (31/10/2026)
+Pedido do Diego: menos imagem pronta (ChatGPT, Pexels) e mais motion feito em código. A dor da nutri vira
+objeto animado; a imagem pronta fica só de apoio pontual. Cenas em `templates/reels-dinamico/cenas-motion.js`,
+cores em `brand/tokens.css` (`--obj-*`):
+
+| Cena | Conta | Opções principais |
+|---|---|---|
+| `form` | cadastro repetitivo, campo com erro | `campos[{l,v,at,cps}]`, `teclas`, `erros`, `contador` |
+| `teclas` | Ctrl+C / Ctrl+V sem fim | `seq[{at,k}]`, `rotulo`, `vezes` |
+| `planilha` | fórmula que quebra (#REF!) | `rotulos`, `linhas`, `formula`, `celulas`, `quebra` |
+| `confirma` | confirmações uma a uma no WhatsApp | `linhas[{nome,at,ok,resp}]`, `foco` |
+| `cadeira` | paciente que não veio | `tluz` |
+| `apps` | rotina espalhada em seis apps | `cards[{tipo,rotulo,at}]`, `leque`, `aviso` |
+| `pdfcel` | plano em PDF ilegível no celular | `zoom`, `print`, `galeria` |
+| `pdfvoa` | PDF que some na pasta Downloads | `arquivo`, `pasta`, `tbaixa`, `trenomeia`, `tpasta` |
+| `dados` | dados soltos, gráfico vazio | `pontos[{onde,rotulo,v,at}]`, `tgraf` |
+| `repete` | o mesmo texto digitado de novo | `frase(s)`, `vezes`, `rotulo(s)` |
+
+Estrutura dos Reels "dor + plataforma": dor em 2–3 cenas de motion → virada em tipografia → recurso real da
+Cauly na `tela` (demo) → `comenta` → fecho. Cards com formulário ficam em y ≥ 420 para o texto não encostar.

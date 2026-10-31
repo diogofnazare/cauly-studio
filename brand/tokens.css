@@ -107,6 +107,29 @@
   --wa-chip:     #FFFFFF;
   --wa-hl:       rgba(255, 229, 143, .9); /* mensagem destacada ao buscar */
   --wa-pdf:      #E2574C;
+
+  /* objetos desenhados nas cenas de motion (templates/reels-dinamico/cenas-motion.js, 31/10/2026) */
+  --obj-luz:          #FFF6D8;  /* luz quente da luminária */
+  --obj-ferro:        #2A2A2A;
+  --obj-ferro-2:      #3A3A3A;
+  --obj-madeira:      #4A4036;
+  --obj-linha:        #DDDDDD;  /* linhas de texto falso em documentos */
+  --obj-caderno:      #FFFDF6;
+  --obj-pauta:        #C9D8E8;
+  --obj-tinta:        #2B3A67;  /* caneta azul do caderno */
+  --obj-tecla-2:      #EFEBE2;
+  --obj-tecla-borda:  #DDD6C8;
+  --obj-tecla-sombra: #B9B3A6;
+  --obj-erro-bg:      #FBEEEE;
+  --obj-pasta:        #E8BD5A;
+  --obj-pasta-2:      #D7A73F;
+  --obj-pasta-aba:    #C9A24A;
+  --obj-pasta-tinta:  #4A3510;
+  --obj-planilha:     #1E7145;
+  --obj-celular:      #111111;
+  --obj-celular-borda:#333333;
+  --obj-tela:         #E9E6DF;
+  --obj-tique:        #9AA0A6;  /* tique cinza (enviado, não lido) */
   --wa-sticker:  #FFC83D;
   --wa-avatar:   #DFE5E7;  /* avatar sem foto */
   --wa-phone:    #1B1C1E;  /* corpo do celular */

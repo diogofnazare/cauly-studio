@@ -1,0 +1,470 @@
+{
+ "_nota": "Reels m06 (31/10/2026): a paciente manda foto do pote na farmácia porque não lembra a marca; a nutri amplia, confere e responde no meio de outro atendimento. Na Cauly, a recomendação de suplemento vai na prescrição com posologia, marcas e foto do produto, e aparece no portal (demo ~116 s e ~128,6 s). Motion: WhatsApp fiel com foto desenhada em código (prateleira sem marca), formulário da consulta. Tipo COMENTAR. Voz Fernanda.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 31.96,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 1.61,
+   "text": "Nutri, é essa aqui?"
+  },
+  {
+   "at": 2.04,
+   "end": 5.25,
+   "text": "E vem a foto de um pote de creatina na prateleira da farmácia."
+  },
+  {
+   "at": 5.69,
+   "end": 9.56,
+   "text": "Você indicou a dose, explicou o horário e falou a marca na consulta."
+  },
+  {
+   "at": 10.0,
+   "end": 13.46,
+   "text": "Mas, na hora da compra, ela só lembrava que começava com C."
+  },
+  {
+   "at": 14.08,
+   "end": 19.37,
+   "text": "Aí você amplia a foto, confere o rótulo e responde no meio do atendimento da próxima paciente."
+  },
+  {
+   "at": 20.08,
+   "end": 26.92,
+   "text": "Na Cauly, a recomendação de suplemento vai na prescrição com posologia, marcas e a foto do produto, pra ela comprar certo."
+  },
+  {
+   "at": 27.36,
+   "end": 29.05,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.12,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 5.54,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 5.69,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 5.77,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 5.84,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 5.92,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.55,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.63,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.7,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.78,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.86,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.93,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.01,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.51,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.59,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.66,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.74,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.82,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.89,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.97,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.54,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.62,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.69,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.77,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.85,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.92,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 9.0,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 9.8,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 13.93,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 16.45,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 19.93,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 27.21,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 27.81,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 28.36,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.53,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.7,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 29.26,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 30.51,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Renata Dias",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "k": "img",
+      "pic": "pote",
+      "txt": "Nutri, é essa aqui?",
+      "at": 0.12,
+      "h": "18:40"
+     }
+    ],
+    "data": "Hoje"
+   },
+   "cont": true,
+   "zoom": [
+    2.46,
+    3.26,
+    1.15,
+    1150
+   ]
+  },
+  {
+   "at": 5.59,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Na consulta",
+   "y": 470,
+   "campos": [
+    {
+     "l": "Suplemento",
+     "v": "Creatina",
+     "at": 5.69
+    },
+    {
+     "l": "Dose",
+     "v": "1 dose por dia",
+     "at": 6.55
+    },
+    {
+     "l": "Horário",
+     "v": "depois do treino",
+     "at": 7.51
+    },
+    {
+     "l": "Marca",
+     "v": "a de rótulo preto",
+     "at": 8.54
+    }
+   ],
+   "lines": [
+    {
+     "t": "Você explicou **tudo.**",
+     "at": 5.74,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 9.85,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Na hora da compra,",
+     "at": 10.0,
+     "size": "med",
+     "y": 640
+    },
+    {
+     "t": "ela só lembrava",
+     "at": 11.41,
+     "size": "med",
+     "y": 730
+    },
+    {
+     "t": "que começava com **C.**",
+     "at": 12.35,
+     "size": "big",
+     "y": 840
+    }
+   ]
+  },
+  {
+   "at": 13.98,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Renata Dias",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "k": "img",
+      "pic": "pote",
+      "txt": "Nutri, é essa aqui?",
+      "h": "18:40"
+     },
+     {
+      "me": true,
+      "txt": "É essa sim, a de rótulo preto.",
+      "at": 16.45,
+      "h": "18:52",
+      "lido": true
+     }
+    ],
+    "data": "Hoje"
+   },
+   "zoom": [
+    14.53,
+    15.229999999999999,
+    1.15,
+    1150
+   ]
+  },
+  {
+   "at": 19.98,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 116.4,
+   "quadros": [
+    {
+     "at": 19.979999999999997,
+     "x": 440,
+     "y": 160,
+     "w": 880
+    },
+    {
+     "at": 24.52,
+     "x": 380,
+     "y": 100,
+     "w": 1160,
+     "dur": 0.01
+    },
+    {
+     "at": 25.69,
+     "x": 720,
+     "y": 360,
+     "w": 560,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "Posologia e **marcas**",
+     "at": 20.13,
+     "size": "big",
+     "y": 250,
+     "out": 24.470000000000002
+    },
+    {
+     "t": "e a **foto do produto.**",
+     "at": 24.62,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 24.52,
+     "from": 128.6
+    }
+   ],
+   "speed": 0.4
+  },
+  {
+   "at": 27.26,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 27.81,
+   "tdig": [
+    28.36,
+    28.86
+   ],
+   "tpub": 29.26
+  },
+  {
+   "at": 30.36,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 30.51,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Nutri, é essa aqui? E vem a foto de um pote de creatina na prateleira da farmácia.\n\nVocê indicou a dose, explicou o horário e falou a marca na consulta. Mas, na hora da compra, ela só lembrava que começava com C. Aí você amplia a foto, confere o rótulo e responde no meio do atendimento da próxima paciente.\n\nNa Cauly, a recomendação de suplemento vai na prescrição com posologia, marcas e a foto do produto, pra ela comprar certo. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#suplementacao",
+   "#prescricaonutricional",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. No WhatsApp chega a foto de uma prateleira de farmácia com potes de suplemento sem marca e a pergunta nutri, é essa aqui?. Um formulário da consulta mostra creatina, uma dose por dia, depois do treino, a de rótulo preto. Frase: na hora da compra, ela só lembrava que começava com C. A foto é ampliada no celular e a nutricionista responde é essa sim. Na tela da Cauly, a recomendação de suplemento com posologia e marcas e o portal da paciente com a foto do produto, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Qual suplemento mais gera foto de prateleira no seu WhatsApp?"
+ }
+}

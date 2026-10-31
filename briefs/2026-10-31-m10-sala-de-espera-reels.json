@@ -1,0 +1,348 @@
+{
+ "_nota": "Reels m10 (31/10/2026): a paciente já chegou e a nutri ainda relê conversa, caderno e PDF. Na Cauly, o resumo clínico (contexto após a consulta: hábitos, preferências, alergias, exames revisados) está pronto ao abrir a ficha (demo ~89 s). Motion: aviso da recepção caindo, telas de apps, consultório com a cadeira. Tipo COMENTAR. Voz Fernanda.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 31.76,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 4.0,
+   "text": "Ela já tá na sala de espera, e você ainda tá relendo a última conversa."
+  },
+  {
+   "at": 4.44,
+   "end": 9.65,
+   "text": "Abre o WhatsApp pra lembrar o que ela contou, o caderno pra ver o que mudou e o PDF pra achar o exame."
+  },
+  {
+   "at": 10.09,
+   "end": 13.26,
+   "text": "Tudo correndo, enquanto ela espera do outro lado da porta."
+  },
+  {
+   "at": 13.96,
+   "end": 17.46,
+   "text": "E aí você começa a consulta já atrasada na própria cabeça."
+  },
+  {
+   "at": 18.17,
+   "end": 21.94,
+   "text": "Na Cauly, o resumo clínico dela tá pronto quando você abre a ficha:"
+  },
+  {
+   "at": 22.37,
+   "end": 26.72,
+   "text": "hábitos, preferências, alergias e exames revisados, num lugar só."
+  },
+  {
+   "at": 27.16,
+   "end": 28.93,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.1,
+   "type": "notif",
+   "g": 0.75
+  },
+  {
+   "at": 0.35,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 4.29,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.79,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 6.89,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 8.53,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 9.94,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 10.14,
+   "type": "click",
+   "g": 0.8
+  },
+  {
+   "at": 13.76,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 18.02,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 27.01,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 27.61,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 28.16,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.33,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.5,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 29.06,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 30.31,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "cut",
+   "y": 520,
+   "cards": [
+    {
+     "tipo": "whatsapp",
+     "rotulo": "WhatsApp · Mariana",
+     "at": 0.35
+    }
+   ],
+   "aviso": {
+    "at": 0.1,
+    "t": "Mariana chegou"
+   },
+   "lines": []
+  },
+  {
+   "at": 4.34,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "whip",
+   "y": 500,
+   "cards": [
+    {
+     "tipo": "whatsapp",
+     "rotulo": "WhatsApp",
+     "at": 4.79
+    },
+    {
+     "tipo": "caderno",
+     "rotulo": "Caderno",
+     "at": 6.89
+    },
+    {
+     "tipo": "pdf",
+     "rotulo": "Exames.pdf",
+     "at": 8.53
+    }
+   ],
+   "lines": [
+    {
+     "t": "o que ela **contou**,",
+     "at": 5.87,
+     "size": "big",
+     "y": 250,
+     "out": 7.61
+    },
+    {
+     "t": "o que **mudou**,",
+     "at": 7.71,
+     "size": "big",
+     "y": 250,
+     "out": 8.84
+    },
+    {
+     "t": "cadê o **exame**?",
+     "at": 8.94,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 9.99,
+   "kind": "cena",
+   "scene": "cadeira",
+   "caps": false,
+   "in": "cut",
+   "tluz": 10.14,
+   "lines": [
+    {
+     "t": "Tudo **correndo.**",
+     "at": 10.09,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "E ela do outro lado da porta.",
+     "at": 10.91,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 13.81,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "E você começa",
+     "at": 13.96,
+     "size": "med",
+     "y": 640
+    },
+    {
+     "t": "a consulta já",
+     "at": 14.99,
+     "size": "med",
+     "y": 730
+    },
+    {
+     "t": "**atrasada**",
+     "at": 15.83,
+     "size": "big",
+     "y": 820
+    },
+    {
+     "t": "na própria cabeça.",
+     "at": 16.38,
+     "size": "med",
+     "y": 960
+    }
+   ]
+  },
+  {
+   "at": 18.07,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 89.2,
+   "quadros": [
+    {
+     "at": 18.07,
+     "x": 0,
+     "y": 40,
+     "w": 1220
+    },
+    {
+     "at": 22.37,
+     "x": 140,
+     "y": 40,
+     "w": 640,
+     "dur": 0.8
+    },
+    {
+     "at": 24.65,
+     "x": 140,
+     "y": 480,
+     "w": 640,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "O **resumo** dela,",
+     "at": 18.22,
+     "size": "big",
+     "y": 250,
+     "out": 22.27
+    },
+    {
+     "t": "**num lugar só.**",
+     "at": 25.85,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "speed": 0.25
+  },
+  {
+   "at": 27.06,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 27.61,
+   "tdig": [
+    28.16,
+    28.66
+   ],
+   "tpub": 29.06
+  },
+  {
+   "at": 30.16,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 30.31,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Ela já tá na sala de espera, e você ainda tá relendo a última conversa.\n\nAbre o WhatsApp pra lembrar o que ela contou, o caderno pra ver o que mudou e o PDF pra achar o exame. Tudo correndo, enquanto ela espera do outro lado da porta. E aí você começa a consulta já atrasada na própria cabeça.\n\nNa Cauly, o resumo clínico dela tá pronto quando você abre a ficha: hábitos, preferências, alergias e exames revisados, num lugar só. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#consultorionutricional",
+   "#nutricaoclinica",
+   "#rotinadenutricionista",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Um aviso da recepção cai no alto da tela: Mariana chegou. A tela do WhatsApp sobe, depois caderno e PDF de exames entram um sobre o outro, com as frases o que ela contou, o que mudou, cadê o exame?. Num consultório desenhado, a luz acende sobre a cadeira, com a frase tudo correndo. Frase: e você começa a consulta já atrasada na própria cabeça. Na tela da Cauly, o resumo clínico com hábitos, preferências, alergias e exames revisados, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "O que você relê antes de cada consulta?"
+ }
+}

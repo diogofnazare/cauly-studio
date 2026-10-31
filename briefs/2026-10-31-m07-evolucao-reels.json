@@ -1,0 +1,361 @@
+{
+ "_nota": "Reels m07 (31/10/2026): a paciente pergunta se melhorou e os números estão espalhados (caderno, planilha, memória). Na Cauly, consultas anteriores e análise evolutiva ficam na ficha (demo ~89-94 s). Motion: WhatsApp fiel, dados soltos em papel, planilha e balão de pensamento, gráfico vazio com interrogação. Pesos fictícios. Tipo COMENTAR. Voz Carla.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 34.02,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 2.16,
+   "text": "Nutri, eu melhorei desde o começo?"
+  },
+  {
+   "at": 2.6,
+   "end": 5.96,
+   "text": "Você sabe que sim, mas na hora não tem o número na mão."
+  },
+  {
+   "at": 6.39,
+   "end": 10.27,
+   "text": "O peso da primeira consulta tá no caderno, o da segunda numa planilha,"
+  },
+  {
+   "at": 10.71,
+   "end": 13.46,
+   "text": "e o de agora você só lembra mais ou menos."
+  },
+  {
+   "at": 13.89,
+   "end": 15.45,
+   "text": "Aí você responde que tá indo bem,"
+  },
+  {
+   "at": 15.88,
+   "end": 18.0,
+   "text": "e ela sai sem ver o quanto andou."
+  },
+  {
+   "at": 18.71,
+   "end": 21.27,
+   "text": "E era isso que ela precisava ver pra continuar."
+  },
+  {
+   "at": 21.98,
+   "end": 28.98,
+   "text": "Na Cauly, as consultas anteriores e a análise evolutiva ficam na ficha dela, pra você mostrar ali, durante a consulta."
+  },
+  {
+   "at": 29.42,
+   "end": 31.13,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.12,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 2.4,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 6.24,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 6.69,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 9.05,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 12.54,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 13.99,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 14.99,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 18.51,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 21.83,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 29.27,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 29.87,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 30.42,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.59,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.76,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.32,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 32.57,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paula Lima",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "txt": "Nutri, eu melhorei desde o começo?",
+      "at": 0.12,
+      "h": "10:41"
+     }
+    ],
+    "data": "Hoje"
+   },
+   "cont": true,
+   "zoom": [
+    0.37,
+    0.97,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 2.45,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Você sabe que **sim.**",
+     "at": 2.6,
+     "size": "big",
+     "y": 720
+    },
+    {
+     "t": "Mas o número",
+     "at": 3.76,
+     "size": "med",
+     "y": 860
+    },
+    {
+     "t": "não tá **na mão.**",
+     "at": 4.49,
+     "size": "big",
+     "y": 950
+    }
+   ]
+  },
+  {
+   "at": 6.29,
+   "kind": "cena",
+   "scene": "dados",
+   "caps": false,
+   "in": "whip",
+   "gy": 930,
+   "pontos": [
+    {
+     "onde": "caderno",
+     "rotulo": "1ª consulta",
+     "v": "72 kg",
+     "at": 6.6899999999999995,
+     "x": 110,
+     "y": 470
+    },
+    {
+     "onde": "planilha",
+     "rotulo": "2ª consulta",
+     "v": "70,4 kg",
+     "at": 9.05,
+     "x": 600,
+     "y": 520
+    },
+    {
+     "onde": "cabeca",
+     "rotulo": "agora",
+     "v": "uns 68?",
+     "at": 12.54,
+     "x": 360,
+     "y": 710
+    }
+   ],
+   "tgraf": 13.99,
+   "lines": [
+    {
+     "t": "Tá indo **bem.**",
+     "at": 13.99,
+     "size": "big",
+     "y": 250,
+     "out": 15.780000000000001
+    },
+    {
+     "t": "E ela sai sem **ver.**",
+     "at": 15.88,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 18.56,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "E era isso que ela",
+     "at": 18.71,
+     "size": "med",
+     "y": 720
+    },
+    {
+     "t": "precisava **ver**",
+     "at": 19.75,
+     "size": "big",
+     "y": 810
+    },
+    {
+     "t": "pra continuar.",
+     "at": 20.51,
+     "size": "med",
+     "y": 950
+    }
+   ]
+  },
+  {
+   "at": 21.88,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 90.0,
+   "quadros": [
+    {
+     "at": 21.88,
+     "x": 660,
+     "y": 230,
+     "w": 1000
+    },
+    {
+     "at": 24.12,
+     "x": 660,
+     "y": 470,
+     "w": 800,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "Consultas **anteriores**",
+     "at": 22.03,
+     "size": "big",
+     "y": 250,
+     "out": 24.02
+    },
+    {
+     "t": "e a **evolução** dela.",
+     "at": 24.12,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "speed": 0.35
+  },
+  {
+   "at": 29.32,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 29.87,
+   "tdig": [
+    30.42,
+    30.92
+   ],
+   "tpub": 31.32
+  },
+  {
+   "at": 32.42,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 32.57,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Nutri, eu melhorei desde o começo?\n\nVocê sabe que sim, mas na hora não tem o número na mão. O peso da primeira consulta tá no caderno, o da segunda numa planilha, e o de agora você só lembra mais ou menos. Aí você responde que tá indo bem, e ela sai sem ver o quanto andou.\n\nNa Cauly, as consultas anteriores e a análise evolutiva ficam na ficha dela, pra você mostrar ali, durante a consulta. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#acompanhamentonutricional",
+   "#consultorionutricional",
+   "#nutricaoclinica",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. No WhatsApp, a paciente pergunta nutri, eu melhorei desde o começo?. Frase: você sabe que sim, mas o número não tá na mão. Aparecem três anotações soltas, todas fictícias: 72 kg no caderno da primeira consulta, 70,4 kg numa planilha da segunda e uns 68? num balão de pensamento. Um gráfico vazio ganha uma interrogação. Frase: e era isso que ela precisava ver pra continuar. Na tela da Cauly, consultas anteriores e análise evolutiva na ficha da paciente, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você mostra a evolução pra paciente durante a consulta?"
+ }
+}

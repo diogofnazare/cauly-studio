@@ -1,7 +1,7 @@
 # Reels: os 5 modelos
 
 Estudo completo: doc "Estudo de Reels · Cauly". Todos: 9:16, 30–60 s, **sem rosto**, voz do fundador nos narrados,
-legenda palavra a palavra gerada da voz, texto na tela fora das faixas de 250 px do topo e da base.
+legenda palavra a palavra gerada da voz, texto na tela só na área segura (y 240–1400, fora da coluna de botões; ver `docs/area-segura.md` e conferir com `engine/tools/area_segura.py`). Motion feito em código conta a dor; imagem pronta só de apoio (ver "Motion 2" em `docs/motion-cenas.md`).
 
 | Modelo | Pilar | Estrutura | Formato de produção |
 |---|---|---|---|
