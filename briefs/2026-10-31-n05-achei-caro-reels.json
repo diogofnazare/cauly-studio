@@ -165,7 +165,7 @@
     "contato": {
      "nome": "Patrícia",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
     },
     "msgs": [
      {
@@ -333,7 +333,7 @@
     "contato": {
      "nome": "Patrícia",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
     },
     "msgs": [
      {

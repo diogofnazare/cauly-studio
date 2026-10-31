@@ -258,7 +258,7 @@
     "contato": {
      "nome": "Bianca",
      "status": "visto por último em 12/08",
-     "foto": "assets/acervo/foto/ia/so-nutri/avatar-bruna.jpg"
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-bruna.jpg"
     },
     "msgs": [
      {

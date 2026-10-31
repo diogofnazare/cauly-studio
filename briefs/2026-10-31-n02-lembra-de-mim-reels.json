@@ -215,7 +215,7 @@
     "contato": {
      "nome": "Camila Duarte",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/reels-10/r2-avatar.jpg"
+     "foto": "../../assets/acervo/foto/ia/reels-10/r2-avatar.jpg"
     },
     "msgs": [
      {

@@ -306,7 +306,7 @@
     "contato": {
      "nome": "Renata Lima",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/so-nutri/avatar-renata.jpg"
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-renata.jpg"
     },
     "msgs": [
      {

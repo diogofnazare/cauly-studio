@@ -300,7 +300,7 @@
     "contato": {
      "nome": "Camila",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/so-nutri/avatar-camila.jpg"
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-camila.jpg"
     },
     "msgs": [
      {
@@ -309,7 +309,7 @@
      },
      {
       "k": "img",
-      "src": "assets/acervo/foto/ia/reels-10/r10-quiosque.jpg",
+      "src": "../../assets/acervo/foto/ia/reels-10/r10-quiosque.jpg",
       "txt": "Nutri, posso comer isso aqui no quiosque?",
       "at": 5.53,
       "hl": 7.0,
@@ -337,7 +337,7 @@
     "contato": {
      "nome": "Paula",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
     },
     "msgs": [
      {
@@ -372,7 +372,7 @@
     "contato": {
      "nome": "Mariana",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg"
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg"
     },
     "msgs": [
      {

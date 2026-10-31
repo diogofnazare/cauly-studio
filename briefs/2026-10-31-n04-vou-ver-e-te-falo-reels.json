@@ -200,7 +200,7 @@
     "contato": {
      "nome": "Larissa",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/reels-10/r4-avatar.jpg"
+     "foto": "../../assets/acervo/foto/ia/reels-10/r4-avatar.jpg"
     },
     "msgs": [
      {
@@ -253,7 +253,7 @@
     "contato": {
      "nome": "Larissa",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/reels-10/r4-avatar.jpg"
+     "foto": "../../assets/acervo/foto/ia/reels-10/r4-avatar.jpg"
     },
     "msgs": [
      {
@@ -349,7 +349,7 @@
     "contato": {
      "nome": "Larissa",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/reels-10/r4-avatar.jpg"
+     "foto": "../../assets/acervo/foto/ia/reels-10/r4-avatar.jpg"
     },
     "msgs": [
      {

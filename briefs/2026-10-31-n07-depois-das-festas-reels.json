@@ -246,7 +246,7 @@
     "contato": {
      "nome": "Aline",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/so-nutri/avatar-lucia.jpg"
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-lucia.jpg"
     },
     "msgs": [
      {
@@ -363,7 +363,7 @@
     "contato": {
      "nome": "Aline",
      "status": "online",
-     "foto": "assets/acervo/foto/ia/so-nutri/avatar-lucia.jpg"
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-lucia.jpg"
     },
     "msgs": [
      {
