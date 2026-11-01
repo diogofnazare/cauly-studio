@@ -97,7 +97,8 @@
 
   function phone(parent, o) {
     const W = o.w || 700, B = Math.round(W * .021), K = (W - 2 * B) / 412, H = Math.round(892 * K + 2 * B);
-    const P = el("div", "wa-phone"); P.dataset.ui = "1"; // interface do celular: área segura só confere base e botões set(P, { left: (o.x ?? (1080 - W) / 2) + "px", top: (o.y ?? 160) + "px", width: W + "px", height: H + "px" });
+    const P = el("div", "wa-phone"); P.dataset.ui = "1"; // interface do celular: área segura só confere base e botões
+    set(P, { left: (o.x ?? (1080 - W) / 2) + "px", top: (o.y ?? 160) + "px", width: W + "px", height: H + "px" });
     P.appendChild(el("div", "wa-btn")); set(P.lastChild, { top: H * .2 + "px", height: H * .09 + "px" });
     P.appendChild(el("div", "wa-btn")); set(P.lastChild, { top: H * .32 + "px", height: H * .05 + "px" });
     const G = el("div", "wa-glass"); set(G, { left: B + "px", top: B + "px", width: W - 2 * B + "px", height: H - 2 * B + "px" }); P.appendChild(G);
