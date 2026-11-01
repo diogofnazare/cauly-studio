@@ -1,0 +1,433 @@
+{
+ "_nota": "Reels p05 (01/11/2026): um valor fora da referência no meio de uma lista enorme, conferido linha por linha no PDF, e a interrupção da próxima paciente. Na Cauly, o exame vira tabela com resultado, referência e status, e a nutri confirma antes de salvar (demo ~57,6 s). Faixas de referência ilustrativas, iguais às da demo quando existem (glicemia 70-99 mg/dL); valores fictícios. Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 29.68,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 2.53,
+   "text": "Só um valor estava fora da referência."
+  },
+  {
+   "at": 2.8,
+   "end": 11.3,
+   "text": "E ele estava no meio de uma lista enorme, num PDF que você confere linha por linha, no zoom, comparando cada número com a faixa do laboratório."
+  },
+  {
+   "at": 11.57,
+   "end": 16.44,
+   "text": "Aí chega a próxima paciente, você para no meio, e na volta já não sabe onde parou."
+  },
+  {
+   "at": 16.98,
+   "end": 24.63,
+   "text": "Na Cauly, o exame vira uma tabela com o resultado, a referência e o status de cada um, e você só confirma antes de salvar."
+  },
+  {
+   "at": 25.08,
+   "end": 26.9,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 1.31,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 2.65,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 4.46,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 5.3,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 6.31,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 6.78,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 7.14,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 7.79,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 8.33,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 8.98,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 9.7,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 10.41,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 11.42,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 11.57,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 13.29,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 16.83,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 24.93,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 25.53,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 26.08,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 26.25,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 26.42,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 26.98,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 28.23,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Exames · Camila",
+   "y": 520,
+   "campos": [
+    {
+     "l": "Glicemia em jejum",
+     "v": "89 mg/dL",
+     "at": 0.1,
+     "cps": 400
+    },
+    {
+     "l": "Hemoglobina",
+     "v": "13,2 g/dL",
+     "at": 0.3,
+     "cps": 400
+    },
+    {
+     "l": "Vitamina D",
+     "v": "18 ng/mL",
+     "at": 0.5,
+     "cps": 400
+    },
+    {
+     "l": "Ferritina",
+     "v": "54 ng/mL",
+     "at": 0.7,
+     "cps": 400
+    }
+   ],
+   "erros": [
+    {
+     "campo": 2,
+     "at": 1.31
+    }
+   ],
+   "lines": [
+    {
+     "t": "Só **um** valor",
+     "at": 0.1,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "fora da referência.",
+     "at": 1.31,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 2.7,
+   "kind": "cena",
+   "scene": "planilha",
+   "caps": false,
+   "in": "cut",
+   "y": 470,
+   "rotulos": [
+    "Glicemia",
+    "Colesterol",
+    "HDL",
+    "Vitamina D",
+    "Ferritina",
+    "Hemoglobina"
+   ],
+   "celulas": [
+    {
+     "at": 4.46,
+     "c": "B1",
+     "v": "89"
+    },
+    {
+     "at": 5.3,
+     "c": "C1",
+     "v": "70-99"
+    },
+    {
+     "at": 6.31,
+     "c": "B2",
+     "v": "176"
+    },
+    {
+     "at": 6.78,
+     "c": "C2",
+     "v": "<190"
+    },
+    {
+     "at": 7.14,
+     "c": "B3",
+     "v": "52"
+    },
+    {
+     "at": 7.79,
+     "c": "C3",
+     "v": ">40"
+    },
+    {
+     "at": 8.33,
+     "c": "B4",
+     "v": "18"
+    },
+    {
+     "at": 8.98,
+     "c": "C4",
+     "v": "20-60"
+    },
+    {
+     "at": 9.7,
+     "c": "B5",
+     "v": "54"
+    },
+    {
+     "at": 10.41,
+     "c": "C5",
+     "v": "15-150"
+    }
+   ],
+   "lines": [
+    {
+     "t": "No meio de uma **lista enorme,**",
+     "at": 2.85,
+     "size": "big",
+     "y": 250,
+     "out": 6.680000000000001
+    },
+    {
+     "t": "linha por **linha,**",
+     "at": 6.78,
+     "size": "big",
+     "y": 250,
+     "out": 8.23
+    },
+    {
+     "t": "número por **número.**",
+     "at": 8.33,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 11.47,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "whip",
+   "y": 520,
+   "cards": [
+    {
+     "tipo": "pdf",
+     "rotulo": "Exames_Camila.pdf",
+     "at": 11.57
+    },
+    {
+     "tipo": "agenda",
+     "rotulo": "Agenda",
+     "at": 13.29
+    }
+   ],
+   "lines": [
+    {
+     "t": "Aí chega a **próxima paciente.**",
+     "at": 11.62,
+     "size": "big",
+     "y": 250,
+     "out": 14.44
+    },
+    {
+     "t": "E na volta,",
+     "at": 14.54,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**onde parou?**",
+     "at": 15.25,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 16.88,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 57.6,
+   "quadros": [
+    {
+     "at": 16.88,
+     "x": 340,
+     "y": 260,
+     "w": 1260
+    },
+    {
+     "at": 21.12,
+     "x": 900,
+     "y": 380,
+     "w": 700,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "Resultado, referência",
+     "at": 17.03,
+     "size": "med",
+     "y": 250,
+     "out": 22.28
+    },
+    {
+     "t": "e **status.**",
+     "at": 21.12,
+     "size": "big",
+     "y": 330,
+     "out": 22.28
+    },
+    {
+     "t": "Você só **confirma.**",
+     "at": 22.43,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "speed": 0.3
+  },
+  {
+   "at": 24.98,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 25.53,
+   "tdig": [
+    26.08,
+    26.58
+   ],
+   "tpub": 26.98
+  },
+  {
+   "at": 28.08,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 28.23,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Só um valor estava fora da referência.\n\nE ele estava no meio de uma lista enorme, num PDF que você confere linha por linha, no zoom, comparando cada número com a faixa do laboratório. Aí chega a próxima paciente, você para no meio, e na volta já não sabe onde parou.\n\nNa Cauly, o exame vira uma tabela com o resultado, a referência e o status de cada um, e você só confirma antes de salvar. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#examesbioquimicos",
+   "#nutricaoclinica",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Uma ficha de exames mostra glicemia, hemoglobina, vitamina D e ferritina, e só a vitamina D fica vermelha e treme. Numa planilha, cada resultado e cada faixa de referência são digitados linha por linha. Um aviso cai no alto: Bruna chegou, sobre o PDF de exames. Frase: e na volta, onde parou?. Na tela da Cauly, a revisão do exame em tabela com biomarcador, resultado, referência e status, e o botão confirmar e salvar, com a etiqueta Demonstração com paciente fictícia. Valores fictícios. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quanto tempo você leva conferindo um exame completo?"
+ }
+}

@@ -1,0 +1,461 @@
+{
+ "_nota": "Reels p06 (01/11/2026): a dúvida se a paciente pagou; o nome não está no extrato, o pix pode ter vindo do marido, vergonha de perguntar, conta do mês que não fecha. Na Cauly, cada consulta tem a sua cobrança, com previsto, pago e pendente (demo Meu Negócio > Cobranças ~138,5 s). Valores fictícios, os mesmos da demo (R$ 250 por consulta, previsto R$ 1.550). Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 27.44,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 1.97,
+   "text": "Ela pagou ou não pagou?"
+  },
+  {
+   "at": 2.25,
+   "end": 5.4,
+   "text": "Você abre o extrato, procura o nome dela e não acha."
+  },
+  {
+   "at": 5.67,
+   "end": 11.26,
+   "text": "Aí lembra que talvez o pix tenha vindo do marido, e fica com vergonha de perguntar e parecer cobrança."
+  },
+  {
+   "at": 11.53,
+   "end": 15.74,
+   "text": "No fim do mês, a conta não fecha, e você nem sabe onde ficou a diferença."
+  },
+  {
+   "at": 16.29,
+   "end": 22.39,
+   "text": "Na Cauly, cada consulta tem a sua cobrança, com o que estava previsto, o que foi pago e o que está pendente."
+  },
+  {
+   "at": 22.84,
+   "end": 24.75,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.35,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 2.55,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 3.52,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 4.62,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 5.52,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 6.82,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.92,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.02,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.12,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.22,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.26,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 8.41,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.5,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.59,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.68,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.77,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.86,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.96,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 10.76,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 11.38,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 11.7,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 12.39,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 12.86,
+   "type": "buzz",
+   "g": 0.8
+  },
+  {
+   "at": 12.86,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 14.42,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 16.14,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 22.69,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 23.29,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 23.84,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 24.01,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 24.18,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 24.74,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 25.99,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "extrato",
+   "caps": false,
+   "in": "cut",
+   "tq": 0.35,
+   "tex": 2.55,
+   "tscan": 3.52,
+   "lines": [
+    {
+     "t": "Ela **pagou**",
+     "at": 0.1,
+     "size": "big",
+     "y": 250,
+     "out": 2.15
+    },
+    {
+     "t": "ou não pagou?",
+     "at": 0.91,
+     "size": "med",
+     "y": 350,
+     "out": 2.15
+    },
+    {
+     "t": "Você abre o **extrato,**",
+     "at": 2.25,
+     "size": "big",
+     "y": 250,
+     "out": 4.430000000000001
+    },
+    {
+     "t": "e o nome dela **não aparece.**",
+     "at": 4.53,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 5.57,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Extrato · PIX recebido",
+   "y": 520,
+   "campos": [
+    {
+     "l": "De",
+     "v": "Rafael A.",
+     "at": 6.82,
+     "cps": 20
+    },
+    {
+     "l": "Valor",
+     "v": "R$ 250,00",
+     "at": 7.81,
+     "cps": 400
+    }
+   ],
+   "lines": [
+    {
+     "t": "Um **pix** de outro nome.",
+     "at": 5.72,
+     "size": "big",
+     "y": 250,
+     "out": 7.71
+    },
+    {
+     "t": "Será que foi **o marido?**",
+     "at": 7.81,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 8.31,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Mensagem para Mariana",
+   "y": 520,
+   "campos": [
+    {
+     "l": "Escrever",
+     "v": "Oi, Mariana, só pra confirmar o pagamento da",
+     "at": 8.41,
+     "cps": 22
+    }
+   ],
+   "erros": [
+    {
+     "campo": 0,
+     "at": 10.76
+    }
+   ],
+   "lines": [
+    {
+     "t": "E se parecer",
+     "at": 10.32,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**cobrança?**",
+     "at": 10.76,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 11.43,
+   "kind": "cena",
+   "scene": "planilha",
+   "caps": false,
+   "in": "cut",
+   "y": 470,
+   "rotulos": [
+    "Previsto",
+    "Recebido",
+    "Diferença",
+    "",
+    "",
+    ""
+   ],
+   "celulas": [
+    {
+     "at": 11.7,
+     "c": "B1",
+     "v": "R$ 1.550"
+    },
+    {
+     "at": 12.39,
+     "c": "B2",
+     "v": "R$ 1.300"
+    },
+    {
+     "at": 14.42,
+     "c": "B3",
+     "v": "?"
+    }
+   ],
+   "quebra": {
+    "at": 12.86,
+    "c": "B3"
+   },
+   "lines": [
+    {
+     "t": "A conta **não fecha.**",
+     "at": 12.86,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 16.19,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 138.5,
+   "quadros": [
+    {
+     "at": 16.189999999999998,
+     "x": 240,
+     "y": 160,
+     "w": 1520
+    },
+    {
+     "at": 19.74,
+     "x": 230,
+     "y": 260,
+     "w": 1180,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "Cada consulta,",
+     "at": 16.34,
+     "size": "med",
+     "y": 250,
+     "out": 19.59
+    },
+    {
+     "t": "a **sua cobrança.**",
+     "at": 17.87,
+     "size": "big",
+     "y": 330,
+     "out": 19.59
+    },
+    {
+     "t": "Previsto, **pago** e pendente.",
+     "at": 19.74,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "speed": 0.3
+  },
+  {
+   "at": 22.74,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 23.29,
+   "tdig": [
+    23.84,
+    24.34
+   ],
+   "tpub": 24.74
+  },
+  {
+   "at": 25.84,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 25.99,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Ela pagou ou não pagou?\n\nVocê abre o extrato, procura o nome dela e não acha. Aí lembra que talvez o pix tenha vindo do marido, e fica com vergonha de perguntar e parecer cobrança. No fim do mês, a conta não fecha, e você nem sabe onde ficou a diferença.\n\nNa Cauly, cada consulta tem a sua cobrança, com o que estava previsto, o que foi pago e o que está pendente. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#gestaodeconsultorio",
+   "#financeiroconsultorio",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Um cartão de pagamento da paciente com um ponto de interrogação grifado; ao lado, extrato e planilha são varridos por uma linha de busca que não encontra o nome. Um PIX recebido de Rafael A., valor R$ 250, com a frase será que foi o marido?. Uma mensagem começa a ser escrita, oi, Mariana, só pra confirmar o pagamento, e treme vermelha: e se parecer cobrança?. Numa planilha, previsto R$ 1.550, recebido R$ 1.300 e a diferença quebra. Na tela da Cauly, cobranças por consulta com previsto, pago e pendente, com a etiqueta Demonstração com paciente fictícia. Valores fictícios. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você já ficou sem saber se uma paciente pagou?"
+ }
+}

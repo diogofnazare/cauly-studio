@@ -1,0 +1,464 @@
+{
+ "_nota": "Reels p09 (01/11/2026): a paciente pergunta de novo a dose da creatina; a nota do celular ficou para trás e a resposta se perde no WhatsApp. Na Cauly, a recomendação vai para o portal da paciente, com dose e modo de usar (demo ~128,8 s: creatina monohidratada, 3 g ao dia, diluídos em água). A dose é a da demo, paciente fictícia. Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 26.64,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 2.66,
+   "text": "Nutri, era quanto de creatina mesmo?"
+  },
+  {
+   "at": 2.94,
+   "end": 8.26,
+   "text": "Você explicou na consulta, ela anotou no bloco de notas do celular, e o bloco ficou pra trás."
+  },
+  {
+   "at": 8.53,
+   "end": 14.06,
+   "text": "Aí ela pergunta de novo, você responde de novo, e a dose se perde outra vez no meio do WhatsApp."
+  },
+  {
+   "at": 14.61,
+   "end": 21.58,
+   "text": "Na Cauly, a recomendação vai pro portal da paciente, com a dose e o jeito de tomar, e ela abre no celular quando precisar."
+  },
+  {
+   "at": 22.04,
+   "end": 23.95,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.15,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 2.79,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 2.94,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.04,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.14,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.24,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.74,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.82,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.89,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.97,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 4.05,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 4.33,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.34,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 4.41,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 4.48,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 4.54,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 4.61,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 4.74,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.83,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 7.4,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 7.74,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 8.38,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 8.93,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 10.26,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 11.81,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 14.46,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 21.89,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 22.49,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 23.04,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 23.21,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 23.38,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 23.94,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 25.19,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Isabela Rocha",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "txt": "Nutri, era quanto de creatina mesmo?",
+      "at": 0.15,
+      "h": "agora"
+     }
+    ],
+    "data": "Hoje"
+   },
+   "cont": true,
+   "zoom": [
+    0.6,
+    1.2,
+    1.12,
+    900
+   ]
+  },
+  {
+   "at": 2.84,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Na consulta",
+   "y": 520,
+   "campos": [
+    {
+     "l": "Suplemento",
+     "v": "Creatina monohidratada",
+     "at": 2.94,
+     "cps": 40
+    },
+    {
+     "l": "Dose",
+     "v": "3 g ao dia",
+     "at": 3.74,
+     "cps": 26
+    },
+    {
+     "l": "Como tomar",
+     "v": "Diluída em água",
+     "at": 4.34,
+     "cps": 30
+    }
+   ],
+   "lines": [
+    {
+     "t": "Você **explicou.**",
+     "at": 2.99,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 4.38,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "whip",
+   "y": 520,
+   "cards": [
+    {
+     "tipo": "caderno",
+     "rotulo": "Bloco de notas",
+     "at": 4.48
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "WhatsApp",
+     "at": 6.83
+    },
+    {
+     "tipo": "email",
+     "rotulo": "E-mail",
+     "at": 7.4
+    },
+    {
+     "tipo": "agenda",
+     "rotulo": "Agenda",
+     "at": 7.74
+    }
+   ],
+   "lines": [
+    {
+     "t": "Ela **anotou**",
+     "at": 4.48,
+     "size": "big",
+     "y": 250,
+     "out": 6.73
+    },
+    {
+     "t": "e o bloco **ficou pra trás.**",
+     "at": 6.83,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 8.43,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Isabela Rocha",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Segunda"
+     },
+     {
+      "txt": "Nutri, era quanto de creatina mesmo?",
+      "h": "seg"
+     },
+     {
+      "me": true,
+      "txt": "3 g ao dia, diluída em água.",
+      "h": "seg",
+      "lido": true
+     },
+     {
+      "k": "data",
+      "txt": "Quinta",
+      "at": 8.83
+     },
+     {
+      "txt": "Nutri, desculpa, quanto era a creatina?",
+      "at": 8.93,
+      "h": "qui"
+     },
+     {
+      "me": true,
+      "txt": "3 g ao dia, diluída em água.",
+      "at": 10.26,
+      "h": "qui",
+      "lido": true
+     },
+     {
+      "k": "data",
+      "txt": "Hoje",
+      "at": 11.71
+     },
+     {
+      "txt": "Nutri, era quanto de creatina mesmo?",
+      "at": 11.81,
+      "h": "agora"
+     }
+    ]
+   },
+   "zoom": [
+    12.06,
+    12.66,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 14.51,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 128.8,
+   "quadros": [
+    {
+     "at": 14.51,
+     "x": 720,
+     "y": 120,
+     "w": 520
+    },
+    {
+     "at": 17.64,
+     "x": 740,
+     "y": 340,
+     "w": 440,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "No **portal** da paciente,",
+     "at": 14.66,
+     "size": "big",
+     "y": 250,
+     "out": 17.490000000000002
+    },
+    {
+     "t": "a **dose** e o jeito de tomar.",
+     "at": 17.64,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "speed": 0.4
+  },
+  {
+   "at": 21.94,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 22.49,
+   "tdig": [
+    23.04,
+    23.54
+   ],
+   "tpub": 23.94
+  },
+  {
+   "at": 25.04,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 25.19,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Nutri, era quanto de creatina mesmo?\n\nVocê explicou na consulta, ela anotou no bloco de notas do celular, e o bloco ficou pra trás. Aí ela pergunta de novo, você responde de novo, e a dose se perde outra vez no meio do WhatsApp.\n\nNa Cauly, a recomendação vai pro portal da paciente, com a dose e o jeito de tomar, e ela abre no celular quando precisar. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#suplementacao",
+   "#adesaoaotratamento",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. No WhatsApp, a paciente pergunta nutri, era quanto de creatina mesmo?. Um formulário da consulta mostra creatina monohidratada, 3 g ao dia, diluída em água. A tela do bloco de notas é coberta por WhatsApp, e-mail e agenda. Na conversa, a mesma pergunta volta na segunda, na quinta e hoje, e a mesma resposta é repetida. Na tela da Cauly, o portal da paciente no celular com a creatina, a dose e o modo de tomar, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Qual pergunta suas pacientes mais repetem no WhatsApp?"
+ }
+}

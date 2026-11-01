@@ -1,0 +1,70 @@
+# roteiros dos Reels p01-p10 (01/11/2026): dor nova + tela da Cauly. Frases na ordem em que viram batidas.
+R = {
+"p01": ("whatsapp-pessoal", "Carla", [
+ "Nutri, posso comer pão no jantar?",
+ "A mensagem chega no seu WhatsApp pessoal, entre o grupo da família e a foto do sobrinho.",
+ "Aí você responde ali mesmo, porque se deixar pra depois, ela some no meio das outras conversas.",
+ "E o celular que era seu virou um consultório que não fecha.",
+ "Na Cauly, o WhatsApp do atendimento fica dentro da plataforma, com a conversa de cada paciente do lado da ficha dela.",
+ "Comenta CAULY que a gente te mostra."]),
+"p02": ("achar-horario", "Fernanda", [
+ "Pode ser terça?",
+ "Terça não dá, nutri. E quinta de manhã? De manhã eu trabalho.",
+ "E assim vai uma conversa inteira só pra achar um horário,",
+ "com a agenda aberta numa aba, o WhatsApp na outra, torcendo pra não marcar duas pacientes no mesmo lugar.",
+ "Na Cauly, você agenda a consulta direto da conversa, olhando o calendário, e a confirmação já sai pra ela.",
+ "Comenta CAULY que a gente te mostra."]),
+"p03": ("alergia", "Carla", [
+ "Ela tinha falado da alergia a amendoim.",
+ "E você quase colocou pasta de amendoim no lanche dela.",
+ "Foi na primeira consulta, no meio de uma hora de conversa, e a anotação ficou numa folha que você nem abriu de novo.",
+ "Ninguém esquece por descuido. Esquece porque a informação ficou longe da hora do plano.",
+ "Na Cauly, as alergias aparecem no resumo da paciente, e a recomendação de suplemento já sai com o cuidado: sem amendoim ou traços.",
+ "Comenta CAULY que a gente te mostra."]),
+"p04": ("ficha-de-memoria", "Fernanda", [
+ "O dia de consultas acabou, mas a sua noite ainda não.",
+ "Agora é hora de lembrar o que cada paciente contou e escrever tudo na ficha, de memória,",
+ "porque no meio da consulta não deu tempo.",
+ "E quanto mais tarde fica, mais detalhe se perde.",
+ "Na Cauly, a consulta é transcrita enquanto você atende, e no fim o contexto já está pronto: hábitos, preferências, alergias e a rotina dela.",
+ "Comenta CAULY que a gente te mostra."]),
+"p05": ("fora-da-referencia", "Carla", [
+ "Só um valor estava fora da referência.",
+ "E ele estava no meio de uma lista enorme, num PDF que você confere linha por linha, no zoom, comparando cada número com a faixa do laboratório.",
+ "Aí chega a próxima paciente, você para no meio, e na volta já não sabe onde parou.",
+ "Na Cauly, o exame vira uma tabela com o resultado, a referência e o status de cada um, e você só confirma antes de salvar.",
+ "Comenta CAULY que a gente te mostra."]),
+"p06": ("quem-pagou", "Fernanda", [
+ "Ela pagou ou não pagou?",
+ "Você abre o extrato, procura o nome dela e não acha.",
+ "Aí lembra que talvez o pix tenha vindo do marido, e fica com vergonha de perguntar e parecer cobrança.",
+ "No fim do mês, a conta não fecha, e você nem sabe onde ficou a diferença.",
+ "Na Cauly, cada consulta tem a sua cobrança, com o que estava previsto, o que foi pago e o que está pendente.",
+ "Comenta CAULY que a gente te mostra."]),
+"p07": ("somar-calorias", "Carla", [
+ "Duas fatias de pão integral. Quantas calorias?",
+ "Você abre a tabela de composição numa aba, acha o alimento, faz a regra de três e anota.",
+ "Depois o ovo, depois o mamão, refeição por refeição, e no fim soma tudo na calculadora pra ver se bateu com a meta.",
+ "Se trocar um alimento, a conta começa de novo.",
+ "Na Cauly, você busca o alimento na tabela TACO dentro do plano, e o resumo nutricional se atualiza na hora, junto com a meta.",
+ "Comenta CAULY que a gente te mostra."]),
+"p08": ("instagram-esfriou", "Fernanda", [
+ "Oi, vim pelo Instagram e queria saber mais sobre o seu atendimento.",
+ "A mensagem chegou entre uma consulta e outra, e você deixou pra responder com calma.",
+ "Só que a calma veio à noite, e a essa altura ela já tinha falado com outra nutri.",
+ "Não foi falta de interesse. Foi a mensagem certa caindo no meio de todas as outras.",
+ "Na Cauly, as conversas do atendimento ficam num lugar só, com as não lidas separadas, e dali você já cadastra a paciente e marca a consulta.",
+ "Comenta CAULY que a gente te mostra."]),
+"p09": ("dose-da-creatina", "Carla", [
+ "Nutri, era quanto de creatina mesmo?",
+ "Você explicou na consulta, ela anotou no bloco de notas do celular, e o bloco ficou pra trás.",
+ "Aí ela pergunta de novo, você responde de novo, e a dose se perde outra vez no meio do WhatsApp.",
+ "Na Cauly, a recomendação vai pro portal da paciente, com a dose e o jeito de tomar, e ela abre no celular quando precisar.",
+ "Comenta CAULY que a gente te mostra."]),
+"p10": ("mandar-o-pdf", "Fernanda", [
+ "O plano ficou pronto. Agora vem a outra parte.",
+ "Exportar o PDF, renomear com o nome dela, achar a conversa no WhatsApp e anexar.",
+ "E depois ainda perguntar se ela recebeu, porque o arquivo pode ter ficado lá embaixo, sem ninguém abrir.",
+ "Na Cauly, você ativa a prescrição e o plano já aparece no portal dela, refeição por refeição.",
+ "Comenta CAULY que a gente te mostra."]),
+}
