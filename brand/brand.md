@@ -26,7 +26,7 @@
 Cauly é a plataforma que unifica o fluxo de atendimento da nutricionista: pacientes, planos,
 prontuário e acompanhamento num lugar só.
 
-Posicionamento: **o sistema operacional da nutrição.**
+Posicionamento (desde 02/11/2026): **uma camada de inteligência no dia a dia da nutricionista.** Não é um software nem um serviço. Tese completa em `docs/tese.md`; o antigo "sistema operacional da nutrição" está aposentado.
 Assinatura: **Tudo que você precisa, nada que você não precisa.**
 Valores: Simplicidade · Conexão · Inteligência.
 
@@ -65,7 +65,7 @@ Regras de escrita:
 
 | Não escrever | Escrever assim |
 |---|---|
-| Plataforma inovadora e revolucionária | O sistema operacional da nutrição |
+| Plataforma inovadora e revolucionária | Uma camada de inteligência no dia a dia da nutricionista |
 | Transforme seu negócio com IA | Menos planilha. Mais paciente. |
 | Ecossistema integrado de gestão | Pacientes. Planos. Financeiro. |
 | Otimize sua produtividade! | Prontuário pronto antes do próximo paciente. |

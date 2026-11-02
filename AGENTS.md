@@ -14,6 +14,9 @@ A gente quer resolver isso." + convite para poucas nutris testarem, pelo direct.
 gerada pelo Chrome do Diego, ou a voz dele. Regras, pauta e exemplos: `docs/escopo-dores.md`.
 
 ## Antes de qualquer peça (obrigatório)
+00. Peças institucionais (quem somos, por que surgimos, big dream, destaques, bio, material de early adopter) seguem
+   `docs/tese.md`: a Cauly é **uma camada de inteligência no dia a dia da nutricionista**, não um software nem um serviço.
+   Stories de destaque: `templates/stories-destaque` (`render.py slides`).
 0. Leia `docs/escopo-dores.md`: desde 02/11/2026 todo conteúdo trata só de duas dores (contexto clínico na hora de
    prescrever; prescrição que demora). Nada de plataforma, exames ou outros temas. Ele vence qualquer guia antigo.
 0b. Copy falada e texto na tela seguem `docs/copy-padrao.md` (bloco padrão, um marca-texto, recuo único); confira com
