@@ -207,6 +207,15 @@ html, body { margin: 0; }
 .t-prova.escuro .apoio { color: rgba(255,255,255,.65); }
 .t-prova.escuro .card { border-color: transparent; }
 
+/* story (1080×1920, "size": [1080, 1920]): mesmos modelos com o texto dentro da área segura do story
+   (nada acima de y 250 nem abaixo de y 1660). Usado nos destaques do Instagram. */
+#frame.story { height: 1920px; }
+.story .t-legenda .a { top: 340px; }
+.story .t-legenda .b { bottom: 400px; }
+.story .t-capa .titulo { bottom: 360px; }
+.story .t-capa .sub { bottom: 330px; }
+.story .foot { bottom: 270px; }
+.story .top { top: 270px; }
 /* fim */
 .t-fim .centro { position: absolute; left: var(--m); right: var(--m); top: 50%; transform: translateY(-58%); display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center; }
 .t-fim .titulo { font-size: 96px; line-height: 1.02; text-wrap: balance; }
@@ -428,6 +437,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
   // ênfase pode atravessar quebra de linha: *itálico serifado* (padrão) · **moss**
   const rich = (x) => String(x).replace(/\*\*([\s\S]+?)\*\*/g, '<span class="accent">$1</span>').replace(/\*([\s\S]+?)\*/g, '<span class="em">$1</span>').replace(/\n/g, "<br>");
   const frame = $("#frame"), n = D.slides.length, base = "../../";
+  const H = (D.size && D.size[1]) || 1350; if (H > 1350) frame.classList.add("story");
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const C = D.luz === "clara" ? "255,255,255" : "0,0,0"; // versão clara: véu branco e texto escuro
   const veu = (v) => { // véu: uniforme + reforço onde há texto
@@ -556,7 +566,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
   const show = (i) => { cur = i; S.forEach((r, k) => r.classList.toggle("show", k === i)); const r = S[i];
     const photoish = r.classList.contains("on-photo") || r.classList.contains("escuro");
     Cauly.grain(g, i, photoish ? 0.05 : (r.classList.contains("grao") ? 0.06 : 0.035)); g.style.mixBlendMode = photoish ? "screen" : "multiply"; };
-  await Cauly.stage({ width: 1080, height: 1350, slides: n, seek: () => show(cur), showSlide: show });
+  await Cauly.stage({ width: 1080, height: H, slides: n, seek: () => show(cur), showSlide: show });
 })();
 </script>
 </body>

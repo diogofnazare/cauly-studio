@@ -76,5 +76,6 @@ sempre como a mesma camada.
 
 ## 7. Onde está aplicado
 
-- Destaque do Instagram "Cauly" (o que motiva a nossa existência): `briefs/stories/2026-11-02-destaque-cauly.json`,
-  template `templates/stories-destaque`.
+- Destaque do Instagram "Cauly" (o que motiva a nossa existência), versão escolhida: modelo 1 (foto com legenda) em formato story,
+  `briefs/stories/2026-11-02-destaque-cauly-modelo1.json` (`templates/carrossel-editorial` com `"size": [1080, 1920]`).
+  Mesma copy em carrossel: `briefs/2026-11-03-o-que-motiva.json`. Primeira versão só tipográfica (`templates/stories-destaque`): `briefs/stories/2026-11-02-destaque-cauly.json`.
