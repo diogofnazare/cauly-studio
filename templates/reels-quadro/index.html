@@ -31,8 +31,8 @@
 .ln.med { font: 500 66px/1.2 var(--sans); letter-spacing: -.02em; color: var(--ink-2); margin-bottom: 6px; }
 .ln .w { padding-bottom: .1em; margin-bottom: -.1em; }
 .mk { position: relative; display: inline-block; white-space: nowrap; }
-.mk::before { content: ""; position: absolute; left: -.08em; right: -.08em; top: .48em; bottom: .04em; background: color-mix(in srgb, var(--green-soft) 62%, var(--moss) 38%);
-  transform: scaleX(var(--p, 0)); transform-origin: 0 50%; z-index: -1; border-radius: .08em; }
+.mk::before { content: ""; position: absolute; left: -.1em; right: -.1em; top: .06em; bottom: -.02em; background: var(--moss);
+  transform: scaleX(var(--p, 0)); transform-origin: 0 50%; z-index: -1; border-radius: .14em; }
 .ln { position: relative; z-index: 0; }
 
 /* ---------- objetos (zona de baixo: y 760 a 1380) ---------- */
@@ -46,13 +46,14 @@ svg.tr .moss { stroke: var(--moss); }
   font: 700 46px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; will-change: transform; }
 .fig { position: absolute; will-change: transform, opacity; transform-origin: 50% 100%; }
 .fig > svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.fig .xs { position: absolute; inset: -6%; width: 112%; height: 112%; overflow: visible; }
-.fig .xs path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
-.fig .xs ellipse { fill: none; stroke: var(--moss); stroke-width: 3.2; }
-.fig .bal { position: absolute; left: -18%; top: -16%; width: 136%; height: 132%; border-radius: 50%; background: var(--paper); border: 4px solid var(--ink); z-index: -1; }
-.fig .bal::after { content: ""; position: absolute; bottom: 2%; width: 18%; height: 18%; background: var(--paper); border-right: 5px solid var(--ink); border-bottom: 5px solid var(--ink); }
-.fig .bal.e::after { left: 8%; transform: rotate(60deg); } .fig .bal.d::after { right: 8%; transform: rotate(30deg); }
-.fig .lb { position: absolute; left: -60%; right: -60%; top: 100%; margin-top: 16px; text-align: center; font: 700 42px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.fig .xs { position: absolute; overflow: visible; }
+.fig .xs path { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.fig .ring, .fig .ring2 { position: absolute; border-radius: 50%; border: 7px solid var(--moss); will-change: transform, opacity; pointer-events: none; }
+.fig .ring2 { border-width: 4px; }
+.fig .bal { position: absolute; left: -18%; top: -16%; width: 136%; height: 128%; border-radius: 34px; background: var(--paper); border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--green-soft); z-index: -1; }
+.fig .bal::after { content: ""; position: absolute; bottom: -15px; width: 26px; height: 26px; background: var(--paper); border-right: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+.fig .bal.e::after { left: 26px; transform: rotate(45deg); } .fig .bal.d::after { right: 26px; transform: rotate(45deg); }
+.fig .lb { position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 16px; text-align: center; font: 700 42px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
 .cit { position: absolute; padding: 24px 38px 30px; background: var(--paper); border: 3px solid var(--ink); border-radius: 24px;
   box-shadow: 12px 12px 0 var(--green-soft); font: 400 66px/1.05 var(--serif); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; will-change: transform; }
 .cit b { font-weight: 400; color: var(--moss); }
@@ -64,7 +65,7 @@ svg.tr .moss { stroke: var(--moss); }
 .pal { position: absolute; font: 400 150px/1 var(--serif); letter-spacing: -.02em; color: var(--ink); transform-origin: 30% 60%; }
 .pal.q { font-size: 330px; color: var(--moss); transform-origin: 50% 80%; }
 .op { position: absolute; font: 700 76px/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
-.op .mk::before { top: .55em; }
+
 .nut { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper);
   display: grid; place-items: center; font: 400 62px/1 var(--serif); color: var(--ink); }
 .nut.on { background: var(--moss); border-color: var(--moss); color: var(--paper); }
@@ -122,9 +123,10 @@ const NS = "http://www.w3.org/2000/svg";
     const out = o.B.out;
     o.ls.forEach(({ ws, mks, L }) => {
       ws.forEach((s, i) => { const a = L.at + i * .055, p = prog(t, a, a + .5, ease.out);
-        const q = out != null ? prog(t, out + i * .02, out + i * .02 + .22, ease.in) : 0;
+        const q = out != null ? prog(t, out + i * .012, out + i * .012 + .2, ease.in) : 0;
         s.style.transform = `translateY(${(1 - p) * 108 - q * 108}%)`; });
-      const fim = L.at + ws.length * .055 + .3; mks.forEach((m) => m.style.setProperty("--p", prog(t, fim, fim + .35, ease.inOut) * (out != null ? 1 - prog(t, out - .05, out + .15) : 1)));
+      const fim = L.at + ws.length * .055 + .3; mks.forEach((m) => { const p = prog(t, fim, fim + .3, ease.inOut) * (out != null ? 1 - prog(t, out - .1, out + .05) : 1);
+        m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--paper) ${Math.round(clamp((p - .35) / .5) * 100)}%, var(--ink))`; });
     });
     o.el.style.visibility = out != null && t > out + .5 ? "hidden" : "visible";
   }
@@ -139,19 +141,23 @@ const NS = "http://www.w3.org/2000/svg";
         const d = mk("div", "fig", lay); Object.assign(d.style, { left: it.x - w / 2 + "px", top: it.y - h + "px", width: w + "px", height: h + "px", zIndex: it.z ?? i + 1 });
         if (it.balao) { const b = mk("div", "bal " + (it.balao.lado || "e"), d); }
         d.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${vw} ${vh}">${F.svg(it.o || {})}</svg>`);
-        let xs = null; if (it.risca != null || it.circ != null) { xs = document.createElementNS(NS, "svg"); xs.setAttribute("class", "xs"); xs.setAttribute("viewBox", "0 0 112 112"); xs.setAttribute("preserveAspectRatio", "none"); d.appendChild(xs); }
-        const rk = it.risca != null ? [path(xs, "M10 10 L102 102"), path(xs, "M102 10 L10 102")] : null;
-        const ci = it.circ != null ? (() => { const e = document.createElementNS(NS, "ellipse"); Object.assign(e.style, {}); e.setAttribute("cx", 56); e.setAttribute("cy", 56); e.setAttribute("rx", 54); e.setAttribute("ry", 54); e.setAttribute("pathLength", 1); e.style.strokeDasharray = "1 1"; xs.appendChild(e); return e; })() : null;
+        d.dataset.id = it.id || `${it.f}@${it.x}`; if (it.sobre) d.dataset.sobre = "1";
+        const lado = Math.max(w, h), quad = (k) => ({ left: (w - lado * k) / 2 + "px", top: (h - lado * k) / 2 + "px", width: lado * k + "px", height: lado * k + "px" });
+        let rk = null; if (it.risca != null) { const xs = document.createElementNS(NS, "svg"); xs.setAttribute("class", "xs"); xs.setAttribute("viewBox", "0 0 100 100"); Object.assign(xs.style, quad(.78)); d.appendChild(xs);
+          rk = [path(xs, "M8 8 L92 92"), path(xs, "M92 8 L8 92")]; }
+        let ci = null; if (it.circ != null) { ci = [mk("div", "ring", d), mk("div", "ring2", d)]; Object.assign(ci[0].style, quad(1.12)); Object.assign(ci[1].style, quad(1.12)); }
         const lb = it.rot ? mk("div", "lb", d, it.rot) : null;
         return { it, d, rk, ci, lb, F, i };
       });
       const ENT = {
-        pop: (q) => ({ sc: Math.max(0, q), x: 0, y: 0, r: 0 }), zoom: (q) => ({ sc: 2.6 - 1.6 * Math.min(q, 1.2), x: 0, y: 0, r: 0 }),
-        cai: (q) => ({ sc: 1, x: 0, y: (1 - q) * -1500, r: 0 }), sobe: (q) => ({ sc: 1, x: 0, y: (1 - q) * 900, r: 0 }),
-        esq: (q) => ({ sc: 1, x: (1 - q) * -1200, y: 0, r: (1 - q) * -25 }), dir: (q) => ({ sc: 1, x: (1 - q) * 1200, y: 0, r: (1 - q) * 25 }),
+        pop: (q) => ({ sc: .55 + .45 * q, x: 0, y: 0, r: 0 }), zoom: (q) => ({ sc: 1.7 - .7 * q, x: 0, y: 0, r: 0 }),
+        cai: (q) => ({ sc: 1, x: 0, y: (1 - q) * -240, r: 0 }), sobe: (q) => ({ sc: 1, x: 0, y: (1 - q) * 200, r: 0 }),
+        esq: (q) => ({ sc: 1, x: (1 - q) * -300, y: 0, r: (1 - q) * -6 }), dir: (q) => ({ sc: 1, x: (1 - q) * 300, y: 0, r: (1 - q) * 6 }),
+        fica: () => ({ sc: 1, x: 0, y: 0, r: 0 }),
       };
+      const MOLA = [16, 240, .8];
       return (t) => its.forEach(({ it, d, rk, ci, lb, F, i }) => {
-        const a = it.at ?? -1, ent = ENT[it.ent || "pop"], q = spring(t, a, it.ent === "cai" ? [11, 210, .8] : "pop");
+        const a = it.at ?? -1, ent = ENT[it.ent || "pop"], q = it.ent === "fica" ? 1 : spring(t, a, MOLA), op = it.ent === "fica" ? 1 : clamp((t - a) / .18);
         let { sc, x, y, r } = t >= a ? ent(q) : { sc: 0, x: 0, y: 0, r: 0 };
         // aterrissagem: achata e volta
         if (it.ent === "cai" && t > a) { const u = t - a - .28; if (u > 0 && u < .3) sc *= 1; d.style.transformOrigin = "50% 100%"; }
@@ -160,14 +166,16 @@ const NS = "http://www.w3.org/2000/svg";
         (it.mov || []).forEach((m) => { const k = spring(t, m.at, "settle"); const nx = m.x ?? px, ny = m.y ?? py, ns = m.s ?? ps, nr = m.r ?? pr;
           mx += (nx - px) * k; my += (ny - py) * k; ms *= 1 + (ns / ps - 1) * k; mr += (nr - pr) * k; px = nx; py = ny; ps = ns; pr = nr; });
         // saída
-        let so = 1; if (it.sai != null && t >= it.sai) { const z = prog(t, it.sai, it.sai + .3, ease.in), sd = it.saida || "pop";
-          if (sd === "pop") sc *= 1 - z; if (sd === "esq") x -= z * 1300; if (sd === "dir") x += z * 1300; if (sd === "cai") y += z * 1400; if (sd === "some") so = 1 - z; if (sd === "sobe") y -= z * 1600; }
-        const fl = it.flutua === false ? 0 : Math.sin(t * 1.4 + i * 1.7) * 6;
+        let so = 1; if (it.sai != null && t >= it.sai) { const z = prog(t, it.sai, it.sai + .22, ease.in), sd = it.saida || "pop"; so = sd === "corte" ? 0 : 1 - z;
+          if (sd === "pop") sc *= 1 - .35 * z; if (sd === "esq") x -= z * 260; if (sd === "dir") x += z * 260; if (sd === "cai") y += z * 200; if (sd === "sobe") y -= z * 300; }
+        const fase = it.id ? [...it.id].reduce((h, c) => h + c.charCodeAt(0), 0) : i; // mesma fase quando a figura continua na batida seguinte
+        const fl = it.flutua === false ? 0 : Math.sin(t * 1.4 + fase * 1.7) * 6;
         const sh = (it.tremer || []).reduce((acc, k) => { const u = t - k; return u > 0 && u < .45 ? acc + Math.sin(u * 55) * 14 * (1 - u / .45) : acc; }, 0);
-        d.style.opacity = (t >= a ? 1 : 0) * so;
+        d.style.opacity = (t >= a ? op : 0) * so;
         d.style.transform = `translate(${x + mx + sh}px, ${y + my + fl}px) rotate(${(it.r ?? 0) + r + mr}deg) scale(${sc * ms})`;
         if (rk) { draw(rk[0], t, it.risca, .16); draw(rk[1], t, it.risca + .12, .16); }
-        if (ci) ci.style.strokeDashoffset = 1 - prog(t, it.circ, it.circ + .35, ease.inOut);
+        if (ci) { const c = it.circ, p = spring(t, c, [16, 260, .8]); ci[0].style.opacity = t >= c ? clamp(p * 1.5) : 0; ci[0].style.transform = `scale(${.6 + .4 * p})`;
+          const u = prog(t, c + .1, c + .75, ease.out); ci[1].style.opacity = t >= c + .1 ? .7 * (1 - u) : 0; ci[1].style.transform = `scale(${1 + .4 * u})`; }
         if (lb) lb.style.opacity = prog(t, (it.rotAt ?? a + .2), (it.rotAt ?? a + .2) + .25);
         if (F.anima) F.anima(d, t, it, i);
         // detalhes de objeto
@@ -316,7 +324,7 @@ const NS = "http://www.w3.org/2000/svg";
   let wx = 0, wy = 0;
   const BS = D.beats.map((b, i) => {
     const dir = i ? (b.dir || DIR[(i - 1) % DIR.length]) : [0, 0];
-    if (i) { wx += dir[0] * 1260; wy += dir[1] * 2100; }
+    if (i && !D.cortes) { wx += dir[0] * 1260; wy += dir[1] * 2100; }
     const lay = mk("div", "bt", frame); lay.style.zIndex = i + 1;
     const tx = mk("div", "", lay); Object.assign(tx.style, { position: "absolute", inset: 0, zIndex: 20 });
     const rot = null; // rótulo no topo removido em 02/11 (Diego: cara de vídeo feito por IA)
@@ -336,27 +344,28 @@ const NS = "http://www.w3.org/2000/svg";
     const p = k ? prog(t, cur.b.at - PAN, cur.b.at, ease.inOut) : 1;
     let cx = prev.wx + (cur.wx - prev.wx) * p + 540, cy = prev.wy + (cur.wy - prev.wy) * p + 960;
     const dentro = clamp((t - cur.b.at) / Math.max(1, (cur.b.end ?? cur.b.at + 3) - cur.b.at));
-    let s = (1 - .2 * Math.sin(Math.PI * p)) * (1 + .04 * (p < 1 ? 0 : dentro));
+    let s = D.cortes ? 1 + .02 * Math.sin(Math.PI * p) : (1 - .2 * Math.sin(Math.PI * p)) * (1 + .04 * (p < 1 ? 0 : dentro));
     // abertura: começa colado no texto e abre (zoom0 = escala inicial, foco = ponto da folha)
     if (cur.b.zoom0) { const z = prog(t, cur.b.at, cur.b.at + (cur.b.tzoom ?? .9), ease.inOut), [fx, fy] = cur.b.foco || [540, 500];
       s *= cur.b.zoom0 + (1 - cur.b.zoom0) * z; cx += (fx - 540) * (1 - z); cy += (fy - 960) * (1 - z); }
     // soco de câmera nas palavras fortes
     (cur.b.punch || []).forEach((a) => { const u = t - a; if (u > 0 && u < .5) s *= 1 + .07 * Math.exp(-u * 9) * Math.sin(Math.min(u * 18, Math.PI)); });
     let sx = 0, sy = 0; (cur.b.shake || []).forEach((a) => { const u = t - a; if (u > 0 && u < .35) { const e = 1 - u / .35; sx += Math.sin(u * 70) * 16 * e; sy += Math.cos(u * 55) * 10 * e; } });
-    const lag = Math.sin(Math.PI * p) * 160;
+    const lag = D.cortes ? 0 : Math.sin(Math.PI * p) * 160;
     return { cx: cx + sx, cy: cy + sy, s, lag: [cur.dir[0] * lag, cur.dir[1] * lag] };
   }
   const seek = (t) => {
     const { cx, cy, s, lag } = camera(t);
-    const g = CEL * s, ox = (540 - cx * s), oy = (960 - cy * s);
+    // nos cortes a grade fica parada e nítida (escala 1, posição inteira): sem moiré quando o conteúdo dá soco
+    const gs = D.cortes ? 1 : s, g = CEL * gs, ox = D.cortes ? 0 : (540 - cx * s), oy = D.cortes ? 0 : (960 - cy * s);
     grade.style.backgroundSize = `${g * 5}px ${g * 5}px, ${g * 5}px ${g * 5}px, ${g}px ${g}px, ${g}px ${g}px`;
     grade.style.backgroundPosition = `${ox}px ${oy}px, ${ox}px ${oy}px, ${ox}px ${oy}px, ${ox}px ${oy}px`;
     BS.forEach(({ b, lay, tx, host, esc, rot, bl, ob, wx: x, wy: y, i }) => {
-      const nxt = BS[i + 1]; const vis = t >= b.at - PAN - .3 && (!nxt || t < nxt.b.at + .1);
+      const nxt = BS[i + 1]; const vis = t >= b.at - PAN - .3 && (!nxt || t < nxt.b.at + (D.cortes ? .3 : .1));
       lay.style.display = vis ? "block" : "none"; if (!vis) return;
       lay.style.transform = `translate(${(x - cx) * s + 540}px, ${(y - cy) * s + 960}px) scale(${s})`;
       // objetos chegam um pouco atrás do texto (profundidade) e respiram parados
-      host.style.transform = `translate(${lag[0]}px, ${lag[1] + Math.sin(t * 1.2 + i) * 4}px) scale(${esc})`;
+      host.style.transform = `translate(${lag[0]}px, ${lag[1] + Math.sin(t * 1.2 + (D.cortes ? 0 : i)) * 4}px) scale(${esc})`;
       tx.style.transform = `translate(${-lag[0] * .25}px, ${-lag[1] * .25}px)`;
       if (rot) { const a = Math.min(b.at - .1, b.blocos?.[0]?.at ?? b.at); const p = prog(t, a, a + .4); rot.style.opacity = p; rot.firstChild.style.transform = `scaleX(${p})`; rot.style.translate = `${(1 - p) * -30}px 0`; }
       bl.forEach((o) => textoSeek(o, t)); ob(t);

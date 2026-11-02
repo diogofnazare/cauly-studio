@@ -1,6 +1,7 @@
 {
  "_nota": "Variação quadro (02/11/2026) de Reels d2 (02/11/2026), dor B do escopo (docs/escopo-dores.md): a consulta acabou e o plano não; modelo de outra paciente, troca, refaz quantidade, confere, e quando fecha lembra que ela não come de manhã e refaz o dia; um plano só, e a fila da semana esperando. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
  "estilo": "quadro",
+ "cortes": true,
  "size": [
   1080,
   1920
@@ -86,7 +87,7 @@
    "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
   },
   {
-   "at": 2.93,
+   "at": 2.78,
    "type": "arq",
    "g": 0.7,
    "f": "kenney/rpg-audio/bookPlace1.ogg"
@@ -115,7 +116,7 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 4.49,
+   "at": 4.27,
    "type": "arq",
    "g": 0.6,
    "f": "kenney/rpg-audio/cloth1.ogg"
@@ -144,7 +145,7 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 6.77,
+   "at": 6.55,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/interface-sounds/drop_002.ogg"
@@ -255,7 +256,7 @@
    "d": 0.35
   },
   {
-   "at": 11.39,
+   "at": 11.07,
    "type": "arq",
    "g": 0.7,
    "f": "kenney/rpg-audio/bookPlace1.ogg"
@@ -314,7 +315,7 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 15.07,
+   "at": 14.8,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/interface-sounds/drop_002.ogg"
@@ -367,10 +368,10 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 17.29,
-   "type": "arq",
-   "g": 0.5,
-   "f": "kenney/interface-sounds/drop_002.ogg"
+   "at": 17.12,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.35
   },
   {
    "at": 18.98,
@@ -379,13 +380,19 @@
    "f": "kenney/rpg-audio/cloth3.ogg"
   },
   {
+   "at": 19.18,
+   "type": "arq",
+   "g": 0.7,
+   "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
+  },
+  {
    "at": 19.26,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/rpg-audio/cloth3.ogg"
   },
   {
-   "at": 19.33,
+   "at": 19.46,
    "type": "arq",
    "g": 0.7,
    "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
@@ -397,7 +404,7 @@
    "f": "kenney/rpg-audio/cloth3.ogg"
   },
   {
-   "at": 19.61,
+   "at": 19.74,
    "type": "arq",
    "g": 0.7,
    "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
@@ -409,13 +416,7 @@
    "f": "kenney/rpg-audio/cloth3.ogg"
   },
   {
-   "at": 19.89,
-   "type": "arq",
-   "g": 0.7,
-   "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
-  },
-  {
-   "at": 20.17,
+   "at": 20.02,
    "type": "arq",
    "g": 0.7,
    "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
@@ -456,7 +457,7 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 22.29,
+   "at": 22.17,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/rpg-audio/cloth3.ogg"
@@ -485,7 +486,7 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 26.41,
+   "at": 26.09,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/interface-sounds/drop_002.ogg"
@@ -509,22 +510,10 @@
    "f": "kenney/interface-sounds/drop_002.ogg"
   },
   {
-   "at": 26.81,
-   "type": "arq",
-   "g": 0.5,
-   "f": "kenney/interface-sounds/drop_002.ogg"
-  },
-  {
    "at": 28.64,
    "type": "whoosh",
    "g": 0.3,
    "d": 0.3
-  },
-  {
-   "at": 28.84,
-   "type": "arq",
-   "g": 0.35,
-   "f": "kenney/interface-sounds/confirmation_001.ogg"
   },
   {
    "at": 28.84,
@@ -586,7 +575,7 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 33.65,
+   "at": 33.45,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/interface-sounds/confirmation_002.ogg"
@@ -611,7 +600,7 @@
        "s": "big"
       }
      ],
-     "out": 2.61
+     "out": 2.43
     },
     {
      "at": 2.73,
@@ -626,7 +615,8 @@
        "at": 3.85,
        "s": "big"
       }
-     ]
+     ],
+     "out": 4.03
     }
    ],
    "obj": {
@@ -638,7 +628,9 @@
       "y": 1400,
       "s": 1.25,
       "at": -1,
-      "fecha": 1.5
+      "fecha": 1.5,
+      "sai": 4.11,
+      "saida": "pop"
      },
      {
       "f": "pessoa",
@@ -646,6 +638,7 @@
       "y": 1400,
       "s": 1.05,
       "at": -1,
+      "sobre": true,
       "o": {
        "cabelo": "curto",
        "pele": "b",
@@ -663,18 +656,20 @@
      },
      {
       "f": "folha",
-      "x": 770,
+      "x": 740,
       "y": 1360,
       "s": 1.0,
       "at": 2.68,
       "ent": "cai",
-      "r": 5,
+      "r": 3,
       "o": {
        "vazia": true
       },
       "tremer": [
        3.9
-      ]
+      ],
+      "sai": 4.11,
+      "saida": "pop"
      }
     ]
    },
@@ -706,7 +701,8 @@
        "at": 5.75,
        "s": "big"
       }
-     ]
+     ],
+     "out": 6.31
     }
    ],
    "obj": {
@@ -717,10 +713,12 @@
       "x": 310,
       "y": 1320,
       "s": 1.0,
-      "at": 4.47,
+      "at": 4.25,
       "ent": "esq",
       "r": -3,
-      "rot": "Carla"
+      "rot": "Carla",
+      "sai": 6.39,
+      "saida": "pop"
      },
      {
       "f": "folha",
@@ -731,13 +729,16 @@
       "r": -3,
       "rot": "Marina",
       "z": 5,
+      "sobre": true,
       "mov": [
        {
         "at": 5.75,
-        "x": 770,
-        "r": 4
+        "x": 740,
+        "r": 3
        }
-      ]
+      ],
+      "sai": 6.39,
+      "saida": "pop"
      }
     ]
    },
@@ -764,7 +765,8 @@
        "at": 9.81,
        "s": "big"
       }
-     ]
+     ],
+     "out": 10.75
     }
    ],
    "obj": {
@@ -775,7 +777,7 @@
       "x": 230,
       "y": 1130,
       "s": 0.85,
-      "at": 6.75,
+      "at": 6.53,
       "risca": 6.9,
       "sai": 7.35,
       "saida": "esq"
@@ -786,7 +788,9 @@
       "y": 1130,
       "s": 0.85,
       "at": 7.45,
-      "ent": "dir"
+      "ent": "dir",
+      "sai": 10.83,
+      "saida": "pop"
      },
      {
       "f": "balanca",
@@ -797,14 +801,18 @@
       "gira": [
        8.32,
        9.610000000000001
-      ]
+      ],
+      "sai": 10.83,
+      "saida": "pop"
      },
      {
       "f": "livro",
       "x": 820,
       "y": 1220,
       "s": 0.68,
-      "at": 9.71
+      "at": 9.71,
+      "sai": 10.83,
+      "saida": "pop"
      },
      {
       "f": "lupa",
@@ -813,6 +821,7 @@
       "s": 0.55,
       "at": 9.81,
       "z": 9,
+      "sobre": true,
       "mov": [
        {
         "at": 10.11,
@@ -826,7 +835,9 @@
         "at": 11.11,
         "x": 860
        }
-      ]
+      ],
+      "sai": 10.83,
+      "saida": "pop"
      }
     ]
    },
@@ -849,7 +860,7 @@
        "s": "big"
       }
      ],
-     "out": 12.73
+     "out": 12.55
     },
     {
      "at": 12.85,
@@ -869,7 +880,8 @@
        "at": 14.27,
        "s": "big"
       }
-     ]
+     ],
+     "out": 14.56
     }
    ],
    "obj": {
@@ -880,12 +892,14 @@
       "x": 300,
       "y": 1380,
       "s": 1.05,
-      "at": 11.14,
+      "at": 10.97,
       "ent": "cai",
       "r": -3,
       "tremer": [
        13.73
-      ]
+      ],
+      "sai": 14.64,
+      "saida": "pop"
      },
      {
       "f": "selo",
@@ -893,6 +907,7 @@
       "y": 1150,
       "s": 1.0,
       "at": 12.22,
+      "sobre": true,
       "ent": "zoom",
       "r": -10,
       "sai": 12.85,
@@ -905,7 +920,9 @@
       "y": 1000,
       "s": 0.7,
       "at": 12.85,
-      "z": 3
+      "z": 3,
+      "sai": 14.64,
+      "saida": "pop"
      },
      {
       "f": "xicara",
@@ -913,7 +930,9 @@
       "y": 1360,
       "s": 0.85,
       "at": 13.05,
-      "risca": 13.73
+      "risca": 13.73,
+      "sai": 14.64,
+      "saida": "pop"
      }
     ]
    },
@@ -938,7 +957,8 @@
        "at": 15.65,
        "s": "big"
       }
-     ]
+     ],
+     "out": 16.83
     }
    ],
    "obj": {
@@ -949,10 +969,12 @@
       "x": 220,
       "y": 1060,
       "s": 0.8,
-      "at": 15.05,
+      "at": 14.78,
       "tremer": [
        16.57
-      ]
+      ],
+      "sai": 16.91,
+      "saida": "pop"
      },
      {
       "f": "tigela",
@@ -962,17 +984,21 @@
       "at": 15.35,
       "tremer": [
        16.62
-      ]
+      ],
+      "sai": 16.91,
+      "saida": "pop"
      },
      {
       "f": "lua",
-      "x": 840,
+      "x": 805,
       "y": 1060,
-      "s": 0.8,
+      "s": 0.72,
       "at": 15.65,
       "tremer": [
        16.67
-      ]
+      ],
+      "sai": 16.91,
+      "saida": "pop"
      },
      {
       "f": "folha",
@@ -981,7 +1007,9 @@
       "s": 0.7,
       "at": 15.9,
       "ent": "sobe",
-      "r": 2
+      "id": "plano",
+      "sai": 16.87,
+      "saida": "corte"
      }
     ]
    },
@@ -1004,7 +1032,7 @@
        "s": "big"
       }
      ],
-     "out": 18.84
+     "out": 18.66
     },
     {
      "at": 18.96,
@@ -1019,7 +1047,8 @@
        "at": 21.07,
        "s": "big"
       }
-     ]
+     ],
+     "out": 21.93
     }
    ],
    "obj": {
@@ -1028,54 +1057,73 @@
      {
       "f": "folha",
       "x": 540,
-      "y": 1300,
-      "s": 1.1,
-      "at": 17.27,
-      "ent": "pop",
+      "y": 1400,
+      "s": 0.7,
+      "at": 16.87,
+      "ent": "fica",
+      "id": "plano",
       "rot": "Marina",
       "sai": 18.86,
+      "saida": "pop",
+      "sobre": true,
+      "mov": [
+       {
+        "at": 17.17,
+        "x": 540,
+        "y": 1300,
+        "s": 1.571
+       }
+      ]
+     },
+     {
+      "f": "cadeira",
+      "x": 190,
+      "y": 1390,
+      "s": 0.78,
+      "at": 18.96,
+      "ent": "sobe",
+      "sai": 22.01,
       "saida": "pop"
      },
      {
       "f": "cadeira",
-      "x": 210,
-      "y": 1390,
-      "s": 0.78,
-      "at": 18.96,
-      "ent": "sobe"
-     },
-     {
-      "f": "cadeira",
-      "x": 430,
+      "x": 405,
       "y": 1390,
       "s": 0.78,
       "at": 19.24,
-      "ent": "sobe"
+      "ent": "sobe",
+      "sai": 22.01,
+      "saida": "pop"
      },
      {
       "f": "cadeira",
-      "x": 650,
+      "x": 620,
       "y": 1390,
       "s": 0.78,
       "at": 19.52,
-      "ent": "sobe"
+      "ent": "sobe",
+      "sai": 22.01,
+      "saida": "pop"
      },
      {
       "f": "cadeira",
-      "x": 870,
+      "x": 835,
       "y": 1390,
       "s": 0.78,
       "at": 19.8,
-      "ent": "sobe"
+      "ent": "sobe",
+      "sai": 22.01,
+      "saida": "pop"
      },
      {
       "f": "pessoa",
-      "x": 210,
+      "x": 190,
       "y": 1300,
       "s": 0.5,
       "at": 19.08,
       "ent": "cai",
       "z": 6,
+      "sobre": true,
       "o": {
        "cabelo": "longo"
       },
@@ -1088,16 +1136,19 @@
         "at": 21.07,
         "e": "cansada"
        }
-      ]
+      ],
+      "sai": 22.01,
+      "saida": "pop"
      },
      {
       "f": "pessoa",
-      "x": 430,
+      "x": 405,
       "y": 1300,
       "s": 0.5,
       "at": 19.36,
       "ent": "cai",
       "z": 7,
+      "sobre": true,
       "o": {
        "cabelo": "curto",
        "pele": "b"
@@ -1111,16 +1162,19 @@
         "at": 21.17,
         "e": "cansada"
        }
-      ]
+      ],
+      "sai": 22.01,
+      "saida": "pop"
      },
      {
       "f": "pessoa",
-      "x": 650,
+      "x": 620,
       "y": 1300,
       "s": 0.5,
       "at": 19.64,
       "ent": "cai",
       "z": 8,
+      "sobre": true,
       "o": {
        "cabelo": "coque",
        "cabeloCor": 2
@@ -1134,16 +1188,19 @@
         "at": 21.27,
         "e": "cansada"
        }
-      ]
+      ],
+      "sai": 22.01,
+      "saida": "pop"
      },
      {
       "f": "pessoa",
-      "x": 870,
+      "x": 835,
       "y": 1300,
       "s": 0.5,
       "at": 19.92,
       "ent": "cai",
       "z": 9,
+      "sobre": true,
       "o": {
        "cabelo": "longo",
        "pele": "b",
@@ -1158,7 +1215,9 @@
         "at": 21.37,
         "e": "cansada"
        }
-      ]
+      ],
+      "sai": 22.01,
+      "saida": "pop"
      }
     ]
    },
@@ -1181,7 +1240,7 @@
        "s": "big"
       }
      ],
-     "out": 24.16
+     "out": 23.98
     },
     {
      "at": 24.28,
@@ -1196,7 +1255,8 @@
        "at": 25.08,
        "s": "big"
       }
-     ]
+     ],
+     "out": 25.85
     }
    ],
    "obj": {
@@ -1207,8 +1267,9 @@
       "x": 540,
       "y": 1400,
       "s": 1.3,
-      "at": 22.27,
+      "at": 22.15,
       "ent": "sobe",
+      "id": "nutri",
       "o": {
        "cabelo": "coque",
        "jaleco": true
@@ -1226,7 +1287,9 @@
         "at": 24.28,
         "e": "sorri"
        }
-      ]
+      ],
+      "sai": 25.93,
+      "saida": "pop"
      }
     ]
    },
@@ -1244,12 +1307,17 @@
        "s": "med"
       },
       {
-       "t": "pra ==testar.==",
+       "t": "para ==testar==",
        "at": 28.64,
        "s": "big"
+      },
+      {
+       "t": "o que estamos construindo.",
+       "at": 29.18,
+       "s": "med"
       }
      ],
-     "out": 30.43
+     "out": 30.25
     },
     {
      "at": 30.55,
@@ -1264,7 +1332,8 @@
        "at": 31.35,
        "s": "med"
       }
-     ]
+     ],
+     "out": 33.21
     }
    ],
    "obj": {
@@ -1273,9 +1342,9 @@
      {
       "f": "pessoa",
       "x": 180,
-      "y": 1120,
-      "s": 0.46,
-      "at": 26.39,
+      "y": 1150,
+      "s": 0.48,
+      "at": 26.07,
       "o": {
        "cabelo": "longo",
        "jaleco": true
@@ -1295,9 +1364,9 @@
      },
      {
       "f": "pessoa",
-      "x": 360,
-      "y": 1120,
-      "s": 0.46,
+      "x": 380,
+      "y": 1150,
+      "s": 0.48,
       "at": 26.49,
       "o": {
        "cabelo": "coque",
@@ -1320,9 +1389,9 @@
      },
      {
       "f": "pessoa",
-      "x": 540,
-      "y": 1120,
-      "s": 0.46,
+      "x": 580,
+      "y": 1150,
+      "s": 0.48,
       "at": 26.59,
       "o": {
        "cabelo": "curto",
@@ -1344,9 +1413,9 @@
      },
      {
       "f": "pessoa",
-      "x": 720,
-      "y": 1120,
-      "s": 0.46,
+      "x": 780,
+      "y": 1150,
+      "s": 0.48,
       "at": 26.69,
       "o": {
        "cabelo": "longo",
@@ -1357,30 +1426,6 @@
       "sai": 30.62,
       "saida": "pop",
       "circ": 28.89,
-      "expr": [
-       {
-        "at": 26.29,
-        "e": "neutro"
-       },
-       {
-        "at": 28.84,
-        "e": "sorri"
-       }
-      ]
-     },
-     {
-      "f": "pessoa",
-      "x": 900,
-      "y": 1120,
-      "s": 0.46,
-      "at": 26.79,
-      "o": {
-       "cabelo": "coque",
-       "roupa": "clara",
-       "jaleco": true
-      },
-      "sai": 30.66,
-      "saida": "pop",
       "expr": [
        {
         "at": 26.29,
@@ -1421,14 +1466,14 @@
    "blocos": [],
    "obj": {
     "tipo": "fim",
-    "at": 33.65
+    "at": 33.449999999999996
    },
    "end": 35.45
   }
  ],
  "legenda": {
   "densidade": "media",
-  "instagram": "A consulta da Marina acabou faz tempo. O plano dela, não.\n\nVocê abre o modelo de outra paciente, troca o café da manhã, refaz as quantidades, confere na tabela, e quando parece que fechou, lembra que ela não come de manhã. Aí refaz o dia inteiro. E isso foi um plano só. Os outros da semana continuam esperando.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que a gente está construindo. Quer testar? Chama a gente no direct.",
+  "instagram": "A consulta da Marina acabou faz tempo. O plano dela, não.\n\nVocê abre o modelo de outra paciente, troca o café da manhã, refaz as quantidades, confere na tabela, e quando parece que fechou, lembra que ela não come de manhã. Aí refaz o dia inteiro. E isso foi um plano só. Os outros da semana continuam esperando.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que estamos construindo. Quer testar? Chama a gente no direct.",
   "hashtags": [
    "#nutricionista",
    "#prescricaonutricional",

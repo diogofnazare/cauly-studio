@@ -1,6 +1,7 @@
 {
  "_nota": "Variação quadro (02/11/2026) de Reels d1 (02/11/2026), dor A do escopo (docs/escopo-dores.md): a paciente conta tudo na consulta, mas a prescrição acontece depois, com o que ela contou espalhado entre caderno, WhatsApp e memória; fica a dúvida (leite: intolerância ou não gostava?) e a nutri prescreve com o que deu pra lembrar. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
  "estilo": "quadro",
+ "cortes": true,
  "size": [
   1080,
   1920
@@ -140,13 +141,13 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 5.02,
+   "at": 4.9,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/interface-sounds/drop_002.ogg"
   },
   {
-   "at": 5.6,
+   "at": 5.45,
    "type": "arq",
    "g": 0.7,
    "f": "kenney/rpg-audio/bookPlace1.ogg"
@@ -169,7 +170,7 @@
    "f": "kenney/interface-sounds/question_002.ogg"
   },
   {
-   "at": 7.56,
+   "at": 7.24,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/interface-sounds/drop_002.ogg"
@@ -240,7 +241,7 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 12.93,
+   "at": 12.51,
    "type": "arq",
    "g": 0.7,
    "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
@@ -299,13 +300,13 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 18.58,
-   "type": "arq",
-   "g": 0.5,
-   "f": "kenney/interface-sounds/drop_002.ogg"
+   "at": 18.51,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.35
   },
   {
-   "at": 19.11,
+   "at": 18.96,
    "type": "arq",
    "g": 0.7,
    "f": "kenney/rpg-audio/bookPlace1.ogg"
@@ -352,10 +353,10 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 21.79,
-   "type": "arq",
-   "g": 0.5,
-   "f": "kenney/rpg-audio/cloth3.ogg"
+   "at": 21.72,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.35
   },
   {
    "at": 22.83,
@@ -381,7 +382,7 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 25.83,
+   "at": 25.51,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/interface-sounds/drop_002.ogg"
@@ -405,22 +406,10 @@
    "f": "kenney/interface-sounds/drop_002.ogg"
   },
   {
-   "at": 26.23,
-   "type": "arq",
-   "g": 0.5,
-   "f": "kenney/interface-sounds/drop_002.ogg"
-  },
-  {
    "at": 28.14,
    "type": "whoosh",
    "g": 0.3,
    "d": 0.3
-  },
-  {
-   "at": 28.34,
-   "type": "arq",
-   "g": 0.35,
-   "f": "kenney/interface-sounds/confirmation_001.ogg"
   },
   {
    "at": 28.34,
@@ -482,7 +471,7 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 33.15,
+   "at": 32.95,
    "type": "arq",
    "g": 0.5,
    "f": "kenney/interface-sounds/confirmation_002.ogg"
@@ -507,7 +496,7 @@
        "s": "big"
       }
      ],
-     "out": 2.67
+     "out": 2.49
     },
     {
      "at": 2.79,
@@ -522,7 +511,8 @@
        "at": 4.17,
        "s": "big"
       }
-     ]
+     ],
+     "out": 4.66
     }
    ],
    "obj": {
@@ -634,7 +624,8 @@
        "at": 5.69,
        "s": "big"
       }
-     ]
+     ],
+     "out": 7.0
     }
    ],
    "obj": {
@@ -645,7 +636,7 @@
       "x": 300,
       "y": 1400,
       "s": 1.2,
-      "at": 5.0,
+      "at": 4.88,
       "o": {
        "cabelo": "coque",
        "jaleco": true
@@ -659,11 +650,13 @@
         "at": 6.99,
         "e": "duvida"
        }
-      ]
+      ],
+      "sai": 7.08,
+      "saida": "pop"
      },
      {
       "f": "folha",
-      "x": 770,
+      "x": 740,
       "y": 1330,
       "s": 1.0,
       "at": 5.35,
@@ -671,7 +664,9 @@
       "r": 4,
       "o": {
        "vazia": true
-      }
+      },
+      "sai": 7.08,
+      "saida": "pop"
      }
     ]
    },
@@ -693,7 +688,8 @@
        "at": 8.66,
        "s": "big"
       }
-     ]
+     ],
+     "out": 12.19
     }
    ],
    "obj": {
@@ -705,7 +701,9 @@
       "y": 1220,
       "s": 0.8,
       "at": 9.66,
-      "rot": "caderno"
+      "rot": "caderno",
+      "sai": 12.27,
+      "saida": "pop"
      },
      {
       "f": "celular",
@@ -713,23 +711,28 @@
       "y": 1240,
       "s": 0.68,
       "at": 10.43,
-      "rot": "WhatsApp"
+      "rot": "WhatsApp",
+      "sai": 12.27,
+      "saida": "pop"
      },
      {
       "f": "nuvem",
-      "x": 810,
+      "x": 790,
       "y": 1190,
-      "s": 0.78,
+      "s": 0.72,
       "at": 11.26,
-      "rot": "memória"
+      "rot": "memória",
+      "sai": 12.27,
+      "saida": "pop"
      },
      {
       "f": "leite",
       "x": 380,
       "y": 900,
       "s": 0.45,
-      "at": 7.54,
+      "at": 7.22,
       "z": 9,
+      "sobre": true,
       "mov": [
        {
         "at": 9.76,
@@ -738,7 +741,9 @@
         "s": 0.7,
         "r": -8
        }
-      ]
+      ],
+      "sai": 12.27,
+      "saida": "pop"
      },
      {
       "f": "haltere",
@@ -747,6 +752,7 @@
       "s": 0.42,
       "at": 7.64,
       "z": 9,
+      "sobre": true,
       "mov": [
        {
         "at": 10.53,
@@ -754,7 +760,9 @@
         "y": 1130,
         "s": 0.7
        }
-      ]
+      ],
+      "sai": 12.27,
+      "saida": "pop"
      },
      {
       "f": "lua",
@@ -763,10 +771,11 @@
       "s": 0.45,
       "at": 7.74,
       "z": 9,
+      "sobre": true,
       "mov": [
        {
         "at": 11.36,
-        "x": 800,
+        "x": 780,
         "y": 1120,
         "s": 0.7
        }
@@ -781,6 +790,7 @@
       "s": 0.42,
       "at": 7.84,
       "z": 9,
+      "sobre": true,
       "sai": 11.36,
       "saida": "some"
      }
@@ -809,7 +819,8 @@
        "at": 16.59,
        "s": "med"
       }
-     ]
+     ],
+     "out": 18.22
     }
    ],
    "obj": {
@@ -820,13 +831,15 @@
       "x": 240,
       "y": 1360,
       "s": 1.15,
-      "at": 12.68,
+      "at": 12.41,
       "ent": "cai",
       "circ": 14.98,
       "tremer": [
        15.65,
        17.26
-      ]
+      ],
+      "sai": 18.3,
+      "saida": "pop"
      },
      {
       "f": "pessoa",
@@ -862,6 +875,7 @@
       "y": 1400,
       "s": 1.1,
       "at": 17.46,
+      "id": "nutri",
       "o": {
        "cabelo": "coque",
        "jaleco": true
@@ -871,7 +885,9 @@
         "at": 0,
         "e": "duvida"
        }
-      ]
+      ],
+      "sai": 18.26,
+      "saida": "corte"
      }
     ]
    },
@@ -898,7 +914,8 @@
        "at": 20.63,
        "s": "big"
       }
-     ]
+     ],
+     "out": 21.43
     }
    ],
    "obj": {
@@ -906,10 +923,11 @@
     "itens": [
      {
       "f": "pessoa",
-      "x": 300,
+      "x": 700,
       "y": 1400,
-      "s": 1.2,
-      "at": 18.56,
+      "s": 1.1,
+      "at": 18.26,
+      "id": "nutri",
       "o": {
        "cabelo": "coque",
        "jaleco": true
@@ -923,20 +941,34 @@
         "at": 20.84,
         "e": "cansada"
        }
-      ]
+      ],
+      "ent": "fica",
+      "sobre": true,
+      "mov": [
+       {
+        "at": 18.56,
+        "x": 300,
+        "y": 1400,
+        "s": 1.091
+       }
+      ],
+      "sai": 21.47,
+      "saida": "corte"
      },
      {
       "f": "folha",
-      "x": 780,
+      "x": 750,
       "y": 1360,
       "s": 0.95,
       "at": 18.86,
       "ent": "cai",
-      "r": -3
+      "r": -3,
+      "sai": 21.51,
+      "saida": "pop"
      },
      {
       "f": "nuvem",
-      "x": 770,
+      "x": 760,
       "y": 960,
       "s": 0.6,
       "at": 19.89,
@@ -950,6 +982,7 @@
       "s": 0.28,
       "at": 20.04,
       "z": 9,
+      "sobre": true,
       "risca": 20.74,
       "sai": 21.04,
       "saida": "some"
@@ -978,7 +1011,7 @@
        "s": "big"
       }
      ],
-     "out": 23.62
+     "out": 23.44
     },
     {
      "at": 23.74,
@@ -993,7 +1026,8 @@
        "at": 24.52,
        "s": "big"
       }
-     ]
+     ],
+     "out": 25.27
     }
    ],
    "obj": {
@@ -1001,11 +1035,12 @@
     "itens": [
      {
       "f": "pessoa",
-      "x": 540,
+      "x": 300,
       "y": 1400,
-      "s": 1.3,
-      "at": 21.77,
-      "ent": "sobe",
+      "s": 1.2001000000000002,
+      "at": 21.47,
+      "ent": "fica",
+      "id": "nutri",
       "o": {
        "cabelo": "coque",
        "jaleco": true
@@ -1023,7 +1058,18 @@
         "at": 23.74,
         "e": "sorri"
        }
-      ]
+      ],
+      "sobre": true,
+      "mov": [
+       {
+        "at": 21.77,
+        "x": 540,
+        "y": 1400,
+        "s": 1.083
+       }
+      ],
+      "sai": 25.35,
+      "saida": "pop"
      }
     ]
    },
@@ -1041,12 +1087,17 @@
        "s": "med"
       },
       {
-       "t": "pra ==testar.==",
+       "t": "para ==testar==",
        "at": 28.14,
        "s": "big"
+      },
+      {
+       "t": "o que estamos construindo.",
+       "at": 28.7,
+       "s": "med"
       }
      ],
-     "out": 29.99
+     "out": 29.81
     },
     {
      "at": 30.11,
@@ -1061,7 +1112,8 @@
        "at": 30.89,
        "s": "med"
       }
-     ]
+     ],
+     "out": 32.71
     }
    ],
    "obj": {
@@ -1070,9 +1122,9 @@
      {
       "f": "pessoa",
       "x": 180,
-      "y": 1120,
-      "s": 0.46,
-      "at": 25.81,
+      "y": 1150,
+      "s": 0.48,
+      "at": 25.49,
       "o": {
        "cabelo": "longo",
        "jaleco": true
@@ -1092,9 +1144,9 @@
      },
      {
       "f": "pessoa",
-      "x": 360,
-      "y": 1120,
-      "s": 0.46,
+      "x": 380,
+      "y": 1150,
+      "s": 0.48,
       "at": 25.91,
       "o": {
        "cabelo": "coque",
@@ -1117,9 +1169,9 @@
      },
      {
       "f": "pessoa",
-      "x": 540,
-      "y": 1120,
-      "s": 0.46,
+      "x": 580,
+      "y": 1150,
+      "s": 0.48,
       "at": 26.01,
       "o": {
        "cabelo": "curto",
@@ -1141,9 +1193,9 @@
      },
      {
       "f": "pessoa",
-      "x": 720,
-      "y": 1120,
-      "s": 0.46,
+      "x": 780,
+      "y": 1150,
+      "s": 0.48,
       "at": 26.11,
       "o": {
        "cabelo": "longo",
@@ -1154,30 +1206,6 @@
       "sai": 30.18,
       "saida": "pop",
       "circ": 28.39,
-      "expr": [
-       {
-        "at": 25.71,
-        "e": "neutro"
-       },
-       {
-        "at": 28.34,
-        "e": "sorri"
-       }
-      ]
-     },
-     {
-      "f": "pessoa",
-      "x": 900,
-      "y": 1120,
-      "s": 0.46,
-      "at": 26.21,
-      "o": {
-       "cabelo": "coque",
-       "roupa": "clara",
-       "jaleco": true
-      },
-      "sai": 30.22,
-      "saida": "pop",
       "expr": [
        {
         "at": 25.71,
@@ -1218,14 +1246,14 @@
    "blocos": [],
    "obj": {
     "tipo": "fim",
-    "at": 33.15
+    "at": 32.949999999999996
    },
    "end": 34.95
   }
  ],
  "legenda": {
   "densidade": "media",
-  "instagram": "A paciente te contou tudo na consulta. Só que você não prescreve na consulta.\n\nPrescreve depois, com o plano aberto, e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória. Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava? No fim, você prescreve com o que deu pra lembrar.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que a gente está construindo. Quer testar? Chama a gente no direct.",
+  "instagram": "A paciente te contou tudo na consulta. Só que você não prescreve na consulta.\n\nPrescreve depois, com o plano aberto, e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória. Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava? No fim, você prescreve com o que deu pra lembrar.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que estamos construindo. Quer testar? Chama a gente no direct.",
   "hashtags": [
    "#nutricionista",
    "#prescricaonutricional",

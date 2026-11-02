@@ -14,7 +14,7 @@ Sempre esta sequência, 30 s (40 no máximo), cerca de 75 a 90 palavras:
 | Escada | Dois ou três degraus concretos | Lista falada com vírgulas | "no caderno, no WhatsApp, na sua memória." |
 | Ferroada | A dor nomeada | Frase curta, com respiro de 0,6 s antes | "No fim, você prescreve com o que deu pra lembrar." |
 | Fecho | Pergunta e intenção | Fixo | "Você também tem esse problema? A gente quer resolver isso." |
-| Convite | O direct | Fixo | "A gente está selecionando poucas nutricionistas pra testar o que está construindo. Quer testar? Chama a gente no direct." |
+| Convite | O direct | Fixo | "A gente está selecionando poucas nutricionistas pra testar o que está construindo. Quer testar? Chama a gente no direct." (na tela: "para testar o que estamos construindo.") |
 
 - A paciente tem nome (Bianca, Marina) e aparece uma vez por nome.
 - Frases completas, conectivo em cada passagem ("só que", "e", "aí", "no fim").
@@ -48,10 +48,20 @@ objeto `palco` no brief). Exemplo dado pelo Diego: "leite" → caixa de leite; "
 entram (`pop`, `cai`, `esq`, `dir`, `sobe`, `zoom`), se movem (`mov`), são riscados (`risca`), circulados (`circ`),
 tremem (`tremer`) e saem (`sai`). Figura nova vai para `figuras.js` com cores só de `brand/tokens.css` (`--ilu-*`).
 
+### Posição, destaques e passagens (Diego, 02/11, 22:26: "mais PRO")
+- **Nada fora da área do Reels nem encavalado:** figura não entra no topo (y < 220), na base (y > 1420), na coluna de
+  botões (x > 940 e y > 940) nem nas margens; não encosta em texto; duas figuras não se cobrem, salvo sobreposição de
+  propósito marcada com `"sobre": true`. Confira com `python engine/tools/layout_q.py briefs/X.json`.
+- **Destaques:** marca-texto é um bloco verde-musgo arredondado que corre da esquerda e deixa a palavra branca; círculo é
+  anel redondo que entra com mola e solta uma onda; o X é quadrado e de traço fino. Nada de traço tremido.
+- **Cortes no lugar** (`"cortes": true`): a câmera não anda pela folha; texto e figuras saem juntos, rápido, e a cena nova
+  já entra enquanto a antiga sai. Figura que continua (mesmo `id` na batida seguinte) fica e só desliza. O gerador faz
+  isso sozinho (`costura` em `briefs_q.py`). A grade fica parada (sem moiré).
+
 ## 2c. Som
 Cada entrada de figura tem som (efeitos Kenney CC0 do acervo, `audio/sfx/kenney`): folha caindo = livro pousando, porta =
 porta fechando, risco = rabisco, dúvida = som de pergunta, soco de câmera = impacto suave, passagem = whoosh + tecido.
-Trilha a -16 dB da voz, volta rápido nas pausas (`--music-db -16 --release 500`). O gerador `briefs_q.py` mapeia tudo.
+Trilha lofi leve CC0 (acervo `musica/cc0-aeris`), a -17 dB da voz, volta rápido nas pausas (`--music-db -17 --release 500`). As trilhas cinematográficas antigas não combinam com este modelo (Diego, 02/11). O gerador `briefs_q.py` mapeia tudo.
 
 ## 3. O que não aparece em cena
 O Diego vetou em 02/11 tudo que lembra a plataforma antiga. Na variação quadro (`templates/reels-quadro`) só existem
@@ -64,6 +74,7 @@ papel, caneta, marca-texto e traço:
 ## 4. Conferência
 ```
 python engine/tools/copy_lint.py briefs/X.json      # texto na tela (blocos) e legenda
+python engine/tools/layout_q.py briefs/X.json       # figuras: zonas do Reels, texto e encavalamento
 ```
 Erros: linha longa, bloco com mais de 3 linhas, marca-texto ausente ou duplicado, pontuação final,
 palavra proibida, emoji, exclamação, hora de relógio, fecho fora do padrão na legenda.
