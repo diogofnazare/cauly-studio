@@ -49,6 +49,23 @@ Duas partes, nesta ordem, curtas:
 - Motion em código conta a história; nada de tela da plataforma. Texto só na área segura (`docs/area-segura.md`).
 - Roteiro fechado e fluido (skill `roteiro`, guia de copy 4b): texto corrido primeiro, conectivo em cada passagem.
 
+## 4b. Topo de funil
+Os Reels deste escopo são para quem ainda não conhece a Cauly. Por isso:
+- O gancho fala da nutri e da paciente, nunca da marca. Quem vê precisa se reconhecer em 3 segundos.
+- O meio é só a cena da dor, concreta, com uma paciente com nome. Nenhuma solução, nenhum "existe um jeito".
+- A virada nomeia a dor numa frase curta. O fecho pergunta e convida; a única ação pedida é o direct.
+- Cada Reels tem uma das duas dores como dona; os próximos alternam A e B, sem repetir a mesma cena.
+
+## 4c. Pauta (próximos Reels, alternando as dores)
+| # | Dor | Gancho falado | Cena |
+|---|---|---|---|
+| d3 | A | "Era a terceira consulta dela, e você não lembrava o que tinha mudado desde a segunda." | Retorno: ficha antiga, nota solta, a nutri relendo tudo antes de prescrever |
+| d4 | B | "Ela pediu pra trocar o arroz. E a troca levou mais tempo que a consulta." | Uma substituição que obriga a refazer quantidades e conferir de novo |
+| d5 | A | "Ela falou do remédio que toma. Só não lembro se era antes ou depois do café." | Detalhe clínico solto (medicação, horário de treino) que muda a prescrição |
+| d6 | B | "Cada plano começa do zero, mesmo quando a paciente parece com outra." | O modelo copiado que precisa ser desmontado inteiro |
+| d7 | A | "No áudio do WhatsApp ela explicou tudo. Agora acha o áudio." | A informação que chegou depois da consulta e se perdeu na conversa |
+| d8 | B | "Ela saiu da consulta animada. O plano chegou dias depois." | A espera da paciente enquanto o plano não fecha |
+
 ## 5. Peças feitas neste escopo
 | Data | Dor | Peça | Brief |
 |---|---|---|---|

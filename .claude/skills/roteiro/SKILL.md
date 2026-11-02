@@ -49,7 +49,8 @@ Com mais de um personagem, a tabela ganha a coluna "Quem" e a passagem entre ele
 3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem. Na imagem,
    dizer se é **motion** (qual cena de `docs/motion-cenas.md`, ou cena nova a criar) ou **b-roll**; b-roll em no máximo
    um terço das batidas, só para cena concreta do dia a dia.
-4. **Fecho**: uma ação só (comentar ou mandar para uma colega).
+4. **Fecho** (escopo de 02/11): "Você também tem esse problema? A gente quer resolver isso." + convite para testar no direct
+   (`docs/escopo-dores.md`, seção 3). Nada de produto ou plataforma no roteiro.
 5. **Legenda** (`docs/legendas.md`): densidade da peça, legenda do Instagram com até 5 hashtags, texto alternativo,
    versão TikTok (Reels) e Threads (carrossel). Vai para o campo `legenda` do brief.
 6. **Pendências**: todo número sem fonte e toda afirmação que o fundador precisa confirmar.

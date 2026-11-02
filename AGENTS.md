@@ -4,6 +4,15 @@ Este repositório produz todo o conteúdo visual da Cauly (posts, carrosséis, p
 plataforma e vídeos narrados) **em código**, com uma única identidade. Funciona com Claude Code, Codex ou
 qualquer agente que leia este arquivo / `AGENTS.md`.
 
+## Escopo do conteúdo (Diego, 02/11/2026: vale acima de tudo abaixo)
+Todo conteúdo, e principalmente os **Reels narrados de topo de funil**, fala só de duas dores da nutricionista:
+1. **Não ter o contexto clínico da paciente na hora de prescrever** (o que ela contou ficou no caderno, no WhatsApp, na memória).
+2. **A prescrição demora demais** (modelo de outra paciente, troca, refaz quantidade, confere, refaz de novo).
+A nutricionista é a protagonista; a dor é a história. **Nunca** falar da plataforma (telas, demo, recursos, "na Cauly"),
+de exames ou de outros temas. A Cauly aparece só na logo do fim e no convite. Fecho: "Você também tem esse problema?
+A gente quer resolver isso." + convite para poucas nutris testarem, pelo direct. Voz: ElevenLabs (Carla, Fernanda)
+gerada pelo Chrome do Diego, ou a voz dele. Regras, pauta e exemplos: `docs/escopo-dores.md`.
+
 ## Antes de qualquer peça (obrigatório)
 0. Leia `docs/escopo-dores.md`: desde 02/11/2026 todo conteúdo trata só de duas dores (contexto clínico na hora de
    prescrever; prescrição que demora). Nada de plataforma, exames ou outros temas. Ele vence qualquer guia antigo.
