@@ -23,7 +23,7 @@ def lint(path):
         if EMOJI.search(t): err(onde, f"emoji em '{t}'")
         if re.search(HORA, t): err(onde, f"hora de relógio em '{t}'")
         if marca and re.search(PROIBIDO, texto_limpo(t), re.I): err(onde, f"palavra proibida em '{t}' (nada de plataforma: docs/escopo-dores.md)")
-    for i, b in enumerate(B.get("beats", [])):
+    for i, b in enumerate(B.get("beats") or ([{"blocos": B["blocos"]}] if B.get("blocos") else [])):
         if b.get("rotulo"): geral(f"batida {i + 1} rótulo", b["rotulo"])
         for j, bl in enumerate(b.get("blocos", [])):
             onde = f"batida {i + 1} bloco {j + 1}"; ls = bl["linhas"]

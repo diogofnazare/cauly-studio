@@ -1,0 +1,654 @@
+{
+ "_nota": "Direção editorial (02/11/2026, 22:56) de Reels d1 (02/11/2026), dor A do escopo (docs/escopo-dores.md): a paciente conta tudo na consulta, mas a prescrição acontece depois, com o que ela contou espalhado entre caderno, WhatsApp e memória; fica a dúvida (leite: intolerância ou não gostava?) e a nutri prescreve com o que deu pra lembrar. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
+ "estilo": "editorial",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 34.77,
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 2.54,
+   "text": "A paciente te contou tudo na consulta."
+  },
+  {
+   "at": 2.79,
+   "end": 4.8,
+   "text": "Só que você não prescreve na consulta."
+  },
+  {
+   "at": 5.1,
+   "end": 7.29,
+   "text": "Prescreve depois, com o plano aberto,"
+  },
+  {
+   "at": 7.44,
+   "end": 12.33,
+   "text": "e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória."
+  },
+  {
+   "at": 12.63,
+   "end": 18.06,
+   "text": "Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava?"
+  },
+  {
+   "at": 18.66,
+   "end": 21.27,
+   "text": "No fim, você prescreve com o que deu pra lembrar."
+  },
+  {
+   "at": 21.87,
+   "end": 25.36,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 25.71,
+   "end": 29.86,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
+  },
+  {
+   "at": 30.11,
+   "end": 32.32,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.02,
+   "type": "arq",
+   "g": 0.55,
+   "f": "kenney/impact-sounds/impactSoft_heavy_001.ogg"
+  },
+  {
+   "at": 0,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.6
+  },
+  {
+   "at": 0.35,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/interface-sounds/pluck_001.ogg"
+  },
+  {
+   "at": 0.8,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/interface-sounds/pluck_001.ogg"
+  },
+  {
+   "at": 1.25,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/interface-sounds/pluck_001.ogg"
+  },
+  {
+   "at": 1.7,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/interface-sounds/pluck_001.ogg"
+  },
+  {
+   "at": 4.65,
+   "type": "whoosh",
+   "g": 0.28,
+   "d": 0.5
+  },
+  {
+   "at": 4.93,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 9.21,
+   "type": "whoosh",
+   "g": 0.28,
+   "d": 0.5
+  },
+  {
+   "at": 9.49,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 9.74,
+   "type": "arq",
+   "g": 0.4,
+   "f": "kenney/rpg-audio/cloth2.ogg"
+  },
+  {
+   "at": 10.51,
+   "type": "arq",
+   "g": 0.4,
+   "f": "kenney/rpg-audio/cloth2.ogg"
+  },
+  {
+   "at": 11.34,
+   "type": "arq",
+   "g": 0.4,
+   "f": "kenney/rpg-audio/cloth2.ogg"
+  },
+  {
+   "at": 12.13,
+   "type": "whoosh",
+   "g": 0.28,
+   "d": 0.5
+  },
+  {
+   "at": 12.41,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 17.14,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/tick_001.ogg"
+  },
+  {
+   "at": 17.46,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/tick_002.ogg"
+  },
+  {
+   "at": 17.96,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/tick_001.ogg"
+  },
+  {
+   "at": 18.36,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/tick_002.ogg"
+  },
+  {
+   "at": 18.16,
+   "type": "whoosh",
+   "g": 0.28,
+   "d": 0.5
+  },
+  {
+   "at": 18.44,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 21.27,
+   "type": "whoosh",
+   "g": 0.28,
+   "d": 0.5
+  },
+  {
+   "at": 21.55,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 25.11,
+   "type": "whoosh",
+   "g": 0.28,
+   "d": 0.5
+  },
+  {
+   "at": 25.39,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 28.14,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/select_001.ogg"
+  },
+  {
+   "at": 28.32,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/select_002.ogg"
+  },
+  {
+   "at": 28.5,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/select_003.ogg"
+  },
+  {
+   "at": 29.51,
+   "type": "whoosh",
+   "g": 0.28,
+   "d": 0.5
+  },
+  {
+   "at": 29.79,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 30.99,
+   "type": "arq",
+   "g": 0.4,
+   "f": "kenney/interface-sounds/pluck_002.ogg"
+  },
+  {
+   "at": 32.37,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.5
+  },
+  {
+   "at": 32.57,
+   "type": "whoosh",
+   "g": 0.28,
+   "d": 0.5
+  },
+  {
+   "at": 32.85,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 32.97,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/confirmation_002.ogg"
+  }
+ ],
+ "segments": [],
+ "cenas": [
+  {
+   "tipo": "clip",
+   "at": 0,
+   "src": "assets/acervo/video/pexels/caderno-anotacao.webm",
+   "zoom": [
+    1.18,
+    1.06
+   ],
+   "foco": [
+    50,
+    62
+   ],
+   "desfoca": 7,
+   "falas": [
+    {
+     "t": "“O leite me faz mal.”",
+     "x": 96,
+     "y": 820,
+     "at": 0.35,
+     "sai": 4.5
+    },
+    {
+     "t": "“Não tomo café da manhã.”",
+     "x": 300,
+     "y": 1000,
+     "at": 0.8,
+     "sai": 4.58
+    },
+    {
+     "t": "“Treino à noite.”",
+     "x": 140,
+     "y": 1180,
+     "at": 1.25,
+     "sai": 4.66
+    },
+    {
+     "t": "“Durmo mal.”",
+     "x": 560,
+     "y": 1300,
+     "at": 1.7,
+     "sai": 4.74
+    }
+   ],
+   "from": 0
+  },
+  {
+   "tipo": "clip",
+   "at": 4.95,
+   "src": "assets/acervo/video/pexels/escrita-noite.webm",
+   "zoom": [
+    1.06,
+    1.14
+   ],
+   "foco": [
+    40,
+    55
+   ]
+  },
+  {
+   "tipo": "paineis",
+   "at": 9.51,
+   "ent": "cortina",
+   "itens": [
+    {
+     "src": "assets/acervo/video/pexels/caderno-anotacao.webm",
+     "from": 4.5,
+     "lb": "caderno",
+     "at": 9.76,
+     "desfoca": 6
+    },
+    {
+     "src": "assets/acervo/video/pexels/celular-mensagem.webm",
+     "from": 1.0,
+     "lb": "WhatsApp",
+     "at": 10.53
+    },
+    {
+     "src": "assets/acervo/video/pexels/janela-sol.webm",
+     "from": 2.0,
+     "lb": "memória",
+     "at": 11.36
+    }
+   ]
+  },
+  {
+   "tipo": "duvida",
+   "at": 12.43,
+   "cit": "“O leite me faz mal.”",
+   "tcit": 13.84,
+   "y0": 1000,
+   "ops": [
+    {
+     "lb": "era",
+     "t": "intolerância?",
+     "at": 15.65
+    },
+    {
+     "lb": "ou",
+     "t": "só não gostava?",
+     "at": 16.59
+    }
+   ],
+   "alterna": [
+    17.14,
+    17.46,
+    17.96,
+    18.36
+   ]
+  },
+  {
+   "tipo": "clip",
+   "at": 18.46,
+   "src": "assets/acervo/video/pexels/escrita-noite.webm",
+   "zoom": [
+    1.1,
+    1.22
+   ],
+   "foco": [
+    35,
+    60
+   ],
+   "falas": [
+    {
+     "t": "“O leite me faz mal.”",
+     "x": 96,
+     "y": 820,
+     "at": 18.76,
+     "apaga": 19.99,
+     "dur": 1.4,
+     "resta": 0.2
+    },
+    {
+     "t": "“Não tomo café da manhã.”",
+     "x": 300,
+     "y": 1000,
+     "at": 18.88,
+     "apaga": 19.99,
+     "dur": 1.4,
+     "resta": 0.2
+    },
+    {
+     "t": "“Treino à noite.”",
+     "x": 140,
+     "y": 1180,
+     "at": 19.0,
+     "apaga": 19.99,
+     "dur": 1.4,
+     "resta": 0.2
+    },
+    {
+     "t": "“Durmo mal.”",
+     "x": 560,
+     "y": 1300,
+     "at": 19.12,
+     "apaga": 19.99,
+     "dur": 1.4,
+     "resta": 0.2
+    }
+   ],
+   "from": 4.0
+  },
+  {
+   "tipo": "clip",
+   "at": 21.57,
+   "src": "assets/acervo/video/pexels/abajur.webm",
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "foco": [
+    45,
+    50
+   ],
+   "vel": 1
+  },
+  {
+   "tipo": "selecao",
+   "at": 25.41,
+   "ent": "funde",
+   "t0": 25.71,
+   "n": 12,
+   "sel": [
+    2,
+    7,
+    9
+   ],
+   "tsel": 28.14
+  },
+  {
+   "tipo": "direct",
+   "at": 29.81,
+   "ent": "funde",
+   "msg": "Quero testar",
+   "tmsg": 30.99,
+   "tenvia": 32.37
+  },
+  {
+   "tipo": "fim",
+   "at": 32.87,
+   "ent": "funde"
+  }
+ ],
+ "blocos": [
+  {
+   "linhas": [
+    {
+     "t": "A paciente te contou",
+     "at": 0.17,
+     "s": "med"
+    },
+    {
+     "t": "==tudo.==",
+     "at": 1.46,
+     "s": "big"
+    }
+   ],
+   "out": 2.49
+  },
+  {
+   "linhas": [
+    {
+     "t": "Só que você não prescreve",
+     "at": 2.79,
+     "s": "med"
+    },
+    {
+     "t": "na ==consulta.==",
+     "at": 4.17,
+     "s": "big"
+    }
+   ],
+   "out": 4.7
+  },
+  {
+   "linhas": [
+    {
+     "t": "Você prescreve",
+     "at": 5.1,
+     "s": "med"
+    },
+    {
+     "t": "==depois,==",
+     "at": 5.69,
+     "s": "big"
+    },
+    {
+     "t": "com o plano aberto.",
+     "at": 6.17,
+     "s": "med"
+    }
+   ],
+   "out": 7.04
+  },
+  {
+   "linhas": [
+    {
+     "t": "O que ela contou",
+     "at": 7.44,
+     "s": "med"
+    },
+    {
+     "t": "ficou ==espalhado.==",
+     "at": 8.66,
+     "s": "big"
+    }
+   ],
+   "out": 12.23
+  },
+  {
+   "linhas": [
+    {
+     "t": "Aí bate a",
+     "at": 12.63,
+     "s": "med"
+    },
+    {
+     "t": "==dúvida.==",
+     "at": 13.3,
+     "s": "big"
+    }
+   ],
+   "out": 18.21
+  },
+  {
+   "linhas": [
+    {
+     "t": "No fim, você prescreve",
+     "at": 18.66,
+     "s": "med"
+    },
+    {
+     "t": "com o que deu",
+     "at": 19.89,
+     "s": "big"
+    },
+    {
+     "t": "==pra lembrar.==",
+     "at": 20.63,
+     "s": "big"
+    }
+   ],
+   "out": 21.32
+  },
+  {
+   "linhas": [
+    {
+     "t": "Você também tem",
+     "at": 21.87,
+     "s": "med"
+    },
+    {
+     "t": "esse ==problema?==",
+     "at": 22.83,
+     "s": "big"
+    }
+   ],
+   "out": 23.42
+  },
+  {
+   "linhas": [
+    {
+     "t": "A gente quer",
+     "at": 23.74,
+     "s": "med"
+    },
+    {
+     "t": "==resolver isso.==",
+     "at": 24.52,
+     "s": "big"
+    }
+   ],
+   "out": 25.26
+  },
+  {
+   "linhas": [
+    {
+     "t": "Poucas nutricionistas",
+     "at": 25.71,
+     "s": "med"
+    },
+    {
+     "t": "para ==testar==",
+     "at": 28.14,
+     "s": "big"
+    },
+    {
+     "t": "o que estamos construindo.",
+     "at": 28.7,
+     "s": "med"
+    }
+   ],
+   "out": 29.66
+  },
+  {
+   "linhas": [
+    {
+     "t": "Quer testar?",
+     "at": 30.11,
+     "s": "big"
+    },
+    {
+     "t": "Chama a gente no ==direct.==",
+     "at": 30.89,
+     "s": "med"
+    }
+   ],
+   "out": 32.47
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A paciente te contou tudo na consulta. Só que você não prescreve na consulta.\n\nPrescreve depois, com o plano aberto, e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória. Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava? No fim, você prescreve com o que deu pra lembrar.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que estamos construindo. Quer testar? Chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels com imagens reais em tom escuro e quente e texto branco. Mãos anotam numa consulta enquanto frases da paciente aparecem: o leite me faz mal, não tomo café da manhã, treino à noite, durmo mal. A consulta acaba e as frases somem. À noite, a nutricionista escreve sozinha. A tela se divide em três: caderno, WhatsApp e memória. Num fundo escuro, a frase o leite me faz mal e duas respostas que piscam: era intolerância ou só não gostava. As frases da paciente voltam com letras faltando. Fecho: você também tem esse problema? A gente quer resolver isso. Doze círculos, três escolhidos, e a mensagem Quero testar enviada.",
+  "primeiro_comentario": "Na hora de prescrever, onde está o que a paciente te contou?"
+ }
+}
