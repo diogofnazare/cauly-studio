@@ -1,54 +1,54 @@
 {
- "voz": "Kokoro pf_dora (provisória)",
+ "voz": "ElevenLabs · Fernanda (eleven_v4)",
  "vo": [
   {
    "at": 0.12,
-   "end": 2.554,
+   "end": 2.53,
    "text": "A consulta da Marina acabou faz tempo."
   },
   {
-   "at": 2.754,
-   "end": 4.063,
+   "at": 2.73,
+   "end": 4.17,
    "text": "O plano dela, não."
   },
   {
-   "at": 4.363,
-   "end": 6.701,
+   "at": 4.47,
+   "end": 6.63,
    "text": "Você abre o modelo de outra paciente,"
   },
   {
-   "at": 6.821,
-   "end": 10.495,
+   "at": 6.75,
+   "end": 11.04,
    "text": "troca o café da manhã, refaz as quantidades, confere na tabela,"
   },
   {
-   "at": 10.645,
-   "end": 13.871,
+   "at": 11.19,
+   "end": 14.8,
    "text": "e quando parece que fechou, lembra que ela não come de manhã."
   },
   {
-   "at": 14.071,
-   "end": 15.72,
+   "at": 15.0,
+   "end": 16.67,
    "text": "Aí refaz o dia inteiro."
   },
   {
-   "at": 16.32,
-   "end": 20.114,
+   "at": 17.27,
+   "end": 21.77,
    "text": "E isso foi um plano só. Os outros da semana continuam esperando."
   },
   {
-   "at": 20.714,
-   "end": 24.297,
+   "at": 22.37,
+   "end": 25.94,
    "text": "Você também tem esse problema? A gente quer resolver isso."
   },
   {
-   "at": 24.647,
-   "end": 29.116,
+   "at": 26.29,
+   "end": 30.3,
    "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
   },
   {
-   "at": 29.366,
-   "end": 31.51,
+   "at": 30.55,
+   "end": 32.83,
    "text": "Quer testar? Chama a gente no direct."
   }
  ]

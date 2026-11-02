@@ -1,49 +1,49 @@
 {
- "voz": "Kokoro pf_dora (provisória)",
+ "voz": "ElevenLabs · Fernanda (eleven_v4)",
  "vo": [
   {
    "at": 0.12,
-   "end": 2.409,
+   "end": 2.54,
    "text": "A paciente te contou tudo na consulta."
   },
   {
-   "at": 2.659,
-   "end": 4.913,
+   "at": 2.79,
+   "end": 4.8,
    "text": "Só que você não prescreve na consulta."
   },
   {
-   "at": 5.213,
-   "end": 7.331,
+   "at": 5.1,
+   "end": 7.29,
    "text": "Prescreve depois, com o plano aberto,"
   },
   {
-   "at": 7.481,
-   "end": 11.615,
+   "at": 7.44,
+   "end": 12.33,
    "text": "e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória."
   },
   {
-   "at": 11.915,
-   "end": 16.588,
+   "at": 12.63,
+   "end": 18.06,
    "text": "Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava?"
   },
   {
-   "at": 17.188,
-   "end": 19.868,
+   "at": 18.66,
+   "end": 21.27,
    "text": "No fim, você prescreve com o que deu pra lembrar."
   },
   {
-   "at": 20.468,
-   "end": 24.051,
+   "at": 21.87,
+   "end": 25.36,
    "text": "Você também tem esse problema? A gente quer resolver isso."
   },
   {
-   "at": 24.401,
-   "end": 28.87,
+   "at": 25.71,
+   "end": 29.86,
    "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
   },
   {
-   "at": 29.12,
-   "end": 31.263,
+   "at": 30.11,
+   "end": 32.32,
    "text": "Quer testar? Chama a gente no direct."
   }
  ]

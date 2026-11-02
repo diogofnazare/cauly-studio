@@ -103,7 +103,7 @@ segs = [
 B[r] = dict(segs=segs, dur=dur,
  nota="Reels d1 (02/11/2026), dor A do escopo (docs/escopo-dores.md): a paciente conta tudo na consulta, mas a prescrição acontece depois, "
       "com o que ela contou espalhado entre caderno, WhatsApp e memória; fica a dúvida (leite: intolerância ou não gostava?) e a nutri prescreve "
-      "com o que deu pra lembrar. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz provisória (Kokoro).",
+      "com o que deu pra lembrar. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
  legenda=leg("A paciente te contou tudo na consulta. Só que você não prescreve na consulta.\n\nPrescreve depois, com o plano aberto, e o que ela "
              "contou ficou espalhado: no caderno, no WhatsApp, na sua memória. Aí bate a dúvida: o problema com o leite era intolerância, ou ela "
              "só não gostava? No fim, você prescreve com o que deu pra lembrar.\n\n" + CONVITE,
@@ -150,7 +150,7 @@ segs = [
 B[r] = dict(segs=segs, dur=dur,
  nota="Reels d2 (02/11/2026), dor B do escopo (docs/escopo-dores.md): a consulta acabou e o plano não; modelo de outra paciente, troca, refaz "
       "quantidade, confere, e quando fecha lembra que ela não come de manhã e refaz o dia; um plano só, e a fila da semana esperando. Fecho: "
-      "pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz provisória (Kokoro).",
+      "pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
  legenda=leg("A consulta da Marina acabou faz tempo. O plano dela, não.\n\nVocê abre o modelo de outra paciente, troca o café da manhã, refaz "
              "as quantidades, confere na tabela, e quando parece que fechou, lembra que ela não come de manhã. Aí refaz o dia inteiro. E isso "
              "foi um plano só. Os outros da semana continuam esperando.\n\n" + CONVITE,
