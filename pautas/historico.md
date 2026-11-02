@@ -7,6 +7,9 @@ Preencher com o que o Diego contar (publicado, envios, comentários, salvamentos
 |---|---|---|---|---|---|
 | 26/10 a 1/11/2026 | [2026-10-26](2026-10-26.md) | O retorno de janeiro se marca em novembro (dor 5) | a confirmar | a confirmar | a confirmar |
 | 2 a 8/11/2026 | [2026-10-31](2026-10-31.md) | A consulta é a parte que todo mundo vê (dores 8 e 6) | a confirmar | a confirmar | a confirmar |
+| 2 a 8/11/2026 (reforço) | [2026-11-02](2026-11-02.md) | Escopo novo: só dores A (sem contexto clínico na prescrição) e B (prescrição demora) | a confirmar | a confirmar | a confirmar |
+
+> A partir de 02/11/2026 vale `docs/escopo-dores.md`: toda pauta nasce nas dores A e B, com fecho de convite para o direct.
 
 ## Temas já usados (não repetir com as mesmas fotos)
 - Domingo às 21h, prontuário fora de hora (dor 1): carrossel modelo 1, 25/10/2026.
