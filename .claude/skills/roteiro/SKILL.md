@@ -5,6 +5,11 @@ description: Escreve gancho e roteiro de Reels e carrosséis da Cauly na voz do 
 
 # Roteiro (papel do roteirista)
 
+> **Escopo em vigor desde 02/11/2026: `docs/escopo-dores.md`.** Todo conteúdo trata só de duas dores (sem o contexto
+> clínico da paciente na hora de prescrever; a prescrição demora demais). Nada de tela da plataforma, exames ou outros temas.
+> Fecho padrão: "Você também tem esse problema? A gente quer resolver isso." + convite para testar no direct.
+> Onde este arquivo disser outra coisa, vale o escopo.
+
 Leia antes, nesta ordem: **`docs/guia-de-copy.md`** (persona, mensagens, voz, fórmulas por formato, modelo 2),
 `docs/ganchos.md` (banco de ganchos, aprovados e reprovados), `docs/estudo-dor-e-mercado.md` (o que dói por baixo
 de cada tarefa), `brand/brand.md` (voz), `brand/DORES.md` (cenas), `docs/reels-modelos.md` (R1–R5),
@@ -16,8 +21,8 @@ Desde 31/10: Reels de 20 a 40 s (~75 palavras), gancho que já dói e já se mex
 imagem a cada 2 ou 3 s, e para cada batida a imagem certa: ChatGPT para objeto específico da história (skill `imagem-ia`),
 Pexels para pessoa e ambiente. Ver `docs/reels-modelos.md` (Ritmo dinâmico).
 Desde 31/10 (noite): **motion em código vem primeiro** (cenas "Motion 2" em `docs/motion-cenas.md`); imagem pronta só
-quando nenhuma cena conta a batida. Cada Reels liga uma dor da nutri a um recurso real da Cauly (dor → virada → tela
-da plataforma). Todo texto na tela cabe na área segura (`docs/area-segura.md`).
+quando nenhuma cena conta a batida. (Até 01/11 cada Reels ligava a dor a uma tela da Cauly; desde 02/11 isso acabou: só dor, pergunta e convite
+para testar no direct, ver `docs/escopo-dores.md`.) Todo texto na tela cabe na área segura (`docs/area-segura.md`).
 
 ## Passo obrigatório: fluidez antes da tabela (Diego, 29/10)
 O roteiro nasce como **um texto corrido**, falado de ponta a ponta, e só depois é cortado em batidas. Frases soltas

@@ -4,7 +4,7 @@
    e docs/motion-cenas.md (seção "Motion 2").
    Tudo é função pura de t. Cada cena recebe (s, e) e devolve update(t). */
 window.CENAS_MOTION = (H) => {
-  const { el, set, prog, ease, lerp, clamp, spring, $, $$ } = H;
+  const { el, set, prog, ease, lerp, clamp, spring, $, $$ } = H, base = H.base || "../../";
   const NS = "http://www.w3.org/2000/svg";
   const sv = (tag, a = {}) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); return n; };
   const pop = (n, t, a, extra = "", from = .6) => { const p = spring(t, a, "pop"); set(n, { opacity: clamp(p * 2), transform: `${extra} scale(${lerp(from, 1, p)})` }); return p; };
@@ -38,6 +38,61 @@ window.CENAS_MOTION = (H) => {
       };
     },
 
+    // ===== escopo das duas dores (02/11/2026, docs/escopo-dores.md) =====
+    // fala: a paciente conta a rotina na consulta. Avatar com a inicial (sem foto), anéis e onda de voz; o que ela diz
+    // sai dela em balões, um por linha, alternando esquerda e direita (tudo entre y 240 e 1400, fora da coluna de botões).
+    // s.nome, s.sub, s.ini, s.y (topo do avatar), s.falas [{t, at}], s.tcala (a onda baixa), s.marca {i, at} (grifa um balão)
+    fala(s, e) {
+      const y0 = s.y ?? 400, F = s.falas || [];
+      const W = el("div", "fala", `<div class="rg"></div><div class="rg"></div><div class="av">${s.ini || (s.nome || "P")[0]}</div><div class="nm">${s.nome || "Paciente"}${s.sub ? `<small>${s.sub}</small>` : ""}</div><div class="wv">${"<i></i>".repeat(30)}</div>`); e.appendChild(W);
+      const av = $(".av", W), nm = $(".nm", W), RG = $$(".rg", W), BR = $$(".wv i", W), wv = $(".wv", W);
+      set(av, { top: y0 + "px" }); RG.forEach((r) => set(r, { top: y0 + "px" })); set(nm, { top: (y0 + 240) + "px" }); set(wv, { top: (y0 + 335) + "px" });
+      const yc = y0 + 490, gap = Math.min(104, (1316 - yc) / Math.max(1, F.length - 1)); // balão tem ~84 px de altura
+      const C = F.map((f, k) => { const d = el("div", "ch", f.t); W.appendChild(d); set(d, k % 2 ? { right: "150px", top: (yc + k * gap) + "px" } : { left: "90px", top: (yc + k * gap) + "px" }); return { ...f, el: d }; });
+      let O = null; const tc = s.tcala ?? 1e9, mk = s.marca;
+      return (t) => {
+        if (!O) O = C.map((c) => [540 - (c.el.offsetLeft + c.el.offsetWidth / 2), y0 + 110 - (c.el.offsetTop + c.el.offsetHeight / 2)]);
+        const pa = spring(t, s.at - .2, "pop");
+        set(av, { opacity: clamp(pa * 2), transform: `scale(${lerp(.5, 1, clamp(pa, 0, 1.1))})` });
+        set(nm, { opacity: prog(t, s.at, s.at + .3) });
+        RG.forEach((r, k) => { const a = t - s.at - k * .45, q = a > 0 ? (a % .9) / .9 : 0; set(r, { opacity: a > 0 && t < tc ? (1 - q) * .7 : 0, transform: `scale(${1 + q * .55})` }); });
+        const amp = clamp((t - s.at + .1) * 4) * lerp(1, .12, prog(t, tc - .1, tc + .3, ease.inOut));
+        BR.forEach((b, j) => set(b, { height: (12 + 120 * amp * (.3 + .7 * Math.abs(Math.sin(t * 9.1 + j * 1.27) * Math.sin(t * 3.9 + j * .71)))) + "px" }));
+        C.forEach((c, k) => { const p = spring(t, c.at, "pop"), f = prog(t, c.at, c.at + .35, ease.out), [dx, dy] = O[k];
+          set(c.el, { opacity: clamp(p * 2), transform: `translate(${dx * (1 - f)}px, ${dy * (1 - f)}px) scale(${lerp(.25, 1, clamp(p, 0, 1.1))})` }); });
+        if (mk) { const m = $(".mark", C[mk.i].el); if (m) set(m, { backgroundSize: `${prog(t, mk.at, mk.at + .4, ease.out) * 100}% 100%` }); }
+      };
+    },
+    // direct: fecho do escopo de 02/11. Conversa de direct genérica (sem logo de app de terceiros) com o perfil da Cauly;
+    // o dedo toca o campo, a mensagem é digitada e enviada. s.titulo, s.t2 + s.at2 (troca do título), s.perfil, s.sub,
+    // s.msg, s.ttoque, s.tdig [início, fim], s.tenvia
+    direct(s, e) {
+      const msg = s.msg || "Quero testar";
+      const D = el("div", "direct", `<div class="tt t1">${s.titulo || ""}</div><div class="tt t2">${s.t2 || ""}</div><div class="sh"><div class="hd"><div class="av"><img src="${base}brand/logo/cauly-logo-mark-light.png"></div><div><b>${s.perfil || "caulyapp"}</b><small>${s.sub || "Cauly"}</small></div></div><div class="bd"><div class="bl">${msg}</div><div class="st">Enviada</div></div><div class="in"><div class="fd"><span class="ph">Mensagem...</span><span class="tx"></span><i class="cur"></i></div><div class="sd">Enviar</div></div></div><div class="nts">${(s.nutris || []).map((n) => `<div class="nt"><i>${n}</i><b>✓</b></div>`).join("")}</div><div class="dedo"></div>`); e.appendChild(D);
+      const NT = $$(".nt", D), sel = s.sel || [], tsel = s.tsel ?? s.at + 1.6;
+      const sh = $(".sh", D), t1 = $(".t1", D), t2 = $(".t2", D), fd = $(".fd", D), ph = $(".ph", D), tx = $(".tx", D), cur = $(".cur", D), sd = $(".sd", D), bl = $(".bl", D), st = $(".st", D), dd = $(".dedo", D);
+      const ta = s.ttoque ?? s.at + 1, d0 = s.tdig ? s.tdig[0] : ta + .4, d1 = s.tdig ? s.tdig[1] : d0 + .7, te = s.tenvia ?? d1 + .4, a2 = s.at2 ?? 1e9;
+      let P = null;
+      return (t) => {
+        if (!P) { const o = (n) => { let x = 0, y = 0; for (let k = n; k && k !== D; k = k.offsetParent) { x += k.offsetLeft; y += k.offsetTop; } return [x + n.offsetWidth / 2 - 45, y + n.offsetHeight / 2 - 45]; }; P = { f: o(fd), b: o(sd) }; }
+        const tsh = NT.length ? a2 - .15 : s.at + .1, ps = spring(t, tsh, "settle"); set(sh, { opacity: t >= tsh - .02 ? 1 : 0, transform: `translateY(${(1 - ps) * 1000}px)` });
+        const fo = prog(t, a2 - .3, a2 + .1);
+        NT.forEach((n, k) => { const p = spring(t, s.at + .35 + k * .18, "pop"), on = sel.includes(k), c = spring(t, tsel + sel.indexOf(k) * .25, "pop");
+          set(n, { opacity: clamp(p * 2) * (1 - fo) * (t >= tsel && !on ? .3 : 1), transform: `scale(${lerp(.4, 1, clamp(p, 0, 1.1)) * (on ? 1 + .08 * clamp(c) : 1)})` });
+          set($("b", n), { opacity: on && t >= tsel + sel.indexOf(k) * .25 ? clamp(c * 2) : 0, transform: `scale(${lerp(.3, 1, clamp(c, 0, 1.1))})` }); });
+        const p1 = spring(t, s.at + .15, "settle"), sw = prog(t, a2 - .15, a2 + .15), p2 = spring(t, a2, "settle");
+        set(t1, { opacity: clamp(p1 * 2) * (1 - sw), transform: `translateY(${(1 - clamp(p1)) * 40 - sw * 30}px)` });
+        set(t2, { opacity: t >= a2 ? clamp(p2 * 2) : 0, transform: `translateY(${(1 - clamp(p2)) * 40}px)` });
+        const n = t >= te ? 0 : Math.round(prog(t, d0, d1) * msg.length), tv = msg.slice(0, n); if (tx.textContent !== tv) tx.textContent = tv;
+        set(ph, { display: t >= ta && t < te || n ? "none" : "inline" }); set(cur, { opacity: t >= ta && t < te && Math.floor(t * 3) % 2 === 0 ? 1 : 0 });
+        const press = (a) => prog(t, a, a + .08) * (1 - prog(t, a + .12, a + .3));
+        set(sd, { opacity: n === msg.length || t >= te ? 1 : .35, transform: `scale(${1 - .1 * press(te)})` });
+        const pb = spring(t, te + .05, "pop"); set(bl, { opacity: t >= te ? clamp(pb * 2) : 0, transform: `translateY(${(1 - clamp(pb)) * 40}px) scale(${lerp(.7, 1, clamp(pb, 0, 1.1))})`, transformOrigin: "100% 100%" });
+        set(st, { opacity: prog(t, te + .5, te + .8) });
+        const m1 = prog(t, ta - .6, ta - .05, ease.inOut), m2 = prog(t, te - .5, te - .05, ease.inOut);
+        set(dd, { left: lerp(lerp(880, P.f[0], m1), P.b[0], m2) + "px", top: lerp(lerp(1800, P.f[1], m1), P.b[1], m2) + "px", opacity: prog(t, ta - .7, ta - .5) * (1 - prog(t, te + .4, te + .7)), transform: `scale(${1 - .2 * (press(ta) + press(te))})` });
+      };
+    },
     // ===== teclas: combinação de teclas gigante repetida (Ctrl+C, Ctrl+V...) com contador de vezes
     // s.seq [{at, k: ["Ctrl","C"]}], s.y, s.vezes {at0, t: "x14"}
     teclas(s, e) {
@@ -120,7 +175,7 @@ window.CENAS_MOTION = (H) => {
     // s.cards [{tipo, rotulo, at}], s.leque (t em que se abrem lado a lado), s.aviso {at, t}
     apps(s, e) {
       const W = s.w ?? 560, Hh = Math.round(W * 1.5), y0 = s.y ?? 360;
-      const D = (s.cards || []).map((c, i) => { const d = card(e, "app " + c.tipo, `<div class="ah">${c.rotulo}</div><div class="ab">${APP[c.tipo] ? APP[c.tipo]() : ""}</div>`, (1080 - W) / 2, y0, W); set(d, { height: Hh + "px" }); return { ...c, el: d, i }; });
+      const D = (s.cards || []).map((c, i) => { const d = card(e, "app " + c.tipo, `<div class="ah">${c.rotulo}</div><div class="ab">${APP[c.tipo] ? APP[c.tipo](c.linhas) : ""}</div>`, (1080 - W) / 2, y0, W); set(d, { height: Hh + "px" }); return { ...c, el: d, i }; });
       const av = s.aviso ? el("div", "maviso", `<i></i><div><small>Recepção</small><b>${s.aviso.t}</b></div>`) : null; if (av) e.appendChild(av);
       return (t) => {
         const n = D.length, lq = s.leque != null ? prog(t, s.leque, s.leque + .6, ease.inOut) : 0;
@@ -206,8 +261,11 @@ const TK = '<svg viewBox="0 0 18 12" width="30" height="20"><path d="M1 6.5l3.2 
 /* miniaturas de app desenhadas (sem marca de terceiros além do verde do WhatsApp, que é réplica) */
 const APP = {
   agenda: () => `<div class="ag">${["Seg", "Ter", "Qua", "Qui", "Sex"].map((d, i) => `<div><small>${d}</small>${[0, 1, 2, 3].map((k) => `<i class="${(i + k) % 3 ? "on" : ""}"></i>`).join("")}</div>`).join("")}</div>`,
-  whatsapp: () => `<div class="wz">${["Nutri, posso trocar?", "Te mandei os exames", "Confirma amanhã?", "Me manda o plano?", "Oi, nutri"].map((m, i) => `<p class="${i % 2 ? "me" : ""}">${m}</p>`).join("")}</div>`,
-  caderno: () => `<div class="cd">${["Mariana · retorno", "ajustar lanche", "pedir vit. D", "não gosta de peixe", "treina de manhã"].map((m) => `<p>${m}</p>`).join("")}</div>`,
+  // linhas opcionais: whatsapp [[texto, eu?], ...]; caderno, memoria e plano [texto, ...]
+  whatsapp: (L) => `<div class="wz">${(L || [["Nutri, posso trocar?"], ["Te mandei os exames", 1], ["Confirma amanhã?"], ["Me manda o plano?", 1], ["Oi, nutri"]]).map(([m, me]) => `<p class="${me ? "me" : ""}">${m}</p>`).join("")}</div>`,
+  caderno: (L) => `<div class="cd">${(L || ["Mariana · retorno", "ajustar lanche", "pedir vit. D", "não gosta de peixe", "treina de manhã"]).map((m) => `<p>${m}</p>`).join("")}</div>`,
+  memoria: (L) => `<div class="mm">${(L || ["era leite ou queijo?", "almoço correndo", "intestino..."]).map((m, i) => `<p style="filter:blur(${[0, 2, 3.5, 1.5][i % 4]}px);opacity:${[.9, .6, .4, .7][i % 4]}">${m}</p>`).join("")}</div>`,
+  plano: (L) => `<div class="pn">${(L || ["Café da manhã", "Lanche", "Almoço", "Lanche da tarde", "Jantar"]).map((m, i) => `<h6>${m}</h6><p class="${i % 2 ? "vz" : ""}" style="width:${[72, 46, 88, 54, 64][i % 5]}%"></p>`).join("")}</div>`,
   planilha: () => `<div class="pl">${Array.from({ length: 24 }, (_, i) => `<i>${i % 4 === 0 ? ["Peso", "Altura", "Cintura", "Gordura", "Data", "Meta"][i / 4] : i % 4 === 1 ? ["72", "1,65", "84", "31%", "set", "68"][(i - 1) / 4] : ""}</i>`).join("")}</div>`,
   pdf: () => `<div class="pf"><b>PDF</b><p></p><p></p><p style="width:60%"></p><p></p><p style="width:40%"></p></div>`,
   email: () => `<div class="em">${["Exames · laboratório", "Retorno da Bia", "Nota fiscal", "Agenda da semana"].map((m) => `<p><b></b>${m}</p>`).join("")}</div>`,

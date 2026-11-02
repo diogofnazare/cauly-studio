@@ -1,5 +1,10 @@
 # Banco de dores da nutricionista
 
+> **Escopo em vigor desde 02/11/2026: `docs/escopo-dores.md`.** Todo conteúdo trata só de duas dores (sem o contexto
+> clínico da paciente na hora de prescrever; a prescrição demora demais). Nada de tela da plataforma, exames ou outros temas.
+> Fecho padrão: "Você também tem esse problema? A gente quer resolver isso." + convite para testar no direct.
+> Onde este arquivo disser outra coisa, vale o escopo.
+
 > Fonte de toda pauta, gancho e roteiro. Cada dor é uma **cena**: lugar, objeto, fala (sem horário: nada de relógio).
 > Mapa completo, com o que dói por baixo de cada tarefa e o que a Cauly faz hoje: `docs/estudo-dor-e-mercado.md`.
 > Como transformar em gancho e copy: `docs/guia-de-copy.md`.

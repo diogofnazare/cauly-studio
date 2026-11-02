@@ -5,6 +5,8 @@ plataforma e vídeos narrados) **em código**, com uma única identidade. Funcio
 qualquer agente que leia este arquivo / `AGENTS.md`.
 
 ## Antes de qualquer peça (obrigatório)
+0. Leia `docs/escopo-dores.md`: desde 02/11/2026 todo conteúdo trata só de duas dores (contexto clínico na hora de
+   prescrever; prescrição que demora). Nada de plataforma, exames ou outros temas. Ele vence qualquer guia antigo.
 1. Leia `brand/brand.md` e `brand/MOTION.md`. Valores em `brand/tokens.css`.
 2. Identifique a família com a skill `pauta-para-brief` (se o usuário não disse).
 3. Use a skill da família em `.claude/skills/`.

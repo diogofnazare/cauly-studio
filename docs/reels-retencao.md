@@ -1,5 +1,10 @@
 # Reels que prendem: estrutura de cinco tempos e os quatro objetivos
 
+> **Escopo em vigor desde 02/11/2026: `docs/escopo-dores.md`.** Todo conteúdo trata só de duas dores (sem o contexto
+> clínico da paciente na hora de prescrever; a prescrição demora demais). Nada de tela da plataforma, exames ou outros temas.
+> Fecho padrão: "Você também tem esse problema? A gente quer resolver isso." + convite para testar no direct.
+> Onde este arquivo disser outra coisa, vale o escopo.
+
 Estudo de 30/10/2026 (doc "Reels que prendem": https://claude.ai/artifact/9FpUcijHk5GKD5apTVevAb). Vale para todo Reels
 narrado da Cauly, junto com `docs/guia-de-copy.md` (fluidez, 4b) e a skill `roteiro`.
 

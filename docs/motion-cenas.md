@@ -1,5 +1,10 @@
 # Cenas de motion (templates/reels-dinamico)
 
+> **Escopo em vigor desde 02/11/2026: `docs/escopo-dores.md`.** Todo conteúdo trata só de duas dores (sem o contexto
+> clínico da paciente na hora de prescrever; a prescrição demora demais). Nada de tela da plataforma, exames ou outros temas.
+> Fecho padrão: "Você também tem esse problema? A gente quer resolver isso." + convite para testar no direct.
+> Onde este arquivo disser outra coisa, vale o escopo.
+
 Regra de uso: **vídeo do Pexels para clima, motion desenhado em código para contar a história.** Motion próprio é
 pilar do estilo (decisão de 25/10/2026, detalhes em `docs/reels-modelos.md`): b-roll em no máximo um terço das batidas,
 e quando nenhuma cena abaixo serve, cria-se um `kind` novo em vez de cair no b-roll genérico.
@@ -83,3 +88,11 @@ cores em `brand/tokens.css` (`--obj-*`):
 
 Estrutura dos Reels "dor + plataforma": dor em 2–3 cenas de motion → virada em tipografia → recurso real da
 Cauly na `tela` (demo) → `comenta` → fecho. Cards com formulário ficam em y ≥ 420 para o texto não encostar.
+
+## Escopo das duas dores (02/11/2026, `docs/escopo-dores.md`)
+| Cena | Conta | Opções principais |
+|---|---|---|
+| `fala` | a paciente conta a rotina na consulta: avatar com a inicial (sem foto), anéis, onda de voz e balões com o que ela disse | `nome`, `sub`, `ini`, `y`, `falas[{t,at}]`, `tcala`, `marca{i,at}` |
+| `direct` | fecho padrão do escopo: fileira de iniciais (algumas selecionadas) e conversa de direct com o perfil da Cauly, "Quero testar" digitado e enviado | `titulo`, `t2`/`at2`, `nutris`, `sel`, `tsel`, `msg`, `ttoque`, `tdig`, `tenvia` |
+| `apps` com `linhas` | cards com conteúdo próprio; tipos novos `memoria` (nuvem borrada, escura) e `plano` (refeições) | `cards[{tipo, rotulo, at, linhas}]` |
+Exemplos: `briefs/2026-11-02-d1-o-que-ela-contou-reels.json` e `briefs/2026-11-02-d2-um-plano-so-reels.json`.

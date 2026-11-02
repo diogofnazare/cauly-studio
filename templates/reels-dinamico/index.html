@@ -528,6 +528,41 @@
 #guia { position: absolute; inset: 0; pointer-events: none; z-index: 99; display: none; }
 #guia i { position: absolute; background: rgba(220,40,40,.28); outline: 2px dashed rgba(255,80,80,.9); }
 
+/* ===== escopo das duas dores (02/11/2026, docs/escopo-dores.md): fala da paciente, memória, fila de planos e fecho no direct ===== */
+.fala { position: absolute; inset: 0; }
+.fala .av { position: absolute; left: 430px; width: 220px; height: 220px; border-radius: 50%; background: var(--green-soft); display: grid; place-items: center; font: 700 96px var(--sans); color: var(--ink); border: 6px solid var(--paper); box-shadow: 0 30px 80px rgba(0,0,0,.5); will-change: transform, opacity; }
+.fala .rg { position: absolute; left: 540px; width: 220px; height: 220px; margin-left: -110px; border-radius: 50%; border: 4px solid var(--green-soft); will-change: transform, opacity; }
+.fala .nm { position: absolute; left: 0; right: 0; text-align: center; font: 700 42px var(--sans); color: var(--paper); will-change: opacity; }
+.fala .nm small { display: block; margin-top: 6px; font: 600 24px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.fala .wv { position: absolute; left: 160px; width: 760px; height: 130px; display: flex; align-items: center; justify-content: space-between; }
+.fala .wv i { width: 12px; border-radius: 6px; background: var(--green-soft); }
+.fala .ch { position: absolute; padding: 16px 30px; border-radius: 40px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.24); font: 700 38px var(--sans); color: var(--paper); white-space: nowrap; will-change: transform, opacity; }
+.fala .ch .mark { background-size: 0% 100%; }
+.mc.app.memoria { background: var(--night); border: 4px dashed rgba(255,255,255,.4); box-shadow: none; }
+.app.memoria .ah { background: transparent; color: var(--paper); border-bottom: 2px dashed rgba(255,255,255,.25); }
+.app .mm p { margin: 0 0 46px; font: 400 58px/1.1 var(--hand); color: var(--paper); }
+.app .pn h6 { margin: 0 0 12px; font: 700 24px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.app .pn p { height: 20px; border-radius: 10px; background: var(--border); margin: 0 0 34px; }
+.app .pn p.vz { background: none; border: 2px dashed var(--border); height: 20px; }
+.direct { position: absolute; inset: 0; }
+.direct .tt { position: absolute; left: 80px; right: 80px; top: 250px; text-align: center; font: 400 76px/1.12 var(--serif); color: var(--paper); will-change: opacity, transform; }
+.direct .sh { position: absolute; left: 60px; right: 150px; top: 720px; height: 520px; border-radius: 44px; background: var(--paper); box-shadow: 0 -20px 80px rgba(0,0,0,.5); overflow: hidden; will-change: transform; }
+.direct .hd { display: flex; align-items: center; gap: 22px; padding: 30px 36px; border-bottom: 2px solid var(--border); }
+.direct .hd .av { width: 92px; height: 92px; border-radius: 50%; background: var(--moss); display: grid; place-items: center; flex: none; }
+.direct .hd .av img { width: 58%; height: 58%; object-fit: contain; }
+.direct .hd b { display: block; font: 800 36px var(--sans); color: var(--ink); } .direct .hd small { font: 500 26px var(--sans); color: var(--muted); }
+.direct .bd { position: absolute; left: 36px; right: 36px; top: 190px; bottom: 140px; }
+.direct .bl { position: absolute; right: 0; bottom: 50px; max-width: 80%; padding: 22px 32px; border-radius: 36px 36px 10px 36px; background: var(--moss); color: var(--paper); font: 600 38px var(--sans); will-change: transform, opacity; }
+.direct .st { position: absolute; right: 8px; bottom: 0; font: 500 24px var(--sans); color: var(--muted); will-change: opacity; }
+.direct .in { position: absolute; left: 30px; right: 30px; bottom: 30px; display: flex; align-items: center; gap: 18px; }
+.direct .fd { flex: 1; height: 88px; border-radius: 44px; border: 2px solid var(--border); padding: 0 30px; display: flex; align-items: center; font: 500 34px var(--sans); color: var(--ink); background: var(--surface); }
+.direct .ph { color: var(--muted); } .direct .cur { display: inline-block; width: 3px; height: 40px; background: var(--moss); margin-left: 3px; }
+.direct .sd { font: 800 32px var(--sans); color: var(--moss); will-change: opacity, transform; }
+.direct .nts { position: absolute; left: 90px; right: 90px; top: 760px; display: flex; justify-content: space-between; }
+.direct .nt { position: relative; width: 150px; height: 150px; will-change: transform, opacity; }
+.direct .nt i { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: rgba(255,255,255,.1); border: 3px solid rgba(255,255,255,.3); font: 700 58px var(--sans); font-style: normal; color: var(--paper); }
+.direct .nt b { position: absolute; right: -4px; bottom: -4px; width: 56px; height: 56px; border-radius: 50%; background: var(--moss); border: 4px solid var(--paper); display: grid; place-items: center; font: 800 28px var(--sans); color: var(--paper); }
+.direct .dedo { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); will-change: transform, opacity, left, top; }
 /* ===== Motion 2 (cenas-motion.js, 31/10/2026): objetos desenhados em código, dentro da área segura ===== */
 :root { --kcap-edge: var(--obj-tecla-sombra); }
 .mc { position: absolute; border-radius: 30px; background: var(--paper); color: var(--ink); box-shadow: 0 40px 100px rgba(0,0,0,.55); will-change: transform, opacity; font-family: var(--sans); }
@@ -1559,7 +1594,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 10, vo: [], keywords: 
       };
     },
   };
-  if (window.CENAS_MOTION) Object.assign(CENAS, window.CENAS_MOTION({ el, set, prog, ease, lerp, clamp, spring, $, $$ }));
+  if (window.CENAS_MOTION) Object.assign(CENAS, window.CENAS_MOTION({ el, set, prog, ease, lerp, clamp, spring, $, $$, base }));
 
   const S = [];
   for (let i = 0; i < D.segments.length; i++) {
