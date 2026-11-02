@@ -16,6 +16,9 @@ gerada pelo Chrome do Diego, ou a voz dele. Regras, pauta e exemplos: `docs/esco
 ## Antes de qualquer peça (obrigatório)
 0. Leia `docs/escopo-dores.md`: desde 02/11/2026 todo conteúdo trata só de duas dores (contexto clínico na hora de
    prescrever; prescrição que demora). Nada de plataforma, exames ou outros temas. Ele vence qualquer guia antigo.
+0b. Copy falada e texto na tela seguem `docs/copy-padrao.md` (bloco padrão, um marca-texto, recuo único); confira com
+   `python engine/tools/copy_lint.py briefs/X.json`. Reels das dores: variação clean em `templates/reels-quadro`
+   (folha quadriculada, só papel e caneta, nada que lembre tela de sistema).
 1. Leia `brand/brand.md` e `brand/MOTION.md`. Valores em `brand/tokens.css`.
 2. Identifique a família com a skill `pauta-para-brief` (se o usuário não disse).
 3. Use a skill da família em `.claude/skills/`.

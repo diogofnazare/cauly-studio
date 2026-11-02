@@ -1,0 +1,683 @@
+{
+ "_nota": "Variação quadro (02/11/2026) de Reels d2 (02/11/2026), dor B do escopo (docs/escopo-dores.md): a consulta acabou e o plano não; modelo de outra paciente, troca, refaz quantidade, confere, e quando fecha lembra que ela não come de manhã e refaz o dia; um plano só, e a fila da semana esperando. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
+ "estilo": "quadro",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 35.65,
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 2.53,
+   "text": "A consulta da Marina acabou faz tempo."
+  },
+  {
+   "at": 2.73,
+   "end": 4.17,
+   "text": "O plano dela, não."
+  },
+  {
+   "at": 4.47,
+   "end": 6.63,
+   "text": "Você abre o modelo de outra paciente,"
+  },
+  {
+   "at": 6.75,
+   "end": 11.04,
+   "text": "troca o café da manhã, refaz as quantidades, confere na tabela,"
+  },
+  {
+   "at": 11.19,
+   "end": 14.8,
+   "text": "e quando parece que fechou, lembra que ela não come de manhã."
+  },
+  {
+   "at": 15.0,
+   "end": 16.67,
+   "text": "Aí refaz o dia inteiro."
+  },
+  {
+   "at": 17.27,
+   "end": 21.77,
+   "text": "E isso foi um plano só. Os outros da semana continuam esperando."
+  },
+  {
+   "at": 22.37,
+   "end": 25.94,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 26.29,
+   "end": 30.3,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
+  },
+  {
+   "at": 30.55,
+   "end": 32.83,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 3.89,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 6.17,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 6.2,
+   "type": "whoosh",
+   "g": 0.25,
+   "d": 0.18
+  },
+  {
+   "at": 6.95,
+   "type": "whoosh",
+   "g": 0.25,
+   "d": 0.18
+  },
+  {
+   "at": 7.2,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 8.52,
+   "type": "whoosh",
+   "g": 0.25,
+   "d": 0.18
+  },
+  {
+   "at": 8.77,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 10.31,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 10.61,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 12.22,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 13.73,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 13.73,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.3
+  },
+  {
+   "at": 14.42,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 15.1,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.45
+  },
+  {
+   "at": 15.65,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 16.69,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 17.34,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 19.08,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 19.4,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 19.72,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 20.04,
+   "type": "thump",
+   "g": 0.35
+  },
+  {
+   "at": 21.79,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 25.71,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 28.64,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 28.89,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 30.7,
+   "type": "whoosh",
+   "g": 0.3
+  },
+  {
+   "at": 32.25,
+   "type": "whoosh",
+   "g": 0.55,
+   "d": 0.8
+  },
+  {
+   "at": 33.27,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 33.85,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [],
+ "beats": [
+  {
+   "at": 0,
+   "blocos": [
+    {
+     "at": -0.6,
+     "linhas": [
+      {
+       "t": "A consulta",
+       "at": -0.6,
+       "s": "big"
+      },
+      {
+       "t": "==acabou.==",
+       "at": 1.45,
+       "s": "big"
+      }
+     ],
+     "out": 2.61
+    },
+    {
+     "at": 2.73,
+     "linhas": [
+      {
+       "t": "O plano dela,",
+       "at": 2.73,
+       "s": "med"
+      },
+      {
+       "t": "==não.==",
+       "at": 3.85,
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "obj": {
+    "tipo": "folha",
+    "at": 0.1,
+    "titulo": "Plano da Marina",
+    "linhas": [
+     {},
+     {},
+     {},
+     {}
+    ]
+   },
+   "rotulo": "Depois da consulta",
+   "end": 4.37
+  },
+  {
+   "at": 4.37,
+   "blocos": [
+    {
+     "at": 4.47,
+     "linhas": [
+      {
+       "t": "Você abre o modelo de",
+       "at": 4.47,
+       "s": "med"
+      },
+      {
+       "t": "==outra paciente.==",
+       "at": 5.75,
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "obj": {
+    "tipo": "folha",
+    "at": 4.37,
+    "titulo": "Plano da Carla",
+    "titulo_w": 400,
+    "titulo_risca": 6.2,
+    "titulo_novo": {
+     "t": "Marina",
+     "at": 6.45
+    },
+    "linhas": [
+     {
+      "t": "café: pão e ovo",
+      "at": 4.569999999999999
+     },
+     {
+      "t": "almoço: arroz e frango",
+      "at": 4.77
+     },
+     {
+      "t": "jantar: sopa",
+      "at": 4.97
+     },
+     {}
+    ]
+   },
+   "rotulo": "O modelo",
+   "end": 6.65
+  },
+  {
+   "at": 6.65,
+   "blocos": [
+    {
+     "at": 6.75,
+     "linhas": [
+      {
+       "t": "Troca.",
+       "at": 6.75,
+       "s": "big"
+      },
+      {
+       "t": "Refaz.",
+       "at": 8.32,
+       "s": "big"
+      },
+      {
+       "t": "==Confere.==",
+       "at": 9.81,
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "obj": {
+    "tipo": "folha",
+    "at": -1,
+    "titulo": "Plano da Marina",
+    "linhas": [
+     {
+      "t": "café: pão e ovo",
+      "w": 360,
+      "at": -1,
+      "risca": 6.95,
+      "novo": {
+       "t": "tapioca",
+       "at": 7.2
+      }
+     },
+     {
+      "t": "arroz: 4 colheres",
+      "w": 400,
+      "at": -1,
+      "risca": 8.52,
+      "novo": {
+       "t": "3",
+       "at": 8.77
+      }
+     },
+     {
+      "t": "confere na tabela",
+      "w": 400,
+      "at": 9.81,
+      "tique": 10.31
+     },
+     {}
+    ]
+   },
+   "end": 11.09
+  },
+  {
+   "at": 11.09,
+   "blocos": [
+    {
+     "at": 11.19,
+     "linhas": [
+      {
+       "t": "Parece que",
+       "at": 11.19,
+       "s": "med"
+      },
+      {
+       "t": "==fechou.==",
+       "at": 12.07,
+       "s": "big"
+      }
+     ],
+     "out": 12.73
+    },
+    {
+     "at": 12.85,
+     "linhas": [
+      {
+       "t": "Lembra que ela",
+       "at": 12.85,
+       "s": "med"
+      },
+      {
+       "t": "não come",
+       "at": 13.73,
+       "s": "big"
+      },
+      {
+       "t": "de ==manhã.==",
+       "at": 14.27,
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "obj": {
+    "tipo": "folha",
+    "at": -1,
+    "titulo": "Plano da Marina",
+    "y": 860,
+    "h": 520,
+    "linhas": [
+     {
+      "t": "café: tapioca e ovo",
+      "w": 470,
+      "at": -1,
+      "circ": 13.73
+     },
+     {
+      "t": "almoço: arroz e frango",
+      "at": -1
+     },
+     {
+      "t": "jantar: sopa",
+      "at": -1
+     }
+    ],
+    "selo": {
+     "t": "fechou",
+     "at": 12.22,
+     "some": 12.85
+    }
+   },
+   "shake": [
+    13.73
+   ],
+   "end": 14.9
+  },
+  {
+   "at": 14.9,
+   "blocos": [
+    {
+     "at": 15.0,
+     "linhas": [
+      {
+       "t": "Aí refaz",
+       "at": 15.0,
+       "s": "med"
+      },
+      {
+       "t": "o dia ==inteiro.==",
+       "at": 15.65,
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "obj": {
+    "tipo": "folha",
+    "at": -1,
+    "titulo": "Plano da Marina",
+    "linhas": [
+     {
+      "t": "café: tapioca e ovo",
+      "w": 470,
+      "at": -1
+     },
+     {
+      "t": "almoço: arroz e frango",
+      "at": -1
+     },
+     {
+      "t": "jantar: sopa",
+      "at": -1
+     },
+     {}
+    ],
+    "rabisco": 15.1,
+    "nova": 15.75,
+    "nova_titulo": "Plano da Marina"
+   },
+   "end": 17.17
+  },
+  {
+   "at": 17.17,
+   "blocos": [
+    {
+     "at": 17.27,
+     "linhas": [
+      {
+       "t": "E isso foi",
+       "at": 17.27,
+       "s": "med"
+      },
+      {
+       "t": "==um plano só.==",
+       "at": 18.04,
+       "s": "big"
+      }
+     ],
+     "out": 18.84
+    },
+    {
+     "at": 18.96,
+     "linhas": [
+      {
+       "t": "Os outros da semana",
+       "at": 18.96,
+       "s": "med"
+      },
+      {
+       "t": "==esperando.==",
+       "at": 21.07,
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "obj": {
+    "tipo": "pilha",
+    "itens": [
+     {
+      "t": "Marina",
+      "at": 17.22
+     },
+     {
+      "t": "Bruna",
+      "at": 18.96
+     },
+     {
+      "t": "Paula",
+      "at": 19.28
+     },
+     {
+      "t": "Renata",
+      "at": 19.6
+     },
+     {
+      "t": "Carol",
+      "at": 19.92
+     }
+    ]
+   },
+   "rotulo": "A semana",
+   "end": 22.27
+  },
+  {
+   "at": 22.27,
+   "blocos": [
+    {
+     "at": 22.37,
+     "linhas": [
+      {
+       "t": "Você também tem",
+       "at": 22.37,
+       "s": "med"
+      },
+      {
+       "t": "esse ==problema?==",
+       "at": 23.35,
+       "s": "big"
+      }
+     ],
+     "out": 24.16
+    },
+    {
+     "at": 24.28,
+     "linhas": [
+      {
+       "t": "A gente quer",
+       "at": 24.28,
+       "s": "med"
+      },
+      {
+       "t": "==resolver isso.==",
+       "at": 25.08,
+       "s": "big"
+      }
+     ]
+    }
+   ],
+   "obj": {
+    "tipo": "nada"
+   },
+   "meio": true,
+   "end": 26.19
+  },
+  {
+   "at": 26.19,
+   "blocos": [
+    {
+     "at": 26.29,
+     "linhas": [
+      {
+       "t": "Poucas nutricionistas",
+       "at": 26.29,
+       "s": "med"
+      },
+      {
+       "t": "pra ==testar.==",
+       "at": 28.64,
+       "s": "big"
+      }
+     ],
+     "out": 30.43
+    },
+    {
+     "at": 30.55,
+     "linhas": [
+      {
+       "t": "Quer testar?",
+       "at": 30.55,
+       "s": "big"
+      },
+      {
+       "t": "Chama a gente no ==direct.==",
+       "at": 31.35,
+       "s": "med"
+      }
+     ]
+    }
+   ],
+   "obj": {
+    "tipo": "convite",
+    "nutris": [
+     "A",
+     "C",
+     "J",
+     "L",
+     "M"
+    ],
+    "sel": [
+     1,
+     3
+    ],
+    "at": 26.39,
+    "tsel": 28.64,
+    "tnota": 30.7,
+    "tvoo": 32.25,
+    "msg": "Quero testar",
+    "para": "@caulyapp"
+   },
+   "rotulo": "Convite",
+   "end": 33.75
+  },
+  {
+   "at": 33.75,
+   "blocos": [],
+   "obj": {
+    "tipo": "fim",
+    "at": 33.85
+   },
+   "end": 35.65
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A consulta da Marina acabou faz tempo. O plano dela, não.\n\nVocê abre o modelo de outra paciente, troca o café da manhã, refaz as quantidades, confere na tabela, e quando parece que fechou, lembra que ela não come de manhã. Aí refaz o dia inteiro. E isso foi um plano só. Os outros da semana continuam esperando.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que a gente está construindo. Quer testar? Chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion sobre uma folha branca quadriculada, com texto grande e anotações à mão. A folha do plano da Marina aparece vazia. O plano da Carla tem o nome riscado e trocado por Marina. Itens são riscados e reescritos: troca, refaz, confere. O plano ganha o selo fechou, mas o café da manhã é circulado, porque ela não come de manhã, e a folha inteira é rabiscada e trocada por outra em branco. Depois, folhas com nomes de pacientes caem numa pilha. Fecho: você também tem esse problema? A gente quer resolver isso. Um bilhete Quero testar vira avião de papel e voa para a Cauly.",
+  "primeiro_comentario": "Quanto tempo levou a sua última prescrição?"
+ }
+}

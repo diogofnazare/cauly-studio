@@ -49,6 +49,10 @@ Duas partes, nesta ordem, curtas:
 - Motion em código conta a história; nada de tela da plataforma. Texto só na área segura (`docs/area-segura.md`).
 - Roteiro fechado e fluido (skill `roteiro`, guia de copy 4b): texto corrido primeiro, conectivo em cada passagem.
 
+Edição: a partir de 02/11 a variação em teste é `templates/reels-quadro` (folha branca quadriculada, câmera andando
+pela folha, papel, caneta e marca-texto). Copy na tela: `docs/copy-padrao.md`. As cenas `form`, `metade`, `teclas`,
+`repete` e os cards `plano` do reels-dinamico lembram a plataforma antiga e não entram mais.
+
 ## 4b. Topo de funil
 Os Reels deste escopo são para quem ainda não conhece a Cauly. Por isso:
 - O gancho fala da nutri e da paciente, nunca da marca. Quem vê precisa se reconhecer em 3 segundos.
@@ -71,6 +75,8 @@ Os Reels deste escopo são para quem ainda não conhece a Cauly. Por isso:
 |---|---|---|---|
 | 02/11/2026 | A | Reels "O que ela contou" | `briefs/2026-11-02-d1-o-que-ela-contou-reels.json` |
 | 02/11/2026 | B | Reels "Um plano só" | `briefs/2026-11-02-d2-um-plano-so-reels.json` |
+| 02/11/2026 | A | Reels "O que ela contou", variação quadro | `briefs/2026-11-02-d1-o-que-ela-contou-quadro-reels.json` |
+| 02/11/2026 | B | Reels "Um plano só", variação quadro | `briefs/2026-11-02-d2-um-plano-so-quadro-reels.json` |
 
 ## 6. Próximo passo (ainda não começar)
 **Programa de indicação:** marketing do programa em que só entra quem é indicado por outra nutricionista. Antes de
