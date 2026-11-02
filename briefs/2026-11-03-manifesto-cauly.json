@@ -8,6 +8,11 @@
   ],
   "slides": [
     {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-capa.png",
+      "titulo": "A paciente conta tudo.\nNa hora do plano, cadê?"
+    },
+    {
       "t": "legenda",
       "foto": "assets/acervo/foto/ia/escuro/escuro-2.png",
       "a": "A paciente conta **tudo** na consulta.",
