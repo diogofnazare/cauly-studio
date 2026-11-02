@@ -12,4 +12,4 @@ Nosso sonho é a paciente inteira em toda prescrição. A gente está construind
 
 ## Texto alternativo
 
-Carrossel com fotos de uma mesa de madeira clara com linho, um vaso com ramo verde, caderno e folhas de papel vegetal sob luz de manhã. O texto apresenta a Cauly como uma camada de inteligência que leva o contexto da paciente para a hora da prescrição.
+Carrossel com fotos escuras e quentes de uma mesa de trabalho à noite, mãos escrevendo, uma janela ao amanhecer e um consultório em penumbra. O texto apresenta a Cauly como uma camada de inteligência que leva o contexto da paciente para a hora da prescrição.

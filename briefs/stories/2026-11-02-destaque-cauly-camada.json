@@ -1,7 +1,6 @@
 {
-  "_sobre": "Destaque 'Cauly' v2 (stories do destaque): o que fazemos, por que fazemos, nosso sonho. Sem capa. Modelo 1, luz natural, série foto/ia/camada (ChatGPT). Tese em docs/tese.md.",
+  "_sobre": "Destaque 'Cauly' v2 (stories do destaque): o que fazemos, por que fazemos, nosso sonho. Sem capa. Modelo 1, degradê escuro padrão, série foto/ia/escuro (ChatGPT). Tese em docs/tese.md.",
   "fundo": "grao",
-  "luz": "natural",
   "handle": "@caulyapp",
   "size": [
     1080,
@@ -10,37 +9,37 @@
   "slides": [
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/ia/camada/camada-1.png",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-1.png",
       "a": "A Cauly é uma **camada de inteligência.**",
       "b": "Ela fica por cima do que você já usa. Não no lugar."
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/ia/camada/camada-2.png",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-2.png",
       "a": "A paciente inteira, **na hora de prescrever.**",
       "b": "Rotina, histórico e o que mudou, **sem você ir atrás.**"
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/ia/camada/camada-3.png",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-3.png",
       "a": "A consulta acaba. O contexto **se espalha.**",
       "b": "Caderno, memória, WhatsApp, plano anterior. E o plano sai do que deu para lembrar."
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/ia/camada/camada-4.png",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-4.png",
       "a": "Não falta cuidado à nutricionista.",
       "b": "Falta a informação estar **no lugar certo, na hora certa.**"
     },
     {
       "t": "legenda",
-      "foto": "assets/acervo/foto/ia/camada/camada-5.png",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-5.png",
       "a": "Nosso sonho: **a paciente inteira** em toda prescrição.",
       "b": "Tecnologia que some na rotina. Você não percebe a ferramenta, percebe que conhece melhor cada paciente."
     },
     {
       "t": "fim",
-      "foto": "assets/acervo/foto/ia/camada/camada-6.png",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-6.png",
       "titulo": "Estamos construindo isso com poucas nutricionistas.",
       "cta": "Quer testar? Chama no direct"
     }
