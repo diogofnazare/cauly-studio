@@ -419,6 +419,15 @@ html, body { margin: 0; }
 .s.claro .veu, .s.claro.t-duas .meia .veu { background: var(--veu-claro) !important; }
 .s.claro.t-duas .corte { background: var(--paper); }
 .s.claro .foot .seta { color: var(--moss) !important; }
+/* "luz": "natural" (02/11/2026): foto clara e editorial sem lavar; texto preto direto na foto, véu branco só onde há texto */
+.s.natural.on-photo, .s.natural.on-photo * { color: var(--ink) !important; text-shadow: none !important; }
+.s.natural .accent { color: var(--paper) !important; }
+.s.natural .veu { background: linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 62%, rgba(255,255,255,.55) 100%) !important; }
+.s.natural .foot .seta { color: var(--moss) !important; }
+#frame:not(.story) .s.natural.t-legenda .b { bottom: 150px; }
+#frame:not(.story) .s.natural.t-legenda .a { top: 230px; }
+.s.natural.t-fim .veu { background: rgba(255,255,255,.55) !important; }
+.s.natural .cta { color: var(--paper) !important; }
 </style>
 </head>
 <body>
@@ -476,7 +485,8 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     const fundo = s.fundo || D.fundo;
     const escuro = papel && (s.escuro ?? D.tema === "escuro");
     const claro = isPhoto && D.luz === "clara";
-    const root = el("div", `s t-${t} ${claro ? "claro" : ""} ${isPhoto ? "on-photo" : ""} ${papel && !escuro ? fundo : ""} ${escuro ? "escuro" : ""}`);
+    const natural = isPhoto && D.luz === "natural";
+    const root = el("div", `s t-${t} ${claro ? "claro" : ""} ${natural ? "natural" : ""} ${isPhoto ? "on-photo" : ""} ${papel && !escuro ? fundo : ""} ${escuro ? "escuro" : ""}`);
     if (t === "duas") {
       for (const k of ["a", "b"]) { const m = el("div", "meia " + k); await photo(m, s["foto" + k.toUpperCase()], s["foco" + k.toUpperCase()]); m.appendChild(el("div", "veu")); m.appendChild(el("div", "leg", rich(s[k] || ""))); root.appendChild(m); }
       root.appendChild(el("div", "corte"));
@@ -517,7 +527,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     if (t === "caixas") { add("titulo serif", s.titulo); const l = el("div", "lista"); (s.caixas || []).forEach((c) => l.appendChild(el("div", "cx", rich(c)))); root.appendChild(l); }
     if (t === "frase") { add("titulo serif", s.titulo); if (s.apoio) add("apoio", s.apoio); }
     if (t === "prova") { add("titulo serif", s.titulo); const c = el("div", "card"); c.innerHTML = `<img src="${base}${s.img}" alt="">`; root.appendChild(c); if (s.apoio) add("apoio", s.apoio); }
-    if (t === "fim") { const c = el("div", "centro"); c.appendChild(el("div", "titulo serif", rich(s.titulo))); if (s.apoio) c.appendChild(el("div", "apoio", rich(s.apoio))); if (s.cta) c.appendChild(el("div", "cta", s.cta)); root.appendChild(c); const lg = el("div", "lg"); c.appendChild(lg); logo(lg, base, escuro || (isPhoto && !claro) ? "light" : "dark"); }
+    if (t === "fim") { const c = el("div", "centro"); c.appendChild(el("div", "titulo serif", rich(s.titulo))); if (s.apoio) c.appendChild(el("div", "apoio", rich(s.apoio))); if (s.cta) c.appendChild(el("div", "cta", s.cta)); root.appendChild(c); const lg = el("div", "lg"); c.appendChild(lg); logo(lg, base, escuro || (isPhoto && !claro && !natural) ? "light" : "dark"); }
     if (t === "sequencia" || t === "anotacao" || t === "linha") { if (s.a) add("a", s.a); if (s.b) add("b", s.b); }
     if (t === "anotacao" && s.marca) root.appendChild(circulo(s.marca));
     if (t === "linha") { const d = el("div", "dia"), [h0, h1] = s.horas || [8, 23], W = 912, X = (h) => (h - h0) / (h1 - h0) * W;
@@ -556,7 +566,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     // moldura
     if (t !== "fim") {
       if (s.kicker) root.appendChild(el("div", "top", `<span>${s.kicker}</span>`)); // sem marca nem contador no topo; só etiqueta quando houver (ex.: dados fictícios)
-      if (D.unico) { const f = el("div", "foot"); const lg = el("span", "lgf"); logo(lg, base, escuro || (isPhoto && !claro) ? "light" : "dark"); f.appendChild(lg); f.appendChild(el("span", "", D.handle)); root.appendChild(f); }
+      if (D.unico) { const f = el("div", "foot"); const lg = el("span", "lgf"); logo(lg, base, escuro || (isPhoto && !claro && !natural) ? "light" : "dark"); f.appendChild(lg); f.appendChild(el("span", "", D.handle)); root.appendChild(f); }
       else root.appendChild(el("div", "foot", `<span>${D.handle}</span>${i < n - 1 && !(t === "capa" && s.sub) && t !== "manchete" ? '<span class="seta">→</span>' : ""}`));
     }
     frame.appendChild(root); S.push(root);

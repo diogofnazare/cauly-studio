@@ -76,6 +76,9 @@ sempre como a mesma camada.
 
 ## 7. Onde está aplicado
 
-- Destaque do Instagram "Cauly" (o que motiva a nossa existência), versão escolhida: modelo 1 (foto com legenda) em formato story,
-  `briefs/stories/2026-11-02-destaque-cauly-modelo1.json` (`templates/carrossel-editorial` com `"size": [1080, 1920]`).
-  Mesma copy em carrossel: `briefs/2026-11-03-o-que-motiva.json`. Primeira versão só tipográfica (`templates/stories-destaque`): `briefs/stories/2026-11-02-destaque-cauly.json`.
+- **Destaque "Cauly" v2 (atual, 02/11/2026):** sem capa, 3 blocos (o que fazemos, por que fazemos, nosso sonho) + convite.
+  Stories: `briefs/stories/2026-11-02-destaque-cauly-camada.json`; carrossel igual: `briefs/2026-11-03-camada-de-inteligencia.json`.
+  Modelo 1 com `"luz": "natural"` (texto preto direto na foto, véu branco só nas pontas) e a série `foto/ia/camada` do acervo
+  (natureza-morta com papel vegetal: a "camada" por cima do que já existe; objetos na faixa do meio, terço de baixo livre).
+- Versões anteriores (histórico): modelo 1 com fotos de consultório (`briefs/stories/2026-11-02-destaque-cauly-modelo1.json`)
+  e só tipografia (`templates/stories-destaque`). O Diego achou as fotos de consultório "muito na cara" e sem conexão.
