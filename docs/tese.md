@@ -76,10 +76,10 @@ sempre como a mesma camada.
 
 ## 7. Onde está aplicado
 
-- **Destaque "Cauly" v2 (atual, 02/11/2026):** sem capa, 3 blocos (o que fazemos, por que fazemos, nosso sonho) + convite.
-  Stories: `briefs/stories/2026-11-02-destaque-cauly-camada.json`; carrossel igual: `briefs/2026-11-03-camada-de-inteligencia.json`.
-  Modelo 1 com o degradê escuro padrão e a série `foto/ia/escuro` do acervo (6 cenas diferentes, low key, luz âmbar).
-  Regra do Diego (02/11): fundo escuro com degradê, imagem aesthetic e uma cena diferente por slide, nunca a mesma imagem repetida.
-  A série clara `foto/ia/camada` (papel vegetal, `"luz": "natural"`) foi reprovada: clara demais e repetida.
-- Versões anteriores (histórico): modelo 1 com fotos de consultório (`briefs/stories/2026-11-02-destaque-cauly-modelo1.json`)
-  e só tipografia (`templates/stories-destaque`). O Diego achou as fotos de consultório "muito na cara" e sem conexão.
+- **Manifesto (atual, 02/11/2026 23h):** destaque "Cauly" e carrossel com a mesma copy.
+  Stories `briefs/stories/2026-11-02-destaque-cauly-manifesto.json`; carrossel `briefs/2026-11-03-manifesto-cauly.json`.
+  Estrutura pedida pelo Diego: a peça é um manifesto. **A maior parte é a dor** (por que existimos), depois **um slide** do
+  que estamos começando (a camada de inteligência), **um slide** do sonho grande e o convite. Sem capa.
+  Visual: modelo 1, degradê escuro padrão, série `foto/ia/escuro` (ChatGPT, low key, luz âmbar), uma cena por slide, nunca repetida.
+- Versões anteriores (histórico, reprovadas): só tipografia; fotos de consultório ("muito na cara"); série clara
+  `foto/ia/camada` com texto preto (clara demais e repetida); série escura com copy centrada no produto (falava demais da Cauly).
