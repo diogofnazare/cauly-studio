@@ -44,30 +44,31 @@ fim, dur = fecho(r, 6)
 Q[r] = dict(dur=dur, beats=[
     beat(0, [blo([ln("Ela te contou", -.6), ln("==tudo.==", W(r, 0, "tudo"))], out=A(r, 1) - .12),
              blo([ln("Você não prescreve", A(r, 1), "med"), ln("==na consulta.==", W(r, 1, "na consulta"))])],
-         {"tipo": "falas", "inicial": "B", "at": -1, "y": 1120, "itens": [
-             {"t": "o leite me faz mal", "x": 140, "y": 790, "at": .25, "lado": "e"},
-             {"t": "treino cedo", "x": 600, "y": 860, "at": .8, "lado": "d"},
-             {"t": "janto tarde", "x": 140, "y": 950, "at": 1.35, "lado": "e"},
-             {"t": "peixe, não", "x": 620, "y": 1020, "at": 1.9, "lado": "d"}]}, rotulo="1ª consulta · Bianca"),
+         {"tipo": "citacoes", "itens": [
+             {"t": "O leite me faz mal.", "x": 110, "y": 790, "at": .3, "r": -3},
+             {"t": "Treino cedo.", "x": 470, "y": 935, "at": .75, "r": 2.5},
+             {"t": "Janto tarde.", "x": 150, "y": 1080, "at": 1.2, "r": 1.5},
+             {"t": "Peixe, não.", "x": 500, "y": 1225, "at": 1.65, "r": -2}]},
+         rotulo="1ª consulta · Bianca", zoom0=1.3, foco=[436, 430], tzoom=1.0, punch=[W(r, 0, "tudo", .1), W(r, 1, "na consulta", .1)]),
     beat(A(r, 2) - .1, [blo([ln("Você prescreve", A(r, 2), "med"), ln("==depois.==", W(r, 2, "depois"))])],
          {"tipo": "folha", "at": A(r, 2) - .05, "titulo": "Plano da Bianca", "linhas": [{}, {}, {}, {}]}, rotulo="Com o plano aberto"),
     beat(A(r, 3) - .1, [blo([ln("O que ela contou", A(r, 3), "med"), ln("ficou ==espalhado.==", W(r, 3, "ficou"))])],
-         {"tipo": "espalha", "itens": [
-             {"tipo": "caderno", "pos": [250, 920], "at": W(r, 3, "no caderno"), "rotulo": "caderno", "frag": "leite?"},
-             {"tipo": "celular", "pos": [720, 930], "at": W(r, 3, "no WhatsApp"), "rotulo": "WhatsApp", "frag": "me faz mal..."},
-             {"tipo": "nuvem", "pos": [520, 1240], "at": W(r, 3, "na sua"), "rotulo": "memória", "frag": "era o leite?", "apaga": E(r, 3) - .3}]}),
+         {"tipo": "espalha", "inicio": A(r, 3) + .1, "itens": [
+             {"tipo": "caderno", "pos": [250, 860], "at": W(r, 3, "no caderno"), "rotulo": "caderno", "frag": "leite?"},
+             {"tipo": "celular", "pos": [810, 880], "at": W(r, 3, "no WhatsApp"), "rotulo": "WhatsApp", "frag": "me faz mal"},
+             {"tipo": "memoria", "pos": [500, 1180], "at": W(r, 3, "na sua"), "rotulo": "memória", "frag": "era o leite?", "apaga": E(r, 3) - .3}]}),
     beat(A(r, 4) - .1, [blo([ln("O leite era", W(r, 4, "o problema"), "med"), ln("==intolerância==", W(r, 4, "intolerância")),
                              ln("ou ela só não gostava?", W(r, 4, "ou ela"), "med")])],
          {"tipo": "duvida", "palavra": "leite", "pw": 230, "y": 820, "at": A(r, 4) + .1,
           "opcoes": [{"t": "intolerância", "at": W(r, 4, "intolerância")}, {"t": "não gostava", "at": W(r, 4, "não gostava")}],
           "troca": [W(r, 4, "intolerância", .5), W(r, 4, "não gostava", .3), round(E(r, 4) - .7, 2), round(E(r, 4) - .35, 2)],
-          "tq": round(E(r, 4) - .05, 2)}, rotulo="A dúvida"),
+          "tq": round(E(r, 4) - .05, 2)}, rotulo="A dúvida", punch=[W(r, 4, "intolerância", .1)]),
     beat(A(r, 5) - .1, [blo([ln("No fim, você prescreve", A(r, 5), "med"), ln("com o que deu", W(r, 5, "com o que")),
                              ln("pra ==lembrar.==", W(r, 5, "pra lembrar"))])],
-         {"tipo": "folha", "at": A(r, 5) - .1, "titulo": "Plano da Bianca", "y": 830, "h": 540, "linhas": [
+         {"tipo": "folha", "at": A(r, 5) - .1, "titulo": "Plano da Bianca", "y": 830, "h": 540, "tremer": [W(r, 5, "lembrar", .25)], "linhas": [
              {"t": "café: pão e ovo", "at": A(r, 5) + .2},
-             {"t": "leite: ?", "w": 200, "at": A(r, 5) + .55, "circ": W(r, 5, "lembrar") - .1},
-             {"t": "lanche: fruta", "at": A(r, 5) + .9}, {}]}, shake=[W(r, 5, "lembrar", .25)]),
+             {"t": "leite: ?", "w": 170, "at": A(r, 5) + .55, "circ": W(r, 5, "lembrar") - .1},
+             {"t": "lanche: fruta", "at": A(r, 5) + .9}, {}]}, punch=[W(r, 5, "lembrar", .1)]),
 ] + fim)
 
 # ---------------- d2 · dor B: um plano só
@@ -77,9 +78,10 @@ FEITO = [{"t": "café: tapioca e ovo", "w": 470}, {"t": "almoço: arroz e frango
 Q[r] = dict(dur=dur, beats=[
     beat(0, [blo([ln("A consulta", -.6), ln("==acabou.==", W(r, 0, "acabou"))], out=A(r, 1) - .12),
              blo([ln("O plano dela,", A(r, 1), "med"), ln("==não.==", W(r, 1, "não"))])],
-         {"tipo": "folha", "at": .1, "titulo": "Plano da Marina", "linhas": [{}, {}, {}, {}]}, rotulo="Depois da consulta"),
+         {"tipo": "folha", "at": .35, "titulo": "Plano da Marina", "linhas": [{}, {}, {}, {}], "tremer": [W(r, 1, "não", .05)]},
+         rotulo="Depois da consulta", zoom0=1.3, foco=[436, 430], tzoom=1.0, punch=[W(r, 0, "acabou", .1), W(r, 1, "não", .05)]),
     beat(A(r, 2) - .1, [blo([ln("Você abre o modelo de", A(r, 2), "med"), ln("==outra paciente.==", W(r, 2, "outra"))])],
-         {"tipo": "folha", "at": A(r, 2) - .1, "titulo": "Plano da Carla", "titulo_w": 400, "titulo_risca": W(r, 2, "paciente", .1),
+         {"tipo": "folha", "at": A(r, 2) - .1, "titulo": "Plano da Carla", "titulo_w": 360, "titulo_risca": W(r, 2, "paciente", .1),
           "titulo_novo": {"t": "Marina", "at": W(r, 2, "paciente", .35)},
           "linhas": [{"t": "café: pão e ovo", "at": A(r, 2) + .1}, {"t": "almoço: arroz e frango", "at": A(r, 2) + .3}, {"t": "jantar: sopa", "at": A(r, 2) + .5}, {}]},
          rotulo="O modelo"),
@@ -92,10 +94,10 @@ Q[r] = dict(dur=dur, beats=[
                         blo([ln("Lembra que ela", W(r, 4, "lembra"), "med"), ln("não come", W(r, 4, "não come")), ln("de ==manhã.==", W(r, 4, "de manhã"))])],
          {"tipo": "folha", "at": -1, "titulo": "Plano da Marina", "y": 860, "h": 520,
           "linhas": [dict(FEITO[0], at=-1, circ=W(r, 4, "não come")), dict(FEITO[1], at=-1), dict(FEITO[2], at=-1)],
-          "selo": {"t": "fechou", "at": W(r, 4, "parece", .5), "some": W(r, 4, "lembra")}}, shake=[W(r, 4, "não come")]),
+          "selo": {"t": "fechou", "at": W(r, 4, "parece", .5), "some": W(r, 4, "lembra")}, "tremer": [W(r, 4, "não come")]}, punch=[W(r, 4, "não come")]),
     beat(A(r, 5) - .1, [blo([ln("Aí refaz", A(r, 5), "med"), ln("o dia ==inteiro.==", W(r, 5, "o dia"))])],
          {"tipo": "folha", "at": -1, "titulo": "Plano da Marina", "linhas": [dict(x, at=-1) for x in FEITO] + [{}],
-          "rabisco": A(r, 5) + .1, "nova": round(A(r, 5) + .75, 2), "nova_titulo": "Plano da Marina"}),
+          "rabisco": A(r, 5) + .15, "nova": round(A(r, 5) + .8, 2), "nova_titulo": "Plano da Marina"}),
     beat(A(r, 6) - .1, [blo([ln("E isso foi", A(r, 6), "med"), ln("==um plano só.==", W(r, 6, "um plano"))], out=W(r, 6, "Os outros") - .12),
                         blo([ln("Os outros da semana", W(r, 6, "Os outros"), "med"), ln("==esperando.==", W(r, 6, "esperando"))])],
          {"tipo": "pilha", "itens": [{"t": "Marina", "at": A(r, 6) - .05}] +
@@ -103,14 +105,14 @@ Q[r] = dict(dur=dur, beats=[
 ] + fim)
 
 ALT = {
- "d1": "Reels em motion sobre uma folha branca quadriculada, com texto grande e anotações à mão. A paciente Bianca aparece em traço, "
-       "cercada de balões com o que contou: o leite me faz mal, treino cedo, janto tarde, peixe não. Depois, a folha do plano da Bianca, vazia. "
-       "O que ela contou se espalha num caderno, num celular e numa nuvem de memória que se apaga. A palavra leite é circulada e um tique "
+ "d1": "Reels em motion sobre uma folha branca quadriculada, com texto grande e anotações. O que a paciente Bianca contou entra em "
+       "cartões, entre aspas: o leite me faz mal, treino cedo, janto tarde, peixe não. Depois, a folha do plano da Bianca, vazia. "
+       "O que ela contou se espalha num caderno, num celular e na memória, onde a frase se desfoca. A palavra leite é circulada e o marca-texto "
        "pula entre intolerância e não gostava, até virar um ponto de interrogação. No plano, a linha do leite fica com interrogação. "
        "Fecho: você também tem esse problema? A gente quer resolver isso. Um bilhete Quero testar vira avião de papel e voa para a Cauly.",
- "d2": "Reels em motion sobre uma folha branca quadriculada, com texto grande e anotações à mão. A folha do plano da Marina aparece vazia. "
+ "d2": "Reels em motion sobre uma folha branca quadriculada, com texto grande e anotações. A folha do plano da Marina aparece vazia. "
        "O plano da Carla tem o nome riscado e trocado por Marina. Itens são riscados e reescritos: troca, refaz, confere. O plano ganha o "
-       "selo fechou, mas o café da manhã é circulado, porque ela não come de manhã, e a folha inteira é rabiscada e trocada por outra em "
+       "selo fechou, mas o café da manhã é circulado, porque ela não come de manhã, e a folha inteira é riscada com um X e trocada por outra em "
        "branco. Depois, folhas com nomes de pacientes caem numa pilha. Fecho: você também tem esse problema? A gente quer resolver isso. "
        "Um bilhete Quero testar vira avião de papel e voa para a Cauly."}
 
@@ -120,8 +122,10 @@ def sfx(beats):
     for i, b in enumerate(beats):
         if i: add(b["at"] - .48, "whoosh", .4)
         for a in b.get("shake", []): add(a, "thump", .7)
+        for a in b.get("punch", []): add(a - .03, "thump", .45)
+        if b.get("zoom0"): add(b["at"] + .02, "whoosh", .5, d=.7)
         o = b["obj"]; ti = o["tipo"]
-        if ti == "falas":
+        if ti == "citacoes":
             for it in o["itens"]: add(it["at"], "pop", .45)
         if ti == "folha":
             for rw in o.get("linhas", []):
@@ -131,7 +135,8 @@ def sfx(beats):
                 if rw.get("circ") is not None: add(rw["circ"], "whoosh", .3, d=.3)
             if o.get("titulo_risca") is not None: add(o["titulo_risca"], "whoosh", .25, d=.18)
             if o.get("selo"): add(o["selo"]["at"], "thump", .55)
-            if o.get("rabisco") is not None: add(o["rabisco"], "whoosh", .4, d=.45)
+            if o.get("rabisco") is not None: add(o["rabisco"], "whoosh", .4, d=.2); add(o["rabisco"] + .18, "whoosh", .4, d=.2)
+            for k in o.get("tremer", []): add(k, "thump", .6)
             if o.get("nova") is not None: add(o["nova"] - .1, "whoosh", .35)
         if ti == "espalha":
             for it in o["itens"]: add(it["at"], "pop", .4)

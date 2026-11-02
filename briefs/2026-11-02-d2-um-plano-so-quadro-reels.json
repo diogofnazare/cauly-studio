@@ -62,14 +62,35 @@
  "keywords": [],
  "sfx": [
   {
+   "at": 0.02,
+   "type": "whoosh",
+   "g": 0.5,
+   "d": 0.7
+  },
+  {
    "at": 0.03,
    "type": "thump",
    "g": 0.8
   },
   {
+   "at": 1.52,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 3.87,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
    "at": 3.89,
    "type": "whoosh",
    "g": 0.4
+  },
+  {
+   "at": 3.9,
+   "type": "thump",
+   "g": 0.6
   },
   {
    "at": 6.17,
@@ -120,9 +141,9 @@
    "g": 0.55
   },
   {
-   "at": 13.73,
+   "at": 13.7,
    "type": "thump",
-   "g": 0.7
+   "g": 0.45
   },
   {
    "at": 13.73,
@@ -131,18 +152,29 @@
    "d": 0.3
   },
   {
+   "at": 13.73,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
    "at": 14.42,
    "type": "whoosh",
    "g": 0.4
   },
   {
-   "at": 15.1,
+   "at": 15.15,
    "type": "whoosh",
    "g": 0.4,
-   "d": 0.45
+   "d": 0.2
   },
   {
-   "at": 15.65,
+   "at": 15.33,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.2
+  },
+  {
+   "at": 15.7,
    "type": "whoosh",
    "g": 0.35
   },
@@ -257,16 +289,29 @@
    ],
    "obj": {
     "tipo": "folha",
-    "at": 0.1,
+    "at": 0.35,
     "titulo": "Plano da Marina",
     "linhas": [
      {},
      {},
      {},
      {}
+    ],
+    "tremer": [
+     3.9
     ]
    },
    "rotulo": "Depois da consulta",
+   "zoom0": 1.3,
+   "foco": [
+    436,
+    430
+   ],
+   "tzoom": 1.0,
+   "punch": [
+    1.55,
+    3.9
+   ],
    "end": 4.37
   },
   {
@@ -292,7 +337,7 @@
     "tipo": "folha",
     "at": 4.37,
     "titulo": "Plano da Carla",
-    "titulo_w": 400,
+    "titulo_w": 360,
     "titulo_risca": 6.2,
     "titulo_novo": {
      "t": "Marina",
@@ -443,9 +488,12 @@
      "t": "fechou",
      "at": 12.22,
      "some": 12.85
-    }
+    },
+    "tremer": [
+     13.73
+    ]
    },
-   "shake": [
+   "punch": [
     13.73
    ],
    "end": 14.9
@@ -489,8 +537,8 @@
      },
      {}
     ],
-    "rabisco": 15.1,
-    "nova": 15.75,
+    "rabisco": 15.15,
+    "nova": 15.8,
     "nova_titulo": "Plano da Marina"
    },
    "end": 17.17
@@ -677,7 +725,7 @@
    "#consultorionutricional",
    "#nutricao"
   ],
-  "alt": "Reels em motion sobre uma folha branca quadriculada, com texto grande e anotações à mão. A folha do plano da Marina aparece vazia. O plano da Carla tem o nome riscado e trocado por Marina. Itens são riscados e reescritos: troca, refaz, confere. O plano ganha o selo fechou, mas o café da manhã é circulado, porque ela não come de manhã, e a folha inteira é rabiscada e trocada por outra em branco. Depois, folhas com nomes de pacientes caem numa pilha. Fecho: você também tem esse problema? A gente quer resolver isso. Um bilhete Quero testar vira avião de papel e voa para a Cauly.",
+  "alt": "Reels em motion sobre uma folha branca quadriculada, com texto grande e anotações. A folha do plano da Marina aparece vazia. O plano da Carla tem o nome riscado e trocado por Marina. Itens são riscados e reescritos: troca, refaz, confere. O plano ganha o selo fechou, mas o café da manhã é circulado, porque ela não come de manhã, e a folha inteira é riscada com um X e trocada por outra em branco. Depois, folhas com nomes de pacientes caem numa pilha. Fecho: você também tem esse problema? A gente quer resolver isso. Um bilhete Quero testar vira avião de papel e voa para a Cauly.",
   "primeiro_comentario": "Quanto tempo levou a sua última prescrição?"
  }
 }
