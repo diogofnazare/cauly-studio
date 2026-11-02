@@ -44,6 +44,15 @@ svg.tr .moss { stroke: var(--moss); }
 .folha .rg { position: absolute; left: 44px; right: 44px; height: 0; border-bottom: 3px dashed var(--border); }
 .selo { position: absolute; padding: 10px 28px; border: 5px solid var(--moss); border-radius: 12px; color: var(--moss);
   font: 700 46px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; will-change: transform; }
+.fig { position: absolute; will-change: transform, opacity; transform-origin: 50% 100%; }
+.fig > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fig .xs { position: absolute; inset: -6%; width: 112%; height: 112%; overflow: visible; }
+.fig .xs path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.fig .xs ellipse { fill: none; stroke: var(--moss); stroke-width: 3.2; }
+.fig .bal { position: absolute; left: -18%; top: -16%; width: 136%; height: 132%; border-radius: 50%; background: var(--paper); border: 4px solid var(--ink); z-index: -1; }
+.fig .bal::after { content: ""; position: absolute; bottom: 2%; width: 18%; height: 18%; background: var(--paper); border-right: 5px solid var(--ink); border-bottom: 5px solid var(--ink); }
+.fig .bal.e::after { left: 8%; transform: rotate(60deg); } .fig .bal.d::after { right: 8%; transform: rotate(30deg); }
+.fig .lb { position: absolute; left: -60%; right: -60%; top: 100%; margin-top: 16px; text-align: center; font: 700 42px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
 .cit { position: absolute; padding: 24px 38px 30px; background: var(--paper); border: 3px solid var(--ink); border-radius: 24px;
   box-shadow: 12px 12px 0 var(--green-soft); font: 400 66px/1.05 var(--serif); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; will-change: transform; }
 .cit b { font-weight: 400; color: var(--moss); }
@@ -72,6 +81,7 @@ svg.tr .cheio { fill: var(--paper); }
 <body>
 <div id="frame"><div id="grade"></div></div>
 <script src="../../engine/runtime.js"></script>
+<script src="figuras.js"></script>
 <script>
 const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 4, beats: [
   { at: 0, end: 4, rotulo: "Exemplo", blocos: [{ at: -.5, linhas: [{ t: "A folha", s: "big", at: -.5 }, { t: "==quadriculada.==", s: "big", at: .4 }] }], obj: { tipo: "nada" } } ] };
@@ -121,6 +131,53 @@ const NS = "http://www.w3.org/2000/svg";
 
   /* ---------- objetos ---------- */
   const OBJ = {
+    // palco: figuras (pessoas e objetos) que entram, se movem, mudam de expressão, são riscadas e saem
+    palco(lay, o) {
+      const FG = window.FIGURAS;
+      const its = o.itens.map((it, i) => {
+        const F = FG[it.f]; const [vw, vh] = F.vb; const w = vw * (it.s ?? 1), h = vh * (it.s ?? 1);
+        const d = mk("div", "fig", lay); Object.assign(d.style, { left: it.x - w / 2 + "px", top: it.y - h + "px", width: w + "px", height: h + "px", zIndex: it.z ?? i + 1 });
+        if (it.balao) { const b = mk("div", "bal " + (it.balao.lado || "e"), d); }
+        d.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${vw} ${vh}">${F.svg(it.o || {})}</svg>`);
+        let xs = null; if (it.risca != null || it.circ != null) { xs = document.createElementNS(NS, "svg"); xs.setAttribute("class", "xs"); xs.setAttribute("viewBox", "0 0 112 112"); xs.setAttribute("preserveAspectRatio", "none"); d.appendChild(xs); }
+        const rk = it.risca != null ? [path(xs, "M10 10 L102 102"), path(xs, "M102 10 L10 102")] : null;
+        const ci = it.circ != null ? (() => { const e = document.createElementNS(NS, "ellipse"); Object.assign(e.style, {}); e.setAttribute("cx", 56); e.setAttribute("cy", 56); e.setAttribute("rx", 54); e.setAttribute("ry", 54); e.setAttribute("pathLength", 1); e.style.strokeDasharray = "1 1"; xs.appendChild(e); return e; })() : null;
+        const lb = it.rot ? mk("div", "lb", d, it.rot) : null;
+        return { it, d, rk, ci, lb, F, i };
+      });
+      const ENT = {
+        pop: (q) => ({ sc: Math.max(0, q), x: 0, y: 0, r: 0 }), zoom: (q) => ({ sc: 2.6 - 1.6 * Math.min(q, 1.2), x: 0, y: 0, r: 0 }),
+        cai: (q) => ({ sc: 1, x: 0, y: (1 - q) * -1500, r: 0 }), sobe: (q) => ({ sc: 1, x: 0, y: (1 - q) * 900, r: 0 }),
+        esq: (q) => ({ sc: 1, x: (1 - q) * -1200, y: 0, r: (1 - q) * -25 }), dir: (q) => ({ sc: 1, x: (1 - q) * 1200, y: 0, r: (1 - q) * 25 }),
+      };
+      return (t) => its.forEach(({ it, d, rk, ci, lb, F, i }) => {
+        const a = it.at ?? -1, ent = ENT[it.ent || "pop"], q = spring(t, a, it.ent === "cai" ? [11, 210, .8] : "pop");
+        let { sc, x, y, r } = t >= a ? ent(q) : { sc: 0, x: 0, y: 0, r: 0 };
+        // aterrissagem: achata e volta
+        if (it.ent === "cai" && t > a) { const u = t - a - .28; if (u > 0 && u < .3) sc *= 1; d.style.transformOrigin = "50% 100%"; }
+        // movimentos [{at, x, y, s, r}]: vai de uma posição para a outra com mola
+        let mx = 0, my = 0, ms = 1, mr = 0; let px = it.x, py = it.y, ps = 1, pr = 0;
+        (it.mov || []).forEach((m) => { const k = spring(t, m.at, "settle"); const nx = m.x ?? px, ny = m.y ?? py, ns = m.s ?? ps, nr = m.r ?? pr;
+          mx += (nx - px) * k; my += (ny - py) * k; ms *= 1 + (ns / ps - 1) * k; mr += (nr - pr) * k; px = nx; py = ny; ps = ns; pr = nr; });
+        // saída
+        let so = 1; if (it.sai != null && t >= it.sai) { const z = prog(t, it.sai, it.sai + .3, ease.in), sd = it.saida || "pop";
+          if (sd === "pop") sc *= 1 - z; if (sd === "esq") x -= z * 1300; if (sd === "dir") x += z * 1300; if (sd === "cai") y += z * 1400; if (sd === "some") so = 1 - z; if (sd === "sobe") y -= z * 1600; }
+        const fl = it.flutua === false ? 0 : Math.sin(t * 1.4 + i * 1.7) * 6;
+        const sh = (it.tremer || []).reduce((acc, k) => { const u = t - k; return u > 0 && u < .45 ? acc + Math.sin(u * 55) * 14 * (1 - u / .45) : acc; }, 0);
+        d.style.opacity = (t >= a ? 1 : 0) * so;
+        d.style.transform = `translate(${x + mx + sh}px, ${y + my + fl}px) rotate(${(it.r ?? 0) + r + mr}deg) scale(${sc * ms})`;
+        if (rk) { draw(rk[0], t, it.risca, .16); draw(rk[1], t, it.risca + .12, .16); }
+        if (ci) ci.style.strokeDashoffset = 1 - prog(t, it.circ, it.circ + .35, ease.inOut);
+        if (lb) lb.style.opacity = prog(t, (it.rotAt ?? a + .2), (it.rotAt ?? a + .2) + .25);
+        if (F.anima) F.anima(d, t, it, i);
+        // detalhes de objeto
+        if (it.f === "porta") { const g = d.querySelector(".folha-porta"); g.style.transformOrigin = "26px 50%"; g.style.transform = `scaleX(${it.fecha != null ? .18 + .82 * spring(t, it.fecha, "notch") : .18})`; }
+        if (it.f === "balanca") { const g = d.querySelector(".ponteiro"); g.style.transformOrigin = "140px 170px"; const [g0, g1] = it.gira || [a, a + 1];
+          g.style.transform = `rotate(${t < g0 ? -50 : t < g1 ? Math.sin((t - g0) * 14) * 70 : 40}deg)`; }
+        if (it.f === "sol") { const g = d.querySelector(".raios"); g.style.transformOrigin = "120px 120px"; g.style.transform = `rotate(${t * 30}deg)`; }
+        if (it.f === "xicara") { const g = d.querySelector(".vapor"); g.style.transform = `translateY(${-((t * 30) % 20)}px)`; g.style.opacity = .5 + .5 * Math.sin(t * 3); }
+      });
+    },
     nada: () => () => {},
     // o que a paciente contou: citações em serifa, em cartões que entram voando e assentam
     citacoes(lay, o) {
@@ -262,7 +319,7 @@ const NS = "http://www.w3.org/2000/svg";
     if (i) { wx += dir[0] * 1260; wy += dir[1] * 2100; }
     const lay = mk("div", "bt", frame); lay.style.zIndex = i + 1;
     const tx = mk("div", "", lay); Object.assign(tx.style, { position: "absolute", inset: 0, zIndex: 20 });
-    let rot = null; if (b.rotulo) { rot = mk("div", "rot", tx); mk("i", "", rot); mk("span", "", rot, b.rotulo); }
+    const rot = null; // rótulo no topo removido em 02/11 (Diego: cara de vídeo feito por IA)
     const bl = (b.blocos || []).map((B) => bloco(tx, B));
     if (b.meio) { if (rot) rot.style.top = "700px"; bl.forEach((o) => (o.el.style.top = "760px")); }
     const o = b.obj || {}, ti = o.tipo || "nada";

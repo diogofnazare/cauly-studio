@@ -24,7 +24,6 @@ Sempre esta sequência, 30 s (40 no máximo), cerca de 75 a 90 palavras:
 A tela não repete a fala inteira: mostra a ideia da frase em um **bloco**, sempre no mesmo lugar.
 
 ```
-— RÓTULO (opcional)          y 292, 30 px, caixa alta, cinza, traço musgo antes
 Linha de apoio               y 352, média: 66 px, até 26 caracteres
 Linha forte                  grande: 108 px, até 16 caracteres
 com ==marca-texto.==          um marca-texto por bloco, na palavra que dói
@@ -39,9 +38,20 @@ Regras:
 4. **Pontuação:** o bloco termina com ponto ou interrogação, na última linha. Sem reticências, sem exclamação.
 5. **Mesma palavra que a voz:** o texto usa as palavras faladas (pode cortar, não pode trocar o sentido).
    Cada linha entra no instante em que a voz diz a palavra.
-6. **Rótulo** é lugar ou momento ("1ª consulta · Bianca", "Depois da consulta", "A dúvida", "Convite"), nunca frase.
-7. **Anotação à mão** (Caveat) é só o que a nutri escreveria no papel: nomes, alimentos, "leite?", "fechou".
-   Nunca texto de interface (botão, campo, aba, status).
+6. **Sem rótulo no topo** (Diego, 02/11: o traço com rótulo em caixa alta deixa cara de vídeo feito por IA).
+7. **Sem letra cursiva** (Caveat): fica feia no vídeo. Falas da paciente em serifa entre aspas; nomes e itens na sans.
+
+## 2b. Cada frase vira figura (Diego, 02/11/2026)
+O texto não conta a história sozinho: **toda frase falada ganha uma figura que se move** (`templates/reels-quadro/figuras.js`,
+objeto `palco` no brief). Exemplo dado pelo Diego: "leite" → caixa de leite; "faz mal" → a paciente enjoada; "era o leite?"
+→ a nutri em dúvida. Pessoas têm expressões (`fala`, `enjoo`, `nojo`, `duvida`, `cansada`, `tchau`, `sorri`) e objetos
+entram (`pop`, `cai`, `esq`, `dir`, `sobe`, `zoom`), se movem (`mov`), são riscados (`risca`), circulados (`circ`),
+tremem (`tremer`) e saem (`sai`). Figura nova vai para `figuras.js` com cores só de `brand/tokens.css` (`--ilu-*`).
+
+## 2c. Som
+Cada entrada de figura tem som (efeitos Kenney CC0 do acervo, `audio/sfx/kenney`): folha caindo = livro pousando, porta =
+porta fechando, risco = rabisco, dúvida = som de pergunta, soco de câmera = impacto suave, passagem = whoosh + tecido.
+Trilha a -16 dB da voz, volta rápido nas pausas (`--music-db -16 --release 500`). O gerador `briefs_q.py` mapeia tudo.
 
 ## 3. O que não aparece em cena
 O Diego vetou em 02/11 tudo que lembra a plataforma antiga. Na variação quadro (`templates/reels-quadro`) só existem

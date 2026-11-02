@@ -108,6 +108,18 @@
   --wa-hl:       rgba(255, 229, 143, .9); /* mensagem destacada ao buscar */
   --wa-pdf:      #E2574C;
 
+  /* figuras dos Reels quadro (templates/reels-quadro/figuras.js, 02/11/2026): pessoas e objetos em ilustração plana */
+  --ilu-pele:     #EDBE9A;
+  --ilu-pele-2:   #D79D76;  /* sombra da pele, orelha, pescoço */
+  --ilu-pele-b:   #A86F4C;  /* segunda pessoa */
+  --ilu-pele-b2:  #8C5A3A;
+  --ilu-cabelo:   #2B211C;
+  --ilu-cabelo-2: #7A5236;
+  --ilu-bochecha: #E99A86;
+  --ilu-boca:     #6E2F2A;
+  --ilu-enjoo:    #B7C79A;  /* rosto enjoado */
+  --ilu-roupa-2:  #C8D1BD;  /* roupa clara (moss claro) */
+  --ilu-gota:     #9EC3DD;  /* suor, água */
   /* objetos desenhados nas cenas de motion (templates/reels-dinamico/cenas-motion.js, 31/10/2026) */
   --obj-luz:          #FFF6D8;  /* luz quente da luminária */
   --obj-ferro:        #2A2A2A;

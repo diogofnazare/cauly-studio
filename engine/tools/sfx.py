@@ -76,6 +76,19 @@ def beep(d=0.5):  # termômetro digital: três bipes curtos e agudos
     n = int(d * SR); t = np.arange(n) / SR; g = ((t % 0.16) < 0.08).astype(float)
     return np.sin(2 * np.pi * 3100 * t) * g * np.minimum(1, (t % 0.16) / 0.002) * 0.35
 
+from functools import lru_cache
+from pathlib import Path
+SFX_DIR = Path(__file__).resolve().parents[2] / "assets/acervo/audio/sfx"
+
+@lru_cache(None)
+def arq(f):
+    """Som gravado do acervo (audio/sfx, só fontes livres como Kenney CC0): mono, 48 kHz."""
+    import librosa
+    y, sr = sf.read(SFX_DIR / f, dtype="float32", always_2d=True); y = y.mean(axis=1)
+    if sr != SR: y = librosa.resample(y, orig_sr=sr, target_sr=SR)
+    y = y / (np.abs(y).max() + 1e-9) * 0.8
+    return y
+
 SONS = {"plim": plim, "notif": notif, "tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser, "clack": clack, "beep": beep}
 
 def main():
@@ -97,7 +110,9 @@ def main():
         if s.get("kind") == "clareia":  # explosão de luz: subida até o instante, estrondo grave e estouro de ruído
             put(riser(1.2), s["tlight"] - 1.2, 0.8); put(thump(1.4), s["tlight"], 1.3); put(whoosh(0.9, 200, 7000), s["tlight"] - 0.05, 1.0)
     # eventos explícitos do brief ("sfx": [{at, type, g?, d?}]) e um tique a cada horário novo do relógio do canto
-    for k in B.get("sfx", []): put(SONS[k["type"]](k["d"]) if "d" in k else SONS[k["type"]](), k["at"], k.get("g", 1.0))
+    for k in B.get("sfx", []):
+        if k["type"] == "arq": put(arq(k["f"]), k["at"], k.get("g", 1.0)); continue
+        put(SONS[k["type"]](k["d"]) if "d" in k else SONS[k["type"]](), k["at"], k.get("g", 1.0))
     for c in B.get("clock", [])[1:]: put(tick(), c["at"], 0.8); put(tick(), c["at"] + 0.5, 0.5)
     track = track / max(1e-9, np.abs(track).max()) * a.gain
     v, sr = sf.read(a.voice, dtype="float64")
