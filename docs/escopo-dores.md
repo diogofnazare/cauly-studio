@@ -77,6 +77,8 @@ Os Reels deste escopo são para quem ainda não conhece a Cauly. Por isso:
 | 02/11/2026 | B | Reels "Um plano só" | `briefs/2026-11-02-d2-um-plano-so-reels.json` |
 | 02/11/2026 | A | Reels "O que ela contou", variação quadro | `briefs/2026-11-02-d1-o-que-ela-contou-quadro-reels.json` |
 | 02/11/2026 | B | Reels "Um plano só", variação quadro | `briefs/2026-11-02-d2-um-plano-so-quadro-reels.json` |
+| 02/11/2026 | A | Reels "O que ela contou", editorial (meio termo, atual) | `briefs/2026-11-02-d1-o-que-ela-contou-editorial-reels.json` |
+| 02/11/2026 | B | Reels "Um plano só", editorial (meio termo, atual) | `briefs/2026-11-02-d2-um-plano-so-editorial-reels.json` |
 
 ## 6. Próximo passo (ainda não começar)
 **Programa de indicação:** marketing do programa em que só entra quem é indicado por outra nutricionista. Antes de
