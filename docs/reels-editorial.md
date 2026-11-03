@@ -30,3 +30,13 @@ bash engine/tools/geradores/refazer_e.sh d1 d2      # briefs, sfx, trilha, rende
 python engine/render.py sheet templates/reels-editorial --data briefs/X.json --out out/X-sheet.png --every 1
 python engine/tools/area_segura.py briefs/X.json --template templates/reels-editorial
 ```
+
+## Meio termo (Diego, 02/11, 23:46)
+"Ainda sinto falta de um motion que faz a conexão entre os vídeos, que faz animações de partes dos textos." Mantida a
+imagem real; voltou a energia do modelo quadro:
+- **Passagens que ligam as cenas** (`tr`, escolhidas por `liga()` em `briefs_e.py`): `marca` (o destaque do bloco que
+  termina cresce até cobrir a tela e se abre para a cena nova), `empurra` (a cena nova empurra a antiga, com rastro) e
+  `linha` (uma linha clara sobe revelando a cena nova). Alternadas, nunca a mesma três vezes seguidas.
+- **Texto com mais vida:** a linha forte de cada bloco entra de um jeito (`a`: zoom, letra, desliza, sobe); o destaque
+  dá um soco quando termina de pintar; `risca` corta uma linha quando a voz desmente ("que fechou.").
+- **Soco na imagem** nas palavras com destaque (`punch`), com impacto baixo no som.

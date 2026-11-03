@@ -74,27 +74,111 @@
    "d": 0.6
   },
   {
+   "at": 1.98,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 4.5,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 6.32,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 8.85,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 12.71,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 15.01,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 16.27,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 18.66,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 21.6,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 24.09,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 25.65,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 29.21,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 32.06,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 12.75,
+   "type": "arq",
+   "g": 0.45,
+   "f": "kenney/interface-sounds/scratch_002.ogg"
+  },
+  {
    "at": 0.5,
    "type": "arq",
    "g": 0.22,
    "f": "kenney/interface-sounds/pluck_001.ogg"
   },
   {
-   "at": 2.28,
+   "at": 2.3,
    "type": "whoosh",
-   "g": 0.28,
-   "d": 0.5
+   "g": 0.4,
+   "d": 0.4
   },
   {
    "at": 2.56,
    "type": "arq",
-   "g": 0.22,
-   "f": "kenney/rpg-audio/cloth4.ogg"
+   "g": 0.35,
+   "f": "kenney/impact-sounds/impactSoft_heavy_001.ogg"
   },
   {
-   "at": 4.02,
+   "at": 4.22,
    "type": "whoosh",
-   "g": 0.28,
+   "g": 0.3,
    "d": 0.5
   },
   {
@@ -164,16 +248,16 @@
    "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
   },
   {
-   "at": 16.77,
+   "at": 16.79,
    "type": "whoosh",
-   "g": 0.28,
-   "d": 0.5
+   "g": 0.4,
+   "d": 0.4
   },
   {
    "at": 17.05,
    "type": "arq",
-   "g": 0.22,
-   "f": "kenney/rpg-audio/cloth4.ogg"
+   "g": 0.35,
+   "f": "kenney/impact-sounds/impactSoft_heavy_001.ogg"
   },
   {
    "at": 17.37,
@@ -182,9 +266,9 @@
    "f": "kenney/interface-sounds/confirmation_001.ogg"
   },
   {
-   "at": 21.77,
+   "at": 21.97,
    "type": "whoosh",
-   "g": 0.28,
+   "g": 0.3,
    "d": 0.5
   },
   {
@@ -194,9 +278,9 @@
    "f": "kenney/rpg-audio/cloth4.ogg"
   },
   {
-   "at": 25.69,
+   "at": 25.89,
    "type": "whoosh",
-   "g": 0.28,
+   "g": 0.3,
    "d": 0.5
   },
   {
@@ -224,9 +308,9 @@
    "f": "kenney/interface-sounds/select_003.ogg"
   },
   {
-   "at": 29.95,
+   "at": 30.15,
    "type": "whoosh",
-   "g": 0.28,
+   "g": 0.3,
    "d": 0.5
   },
   {
@@ -248,9 +332,9 @@
    "d": 0.5
   },
   {
-   "at": 33.08,
+   "at": 33.28,
    "type": "whoosh",
-   "g": 0.28,
+   "g": 0.3,
    "d": 0.5
   },
   {
@@ -302,7 +386,9 @@
    "foco": [
     40,
     55
-   ]
+   ],
+   "tr": "marca",
+   "deBloco": 0
   },
   {
    "tipo": "doc",
@@ -361,7 +447,8 @@
    "refaz": 15.22,
    "tremer": [
     13.73
-   ]
+   ],
+   "tr": "empurra"
   },
   {
    "tipo": "fila",
@@ -377,7 +464,9 @@
    "ok": "pronto",
    "esp": "esperando",
    "at1": 17.37,
-   "atn": 18.96
+   "atn": 18.96,
+   "tr": "marca",
+   "deBloco": 6
   },
   {
    "tipo": "clip",
@@ -391,12 +480,12 @@
     50,
     50
    ],
-   "vel": 0.45
+   "vel": 0.45,
+   "tr": "linha"
   },
   {
    "tipo": "selecao",
    "at": 25.99,
-   "ent": "funde",
    "t0": 26.29,
    "n": 12,
    "sel": [
@@ -404,15 +493,16 @@
     7,
     9
    ],
-   "tsel": 28.64
+   "tsel": 28.64,
+   "tr": "empurra"
   },
   {
    "tipo": "direct",
    "at": 30.25,
-   "ent": "funde",
    "msg": "Quero testar",
    "tmsg": 31.45,
-   "tenvia": 32.88
+   "tenvia": 32.88,
+   "tr": "empurra"
   },
   {
    "tipo": "fim",
@@ -431,7 +521,8 @@
     {
      "t": "==acabou==",
      "at": 1.45,
-     "s": "big"
+     "s": "big",
+     "a": "zoom"
     },
     {
      "t": "faz tempo.",
@@ -439,19 +530,22 @@
      "s": "med"
     }
    ],
-   "out": 2.43
+   "out": 2.53,
+   "fica": true
   },
   {
    "linhas": [
     {
      "t": "O plano dela,",
      "at": 2.73,
-     "s": "med"
+     "s": "med",
+     "a": "desliza"
     },
     {
      "t": "==não.==",
      "at": 3.85,
-     "s": "big"
+     "s": "big",
+     "a": "letra"
     }
    ],
    "out": 4.07
@@ -466,7 +560,8 @@
     {
      "t": "==outra paciente.==",
      "at": 5.75,
-     "s": "big"
+     "s": "big",
+     "a": "desliza"
     }
    ],
    "out": 6.4
@@ -476,7 +571,8 @@
     {
      "t": "Troca.",
      "at": 6.75,
-     "s": "big"
+     "s": "big",
+     "a": "sobe"
     },
     {
      "t": "==Refaz.==",
@@ -501,7 +597,9 @@
     {
      "t": "que ==fechou.==",
      "at": 12.14,
-     "s": "big"
+     "s": "big",
+     "risca": 12.75,
+     "a": "zoom"
     }
    ],
    "out": 12.55
@@ -511,12 +609,14 @@
     {
      "t": "ela não come",
      "at": 12.85,
-     "s": "med"
+     "s": "med",
+     "a": "desliza"
     },
     {
      "t": "==de manhã.==",
      "at": 14.27,
-     "s": "big"
+     "s": "big",
+     "a": "letra"
     }
    ],
    "out": 14.65
@@ -531,22 +631,26 @@
     {
      "t": "o dia ==inteiro.==",
      "at": 15.65,
-     "s": "big"
+     "s": "big",
+     "a": "desliza"
     }
    ],
-   "out": 16.82
+   "out": 17.02,
+   "fica": true
   },
   {
    "linhas": [
     {
      "t": "E isso foi",
      "at": 17.27,
-     "s": "med"
+     "s": "med",
+     "a": "desliza"
     },
     {
      "t": "==um plano só.==",
      "at": 18.04,
-     "s": "big"
+     "s": "big",
+     "a": "sobe"
     }
    ],
    "out": 18.66
@@ -561,7 +665,8 @@
     {
      "t": "==esperando.==",
      "at": 21.07,
-     "s": "big"
+     "s": "big",
+     "a": "zoom"
     }
    ],
    "out": 21.82
@@ -571,12 +676,14 @@
     {
      "t": "Você também tem",
      "at": 22.37,
-     "s": "med"
+     "s": "med",
+     "a": "desliza"
     },
     {
      "t": "esse ==problema?==",
      "at": 23.35,
-     "s": "big"
+     "s": "big",
+     "a": "letra"
     }
    ],
    "out": 23.96
@@ -591,7 +698,8 @@
     {
      "t": "==resolver isso.==",
      "at": 25.08,
-     "s": "big"
+     "s": "big",
+     "a": "desliza"
     }
    ],
    "out": 25.84
@@ -601,17 +709,20 @@
     {
      "t": "Poucas nutricionistas",
      "at": 26.29,
-     "s": "med"
+     "s": "med",
+     "a": "desliza"
     },
     {
      "t": "para ==testar==",
      "at": 28.64,
-     "s": "big"
+     "s": "big",
+     "a": "sobe"
     },
     {
      "t": "o que estamos construindo.",
      "at": 29.18,
-     "s": "med"
+     "s": "med",
+     "a": "desliza"
     }
    ],
    "out": 30.1
@@ -621,7 +732,8 @@
     {
      "t": "Quer testar?",
      "at": 30.55,
-     "s": "big"
+     "s": "big",
+     "a": "zoom"
     },
     {
      "t": "Chama a gente no ==direct.==",
@@ -631,6 +743,21 @@
    ],
    "out": 32.98
   }
+ ],
+ "punch": [
+  2.0,
+  4.52,
+  6.34,
+  8.87,
+  12.73,
+  15.03,
+  16.29,
+  18.68,
+  21.62,
+  24.11,
+  25.67,
+  29.23,
+  32.08
  ],
  "legenda": {
   "densidade": "media",

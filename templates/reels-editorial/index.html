@@ -39,6 +39,14 @@
 .mk::before { content: ""; position: absolute; left: -.08em; right: -.08em; top: .08em; bottom: -.02em; background: var(--green-soft);
   transform: scaleX(var(--p, 0)); transform-origin: 0 50%; z-index: -1; border-radius: .1em; }
 
+.ln.a-letra .w, .ln.a-desliza .w, .ln.a-zoom .w { overflow: visible; }
+.ln.a-zoom { transform-origin: 0 80%; will-change: transform; }
+.ln .rs { position: absolute; left: -.04em; top: 52%; height: .09em; width: calc(100% + .08em); background: var(--green-soft); transform-origin: 0 50%; transform: scaleX(0); z-index: 2; border-radius: .05em; }
+.mk { will-change: transform; transform-origin: 0 60%; }
+/* passagens que ligam uma cena à outra */
+.tro { position: absolute; z-index: 70; background: var(--green-soft); will-change: left, top, width, height; display: none; border-radius: 14px; }
+.trl { position: absolute; left: 0; width: 1080px; height: 8px; z-index: 70; background: var(--green-soft); display: none; box-shadow: 0 0 40px color-mix(in srgb, var(--green-soft) 60%, transparent); }
+
 /* falas da paciente */
 .fr { position: absolute; font: 400 60px/1.1 var(--serif); color: var(--paper); white-space: nowrap; will-change: transform, opacity, filter;
   text-shadow: 0 2px 24px rgba(0,0,0,.45); }
@@ -107,20 +115,35 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, cenas: [{ at: 0, ti
 
   /* ---------- texto (igual ao padrão: linhas sobem de dentro da máscara, um destaque por bloco) ---------- */
   const blocos = (D.blocos || []).map((B) => { const el = mk("div", "blk", TX); if (B.y) el.style.top = B.y + "px";
-    const ls = B.linhas.map((L) => { const ln = mk("div", "ln " + (L.s || "big"), el); const ws = [], mks = [];
+    const ls = B.linhas.map((L) => { const ln = mk("div", "ln " + (L.s || "big") + (L.a ? " a-" + L.a : ""), el); const ws = [], mks = [];
       String(L.t).split(/(==.+?==)/).forEach((seg) => { if (!seg) return; const isMk = /^==.+==$/.test(seg); const host = isMk ? mk("span", "mk", ln) : ln; if (isMk) mks.push(host);
         seg.replace(/^==|==$/g, "").split(/(\s+)/).forEach((tok) => { if (!tok) return; if (/^\s+$/.test(tok)) { host.appendChild(document.createTextNode(" ")); return; }
           const w = mk("span", "w", host); ws.push(mk("span", "", w, tok.replace(/</g, "&lt;"))); }); });
-      return { ws, mks, L }; });
+      const rs = L.risca != null ? mk("i", "rs", ln) : null;
+      return { ws, mks, L, ln, rs }; });
     return { B, el, ls }; });
+  // animação de entrada de cada linha ("a"): sobe (padrão, de dentro da máscara), zoom (chega grande e assenta),
+  // letra (palavra a palavra, com desfoque), desliza (da esquerda). Destaque dá um soco ao terminar; "risca" corta a linha.
   const textoSeek = (t) => blocos.forEach(({ B, el, ls }) => { const out = B.out;
-    el.style.visibility = t < B.linhas[0].at - .05 || (out != null && t > out + .45) ? "hidden" : "visible";
-    ls.forEach(({ ws, mks, L }) => {
-      ws.forEach((s, i) => { const a = L.at + i * .045, p = prog(t, a, a + .42, ease.out); const q = out != null ? prog(t, out + i * .01, out + i * .01 + .2, ease.in) : 0;
-        s.style.transform = `translateY(${(1 - p) * 110 - q * 110}%)`; });
-      const fim = L.at + ws.length * .045 + .22; mks.forEach((m) => { const p = prog(t, fim, fim + .32, ease.inOut) * (out != null ? 1 - prog(t, out - .08, out + .06) : 1);
-        m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--ink) ${Math.round(clamp((p - .3) / .5) * 100)}%, var(--paper))`; });
+    el.style.visibility = t < B.linhas[0].at - .05 || (out != null && t > out + (B.fica ? .05 : .45)) ? "hidden" : "visible";
+    ls.forEach(({ ws, mks, L, ln, rs }) => { const an = L.a || "sobe";
+      ws.forEach((s, i) => { const q = out != null ? prog(t, out + i * .01, out + i * .01 + .2, ease.in) : 0;
+        if (an === "letra") { const a = L.at + i * .09, p = prog(t, a, a + .45, ease.out);
+          s.style.opacity = p * (1 - q); s.style.filter = `blur(${(1 - p) * 12}px)`; s.style.transform = `translateY(${(1 - p) * 40 - q * 60}px)`; }
+        else if (an === "desliza") { const a = L.at + i * .06, p = prog(t, a, a + .5, ease.out);
+          s.style.opacity = p * (1 - q); s.style.transform = `translateX(${(1 - p) * -80 - q * 60}px)`; }
+        else if (an === "zoom") { const p = prog(t, L.at, L.at + .2); s.style.opacity = p * (1 - q); s.style.transform = `translateY(${-q * 40}px)`; }
+        else { const a = L.at + i * .045, p = prog(t, a, a + .42, ease.out); s.style.transform = `translateY(${(1 - p) * 110 - q * 110}%)`; } });
+      if (an === "zoom") { const sp = spring(t, L.at, [14, 200, .7]); ln.style.transform = `scale(${t < L.at ? 1.4 : 1.4 - .4 * sp})`; }
+      const fim = L.at + (an === "letra" ? ws.length * .09 + .3 : ws.length * .045 + .22);
+      mks.forEach((m) => { const p = prog(t, fim, fim + .32, ease.inOut) * (out != null && !B.fica ? 1 - prog(t, out - .08, out + .06) : 1);
+        m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--ink) ${Math.round(clamp((p - .3) / .5) * 100)}%, var(--paper))`;
+        const u = t - (fim + .28); m.style.transform = u > 0 && u < .5 ? `scale(${1 + .07 * Math.exp(-u * 9) * Math.sin(Math.min(u * 16, Math.PI))})` : ""; });
+      if (rs) rs.style.transform = `scaleX(${prog(t, L.risca, L.risca + .3, ease.inOut)})`;
     }); });
+  // origem de cada passagem "marca": o destaque do bloco que termina na passagem
+  const fr0 = () => frame.getBoundingClientRect();
+  const caixa = (e) => { const f = fr0(), r = e.getBoundingClientRect(), k = f.width / 1080; return [(r.left - f.left) / k, (r.top - f.top) / k, r.width / k, r.height / k]; };
 
   /* ---------- falas da paciente: entram nítidas, saem desfocando; "apaga" tira letras (a memória falhando) ---------- */
   function falas(par, lista) {
@@ -212,16 +235,37 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, cenas: [{ at: 0, ti
   const CS = D.cenas.map((c, i) => { const el = mk("div", "cn", frame); el.style.zIndex = i + 1; const fn = CENA[c.tipo](el, c);
     const fim = D.cenas[i + 1] ? D.cenas[i + 1].at : D.duration; return { c, el, fn, fim, i }; });
 
+  const TRO = mk("div", "tro", frame), TRL = mk("div", "trl", frame);
+  const PUNCH = D.punch || [];
   const seek = async (t) => {
     pend.length = 0;
+    // soco: a imagem dá um pequeno empurrão nas palavras fortes
+    const pk = PUNCH.reduce((acc, a) => { const u = t - a; return u > 0 && u < .5 ? acc + .045 * Math.exp(-u * 8) * Math.sin(Math.min(u * 16, Math.PI)) : acc; }, 0);
+    TRO.style.display = TRL.style.display = "none";
+    CS.forEach(({ c }) => {
+      // passagem "marca": o destaque do texto cresce até cobrir a tela e se abre para a cena nova
+      if (c.tr === "marca" && t >= c.at - .3 && t < c.at + .3) { const mm = c.deBloco != null ? blocos[c.deBloco].ls.flatMap((l) => l.mks).pop() : null; const o = mm ? caixa(mm) : (c.de || [96, 300, 400, 110]);
+        TRO.style.display = "block";
+        if (t < c.at) { const q = ease.in(prog(t, c.at - .3, c.at)); const [x, y, w, h] = o;
+          Object.assign(TRO.style, { left: x * (1 - q) + "px", top: y * (1 - q) + "px", width: w + (1080 - w) * q + "px", height: h + (1920 - h) * q + "px", borderRadius: 14 * (1 - q) + "px" }); }
+        else { const q = ease.out(prog(t, c.at, c.at + .3)); Object.assign(TRO.style, { left: "0px", width: "1080px", top: q * 1920 + "px", height: (1 - q) * 1920 + "px", borderRadius: "0px" }); } }
+    });
     CS.forEach(({ c, el, fn, fim, i }) => {
-      const vis = t >= c.at - .02 && t < fim + .02; el.style.display = vis ? "block" : "none"; if (!vis) return;
+      const nx = D.cenas[i + 1]; const extra = nx && (nx.tr === "linha" || nx.tr === "empurra") ? .42 : nx && nx.tr === "marca" ? .05 : .02;
+      const vis = t >= c.at - .02 && t < fim + extra; el.style.display = vis ? "block" : "none"; if (!vis) return;
       const lt = t - c.at;
+      // passagem "linha": uma linha clara sobe e vai revelando a cena nova por baixo dela
+      if (c.tr === "linha") { const q = prog(t, c.at - .02, c.at + .4, ease.inOut); el.style.clipPath = `inset(${(1 - q) * 100}% 0 0 0)`;
+        if (q > 0 && q < 1) { TRL.style.display = "block"; TRL.style.top = (1 - q) * 1920 - 4 + "px"; } }
       // entrada: corte seco com empurrão curto (ou cortina para "cortina")
       const q = prog(t, c.at, c.at + .5, ease.out);
       if (c.ent === "cortina") { el.style.clipPath = `inset(${(1 - prog(t, c.at, c.at + .45, ease.inOut)) * 100}% 0 0 0)`; el.style.transform = ""; }
       else if (c.ent === "funde") { el.style.opacity = prog(t, c.at, c.at + .35); el.style.transform = ""; }
-      else el.style.transform = i ? `scale(${1.05 - .05 * q})` : "";
+      else el.style.transform = `scale(${(i ? 1.05 - .05 * q : 1) * (1 + pk)})`;
+      // passagem "empurra": a cena nova empurra a antiga para a esquerda, com rastro de movimento
+      const ep = (a) => ease.inOut(prog(t, a - .04, a + .38)); el.style.filter = "";
+      if (c.tr === "empurra" && t < c.at + .4) { const q = ep(c.at); el.style.transform = `translateX(${(1 - q) * 1080}px) scale(${1 + pk})`; el.style.filter = q > 0 && q < 1 ? `blur(${Math.sin(q * Math.PI) * 6}px)` : ""; }
+      if (nx && nx.tr === "empurra" && t >= nx.at - .04) { const q = ep(nx.at); el.style.transform = `translateX(${-q * 1080}px)`; el.style.filter = `blur(${Math.sin(q * Math.PI) * 6}px)`; }
       fn(t, lt, fim - c.at);
     });
     textoSeek(t); Cauly.grain(grao, t, .07);

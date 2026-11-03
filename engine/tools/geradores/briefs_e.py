@@ -29,8 +29,8 @@ def fecho(r, ip, clip):
     a0, aq = A(r, ip), W(r, ip, "A gente")
     a1, a2 = A(r, ip + 1), A(r, ip + 2); ts = W(r, ip + 1, "pra testar"); tf = round(max(E(r, ip + 2) + .55, a2 + 2.4), 2)
     cs = [cena("clip", a0 - .3, src=V + clip[0], zoom=[1.04, 1.12], foco=clip[1], vel=clip[2] if len(clip) > 2 else 1),
-          cena("selecao", a1 - .3, ent="funde", t0=a1, n=12, sel=[2, 7, 9], tsel=ts),
-          cena("direct", a2 - .3, ent="funde", msg="Quero testar", tmsg=W(r, ip + 2, "Chama", .1), tenvia=round(E(r, ip + 2) + .05, 2)),
+          cena("selecao", a1 - .3, t0=a1, n=12, sel=[2, 7, 9], tsel=ts),
+          cena("direct", a2 - .3, msg="Quero testar", tmsg=W(r, ip + 2, "Chama", .1), tenvia=round(E(r, ip + 2) + .05, 2)),
           cena("fim", tf, ent="funde")]
     bs = [blo([ln("Você também tem", a0, "med"), ln("esse ==problema?==", W(r, ip, "esse"))], out=aq - .32),
           blo([ln("A gente quer", aq, "med"), ln("==resolver isso.==", W(r, ip, "resolver"))], out=a1 - .45),
@@ -83,7 +83,7 @@ def d2():
           blo([ln("O plano dela,", a[1], "med"), ln("==não.==", W(r, 1, "não"))], out=a[2] - .4),
           blo([ln("Você abre o modelo de", a[2], "med"), ln("==outra paciente.==", W(r, 2, "outra"))], out=a[3] - .35),
           blo([ln("Troca.", W(r, 3, "troca")), ln("==Refaz.==", W(r, 3, "refaz")), ln("Confere.", W(r, 3, "confere"))], out=a[4] - .35),
-          blo([ln("Quando parece", a[4], "med"), ln("que ==fechou.==", W(r, 4, "que fechou"))], out=W(r, 4, "lembra") - .3),
+          blo([ln("Quando parece", a[4], "med"), dict(ln("que ==fechou.==", W(r, 4, "que fechou")), risca=W(r, 4, "lembra", -.1))], out=W(r, 4, "lembra") - .3),
           blo([ln("ela não come", W(r, 4, "lembra"), "med"), ln("==de manhã.==", W(r, 4, "de manhã"))], out=a[5] - .35),
           blo([ln("Aí refaz", a[5], "med"), ln("o dia ==inteiro.==", W(r, 5, "o dia"))], out=a[6] - .45),
           blo([ln("E isso foi", a[6], "med"), ln("==um plano só.==", W(r, 6, "um plano"))], out=W(r, 6, "Os outros") - .3),
@@ -91,13 +91,53 @@ def d2():
     fc, fb, dur = fecho(r, 7, ("celular-maos.webm", [50, 50], .45))
     return cs + fc, bs + fb, dur
 
+# ---------- meio termo (Diego, 02/11 23:46): passagens animadas que ligam as cenas e texto com mais vida ----------
+ANIM_BIG = ["zoom", "letra", "desliza", "sobe"]
+def fim_mk(B):
+    L = [L for L in B["linhas"] if "==" in L["t"]][-1]; nw = len(L["t"].replace("==", "").split())
+    return L["at"] + (nw * .09 + .3 if L.get("a") == "letra" else nw * .045 + .22) + .32
+def liga(cs, bs):
+    """Passagens: "marca" (o destaque do bloco que termina cresce até cobrir a tela e se abre para a cena nova) e
+    "linha" (uma linha clara sobe revelando a cena nova), alternadas. Cada bloco ganha uma entrada diferente na
+    linha forte, e a imagem dá um soco quando o destaque fecha."""
+    for n, B in enumerate(bs):
+        bigs = [L for L in B["linhas"] if L["s"] == "big"]
+        if bigs and "a" not in bigs[0]: bigs[0]["a"] = ANIM_BIG[n % len(ANIM_BIG)]
+        for L in B["linhas"]:
+            if L["s"] == "med" and n % 2 and "a" not in L: L["a"] = "desliza"
+    k = 0
+    for i, c in enumerate(cs):
+        if not i or c.get("ent") == "funde" or c["tipo"] == "fim":
+            if c["tipo"] == "clip" and i: c["ent"] = "corte"; c["tr"] = "marca"  # pergunta do fecho entra pela marca
+            else: continue
+        T = c["at"]
+        cand = [j for j, B in enumerate(bs) if B.get("out") is not None and T - 1.0 <= B["out"] <= T + .05 and any("==" in L["t"] for L in B["linhas"])]
+        # a marca só vale se o destaque já terminou de pintar antes das palavras saírem
+        cand = [j for j in cand if fim_mk(bs[j]) <= T - .4]
+        if (k % 2 == 0 or c.get("tr") == "marca") and cand:
+            j = cand[-1]; c["tr"] = "marca"; c["deBloco"] = j; bs[j]["out"] = round(T - .05, 2); bs[j]["fica"] = True; c.pop("ent", None)
+        else:
+            c["tr"] = "empurra" if (k // 2) % 2 == 0 else "linha"; c.pop("ent", None)
+        k += 1
+    punch = []
+    for B in bs:
+        for L in B["linhas"]:
+            if "==" in L["t"]:
+                nw = len(L["t"].replace("==", "").split()); punch.append(round(L["at"] + (nw * .09 + .58 if L.get("a") == "letra" else nw * .045 + .5), 2))
+    return punch
+
 # ---------- som: discreto, de estúdio (Kenney CC0 do acervo) ----------
-def sfx(cs, bs):
+def sfx(cs, bs, punch=()):
     s = []; add = lambda at, ty, g, **k: s.append(dict({"at": round(max(0, at), 2), "type": ty, "g": g}, **k))
     arq = lambda at, f, g: add(at, "arq", g, f=K + f)
     arq(0.02, "impact-sounds/impactSoft_heavy_001.ogg", .55); add(0, "whoosh", .3, d=.6)
+    for a in punch: arq(a - .02, "impact-sounds/impactSoft_medium_002.ogg", .3)
+    for B in bs:
+        for L in B["linhas"]:
+            if L.get("risca") is not None: arq(L["risca"], "interface-sounds/scratch_002.ogg", .45)
     for i, c in enumerate(cs):
-        if i: add(c["at"] - .3, "whoosh", .28, d=.5); arq(c["at"] - .02, "rpg-audio/cloth4.ogg", .22)
+        if i and c.get("tr") == "marca": add(c["at"] - .28, "whoosh", .4, d=.4); arq(c["at"] - .02, "impact-sounds/impactSoft_heavy_001.ogg", .35)
+        elif i: add(c["at"] - .1, "whoosh", .3, d=.5); arq(c["at"] - .02, "rpg-audio/cloth4.ogg", .22)
         for f in c.get("falas", []):
             if f.get("apaga") is None: arq(f["at"], "interface-sounds/pluck_001.ogg", .22)
         if c["tipo"] == "paineis":
@@ -138,10 +178,11 @@ if __name__ == "__main__":
         cs, bs, dur = fn()
         for c in cs:
             if "from_" in c: c["from"] = c.pop("from_")
+        punch = liga(cs, bs)
         leg = dict(BD[r]["legenda"]); leg["alt"] = ALT[r]
         leg["instagram"] = leg["instagram"].replace("para testar o que a gente está construindo", "para testar o que estamos construindo")
         f = f"briefs/2026-11-02-{r}-{R[r][0]}-editorial-reels.json"
         out = {"_nota": "Direção editorial (02/11/2026, 22:56) de " + BD[r]["nota"], "estilo": "editorial", "size": [1080, 1920], "fps": 30,
-               "duration": dur, "vo": FR[r], "keywords": [], "sfx": sfx(cs, bs), "segments": [], "cenas": cs, "blocos": bs, "legenda": leg}
+               "duration": dur, "vo": FR[r], "keywords": [], "sfx": sfx(cs, bs, punch), "segments": [], "cenas": cs, "blocos": bs, "punch": punch, "legenda": leg}
         json.dump(out, open(f, "w"), ensure_ascii=False, indent=1)
         print(f, dur)
