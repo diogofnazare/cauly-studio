@@ -58,6 +58,24 @@ svg.tr path.tracejado { stroke: var(--muted); stroke-dasharray: 2 16; }
 .mem .in { width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, var(--paper) 0%, var(--green-soft) 60%, color-mix(in srgb, var(--green-soft) 0%, transparent) 72%); }
 .poeira { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-2); will-change: transform, opacity; }
 
+.el.esq > .in { transform: translate(0, -50%); }
+.painel .in { background: var(--paper); border: 2px solid var(--border); border-radius: 30px; }
+.painel.esq > .in { transform: translate(0, -50%); }
+.item .in { display: flex; align-items: center; gap: 30px; width: 840px; height: 150px; padding: 0 36px; background: var(--paper); border-radius: 28px;
+  box-shadow: 0 18px 44px rgba(32,35,30,.08), 0 2px 6px rgba(32,35,30,.05); }
+.item .ico { flex: none; width: 74px; height: 74px; border-radius: 20px; background: var(--surface); position: relative; }
+.item .ico.caderno::before { content: ""; position: absolute; inset: 18px 20px; background: repeating-linear-gradient(180deg, var(--ink-2) 0 3px, transparent 3px 11px); }
+.item .ico.celular::before { content: ""; position: absolute; left: 25px; top: 14px; width: 24px; height: 46px; border: 3px solid var(--ink-2); border-radius: 7px; box-sizing: border-box; }
+.item .ico.memoria::before { content: ""; position: absolute; inset: 17px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, var(--paper), var(--moss) 120%); }
+.item .tx { display: flex; flex-direction: column; gap: 12px; }
+.item .tx small { font: 600 24px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.item .tx span { font: 400 50px/1 var(--serif); color: var(--ink); white-space: nowrap; }
+.opcao .in { display: flex; align-items: center; gap: 30px; width: 840px; height: 132px; padding: 0 40px; border-radius: 28px; background: var(--paper); border: 2px solid var(--border);
+  font: 700 56px/1 var(--sans); letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
+.opcao .rd { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--ink-2); position: relative; }
+.opcao .rd::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--moss); transform: scale(var(--q, 0)); }
+.opcao .in { border-color: color-mix(in srgb, var(--moss) calc(var(--q, 0) * 100%), var(--border)); }
+
 /* texto padrão */
 #txt { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
 .blk { position: absolute; left: 96px; top: 300px; width: 880px; }
@@ -110,6 +128,15 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
     rot(e, a) { mk("div", "in", e, esc(a.t)); },
     chip(e, a) { const i = mk("div", "in", e, esc(a.t)); return (t) => e.classList.toggle("on", (a.liga || []).filter((x) => t >= x).length % 2 === 1); },
     cad(e) { mk("div", "in", e); }, mem(e) { mk("div", "in", e); },
+    // painel: fundo de papel que cresce por trás de outros elementos (w e h nos quadros-chave)
+    painel(e, a) { const i = mk("div", "in", e); return (t, v) => { i.style.width = v.w + "px"; i.style.height = v.h + "px"; }; },
+    // item: ícone geométrico + rótulo + o que a paciente disse ("borra" desfoca o texto: a memória)
+    item(e, a) { const i = mk("div", "in", e, `<div class="ico ${a.ico}"></div><div class="tx"><small>${esc(a.rot)}</small><span>${esc(a.t)}</span></div>`);
+      const sp = i.querySelector(".tx span"); return (t) => { const b = a.borra ? a.borra.reduce((acc, [x, v]) => (t >= x ? v : acc), 0) : 0; sp.style.filter = b ? `blur(${b}px)` : ""; }; },
+    // opção de resposta com marcador que liga e desliga nos tempos "liga" (alternando)
+    opcao(e, a) { const i = mk("div", "in", e, `<div class="rd"></div>${esc(a.t)}`);
+      return (t) => { const ls = (a.liga || []).filter((x) => t >= x); const on = ls.length % 2 === 1; const last = ls[ls.length - 1];
+        const q = last == null ? 0 : (on ? prog(t, last, last + .3, ease.out) : 1 - prog(t, last, last + .3, ease.out)); i.style.setProperty("--q", q); }; },
     cel(e) { const i = mk("div", "in", e); const s = mk("div", "", i);
       [[18, 30, 110, ""], [52, 80, 120, "e"], [18, 130, 90, ""], [40, 180, 112, "e"]].forEach(([l, t, w, c]) => { const b = mk("b", c, s); Object.assign(b.style, { left: l + "px", top: t + "px", width: w + "px" }); }); },
     // linha: de (x1,y1) até (x2,y2), em coordenadas do mundo; "p" no quadro-chave é quanto já foi desenhado
@@ -125,7 +152,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
       return (t) => ls.forEach(({ L, tr, ok, vz }) => { const p = L.enche != null ? prog(t, L.enche, L.enche + .4, ease.out) : 0; tr.style.transform = `scaleX(${p})`;
         const q = L.ok != null ? prog(t, L.ok, L.ok + .45, ease.inOut) : 0; ok.style.transform = `scaleX(${q})`; vz.style.opacity = 1 - Math.max(p, q); }); },
   };
-  const ELS = (D.els || []).map((a, k) => { const e = mk("div", "el " + a.tipo, MUNDO); e.style.zIndex = a.z ?? k + 1;
+  const ELS = (D.els || []).map((a, k) => { const e = mk("div", "el " + a.tipo + (a.ancora === "esq" ? " esq" : ""), MUNDO); e.dataset.id = a.id || a.tipo + k; if (a.sobre) e.dataset.sobre = "1"; e.style.zIndex = a.z ?? k + 1;
     const f = TIPOS[a.tipo](e, a); return { a, e, f, in: e.firstElementChild }; });
 
   // poeira: o que ela contou se desfaz em partículas que caem
@@ -148,9 +175,9 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
         s.style.transform = `translateY(${(1 - p) * 105 - q * 105}%)`; });
       const sc = spring(t, L.at, [14, 170, .8]); ln.style.transform = t < L.at ? "" : `scale(${1.08 - .08 * Math.min(sc, 1.2)})`;
       const fim = L.at + ws.length * passo + .25;
-      mks.forEach((m) => { const p = prog(t, fim, fim + .32, ease.inOut) * (out != null ? 1 - prog(t, out - .08, out + .06) : 1);
+      mks.forEach((m) => { const p = prog(t, fim + .1, fim + .75, ease.inOut) * (out != null ? 1 - prog(t, out - .2, out + .05) : 1);
         m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--paper) ${Math.round(clamp((p - .3) / .5) * 100)}%, var(--ink))`;
-        const u = t - (fim + .28); m.style.transform = u > 0 && u < .5 ? `scale(${1 + .07 * Math.exp(-u * 9) * Math.sin(Math.min(u * 16, Math.PI))})` : ""; }); }); });
+      }); }); });
 
   const fimEl = D.fim != null ? (() => { const f = mk("div", "fim", frame); Cauly.logo(mk("div", "", f), "../../", "dark"); return f; })() : null;
 
