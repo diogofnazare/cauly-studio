@@ -1,0 +1,2398 @@
+{
+ "_nota": "Motion design próprio (03/11/2026) de Reels d1 (02/11/2026), dor A do escopo (docs/escopo-dores.md): a paciente conta tudo na consulta, mas a prescrição acontece depois, com o que ela contou espalhado entre caderno, WhatsApp e memória; fica a dúvida (leite: intolerância ou não gostava?) e a nutri prescreve com o que deu pra lembrar. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
+ "estilo": "motion",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 34.67,
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 2.54,
+   "text": "A paciente te contou tudo na consulta."
+  },
+  {
+   "at": 2.79,
+   "end": 4.8,
+   "text": "Só que você não prescreve na consulta."
+  },
+  {
+   "at": 5.1,
+   "end": 7.29,
+   "text": "Prescreve depois, com o plano aberto,"
+  },
+  {
+   "at": 7.44,
+   "end": 12.33,
+   "text": "e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória."
+  },
+  {
+   "at": 12.63,
+   "end": 18.06,
+   "text": "Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava?"
+  },
+  {
+   "at": 18.66,
+   "end": 21.27,
+   "text": "No fim, você prescreve com o que deu pra lembrar."
+  },
+  {
+   "at": 21.87,
+   "end": 25.36,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 25.71,
+   "end": 29.86,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
+  },
+  {
+   "at": 30.11,
+   "end": 32.32,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.02,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_heavy_001.ogg",
+   "g": 0.5
+  },
+  {
+   "at": 0,
+   "type": "arq",
+   "f": "kenney/interface-sounds/pluck_001.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 0.25,
+   "type": "arq",
+   "f": "kenney/interface-sounds/pluck_002.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 0.55,
+   "type": "arq",
+   "f": "kenney/interface-sounds/pluck_001.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 0.85,
+   "type": "arq",
+   "f": "kenney/interface-sounds/pluck_002.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 1.15,
+   "type": "arq",
+   "f": "kenney/interface-sounds/pluck_001.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 1.46,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 2.75,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.5
+  },
+  {
+   "at": 3.2,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_001.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 5.69,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 6.17,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookPlace1.ogg",
+   "g": 0.5
+  },
+  {
+   "at": 7.25,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.5
+  },
+  {
+   "at": 9.71,
+   "type": "arq",
+   "f": "kenney/rpg-audio/cloth2.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 9.86,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_001.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 10.48,
+   "type": "arq",
+   "f": "kenney/rpg-audio/cloth2.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 10.63,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_002.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 11.31,
+   "type": "arq",
+   "f": "kenney/rpg-audio/cloth2.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 11.46,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_003.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 12.4,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.5
+  },
+  {
+   "at": 15.65,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_002.ogg",
+   "g": 0.4
+  },
+  {
+   "at": 16.59,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_003.ogg",
+   "g": 0.4
+  },
+  {
+   "at": 17.09,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_001.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 17.59,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_001.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 18.55,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.5
+  },
+  {
+   "at": 18.75,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookPlace2.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 19.99,
+   "type": "arq",
+   "f": "kenney/interface-sounds/scratch_002.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 20.34,
+   "type": "arq",
+   "f": "kenney/interface-sounds/scratch_002.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 24.62,
+   "type": "arq",
+   "f": "kenney/interface-sounds/confirmation_001.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 24.84,
+   "type": "arq",
+   "f": "kenney/interface-sounds/confirmation_001.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 28.14,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_004.ogg",
+   "g": 0.4
+  },
+  {
+   "at": 28.3,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_005.ogg",
+   "g": 0.4
+  },
+  {
+   "at": 28.46,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_006.ogg",
+   "g": 0.4
+  },
+  {
+   "at": 25.51,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.5
+  },
+  {
+   "at": 30.41,
+   "type": "arq",
+   "f": "kenney/interface-sounds/pluck_002.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 32.42,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.5
+  },
+  {
+   "at": 32.77,
+   "type": "arq",
+   "f": "kenney/interface-sounds/confirmation_002.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 2.13,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 4.8,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 6.42,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 9.29,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 14.03,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 21.26,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 23.46,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 25.15,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 28.95,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 31.67,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg",
+   "g": 0.25
+  }
+ ],
+ "segments": [],
+ "els": [
+  {
+   "tipo": "ponto",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0,
+    "o": 1
+   },
+   "kf": [
+    {
+     "t": 0,
+     "d": 0.5,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 2.85,
+     "d": 0.3,
+     "e": "in",
+     "s": 0
+    }
+   ],
+   "dia": 56
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.15,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": -0.05,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": -0.05,
+     "d": 0.7,
+     "e": "mola",
+     "x": 330,
+     "y": 700,
+     "s": 1
+    },
+    {
+     "t": 0.65,
+     "d": 2.0,
+     "e": "inOut",
+     "y": 682,
+     "x": 322
+    },
+    {
+     "t": 2.85,
+     "d": 0.5,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.05,
+     "o": 0
+    }
+   ],
+   "t": "O leite me faz mal.",
+   "z": 20
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.15,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 0.25,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 0.25,
+     "d": 0.7,
+     "e": "mola",
+     "x": 560,
+     "y": 845,
+     "s": 1
+    },
+    {
+     "t": 0.95,
+     "d": 2.0,
+     "e": "inOut",
+     "y": 827,
+     "x": 568
+    },
+    {
+     "t": 2.9,
+     "d": 0.5,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.05,
+     "o": 0
+    }
+   ],
+   "t": "Não tomo café da manhã.",
+   "z": 21
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.15,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 0.55,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 0.55,
+     "d": 0.7,
+     "e": "mola",
+     "x": 300,
+     "y": 990,
+     "s": 1
+    },
+    {
+     "t": 1.25,
+     "d": 2.0,
+     "e": "inOut",
+     "y": 972,
+     "x": 292
+    },
+    {
+     "t": 2.95,
+     "d": 0.5,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.05,
+     "o": 0
+    }
+   ],
+   "t": "Treino à noite.",
+   "z": 22
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.15,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 0.85,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 0.85,
+     "d": 0.7,
+     "e": "mola",
+     "x": 700,
+     "y": 1120,
+     "s": 1
+    },
+    {
+     "t": 1.55,
+     "d": 2.0,
+     "e": "inOut",
+     "y": 1102,
+     "x": 708
+    },
+    {
+     "t": 3.0,
+     "d": 0.5,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.05,
+     "o": 0
+    }
+   ],
+   "t": "Durmo mal.",
+   "z": 23
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.15,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 1.15,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 1.15,
+     "d": 0.7,
+     "e": "mola",
+     "x": 480,
+     "y": 1255,
+     "s": 1
+    },
+    {
+     "t": 1.85,
+     "d": 2.0,
+     "e": "inOut",
+     "y": 1237,
+     "x": 472
+    },
+    {
+     "t": 3.05,
+     "d": 0.5,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.05,
+     "o": 0
+    }
+   ],
+   "t": "Tomo um remédio de manhã.",
+   "z": 24
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.1,
+    "o": 0,
+    "b": 2
+   },
+   "kf": [
+    {
+     "t": 1.46,
+     "d": 0.2,
+     "e": "out",
+     "o": 0.9
+    },
+    {
+     "t": 1.46,
+     "d": 0.6,
+     "e": "mola",
+     "x": 820,
+     "y": 700,
+     "s": 0.62
+    },
+    {
+     "t": 2.85,
+     "d": 0.45,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.03,
+     "o": 0
+    }
+   ],
+   "lw": 180,
+   "z": 10
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.1,
+    "o": 0,
+    "b": 2
+   },
+   "kf": [
+    {
+     "t": 1.52,
+     "d": 0.2,
+     "e": "out",
+     "o": 0.9
+    },
+    {
+     "t": 1.52,
+     "d": 0.6,
+     "e": "mola",
+     "x": 215,
+     "y": 845,
+     "s": 0.5
+    },
+    {
+     "t": 2.88,
+     "d": 0.45,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.03,
+     "o": 0
+    }
+   ],
+   "lw": 140,
+   "z": 11
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.1,
+    "o": 0,
+    "b": 2
+   },
+   "kf": [
+    {
+     "t": 1.58,
+     "d": 0.2,
+     "e": "out",
+     "o": 0.9
+    },
+    {
+     "t": 1.58,
+     "d": 0.6,
+     "e": "mola",
+     "x": 820,
+     "y": 985,
+     "s": 0.58
+    },
+    {
+     "t": 2.91,
+     "d": 0.45,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.03,
+     "o": 0
+    }
+   ],
+   "lw": 200,
+   "z": 12
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.1,
+    "o": 0,
+    "b": 2
+   },
+   "kf": [
+    {
+     "t": 1.64,
+     "d": 0.2,
+     "e": "out",
+     "o": 0.9
+    },
+    {
+     "t": 1.64,
+     "d": 0.6,
+     "e": "mola",
+     "x": 250,
+     "y": 1130,
+     "s": 0.55
+    },
+    {
+     "t": 2.94,
+     "d": 0.45,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.03,
+     "o": 0
+    }
+   ],
+   "lw": 160,
+   "z": 13
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.1,
+    "o": 0,
+    "b": 2
+   },
+   "kf": [
+    {
+     "t": 1.7,
+     "d": 0.2,
+     "e": "out",
+     "o": 0.9
+    },
+    {
+     "t": 1.7,
+     "d": 0.6,
+     "e": "mola",
+     "x": 790,
+     "y": 1265,
+     "s": 0.5
+    },
+    {
+     "t": 2.97,
+     "d": 0.45,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.03,
+     "o": 0
+    }
+   ],
+   "lw": 150,
+   "z": 14
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1300,
+    "s": 0.1,
+    "o": 0,
+    "b": 2
+   },
+   "kf": [
+    {
+     "t": 1.76,
+     "d": 0.2,
+     "e": "out",
+     "o": 0.9
+    },
+    {
+     "t": 1.76,
+     "d": 0.6,
+     "e": "mola",
+     "x": 540,
+     "y": 1385,
+     "s": 0.45
+    },
+    {
+     "t": 3.0,
+     "d": 0.45,
+     "e": "in",
+     "x": 220,
+     "y": 1000,
+     "s": 0.03,
+     "o": 0
+    }
+   ],
+   "lw": 170,
+   "z": 15
+  },
+  {
+   "tipo": "ponto",
+   "ini": {
+    "x": 220,
+    "y": 1000,
+    "s": 0
+   },
+   "kf": [
+    {
+     "t": 3.2,
+     "d": 0.5,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 6.17,
+     "d": 0.6,
+     "e": "inOut",
+     "y": 1330
+    },
+    {
+     "t": 7.3,
+     "d": 0.4,
+     "e": "in",
+     "s": 0,
+     "o": 0
+    }
+   ],
+   "dia": 44
+  },
+  {
+   "tipo": "rot",
+   "ini": {
+    "x": 220,
+    "y": 1072,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 3.35,
+     "d": 0.4,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 6.17,
+     "d": 0.6,
+     "e": "inOut",
+     "y": 1402
+    },
+    {
+     "t": 7.3,
+     "d": 0.3,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "consulta"
+  },
+  {
+   "tipo": "linha",
+   "ini": {
+    "p": 0
+   },
+   "kf": [
+    {
+     "t": 4.17,
+     "d": 0.9,
+     "e": "inOut",
+     "p": 0.42
+    },
+    {
+     "t": 5.1,
+     "d": 1.1,
+     "e": "inOut",
+     "p": 1
+    },
+    {
+     "t": 6.17,
+     "d": 0.6,
+     "e": "inOut",
+     "dy": 330
+    },
+    {
+     "t": 7.3,
+     "d": 0.3,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "x1": 250,
+   "y1": 1000,
+   "x2": 770,
+   "y2": 1000,
+   "z": 5
+  },
+  {
+   "tipo": "ponto",
+   "ini": {
+    "x": 800,
+    "y": 1000,
+    "s": 0
+   },
+   "kf": [
+    {
+     "t": 5.69,
+     "d": 0.5,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 6.17,
+     "d": 0.6,
+     "e": "inOut",
+     "y": 1330
+    },
+    {
+     "t": 7.3,
+     "d": 0.4,
+     "e": "in",
+     "s": 0,
+     "o": 0
+    }
+   ],
+   "dia": 44,
+   "cor": "ink"
+  },
+  {
+   "tipo": "rot",
+   "ini": {
+    "x": 800,
+    "y": 1072,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 5.84,
+     "d": 0.4,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 6.17,
+     "d": 0.6,
+     "e": "inOut",
+     "y": 1402
+    },
+    {
+     "t": 7.3,
+     "d": 0.3,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "depois"
+  },
+  {
+   "tipo": "folha",
+   "ini": {
+    "x": 800,
+    "y": 1000,
+    "s": 0.08,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 6.17,
+     "d": 0.25,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 6.17,
+     "d": 0.8,
+     "e": "mola",
+     "x": 540,
+     "y": 910,
+     "s": 0.98
+    },
+    {
+     "t": 7.3,
+     "d": 0.45,
+     "e": "in",
+     "y": 820,
+     "s": 0.7,
+     "o": 0,
+     "b": 8
+    },
+    {
+     "t": 18.62,
+     "d": 0.3,
+     "e": "out",
+     "o": 1,
+     "b": 0
+    },
+    {
+     "t": 18.62,
+     "d": 0.8,
+     "e": "mola",
+     "y": 980,
+     "s": 1.02
+    },
+    {
+     "t": 21.72,
+     "d": 0.7,
+     "e": "inOut",
+     "y": 1030,
+     "s": 0.95
+    },
+    {
+     "t": 25.56,
+     "d": 0.45,
+     "e": "in",
+     "s": 0.1,
+     "o": 0,
+     "y": 1040
+    }
+   ],
+   "linhas": [
+    {
+     "l": "Café da manhã",
+     "w": 230,
+     "enche": 19.99
+    },
+    {
+     "l": "Almoço",
+     "w": 270,
+     "enche": 20.34
+    },
+    {
+     "l": "Lanche",
+     "w": 210,
+     "ok": 24.62
+    },
+    {
+     "l": "Jantar",
+     "w": 250,
+     "ok": 24.84
+    }
+   ],
+   "nome": "",
+   "w": 720,
+   "z": 8
+  },
+  {
+   "tipo": "cad",
+   "ini": {
+    "x": 225,
+    "y": 1000,
+    "s": 0,
+    "o": 1
+   },
+   "kf": [
+    {
+     "t": 9.66,
+     "d": 0.7,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 12.45,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.6,
+     "o": 0,
+     "y": 1120
+    }
+   ],
+   "z": 6
+  },
+  {
+   "tipo": "rot",
+   "ini": {
+    "x": 225,
+    "y": 1215,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 9.91,
+     "d": 0.4,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 12.4,
+     "d": 0.3,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "caderno",
+   "z": 7
+  },
+  {
+   "tipo": "cel",
+   "ini": {
+    "x": 515,
+    "y": 1000,
+    "s": 0,
+    "o": 1
+   },
+   "kf": [
+    {
+     "t": 10.43,
+     "d": 0.7,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 12.45,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.6,
+     "o": 0,
+     "y": 1120
+    }
+   ],
+   "z": 6
+  },
+  {
+   "tipo": "rot",
+   "ini": {
+    "x": 515,
+    "y": 1215,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 10.68,
+     "d": 0.4,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 12.4,
+     "d": 0.3,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "WhatsApp",
+   "z": 7
+  },
+  {
+   "tipo": "mem",
+   "ini": {
+    "x": 790,
+    "y": 1000,
+    "s": 0,
+    "o": 1
+   },
+   "kf": [
+    {
+     "t": 11.26,
+     "d": 0.7,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 12.45,
+     "d": 0.8,
+     "e": "inOut",
+     "x": 540,
+     "y": 960,
+     "s": 9,
+     "o": 0.7
+    },
+    {
+     "t": 13.1,
+     "d": 0.6,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "z": 6
+  },
+  {
+   "tipo": "rot",
+   "ini": {
+    "x": 790,
+    "y": 1215,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 11.51,
+     "d": 0.4,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 12.4,
+     "d": 0.3,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "memória",
+   "z": 7
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 900,
+    "s": 0.2,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 7.49,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 7.49,
+     "d": 0.6,
+     "e": "mola",
+     "x": 310,
+     "y": 650,
+     "s": 0.62
+    },
+    {
+     "t": 9.91,
+     "d": 0.55,
+     "e": "in",
+     "x": 225,
+     "y": 1000,
+     "s": 0.12,
+     "o": 0,
+     "b": 0
+    }
+   ],
+   "t": "O leite me faz mal.",
+   "z": 30
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 900,
+    "s": 0.2,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 7.57,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 7.57,
+     "d": 0.6,
+     "e": "mola",
+     "x": 760,
+     "y": 650,
+     "s": 0.62
+    },
+    {
+     "t": 10.68,
+     "d": 0.55,
+     "e": "in",
+     "x": 515,
+     "y": 1000,
+     "s": 0.12,
+     "o": 0,
+     "b": 0
+    }
+   ],
+   "t": "Não tomo café da manhã.",
+   "z": 31
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 900,
+    "s": 0.2,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 7.65,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 7.65,
+     "d": 0.6,
+     "e": "mola",
+     "x": 310,
+     "y": 750,
+     "s": 0.62
+    },
+    {
+     "t": 11.51,
+     "d": 0.55,
+     "e": "in",
+     "x": 790,
+     "y": 1000,
+     "s": 0.12,
+     "o": 0,
+     "b": 6
+    }
+   ],
+   "t": "Treino à noite.",
+   "z": 32
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 900,
+    "s": 0.2,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 7.73,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 7.73,
+     "d": 0.6,
+     "e": "mola",
+     "x": 760,
+     "y": 750,
+     "s": 0.62
+    },
+    {
+     "t": 10.16,
+     "d": 0.55,
+     "e": "in",
+     "x": 225,
+     "y": 1000,
+     "s": 0.12,
+     "o": 0,
+     "b": 0
+    }
+   ],
+   "t": "Durmo mal.",
+   "z": 33
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 900,
+    "s": 0.2,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 7.81,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 7.81,
+     "d": 0.6,
+     "e": "mola",
+     "x": 540,
+     "y": 850,
+     "s": 0.62
+    },
+    {
+     "t": 10.93,
+     "d": 0.55,
+     "e": "in",
+     "x": 515,
+     "y": 1000,
+     "s": 0.12,
+     "o": 0,
+     "b": 0
+    }
+   ],
+   "t": "Tomo um remédio de manhã.",
+   "z": 34
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 790,
+    "s": 0.6,
+    "o": 0,
+    "b": 14
+   },
+   "kf": [
+    {
+     "t": 12.68,
+     "d": 0.6,
+     "e": "out",
+     "o": 1,
+     "b": 0,
+     "s": 1.08
+    },
+    {
+     "t": 18.62,
+     "d": 0.25,
+     "e": "in",
+     "o": 0,
+     "s": 1.15
+    }
+   ],
+   "t": "O leite me faz mal.",
+   "z": 40
+  },
+  {
+   "tipo": "linha",
+   "ini": {
+    "p": 0
+   },
+   "kf": [
+    {
+     "t": 15.4,
+     "d": 0.45,
+     "e": "out",
+     "p": 1
+    },
+    {
+     "t": 18.55,
+     "d": 0.3,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "d": "M540 850 C 540 960, 310 960, 310 1050",
+   "z": 9
+  },
+  {
+   "tipo": "linha",
+   "ini": {
+    "p": 0
+   },
+   "kf": [
+    {
+     "t": 16.39,
+     "d": 0.45,
+     "e": "out",
+     "p": 1
+    },
+    {
+     "t": 18.55,
+     "d": 0.3,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "d": "M540 850 C 540 1000, 740 1080, 740 1210",
+   "z": 9
+  },
+  {
+   "tipo": "chip",
+   "ini": {
+    "x": 310,
+    "y": 1110,
+    "s": 0
+   },
+   "kf": [
+    {
+     "t": 15.65,
+     "d": 0.6,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 18.55,
+     "d": 0.35,
+     "e": "in",
+     "s": 0.6,
+     "o": 0
+    }
+   ],
+   "t": "intolerância?",
+   "liga": [
+    15.75,
+    17.14,
+    17.64
+   ],
+   "z": 12
+  },
+  {
+   "tipo": "chip",
+   "ini": {
+    "x": 740,
+    "y": 1270,
+    "s": 0
+   },
+   "kf": [
+    {
+     "t": 16.59,
+     "d": 0.6,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 18.55,
+     "d": 0.35,
+     "e": "in",
+     "s": 0.6,
+     "o": 0
+    }
+   ],
+   "t": "não gostava?",
+   "liga": [
+    17.14,
+    17.64
+   ],
+   "z": 12
+  },
+  {
+   "tipo": "ponto",
+   "ini": {
+    "x": 310,
+    "y": 1015,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 15.75,
+     "d": 0.01,
+     "e": "linear",
+     "x": 310,
+     "y": 1015,
+     "o": 1
+    },
+    {
+     "t": 16.94,
+     "d": 0.35,
+     "e": "inOut",
+     "x": 740,
+     "y": 1175
+    },
+    {
+     "t": 17.44,
+     "d": 0.35,
+     "e": "inOut",
+     "x": 310,
+     "y": 1015
+    },
+    {
+     "t": 18.55,
+     "d": 0.3,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "dia": 26,
+   "z": 13
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.61,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.61,
+     "d": 0.6,
+     "e": "mola",
+     "x": 225,
+     "y": 820,
+     "s": 1
+    },
+    {
+     "t": 28.14,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0.3
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.64,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.64,
+     "d": 0.6,
+     "e": "mola",
+     "x": 435,
+     "y": 820,
+     "s": 1
+    },
+    {
+     "t": 28.14,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0.3
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.68,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.68,
+     "d": 0.6,
+     "e": "mola",
+     "x": 645,
+     "y": 820,
+     "s": 1
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "ponto",
+   "ini": {
+    "x": 645,
+    "y": 820,
+    "s": 0
+   },
+   "kf": [
+    {
+     "t": 28.14,
+     "d": 0.5,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 29.91,
+     "d": 0.5,
+     "e": "in",
+     "x": 540,
+     "y": 1060,
+     "s": 0.3
+    },
+    {
+     "t": 30.41,
+     "d": 0.2,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 21
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.71,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.71,
+     "d": 0.6,
+     "e": "mola",
+     "x": 855,
+     "y": 820,
+     "s": 1
+    },
+    {
+     "t": 28.14,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0.3
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.75,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.75,
+     "d": 0.6,
+     "e": "mola",
+     "x": 225,
+     "y": 1020,
+     "s": 1
+    },
+    {
+     "t": 28.14,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0.3
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.79,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.79,
+     "d": 0.6,
+     "e": "mola",
+     "x": 435,
+     "y": 1020,
+     "s": 1
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "ponto",
+   "ini": {
+    "x": 435,
+    "y": 1020,
+    "s": 0
+   },
+   "kf": [
+    {
+     "t": 28.3,
+     "d": 0.5,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 29.91,
+     "d": 0.5,
+     "e": "in",
+     "x": 540,
+     "y": 1060,
+     "s": 0.3
+    },
+    {
+     "t": 30.41,
+     "d": 0.2,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 21
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.82,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.82,
+     "d": 0.6,
+     "e": "mola",
+     "x": 645,
+     "y": 1020,
+     "s": 1
+    },
+    {
+     "t": 28.14,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0.3
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.86,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.86,
+     "d": 0.6,
+     "e": "mola",
+     "x": 855,
+     "y": 1020,
+     "s": 1
+    },
+    {
+     "t": 28.14,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0.3
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.89,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.89,
+     "d": 0.6,
+     "e": "mola",
+     "x": 225,
+     "y": 1220,
+     "s": 1
+    },
+    {
+     "t": 28.14,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0.3
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.93,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.93,
+     "d": 0.6,
+     "e": "mola",
+     "x": 435,
+     "y": 1220,
+     "s": 1
+    },
+    {
+     "t": 28.14,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0.3
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 25.96,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 25.96,
+     "d": 0.6,
+     "e": "mola",
+     "x": 645,
+     "y": 1220,
+     "s": 1
+    },
+    {
+     "t": 28.14,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0.3
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "anel",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "s": 0.1,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 26.0,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 26.0,
+     "d": 0.6,
+     "e": "mola",
+     "x": 855,
+     "y": 1220,
+     "s": 1
+    },
+    {
+     "t": 29.86,
+     "d": 0.4,
+     "e": "in",
+     "s": 0.4,
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 20
+  },
+  {
+   "tipo": "ponto",
+   "ini": {
+    "x": 855,
+    "y": 1220,
+    "s": 0
+   },
+   "kf": [
+    {
+     "t": 28.46,
+     "d": 0.5,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 29.91,
+     "d": 0.5,
+     "e": "in",
+     "x": 540,
+     "y": 1060,
+     "s": 0.3
+    },
+    {
+     "t": 30.41,
+     "d": 0.2,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "dia": 120,
+   "z": 21
+  },
+  {
+   "tipo": "bal",
+   "ini": {
+    "x": 540,
+    "y": 1060,
+    "s": 0.2,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 30.36,
+     "d": 0.2,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 30.36,
+     "d": 0.7,
+     "e": "mola",
+     "s": 1.45
+    },
+    {
+     "t": 32.42,
+     "d": 0.5,
+     "e": "in",
+     "x": 860,
+     "y": 640,
+     "s": 0.3,
+     "o": 0
+    }
+   ],
+   "t": "Quero testar",
+   "z": 30
+  }
+ ],
+ "poeira": [
+  {
+   "x": 540,
+   "y": 790,
+   "w": 520,
+   "h": 90,
+   "t": 18.62,
+   "dur": 0.5,
+   "n": 46
+  }
+ ],
+ "blocos": [
+  {
+   "linhas": [
+    {
+     "t": "A paciente te contou",
+     "at": 0.17,
+     "s": "med"
+    },
+    {
+     "t": "==tudo.==",
+     "at": 1.46,
+     "s": "big",
+     "a": "letra"
+    }
+   ],
+   "out": 2.49
+  },
+  {
+   "linhas": [
+    {
+     "t": "Só que você não prescreve",
+     "at": 2.79,
+     "s": "med"
+    },
+    {
+     "t": "na ==consulta.==",
+     "at": 4.17,
+     "s": "big"
+    }
+   ],
+   "out": 4.8
+  },
+  {
+   "linhas": [
+    {
+     "t": "Você prescreve",
+     "at": 5.1,
+     "s": "med"
+    },
+    {
+     "t": "==depois,==",
+     "at": 5.69,
+     "s": "big",
+     "a": "letra"
+    },
+    {
+     "t": "com o plano aberto.",
+     "at": 6.17,
+     "s": "med"
+    }
+   ],
+   "out": 7.09
+  },
+  {
+   "linhas": [
+    {
+     "t": "O que ela contou",
+     "at": 7.44,
+     "s": "med"
+    },
+    {
+     "t": "ficou ==espalhado.==",
+     "at": 8.66,
+     "s": "big"
+    }
+   ],
+   "out": 12.23
+  },
+  {
+   "linhas": [
+    {
+     "t": "Aí bate a",
+     "at": 12.63,
+     "s": "med"
+    },
+    {
+     "t": "==dúvida.==",
+     "at": 13.3,
+     "s": "big",
+     "a": "letra"
+    }
+   ],
+   "out": 18.26
+  },
+  {
+   "linhas": [
+    {
+     "t": "No fim, você prescreve",
+     "at": 18.66,
+     "s": "med"
+    },
+    {
+     "t": "com o que deu",
+     "at": 19.89,
+     "s": "big"
+    },
+    {
+     "t": "==pra lembrar.==",
+     "at": 20.63,
+     "s": "big"
+    }
+   ],
+   "out": 21.42
+  },
+  {
+   "linhas": [
+    {
+     "t": "Você também tem",
+     "at": 21.87,
+     "s": "med"
+    },
+    {
+     "t": "esse ==problema?==",
+     "at": 22.83,
+     "s": "big"
+    }
+   ],
+   "out": 23.44
+  },
+  {
+   "linhas": [
+    {
+     "t": "A gente quer",
+     "at": 23.74,
+     "s": "med"
+    },
+    {
+     "t": "==resolver isso.==",
+     "at": 24.52,
+     "s": "big"
+    }
+   ],
+   "out": 25.31
+  },
+  {
+   "linhas": [
+    {
+     "t": "Poucas nutricionistas",
+     "at": 25.71,
+     "s": "med"
+    },
+    {
+     "t": "para ==testar==",
+     "at": 28.14,
+     "s": "big",
+     "a": "letra"
+    },
+    {
+     "t": "o que estamos construindo.",
+     "at": 28.7,
+     "s": "med"
+    }
+   ],
+   "out": 29.71
+  },
+  {
+   "linhas": [
+    {
+     "t": "Quer testar?",
+     "at": 30.11,
+     "s": "big"
+    },
+    {
+     "t": "Chama a gente no ==direct.==",
+     "at": 30.89,
+     "s": "med"
+    }
+   ],
+   "out": 32.37
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "d": 0.01,
+   "e": "linear",
+   "s": 1.1,
+   "y": 1040
+  },
+  {
+   "t": 0,
+   "d": 2.6,
+   "e": "out",
+   "s": 1,
+   "y": 960
+  },
+  {
+   "t": 7.25,
+   "d": 0.6,
+   "e": "inOut",
+   "s": 1.04
+  },
+  {
+   "t": 12.4,
+   "d": 0.9,
+   "e": "inOut",
+   "s": 1.0
+  },
+  {
+   "t": 18.5,
+   "d": 0.6,
+   "e": "inOut",
+   "s": 1.03
+  },
+  {
+   "t": 21.8,
+   "d": 0.8,
+   "e": "inOut",
+   "s": 1
+  }
+ ],
+ "punch": [
+  2.15,
+  4.82,
+  6.44,
+  9.31,
+  14.05,
+  21.28,
+  23.48,
+  25.17,
+  28.97,
+  31.69
+ ],
+ "fim": 32.77,
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A paciente te contou tudo na consulta. Só que você não prescreve na consulta.\n\nPrescreve depois, com o plano aberto, e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória. Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava? No fim, você prescreve com o que deu pra lembrar.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que estamos construindo. Quer testar? Chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion design sobre fundo claro. Um ponto verde pulsa e dele saem balões com o que a paciente contou: o leite me faz mal, não tomo café da manhã, treino à noite, durmo mal, tomo um remédio de manhã, e muitos outros. Todos se juntam num ponto chamado consulta, e uma linha do tempo vai até outro ponto, depois, de onde nasce a folha do plano alimentar em branco. Os balões se espalham para um caderno, um celular e uma memória. A memória se abre e devolve um balão só, o leite me faz mal, que se divide em duas respostas que piscam: intolerância ou não gostava. O balão vira pó e a folha volta com só duas linhas preenchidas. Fecho: você também tem esse problema? As linhas vazias se completam em verde. Doze círculos, três escolhidos, e a mensagem Quero testar enviada.",
+  "primeiro_comentario": "Na hora de prescrever, onde está o que a paciente te contou?"
+ }
+}
