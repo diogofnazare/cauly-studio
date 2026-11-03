@@ -23,3 +23,26 @@ R = {
  ("A gente está selecionando poucas nutricionistas pra testar o que está construindo.", .25),
  ("Quer testar? Chama a gente no direct.", 0)]),
 }
+
+# d3/d4 (03/11/2026): rascunho da pauta 4c, esperando o Diego validar o modelo editorial antes de gerar a voz.
+# O convite já usa "o que estamos construindo" (correção do Diego, 02/11).
+# Ficam fora de R até ter voz (os geradores leem assets/audio/<r>/voz.frases.json de tudo que está em R).
+RASCUNHO = {
+"d3": ("terceira-consulta", [
+ ("Era a terceira consulta da Paula, e você não lembrava o que tinha mudado desde a segunda.", .3),
+ ("Aí você abre a ficha antiga, procura a nota solta, relê a conversa inteira,", .2),
+ ("e descobre, já com o plano aberto, que ela parou de treinar.", .6),
+ ("Você estava prescrevendo pra uma paciente que já não existia mais.", .6),
+ ("Você também tem esse problema? A gente quer resolver isso.", .35),
+ ("A gente está selecionando poucas nutricionistas pra testar o que estamos construindo.", .25),
+ ("Quer testar? Chama a gente no direct.", 0)]),
+"d4": ("trocar-o-arroz", [
+ ("Ela pediu pra trocar o arroz. E a troca levou mais tempo que a consulta.", .3),
+ ("Porque trocar o arroz é mexer no carboidrato do almoço,", .15),
+ ("aí você refaz a quantidade, confere as calorias, ajusta o jantar pra fechar o dia,", .2),
+ ("e confere tudo de novo, só pra ter certeza.", .6),
+ ("Era uma troca só. E o plano inteiro mexeu.", .6),
+ ("Você também tem esse problema? A gente quer resolver isso.", .35),
+ ("A gente está selecionando poucas nutricionistas pra testar o que estamos construindo.", .25),
+ ("Quer testar? Chama a gente no direct.", 0)]),
+}
