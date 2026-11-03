@@ -76,3 +76,16 @@ No reel https://www.instagram.com/p/Dd4CDLsNX2y/ (@kauanlamaison: "Qual você t�
 ## Não coberto ainda
 
 - #appwebdiet e busca por "webdiet" no Instagram (a meta de 50 foi batida antes).
+
+## Lote 2 (03/11): seguidoras recentes da @webdiet.com.br (16, sinal fraco)
+
+Estão no CSV com sinal `fraca (segue a WebDiet)`.
+
+### Medição das seguidoras da WebDiet
+- O Instagram só mostra as 50 seguidoras mais recentes para quem não é dono da conta. Não dá para percorrer as ~124 mil.
+- Nas 50 visíveis: 20 nutricionistas formadas (40%), 16 dentro do corte de 500 a 100 mil seguidores; 14 estudantes (28%); 3 marcas (6%); 13 público geral (26%).
+- Extrapolação grosseira: 40 a 50 mil nutris formadas na base. A amostra é pequena e só de contas recentes, então o número é indicativo.
+- "nutri" no nome acerta 77% e deixa passar 15% das nutris: serve de pré-filtro, mas ainda é preciso abrir o perfil.
+
+### Próximo caminho para chegar a 2.000
+Comentaristas dos ~1.076 posts da @webdiet.com.br (estimativa de 1.500 a 3.000 nomes, sinal médio/forte), mais #webdiet, #appwebdiet, busca "webdiet" e as 50 seguidoras novas por dia. Ritmo de 250 a 300 perfis por dia: 8 a 10 dias.
