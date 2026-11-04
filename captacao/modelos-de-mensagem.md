@@ -20,7 +20,7 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi seu comentário sobre o WebDiet. Estamos desenvolvendo algo que funciona junto com ele e deixa a prescrição bem mais rápida, com o contexto clínico da paciente do lado. Topa testar?
+> Oi, tudo bem? Vi seu comentário sobre o WebDiet. Estamos desenvolvendo algo que funciona junto com ele e deixa todo o contexto clínico da paciente ao lado do perfil dela, com o histórico e tudo o que ela já te contou. Topa testar?
 
 **Se ela responder com interesse:**
 
@@ -28,13 +28,13 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 **Se perguntar como funciona:**
 
-> Você grava a consulta, e o que a paciente contou fica organizado do lado da tela na hora de prescrever. A IA sugere a base do plano no seu estilo, e você ajusta. Te mostro em 15 minutos?
+> Ao lado do perfil da paciente, você vê todo o contexto clínico dela: o histórico, o que ela contou nas consultas e o que mudou desde a última vez, sem precisar procurar. Te mostro em 15 minutos?
 
 ## 2. Incomodadas com cobrança (convite para testar)
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi seu comentário sobre as cobranças que chegaram aos seus pacientes. Estamos construindo um sistema que traz o contexto clínico da paciente para a hora da prescrição e deixa o jeito de prescrever muito mais rápido. Você gostaria de testar algo nesse sentido?
+> Oi, tudo bem? Vi seu comentário sobre as cobranças que chegaram aos seus pacientes. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa todo o contexto clínico da paciente ao lado do perfil dela, com o histórico e tudo o que ela já te contou. Topa testar?
 
 **Se ela responder com interesse:**
 
@@ -48,25 +48,25 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi seu comentário sobre o WebDiet travar no atendimento. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
+> Oi, tudo bem? Vi seu comentário sobre o WebDiet travar no atendimento. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Quer ver como funciona?
 
 ## 4. Pedem recursos (recurso dentro do webdiet)
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi que você pediu melhorias no WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
+> Oi, tudo bem? Vi que você pediu melhorias no WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Quer ver como funciona?
 
 ## 5. Usuárias satisfeitas (recurso dentro do webdiet)
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
+> Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Quer ver como funciona?
 
 ## 6. Frias A: já sabendo do WebDiet (recurso dentro do webdiet)
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
+> Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Quer ver como funciona?
 
 **Se disser que usa outra plataforma:**
 
@@ -88,7 +88,7 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 **Se ela disser que usa o WebDiet:**
 
-> Legal. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Te mostro em 15 minutos?
+> Legal. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Te mostro em 15 minutos?
 
 **Se disser outra plataforma:**
 
