@@ -18,6 +18,20 @@ for r in csv.DictReader(open(os.path.join(base, "2026-11-04-candidatas-webdiet.c
     g = r["grupo"][0]
     s = seg_de(r["trecho_comentario"]) if g == "A" else "frias"
     leads.append({"h": r["instagram"].lstrip("@"), "n": "", "c": "", "f": "", "t": r["trecho_comentario"], "l": r["post"], "s": s})
+# verificação de perfil (brutos/verificadas-*.txt: @|nome|local|seguidores|foco) e exclusões
+import glob
+ver = {}
+for f in sorted(glob.glob(os.path.join(base, "brutos", "verificadas-*.txt"))):
+    for l in open(f, encoding="utf-8"):
+        if l.strip():
+            h, n, c, fol, foco = (l.rstrip("\n").split("|") + [""] * 5)[:5]
+            ver[h.lower()] = (n, c, fol, foco)
+exc = {l.split("|")[0].lower() for l in open(os.path.join(base, "brutos", "excluidas.txt"), encoding="utf-8") if l.strip()}
+leads = [x for x in leads if x["h"].lower() not in exc]
+for x in leads:
+    v = ver.get(x["h"].lower())
+    if v:
+        x["n"], x["c"], x["f"], x["fo"], x["ok"] = v[0] or x["n"], v[1] or x["c"], v[2] or x["f"], v[3], 1
 # segmento frio: alterna as duas mensagens para o teste A/B
 i = 0
 for x in leads:
@@ -27,4 +41,4 @@ for x in leads:
         x["v"] = x["s"]
 json.dump(leads, open(os.path.join(base, "crm", "leads.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 from collections import Counter
-print(len(leads), Counter(x["v"] for x in leads))
+print(len(leads), Counter(x["v"] for x in leads), "verificadas:", sum(1 for x in leads if x.get("ok")))

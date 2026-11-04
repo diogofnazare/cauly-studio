@@ -173,13 +173,14 @@ function renderLista() {
   if (!slice.length) { $("list").innerHTML = `<div class="empty">Nenhuma nutri neste filtro. Troque o status ou o segmento acima.</div>`; return; }
   $("list").innerHTML = slice.map(l => {
     const x = statusOf(l.h); const s = SEG[l.v];
-    const meta = [l.n, l.c, l.f && (l.f + " seguidores")].filter(Boolean).map(esc).join(" · ");
+    const meta = [l.n, l.c, l.f && (l.f + " seguidores"), l.fo].filter(Boolean).map(esc).join(" · ");
     const sel = STATUS.map(([k, n]) => `<option value="${k}" ${k === x ? "selected" : ""}>${n}</option>`).join("");
     return `<article class="lead">
       <div class="lead-head">
         <a class="handle" href="https://www.instagram.com/${esc(l.h)}/" target="_blank" rel="noopener">@${esc(l.h)}</a>
         <span class="pill">${esc(s.nome)}</span>
         <span class="st st-${x}">${STN[x]}</span>
+        ${l.ok ? `<span class="meta">perfil conferido</span>` : ""}
         ${meta ? `<span class="meta">${meta}</span>` : ""}
       </div>
       ${l.t ? `<p class="quote">${esc(l.t)}${l.l ? ` · <a href="${esc(l.l)}" target="_blank" rel="noopener" class="meta">ver post</a>` : ""}</p>` : ""}
