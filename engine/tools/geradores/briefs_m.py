@@ -72,58 +72,58 @@ def d1():
     tpf = r2(A(r, 3) - .2)  # a folha pousa quando a variação escura (vídeo) termina
     els.append(el("folha", {"x": 540, "y": 1110, "o": 0, "rx": 62}, kf(tpf, .5, "out", o=1), kf(tpf, 1.1, "out", y=1000, rx=0),
                   kf(r2(P(3, "no caderno") - .4), .7, "inOut", o=0, s=.9), linhas=linhas, nome="", w=790, id="plano", z=8))
-    # 3. onde ficou: o caderno pousa na mesa e a anotação se grifa; o celular pousa por cima e a mensagem chega; a frase
-    #    da memória fica embaixo e se desfaz quando bate a dúvida
+    # 3. onde ficou (v7, fotos de verdade, cada uma no seu canto): caderno no alto à esquerda, WhatsApp à direita,
+    #    cérebro embaixo à esquerda. Nada se sobrepõe.
+    FP = "assets/acervo/foto/pexels/"
     tc, tw, tm = P(3, "no caderno"), P(3, "no WhatsApp"), P(3, "na sua")
-    t4 = A(r, 4)
+    t4 = A(r, 4); a5, a7, a8 = A(r, 5), A(r, 7), A(r, 8); G = 0
     pousa = lambda t, x, y, s=1, r_=0: ({"x": x, "y": y - 40, "o": 0, "s": s * 1.08, "r": r_ * 2},
                                         [kf(t, .35, "out", o=1), kf(t, .75, "out", y=y, r=r_), kf(t, 1.0, "mola", s=s)])
-    i_, k_ = pousa(tc - .15, 400, 870, .74, -3)
-    els.append(el("livro", i_, *k_, sai(r2(t4 + .05), .6), nome="Ana Paula", notas=[{"t": n} for n in notas], fita=False, grifo=[[0, r2(tc + .35)]],
-                  w=840, h=580, id="caderno2", livre=True, z=10))
+    i_, k_ = pousa(tc - .15, 325, 800, 1, -2)
+    els.append(el("foto", i_, *k_, sai(r2(t4 + .05), .6), src=FP + "caderno-aberto-4554344.png", w=520, h=464,
+                  notas=["Treino à noite.", "O leite me faz mal.", "Não tomo café", "da manhã.", "Belisco à tarde."], nx=9, ny=11, nf=21, nl=34,
+                  grifo=[[0, r2(tc + .35)]], id="caderno2", z=10))
     msgs = [{"me": True, "txt": "Oi, Ana. Como está indo o plano?", "h": ""},
             {"txt": "Oi! Tudo certo por aqui.", "h": ""},
             {"txt": "Só esqueci de falar uma coisa", "h": ""},
             {"txt": "Não tomo café da manhã.", "h": "", "at": r2(tw + .25), "hl": r2(tw + .6)}]
-    i_, k_ = pousa(tw - .2, 770, 1050, 1, 3)
-    els.append(el("zap", i_, *k_, sai(r2(t4 + .05), .6), w=410,
-                  wa={"tela": "chat", "contato": {"nome": "Ana Paula", "status": "online"}, "data": "Hoje", "msgs": msgs}, id="whatsapp", livre=True, sobre=True, z=12))
+    i_, k_ = pousa(tw - .2, 780, 990, 1, 2)
+    els.append(el("zap", i_, *k_, sai(r2(t4 + .05), .6), w=320,
+                  wa={"tela": "chat", "contato": {"nome": "Ana Paula", "status": "online"}, "data": "Hoje", "msgs": msgs}, id="whatsapp", livre=True, z=12))
     tl0 = P(3, "memória"); tap = r2(P(4, "o problema") - .2)
-    # a memória: um cérebro que se desenha com a lembrança dentro; na dúvida ele vai para o centro e a frase se desfaz
-    els.append(el("cerebro", {"x": 300, "y": 1230, "o": 0}, kf(tm - .15, .4, "out", o=1), kf(r2(t4 + .1), 1.1, "inOut", x=540, y=960, s=1.45),
-                  sai(r2(P(4, "intolerância") - .55), .5), t="O leite me faz mal.", qt=34, desenha=r2(tm - .15), tq=r2(tl0), apaga=tap, bw=420,
-                  id="cerebro", sobre=True, z=11))
-    # 4. a dúvida: as duas respostas, uma embaixo da outra; o destaque pula rápido de uma para a outra
-    ti, tn = P(4, "intolerância"), P(4, "ou ela"); s5 = r2(A(r, 5) - .45); G = 0
+    ti, tn = P(4, "intolerância"), P(4, "ou ela"); s5 = r2(a5 - .45)
     T = [r2(ti + .3)]; x = tn
     while x < E(r, 4) - .1: T.append(r2(x)); x += .2
-    i_, k_ = pousa(ti - .25, 540, 900)
-    els.append(el("carta", i_, *k_, sai(s5, .5), t="Intolerância?", cw=780, chh=200, tam=76, liga=T, vel=.08, id="op1", z=12))
-    i_, k_ = pousa(tn - .15, 540, 1140)
-    els.append(el("carta", i_, *k_, sai(s5, .5), t="Ou só não gostava?", cw=780, chh=200, tam=76, liga=T[1:], vel=.08, id="op2", z=12))
-    # 5. a folha volta; a caneta só preenche o que deu pra lembrar e fica parada em cima do vazio
-    tl = P(5, "com o que"); tok = P(6, "resolver")
-    l2 = [dict(L) for L in linhas]
-    l2[0]["enche"] = r2(tl + .1); l2[1]["enche"] = r2(tl + .75)
-    for k, L in enumerate(l2[2:]): L["ok"] = r2(tok + .15 + k * .35)
-    a5, a7, a8 = A(r, 5), A(r, 7), A(r, 8)
-    els.append(el("folha", {"x": G + 540, "y": 1100, "o": 0, "rx": 62}, kf(a5 - .1, .5, "out", o=1), kf(a5 - .1, 1.1, "out", y=1000, rx=0),
-                  sai(a7 - .25, .6), linhas=l2, nome="", w=790, id="plano2", z=8))
-    ry = lambda k: 902 + 96 * k + 8
-    xe = lambda k: G + 879 - linhas[k]["w"]; xd = G + 879
-    els.append(el("caneta", {"x": G + 760, "y": 1300, "o": 0}, kf(a5 + .5, .5, "out", o=1), kf(a5 + .5, .9, "inOut", x=xe(0), y=ry(0) - 6),
-                  kf(tl + .1, .45, "inOut", x=xd), kf(tl + .6, .3, "inOut", x=xe(1), y=ry(1) - 6), kf(tl + .75, .45, "inOut", x=xd),
-                  kf(tl + 1.3, .7, "inOut", x=xe(2) - 20, y=ry(2) - 30), kf(tok - .3, .5, "inOut", x=G + 760, y=1300, o=0),
-                  ang=30, id="caneta", sobre=True, z=9))
-    # 7. poucas nutricionistas: doze círculos, três escolhidos
-    tp_, ts = P(7, "poucas"), P(7, "pra testar"); sel = [2, 5, 11]
+    # o cérebro (foto) pousa com a lembrança; na dúvida vai para o centro, a frase se desfaz e ele pulsa enquanto as respostas alternam
+    i_, k_ = pousa(tm - .15, 315, 1205, .8)
+    els.append(el("foto", i_, *k_, kf(r2(t4 + .1), 1.1, "inOut", x=540, y=820, s=1.15), sai(s5, .5), src=FP + "cerebro-15410078.png", w=560, h=445,
+                  t="O leite me faz mal.", qt=40, tq=r2(tl0), apaga=tap, halo=True, pulsa=[r2(ti), r2(E(r, 4))], id="cerebro", z=11))
+    # 4. a dúvida: as duas respostas embaixo do cérebro, o destaque pulando rápido entre elas
+    i_, k_ = pousa(ti - .25, 540, 1185)
+    els.append(el("carta", i_, *k_, sai(s5, .5), t="Intolerância?", cw=700, chh=130, tam=58, liga=T, vel=.06, id="op1", z=12))
+    i_, k_ = pousa(tn - .15, 540, 1335)
+    els.append(el("carta", i_, *k_, sai(s5, .5), t="Ou só não gostava?", cw=700, chh=130, tam=58, liga=T[1:], vel=.06, id="op2", z=12))
+    # 5. a nutri confusa (foto) e balões de pensamento na cabeça: café da manhã, almoço, lanche, jantar; dois se apagam em "pra lembrar"
+    tl, tpl2 = P(5, "com o que"), P(5, "pra lembrar")
+    els.append(el("foto", {"x": 540, "y": 1080, "o": 0, "s": 1.04}, kf(a5 - .15, .5, "out", o=1), kf(a5 - .15, 1.2, "out", y=1040, s=1),
+                  sai(r2(A(r, 6) - .2), .5), modo="cartao", src=FP + "nutri-confusa-8837774.jpg", w=800, h=740, pos="50% 22%", id="nutri", z=8))
+    bals = [("Café da manhã", 300, 720, [90, 110]), ("Almoço", 760, 700, [-80, 120]), ("Lanche", 230, 905, [120, 30]), ("Jantar", 800, 900, [-120, 30])]
+    for k, (t, x, y, cd) in enumerate(bals):
+        at = r2(a5 + .35 + k * .38)
+        kfs = [kf(at, .25, "out", o=1), kf(at, .6, "pop", s=1)]
+        if k >= 2: kfs += [kf(r2(tpl2 + .1 + (k - 2) * .2), .7, "inOut", o=0, b=8, y=y - 40)]
+        else: kfs += [sai(r2(A(r, 6) - .2), .5)]
+        els.append(el("balao", {"x": x, "y": y, "o": 0, "s": .4}, *kfs, t=t, cauda=cd, id=f"balao{k}", sobre=True, z=14))
+    # 6-7. corta para a seleção: rostos aparecendo nos círculos em "a gente quer resolver isso"; três ganham o anel verde
+    tg, tp_, ts = P(6, "A gente"), P(7, "poucas"), P(7, "pra testar"); sel = [2, 5, 11]
+    rostos = ["10375983", "15641079", "18828741", "29852895", "30004322", "30781747", "3958872", "3714743", "40062811", "4173248", "7904416", "34381970"]
     for k in range(12):
-        x, y = G + 225 + (k % 4) * 210, 860 + (k // 4) * 210
-        els.append(el("anel", {"x": x, "y": y + 30, "o": 0}, *entra(a7 + .1 + k * .05, y, .8), *([] if k in sel else [kf(ts + .2, .8, o=.22)]),
-                      sai(a8 - .3, .5), dia=120, id=f"anel{k}", z=20))
-        if k in sel:
-            j = sel.index(k)
-            els.append(el("ponto", {"x": x, "y": y, "s": 0}, kf(tp_ + .1 + j * .3, .7, "out", s=1), sai(a8 - .3, .5), dia=120, id=f"sel{j}", sobre=True, z=21))
+        x, y = 215 + (k % 4) * 210, 830 + (k // 4) * 215
+        at = r2(tg + .05 + ((k * 5) % 12) * .09)
+        a = dict(src=FP + f"rosto-{rostos[k]}.jpg", dia=176, id=f"rosto{k}", z=20)
+        if k in sel: a["sel"] = r2(tp_ + .1 + sel.index(k) * .3)
+        else: a["apaga"] = r2(ts + .1)
+        els.append(el("rosto", {"x": x, "y": y + 30, "o": 0, "s": .6}, kf(at, .3, "out", o=1), kf(at, .7, "pop", s=1, y=y), sai(a8 - .3, .5), **a))
     # 8. CTA
     tch = P(8, "Chama"); te = r2(E(r, 8) + .15)
     els.append(el("cta", {"x": G + 96, "y": 940, "o": 0, "s": .97}, kf(a8 - .05, .7, "out", o=1), kf(a8 - .05, 1.0, "out", y=900, s=1),
@@ -137,11 +137,12 @@ def d1():
            sg(4.7, "whoosh", .2, d=.6), sx(tpf - .05, "rpg-audio/bookFlip1.ogg", .45),
            sx(tc - .1, "rpg-audio/bookPlace1.ogg", .6), sg(tc + .35, "caneta", .35, d=.5),
            sx(tw - .15, "impact-sounds/impactGeneric_light_001.ogg", .45), sg(tw + .25, "notif", .45),
-           sx(tm - .1, "interface-sounds/glass_002.ogg", .25), sg(tap, "whoosh", .3, d=1.2),
-           sx(ti - .25, "rpg-audio/bookPlace2.ogg", .45), sx(tn - .15, "rpg-audio/bookPlace3.ogg", .45),
-           *[sx(x, "interface-sounds/tick_002.ogg", .22) for x in T], sg(A(r, 6) - .35, "whoosh", .2, d=.6),
-           sx(a5 - .1, "rpg-audio/bookFlip2.ogg", .45), sg(tl + .1, "caneta", .45, d=.45), sg(tl + .75, "caneta", .45, d=.45),
-           sx(tok + .15, "interface-sounds/confirmation_001.ogg", .35)]
+           sx(tm - .1, "impact-sounds/impactGeneric_light_003.ogg", .35), sg(tap, "whoosh", .3, d=1.2),
+           sx(ti - .25, "interface-sounds/drop_002.ogg", .35), sx(tn - .15, "interface-sounds/drop_002.ogg", .35),
+           *[sx(x, "interface-sounds/tick_002.ogg", .22) for x in T],
+           sg(a5 - .15, "whoosh", .2, d=.5), *[sg(a5 + .35 + k * .38, "pop", .35) for k in range(4)], sg(tpl2 + .1, "whoosh", .2, d=.7),
+           sg(A(r, 6) - .35, "whoosh", .2, d=.6)]
+    sfx += [sx(tg + .05 + ((k * 5) % 12) * .09, "interface-sounds/drop_001.ogg", .12) for k in range(12)]
     sfx += [sx(tp_ + .1 + j * .3, "interface-sounds/select_001.ogg", .3) for j in range(3)]
     sfx += [sx(a8 - .05, "interface-sounds/maximize_001.ogg", .35)]
     sfx += [sx(tch + .2 + k * .9 / 12, "interface-sounds/click_002.ogg", .12) for k in range(12)]
