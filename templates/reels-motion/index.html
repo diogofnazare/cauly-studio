@@ -152,6 +152,24 @@ svg.tr path.tracejado { stroke: var(--muted); stroke-dasharray: 2 16; }
   font: 400 86px/1.08 var(--serif); color: var(--ink); box-shadow: 0 46px 90px rgba(32,35,30,.16), 0 4px 12px rgba(32,35,30,.08); padding: 0 50px; box-sizing: border-box; }
 .carta .face.v { background: var(--ink-2); color: var(--paper); }
 
+/* v6 (Diego, 04/11 01:06): vídeo de banco em alguns momentos, numa variação escura; a maior parte segue clara. */
+#escuro { position: absolute; inset: 0; z-index: 45; opacity: 0; background: var(--night); overflow: hidden; }
+#escuro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  filter: saturate(.66) contrast(1.05) brightness(.9) sepia(.14); will-change: transform, opacity; }
+#escuro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,14,.72) 0%, rgba(14,14,14,.25) 34%, rgba(14,14,14,.1) 60%, rgba(14,14,14,.45) 100%); }
+#txt .ln.big { color: color-mix(in srgb, var(--paper) calc(var(--d, 0) * 100%), var(--ink)); }
+#txt .ln.med { color: color-mix(in srgb, var(--paper) calc(var(--d, 0) * 100%), var(--ink-2)); }
+/* cérebro: traço que se desenha, faíscas correndo pelas dobras; a lembrança some dentro dele */
+.cerebro .in { width: var(--bw, 460px); }
+.cerebro svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cerebro path { fill: none; stroke: var(--moss); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.cerebro path.dobra { stroke-width: 4; opacity: .8; }
+.cerebro path.fundo { fill: color-mix(in srgb, var(--green-soft) 70%, transparent); stroke: none; }
+.cerebro circle { fill: var(--moss); }
+.cerebro circle.halo { fill: color-mix(in srgb, var(--moss) 30%, transparent); }
+.cerebro .q { padding: 8px 20px 12px; border-radius: 16px; box-shadow: 0 8px 22px rgba(32,35,30,.08); position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font: 400 var(--qt, 40px)/1.1 var(--serif); color: var(--ink); white-space: nowrap; }
+.cerebro .q .ch { display: inline-block; }
+
 /* texto padrão */
 #txt { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
 .blk { position: absolute; left: 96px; top: 300px; width: 880px; }
@@ -170,7 +188,7 @@ svg.tr path.tracejado { stroke: var(--muted); stroke-dasharray: 2 16; }
 </style>
 </head>
 <body>
-<div id="frame"><div id="luz"></div><div id="m1" class="mancha"></div><div id="m2" class="mancha"></div><div id="mundo"></div><div id="txt"></div><canvas id="grao"></canvas></div>
+<div id="frame"><div id="luz"></div><div id="m1" class="mancha"></div><div id="m2" class="mancha"></div><div id="mundo"></div><div id="escuro"></div><div id="txt"></div><canvas id="grao"></canvas></div>
 <script src="../../engine/runtime.js"></script>
 <script src="../_shared/whatsapp.js"></script>
 <script>
@@ -283,10 +301,31 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
       const fr = mk("div", "face", i, esc(a.t)), vs = mk("div", "face v", i, esc(a.t2));
       if (a.t2 == null) vs.remove(); if (a.tam) fr.style.fontSize = a.tam + "px";
       return (t, v) => { if (a.liga) { const n = a.liga.filter((x) => t >= x).length, last = a.liga[n - 1]; const on = n % 2 === 1;
-          const q = last == null ? 0 : on ? prog(t, last, last + .35, ease.out) : 1 - prog(t, last, last + .35, ease.out);
+          const vl = a.vel ?? .35; const q = last == null ? 0 : on ? prog(t, last, last + vl, ease.out) : 1 - prog(t, last, last + vl, ease.out);
           fr.style.background = `color-mix(in srgb, var(--ink-2) ${Math.round(q * 100)}%, var(--paper))`; fr.style.color = `color-mix(in srgb, var(--paper) ${Math.round(q * 100)}%, var(--ink))`; }
         const ang = v.ry; const c = Math.cos(ang * Math.PI / 180); i.style.transform = `translate(-50%, -50%) perspective(2400px) rotateY(${ang}deg)`;
         fr.style.visibility = c >= 0 ? "visible" : "hidden"; vs.style.visibility = c < 0 ? "visible" : "hidden"; vs.style.transform = "rotateY(180deg)"; }; },
+    // cérebro: o contorno se desenha (p), faíscas correm pelas dobras; "t" é a lembrança dentro dele, que se desfaz a partir de "apaga"
+    cerebro(e, a) { const i = mk("div", "in", e); if (a.bw) i.style.setProperty("--bw", a.bw + "px");
+      const C = "M70 170C40 150 40 95 80 75C95 40 150 25 190 40C220 20 280 25 300 55C345 60 370 100 355 140C375 170 350 215 310 215C300 240 260 250 235 235C215 255 175 250 160 230C130 245 90 230 90 205C65 200 55 185 70 170Z";
+      const DB = ["M95 120C120 100 140 130 165 110", "M110 165C135 150 160 175 185 150", "M180 70C200 95 225 80 240 100", "M200 130C225 115 250 140 280 120",
+        "M255 70C280 80 300 95 320 90", "M250 175C270 160 300 180 330 160", "M160 200C185 190 205 210 230 195", "M300 215C315 245 290 262 268 250", "M235 235C238 255 236 270 232 285", "M110 150C160 140 210 160 260 150C290 145 310 160 335 170", "M85 95C105 85 115 100 135 90", "M140 55C150 75 170 65 185 80", "M265 45C270 60 285 62 295 75", "M320 120C335 130 345 125 355 140", "M120 190C140 180 150 195 170 185", "M285 150C300 140 315 150 330 140", "M215 165C230 150 235 175 250 160"];
+      i.innerHTML = `<svg viewBox="30 15 350 280"><path class="fundo" d="${C}"/><path class="ct" d="${C}" pathLength="1"/>${DB.map((d) => `<path class="dobra" d="${d}" pathLength="1"/>`).join("")}${DB.slice(0, 7).map(() => `<circle class="halo" r="12"/><circle r="5"/>`).join("")}</svg>`;
+      const ps = [...i.querySelectorAll("path.ct, path.dobra")], fundo = i.querySelector(".fundo"), cs = [...i.querySelectorAll("circle")], dobras = [...i.querySelectorAll("path.dobra")];
+      ps.forEach((p) => { p.style.strokeDasharray = "1 1"; });
+      let q = null, chs = [];
+      if (a.t) { q = mk("div", "q", i); if (a.qt) q.style.setProperty("--qt", a.qt + "px"); chs = [...("\u201C" + a.t + "\u201D")].map((c) => c === " " ? (q.appendChild(document.createTextNode(" ")), null) : mk("span", "ch", q, esc(c))).filter(Boolean); }
+      return (t, v) => { const d0 = a.desenha ?? 0;
+        ps.forEach((p, k) => { const u = prog(t, d0 + k * .06, d0 + k * .06 + .9, ease.inOut); p.style.strokeDashoffset = 1 - u; });
+        fundo.style.opacity = prog(t, d0 + .3, d0 + 1.0) * (a.apaga != null ? 1 - .5 * prog(t, a.apaga, a.apaga + 1.2) : 1);
+        const vivo = a.apaga != null ? 1 - prog(t, a.apaga, a.apaga + 1.4) : 1;
+        for (let k = 0; k < 7; k++) { const pth = dobras[k], L = pth.getTotalLength(), per = 1.1 + rand(k * 3.3) * .6, ph = rand(k * 7.7);
+          const u = ((t - d0) / per + ph) % 1, pt = pth.getPointAtLength(Math.max(0, u) * L); const on = t > d0 + .5 ? vivo * Math.sin(Math.PI * u) : 0;
+          [cs[2 * k], cs[2 * k + 1]].forEach((c) => { c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y); c.style.opacity = on; }); }
+        if (q) { q.style.opacity = prog(t, a.tq ?? d0 + .4, (a.tq ?? d0 + .4) + .5); const fv = a.apaga != null ? 1 - prog(t, a.apaga + .4, a.apaga + 1.6) : 1;
+          q.style.background = `color-mix(in srgb, var(--paper) ${Math.round(fv * 92)}%, transparent)`; q.style.boxShadow = fv > .05 ? "" : "none";
+          chs.forEach((c, k) => { const ti = a.apaga + rand(k * 7.3 + 1.1) * 1.3; const u = a.apaga != null ? prog(t, ti, ti + .8, ease.inOut) : 0;
+            c.style.opacity = 1 - u; c.style.filter = u > .01 ? `blur(${8 * u}px)` : ""; c.style.transform = u > .001 ? `translate(${(rand(k * 5.9) - .5) * 50 * u}px, ${-50 * u}px)` : ""; }); } }; },
   };
   const ELS = (D.els || []).map((a, k) => { const e = mk("div", "el " + a.tipo + (a.ancora === "esq" ? " esq" : ""), MUNDO); e.dataset.id = a.id || a.tipo + k; if (a.sobre) e.dataset.sobre = "1"; if (a.livre) e.dataset.livre = "1"; e.style.zIndex = a.z ?? k + 1;
     const f = TIPOS[a.tipo](e, a); return { a, e, f, in: e.firstElementChild }; });
@@ -320,9 +359,19 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
         m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--paper) ${Math.round(clamp((p - .35) / .45) * 100)}%, var(--ink))`;
       }); }); });
 
+  // variação escura com vídeo: D.escuro = [{ de, ate, src, from, zoom }]
+  const ESC = Cauly.$("#escuro"), pend = [];
+  const EV = (D.escuro || []).map((c) => { const v = mk("video", "", ESC); v.src = "../../" + c.src; v.muted = true; v.preload = "auto"; v.playsInline = true; return { c, v }; });
+  const vseek = (v, x) => { const d = v.duration || 9999; x = Math.min(Math.max(0, x), d - .05);
+    if (Math.abs(v.currentTime - x) > .001) pend.push(new Promise((r) => { v.addEventListener("seeked", r, { once: true }); setTimeout(r, 3000); v.currentTime = x; })); };
+  const escuroSeek = (t) => { let tot = 0;
+    EV.forEach(({ c, v }) => { const q = prog(t, c.de - .25, c.de + .25, ease.inOut) * (1 - prog(t, c.ate - .25, c.ate + .25, ease.inOut)); tot = Math.max(tot, q);
+      v.style.opacity = q; if (q > 0) { vseek(v, (c.from || 0) + (t - c.de)); v.style.transform = `scale(${(c.zoom || 1.06) + .04 * prog(t, c.de, c.ate)})`; } });
+    ESC.style.opacity = tot; TX.style.setProperty("--d", tot); };
+
   const fimEl = D.fim != null ? (() => { const f = mk("div", "fim", frame); if (D.fimY) f.style.setProperty("--fim-y", D.fimY + "px"); if (D.fimTam) f.style.setProperty("--fim-tam", D.fimTam + "px"); Cauly.logo(mk("div", "", f), "../../", "dark"); return f; })() : null;
 
-  const seek = (t) => {
+  const seek = async (t) => { pend.length = 0; escuroSeek(t);
     // câmera: centro e escala no mundo
     const c = valor({ x: 540, y: 960, s: 1, r: 0 }, D.camera, t);
     const pk = (D.punch || []).reduce((acc, a) => { const u = t - a; return u > 0 && u < .5 ? acc + .035 * Math.exp(-u * 8) * Math.sin(Math.min(u * 16, Math.PI)) : acc; }, 0);
@@ -339,6 +388,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
     Cauly.$("#m1").style.transform = `translate(${-300 + Math.sin(t * .31) * 160}px, ${900 + Math.cos(t * .23) * 220}px)`;
     Cauly.$("#m2").style.transform = `translate(${380 + Math.cos(t * .27) * 150}px, ${-80 + Math.sin(t * .19) * 200}px)`;
     textoSeek(t); Cauly.grain(grao, t, .05);
+    if (pend.length) await Promise.all(pend);
   };
   await Cauly.stage({ width: 1080, height: 1920, duration: D.duration, fps: D.fps, timeline: {}, seek });
 })();

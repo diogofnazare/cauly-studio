@@ -69,7 +69,8 @@ def d1():
     # 2. a folha do plano se levanta da mesa, vazia
     linhas = [{"l": "Café da manhã", "w": 220}, {"l": "Almoço", "w": 260}, {"l": "Lanche", "w": 200}, {"l": "Jantar", "w": 240}]
     tpl = P(2, "Prescreve")
-    els.append(el("folha", {"x": 540, "y": 1110, "o": 0, "rx": 62}, kf(tpl, .5, "out", o=1), kf(tpl, 1.1, "out", y=1000, rx=0),
+    tpf = r2(A(r, 3) - .2)  # a folha pousa quando a variação escura (vídeo) termina
+    els.append(el("folha", {"x": 540, "y": 1110, "o": 0, "rx": 62}, kf(tpf, .5, "out", o=1), kf(tpf, 1.1, "out", y=1000, rx=0),
                   kf(r2(P(3, "no caderno") - .4), .7, "inOut", o=0, s=.9), linhas=linhas, nome="", w=790, id="plano", z=8))
     # 3. onde ficou: o caderno pousa na mesa e a anotação se grifa; o celular pousa por cima e a mensagem chega; a frase
     #    da memória fica embaixo e se desfaz quando bate a dúvida
@@ -88,15 +89,18 @@ def d1():
     els.append(el("zap", i_, *k_, sai(r2(t4 + .05), .6), w=410,
                   wa={"tela": "chat", "contato": {"nome": "Ana Paula", "status": "online"}, "data": "Hoje", "msgs": msgs}, id="whatsapp", livre=True, sobre=True, z=12))
     tl0 = P(3, "memória"); tap = r2(P(4, "o problema") - .2)
-    els.append(el("lembra", {"x": 320, "y": 1330, "o": 0}, *entra(tm - .1, 1295), kf(r2(t4 + .1), 1.0, "inOut", x=540, y=1000, s=1.5),
-                  sai(r2(P(4, "intolerância") - .6), .5), t="O leite me faz mal.", tam=52, apaga=tap, dur=1.4, resta=.12, id="lembranca", sobre=True, z=11))
-    # 4. a dúvida: as duas respostas, uma embaixo da outra; o foco vai e volta entre elas
+    # a memória: um cérebro que se desenha com a lembrança dentro; na dúvida ele vai para o centro e a frase se desfaz
+    els.append(el("cerebro", {"x": 300, "y": 1230, "o": 0}, kf(tm - .15, .4, "out", o=1), kf(r2(t4 + .1), 1.1, "inOut", x=540, y=960, s=1.45),
+                  sai(r2(P(4, "intolerância") - .55), .5), t="O leite me faz mal.", qt=34, desenha=r2(tm - .15), tq=r2(tl0), apaga=tap, bw=420,
+                  id="cerebro", sobre=True, z=11))
+    # 4. a dúvida: as duas respostas, uma embaixo da outra; o destaque pula rápido de uma para a outra
     ti, tn = P(4, "intolerância"), P(4, "ou ela"); s5 = r2(A(r, 5) - .45); G = 0
-    v1, v2, v3 = r2(ti + .35), r2(tn + .45), r2(E(r, 4) - .05)
+    T = [r2(ti + .3)]; x = tn
+    while x < E(r, 4) - .1: T.append(r2(x)); x += .2
     i_, k_ = pousa(ti - .25, 540, 900)
-    els.append(el("carta", i_, *k_, sai(s5, .5), t="Intolerância?", cw=780, chh=200, tam=76, liga=[v1, v2, v3], id="op1", z=12))
+    els.append(el("carta", i_, *k_, sai(s5, .5), t="Intolerância?", cw=780, chh=200, tam=76, liga=T, vel=.08, id="op1", z=12))
     i_, k_ = pousa(tn - .15, 540, 1140)
-    els.append(el("carta", i_, *k_, sai(s5, .5), t="Ou só não gostava?", cw=780, chh=200, tam=76, liga=[v2, v3], id="op2", z=12))
+    els.append(el("carta", i_, *k_, sai(s5, .5), t="Ou só não gostava?", cw=780, chh=200, tam=76, liga=T[1:], vel=.08, id="op2", z=12))
     # 5. a folha volta; a caneta só preenche o que deu pra lembrar e fica parada em cima do vazio
     tl = P(5, "com o que"); tok = P(6, "resolver")
     l2 = [dict(L) for L in linhas]
@@ -130,12 +134,12 @@ def d1():
     sg = lambda at, ty, g=1.0, **k: dict({"at": r2(at), "type": ty, "g": g}, **k)
     sfx = [sx(0.02, "rpg-audio/bookOpen.ogg", .55), sg(.14, "caneta", .5, d=2.15),
            sx(fecha + .55, "rpg-audio/bookClose.ogg", .8),
-           sx(tpl - .05, "rpg-audio/bookFlip1.ogg", .45),
+           sg(4.7, "whoosh", .2, d=.6), sx(tpf - .05, "rpg-audio/bookFlip1.ogg", .45),
            sx(tc - .1, "rpg-audio/bookPlace1.ogg", .6), sg(tc + .35, "caneta", .35, d=.5),
            sx(tw - .15, "impact-sounds/impactGeneric_light_001.ogg", .45), sg(tw + .25, "notif", .45),
            sx(tm - .1, "interface-sounds/glass_002.ogg", .25), sg(tap, "whoosh", .3, d=1.2),
            sx(ti - .25, "rpg-audio/bookPlace2.ogg", .45), sx(tn - .15, "rpg-audio/bookPlace3.ogg", .45),
-           sx(v1, "interface-sounds/tick_002.ogg", .35), sx(v2, "interface-sounds/tick_002.ogg", .35), sx(v3, "interface-sounds/tick_002.ogg", .35),
+           *[sx(x, "interface-sounds/tick_002.ogg", .22) for x in T], sg(A(r, 6) - .35, "whoosh", .2, d=.6),
            sx(a5 - .1, "rpg-audio/bookFlip2.ogg", .45), sg(tl + .1, "caneta", .45, d=.45), sg(tl + .75, "caneta", .45, d=.45),
            sx(tok + .15, "interface-sounds/confirmation_001.ogg", .35)]
     sfx += [sx(tp_ + .1 + j * .3, "interface-sounds/select_001.ogg", .3) for j in range(3)]
@@ -144,6 +148,8 @@ def d1():
     sfx += [sx(te, "interface-sounds/confirmation_002.ogg", .5)]
     cam = lambda t, x, d=.95: kf(t, d, "inOut", x=x)
     camera = [kf(0, .01, "linear", x=540, y=960, s=1)]
+    escuro = [{"de": 4.95, "ate": r2(A(r, 3) - .05), "src": "assets/acervo/video/pexels/escrita-noite.webm", "from": 1.0},
+              {"de": r2(A(r, 6) - .15), "ate": r2(P(6, "A gente") - .1), "src": "assets/acervo/video/pexels/noite-teclado.webm", "from": 4.0}]
     bs = [blo([lv("A paciente te contou", r, 0, s="med"), lv("==tudo.==", r, 0)], out=A(r, 1) - .3),
           blo([lv("Só que você não prescreve", r, 1, s="med"), lv("na ==consulta.==", r, 1)], out=A(r, 2) - .3),
           blo([lv("Você prescreve", r, 2, "Prescreve", "med"), lv("==depois,==", r, 2), lv("com o plano aberto.", r, 2, s="med")], out=A(r, 3) - .25),
@@ -154,25 +160,25 @@ def d1():
           blo([lv("A gente quer", r, 6, s="med"), lv("==resolver isso.==", r, 6)], out=A(r, 7) - .3),
           blo([lv("Poucas nutricionistas", r, 7, s="med"), lv("para ==testar==", r, 7, "pra testar"), lv("o que estamos construindo.", r, 7, s="med")], out=a8 - .3),
           blo([lv("Quer ==testar?==", r, 8, "Quer testar")])]
-    return els, [], bs, camera, [], sfx, tf, r2(tf + 2.6)
+    return els, [], bs, camera, escuro, sfx, tf, r2(tf + 2.6)
 
-ALT = ("Reels em motion design sobre fundo claro. Abre com um caderno de capa verde inclinado sobre a mesa, onde as "
-       "anotações da consulta da Ana Paula se escrevem uma a uma: treino à noite, o leite me faz mal, não tomo café da manhã. "
-       "O caderno fecha. A folha do plano alimentar se levanta da mesa, vazia. O caderno volta com treino à noite grifado, "
-       "um celular com o WhatsApp recebe a mensagem não tomo café da manhã, e a frase o leite me faz mal se desfaz letra a "
-       "letra. Duas opções aparecem uma embaixo da outra, intolerância? e ou só não gostava?, e o destaque alterna entre elas. "
-       "A folha volta e uma caneta preenche só duas linhas; na pergunta você também tem esse problema, as outras se completam "
-       "em verde. Doze círculos, três escolhidos. No fim, um cartão verde: chama a gente no direct, com a mensagem quero "
-       "testar sendo escrita e enviada, e a logo da Cauly.")
+ALT = ("Reels em motion design sobre fundo claro, com dois trechos escuros em vídeo. Abre com um caderno de capa verde "
+       "inclinado sobre a mesa, onde as anotações da consulta da Ana Paula se escrevem uma a uma. O caderno fecha. Em vídeo, "
+       "escuro, uma mão escreve à noite: você prescreve depois. A folha do plano alimentar pousa vazia. O caderno volta com "
+       "treino à noite grifado, um celular com o WhatsApp recebe não tomo café da manhã, e um cérebro desenhado em traço "
+       "verde guarda a frase o leite me faz mal, que se desfaz. Duas opções, intolerância? e ou só não gostava?, com o "
+       "destaque pulando rápido entre elas. A caneta preenche só duas linhas da folha. Em vídeo escuro, mãos num teclado à "
+       "noite: você também tem esse problema? A luz volta e as linhas vazias se completam em verde. Doze círculos, três "
+       "escolhidos. No fim, um cartão verde: chama a gente no direct, com quero testar sendo escrito e enviado, e a logo.")
 
 if __name__ == "__main__":
     r = "d1"
-    els, poeira, bs, camera, punch, sfx, tf, dur = d1()
+    els, poeira, bs, camera, escuro, sfx, tf, dur = d1(); punch = []
     leg = dict(BD[r]["legenda"]); leg["alt"] = ALT
     leg["instagram"] = leg["instagram"].replace("para testar o que a gente está construindo", "para testar o que estamos construindo")
     out = {"_nota": "Motion design próprio (03/11/2026) de " + BD[r]["nota"], "estilo": "motion", "size": [1080, 1920], "fps": 30,
            "duration": dur, "vo": FR[r], "keywords": [], "sfx": sfx, "segments": [], "els": els, "poeira": poeira, "blocos": bs,
-           "camera": camera, "punch": punch, "fim": tf, "fimY": 1250, "fimTam": 84, "legenda": leg}
+           "camera": camera, "punch": punch, "escuro": escuro, "fim": tf, "fimY": 1250, "fimTam": 84, "legenda": leg}
     f = f"briefs/2026-11-03-{r}-{R[r][0]}-motion-reels.json"
     json.dump(out, open(f, "w"), ensure_ascii=False, indent=1)
     print(f, dur)

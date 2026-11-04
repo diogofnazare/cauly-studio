@@ -538,7 +538,13 @@
    "g": 0.8
   },
   {
-   "at": 5.05,
+   "at": 4.7,
+   "type": "whoosh",
+   "g": 0.2,
+   "d": 0.6
+  },
+  {
+   "at": 7.19,
    "type": "arq",
    "f": "kenney/rpg-audio/bookFlip1.ogg",
    "g": 0.45
@@ -591,22 +597,64 @@
    "g": 0.45
   },
   {
-   "at": 16.03,
+   "at": 15.98,
    "type": "arq",
    "f": "kenney/interface-sounds/tick_002.ogg",
-   "g": 0.35
+   "g": 0.22
   },
   {
-   "at": 17.01,
+   "at": 16.56,
    "type": "arq",
    "f": "kenney/interface-sounds/tick_002.ogg",
-   "g": 0.35
+   "g": 0.22
   },
   {
-   "at": 18.01,
+   "at": 16.76,
    "type": "arq",
    "f": "kenney/interface-sounds/tick_002.ogg",
-   "g": 0.35
+   "g": 0.22
+  },
+  {
+   "at": 16.96,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.16,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.36,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.56,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.76,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.96,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 21.52,
+   "type": "whoosh",
+   "g": 0.2,
+   "d": 0.6
   },
   {
    "at": 18.56,
@@ -831,13 +879,13 @@
    },
    "kf": [
     {
-     "t": 5.1,
+     "t": 7.24,
      "d": 0.5,
      "e": "out",
      "o": 1
     },
     {
-     "t": 5.1,
+     "t": 7.24,
      "d": 1.1,
      "e": "out",
      "y": 1000,
@@ -1022,46 +1070,41 @@
    "z": 12
   },
   {
-   "tipo": "lembra",
+   "tipo": "cerebro",
    "ini": {
-    "x": 320,
-    "y": 1330,
+    "x": 300,
+    "y": 1230,
     "o": 0
    },
    "kf": [
     {
-     "t": 11.26,
-     "d": 0.6,
+     "t": 11.21,
+     "d": 0.4,
      "e": "out",
      "o": 1
     },
     {
-     "t": 11.26,
-     "d": 0.9,
-     "e": "out",
-     "y": 1295
-    },
-    {
      "t": 12.73,
-     "d": 1.0,
+     "d": 1.1,
      "e": "inOut",
      "x": 540,
-     "y": 1000,
-     "s": 1.5
+     "y": 960,
+     "s": 1.45
     },
     {
-     "t": 15.08,
+     "t": 15.13,
      "d": 0.5,
      "e": "inOut",
      "o": 0
     }
    ],
    "t": "O leite me faz mal.",
-   "tam": 52,
+   "qt": 34,
+   "desenha": 11.21,
+   "tq": 11.84,
    "apaga": 13.88,
-   "dur": 1.4,
-   "resta": 0.12,
-   "id": "lembranca",
+   "bw": 420,
+   "id": "cerebro",
    "sobre": true,
    "z": 11
   },
@@ -1106,10 +1149,17 @@
    "chh": 200,
    "tam": 76,
    "liga": [
-    16.03,
-    17.01,
-    18.01
+    15.98,
+    16.56,
+    16.76,
+    16.96,
+    17.16,
+    17.36,
+    17.56,
+    17.76,
+    17.96
    ],
+   "vel": 0.08,
    "id": "op1",
    "z": 12
   },
@@ -1154,9 +1204,16 @@
    "chh": 200,
    "tam": 76,
    "liga": [
-    17.01,
-    18.01
+    16.56,
+    16.76,
+    16.96,
+    17.16,
+    17.36,
+    17.56,
+    17.76,
+    17.96
    ],
+   "vel": 0.08,
    "id": "op2",
    "z": 12
   },
@@ -2092,6 +2149,20 @@
   }
  ],
  "punch": [],
+ "escuro": [
+  {
+   "de": 4.95,
+   "ate": 7.39,
+   "src": "assets/acervo/video/pexels/escrita-noite.webm",
+   "from": 1.0
+  },
+  {
+   "de": 21.72,
+   "ate": 23.66,
+   "src": "assets/acervo/video/pexels/noite-teclado.webm",
+   "from": 4.0
+  }
+ ],
  "fim": 33.7,
  "fimY": 1250,
  "fimTam": 84,
@@ -2105,7 +2176,7 @@
    "#consultorionutricional",
    "#nutricao"
   ],
-  "alt": "Reels em motion design sobre fundo claro. Abre com um caderno de capa verde inclinado sobre a mesa, onde as anotações da consulta da Ana Paula se escrevem uma a uma: treino à noite, o leite me faz mal, não tomo café da manhã. O caderno fecha. A folha do plano alimentar se levanta da mesa, vazia. O caderno volta com treino à noite grifado, um celular com o WhatsApp recebe a mensagem não tomo café da manhã, e a frase o leite me faz mal se desfaz letra a letra. Duas opções aparecem uma embaixo da outra, intolerância? e ou só não gostava?, e o destaque alterna entre elas. A folha volta e uma caneta preenche só duas linhas; na pergunta você também tem esse problema, as outras se completam em verde. Doze círculos, três escolhidos. No fim, um cartão verde: chama a gente no direct, com a mensagem quero testar sendo escrita e enviada, e a logo da Cauly.",
+  "alt": "Reels em motion design sobre fundo claro, com dois trechos escuros em vídeo. Abre com um caderno de capa verde inclinado sobre a mesa, onde as anotações da consulta da Ana Paula se escrevem uma a uma. O caderno fecha. Em vídeo, escuro, uma mão escreve à noite: você prescreve depois. A folha do plano alimentar pousa vazia. O caderno volta com treino à noite grifado, um celular com o WhatsApp recebe não tomo café da manhã, e um cérebro desenhado em traço verde guarda a frase o leite me faz mal, que se desfaz. Duas opções, intolerância? e ou só não gostava?, com o destaque pulando rápido entre elas. A caneta preenche só duas linhas da folha. Em vídeo escuro, mãos num teclado à noite: você também tem esse problema? A luz volta e as linhas vazias se completam em verde. Doze círculos, três escolhidos. No fim, um cartão verde: chama a gente no direct, com quero testar sendo escrito e enviado, e a logo.",
   "primeiro_comentario": "Na hora de prescrever, onde está o que a paciente te contou?"
  }
 }
