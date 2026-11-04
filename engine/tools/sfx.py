@@ -89,7 +89,15 @@ def arq(f):
     y = y / (np.abs(y).max() + 1e-9) * 0.8
     return y
 
-SONS = {"plim": plim, "notif": notif, "tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser, "clack": clack, "beep": beep}
+def caneta(d=0.5):
+    """Caneta no papel: ruído agudo filtrado em traços curtos (gerado, sem banco de sons)."""
+    n = int(d * SR); t = np.arange(n) / SR; x = rng.standard_normal(n)
+    y = np.convolve(x, np.ones(6) / 6, mode="same"); y = x - y  # tira o grave
+    tr = 0.55 + 0.45 * np.sin(2 * np.pi * 7.5 * t + 2 * np.sin(2 * np.pi * 1.3 * t)) ** 2
+    borda = np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.06)
+    return y * tr * borda * 0.35
+
+SONS = {"caneta": caneta, "plim": plim, "notif": notif, "tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser, "clack": clack, "beep": beep}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("brief"); ap.add_argument("--voice", required=True); ap.add_argument("--out", required=True)

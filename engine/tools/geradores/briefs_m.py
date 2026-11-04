@@ -64,33 +64,39 @@ def d1():
     fecha = r2(P(1, "na consulta") - .1)
     els.append(el("livro", {"x": 560, "y": 1150, "o": 1, "s": 1.45, "rx": 46, "r": -4}, kf(0, 2.9, "out", x=540, y=1010, s=1.04, rx=10, r=0),
                   kf(2.8, 1.2, "inOut", rx=0), kf(fecha + 1.0, .7, "inOut", x=330, s=.84), sai(r2(P(2, "Prescreve") - .1), .6),
-                  nome="Ana Paula", notas=[{"t": n, "at": r2(.12 + k * .27)} for k, n in enumerate(notas)], fecha=fecha, w=840, h=580,
+                  fita=False, nome="Ana Paula", notas=[{"t": n, "at": r2(.12 + k * .27)} for k, n in enumerate(notas)], fecha=fecha, w=840, h=580,
                   id="caderno", livre=True, z=10))
     # 2. a folha do plano se levanta da mesa, vazia
     linhas = [{"l": "Café da manhã", "w": 220}, {"l": "Almoço", "w": 260}, {"l": "Lanche", "w": 200}, {"l": "Jantar", "w": 240}]
     tpl = P(2, "Prescreve")
     els.append(el("folha", {"x": 540, "y": 1110, "o": 0, "rx": 62}, kf(tpl, .5, "out", o=1), kf(tpl, 1.1, "out", y=1000, rx=0),
                   kf(r2(P(3, "no caderno") - .4), .7, "inOut", o=0, s=.9), linhas=linhas, nome="", w=790, id="plano", z=8))
-    # 3. a câmera corre pela mesa: onde ficou cada coisa
+    # 3. onde ficou: o caderno pousa na mesa e a anotação se grifa; o celular pousa por cima e a mensagem chega; a frase
+    #    da memória fica embaixo e se desfaz quando bate a dúvida
     tc, tw, tm = P(3, "no caderno"), P(3, "no WhatsApp"), P(3, "na sua")
     t4 = A(r, 4)
-    els.append(el("livro", {"x": 330, "y": 800, "o": 0, "s": .6}, *entra(tc - .1, 760), sai(r2(t4 + .05), .6), nome="Ana Paula",
-                  notas=[{"t": n} for n in notas], grifo=[[0, r2(tc + .35)]], w=840, h=580, id="caderno2", z=10))
+    pousa = lambda t, x, y, s=1, r_=0: ({"x": x, "y": y - 40, "o": 0, "s": s * 1.08, "r": r_ * 2},
+                                        [kf(t, .35, "out", o=1), kf(t, .75, "out", y=y, r=r_), kf(t, 1.0, "mola", s=s)])
+    i_, k_ = pousa(tc - .15, 400, 870, .74, -3)
+    els.append(el("livro", i_, *k_, sai(r2(t4 + .05), .6), nome="Ana Paula", notas=[{"t": n} for n in notas], fita=False, grifo=[[0, r2(tc + .35)]],
+                  w=840, h=580, id="caderno2", livre=True, z=10))
     msgs = [{"me": True, "txt": "Oi, Ana. Como está indo o plano?", "h": ""},
             {"txt": "Oi! Tudo certo por aqui.", "h": ""},
             {"txt": "Só esqueci de falar uma coisa", "h": ""},
-            {"txt": "Não tomo café da manhã.", "h": "", "at": r2(tw + .2), "hl": r2(tw + .6)}]
-    els.append(el("zap", {"x": 785, "y": 1060, "o": 0}, *entra(tw - .15, 1010), sai(r2(t4 + .05), .6), w=340,
-                  wa={"tela": "chat", "contato": {"nome": "Ana Paula", "status": "online"}, "data": "Hoje", "msgs": msgs}, id="whatsapp", livre=True, z=10))
-    tl0 = P(3, "memória")
-    els.append(el("lembra", {"x": 330, "y": 1230, "o": 0}, *entra(tm - .1, 1190), kf(r2(t4 + .1), 1.0, "inOut", x=540, y=1000, s=1.5),
-                  sai(r2(P(4, "intolerância") - .6), .5), t="O leite me faz mal.", tam=54, apaga=r2(P(4, "o problema") - .2), dur=1.4, resta=.12, id="lembranca", z=11))
-    # 4. a dúvida: um cartão que vira entre as duas respostas
-    ti, tn = P(4, "intolerância"), P(4, "ou ela"); s5 = r2(A(r, 5) - .45)
-    G = 0
-    els.append(el("carta", {"x": G + 540, "y": 1080, "o": 0, "ry": 0}, kf(ti - .35, .5, "out", o=1), kf(ti - .35, .9, "out", y=1000),
-                  kf(tn + .05, 1.0, "inOut", ry=180), kf(r2(E(r, 4) - .4), 1.0, "inOut", ry=360), sai(s5, .5),
-                  t="Intolerância?", t2="Ou só não gostava?", cw=780, chh=360, id="carta", z=12))
+            {"txt": "Não tomo café da manhã.", "h": "", "at": r2(tw + .25), "hl": r2(tw + .6)}]
+    i_, k_ = pousa(tw - .2, 770, 1050, 1, 3)
+    els.append(el("zap", i_, *k_, sai(r2(t4 + .05), .6), w=410,
+                  wa={"tela": "chat", "contato": {"nome": "Ana Paula", "status": "online"}, "data": "Hoje", "msgs": msgs}, id="whatsapp", livre=True, sobre=True, z=12))
+    tl0 = P(3, "memória"); tap = r2(P(4, "o problema") - .2)
+    els.append(el("lembra", {"x": 320, "y": 1330, "o": 0}, *entra(tm - .1, 1295), kf(r2(t4 + .1), 1.0, "inOut", x=540, y=1000, s=1.5),
+                  sai(r2(P(4, "intolerância") - .6), .5), t="O leite me faz mal.", tam=52, apaga=tap, dur=1.4, resta=.12, id="lembranca", sobre=True, z=11))
+    # 4. a dúvida: as duas respostas, uma embaixo da outra; o foco vai e volta entre elas
+    ti, tn = P(4, "intolerância"), P(4, "ou ela"); s5 = r2(A(r, 5) - .45); G = 0
+    v1, v2, v3 = r2(ti + .35), r2(tn + .45), r2(E(r, 4) - .05)
+    i_, k_ = pousa(ti - .25, 540, 900)
+    els.append(el("carta", i_, *k_, sai(s5, .5), t="Intolerância?", cw=780, chh=200, tam=76, liga=[v1, v2, v3], id="op1", z=12))
+    i_, k_ = pousa(tn - .15, 540, 1140)
+    els.append(el("carta", i_, *k_, sai(s5, .5), t="Ou só não gostava?", cw=780, chh=200, tam=76, liga=[v2, v3], id="op2", z=12))
     # 5. a folha volta; a caneta só preenche o que deu pra lembrar e fica parada em cima do vazio
     tl = P(5, "com o que"); tok = P(6, "resolver")
     l2 = [dict(L) for L in linhas]
@@ -119,6 +125,23 @@ def d1():
     els.append(el("cta", {"x": G + 96, "y": 940, "o": 0, "s": .97}, kf(a8 - .05, .7, "out", o=1), kf(a8 - .05, 1.0, "out", y=900, s=1),
                   t="Chama a gente<br>no direct.", msg="Quero testar", dig=[r2(tch + .2), r2(tch + 1.1)], envia=te, ancora="esq", id="cta", z=30))
     tf = r2(te + .7)
+    K = "kenney/"
+    sx = lambda at, f, g=1.0: {"at": r2(at), "type": "arq", "f": K + f, "g": g}
+    sg = lambda at, ty, g=1.0, **k: dict({"at": r2(at), "type": ty, "g": g}, **k)
+    sfx = [sx(0.02, "rpg-audio/bookOpen.ogg", .55), sg(.14, "caneta", .5, d=2.15),
+           sx(fecha + .55, "rpg-audio/bookClose.ogg", .8),
+           sx(tpl - .05, "rpg-audio/bookFlip1.ogg", .45),
+           sx(tc - .1, "rpg-audio/bookPlace1.ogg", .6), sg(tc + .35, "caneta", .35, d=.5),
+           sx(tw - .15, "impact-sounds/impactGeneric_light_001.ogg", .45), sg(tw + .25, "notif", .45),
+           sx(tm - .1, "interface-sounds/glass_002.ogg", .25), sg(tap, "whoosh", .3, d=1.2),
+           sx(ti - .25, "rpg-audio/bookPlace2.ogg", .45), sx(tn - .15, "rpg-audio/bookPlace3.ogg", .45),
+           sx(v1, "interface-sounds/tick_002.ogg", .35), sx(v2, "interface-sounds/tick_002.ogg", .35), sx(v3, "interface-sounds/tick_002.ogg", .35),
+           sx(a5 - .1, "rpg-audio/bookFlip2.ogg", .45), sg(tl + .1, "caneta", .45, d=.45), sg(tl + .75, "caneta", .45, d=.45),
+           sx(tok + .15, "interface-sounds/confirmation_001.ogg", .35)]
+    sfx += [sx(tp_ + .1 + j * .3, "interface-sounds/select_001.ogg", .3) for j in range(3)]
+    sfx += [sx(a8 - .05, "interface-sounds/maximize_001.ogg", .35)]
+    sfx += [sx(tch + .2 + k * .9 / 12, "interface-sounds/click_002.ogg", .12) for k in range(12)]
+    sfx += [sx(te, "interface-sounds/confirmation_002.ogg", .5)]
     cam = lambda t, x, d=.95: kf(t, d, "inOut", x=x)
     camera = [kf(0, .01, "linear", x=540, y=960, s=1)]
     bs = [blo([lv("A paciente te contou", r, 0, s="med"), lv("==tudo.==", r, 0)], out=A(r, 1) - .3),
@@ -131,15 +154,16 @@ def d1():
           blo([lv("A gente quer", r, 6, s="med"), lv("==resolver isso.==", r, 6)], out=A(r, 7) - .3),
           blo([lv("Poucas nutricionistas", r, 7, s="med"), lv("para ==testar==", r, 7, "pra testar"), lv("o que estamos construindo.", r, 7, s="med")], out=a8 - .3),
           blo([lv("Quer ==testar?==", r, 8, "Quer testar")])]
-    return els, [], bs, camera, [], [], tf, r2(tf + 2.6)
+    return els, [], bs, camera, [], sfx, tf, r2(tf + 2.6)
 
-ALT = ("Reels em motion design sobre fundo claro. Uma onda de voz se move enquanto as frases da paciente aparecem uma "
-       "de cada vez, entre aspas: o leite me faz mal, não tomo café da manhã, treino à noite. No lugar delas nasce a folha "
-       "do plano alimentar, vazia. Depois surgem um caderno, um celular e uma memória, cada um com uma das frases; na "
-       "memória a frase fica borrada. A memória vai para o centro e dá lugar a duas perguntas que alternam de foco: "
-       "intolerância? ou só não gostava? A folha volta com só duas linhas preenchidas. Na pergunta você também tem esse "
-       "problema, as linhas que faltam se completam em verde. Doze círculos, três escolhidos. No fim, um cartão verde: "
-       "chama a gente no direct, com a mensagem quero testar sendo escrita e enviada, e a logo da Cauly.")
+ALT = ("Reels em motion design sobre fundo claro. Abre com um caderno de capa verde inclinado sobre a mesa, onde as "
+       "anotações da consulta da Ana Paula se escrevem uma a uma: treino à noite, o leite me faz mal, não tomo café da manhã. "
+       "O caderno fecha. A folha do plano alimentar se levanta da mesa, vazia. O caderno volta com treino à noite grifado, "
+       "um celular com o WhatsApp recebe a mensagem não tomo café da manhã, e a frase o leite me faz mal se desfaz letra a "
+       "letra. Duas opções aparecem uma embaixo da outra, intolerância? e ou só não gostava?, e o destaque alterna entre elas. "
+       "A folha volta e uma caneta preenche só duas linhas; na pergunta você também tem esse problema, as outras se completam "
+       "em verde. Doze círculos, três escolhidos. No fim, um cartão verde: chama a gente no direct, com a mensagem quero "
+       "testar sendo escrita e enviada, e a logo da Cauly.")
 
 if __name__ == "__main__":
     r = "d1"

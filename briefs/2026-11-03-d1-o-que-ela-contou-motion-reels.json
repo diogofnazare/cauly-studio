@@ -518,7 +518,223 @@
   }
  ],
  "keywords": [],
- "sfx": [],
+ "sfx": [
+  {
+   "at": 0.02,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookOpen.ogg",
+   "g": 0.55
+  },
+  {
+   "at": 0.14,
+   "type": "caneta",
+   "g": 0.5,
+   "d": 2.15
+  },
+  {
+   "at": 4.53,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookClose.ogg",
+   "g": 0.8
+  },
+  {
+   "at": 5.05,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookFlip1.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 9.5,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookPlace1.ogg",
+   "g": 0.6
+  },
+  {
+   "at": 9.95,
+   "type": "caneta",
+   "g": 0.35,
+   "d": 0.5
+  },
+  {
+   "at": 10.33,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactGeneric_light_001.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 10.73,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 11.26,
+   "type": "arq",
+   "f": "kenney/interface-sounds/glass_002.ogg",
+   "g": 0.25
+  },
+  {
+   "at": 13.88,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 1.2
+  },
+  {
+   "at": 15.43,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookPlace2.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 16.41,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookPlace3.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 16.03,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 17.01,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 18.01,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 18.56,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookFlip2.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 20.26,
+   "type": "caneta",
+   "g": 0.45,
+   "d": 0.45
+  },
+  {
+   "at": 20.91,
+   "type": "caneta",
+   "g": 0.45,
+   "d": 0.45
+  },
+  {
+   "at": 24.63,
+   "type": "arq",
+   "f": "kenney/interface-sounds/confirmation_001.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 27.14,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_001.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 27.44,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_001.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 27.74,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_001.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 30.59,
+   "type": "arq",
+   "f": "kenney/interface-sounds/maximize_001.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 31.72,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 31.79,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 31.87,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 31.95,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.02,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.09,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.17,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.24,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.32,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.39,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.47,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.55,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 33.0,
+   "type": "arq",
+   "f": "kenney/interface-sounds/confirmation_002.ogg",
+   "g": 0.5
+  }
+ ],
  "segments": [],
  "els": [
   {
@@ -562,6 +778,7 @@
      "o": 0
     }
    ],
+   "fita": false,
    "nome": "Ana Paula",
    "notas": [
     {
@@ -660,23 +877,31 @@
   {
    "tipo": "livro",
    "ini": {
-    "x": 330,
-    "y": 800,
+    "x": 400,
+    "y": 830,
     "o": 0,
-    "s": 0.6
+    "s": 0.7992,
+    "r": -6
    },
    "kf": [
     {
-     "t": 9.5,
-     "d": 0.6,
+     "t": 9.45,
+     "d": 0.35,
      "e": "out",
      "o": 1
     },
     {
-     "t": 9.5,
-     "d": 0.9,
+     "t": 9.45,
+     "d": 0.75,
      "e": "out",
-     "y": 760
+     "y": 870,
+     "r": -3
+    },
+    {
+     "t": 9.45,
+     "d": 1.0,
+     "e": "mola",
+     "s": 0.74
     },
     {
      "t": 12.68,
@@ -712,6 +937,7 @@
      "t": "Doce depois do jantar."
     }
    ],
+   "fita": false,
    "grifo": [
     [
      0,
@@ -721,27 +947,37 @@
    "w": 840,
    "h": 580,
    "id": "caderno2",
+   "livre": true,
    "z": 10
   },
   {
    "tipo": "zap",
    "ini": {
-    "x": 785,
-    "y": 1060,
-    "o": 0
+    "x": 770,
+    "y": 1010,
+    "o": 0,
+    "s": 1.08,
+    "r": 6
    },
    "kf": [
     {
-     "t": 10.33,
-     "d": 0.6,
+     "t": 10.28,
+     "d": 0.35,
      "e": "out",
      "o": 1
     },
     {
-     "t": 10.33,
-     "d": 0.9,
+     "t": 10.28,
+     "d": 0.75,
      "e": "out",
-     "y": 1010
+     "y": 1050,
+     "r": 3
+    },
+    {
+     "t": 10.28,
+     "d": 1.0,
+     "e": "mola",
+     "s": 1
     },
     {
      "t": 12.68,
@@ -750,7 +986,7 @@
      "o": 0
     }
    ],
-   "w": 340,
+   "w": 410,
    "wa": {
     "tela": "chat",
     "contato": {
@@ -775,20 +1011,21 @@
      {
       "txt": "Não tomo café da manhã.",
       "h": "",
-      "at": 10.68,
+      "at": 10.73,
       "hl": 11.08
      }
     ]
    },
    "id": "whatsapp",
    "livre": true,
-   "z": 10
+   "sobre": true,
+   "z": 12
   },
   {
    "tipo": "lembra",
    "ini": {
-    "x": 330,
-    "y": 1230,
+    "x": 320,
+    "y": 1330,
     "o": 0
    },
    "kf": [
@@ -802,7 +1039,7 @@
      "t": 11.26,
      "d": 0.9,
      "e": "out",
-     "y": 1190
+     "y": 1295
     },
     {
      "t": 12.73,
@@ -820,45 +1057,42 @@
     }
    ],
    "t": "O leite me faz mal.",
-   "tam": 54,
+   "tam": 52,
    "apaga": 13.88,
    "dur": 1.4,
    "resta": 0.12,
    "id": "lembranca",
+   "sobre": true,
    "z": 11
   },
   {
    "tipo": "carta",
    "ini": {
     "x": 540,
-    "y": 1080,
+    "y": 860,
     "o": 0,
-    "ry": 0
+    "s": 1.08,
+    "r": 0
    },
    "kf": [
     {
-     "t": 15.33,
-     "d": 0.5,
+     "t": 15.43,
+     "d": 0.35,
      "e": "out",
      "o": 1
     },
     {
-     "t": 15.33,
-     "d": 0.9,
+     "t": 15.43,
+     "d": 0.75,
      "e": "out",
-     "y": 1000
+     "y": 900,
+     "r": 0
     },
     {
-     "t": 16.61,
+     "t": 15.43,
      "d": 1.0,
-     "e": "inOut",
-     "ry": 180
-    },
-    {
-     "t": 17.66,
-     "d": 1.0,
-     "e": "inOut",
-     "ry": 360
+     "e": "mola",
+     "s": 1
     },
     {
      "t": 18.21,
@@ -868,10 +1102,62 @@
     }
    ],
    "t": "Intolerância?",
-   "t2": "Ou só não gostava?",
    "cw": 780,
-   "chh": 360,
-   "id": "carta",
+   "chh": 200,
+   "tam": 76,
+   "liga": [
+    16.03,
+    17.01,
+    18.01
+   ],
+   "id": "op1",
+   "z": 12
+  },
+  {
+   "tipo": "carta",
+   "ini": {
+    "x": 540,
+    "y": 1100,
+    "o": 0,
+    "s": 1.08,
+    "r": 0
+   },
+   "kf": [
+    {
+     "t": 16.41,
+     "d": 0.35,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 16.41,
+     "d": 0.75,
+     "e": "out",
+     "y": 1140,
+     "r": 0
+    },
+    {
+     "t": 16.41,
+     "d": 1.0,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 18.21,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "Ou só não gostava?",
+   "cw": 780,
+   "chh": 200,
+   "tam": 76,
+   "liga": [
+    17.01,
+    18.01
+   ],
+   "id": "op2",
    "z": 12
   },
   {
@@ -1819,7 +2105,7 @@
    "#consultorionutricional",
    "#nutricao"
   ],
-  "alt": "Reels em motion design sobre fundo claro. Uma onda de voz se move enquanto as frases da paciente aparecem uma de cada vez, entre aspas: o leite me faz mal, não tomo café da manhã, treino à noite. No lugar delas nasce a folha do plano alimentar, vazia. Depois surgem um caderno, um celular e uma memória, cada um com uma das frases; na memória a frase fica borrada. A memória vai para o centro e dá lugar a duas perguntas que alternam de foco: intolerância? ou só não gostava? A folha volta com só duas linhas preenchidas. Na pergunta você também tem esse problema, as linhas que faltam se completam em verde. Doze círculos, três escolhidos. No fim, um cartão verde: chama a gente no direct, com a mensagem quero testar sendo escrita e enviada, e a logo da Cauly.",
+  "alt": "Reels em motion design sobre fundo claro. Abre com um caderno de capa verde inclinado sobre a mesa, onde as anotações da consulta da Ana Paula se escrevem uma a uma: treino à noite, o leite me faz mal, não tomo café da manhã. O caderno fecha. A folha do plano alimentar se levanta da mesa, vazia. O caderno volta com treino à noite grifado, um celular com o WhatsApp recebe a mensagem não tomo café da manhã, e a frase o leite me faz mal se desfaz letra a letra. Duas opções aparecem uma embaixo da outra, intolerância? e ou só não gostava?, e o destaque alterna entre elas. A folha volta e uma caneta preenche só duas linhas; na pergunta você também tem esse problema, as outras se completam em verde. Doze círculos, três escolhidos. No fim, um cartão verde: chama a gente no direct, com a mensagem quero testar sendo escrita e enviada, e a logo da Cauly.",
   "primeiro_comentario": "Na hora de prescrever, onde está o que a paciente te contou?"
  }
 }

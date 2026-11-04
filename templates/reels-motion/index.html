@@ -118,9 +118,16 @@ svg.tr path.tracejado { stroke: var(--muted); stroke-dasharray: 2 16; }
 .livro .in { width: var(--lw, 840px); height: var(--lh, 580px); }
 .livro .pg { position: absolute; top: 0; width: 50%; height: 100%; background: var(--paper); box-sizing: border-box; padding: 64px 40px 0 48px; overflow: hidden;
   background-image: repeating-linear-gradient(180deg, transparent 0 55px, color-mix(in srgb, var(--border) 80%, transparent) 55px 57px); background-position: 0 70px; }
-.livro .pg.e { left: 0; border-radius: 20px 4px 4px 20px; box-shadow: inset -26px 0 34px -22px rgba(32,35,30,.22); }
-.livro .pg.d { left: 50%; border-radius: 4px 20px 20px 4px; transform-origin: 0 50%; box-shadow: inset 26px 0 34px -22px rgba(32,35,30,.22); }
-.livro .sombra { position: absolute; inset: 0; border-radius: 22px; box-shadow: 0 50px 90px rgba(32,35,30,.18), 0 8px 18px rgba(32,35,30,.10); }
+.livro .pg.e { left: 0; border-radius: 20px 4px 4px 20px; box-shadow: inset -40px 0 40px -26px rgba(32,35,30,.28); }
+.livro .pg::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0) 60%, rgba(32,35,30,.05)); }
+.livro .pg.d::after { background: linear-gradient(90deg, rgba(32,35,30,.06), rgba(255,255,255,0) 40%); }
+.livro .pg.d { left: 50%; border-radius: 4px 20px 20px 4px; transform-origin: 0 50%; box-shadow: inset 40px 0 40px -26px rgba(32,35,30,.28); }
+.livro .sombra { position: absolute; inset: -14px -14px -18px -14px; border-radius: 26px; background: linear-gradient(160deg, color-mix(in srgb, var(--moss) 85%, var(--paper)), var(--moss));
+  box-shadow: 0 50px 90px rgba(32,35,30,.22), 0 8px 18px rgba(32,35,30,.12); }
+.livro .sombra::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 12px; border-radius: 0 0 14px 14px;
+  background: repeating-linear-gradient(180deg, var(--paper) 0 2px, var(--border) 2px 3px); }
+.livro .fita { position: absolute; left: 84%; top: -6px; width: 26px; height: 120%; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--moss) 70%, black), var(--moss)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 96%, 0 100%); opacity: .9; }
 .livro .capa { position: absolute; inset: 0; border-radius: 4px 20px 20px 4px; background: linear-gradient(135deg, color-mix(in srgb, var(--moss) 88%, var(--paper)), var(--moss));
   box-shadow: inset 6px 0 10px rgba(0,0,0,.18); display: none; }
 .livro .capa::after { content: ""; position: absolute; left: 34px; right: 34px; top: 46%; height: 70px; border-radius: 8px; background: color-mix(in srgb, var(--paper) 85%, transparent); }
@@ -246,7 +253,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
     // caderno aberto: anotações da consulta se escrevem uma a uma (L.at); "fecha" vira a página da direita sobre a esquerda;
     // "grifo": [[índice, t]] passa o marca-texto numa linha
     livro(e, a) { const i = mk("div", "in", e); if (a.w) i.style.setProperty("--lw", a.w + "px"); if (a.h) i.style.setProperty("--lh", a.h + "px");
-      const sb = mk("div", "sombra", i); const pe = mk("div", "pg e", i), pd = mk("div", "pg d", i); mk("div", "mola", i); const capa = mk("div", "capa", pd);
+      const sb = mk("div", "sombra", i); const pe = mk("div", "pg e", i), pd = mk("div", "pg d", i); mk("div", "mola", i); const fita = a.fita === false ? null : mk("div", "fita", pd); const capa = mk("div", "capa", pd);
       if (a.nome) mk("div", "nm", pe, esc(a.nome)); if (a.nome) mk("div", "nm", pd, "");
       const ls = (a.notas || []).map((n, k) => { const l = mk("span", "l", k < (a.porPag || 4) ? pe : pd, esc(n.t)); return { n, l, k }; });
       return (t) => { ls.forEach(({ n, l, k }) => { const p = n.at == null ? 1 : prog(t, n.at, n.at + (n.d ?? .45), ease.inOut);
@@ -257,7 +264,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
         pd.style.transform = f ? `perspective(2200px) rotateY(${ang}deg)` : ""; const atras = ang < -90;
         capa.style.display = atras ? "block" : "none"; capa.style.transform = "scaleX(-1)"; pd.style.zIndex = 4;
         [...pd.children].forEach((c) => { if (c !== capa) c.style.visibility = atras ? "hidden" : "visible"; });
-        pd.style.backgroundImage = atras ? "none" : ""; sb.style.right = atras ? "50%" : "0"; pd.style.background = atras ? "transparent" : ""; }; },
+        pd.style.backgroundImage = atras ? "none" : ""; sb.style.right = atras ? "calc(50% - 14px)" : "-14px"; pd.style.background = atras ? "transparent" : ""; }; },
     // caneta: a posição do elemento é a ponta
     caneta(e, a) { const i = mk("div", "in", e); mk("div", "sb", i); const c = mk("div", "corpo", i); mk("div", "ponta", c); mk("div", "haste", c);
       if (a.ang) i.style.setProperty("--a", a.ang + "deg"); },
@@ -274,7 +281,11 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
     // cartão que vira (ry nos quadros-chave, em graus): frente "t", verso "t2"
     carta(e, a) { const i = mk("div", "in", e); if (a.cw) i.style.setProperty("--cw", a.cw + "px"); if (a.chh) i.style.setProperty("--ch", a.chh + "px");
       const fr = mk("div", "face", i, esc(a.t)), vs = mk("div", "face v", i, esc(a.t2));
-      return (t, v) => { const ang = v.ry; const c = Math.cos(ang * Math.PI / 180); i.style.transform = `translate(-50%, -50%) perspective(2400px) rotateY(${ang}deg)`;
+      if (a.t2 == null) vs.remove(); if (a.tam) fr.style.fontSize = a.tam + "px";
+      return (t, v) => { if (a.liga) { const n = a.liga.filter((x) => t >= x).length, last = a.liga[n - 1]; const on = n % 2 === 1;
+          const q = last == null ? 0 : on ? prog(t, last, last + .35, ease.out) : 1 - prog(t, last, last + .35, ease.out);
+          fr.style.background = `color-mix(in srgb, var(--ink-2) ${Math.round(q * 100)}%, var(--paper))`; fr.style.color = `color-mix(in srgb, var(--paper) ${Math.round(q * 100)}%, var(--ink))`; }
+        const ang = v.ry; const c = Math.cos(ang * Math.PI / 180); i.style.transform = `translate(-50%, -50%) perspective(2400px) rotateY(${ang}deg)`;
         fr.style.visibility = c >= 0 ? "visible" : "hidden"; vs.style.visibility = c < 0 ? "visible" : "hidden"; vs.style.transform = "rotateY(180deg)"; }; },
   };
   const ELS = (D.els || []).map((a, k) => { const e = mk("div", "el " + a.tipo + (a.ancora === "esq" ? " esq" : ""), MUNDO); e.dataset.id = a.id || a.tipo + k; if (a.sobre) e.dataset.sobre = "1"; if (a.livre) e.dataset.livre = "1"; e.style.zIndex = a.z ?? k + 1;
