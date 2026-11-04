@@ -5,6 +5,7 @@
 <title>Cauly · Reels motion</title>
 <link rel="stylesheet" href="../../brand/tokens.css">
 <link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/whatsapp.css">
 <style>
 /* REELS MOTION — motion design próprio (Diego, 03/11/2026: "sinto falta de animações e motion design; a gente
    aproveita muito conteúdo da internet e faz pouca coisa criativa"). Nada de vídeo de banco, nada de boneco.
@@ -111,6 +112,39 @@ svg.tr path.tracejado { stroke: var(--muted); stroke-dasharray: 2 16; }
 .cta .cx .bt svg { width: 44px; height: 44px; }
 .cta .cx .bt path { fill: var(--moss); }
 
+/* v4 (Diego, 04/11 00:22: "fundo e legenda chegaram num bom nível; as interações e os artefatos do vídeo ainda não").
+   Objetos de verdade, com volume e luz: caderno que se escreve e fecha, folha que se levanta da mesa, caneta,
+   WhatsApp fiel, lembrança que se desfaz letra a letra, cartão que vira. */
+.livro .in { width: var(--lw, 840px); height: var(--lh, 580px); }
+.livro .pg { position: absolute; top: 0; width: 50%; height: 100%; background: var(--paper); box-sizing: border-box; padding: 64px 40px 0 48px; overflow: hidden;
+  background-image: repeating-linear-gradient(180deg, transparent 0 55px, color-mix(in srgb, var(--border) 80%, transparent) 55px 57px); background-position: 0 70px; }
+.livro .pg.e { left: 0; border-radius: 20px 4px 4px 20px; box-shadow: inset -26px 0 34px -22px rgba(32,35,30,.22); }
+.livro .pg.d { left: 50%; border-radius: 4px 20px 20px 4px; transform-origin: 0 50%; box-shadow: inset 26px 0 34px -22px rgba(32,35,30,.22); }
+.livro .sombra { position: absolute; inset: 0; border-radius: 22px; box-shadow: 0 50px 90px rgba(32,35,30,.18), 0 8px 18px rgba(32,35,30,.10); }
+.livro .capa { position: absolute; inset: 0; border-radius: 4px 20px 20px 4px; background: linear-gradient(135deg, color-mix(in srgb, var(--moss) 88%, var(--paper)), var(--moss));
+  box-shadow: inset 6px 0 10px rgba(0,0,0,.18); display: none; }
+.livro .capa::after { content: ""; position: absolute; left: 34px; right: 34px; top: 46%; height: 70px; border-radius: 8px; background: color-mix(in srgb, var(--paper) 85%, transparent); }
+.livro .mola { position: absolute; left: 50%; top: 22px; bottom: 22px; width: 26px; margin-left: -13px;
+  background: radial-gradient(circle at 50% 50%, var(--ink-2) 5px, transparent 6px) 0 0 / 26px 34px repeat-y; z-index: 3; }
+.livro .nm { font: 400 40px/1 var(--serif); color: var(--ink); margin: -30px 0 14px; height: 40px; }
+.livro .l { font: 400 var(--lf, 32px)/57px var(--serif); color: var(--ink); white-space: nowrap; position: relative; display: block; width: max-content; }
+.livro .l::before { content: ""; position: absolute; left: -8px; right: -8px; top: 12px; bottom: 9px; background: var(--moss); border-radius: 6px; transform: scaleX(var(--g, 0)); transform-origin: 0 50%; z-index: -1; }
+.livro .l { z-index: 0; }
+.caneta .in { width: 0; height: 0; transform: none; }
+.caneta .corpo { position: absolute; left: 0; top: 0; width: 34px; height: 420px; transform-origin: 50% 0; transform: rotate(var(--a, 32deg)) translate(-50%, 0); }
+.caneta .ponta { position: absolute; left: 0; top: 0; width: 34px; height: 64px; background: linear-gradient(90deg, #0000 0, #0000 0); }
+.caneta .ponta::before { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(90deg, var(--ink-2), var(--muted)); }
+.caneta .haste { position: absolute; left: 0; top: 62px; width: 34px; height: 358px; border-radius: 6px 6px 17px 17px; background: linear-gradient(90deg, var(--ink-2) 0%, var(--muted) 38%, var(--ink-2) 100%); }
+.caneta .haste::before { content: ""; position: absolute; left: 0; right: 0; top: 70px; height: 26px; background: linear-gradient(90deg, color-mix(in srgb, var(--moss) 80%, black), var(--green-soft) 40%, var(--moss)); }
+.caneta .sb { position: absolute; left: 30px; top: 40px; width: 30px; height: 380px; border-radius: 20px; background: rgba(32,35,30,.16); filter: blur(14px); transform-origin: 0 0; transform: rotate(var(--a, 32deg)); }
+.zap .in { }
+.lembra .in { font: 400 var(--tam, 90px)/1.1 var(--serif); color: var(--ink); white-space: nowrap; }
+.lembra .ch { display: inline-block; will-change: transform, opacity, filter; }
+.carta .in { width: var(--cw, 820px); height: var(--ch, 380px); }
+.carta .face { position: absolute; inset: 0; border-radius: 34px; background: var(--paper); display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 400 86px/1.08 var(--serif); color: var(--ink); box-shadow: 0 46px 90px rgba(32,35,30,.16), 0 4px 12px rgba(32,35,30,.08); padding: 0 50px; box-sizing: border-box; }
+.carta .face.v { background: var(--ink-2); color: var(--paper); }
+
 /* texto padrão */
 #txt { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
 .blk { position: absolute; left: 96px; top: 300px; width: 880px; }
@@ -131,6 +165,7 @@ svg.tr path.tracejado { stroke: var(--muted); stroke-dasharray: 2 16; }
 <body>
 <div id="frame"><div id="luz"></div><div id="m1" class="mancha"></div><div id="m2" class="mancha"></div><div id="mundo"></div><div id="txt"></div><canvas id="grao"></canvas></div>
 <script src="../../engine/runtime.js"></script>
+<script src="../_shared/whatsapp.js"></script>
 <script>
 const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: [], camera: [] };
 (async () => {
@@ -144,7 +179,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
   /* ---------- quadros-chave: cada passo leva as propriedades do valor atual ao alvo, de t a t+d ---------- */
   const EASE = { out: ease.out, in: ease.in, inOut: ease.inOut, linear: (x) => x };
   function valor(ini, kf, t) {
-    const v = Object.assign({ x: 540, y: 960, s: 1, r: 0, o: 1, b: 0, p: 1, w: 0, h: 0, dy: 0 }, ini);
+    const v = Object.assign({ x: 540, y: 960, s: 1, r: 0, o: 1, b: 0, p: 1, w: 0, h: 0, dy: 0, rx: 0, ry: 0, z: 0 }, ini);
     for (const k of kf || []) { if (t < k.t) break;
       const q = k.e === "mola" ? spring(t, k.t, [15, 190, .72]) : k.e === "pop" ? spring(t, k.t, "pop") : EASE[k.e || "inOut"](prog(t, k.t, k.t + (k.d ?? .5)));
       for (const p in k) if (!["t", "d", "e"].includes(p)) v[p] = v[p] + (k[p] - v[p]) * q; }
@@ -208,8 +243,41 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
         const pr = prog(t, a.envia - .12, a.envia + .08) * (1 - prog(t, a.envia + .08, a.envia + .3)); bt.style.transform = `scale(${1 - .12 * pr})`;
         const sb = spring(t, a.envia, [12, 150, .9]); bal.style.opacity = prog(t, a.envia, a.envia + .25);
         bal.style.transform = t < a.envia ? "translateY(40px) scale(.8)" : `translateY(${40 * (1 - sb)}px) scale(${.8 + .2 * sb})`; }; },
+    // caderno aberto: anotações da consulta se escrevem uma a uma (L.at); "fecha" vira a página da direita sobre a esquerda;
+    // "grifo": [[índice, t]] passa o marca-texto numa linha
+    livro(e, a) { const i = mk("div", "in", e); if (a.w) i.style.setProperty("--lw", a.w + "px"); if (a.h) i.style.setProperty("--lh", a.h + "px");
+      const sb = mk("div", "sombra", i); const pe = mk("div", "pg e", i), pd = mk("div", "pg d", i); mk("div", "mola", i); const capa = mk("div", "capa", pd);
+      if (a.nome) mk("div", "nm", pe, esc(a.nome)); if (a.nome) mk("div", "nm", pd, "");
+      const ls = (a.notas || []).map((n, k) => { const l = mk("span", "l", k < (a.porPag || 4) ? pe : pd, esc(n.t)); return { n, l, k }; });
+      return (t) => { ls.forEach(({ n, l, k }) => { const p = n.at == null ? 1 : prog(t, n.at, n.at + (n.d ?? .45), ease.inOut);
+          l.style.clipPath = `inset(-10px ${(1 - p) * 104}% -10px -12px)`;
+          const g = (a.grifo || []).find(([j]) => j === k); l.style.setProperty("--g", g ? prog(t, g[1], g[1] + .6, ease.inOut) : 0);
+          if (g) l.style.color = `color-mix(in srgb, var(--paper) ${Math.round(prog(t, g[1] + .2, g[1] + .55) * 100)}%, var(--ink))`; });
+        const f = a.fecha != null ? prog(t, a.fecha, a.fecha + (a.dfecha ?? 1.0), ease.inOut) : 0; const ang = -180 * f;
+        pd.style.transform = f ? `perspective(2200px) rotateY(${ang}deg)` : ""; const atras = ang < -90;
+        capa.style.display = atras ? "block" : "none"; capa.style.transform = "scaleX(-1)"; pd.style.zIndex = 4;
+        [...pd.children].forEach((c) => { if (c !== capa) c.style.visibility = atras ? "hidden" : "visible"; });
+        pd.style.backgroundImage = atras ? "none" : ""; sb.style.right = atras ? "50%" : "0"; pd.style.background = atras ? "transparent" : ""; }; },
+    // caneta: a posição do elemento é a ponta
+    caneta(e, a) { const i = mk("div", "in", e); mk("div", "sb", i); const c = mk("div", "corpo", i); mk("div", "ponta", c); mk("div", "haste", c);
+      if (a.ang) i.style.setProperty("--a", a.ang + "deg"); },
+    // WhatsApp fiel (templates/_shared/whatsapp.js)
+    zap(e, a) { const i = mk("div", "in", e); const ph = WA.phone(i, Object.assign({ x: 0, y: 0, w: a.w || 420, hora: false }, a.wa || {}));
+      i.style.width = ph.el.style.width; i.style.height = ph.el.style.height; return (t) => ph.update(t); },
+    // lembrança: a frase se desfaz letra a letra (sobe, borra e some), a partir de "apaga"; "resta" letras ficam fracas
+    lembra(e, a) { const i = mk("div", "in", e); if (a.tam) i.style.setProperty("--tam", a.tam + "px");
+      const cs = [...(a.aspas === false ? a.t : "\u201C" + a.t + "\u201D")].map((c) => c === " " ? (i.appendChild(document.createTextNode(" ")), null) : mk("span", "ch", i, esc(c))).filter(Boolean);
+      return (t) => cs.forEach((c, k) => { const r0 = rand(k * 7.3 + 1.1), ti = a.apaga + r0 * (a.dur ?? 1.4); const u = prog(t, ti, ti + .9, ease.inOut);
+        const fica = rand(k * 3.1 + 2.7) < (a.resta ?? .2); const o = fica ? 1 - .7 * u : 1 - u;
+        c.style.opacity = o; c.style.filter = u > .01 ? `blur(${(fica ? 3 : 10) * u}px)` : "";
+        c.style.transform = u > .001 ? `translate(${(rand(k * 5.9) - .5) * 60 * u}px, ${-(fica ? 10 : 70) * u}px)` : ""; }); },
+    // cartão que vira (ry nos quadros-chave, em graus): frente "t", verso "t2"
+    carta(e, a) { const i = mk("div", "in", e); if (a.cw) i.style.setProperty("--cw", a.cw + "px"); if (a.chh) i.style.setProperty("--ch", a.chh + "px");
+      const fr = mk("div", "face", i, esc(a.t)), vs = mk("div", "face v", i, esc(a.t2));
+      return (t, v) => { const ang = v.ry; const c = Math.cos(ang * Math.PI / 180); i.style.transform = `translate(-50%, -50%) perspective(2400px) rotateY(${ang}deg)`;
+        fr.style.visibility = c >= 0 ? "visible" : "hidden"; vs.style.visibility = c < 0 ? "visible" : "hidden"; vs.style.transform = "rotateY(180deg)"; }; },
   };
-  const ELS = (D.els || []).map((a, k) => { const e = mk("div", "el " + a.tipo + (a.ancora === "esq" ? " esq" : ""), MUNDO); e.dataset.id = a.id || a.tipo + k; if (a.sobre) e.dataset.sobre = "1"; e.style.zIndex = a.z ?? k + 1;
+  const ELS = (D.els || []).map((a, k) => { const e = mk("div", "el " + a.tipo + (a.ancora === "esq" ? " esq" : ""), MUNDO); e.dataset.id = a.id || a.tipo + k; if (a.sobre) e.dataset.sobre = "1"; if (a.livre) e.dataset.livre = "1"; e.style.zIndex = a.z ?? k + 1;
     const f = TIPOS[a.tipo](e, a); return { a, e, f, in: e.firstElementChild }; });
 
   // poeira: o que ela contou se desfaz em partículas que caem
@@ -252,7 +320,7 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
     ELS.forEach(({ a, e, f, in: i }) => { const v = valor(a.ini || {}, a.kf, t);
       const vis = v.o > .002 && (a.de == null || t >= a.de) && (a.ate == null || t < a.ate); e.style.display = vis ? "block" : "none"; if (!vis) return;
       e.style.opacity = v.o; e.style.filter = v.b > .05 ? `blur(${v.b}px)` : "";
-      if (e.dataset.solto) e.style.transform = v.dy ? `translateY(${v.dy}px)` : ""; else e.style.transform = `translate(${v.x}px, ${v.y}px) rotate(${v.r}deg) scale(${v.s})`;
+      if (e.dataset.solto) e.style.transform = v.dy ? `translateY(${v.dy}px)` : ""; else e.style.transform = `translate(${v.x}px, ${v.y}px)` + (v.rx || v.z || (v.ry && a.tipo !== "carta") ? ` perspective(1800px) translateZ(${v.z}px) rotateX(${v.rx}deg) rotateY(${a.tipo === "carta" ? 0 : v.ry}deg)` : "") + ` rotate(${v.r}deg) scale(${v.s})`;
       if (f) f(t, v); });
     POE.forEach(({ d, P, x, y, a, vx, s }) => { const u = t - a; if (u < 0 || u > 1.4) { d.style.opacity = 0; return; }
       d.style.opacity = (1 - u / 1.4) * .8; d.style.transform = `translate(${x + vx * u}px, ${y + 260 * u * u + 40 * u}px) scale(${s})`; });

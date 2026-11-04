@@ -46,64 +46,81 @@ def lv(t, r, i, frag=None, s="big"):
     return {"t": t, "at": ws[0], "s": s, "w": ws}
 
 def d1():
-    """v3 (04/11, Diego: "o texto tem que entrar sincronizado com a voz; o destaque tem que durar; a edição muito dinâmica
-    está antinatural; esses bullet points são feios; não quero 'depois' escrito; o CTA mais claro, óbvio e bonito").
-    Câmera parada. Cada tela troca por dissolução lenta no mesmo lugar. A paciente fala por uma onda de voz e pela frase
-    dela entre aspas, uma de cada vez. Nada de rótulo, linha tracejada ou marcador de lista."""
+    """v4 (04/11 00:22, Diego: "o leite me faz mal jogado e a onda de áudio não agregam; fundo e legenda estão no nível,
+    as interações e os artefatos ainda não"). Objetos com volume e luz, cada um faz o que a voz diz:
+    o caderno da consulta se escreve sozinho (tudo) e fecha (não prescreve na consulta); a folha do plano se levanta da
+    mesa (prescreve depois, com o plano aberto); a câmera corre pela mesa até onde ficou cada coisa: o caderno com a
+    anotação grifada, o WhatsApp (réplica fiel) com a mensagem dela, e a lembrança, que se desfaz letra a letra; da
+    lembrança sobra um cartão que vira entre as duas respostas; a folha volta e a caneta só preenche o que deu pra
+    lembrar; na pergunta, o resto se completa em verde; seleção; cartão do direct."""
     r = "d1"; P = lambda i, frag: W(r, i, frag)
     els = []
-    entra = lambda t, y, d=.8, dy=40: [kf(t, .6, "out", o=1), kf(t, d, "out", y=y)]
+    entra = lambda t, y, d=.9: [kf(t, .6, "out", o=1), kf(t, d, "out", y=y)]
     sai = lambda t, d=.5: kf(t, d, "inOut", o=0)
-    # 1. a consulta: a voz dela (onda) e o que ela contou, uma frase por vez
-    els.append(el("onda", {"x": 540, "y": 1190, "o": 0, "p": 0}, kf(.05, .5, "out", o=1), kf(.05, .8, "inOut", p=1),
-                  kf(4.45, .5, "inOut", p=0), sai(4.65, .4), id="onda", alt=150, z=5))
-    ditos = [("O leite me faz mal.", .15, 1.75), ("Não tomo café da manhã.", 1.75, 3.3), ("Treino à noite.", 3.3, 4.7)]
-    for k, (t, a0, a1) in enumerate(ditos):
-        els.append(el("fala", {"x": 540, "y": 950, "o": 0}, *entra(a0, 920), sai(a1 - .35, .4), t=t, tam=70, id=f"fala{k}", z=10))
-    # 2. o plano aberto, depois da consulta: a folha nasce no mesmo lugar, vazia
+    TELA = 1080
+    notas = ["Treino à noite.", "O leite me faz mal.", "Não tomo café da manhã.", "Belisco à tarde.",
+             "Durmo pouco.", "Não gosto de peixe.", "Muito café no dia.", "Doce depois do jantar."]
+    # 1. gancho: o caderno da consulta, inclinado sobre a mesa, se escreve sozinho enquanto se endireita; fecha na consulta
+    fecha = r2(P(1, "na consulta") - .1)
+    els.append(el("livro", {"x": 560, "y": 1150, "o": 1, "s": 1.45, "rx": 46, "r": -4}, kf(0, 2.9, "out", x=540, y=1010, s=1.04, rx=10, r=0),
+                  kf(2.8, 1.2, "inOut", rx=0), kf(fecha + 1.0, .7, "inOut", x=330, s=.84), sai(r2(P(2, "Prescreve") - .1), .6),
+                  nome="Ana Paula", notas=[{"t": n, "at": r2(.12 + k * .27)} for k, n in enumerate(notas)], fecha=fecha, w=840, h=580,
+                  id="caderno", livre=True, z=10))
+    # 2. a folha do plano se levanta da mesa, vazia
     linhas = [{"l": "Café da manhã", "w": 220}, {"l": "Almoço", "w": 260}, {"l": "Lanche", "w": 200}, {"l": "Jantar", "w": 240}]
-    els.append(el("folha", {"x": 540, "y": 1040, "o": 0}, *entra(P(2, "Prescreve") - .05, 1000, 1.0), sai(9.35, .6),
-                  linhas=linhas, nome="", w=790, id="plano", z=8))
-    # 3. onde ficou o que ela contou: cada lugar aparece quando a voz diz, já com a frase dentro
-    lugares = [("caderno", 250, 900, "Treino à noite.", P(3, "no caderno")), ("celular", 510, 1070, "Não tomo café da manhã.", P(3, "no WhatsApp")),
-               ("memoria", 790, 880, "O leite me faz mal.", P(3, "na sua"))]
-    t4 = P(4, "Aí")
-    for tipo, x, y, t, at in lugares:
-        kfs = entra(at, y)
-        if tipo == "memoria": kfs += [kf(t4 + .1, 1.1, "inOut", x=540, y=1010, s=1.2), sai(P(4, "intolerância") - .45, .5)]
-        else: kfs += [sai(t4 + .05, .6)]
-        extra = {"borra": [[P(3, "memória"), 6, 1.0], [P(4, "o problema"), 2.5, 1.2]]} if tipo == "memoria" else {}
-        els.append(el(tipo, {"x": x, "y": y + 40, "o": 0}, *kfs, t=t, id="lugar-" + tipo, z=10, **extra))
-    # 4. a dúvida: as duas respostas no lugar da memória; uma fica nítida, a outra apaga, e trocam devagar
-    ti, tn = P(4, "intolerância"), P(4, "ou ela"); tv = r2(E(r, 4) - .45); s5 = r2(A(r, 5) - .5)
-    nitida, borrada = dict(o=1, b=0), dict(o=.28, b=5)
-    els.append(el("fala", {"x": 540, "y": 930, "o": 0}, *entra(ti - .05, 900), kf(tn, .7, "inOut", **borrada), kf(tv, .7, "inOut", **nitida),
-                  sai(s5, .5), t="Intolerância?", aspas=False, tam=84, id="op1", z=12))
-    els.append(el("fala", {"x": 540, "y": 1130, "o": 0}, *entra(tn - .05, 1100), kf(tv, .7, "inOut", **borrada), sai(s5, .5),
-                  t="Ou só não gostava?", aspas=False, tam=84, id="op2", z=12))
-    # 5. no fim, a folha volta com o que deu pra lembrar; 6. na pergunta, as linhas que faltam se completam em verde
+    tpl = P(2, "Prescreve")
+    els.append(el("folha", {"x": 540, "y": 1110, "o": 0, "rx": 62}, kf(tpl, .5, "out", o=1), kf(tpl, 1.1, "out", y=1000, rx=0),
+                  kf(r2(P(3, "no caderno") - .4), .7, "inOut", o=0, s=.9), linhas=linhas, nome="", w=790, id="plano", z=8))
+    # 3. a câmera corre pela mesa: onde ficou cada coisa
+    tc, tw, tm = P(3, "no caderno"), P(3, "no WhatsApp"), P(3, "na sua")
+    t4 = A(r, 4)
+    els.append(el("livro", {"x": 330, "y": 800, "o": 0, "s": .6}, *entra(tc - .1, 760), sai(r2(t4 + .05), .6), nome="Ana Paula",
+                  notas=[{"t": n} for n in notas], grifo=[[0, r2(tc + .35)]], w=840, h=580, id="caderno2", z=10))
+    msgs = [{"me": True, "txt": "Oi, Ana. Como está indo o plano?", "h": ""},
+            {"txt": "Oi! Tudo certo por aqui.", "h": ""},
+            {"txt": "Só esqueci de falar uma coisa", "h": ""},
+            {"txt": "Não tomo café da manhã.", "h": "", "at": r2(tw + .2), "hl": r2(tw + .6)}]
+    els.append(el("zap", {"x": 785, "y": 1060, "o": 0}, *entra(tw - .15, 1010), sai(r2(t4 + .05), .6), w=340,
+                  wa={"tela": "chat", "contato": {"nome": "Ana Paula", "status": "online"}, "data": "Hoje", "msgs": msgs}, id="whatsapp", livre=True, z=10))
+    tl0 = P(3, "memória")
+    els.append(el("lembra", {"x": 330, "y": 1230, "o": 0}, *entra(tm - .1, 1190), kf(r2(t4 + .1), 1.0, "inOut", x=540, y=1000, s=1.5),
+                  sai(r2(P(4, "intolerância") - .6), .5), t="O leite me faz mal.", tam=54, apaga=r2(P(4, "o problema") - .2), dur=1.4, resta=.12, id="lembranca", z=11))
+    # 4. a dúvida: um cartão que vira entre as duas respostas
+    ti, tn = P(4, "intolerância"), P(4, "ou ela"); s5 = r2(A(r, 5) - .45)
+    G = 0
+    els.append(el("carta", {"x": G + 540, "y": 1080, "o": 0, "ry": 0}, kf(ti - .35, .5, "out", o=1), kf(ti - .35, .9, "out", y=1000),
+                  kf(tn + .05, 1.0, "inOut", ry=180), kf(r2(E(r, 4) - .4), 1.0, "inOut", ry=360), sai(s5, .5),
+                  t="Intolerância?", t2="Ou só não gostava?", cw=780, chh=360, id="carta", z=12))
+    # 5. a folha volta; a caneta só preenche o que deu pra lembrar e fica parada em cima do vazio
     tl = P(5, "com o que"); tok = P(6, "resolver")
     l2 = [dict(L) for L in linhas]
-    l2[0]["enche"] = r2(tl + .1); l2[1]["enche"] = r2(tl + .6)
+    l2[0]["enche"] = r2(tl + .1); l2[1]["enche"] = r2(tl + .75)
     for k, L in enumerate(l2[2:]): L["ok"] = r2(tok + .15 + k * .35)
-    els.append(el("folha", {"x": 540, "y": 1040, "o": 0}, *entra(A(r, 5) - .1, 1000, 1.0), sai(A(r, 7) - .25, .6),
-                  linhas=l2, nome="", w=790, id="plano2", z=8))
+    a5, a7, a8 = A(r, 5), A(r, 7), A(r, 8)
+    els.append(el("folha", {"x": G + 540, "y": 1100, "o": 0, "rx": 62}, kf(a5 - .1, .5, "out", o=1), kf(a5 - .1, 1.1, "out", y=1000, rx=0),
+                  sai(a7 - .25, .6), linhas=l2, nome="", w=790, id="plano2", z=8))
+    ry = lambda k: 902 + 96 * k + 8
+    xe = lambda k: G + 879 - linhas[k]["w"]; xd = G + 879
+    els.append(el("caneta", {"x": G + 760, "y": 1300, "o": 0}, kf(a5 + .5, .5, "out", o=1), kf(a5 + .5, .9, "inOut", x=xe(0), y=ry(0) - 6),
+                  kf(tl + .1, .45, "inOut", x=xd), kf(tl + .6, .3, "inOut", x=xe(1), y=ry(1) - 6), kf(tl + .75, .45, "inOut", x=xd),
+                  kf(tl + 1.3, .7, "inOut", x=xe(2) - 20, y=ry(2) - 30), kf(tok - .3, .5, "inOut", x=G + 760, y=1300, o=0),
+                  ang=30, id="caneta", sobre=True, z=9))
     # 7. poucas nutricionistas: doze círculos, três escolhidos
-    tp_, ts = P(7, "poucas"), P(7, "pra testar"); sel = [2, 5, 11]; a7 = A(r, 7); a8 = A(r, 8)
+    tp_, ts = P(7, "poucas"), P(7, "pra testar"); sel = [2, 5, 11]
     for k in range(12):
-        x, y = 225 + (k % 4) * 210, 860 + (k // 4) * 210
+        x, y = G + 225 + (k % 4) * 210, 860 + (k // 4) * 210
         els.append(el("anel", {"x": x, "y": y + 30, "o": 0}, *entra(a7 + .1 + k * .05, y, .8), *([] if k in sel else [kf(ts + .2, .8, o=.22)]),
                       sai(a8 - .3, .5), dia=120, id=f"anel{k}", z=20))
         if k in sel:
             j = sel.index(k)
             els.append(el("ponto", {"x": x, "y": y, "s": 0}, kf(tp_ + .1 + j * .3, .7, "out", s=1), sai(a8 - .3, .5), dia=120, id=f"sel{j}", sobre=True, z=21))
-    # 8. CTA: cartão verde grande, a mensagem "Quero testar" é escrita e enviada; fica até o fim com a logo embaixo
-    tc = P(8, "Chama"); te = r2(E(r, 8) + .15)
-    els.append(el("cta", {"x": 96, "y": 940, "o": 0, "s": .97}, kf(a8 - .05, .7, "out", o=1), kf(a8 - .05, 1.0, "out", y=900, s=1),
-                  t="Chama a gente<br>no direct.", msg="Quero testar", dig=[r2(tc + .2), r2(tc + 1.1)], envia=te, ancora="esq", id="cta", z=30))
+    # 8. CTA
+    tch = P(8, "Chama"); te = r2(E(r, 8) + .15)
+    els.append(el("cta", {"x": G + 96, "y": 940, "o": 0, "s": .97}, kf(a8 - .05, .7, "out", o=1), kf(a8 - .05, 1.0, "out", y=900, s=1),
+                  t="Chama a gente<br>no direct.", msg="Quero testar", dig=[r2(tch + .2), r2(tch + 1.1)], envia=te, ancora="esq", id="cta", z=30))
     tf = r2(te + .7)
+    cam = lambda t, x, d=.95: kf(t, d, "inOut", x=x)
     camera = [kf(0, .01, "linear", x=540, y=960, s=1)]
-
     bs = [blo([lv("A paciente te contou", r, 0, s="med"), lv("==tudo.==", r, 0)], out=A(r, 1) - .3),
           blo([lv("Só que você não prescreve", r, 1, s="med"), lv("na ==consulta.==", r, 1)], out=A(r, 2) - .3),
           blo([lv("Você prescreve", r, 2, "Prescreve", "med"), lv("==depois,==", r, 2), lv("com o plano aberto.", r, 2, s="med")], out=A(r, 3) - .25),

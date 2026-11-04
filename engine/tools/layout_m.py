@@ -9,6 +9,7 @@ por mais de 0,5 s seguidos:
   - uma figura encosta numa linha de texto;
   - duas figuras se encavalam (mais de 8% da menor), a não ser que uma delas tenha "sobre": true no brief
     (sobreposição de propósito, como o ícone que entra no caderno).
+  "livre": true dispensa só a checagem de zona (objeto grande de cena, como o caderno do gancho).
 Diego, 02/11/2026: "os motions e os desenhos devem ficar mais bem posicionados para não se sobrepor e ficar em
 lugares que são inelegíveis no Reels".
 """
@@ -30,7 +31,7 @@ JS = r"""
       o *= parseFloat(s.opacity); if (o < 0.5) return 0; } return o; };
   const figs = [...document.querySelectorAll('.el')].filter(e => !e.querySelector('svg.tr')).filter(vis).map(d => {
     const r = d.firstElementChild.getBoundingClientRect();
-    return {id: d.dataset.id, sobre: d.dataset.sobre === '1', box: [r.left, r.top, r.right, r.bottom]}; })
+    return {id: d.dataset.id, sobre: d.dataset.sobre === '1', livre: d.dataset.livre === '1', box: [r.left, r.top, r.right, r.bottom]}; })
     .filter(f => f.box[2] > 0 && f.box[0] < 1080 && f.box[3] > 0 && f.box[1] < 1920);
   const txt = [];
   // só a palavra que já apareceu: a caixa da máscara (.w) quando a palavra está dentro dela
@@ -61,6 +62,7 @@ def main():
             v = page.evaluate(JS); achados = set()
             for f in v["figs"]:
                 for z, zb in ZONAS.items():
+                    if f.get("livre"): break  # objeto de cena que pode passar sob a interface (sem texto importante na borda)
                     if inter(f["box"], zb) > 400: achados.add(("zona " + z, f["id"], ""))
                 for l in v["txt"]:
                     if inter(f["box"], l["box"]) > 200: achados.add(("texto", f["id"], l["t"]))
