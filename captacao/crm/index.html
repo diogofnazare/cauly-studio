@@ -281,7 +281,7 @@ const SEGS = [
  }
 ];
 const SEG = Object.fromEntries(SEGS.map(s => [s.id, s]));
-const STATUS = [["a_abordar","A abordar"],["enviado","Enviada"],["respondeu","Respondeu"],["interessada","Interessada"],["reuniao","Reunião marcada"],["testando","Testando"],["outra_plataforma","Usa outra plataforma"],["sem_interesse","Sem interesse"],["nao_nutri","Não é nutri"]];
+const STATUS = [["a_abordar","A abordar"],["enviado","Enviada"],["respondeu","Respondeu"],["interessada","Interessada"],["reuniao","Reunião marcada"],["testando","Testando"],["outra_plataforma","Usa outra plataforma"],["nao_entregue","Não aceita mensagem"],["ja_conversou","Já tinha conversa"],["sem_interesse","Sem interesse"],["nao_nutri","Não é nutri"]];
 const STN = Object.fromEntries(STATUS);
 const RESP = new Set(["respondeu","interessada","reuniao","testando","outra_plataforma","sem_interesse"]);
 const REU = new Set(["reuniao","testando"]);
