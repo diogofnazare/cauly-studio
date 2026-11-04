@@ -20,7 +20,7 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi que você está pensando em sair do WebDiet. Estamos construindo um sistema que traz o contexto clínico da paciente para a hora da prescrição e deixa o jeito de prescrever muito mais rápido. Você gostaria de testar algo nesse sentido?
+> Oi, tudo bem? Vi seu comentário sobre o WebDiet. Estamos desenvolvendo algo que funciona junto com ele e deixa a prescrição bem mais rápida, com o contexto clínico da paciente do lado. Topa testar?
 
 **Se ela responder com interesse:**
 
