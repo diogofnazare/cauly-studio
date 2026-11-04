@@ -15,7 +15,7 @@ for l in open(rel):
     else: st = 'pular'
     r['status'] = st if st != 'pular' else 'pular (' + p[2].split(':', 1)[-1].strip() + ')'
     if st != 'pular':
-        tx = p[3].split(' ')[0].lower() if len(p) > 3 else ''
+        tx = p[3].split(' ')[0].lower().replace('ç','c') if len(p) > 3 else ''
         seg = {'satisfeitas': 'engajadas', 'friasa': 'frias-a', 'friasb': 'frias-b'}.get(tx, tx if tx in ('sair','cobranca','suporte','recursos') else r['segmento'])
         d = {'st': st, 'v': seg, 'at': ts}
         if st == 'enviado': d['sent'] = ts
