@@ -1,0 +1,248 @@
+<title>CRM Nutris WebDiet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: ferramenta de uma coluna; resumo por mensagem no topo, fila de abordagem embaixo. Paleta da marca Cauly (preto, papel, moss). */
+:root {
+  --bg: #FFFFFF; --surface: #F4F5F1; --fg: #000000; --fg-2: #20231E; --muted: #697064;
+  --line: #D8D5CC; --accent: #606A57; --accent-soft: #DDE3D7;
+  --ok: #3F7A4A; --warn: #A26A12; --bad: #B84940; --info: #3D5F86;
+  --serif: "DM Serif Display", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E0E0E; --surface: #181A16; --fg: #F4F5F1; --fg-2: #D9DCD3; --muted: #9AA192;
+  --line: #2E312B; --accent: #A9B59C; --accent-soft: #283023;
+  --ok: #7DBB87; --warn: #D9A54C; --bad: #E07E75; --info: #8FB0D6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E0E0E; --surface: #181A16; --fg: #F4F5F1; --fg-2: #D9DCD3; --muted: #9AA192;
+  --line: #2E312B; --accent: #A9B59C; --accent-soft: #283023;
+  --ok: #7DBB87; --warn: #D9A54C; --bad: #E07E75; --info: #8FB0D6; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 0; }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 68ch; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
+.today { font-variant-numeric: tabular-nums; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.today b { font-size: 22px; } .today small { display: block; color: var(--muted); }
+.today.over b { color: var(--bad); }
+.note { color: var(--muted); font-size: 13px; }
+.note.err { color: var(--bad); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; background: var(--surface); }
+td.num, th.num { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+.rate { font-weight: 700; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--bg); color: var(--fg-2); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+input[type=search], select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+input[type=search] { flex: 1 1 220px; min-width: 0; }
+.list { display: grid; gap: 10px; }
+.lead { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.lead-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.handle { font-weight: 700; color: var(--fg); text-decoration: none; word-break: break-all; }
+.handle:hover { text-decoration: underline; }
+.meta { color: var(--muted); font-size: 13px; }
+.pill { font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--fg-2); }
+.st { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.st-a_abordar { color: var(--muted); } .st-enviado { color: var(--info); } .st-respondeu { color: var(--warn); }
+.st-interessada, .st-testando { color: var(--ok); } .st-sem_interesse, .st-nao_nutri { color: var(--bad); }
+.quote { margin: 0; color: var(--fg-2); font-size: 13px; border-left: 2px solid var(--line); padding-left: 10px; min-width: 0; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 7px 12px; cursor: pointer; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); }
+.btn.ghost { background: var(--bg); color: var(--fg); border-color: var(--line); }
+.btn:disabled { opacity: .45; cursor: default; }
+.pager { display: flex; gap: 10px; align-items: center; justify-content: center; }
+.msgs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.msg { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.msg h3 { margin: 0; font-size: 14px; } .msg p { margin: 0; color: var(--fg-2); }
+.msg .why { color: var(--muted); font-size: 13px; }
+.empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--line); border-radius: 10px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 9px 14px; border-radius: 8px; font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { .lead { transition: border-color .15s; } .lead:hover { border-color: var(--muted); } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Abordagem de nutris que usam WebDiet</h1>
+      <p class="lede">Cada nutri entra num segmento pelo que ela comentou, e cada segmento tem a sua mensagem. Abra o perfil, copie a mensagem, envie pelo Instagram e marque aqui. A tabela abaixo mostra qual mensagem traz mais resposta.</p>
+    </div>
+    <div class="today" id="today"><b id="todayN">0</b> de 20 <small>enviadas hoje</small></div>
+  </header>
+
+  <section aria-labelledby="h-res" style="display:grid;gap:12px">
+    <h2 id="h-res">Resultado por mensagem</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Segmento</th><th class="num">Na lista</th><th class="num">Enviadas</th><th class="num">Responderam</th><th class="num">Interessadas</th><th class="num">Taxa de resposta</th></tr></thead>
+      <tbody id="res"></tbody>
+    </table></div>
+    <p class="note" id="sync">Carregando o andamento salvo...</p>
+  </section>
+
+  <section aria-labelledby="h-fila" style="display:grid;gap:12px">
+    <h2 id="h-fila">Fila de abordagem</h2>
+    <div class="tabs" id="segs" role="group" aria-label="Segmento"></div>
+    <div class="filters">
+      <label for="fStatus" class="meta">Status</label>
+      <select id="fStatus"></select>
+      <input type="search" id="fBusca" placeholder="Buscar @ ou trecho do comentário" aria-label="Buscar">
+    </div>
+    <div class="list" id="list"></div>
+    <div class="pager"><button class="btn ghost" id="prev">Anterior</button><span class="meta" id="pg"></span><button class="btn ghost" id="next">Próxima</button></div>
+  </section>
+
+  <section aria-labelledby="h-msg" style="display:grid;gap:12px">
+    <h2 id="h-msg">Mensagens de cada segmento</h2>
+    <div class="msgs" id="msgs"></div>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const SEGS = [
+  {id:"sair", nome:"Querem sair", why:"Disseram que querem trocar de sistema ou reclamaram de dados presos. É o grupo mais quente.",
+   msg:"Oi, tudo bem? Vi um comentário seu dizendo que está pensando em trocar o sistema que usa para atender. Sou da Cauly. A gente está construindo uma forma de a nutricionista prescrever com o contexto clínico da paciente inteiro na tela, e em bem menos tempo. Estamos chamando poucas nutricionistas para testar antes de abrir para todo mundo. Faz sentido eu te contar como funciona?"},
+  {id:"cobranca", nome:"Incomodadas com cobrança", why:"Reclamaram de preço ou de cobranças que chegaram aos pacientes.",
+   msg:"Oi, tudo bem? Vi seu comentário sobre as cobranças que acabaram chegando nos seus pacientes, e imagino o desconforto de explicar isso no meio do acompanhamento. Sou da Cauly. A gente está construindo algo para a parte que mais pesa no dia a dia: prescrever com o contexto da paciente na tela e sem levar uma tarde para isso. Estamos selecionando poucas nutricionistas para testar. Posso te contar mais?"},
+  {id:"suporte", nome:"Travadas por suporte e instabilidade", why:"Comentaram sistema fora do ar, lentidão ou suporte que não responde.",
+   msg:"Oi, tudo bem? Vi seu comentário sobre o sistema parar no meio do atendimento. Com paciente na sua frente, isso pesa. Sou da Cauly. A gente está construindo uma forma de prescrever com o contexto clínico da paciente já organizado e em menos tempo. Estamos chamando poucas nutricionistas para testar antes de abrir. Quer conhecer?"},
+  {id:"recursos", nome:"Pedem recursos", why:"Pediram funções no app ou na prescrição. A mensagem abre com uma pergunta para puxar conversa.",
+   msg:"Oi, tudo bem? Vi seu comentário pedindo melhorias no app que você usa com os pacientes. Uma pergunta rápida: hoje, o que mais te atrasa na hora de prescrever, juntar o que a paciente contou ou montar o plano em si? Sou da Cauly, e a gente está construindo algo justamente para essas duas partes, com poucas nutricionistas testando. Se quiser, te conto."},
+  {id:"engajadas", nome:"Usuárias satisfeitas", why:"Usam e elogiam. Público morno: a mensagem não compara nada e só toca na dor do tempo.",
+   msg:"Oi, tudo bem? Sou da Cauly e estou conversando com nutricionistas que atendem em consultório. Uma pergunta rápida: do fim da consulta até o plano sair, quanto tempo leva para você hoje? A gente está construindo uma forma de prescrever com o contexto da paciente na tela e em menos tempo, e estamos com poucas nutricionistas testando. Topa conhecer?"},
+  {id:"frias-a", nome:"Frias, teste A (contexto)", why:"Nutri no @ que comentou na WebDiet, sem falar de uso. Metade recebe a dor do contexto clínico.",
+   msg:"Oi, tudo bem? Uma pergunta rápida: quando você senta para prescrever, o que a paciente contou na consulta está na sua frente ou só na sua memória? Sou da Cauly, e a gente está construindo uma forma de a nutricionista prescrever com o contexto clínico da paciente inteiro na tela. Estamos selecionando poucas nutricionistas para testar. Quer conhecer?"},
+  {id:"frias-b", nome:"Frias, teste B (tempo)", why:"A outra metade recebe a dor do tempo de prescrição. Comparar A e B mostra qual dor puxa mais resposta.",
+   msg:"Oi, tudo bem? Uma pergunta rápida: do fim da consulta até o plano sair, quanto tempo leva para você hoje? Sou da Cauly, e a gente está construindo uma forma de prescrever em bem menos tempo, sem perder o cuidado com cada paciente. Estamos selecionando poucas nutricionistas para testar. Quer conhecer?"},
+];
+const SEG = Object.fromEntries(SEGS.map(s => [s.id, s]));
+const STATUS = [["a_abordar","A abordar"],["enviado","Enviada"],["respondeu","Respondeu"],["interessada","Interessada"],["testando","Testando"],["sem_interesse","Sem interesse"],["nao_nutri","Não é nutri"]];
+const STN = Object.fromEntries(STATUS);
+const RESP = new Set(["respondeu","interessada","testando","sem_interesse"]);
+const INT = new Set(["interessada","testando"]);
+const PER = 30;
+
+let leads = [], st = {}, db = null, canWrite = false;
+let seg = "sair", fStatus = "a_abordar", busca = "", page = 0;
+try { const s = JSON.parse(localStorage.getItem("crm-filtros") || "{}"); if (s.seg) seg = s.seg; if (s.st) fStatus = s.st; } catch (e) {}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const statusOf = h => (st[h] && st[h].st) || "a_abordar";
+const hoje = () => new Date().toISOString().slice(0, 10);
+
+function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
+function saveFilters() { try { localStorage.setItem("crm-filtros", JSON.stringify({seg, st: fStatus})); } catch (e) {} }
+
+function renderResumo() {
+  const rows = SEGS.map(s => {
+    const ls = leads.filter(l => l.v === s.id);
+    let env = 0, resp = 0, int = 0;
+    for (const l of ls) { const x = statusOf(l.h); if (x !== "a_abordar" && x !== "nao_nutri") env++; if (RESP.has(x)) resp++; if (INT.has(x)) int++; }
+    const taxa = env ? Math.round(resp / env * 100) + "%" : "–";
+    return `<tr><td>${esc(s.nome)}</td><td class="num">${ls.length}</td><td class="num">${env}</td><td class="num">${resp}</td><td class="num">${int}</td><td class="num rate">${taxa}</td></tr>`;
+  });
+  $("res").innerHTML = rows.join("");
+  const d = hoje(); const n = Object.values(st).filter(x => x.sent && x.sent.slice(0, 10) === d).length;
+  $("todayN").textContent = n; $("today").classList.toggle("over", n > 20);
+}
+
+function filtrados() {
+  const q = busca.trim().toLowerCase();
+  return leads.filter(l => (seg === "todos" || l.v === seg) && (fStatus === "todos" || statusOf(l.h) === fStatus) && (!q || l.h.toLowerCase().includes(q) || (l.t || "").toLowerCase().includes(q)));
+}
+
+function renderSegs() {
+  const opts = [["todos","Todos"], ...SEGS.map(s => [s.id, s.nome])];
+  $("segs").innerHTML = opts.map(([id, n]) => `<button class="chip" data-seg="${id}" aria-pressed="${id === seg}">${esc(n)} <span class="meta">${id === "todos" ? leads.length : leads.filter(l => l.v === id).length}</span></button>`).join("");
+}
+
+function renderLista() {
+  const fs = filtrados(); const pages = Math.max(1, Math.ceil(fs.length / PER)); if (page >= pages) page = pages - 1;
+  const slice = fs.slice(page * PER, page * PER + PER);
+  $("pg").textContent = fs.length ? `${page + 1} de ${pages} · ${fs.length} nutris` : "";
+  $("prev").disabled = page === 0; $("next").disabled = page >= pages - 1;
+  if (!slice.length) { $("list").innerHTML = `<div class="empty">Nenhuma nutri neste filtro. Troque o status ou o segmento acima.</div>`; return; }
+  $("list").innerHTML = slice.map(l => {
+    const x = statusOf(l.h); const s = SEG[l.v];
+    const meta = [l.n, l.c, l.f && (l.f + " seguidores")].filter(Boolean).map(esc).join(" · ");
+    const sel = STATUS.map(([k, n]) => `<option value="${k}" ${k === x ? "selected" : ""}>${n}</option>`).join("");
+    return `<article class="lead">
+      <div class="lead-head">
+        <a class="handle" href="https://www.instagram.com/${esc(l.h)}/" target="_blank" rel="noopener">@${esc(l.h)}</a>
+        <span class="pill">${esc(s.nome)}</span>
+        <span class="st st-${x}">${STN[x]}</span>
+        ${meta ? `<span class="meta">${meta}</span>` : ""}
+      </div>
+      ${l.t ? `<p class="quote">${esc(l.t)}${l.l ? ` · <a href="${esc(l.l)}" target="_blank" rel="noopener" class="meta">ver post</a>` : ""}</p>` : ""}
+      <div class="actions">
+        <button class="btn ghost" data-copy="${esc(l.h)}">Copiar mensagem</button>
+        <button class="btn" data-sent="${esc(l.h)}" ${x !== "a_abordar" || !canWrite ? "disabled" : ""}>Marcar como enviada</button>
+        <label class="meta" for="s-${esc(l.h)}">Status</label>
+        <select id="s-${esc(l.h)}" data-st="${esc(l.h)}" ${canWrite ? "" : "disabled"}>${sel}</select>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderMsgs() {
+  $("msgs").innerHTML = SEGS.map(s => `<div class="msg"><h3>${esc(s.nome)}</h3><p class="why">${esc(s.why)}</p><p>${esc(s.msg)}</p></div>`).join("");
+  const sel = [["todos","Todos"], ...STATUS];
+  $("fStatus").innerHTML = sel.map(([k, n]) => `<option value="${k}" ${k === fStatus ? "selected" : ""}>${n}</option>`).join("");
+}
+
+function renderAll() { renderResumo(); renderSegs(); renderLista(); }
+
+async function setStatus(h, novo) {
+  if (!db) return;
+  const l = leads.find(x => x.h === h); const prev = st[h] || {};
+  const body = { st: novo, v: l ? l.v : prev.v, at: new Date().toISOString() };
+  body.sent = prev.sent || (novo !== "a_abordar" && novo !== "nao_nutri" ? body.at : null);
+  try { await db.collection("leads").doc(h).set(body); toast(STN[novo]); }
+  catch (e) { toast("Não salvou. Tente de novo em instantes."); }
+}
+
+async function copiar(h) {
+  const l = leads.find(x => x.h === h); const t = SEG[l.v].msg;
+  try { await navigator.clipboard.writeText(t); toast("Mensagem copiada"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("Mensagem copiada"); } catch (_) { toast("Selecione e copie a mensagem abaixo"); } ta.remove(); }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.seg) { seg = b.dataset.seg; page = 0; saveFilters(); renderSegs(); renderLista(); }
+  else if (b.dataset.copy) copiar(b.dataset.copy);
+  else if (b.dataset.sent) setStatus(b.dataset.sent, "enviado");
+  else if (b.id === "prev") { page--; renderLista(); window.scrollTo({top: $("h-fila").offsetTop - 10}); }
+  else if (b.id === "next") { page++; renderLista(); window.scrollTo({top: $("h-fila").offsetTop - 10}); }
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset.st) setStatus(e.target.dataset.st, e.target.value);
+  else if (e.target.id === "fStatus") { fStatus = e.target.value; page = 0; saveFilters(); renderLista(); }
+});
+let tb; $("fBusca").addEventListener("input", e => { clearTimeout(tb); tb = setTimeout(() => { busca = e.target.value; page = 0; renderLista(); }, 200); });
+
+renderMsgs();
+fetch("leads.json").then(r => r.json()).then(d => { leads = d; renderAll(); }).catch(() => { $("list").innerHTML = `<div class="empty">A lista de nutris não carregou. Recarregue a página.</div>`; });
+
+(async () => {
+  const sync = $("sync");
+  db = window.claude?.use ? await window.claude.use("db") : null;
+  if (!db) { sync.textContent = "O andamento só aparece e salva quando você abre a página logado no Claude."; sync.classList.add("err"); return; }
+  canWrite = true;
+  const timer = setTimeout(() => { sync.textContent = "O andamento salvo ainda não carregou. Pode estar desatualizado."; sync.classList.add("err"); }, 10000);
+  db.collection("leads").onSnapshot(snap => {
+    const m = {}; for (const d of snap.docs) m[d.id] = d.data(); st = m;
+    if (!snap.metadata.fromCache) { clearTimeout(timer); sync.classList.remove("err"); sync.textContent = "Andamento salvo e compartilhado. As contagens atualizam a cada marcação."; }
+    renderAll();
+  }, err => { clearTimeout(timer); sync.textContent = "Não deu para ler o andamento salvo agora. Recarregue a página mais tarde."; sync.classList.add("err"); });
+})();
+</script>
