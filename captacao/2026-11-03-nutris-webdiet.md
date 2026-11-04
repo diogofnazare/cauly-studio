@@ -89,3 +89,7 @@ Estão no CSV com sinal `fraca (segue a WebDiet)`.
 
 ### Próximo caminho para chegar a 2.000
 Comentaristas dos ~1.076 posts da @webdiet.com.br (estimativa de 1.500 a 3.000 nomes, sinal médio/forte), mais #webdiet, #appwebdiet, busca "webdiet" e as 50 seguidoras novas por dia. Ritmo de 250 a 300 perfis por dia: 8 a 10 dias.
+
+## Candidatas (04/11): 2.053 nomes em `2026-11-04-candidatas-webdiet.csv`
+
+Comentaristas de 657 posts da @webdiet.com.br, sem repetir os 66 acima. Grupo A (658): falaram do próprio uso do software, com trecho do comentário. Grupo B (1.375): têm "nutri" no @ e comentaram na WebDiet (pela amostra, ~77% são nutris formadas). Grupo C (20): outros sinais, conferir. Descartados ~900 perfis de sorteio, pacientes e lojas. Cidade e seguidores ainda não preenchidos: a verificação perfil a perfil começa pelo grupo A. Blocos brutos em `brutos/`, CSV gerado por `montar_candidatas.py`.
