@@ -34,11 +34,11 @@ cada peça tem **uma** dor como dona.
 ## 3. Como toda peça fecha
 Duas partes, nesta ordem, curtas:
 1. **A pergunta e a intenção:** "Você também tem esse problema? A gente quer resolver isso."
-2. **O convite (CTA de direct):** a gente está trabalhando com poucas nutricionistas para testar o que está construindo.
-   Versão padrão falada: "A gente está selecionando poucas nutricionistas pra testar o que está construindo. Quer testar?
+2. **O convite (CTA de direct):** a gente está trabalhando com poucas nutricionistas para testar o que estamos construindo.
+   Versão padrão falada: "A gente está selecionando poucas nutricionistas pra testar o que estamos construindo. Quer testar?
    Chama a gente no direct." Na tela: "Quer testar? Chama a gente no direct." com a cena `direct` (a mensagem
    "Quero testar" é digitada e enviada para @caulyapp).
-- Sem prometer data, preço, vaga em número ou o que o produto faz. O convite é para testar "o que a gente está construindo".
+- Sem prometer data, preço, vaga em número ou o que o produto faz. O convite é para testar "o que estamos construindo".
 - Legenda repete o convite e fecha com a mesma pergunta. Primeiro comentário: a pergunta da dor.
 
 ## 4. Formato dos Reels

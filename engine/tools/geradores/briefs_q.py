@@ -73,7 +73,7 @@ def fecho(r, ip):
     aviao = fig("aviao", 330, 1250, 1.5, a2 + .15, ent="esq", rot="Quero testar", mov=[{"at": round(tvoo, 2), "x": 780, "y": 880, "s": .6, "r": -18}],
                 sai=round(tvoo + .75, 2), saida="sobe")
     c = beat(a1 - .1, [
-        blo([ln("Poucas nutricionistas", a1, "med"), ln("para ==testar==", ts), ln("o que estamos construindo.", W(r, ip + 1, "o que está"), "med")], out=a2 - .12),
+        blo([ln("Poucas nutricionistas", a1, "med"), ln("para ==testar==", ts), ln("o que estamos construindo.", W(r, ip + 1, "o que estamos"), "med")], out=a2 - .12),
         blo([ln("Quer testar?", a2), ln("Chama a gente no ==direct.==", W(r, ip + 2, "Chama"), "med")])],
         palco(*gente, aviao))
     tf = round(tvoo + 1.3, 2)

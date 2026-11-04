@@ -9,8 +9,18 @@ sys.path.insert(0, str(Path(__file__).parent)); from roteiros_d import R
 
 FR = {r: json.load(open(f"assets/audio/{r}/voz.frases.json"))["vo"] for r in R}
 def W(r, i, frag, off=0.0):
+    """Quando a voz começa a dizer `frag` na frase i. Usa o tempo real de cada palavra ("w", de engine/tools/palavras.py);
+    sem ele, estima pela posição do trecho na frase."""
     f = FR[r][i]; t = f["text"]; k = t.find(frag); assert k >= 0, (r, i, frag)
+    if f.get("w"):
+        n = len(t[:k].split()) if k == 0 or t[k - 1] == " " else len(t[:k].split()) - 1
+        return round(f["w"][n][1] + off, 2)
     return round(f["at"] + (f["end"] - f["at"]) * k / len(t) + off, 2)
+def WE(r, i, frag):
+    """Quando a voz termina a última palavra de `frag` na frase i."""
+    f = FR[r][i]; t = f["text"]; k = t.find(frag); assert k >= 0 and f.get("w"), (r, i, frag)
+    n = len(t[:k + len(frag)].split()) - 1
+    return round(f["w"][n][2], 2)
 def A(r, i): return round(FR[r][i]["at"], 2)
 def E(r, i): return round(FR[r][i]["end"], 2)
 def L(t, at, size="big", y=250, **k): d = {"t": t, "at": round(at, 2), "size": size, "y": y}; d.update(k); return d
@@ -71,7 +81,7 @@ def sfx_auto(segs):
 def leg(txt, alt, pc, tags):
     return dict(densidade="media", instagram=txt, hashtags=tags, alt=alt, primeiro_comentario=pc)
 CONVITE = ("Você também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar "
-           "o que a gente está construindo. Quer testar? Chama a gente no direct.")
+           "o que estamos construindo. Quer testar? Chama a gente no direct.")
 B = {}
 
 # ---------------- d1 · dor A: sem o contexto clínico da paciente na hora de prescrever

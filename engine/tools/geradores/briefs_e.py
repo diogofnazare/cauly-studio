@@ -34,7 +34,7 @@ def fecho(r, ip, clip):
           cena("fim", tf, ent="funde")]
     bs = [blo([ln("Você também tem", a0, "med"), ln("esse ==problema?==", W(r, ip, "esse"))], out=aq - .32),
           blo([ln("A gente quer", aq, "med"), ln("==resolver isso.==", W(r, ip, "resolver"))], out=a1 - .45),
-          blo([ln("Poucas nutricionistas", a1, "med"), ln("para ==testar==", ts), ln("o que estamos construindo.", W(r, ip + 1, "o que está"), "med")], out=a2 - .45),
+          blo([ln("Poucas nutricionistas", a1, "med"), ln("para ==testar==", ts), ln("o que estamos construindo.", W(r, ip + 1, "o que estamos"), "med")], out=a2 - .45),
           blo([ln("Quer testar?", a2), ln("Chama a gente no ==direct.==", W(r, ip + 2, "Chama"), "med")], out=tf - .4)]
     return cs, bs, round(tf + 1.9, 2)
 

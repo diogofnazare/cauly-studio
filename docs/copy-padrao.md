@@ -14,7 +14,7 @@ Sempre esta sequência, 30 s (40 no máximo), cerca de 75 a 90 palavras:
 | Escada | Dois ou três degraus concretos | Lista falada com vírgulas | "no caderno, no WhatsApp, na sua memória." |
 | Ferroada | A dor nomeada | Frase curta, com respiro de 0,6 s antes | "No fim, você prescreve com o que deu pra lembrar." |
 | Fecho | Pergunta e intenção | Fixo | "Você também tem esse problema? A gente quer resolver isso." |
-| Convite | O direct | Fixo | "A gente está selecionando poucas nutricionistas pra testar o que está construindo. Quer testar? Chama a gente no direct." (na tela: "para testar o que estamos construindo.") |
+| Convite | O direct | Fixo | "A gente está selecionando poucas nutricionistas pra testar o que estamos construindo. Quer testar? Chama a gente no direct." (na tela: "para testar o que estamos construindo.") |
 
 - A paciente tem nome (Bianca, Marina) e aparece uma vez por nome.
 - Frases completas, conectivo em cada passagem ("só que", "e", "aí", "no fim").

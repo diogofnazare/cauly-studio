@@ -9,7 +9,7 @@ R = {
  ("Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava?", .6),
  ("No fim, você prescreve com o que deu pra lembrar.", .6),
  ("Você também tem esse problema? A gente quer resolver isso.", .35),
- ("A gente está selecionando poucas nutricionistas pra testar o que está construindo.", .25),
+ ("A gente está selecionando poucas nutricionistas pra testar o que estamos construindo.", .25),
  ("Quer testar? Chama a gente no direct.", 0)]),
 "d2": ("um-plano-so", [
  ("A consulta da Marina acabou faz tempo.", .2),
@@ -20,7 +20,7 @@ R = {
  ("Aí refaz o dia inteiro.", .6),
  ("E isso foi um plano só. Os outros da semana continuam esperando.", .6),
  ("Você também tem esse problema? A gente quer resolver isso.", .35),
- ("A gente está selecionando poucas nutricionistas pra testar o que está construindo.", .25),
+ ("A gente está selecionando poucas nutricionistas pra testar o que estamos construindo.", .25),
  ("Quer testar? Chama a gente no direct.", 0)]),
 }
 

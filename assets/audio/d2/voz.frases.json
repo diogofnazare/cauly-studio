@@ -4,52 +4,507 @@
   {
    "at": 0.12,
    "end": 2.53,
-   "text": "A consulta da Marina acabou faz tempo."
+   "text": "A consulta da Marina acabou faz tempo.",
+   "w": [
+    [
+     "A",
+     0.12,
+     0.24
+    ],
+    [
+     "consulta",
+     0.24,
+     0.64
+    ],
+    [
+     "da",
+     0.64,
+     0.8
+    ],
+    [
+     "Marina",
+     0.8,
+     1.36
+    ],
+    [
+     "acabou",
+     1.36,
+     1.76
+    ],
+    [
+     "faz",
+     1.76,
+     2.08
+    ],
+    [
+     "tempo.",
+     2.08,
+     2.53
+    ]
+   ]
   },
   {
    "at": 2.73,
    "end": 4.17,
-   "text": "O plano dela, não."
+   "text": "O plano dela, não.",
+   "w": [
+    [
+     "O",
+     2.73,
+     2.8
+    ],
+    [
+     "plano",
+     2.8,
+     3.2
+    ],
+    [
+     "dela,",
+     3.2,
+     3.84
+    ],
+    [
+     "não.",
+     3.84,
+     4.17
+    ]
+   ]
   },
   {
    "at": 4.47,
    "end": 6.63,
-   "text": "Você abre o modelo de outra paciente,"
+   "text": "Você abre o modelo de outra paciente,",
+   "w": [
+    [
+     "Você",
+     4.47,
+     4.64
+    ],
+    [
+     "abre",
+     4.64,
+     4.96
+    ],
+    [
+     "o",
+     4.96,
+     5.04
+    ],
+    [
+     "modelo",
+     5.04,
+     5.44
+    ],
+    [
+     "de",
+     5.44,
+     5.6
+    ],
+    [
+     "outra",
+     5.6,
+     5.92
+    ],
+    [
+     "paciente,",
+     5.92,
+     6.63
+    ]
+   ]
   },
   {
    "at": 6.75,
    "end": 11.04,
-   "text": "troca o café da manhã, refaz as quantidades, confere na tabela,"
+   "text": "troca o café da manhã, refaz as quantidades, confere na tabela,",
+   "w": [
+    [
+     "troca",
+     6.75,
+     7.04
+    ],
+    [
+     "o",
+     7.04,
+     7.12
+    ],
+    [
+     "café",
+     7.12,
+     7.44
+    ],
+    [
+     "da",
+     7.44,
+     7.6
+    ],
+    [
+     "manhã,",
+     7.6,
+     8.16
+    ],
+    [
+     "refaz",
+     8.16,
+     8.64
+    ],
+    [
+     "as",
+     8.64,
+     8.8
+    ],
+    [
+     "quantidades,",
+     8.8,
+     9.76
+    ],
+    [
+     "confere",
+     9.76,
+     10.4
+    ],
+    [
+     "na",
+     10.4,
+     10.56
+    ],
+    [
+     "tabela,",
+     10.56,
+     11.04
+    ]
+   ]
   },
   {
    "at": 11.19,
    "end": 14.8,
-   "text": "e quando parece que fechou, lembra que ela não come de manhã."
+   "text": "e quando parece que fechou, lembra que ela não come de manhã.",
+   "w": [
+    [
+     "e",
+     11.19,
+     11.36
+    ],
+    [
+     "quando",
+     11.36,
+     11.68
+    ],
+    [
+     "parece",
+     11.68,
+     12.16
+    ],
+    [
+     "que",
+     12.16,
+     12.32
+    ],
+    [
+     "fechou,",
+     12.32,
+     12.96
+    ],
+    [
+     "lembra",
+     12.96,
+     13.44
+    ],
+    [
+     "que",
+     13.44,
+     13.6
+    ],
+    [
+     "ela",
+     13.6,
+     13.76
+    ],
+    [
+     "não",
+     13.76,
+     13.92
+    ],
+    [
+     "come",
+     13.92,
+     14.32
+    ],
+    [
+     "de",
+     14.32,
+     14.48
+    ],
+    [
+     "manhã.",
+     14.48,
+     14.8
+    ]
+   ]
   },
   {
    "at": 15.0,
    "end": 16.67,
-   "text": "Aí refaz o dia inteiro."
+   "text": "Aí refaz o dia inteiro.",
+   "w": [
+    [
+     "Aí",
+     15.0,
+     15.28
+    ],
+    [
+     "refaz",
+     15.28,
+     15.76
+    ],
+    [
+     "o",
+     15.76,
+     15.92
+    ],
+    [
+     "dia",
+     15.92,
+     16.24
+    ],
+    [
+     "inteiro.",
+     16.24,
+     16.67
+    ]
+   ]
   },
   {
    "at": 17.27,
    "end": 21.77,
-   "text": "E isso foi um plano só. Os outros da semana continuam esperando."
+   "text": "E isso foi um plano só. Os outros da semana continuam esperando.",
+   "w": [
+    [
+     "E",
+     17.27,
+     17.36
+    ],
+    [
+     "isso",
+     17.36,
+     17.6
+    ],
+    [
+     "foi",
+     17.6,
+     17.92
+    ],
+    [
+     "um",
+     17.92,
+     18.16
+    ],
+    [
+     "plano",
+     18.16,
+     18.56
+    ],
+    [
+     "só.",
+     18.56,
+     19.12
+    ],
+    [
+     "Os",
+     19.12,
+     19.36
+    ],
+    [
+     "outros",
+     19.36,
+     19.76
+    ],
+    [
+     "da",
+     19.76,
+     19.92
+    ],
+    [
+     "semana",
+     19.92,
+     20.48
+    ],
+    [
+     "continuam",
+     20.48,
+     21.2
+    ],
+    [
+     "esperando.",
+     21.2,
+     21.77
+    ]
+   ]
   },
   {
    "at": 22.37,
    "end": 25.94,
-   "text": "Você também tem esse problema? A gente quer resolver isso."
+   "text": "Você também tem esse problema? A gente quer resolver isso.",
+   "w": [
+    [
+     "Você",
+     22.37,
+     22.56
+    ],
+    [
+     "também",
+     22.56,
+     22.88
+    ],
+    [
+     "tem",
+     22.88,
+     23.2
+    ],
+    [
+     "esse",
+     23.2,
+     23.52
+    ],
+    [
+     "problema?",
+     23.52,
+     24.24
+    ],
+    [
+     "A",
+     24.24,
+     24.48
+    ],
+    [
+     "gente",
+     24.48,
+     24.8
+    ],
+    [
+     "quer",
+     24.8,
+     25.04
+    ],
+    [
+     "resolver",
+     25.04,
+     25.68
+    ],
+    [
+     "isso.",
+     25.68,
+     25.94
+    ]
+   ]
   },
   {
    "at": 26.29,
-   "end": 30.3,
-   "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
+   "end": 30.97,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que estamos construindo.",
+   "w": [
+    [
+     "A",
+     26.29,
+     26.32
+    ],
+    [
+     "gente",
+     26.32,
+     26.56
+    ],
+    [
+     "está",
+     26.56,
+     26.8
+    ],
+    [
+     "selecionando",
+     26.8,
+     27.6
+    ],
+    [
+     "poucas",
+     27.6,
+     28.0
+    ],
+    [
+     "nutricionistas",
+     28.0,
+     28.96
+    ],
+    [
+     "pra",
+     28.96,
+     29.2
+    ],
+    [
+     "testar",
+     29.2,
+     29.6
+    ],
+    [
+     "o",
+     29.6,
+     29.76
+    ],
+    [
+     "que",
+     29.76,
+     30.0
+    ],
+    [
+     "estamos",
+     30.0,
+     30.24
+    ],
+    [
+     "construindo.",
+     30.24,
+     30.97
+    ]
+   ]
   },
   {
-   "at": 30.55,
-   "end": 32.83,
-   "text": "Quer testar? Chama a gente no direct."
+   "at": 31.22,
+   "end": 33.5,
+   "text": "Quer testar? Chama a gente no direct.",
+   "w": [
+    [
+     "Quer",
+     31.22,
+     31.44
+    ],
+    [
+     "testar?",
+     31.44,
+     32.16
+    ],
+    [
+     "Chama",
+     32.16,
+     32.56
+    ],
+    [
+     "a",
+     32.56,
+     32.64
+    ],
+    [
+     "gente",
+     32.64,
+     32.8
+    ],
+    [
+     "no",
+     32.8,
+     32.96
+    ],
+    [
+     "direct.",
+     32.96,
+     33.5
+    ]
+   ]
   }
  ]
 }

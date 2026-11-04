@@ -76,6 +76,41 @@ svg.tr path.tracejado { stroke: var(--muted); stroke-dasharray: 2 16; }
 .opcao .rd::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--moss); transform: scale(var(--q, 0)); }
 .opcao .in { border-color: color-mix(in srgb, var(--moss) calc(var(--q, 0) * 100%), var(--border)); }
 
+/* v3 (Diego, 04/11): a paciente fala sem balão nem marcador. Uma onda de voz e a frase dela, entre aspas, em serifa. */
+.onda .in { display: flex; align-items: center; gap: 14px; height: 200px; }
+.onda .in b { display: block; width: 12px; border-radius: 6px; background: var(--moss); }
+.fala .in { font: 400 var(--tam, 72px)/1.12 var(--serif); color: var(--ink); white-space: nowrap; text-align: center; }
+.fala.esq .in { text-align: left; }
+.fala .in q { quotes: "\201C" "\201D"; }
+/* lugares, cada um com a frase dentro */
+.caderno .in { width: 270px; height: 330px; background: var(--paper); border-radius: 18px; box-shadow: 0 26px 60px rgba(32,35,30,.12);
+  background-image: repeating-linear-gradient(180deg, transparent 0 50px, var(--border) 50px 52px); background-position: 0 30px; padding: 66px 26px 0 30px; box-sizing: border-box; }
+.caderno .in::before { content: ""; position: absolute; left: 22px; right: 22px; top: -12px; height: 26px;
+  background: radial-gradient(circle, var(--ink-2) 6px, transparent 7px) 0 0 / 34px 26px repeat-x; }
+.caderno .in span, .memoria .in span { font: 400 36px/52px var(--serif); color: var(--ink); display: block; }
+.celular .in { width: 240px; height: 440px; background: var(--ink-2); border-radius: 40px; padding: 12px; box-sizing: border-box; box-shadow: 0 30px 70px rgba(32,35,30,.2); }
+.celular .tela { position: absolute; inset: 12px; border-radius: 30px; background: var(--surface); overflow: hidden; }
+.celular .topo { height: 62px; background: var(--paper); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.celular .topo i { width: 32px; height: 32px; border-radius: 50%; background: var(--green-soft); }
+.celular .topo b { width: 90px; height: 12px; border-radius: 6px; background: var(--border); }
+.celular .msg { position: absolute; left: 14px; right: 30px; top: 96px; padding: 14px 16px 16px; background: var(--paper); border-radius: 6px 18px 18px 18px;
+  font: 500 25px/1.25 var(--sans); color: var(--ink); box-shadow: 0 1px 2px rgba(32,35,30,.08); }
+.celular .msg.e { top: auto; bottom: 90px; left: 60px; right: 14px; background: var(--green-soft); border-radius: 18px 6px 18px 18px; height: 28px; padding: 0; box-shadow: none; }
+.memoria .in { width: 290px; height: 290px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 44px; box-sizing: border-box;
+  background: radial-gradient(circle at 42% 40%, var(--paper) 0%, var(--green-soft) 62%, color-mix(in srgb, var(--green-soft) 0%, transparent) 72%); }
+/* CTA: cartão grande e claro, com a mensagem sendo escrita e enviada */
+.cta .in { width: 840px; box-sizing: border-box; padding: 64px 60px 56px; background: var(--moss); border-radius: 48px; box-shadow: 0 40px 90px rgba(32,35,30,.22); }
+.cta .tt { font: 700 82px/1.02 var(--sans); letter-spacing: -.035em; color: var(--paper); }
+.cta .env { height: 116px; margin: 34px 0 30px; position: relative; }
+.cta .env span { position: absolute; right: 0; top: 0; padding: 0 40px; height: 100px; display: flex; align-items: center; border-radius: 50px 50px 14px 50px;
+  background: var(--paper); font: 600 46px/1 var(--sans); color: var(--ink); letter-spacing: -.02em; white-space: nowrap; transform-origin: 100% 100%; }
+.cta .cx { display: flex; align-items: center; gap: 22px; height: 120px; padding: 0 14px 0 44px; border-radius: 60px; background: color-mix(in srgb, var(--paper) 16%, transparent); border: 2px solid color-mix(in srgb, var(--paper) 45%, transparent); }
+.cta .cx em { flex: 1; font: 600 46px/1 var(--sans); font-style: normal; color: var(--paper); letter-spacing: -.02em; white-space: nowrap; }
+.cta .cx em u { text-decoration: none; display: inline-block; width: 4px; height: 50px; margin-left: 4px; vertical-align: -8px; background: var(--paper); }
+.cta .cx .bt { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--paper); display: flex; align-items: center; justify-content: center; }
+.cta .cx .bt svg { width: 44px; height: 44px; }
+.cta .cx .bt path { fill: var(--moss); }
+
 /* texto padrão */
 #txt { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
 .blk { position: absolute; left: 96px; top: 300px; width: 880px; }
@@ -89,8 +124,8 @@ svg.tr path.tracejado { stroke: var(--muted); stroke-dasharray: 2 16; }
 .mk { position: relative; display: inline-block; white-space: nowrap; will-change: transform; transform-origin: 0 60%; }
 .mk::before { content: ""; position: absolute; left: -.08em; right: -.08em; top: .08em; bottom: -.02em; background: var(--moss);
   transform: scaleX(var(--p, 0)); transform-origin: 0 50%; z-index: -1; border-radius: .1em; }
-.fim { position: absolute; left: 0; right: 0; top: 860px; display: flex; justify-content: center; z-index: 60; }
-.fim .logo-lockup { font-size: 112px; }
+.fim { position: absolute; left: 0; right: 0; top: var(--fim-y, 860px); display: flex; justify-content: center; z-index: 60; }
+.fim .logo-lockup { font-size: var(--fim-tam, 112px); }
 </style>
 </head>
 <body>
@@ -151,6 +186,28 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
         const ok = mk("i", "ok", d); ok.style.width = (L.w || 260) + "px"; return { L, tr, ok, vz }; });
       return (t) => ls.forEach(({ L, tr, ok, vz }) => { const p = L.enche != null ? prog(t, L.enche, L.enche + .4, ease.out) : 0; tr.style.transform = `scaleX(${p})`;
         const q = L.ok != null ? prog(t, L.ok, L.ok + .45, ease.inOut) : 0; ok.style.transform = `scaleX(${q})`; vz.style.opacity = 1 - Math.max(p, q); }); },
+    // onda de voz: barras que respiram como fala; "p" nos quadros-chave é a força da voz (0 = calada)
+    onda(e, a) { const i = mk("div", "in", e); const n = a.n || 25;
+      const bs = Array.from({ length: n }, () => mk("b", "", i));
+      return (t, v) => bs.forEach((b, k) => { const c = 1 - Math.abs(k - (n - 1) / 2) / ((n - 1) / 2) * .55;
+        const f = .5 + .25 * Math.sin(t * 7.3 + k * 1.7) + .25 * Math.sin(t * 11.1 + k * .63 + Math.sin(t * 1.9 + k) * 2);
+        b.style.height = (12 + v.p * c * f * (a.alt || 170)) + "px"; }); },
+    // fala da paciente: a frase dela entre aspas, em serifa
+    fala(e, a) { const i = mk("div", "in", e, a.aspas === false ? esc(a.t) : `<q>${esc(a.t)}</q>`); if (a.tam) i.style.setProperty("--tam", a.tam + "px"); },
+    caderno(e, a) { mk("div", "in", e, `<span>${esc(a.t)}</span>`); },
+    celular(e, a) { mk("div", "in", e, `<div class="tela"><div class="topo"><i></i><b></b></div><div class="msg">${esc(a.t)}</div><div class="msg e"></div></div>`); },
+    memoria(e, a) { const i = mk("div", "in", e, `<span>${esc(a.t)}</span>`); const sp = i.querySelector("span");
+      return (t) => { const b = a.borra ? a.borra.reduce((acc, [x, v, d]) => (t >= x ? acc + (v - acc) * prog(t, x, x + (d ?? .8), ease.inOut) : acc), 0) : 0; sp.style.filter = b > .05 ? `blur(${b}px)` : ""; }; },
+    // CTA: título, a mensagem "Quero testar" sendo escrita na caixa e enviada (sobe para um balão)
+    cta(e, a) { const i = mk("div", "in", e, `<div class="tt">${a.t}</div><div class="env"><span>${esc(a.msg)}</span></div>
+        <div class="cx"><em></em><div class="bt"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z"/></svg></div></div>`);
+      const em = i.querySelector("em"), bal = i.querySelector(".env span"), bt = i.querySelector(".bt"); const M = [...a.msg];
+      return (t) => { const [d0, d1] = a.dig; const n = t >= a.envia ? 0 : Math.round(M.length * prog(t, d0, d1));
+        const pisca = t >= a.envia || (t > d1 && Math.floor((t - d1) * 2.2) % 2 === 1) || t < d0 - .6 ? 0 : 1;
+        em.innerHTML = esc(M.slice(0, n).join("")) + `<u style="opacity:${pisca}"></u>`;
+        const pr = prog(t, a.envia - .12, a.envia + .08) * (1 - prog(t, a.envia + .08, a.envia + .3)); bt.style.transform = `scale(${1 - .12 * pr})`;
+        const sb = spring(t, a.envia, [12, 150, .9]); bal.style.opacity = prog(t, a.envia, a.envia + .25);
+        bal.style.transform = t < a.envia ? "translateY(40px) scale(.8)" : `translateY(${40 * (1 - sb)}px) scale(${.8 + .2 * sb})`; }; },
   };
   const ELS = (D.els || []).map((a, k) => { const e = mk("div", "el " + a.tipo + (a.ancora === "esq" ? " esq" : ""), MUNDO); e.dataset.id = a.id || a.tipo + k; if (a.sobre) e.dataset.sobre = "1"; e.style.zIndex = a.z ?? k + 1;
     const f = TIPOS[a.tipo](e, a); return { a, e, f, in: e.firstElementChild }; });
@@ -168,18 +225,23 @@ const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: []
           if (L.a === "letra") [...tok].forEach((c) => ws.push(mk("span", "ch", inner, esc(c)))); else { inner.innerHTML = esc(tok); ws.push(inner); } }); });
       return { ws, mks, L, ln }; });
     return { B, el, ls }; });
+  // v3 (Diego, 04/11): cada palavra entra quando a voz a diz (L.w, tempos de engine/tools/palavras.py), subindo devagar,
+  // sem escala na linha. O grifo nasce quando a voz diz a palavra grifada e fica até o bloco sair. Saída: some com calma.
   const textoSeek = (t) => blocos.forEach(({ B, el, ls }) => { const out = B.out;
-    el.style.visibility = t < B.linhas[0].at - .05 || (out != null && t > out + .45) ? "hidden" : "visible";
-    ls.forEach(({ ws, mks, L, ln }) => { const passo = L.a === "letra" ? .028 : .05;
-      ws.forEach((s, i) => { const a = L.at + i * passo, p = prog(t, a, a + .5, ease.out); const q = out != null ? prog(t, out + i * .008, out + i * .008 + .22, ease.in) : 0;
-        s.style.transform = `translateY(${(1 - p) * 105 - q * 105}%)`; });
-      const sc = spring(t, L.at, [14, 170, .8]); ln.style.transform = t < L.at ? "" : `scale(${1.08 - .08 * Math.min(sc, 1.2)})`;
-      const fim = L.at + ws.length * passo + .25;
-      mks.forEach((m) => { const p = prog(t, fim + .1, fim + .75, ease.inOut) * (out != null ? 1 - prog(t, out - .2, out + .05) : 1);
-        m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--paper) ${Math.round(clamp((p - .3) / .5) * 100)}%, var(--ink))`;
+    const ini = Math.min(...B.linhas.map((L) => (L.w ? L.w[0] : L.at)));
+    el.style.visibility = t < ini - .05 || (out != null && t > out + .6) ? "hidden" : "visible";
+    const sai = out != null ? prog(t, out, out + .5, ease.inOut) : 0;
+    el.style.opacity = 1 - sai; el.style.transform = sai ? `translateY(${-24 * sai}px)` : "";
+    ls.forEach(({ ws, mks, L, ln }) => { const passo = L.a === "letra" ? .028 : .07;
+      const tw = (i) => (L.w ? L.w[Math.min(i, L.w.length - 1)] : L.at + i * passo);
+      ws.forEach((s, i) => { const a = tw(i) - .06, p = prog(t, a, a + .55, ease.out);
+        s.style.transform = `translateY(${(1 - p) * 100}%)`; s.style.opacity = .2 + .8 * prog(t, a, a + .3); });
+      mks.forEach((m) => { const k = ws.indexOf(m.querySelector(".w > span")); const a = tw(Math.max(0, k)) + (L.mkd ?? .12);
+        const p = prog(t, a, a + .7, ease.inOut);
+        m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--paper) ${Math.round(clamp((p - .35) / .45) * 100)}%, var(--ink))`;
       }); }); });
 
-  const fimEl = D.fim != null ? (() => { const f = mk("div", "fim", frame); Cauly.logo(mk("div", "", f), "../../", "dark"); return f; })() : null;
+  const fimEl = D.fim != null ? (() => { const f = mk("div", "fim", frame); if (D.fimY) f.style.setProperty("--fim-y", D.fimY + "px"); if (D.fimTam) f.style.setProperty("--fim-tam", D.fimTam + "px"); Cauly.logo(mk("div", "", f), "../../", "dark"); return f; })() : null;
 
   const seek = (t) => {
     // câmera: centro e escala no mundo

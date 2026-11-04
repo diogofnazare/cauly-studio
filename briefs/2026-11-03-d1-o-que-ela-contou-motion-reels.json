@@ -6,52 +6,515 @@
   1920
  ],
  "fps": 30,
- "duration": 34.72,
+ "duration": 36.3,
  "vo": [
   {
    "at": 0.12,
    "end": 2.54,
-   "text": "A paciente te contou tudo na consulta."
+   "text": "A paciente te contou tudo na consulta.",
+   "w": [
+    [
+     "A",
+     0.12,
+     0.24
+    ],
+    [
+     "paciente",
+     0.24,
+     0.72
+    ],
+    [
+     "te",
+     0.72,
+     0.96
+    ],
+    [
+     "contou",
+     0.96,
+     1.36
+    ],
+    [
+     "tudo",
+     1.36,
+     1.68
+    ],
+    [
+     "na",
+     1.68,
+     1.92
+    ],
+    [
+     "consulta.",
+     1.92,
+     2.54
+    ]
+   ]
   },
   {
    "at": 2.79,
    "end": 4.8,
-   "text": "Só que você não prescreve na consulta."
+   "text": "Só que você não prescreve na consulta.",
+   "w": [
+    [
+     "Só",
+     2.79,
+     2.96
+    ],
+    [
+     "que",
+     2.96,
+     3.12
+    ],
+    [
+     "você",
+     3.12,
+     3.28
+    ],
+    [
+     "não",
+     3.28,
+     3.44
+    ],
+    [
+     "prescreve",
+     3.44,
+     4.08
+    ],
+    [
+     "na",
+     4.08,
+     4.24
+    ],
+    [
+     "consulta.",
+     4.24,
+     4.8
+    ]
+   ]
   },
   {
    "at": 5.1,
    "end": 7.29,
-   "text": "Prescreve depois, com o plano aberto,"
+   "text": "Prescreve depois, com o plano aberto,",
+   "w": [
+    [
+     "Prescreve",
+     5.1,
+     5.68
+    ],
+    [
+     "depois,",
+     5.68,
+     6.24
+    ],
+    [
+     "com",
+     6.24,
+     6.4
+    ],
+    [
+     "o",
+     6.4,
+     6.48
+    ],
+    [
+     "plano",
+     6.48,
+     6.8
+    ],
+    [
+     "aberto,",
+     6.8,
+     7.29
+    ]
+   ]
   },
   {
    "at": 7.44,
    "end": 12.33,
-   "text": "e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória."
+   "text": "e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória.",
+   "w": [
+    [
+     "e",
+     7.44,
+     7.52
+    ],
+    [
+     "o",
+     7.52,
+     7.6
+    ],
+    [
+     "que",
+     7.6,
+     7.76
+    ],
+    [
+     "ela",
+     7.76,
+     7.92
+    ],
+    [
+     "contou",
+     7.92,
+     8.32
+    ],
+    [
+     "ficou",
+     8.32,
+     8.72
+    ],
+    [
+     "espalhado:",
+     8.72,
+     9.6
+    ],
+    [
+     "no",
+     9.6,
+     9.76
+    ],
+    [
+     "caderno,",
+     9.76,
+     10.48
+    ],
+    [
+     "no",
+     10.48,
+     10.64
+    ],
+    [
+     "WhatsApp,",
+     10.64,
+     11.36
+    ],
+    [
+     "na",
+     11.36,
+     11.6
+    ],
+    [
+     "sua",
+     11.6,
+     11.84
+    ],
+    [
+     "memória.",
+     11.84,
+     12.33
+    ]
+   ]
   },
   {
    "at": 12.63,
    "end": 18.06,
-   "text": "Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava?"
+   "text": "Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava?",
+   "w": [
+    [
+     "Aí",
+     12.63,
+     12.8
+    ],
+    [
+     "bate",
+     12.8,
+     13.2
+    ],
+    [
+     "a",
+     13.2,
+     13.36
+    ],
+    [
+     "dúvida:",
+     13.36,
+     14.08
+    ],
+    [
+     "o",
+     14.08,
+     14.24
+    ],
+    [
+     "problema",
+     14.24,
+     14.64
+    ],
+    [
+     "com",
+     14.64,
+     14.8
+    ],
+    [
+     "o",
+     14.8,
+     14.88
+    ],
+    [
+     "leite",
+     14.88,
+     15.36
+    ],
+    [
+     "era",
+     15.36,
+     15.68
+    ],
+    [
+     "intolerância,",
+     15.68,
+     16.56
+    ],
+    [
+     "ou",
+     16.56,
+     16.88
+    ],
+    [
+     "ela",
+     16.88,
+     17.12
+    ],
+    [
+     "só",
+     17.12,
+     17.36
+    ],
+    [
+     "não",
+     17.36,
+     17.52
+    ],
+    [
+     "gostava?",
+     17.52,
+     18.06
+    ]
+   ]
   },
   {
    "at": 18.66,
    "end": 21.27,
-   "text": "No fim, você prescreve com o que deu pra lembrar."
+   "text": "No fim, você prescreve com o que deu pra lembrar.",
+   "w": [
+    [
+     "No",
+     18.66,
+     18.8
+    ],
+    [
+     "fim,",
+     18.8,
+     19.28
+    ],
+    [
+     "você",
+     19.28,
+     19.52
+    ],
+    [
+     "prescreve",
+     19.52,
+     20.16
+    ],
+    [
+     "com",
+     20.16,
+     20.32
+    ],
+    [
+     "o",
+     20.32,
+     20.4
+    ],
+    [
+     "que",
+     20.4,
+     20.56
+    ],
+    [
+     "deu",
+     20.56,
+     20.8
+    ],
+    [
+     "pra",
+     20.8,
+     20.96
+    ],
+    [
+     "lembrar.",
+     20.96,
+     21.27
+    ]
+   ]
   },
   {
    "at": 21.87,
    "end": 25.36,
-   "text": "Você também tem esse problema? A gente quer resolver isso."
+   "text": "Você também tem esse problema? A gente quer resolver isso.",
+   "w": [
+    [
+     "Você",
+     21.87,
+     22.08
+    ],
+    [
+     "também",
+     22.08,
+     22.4
+    ],
+    [
+     "tem",
+     22.4,
+     22.72
+    ],
+    [
+     "esse",
+     22.72,
+     23.04
+    ],
+    [
+     "problema?",
+     23.04,
+     23.76
+    ],
+    [
+     "A",
+     23.76,
+     23.92
+    ],
+    [
+     "gente",
+     23.92,
+     24.16
+    ],
+    [
+     "quer",
+     24.16,
+     24.48
+    ],
+    [
+     "resolver",
+     24.48,
+     25.12
+    ],
+    [
+     "isso.",
+     25.12,
+     25.36
+    ]
+   ]
   },
   {
    "at": 25.71,
-   "end": 29.86,
-   "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
+   "end": 30.39,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que estamos construindo.",
+   "w": [
+    [
+     "A",
+     25.71,
+     25.76
+    ],
+    [
+     "gente",
+     25.76,
+     26.0
+    ],
+    [
+     "está",
+     26.0,
+     26.24
+    ],
+    [
+     "selecionando",
+     26.24,
+     27.04
+    ],
+    [
+     "poucas",
+     27.04,
+     27.44
+    ],
+    [
+     "nutricionistas",
+     27.44,
+     28.4
+    ],
+    [
+     "pra",
+     28.4,
+     28.64
+    ],
+    [
+     "testar",
+     28.64,
+     29.04
+    ],
+    [
+     "o",
+     29.04,
+     29.2
+    ],
+    [
+     "que",
+     29.2,
+     29.44
+    ],
+    [
+     "estamos",
+     29.44,
+     29.68
+    ],
+    [
+     "construindo.",
+     29.68,
+     30.39
+    ]
+   ]
   },
   {
-   "at": 30.11,
-   "end": 32.32,
-   "text": "Quer testar? Chama a gente no direct."
+   "at": 30.64,
+   "end": 32.85,
+   "text": "Quer testar? Chama a gente no direct.",
+   "w": [
+    [
+     "Quer",
+     30.64,
+     30.88
+    ],
+    [
+     "testar?",
+     30.88,
+     31.52
+    ],
+    [
+     "Chama",
+     31.52,
+     31.84
+    ],
+    [
+     "a",
+     31.84,
+     32.0
+    ],
+    [
+     "gente",
+     32.0,
+     32.16
+    ],
+    [
+     "no",
+     32.16,
+     32.32
+    ],
+    [
+     "direct.",
+     32.32,
+     32.85
+    ]
+   ]
   }
  ],
  "keywords": [],
@@ -59,568 +522,473 @@
  "segments": [],
  "els": [
   {
-   "tipo": "bal",
+   "tipo": "onda",
    "ini": {
-    "x": 120,
-    "y": 870,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 0.05,
-     "d": 0.35,
-     "e": "out",
-     "o": 1
-    },
-    {
-     "t": 0.05,
-     "d": 0.6,
-     "e": "out",
-     "y": 820
-    }
-   ],
-   "t": "O leite me faz mal.",
-   "ancora": "esq",
-   "id": "fala0",
-   "z": 20
-  },
-  {
-   "tipo": "bal",
-   "ini": {
-    "x": 120,
-    "y": 1010,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 0.5,
-     "d": 0.35,
-     "e": "out",
-     "o": 1
-    },
-    {
-     "t": 0.5,
-     "d": 0.6,
-     "e": "out",
-     "y": 960
-    }
-   ],
-   "t": "Não tomo café da manhã.",
-   "ancora": "esq",
-   "id": "fala1",
-   "z": 21
-  },
-  {
-   "tipo": "bal",
-   "ini": {
-    "x": 120,
-    "y": 1150,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 0.95,
-     "d": 0.35,
-     "e": "out",
-     "o": 1
-    },
-    {
-     "t": 0.95,
-     "d": 0.6,
-     "e": "out",
-     "y": 1100
-    }
-   ],
-   "t": "Treino à noite.",
-   "ancora": "esq",
-   "id": "fala2",
-   "z": 22
-  },
-  {
-   "tipo": "painel",
-   "ini": {
-    "x": 60,
-    "y": 960,
-    "w": 0,
-    "h": 0,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 2.69,
-     "d": 0.25,
-     "e": "out",
-     "o": 1
-    },
-    {
-     "t": 2.69,
-     "d": 0.7,
-     "e": "inOut",
-     "w": 876,
-     "h": 560
-    }
-   ],
-   "id": "consulta",
-   "sobre": true,
-   "ancora": "esq",
-   "z": 10
-  },
-  {
-   "tipo": "rot",
-   "ini": {
-    "x": 120,
-    "y": 730,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 3.09,
-     "d": 0.5,
-     "e": "out",
-     "o": 1
-    }
-   ],
-   "t": "consulta",
-   "ancora": "esq",
-   "id": "rot-consulta",
-   "z": 11
-  },
-  {
-   "tipo": "linha",
-   "ini": {
+    "x": 540,
+    "y": 1190,
+    "o": 0,
     "p": 0
    },
    "kf": [
     {
-     "t": 4.9,
-     "d": 1.0,
-     "e": "inOut",
-     "p": 1
-    }
-   ],
-   "x1": 540,
-   "y1": 1290,
-   "x2": 1620,
-   "y2": 1290,
-   "cls": "tracejado",
-   "z": 4
-  },
-  {
-   "tipo": "rot",
-   "ini": {
-    "x": 540,
-    "y": 1340,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 4.9,
-     "d": 0.4,
-     "e": "inOut",
-     "o": 1
-    }
-   ],
-   "t": "consulta",
-   "id": "rot-a",
-   "z": 5
-  },
-  {
-   "tipo": "rot",
-   "ini": {
-    "x": 1620,
-    "y": 1340,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 5.6,
-     "d": 0.4,
-     "e": "inOut",
-     "o": 1
-    }
-   ],
-   "t": "depois",
-   "id": "rot-b",
-   "z": 5
-  },
-  {
-   "tipo": "folha",
-   "ini": {
-    "x": 1176,
-    "y": 920,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 6.07,
-     "d": 0.35,
+     "t": 0.05,
+     "d": 0.5,
      "e": "out",
      "o": 1
     },
     {
-     "t": 6.07,
-     "d": 0.7,
+     "t": 0.05,
+     "d": 0.8,
+     "e": "inOut",
+     "p": 1
+    },
+    {
+     "t": 4.45,
+     "d": 0.5,
+     "e": "inOut",
+     "p": 0
+    },
+    {
+     "t": 4.65,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "id": "onda",
+   "alt": 150,
+   "z": 5
+  },
+  {
+   "tipo": "fala",
+   "ini": {
+    "x": 540,
+    "y": 950,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 0.15,
+     "d": 0.6,
      "e": "out",
-     "y": 900
+     "o": 1
+    },
+    {
+     "t": 0.15,
+     "d": 0.8,
+     "e": "out",
+     "y": 920
+    },
+    {
+     "t": 1.4,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "O leite me faz mal.",
+   "tam": 70,
+   "id": "fala0",
+   "z": 10
+  },
+  {
+   "tipo": "fala",
+   "ini": {
+    "x": 540,
+    "y": 950,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 1.75,
+     "d": 0.6,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 1.75,
+     "d": 0.8,
+     "e": "out",
+     "y": 920
+    },
+    {
+     "t": 2.95,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "Não tomo café da manhã.",
+   "tam": 70,
+   "id": "fala1",
+   "z": 10
+  },
+  {
+   "tipo": "fala",
+   "ini": {
+    "x": 540,
+    "y": 950,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 3.3,
+     "d": 0.6,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 3.3,
+     "d": 0.8,
+     "e": "out",
+     "y": 920
+    },
+    {
+     "t": 4.35,
+     "d": 0.4,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "Treino à noite.",
+   "tam": 70,
+   "id": "fala2",
+   "z": 10
+  },
+  {
+   "tipo": "folha",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 5.05,
+     "d": 0.6,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 5.05,
+     "d": 1.0,
+     "e": "out",
+     "y": 1000
+    },
+    {
+     "t": 9.35,
+     "d": 0.6,
+     "e": "inOut",
+     "o": 0
     }
    ],
    "linhas": [
     {
      "l": "Café da manhã",
-     "w": 230,
-     "enche": 20.09
+     "w": 220
     },
     {
      "l": "Almoço",
-     "w": 270,
-     "enche": 20.59
+     "w": 260
     },
     {
      "l": "Lanche",
-     "w": 210,
-     "ok": 24.72
+     "w": 200
     },
     {
      "l": "Jantar",
-     "w": 250,
-     "ok": 25.02
+     "w": 240
     }
    ],
    "nome": "",
-   "w": 836,
-   "ancora": "esq",
+   "w": 790,
    "id": "plano",
    "z": 8
   },
   {
-   "tipo": "bal",
+   "tipo": "caderno",
    "ini": {
-    "x": 2280,
-    "y": 810,
+    "x": 250,
+    "y": 940,
     "o": 0
    },
    "kf": [
     {
-     "t": 7.54,
-     "d": 0.35,
+     "t": 9.6,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 7.54,
-     "d": 0.6,
+     "t": 9.6,
+     "d": 0.8,
      "e": "out",
-     "y": 760
-    },
-    {
-     "t": 9.71,
-     "d": 0.3,
-     "e": "in",
-     "o": 0
-    }
-   ],
-   "t": "Treino à noite.",
-   "ancora": "esq",
-   "id": "solta0",
-   "z": 9
-  },
-  {
-   "tipo": "item",
-   "ini": {
-    "x": 2256,
-    "y": 810,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 9.71,
-     "d": 0.35,
-     "e": "out",
-     "o": 1
-    },
-    {
-     "t": 9.71,
-     "d": 0.6,
-     "e": "out",
-     "y": 760
-    },
-    {
-     "t": 12.58,
-     "d": 0.35,
-     "e": "in",
-     "o": 0
-    }
-   ],
-   "ico": "caderno",
-   "rot": "caderno",
-   "t": "Treino à noite.",
-   "ancora": "esq",
-   "id": "lugar-caderno",
-   "borra": [
-    [
-     0,
-     0
-    ]
-   ],
-   "z": 10
-  },
-  {
-   "tipo": "bal",
-   "ini": {
-    "x": 2280,
-    "y": 1000,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 7.89,
-     "d": 0.35,
-     "e": "out",
-     "o": 1
-    },
-    {
-     "t": 7.89,
-     "d": 0.6,
-     "e": "out",
-     "y": 950
-    },
-    {
-     "t": 10.48,
-     "d": 0.3,
-     "e": "in",
-     "o": 0
-    }
-   ],
-   "t": "Não tomo café da manhã.",
-   "ancora": "esq",
-   "id": "solta1",
-   "z": 9
-  },
-  {
-   "tipo": "item",
-   "ini": {
-    "x": 2256,
-    "y": 1000,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 10.48,
-     "d": 0.35,
-     "e": "out",
-     "o": 1
-    },
-    {
-     "t": 10.48,
-     "d": 0.6,
-     "e": "out",
-     "y": 950
-    },
-    {
-     "t": 12.58,
-     "d": 0.35,
-     "e": "in",
-     "o": 0
-    }
-   ],
-   "ico": "celular",
-   "rot": "WhatsApp",
-   "t": "Não tomo café da manhã.",
-   "ancora": "esq",
-   "id": "lugar-celular",
-   "borra": [
-    [
-     0,
-     0
-    ]
-   ],
-   "z": 10
-  },
-  {
-   "tipo": "bal",
-   "ini": {
-    "x": 2280,
-    "y": 1190,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 8.24,
-     "d": 0.35,
-     "e": "out",
-     "o": 1
-    },
-    {
-     "t": 8.24,
-     "d": 0.6,
-     "e": "out",
-     "y": 1140
-    },
-    {
-     "t": 11.31,
-     "d": 0.3,
-     "e": "in",
-     "o": 0
-    }
-   ],
-   "t": "O leite me faz mal.",
-   "ancora": "esq",
-   "id": "solta2",
-   "z": 9
-  },
-  {
-   "tipo": "item",
-   "ini": {
-    "x": 2256,
-    "y": 1190,
-    "o": 0
-   },
-   "kf": [
-    {
-     "t": 11.31,
-     "d": 0.35,
-     "e": "out",
-     "o": 1
-    },
-    {
-     "t": 11.31,
-     "d": 0.6,
-     "e": "out",
-     "y": 1140
+     "y": 900
     },
     {
      "t": 12.68,
-     "d": 0.7,
+     "d": 0.6,
      "e": "inOut",
-     "y": 760
+     "o": 0
     }
    ],
-   "ico": "memoria",
-   "rot": "memória",
-   "t": "O leite me faz mal.",
-   "ancora": "esq",
-   "id": "lugar-memoria",
-   "borra": [
-    [
-     0,
-     0
-    ],
-    [
-     11.36,
-     6
-    ],
-    [
-     13.08,
-     2.5
-    ]
-   ],
+   "t": "Treino à noite.",
+   "id": "lugar-caderno",
    "z": 10
   },
   {
-   "tipo": "opcao",
+   "tipo": "celular",
    "ini": {
-    "x": 2256,
-    "y": 1000,
+    "x": 510,
+    "y": 1110,
     "o": 0
    },
    "kf": [
     {
-     "t": 15.55,
-     "d": 0.35,
+     "t": 10.48,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 15.55,
-     "d": 0.6,
+     "t": 10.48,
+     "d": 0.8,
      "e": "out",
-     "y": 960
+     "y": 1070
     },
     {
-     "t": 18.41,
-     "d": 0.35,
-     "e": "in",
+     "t": 12.68,
+     "d": 0.6,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "Não tomo café da manhã.",
+   "id": "lugar-celular",
+   "z": 10
+  },
+  {
+   "tipo": "memoria",
+   "ini": {
+    "x": 790,
+    "y": 920,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 11.36,
+     "d": 0.6,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 11.36,
+     "d": 0.8,
+     "e": "out",
+     "y": 880
+    },
+    {
+     "t": 12.73,
+     "d": 1.1,
+     "e": "inOut",
+     "x": 540,
+     "y": 1010,
+     "s": 1.2
+    },
+    {
+     "t": 15.23,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "O leite me faz mal.",
+   "id": "lugar-memoria",
+   "z": 10,
+   "borra": [
+    [
+     11.84,
+     6,
+     1.0
+    ],
+    [
+     14.08,
+     2.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "tipo": "fala",
+   "ini": {
+    "x": 540,
+    "y": 930,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 15.63,
+     "d": 0.6,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 15.63,
+     "d": 0.8,
+     "e": "out",
+     "y": 900
+    },
+    {
+     "t": 16.56,
+     "d": 0.7,
+     "e": "inOut",
+     "o": 0.28,
+     "b": 5
+    },
+    {
+     "t": 17.61,
+     "d": 0.7,
+     "e": "inOut",
+     "o": 1,
+     "b": 0
+    },
+    {
+     "t": 18.16,
+     "d": 0.5,
+     "e": "inOut",
      "o": 0
     }
    ],
    "t": "Intolerância?",
-   "liga": [
-    15.95,
-    17.19,
-    18.19,
-    19.19
-   ],
-   "ancora": "esq",
+   "aspas": false,
+   "tam": 84,
    "id": "op1",
    "z": 12
   },
   {
-   "tipo": "opcao",
+   "tipo": "fala",
    "ini": {
-    "x": 2256,
-    "y": 1150,
+    "x": 540,
+    "y": 1130,
     "o": 0
    },
    "kf": [
     {
-     "t": 16.49,
-     "d": 0.35,
+     "t": 16.51,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 16.49,
-     "d": 0.6,
+     "t": 16.51,
+     "d": 0.8,
      "e": "out",
-     "y": 1110
+     "y": 1100
     },
     {
-     "t": 18.41,
-     "d": 0.35,
-     "e": "in",
+     "t": 17.61,
+     "d": 0.7,
+     "e": "inOut",
+     "o": 0.28,
+     "b": 5
+    },
+    {
+     "t": 18.16,
+     "d": 0.5,
+     "e": "inOut",
      "o": 0
     }
    ],
    "t": "Ou só não gostava?",
-   "liga": [
-    17.19,
-    18.19,
-    19.19
-   ],
-   "ancora": "esq",
+   "aspas": false,
+   "tam": 84,
    "id": "op2",
    "z": 12
   },
   {
+   "tipo": "folha",
+   "ini": {
+    "x": 540,
+    "y": 1040,
+    "o": 0
+   },
+   "kf": [
+    {
+     "t": 18.56,
+     "d": 0.6,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 18.56,
+     "d": 1.0,
+     "e": "out",
+     "y": 1000
+    },
+    {
+     "t": 25.46,
+     "d": 0.6,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "linhas": [
+    {
+     "l": "Café da manhã",
+     "w": 220,
+     "enche": 20.26
+    },
+    {
+     "l": "Almoço",
+     "w": 260,
+     "enche": 20.76
+    },
+    {
+     "l": "Lanche",
+     "w": 200,
+     "ok": 24.63
+    },
+    {
+     "l": "Jantar",
+     "w": 240,
+     "ok": 24.98
+    }
+   ],
+   "nome": "",
+   "w": 790,
+   "id": "plano2",
+   "z": 8
+  },
+  {
    "tipo": "anel",
    "ini": {
-    "x": 4545,
-    "y": 850,
+    "x": 225,
+    "y": 890,
     "o": 0
    },
    "kf": [
     {
      "t": 25.81,
-     "d": 0.35,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
      "t": 25.81,
-     "d": 0.5,
+     "d": 0.8,
      "e": "out",
-     "y": 820
+     "y": 860
     },
     {
-     "t": 28.44,
+     "t": 28.6,
+     "d": 0.8,
+     "e": "inOut",
+     "o": 0.22
+    },
+    {
+     "t": 30.34,
      "d": 0.5,
      "e": "inOut",
-     "o": 0.25
-    },
-    {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
      "o": 0
     }
    ],
@@ -631,33 +999,33 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 4755,
-    "y": 850,
+    "x": 435,
+    "y": 890,
     "o": 0
    },
    "kf": [
     {
-     "t": 25.85,
-     "d": 0.35,
+     "t": 25.86,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 25.85,
-     "d": 0.5,
+     "t": 25.86,
+     "d": 0.8,
      "e": "out",
-     "y": 820
+     "y": 860
     },
     {
-     "t": 28.44,
+     "t": 28.6,
+     "d": 0.8,
+     "e": "inOut",
+     "o": 0.22
+    },
+    {
+     "t": 30.34,
      "d": 0.5,
      "e": "inOut",
-     "o": 0.25
-    },
-    {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
      "o": 0
     }
    ],
@@ -668,27 +1036,27 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 4965,
-    "y": 850,
+    "x": 645,
+    "y": 890,
     "o": 0
    },
    "kf": [
     {
-     "t": 25.89,
-     "d": 0.35,
+     "t": 25.91,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 25.89,
-     "d": 0.5,
+     "t": 25.91,
+     "d": 0.8,
      "e": "out",
-     "y": 820
+     "y": 860
     },
     {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
      "o": 0
     }
    ],
@@ -699,21 +1067,21 @@
   {
    "tipo": "ponto",
    "ini": {
-    "x": 4965,
-    "y": 820,
+    "x": 645,
+    "y": 860,
     "s": 0
    },
    "kf": [
     {
-     "t": 28.34,
-     "d": 0.6,
+     "t": 27.14,
+     "d": 0.7,
      "e": "out",
      "s": 1
     },
     {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
      "o": 0
     }
    ],
@@ -725,33 +1093,33 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 5175,
-    "y": 850,
+    "x": 855,
+    "y": 890,
     "o": 0
    },
    "kf": [
     {
-     "t": 25.93,
-     "d": 0.35,
+     "t": 25.96,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 25.93,
-     "d": 0.5,
+     "t": 25.96,
+     "d": 0.8,
      "e": "out",
-     "y": 820
+     "y": 860
     },
     {
-     "t": 28.44,
+     "t": 28.6,
+     "d": 0.8,
+     "e": "inOut",
+     "o": 0.22
+    },
+    {
+     "t": 30.34,
      "d": 0.5,
      "e": "inOut",
-     "o": 0.25
-    },
-    {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
      "o": 0
     }
    ],
@@ -762,33 +1130,33 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 4545,
-    "y": 1060,
+    "x": 225,
+    "y": 1100,
     "o": 0
    },
    "kf": [
     {
-     "t": 25.97,
-     "d": 0.35,
+     "t": 26.01,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 25.97,
-     "d": 0.5,
+     "t": 26.01,
+     "d": 0.8,
      "e": "out",
-     "y": 1030
+     "y": 1070
     },
     {
-     "t": 28.44,
+     "t": 28.6,
+     "d": 0.8,
+     "e": "inOut",
+     "o": 0.22
+    },
+    {
+     "t": 30.34,
      "d": 0.5,
      "e": "inOut",
-     "o": 0.25
-    },
-    {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
      "o": 0
     }
    ],
@@ -799,27 +1167,27 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 4755,
-    "y": 1060,
+    "x": 435,
+    "y": 1100,
     "o": 0
    },
    "kf": [
     {
-     "t": 26.01,
-     "d": 0.35,
+     "t": 26.06,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 26.01,
-     "d": 0.5,
+     "t": 26.06,
+     "d": 0.8,
      "e": "out",
-     "y": 1030
+     "y": 1070
     },
     {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
      "o": 0
     }
    ],
@@ -830,21 +1198,21 @@
   {
    "tipo": "ponto",
    "ini": {
-    "x": 4755,
-    "y": 1030,
+    "x": 435,
+    "y": 1070,
     "s": 0
    },
    "kf": [
     {
-     "t": 28.59,
-     "d": 0.6,
+     "t": 27.44,
+     "d": 0.7,
      "e": "out",
      "s": 1
     },
     {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
      "o": 0
     }
    ],
@@ -856,33 +1224,33 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 4965,
-    "y": 1060,
+    "x": 645,
+    "y": 1100,
     "o": 0
    },
    "kf": [
     {
-     "t": 26.05,
-     "d": 0.35,
+     "t": 26.11,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 26.05,
-     "d": 0.5,
+     "t": 26.11,
+     "d": 0.8,
      "e": "out",
-     "y": 1030
+     "y": 1070
     },
     {
-     "t": 28.44,
+     "t": 28.6,
+     "d": 0.8,
+     "e": "inOut",
+     "o": 0.22
+    },
+    {
+     "t": 30.34,
      "d": 0.5,
      "e": "inOut",
-     "o": 0.25
-    },
-    {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
      "o": 0
     }
    ],
@@ -893,33 +1261,33 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 5175,
-    "y": 1060,
+    "x": 855,
+    "y": 1100,
     "o": 0
    },
    "kf": [
     {
-     "t": 26.09,
-     "d": 0.35,
+     "t": 26.16,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 26.09,
-     "d": 0.5,
+     "t": 26.16,
+     "d": 0.8,
      "e": "out",
-     "y": 1030
+     "y": 1070
     },
     {
-     "t": 28.44,
+     "t": 28.6,
+     "d": 0.8,
+     "e": "inOut",
+     "o": 0.22
+    },
+    {
+     "t": 30.34,
      "d": 0.5,
      "e": "inOut",
-     "o": 0.25
-    },
-    {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
      "o": 0
     }
    ],
@@ -930,33 +1298,33 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 4545,
-    "y": 1270,
+    "x": 225,
+    "y": 1310,
     "o": 0
    },
    "kf": [
     {
-     "t": 26.13,
-     "d": 0.35,
+     "t": 26.21,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 26.13,
-     "d": 0.5,
+     "t": 26.21,
+     "d": 0.8,
      "e": "out",
-     "y": 1240
+     "y": 1280
     },
     {
-     "t": 28.44,
+     "t": 28.6,
+     "d": 0.8,
+     "e": "inOut",
+     "o": 0.22
+    },
+    {
+     "t": 30.34,
      "d": 0.5,
      "e": "inOut",
-     "o": 0.25
-    },
-    {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
      "o": 0
     }
    ],
@@ -967,33 +1335,33 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 4755,
-    "y": 1270,
+    "x": 435,
+    "y": 1310,
     "o": 0
    },
    "kf": [
     {
-     "t": 26.17,
-     "d": 0.35,
+     "t": 26.26,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 26.17,
-     "d": 0.5,
+     "t": 26.26,
+     "d": 0.8,
      "e": "out",
-     "y": 1240
+     "y": 1280
     },
     {
-     "t": 28.44,
+     "t": 28.6,
+     "d": 0.8,
+     "e": "inOut",
+     "o": 0.22
+    },
+    {
+     "t": 30.34,
      "d": 0.5,
      "e": "inOut",
-     "o": 0.25
-    },
-    {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
      "o": 0
     }
    ],
@@ -1004,33 +1372,33 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 4965,
-    "y": 1270,
+    "x": 645,
+    "y": 1310,
     "o": 0
    },
    "kf": [
     {
-     "t": 26.21,
-     "d": 0.35,
+     "t": 26.31,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 26.21,
-     "d": 0.5,
+     "t": 26.31,
+     "d": 0.8,
      "e": "out",
-     "y": 1240
+     "y": 1280
     },
     {
-     "t": 28.44,
+     "t": 28.6,
+     "d": 0.8,
+     "e": "inOut",
+     "o": 0.22
+    },
+    {
+     "t": 30.34,
      "d": 0.5,
      "e": "inOut",
-     "o": 0.25
-    },
-    {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
      "o": 0
     }
    ],
@@ -1041,27 +1409,27 @@
   {
    "tipo": "anel",
    "ini": {
-    "x": 5175,
-    "y": 1270,
+    "x": 855,
+    "y": 1310,
     "o": 0
    },
    "kf": [
     {
-     "t": 26.25,
-     "d": 0.35,
+     "t": 26.36,
+     "d": 0.6,
      "e": "out",
      "o": 1
     },
     {
-     "t": 26.25,
-     "d": 0.5,
+     "t": 26.36,
+     "d": 0.8,
      "e": "out",
-     "y": 1240
+     "y": 1280
     },
     {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
      "o": 0
     }
    ],
@@ -1072,21 +1440,21 @@
   {
    "tipo": "ponto",
    "ini": {
-    "x": 5175,
-    "y": 1240,
+    "x": 855,
+    "y": 1280,
     "s": 0
    },
    "kf": [
     {
-     "t": 28.84,
-     "d": 0.6,
+     "t": 27.74,
+     "d": 0.7,
      "e": "out",
      "s": 1
     },
     {
-     "t": 29.81,
-     "d": 0.4,
-     "e": "in",
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
      "o": 0
     }
    ],
@@ -1096,31 +1464,37 @@
    "z": 21
   },
   {
-   "tipo": "bal",
+   "tipo": "cta",
    "ini": {
-    "x": 4860,
-    "y": 1080,
+    "x": 96,
+    "y": 940,
     "o": 0,
-    "s": 0.9
+    "s": 0.97
    },
    "kf": [
     {
-     "t": 30.16,
-     "d": 0.4,
+     "t": 30.59,
+     "d": 0.7,
      "e": "out",
-     "o": 1,
-     "s": 1.3
+     "o": 1
     },
     {
-     "t": 32.42,
-     "d": 0.55,
-     "e": "in",
-     "y": 820,
-     "o": 0
+     "t": 30.59,
+     "d": 1.0,
+     "e": "out",
+     "y": 900,
+     "s": 1
     }
    ],
-   "t": "Quero testar",
-   "id": "msg",
+   "t": "Chama a gente<br>no direct.",
+   "msg": "Quero testar",
+   "dig": [
+    31.72,
+    32.62
+   ],
+   "envia": 33.0,
+   "ancora": "esq",
+   "id": "cta",
    "z": 30
   }
  ],
@@ -1130,166 +1504,263 @@
    "linhas": [
     {
      "t": "A paciente te contou",
-     "at": 0.17,
-     "s": "med"
+     "at": 0.12,
+     "s": "med",
+     "w": [
+      0.12,
+      0.24,
+      0.72,
+      0.96
+     ]
     },
     {
      "t": "==tudo.==",
-     "at": 1.46,
-     "s": "big"
+     "at": 1.36,
+     "s": "big",
+     "w": [
+      1.36
+     ]
     }
    ],
-   "out": 2.44
+   "out": 2.49
   },
   {
    "linhas": [
     {
      "t": "Só que você não prescreve",
      "at": 2.79,
-     "s": "med"
+     "s": "med",
+     "w": [
+      2.79,
+      2.96,
+      3.12,
+      3.28,
+      3.44
+     ]
     },
     {
      "t": "na ==consulta.==",
-     "at": 4.17,
-     "s": "big"
+     "at": 4.08,
+     "s": "big",
+     "w": [
+      4.08,
+      4.24
+     ]
     }
    ],
-   "out": 4.65
+   "out": 4.8
   },
   {
    "linhas": [
     {
      "t": "Você prescreve",
      "at": 5.1,
-     "s": "med"
+     "s": "med",
+     "w": [
+      5.1,
+      5.22
+     ]
     },
     {
      "t": "==depois,==",
-     "at": 5.69,
-     "s": "big"
+     "at": 5.68,
+     "s": "big",
+     "w": [
+      5.68
+     ]
     },
     {
      "t": "com o plano aberto.",
-     "at": 6.17,
-     "s": "med"
+     "at": 6.24,
+     "s": "med",
+     "w": [
+      6.24,
+      6.4,
+      6.48,
+      6.8
+     ]
     }
    ],
-   "out": 6.99
+   "out": 7.19
   },
   {
    "linhas": [
     {
      "t": "O que ela contou",
-     "at": 7.44,
-     "s": "med"
+     "at": 7.52,
+     "s": "med",
+     "w": [
+      7.52,
+      7.6,
+      7.76,
+      7.92
+     ]
     },
     {
      "t": "ficou ==espalhado.==",
-     "at": 8.66,
-     "s": "big"
+     "at": 8.32,
+     "s": "big",
+     "w": [
+      8.32,
+      8.72
+     ]
     }
    ],
-   "out": 12.18
+   "out": 12.33
   },
   {
    "linhas": [
     {
      "t": "Aí bate a",
      "at": 12.63,
-     "s": "med"
+     "s": "med",
+     "w": [
+      12.63,
+      12.8,
+      13.2
+     ]
     },
     {
      "t": "==dúvida.==",
-     "at": 13.3,
-     "s": "big"
+     "at": 13.36,
+     "s": "big",
+     "w": [
+      13.36
+     ]
     }
    ],
-   "out": 18.21
+   "out": 18.36
   },
   {
    "linhas": [
     {
      "t": "No fim, você prescreve",
      "at": 18.66,
-     "s": "med"
+     "s": "med",
+     "w": [
+      18.66,
+      18.8,
+      19.28,
+      19.52
+     ]
     },
     {
      "t": "com o que deu",
-     "at": 19.89,
-     "s": "big"
+     "at": 20.16,
+     "s": "big",
+     "w": [
+      20.16,
+      20.32,
+      20.4,
+      20.56
+     ]
     },
     {
      "t": "==pra lembrar.==",
-     "at": 20.63,
-     "s": "big"
+     "at": 20.8,
+     "s": "big",
+     "w": [
+      20.8,
+      20.96
+     ]
     }
    ],
-   "out": 21.42
+   "out": 21.57
   },
   {
    "linhas": [
     {
      "t": "Você também tem",
      "at": 21.87,
-     "s": "med"
+     "s": "med",
+     "w": [
+      21.87,
+      22.08,
+      22.4
+     ]
     },
     {
      "t": "esse ==problema?==",
-     "at": 22.83,
-     "s": "big"
+     "at": 22.72,
+     "s": "big",
+     "w": [
+      22.72,
+      23.04
+     ]
     }
    ],
-   "out": 23.39
+   "out": 23.46
   },
   {
    "linhas": [
     {
      "t": "A gente quer",
-     "at": 23.74,
-     "s": "med"
+     "at": 23.76,
+     "s": "med",
+     "w": [
+      23.76,
+      23.92,
+      24.16
+     ]
     },
     {
      "t": "==resolver isso.==",
-     "at": 24.52,
-     "s": "big"
+     "at": 24.48,
+     "s": "big",
+     "w": [
+      24.48,
+      25.12
+     ]
     }
    ],
-   "out": 25.26
+   "out": 25.41
   },
   {
    "linhas": [
     {
      "t": "Poucas nutricionistas",
-     "at": 25.71,
-     "s": "med"
+     "at": 27.04,
+     "s": "med",
+     "w": [
+      27.04,
+      27.44
+     ]
     },
     {
      "t": "para ==testar==",
-     "at": 28.14,
-     "s": "big"
+     "at": 28.4,
+     "s": "big",
+     "w": [
+      28.4,
+      28.64
+     ]
     },
     {
      "t": "o que estamos construindo.",
-     "at": 28.7,
-     "s": "med"
+     "at": 29.04,
+     "s": "med",
+     "w": [
+      29.04,
+      29.2,
+      29.44,
+      29.68
+     ]
     }
    ],
-   "out": 29.66
+   "out": 30.34
   },
   {
    "linhas": [
     {
-     "t": "Quer testar?",
-     "at": 30.11,
-     "s": "big"
-    },
-    {
-     "t": "Chama a gente no ==direct.==",
-     "at": 30.89,
-     "s": "med"
+     "t": "Quer ==testar?==",
+     "at": 30.64,
+     "s": "big",
+     "w": [
+      30.64,
+      30.88
+     ]
     }
-   ],
-   "out": 32.42
+   ]
   }
  ],
  "camera": [
@@ -1300,34 +1771,12 @@
    "x": 540,
    "y": 960,
    "s": 1
-  },
-  {
-   "t": 4.85,
-   "d": 1.0,
-   "e": "inOut",
-   "x": 1620
-  },
-  {
-   "t": 7.34,
-   "d": 0.9,
-   "e": "inOut",
-   "x": 2700
-  },
-  {
-   "t": 18.46,
-   "d": 0.9,
-   "e": "inOut",
-   "x": 1620
-  },
-  {
-   "t": 25.46,
-   "d": 0.9,
-   "e": "inOut",
-   "x": 4860
   }
  ],
  "punch": [],
- "fim": 32.82,
+ "fim": 33.7,
+ "fimY": 1250,
+ "fimTam": 84,
  "legenda": {
   "densidade": "media",
   "instagram": "A paciente te contou tudo na consulta. Só que você não prescreve na consulta.\n\nPrescreve depois, com o plano aberto, e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória. Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava? No fim, você prescreve com o que deu pra lembrar.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que estamos construindo. Quer testar? Chama a gente no direct.",
@@ -1338,7 +1787,7 @@
    "#consultorionutricional",
    "#nutricao"
   ],
-  "alt": "Reels em motion design sobre fundo claro. Três falas da paciente entram uma a uma: o leite me faz mal, não tomo café da manhã, treino à noite, e um painel chamado consulta as reúne. A tela anda por uma linha tracejada até depois, onde está a folha do plano alimentar em branco. Em seguida, onde cada fala foi parar: caderno, WhatsApp e memória, esta desfocada. A memória sobe e aparecem duas respostas em lista, intolerância ou só não gostava, com o marcador alternando entre elas. A tela volta à folha, que fica com só duas linhas preenchidas. Fecho: você também tem esse problema? As linhas vazias se completam em verde. Doze círculos, três escolhidos, e a mensagem Quero testar enviada.",
+  "alt": "Reels em motion design sobre fundo claro. Uma onda de voz se move enquanto as frases da paciente aparecem uma de cada vez, entre aspas: o leite me faz mal, não tomo café da manhã, treino à noite. No lugar delas nasce a folha do plano alimentar, vazia. Depois surgem um caderno, um celular e uma memória, cada um com uma das frases; na memória a frase fica borrada. A memória vai para o centro e dá lugar a duas perguntas que alternam de foco: intolerância? ou só não gostava? A folha volta com só duas linhas preenchidas. Na pergunta você também tem esse problema, as linhas que faltam se completam em verde. Doze círculos, três escolhidos. No fim, um cartão verde: chama a gente no direct, com a mensagem quero testar sendo escrita e enviada, e a logo da Cauly.",
   "primeiro_comentario": "Na hora de prescrever, onde está o que a paciente te contou?"
  }
 }
