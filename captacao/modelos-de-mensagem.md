@@ -1,8 +1,8 @@
-# Modelos de mensagem para o direct (v2, curtas)
+# Modelos de mensagem para o direct (v3)
 
-A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva para uma reunião de 15 minutos.
+A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva para uma reunião de 15 minutos. Quem usa outra plataforma não recebe oferta: só perguntas para a gente aprender.
 
-## Respostas iguais para todos os grupos
+## Respostas iguais para todos os grupos do WebDiet
 
 **Se ela responder com interesse:**
 
@@ -16,21 +16,29 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 > Oi, passando para saber se faz sentido para você. Se não for o momento, tudo bem.
 
-## 1. Querem sair (convite para a cauly)
+## 1. Querem sair (convite para testar)
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi que você está pensando em trocar de sistema. Estamos construindo uma plataforma que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Posso te mostrar?
+> Oi, tudo bem? Vi que você está pensando em sair do WebDiet. Estamos construindo um sistema que traz o contexto clínico da paciente para a hora da prescrição e deixa o jeito de prescrever muito mais rápido. Você gostaria de testar algo nesse sentido?
+
+**Se ela responder com interesse:**
+
+> Que bom. Te mostro em 15 minutos, com a tela aberta, e você me diz se faz sentido testar. Prefere amanhã ou depois, de manhã ou à tarde?
 
 **Se perguntar como funciona:**
 
 > Você grava a consulta, e o que a paciente contou fica organizado do lado da tela na hora de prescrever. A IA sugere a base do plano no seu estilo, e você ajusta. Te mostro em 15 minutos?
 
-## 2. Incomodadas com cobrança (convite para a cauly)
+## 2. Incomodadas com cobrança (convite para testar)
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi seu comentário sobre as cobranças que chegaram aos seus pacientes. Estamos construindo uma plataforma que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Posso te mostrar?
+> Oi, tudo bem? Vi seu comentário sobre as cobranças que chegaram aos seus pacientes. Estamos construindo um sistema que traz o contexto clínico da paciente para a hora da prescrição e deixa o jeito de prescrever muito mais rápido. Você gostaria de testar algo nesse sentido?
+
+**Se ela responder com interesse:**
+
+> Que bom. Te mostro em 15 minutos, com a tela aberta, e você me diz se faz sentido testar. Prefere amanhã ou depois, de manhã ou à tarde?
 
 **Se perguntar o preço:**
 
@@ -60,9 +68,17 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 > Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo, dentro do próprio WebDiet, um recurso que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
 
-**Se disser que não usa o WebDiet:**
+**Se disser que usa outra plataforma:**
 
-> Entendi. Também temos uma plataforma própria com o mesmo recurso. Te mostro em 15 minutos?
+> Entendi, obrigado por responder. Posso te fazer duas perguntas rápidas? Ela entrega tudo o que você precisa no dia a dia? O que você mais gosta nela e o que sente falta?
+
+**Se disser que não usa nenhuma plataforma:**
+
+> Entendi, obrigado por responder. Como você monta as prescrições hoje? E qual parte mais toma o seu tempo?
+
+**Depois que ela responder às perguntas:**
+
+> Obrigado, isso ajuda muito a gente. Bom trabalho por aí.
 
 ## 7. Frias B: pergunta aberta (pergunta primeiro)
 
@@ -74,7 +90,15 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 > Legal. Estamos desenvolvendo, dentro do próprio WebDiet, um recurso que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Te mostro em 15 minutos?
 
-**Se disser outro sistema ou nenhum:**
+**Se disser outra plataforma:**
 
-> Entendi. Estamos construindo uma plataforma que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Te mostro em 15 minutos?
+> Entendi, obrigado por responder. Posso te fazer duas perguntas rápidas? Ela entrega tudo o que você precisa no dia a dia? O que você mais gosta nela e o que sente falta?
+
+**Se disser que não usa nenhuma:**
+
+> Entendi, obrigado por responder. Como você monta as prescrições hoje? E qual parte mais toma o seu tempo?
+
+**Depois que ela responder às perguntas:**
+
+> Obrigado, isso ajuda muito a gente. Bom trabalho por aí.
 

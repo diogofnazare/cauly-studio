@@ -115,13 +115,13 @@ const SEGS = [
  {
   "id": "sair",
   "nome": "Querem sair",
-  "oferta": "Convite para a Cauly",
-  "why": "Disseram que querem trocar de sistema ou reclamaram de dados presos. Recebem o convite para a plataforma.",
-  "msg": "Oi, tudo bem? Vi que você está pensando em trocar de sistema. Estamos construindo uma plataforma que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Posso te mostrar?",
+  "oferta": "Convite para testar",
+  "why": "Disseram que querem sair do WebDiet. Recebem o convite para testar o que estamos construindo, sem citar a Cauly como plataforma pronta.",
+  "msg": "Oi, tudo bem? Vi que você está pensando em sair do WebDiet. Estamos construindo um sistema que traz o contexto clínico da paciente para a hora da prescrição e deixa o jeito de prescrever muito mais rápido. Você gostaria de testar algo nesse sentido?",
   "seg": [
    {
     "q": "Se ela responder com interesse",
-    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta. Prefere amanhã ou depois, de manhã ou à tarde?"
+    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta, e você me diz se faz sentido testar. Prefere amanhã ou depois, de manhã ou à tarde?"
    },
    {
     "q": "Se perguntar como funciona",
@@ -136,13 +136,13 @@ const SEGS = [
  {
   "id": "cobranca",
   "nome": "Incomodadas com cobrança",
-  "oferta": "Convite para a Cauly",
-  "why": "Reclamaram de preço ou de cobrança que chegou aos pacientes. Recebem o convite para a plataforma.",
-  "msg": "Oi, tudo bem? Vi seu comentário sobre as cobranças que chegaram aos seus pacientes. Estamos construindo uma plataforma que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Posso te mostrar?",
+  "oferta": "Convite para testar",
+  "why": "Reclamaram de preço ou de cobrança que chegou aos pacientes. Recebem o mesmo convite para testar.",
+  "msg": "Oi, tudo bem? Vi seu comentário sobre as cobranças que chegaram aos seus pacientes. Estamos construindo um sistema que traz o contexto clínico da paciente para a hora da prescrição e deixa o jeito de prescrever muito mais rápido. Você gostaria de testar algo nesse sentido?",
   "seg": [
    {
     "q": "Se ela responder com interesse",
-    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta. Prefere amanhã ou depois, de manhã ou à tarde?"
+    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta, e você me diz se faz sentido testar. Prefere amanhã ou depois, de manhã ou à tarde?"
    },
    {
     "q": "Se perguntar o preço",
@@ -229,8 +229,16 @@ const SEGS = [
     "t": "Que bom. Te mostro em 15 minutos, com a tela aberta. Prefere amanhã ou depois, de manhã ou à tarde?"
    },
    {
-    "q": "Se disser que não usa o WebDiet",
-    "t": "Entendi. Também temos uma plataforma própria com o mesmo recurso. Te mostro em 15 minutos?"
+    "q": "Se disser que usa outra plataforma",
+    "t": "Entendi, obrigado por responder. Posso te fazer duas perguntas rápidas? Ela entrega tudo o que você precisa no dia a dia? O que você mais gosta nela e o que sente falta?"
+   },
+   {
+    "q": "Se disser que não usa nenhuma plataforma",
+    "t": "Entendi, obrigado por responder. Como você monta as prescrições hoje? E qual parte mais toma o seu tempo?"
+   },
+   {
+    "q": "Depois que ela responder às perguntas",
+    "t": "Obrigado, isso ajuda muito a gente. Bom trabalho por aí."
    },
    {
     "q": "Sem resposta depois de 3 dias",
@@ -242,7 +250,7 @@ const SEGS = [
   "id": "frias-b",
   "nome": "Frias B: pergunta aberta",
   "oferta": "Pergunta primeiro",
-  "why": "A outra metade das frias. Primeiro só a pergunta. A segunda mensagem depende do sistema que ela disser.",
+  "why": "A outra metade das frias. Primeiro só a pergunta. Se usar o WebDiet, recebe o recurso; se usar outra plataforma, só fazemos perguntas para aprender, sem oferta.",
   "msg": "Oi, tudo bem? Qual plataforma você usa hoje para prescrever para os seus pacientes?",
   "seg": [
    {
@@ -250,8 +258,16 @@ const SEGS = [
     "t": "Legal. Estamos desenvolvendo, dentro do próprio WebDiet, um recurso que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Te mostro em 15 minutos?"
    },
    {
-    "q": "Se disser outro sistema ou nenhum",
-    "t": "Entendi. Estamos construindo uma plataforma que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Te mostro em 15 minutos?"
+    "q": "Se disser outra plataforma",
+    "t": "Entendi, obrigado por responder. Posso te fazer duas perguntas rápidas? Ela entrega tudo o que você precisa no dia a dia? O que você mais gosta nela e o que sente falta?"
+   },
+   {
+    "q": "Se disser que não usa nenhuma",
+    "t": "Entendi, obrigado por responder. Como você monta as prescrições hoje? E qual parte mais toma o seu tempo?"
+   },
+   {
+    "q": "Depois que ela responder às perguntas",
+    "t": "Obrigado, isso ajuda muito a gente. Bom trabalho por aí."
    },
    {
     "q": "Se ela responder com interesse",
@@ -265,9 +281,9 @@ const SEGS = [
  }
 ];
 const SEG = Object.fromEntries(SEGS.map(s => [s.id, s]));
-const STATUS = [["a_abordar","A abordar"],["enviado","Enviada"],["respondeu","Respondeu"],["interessada","Interessada"],["reuniao","Reunião marcada"],["testando","Testando"],["sem_interesse","Sem interesse"],["nao_nutri","Não é nutri"]];
+const STATUS = [["a_abordar","A abordar"],["enviado","Enviada"],["respondeu","Respondeu"],["interessada","Interessada"],["reuniao","Reunião marcada"],["testando","Testando"],["outra_plataforma","Usa outra plataforma"],["sem_interesse","Sem interesse"],["nao_nutri","Não é nutri"]];
 const STN = Object.fromEntries(STATUS);
-const RESP = new Set(["respondeu","interessada","reuniao","testando","sem_interesse"]);
+const RESP = new Set(["respondeu","interessada","reuniao","testando","outra_plataforma","sem_interesse"]);
 const REU = new Set(["reuniao","testando"]);
 const INT = new Set(["interessada","reuniao","testando"]);
 const PER = 30;
