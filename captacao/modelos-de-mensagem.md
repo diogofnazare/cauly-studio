@@ -48,25 +48,25 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi seu comentário sobre o WebDiet travar no atendimento. Estamos desenvolvendo, dentro do próprio WebDiet, um recurso que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
+> Oi, tudo bem? Vi seu comentário sobre o WebDiet travar no atendimento. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
 
 ## 4. Pedem recursos (recurso dentro do webdiet)
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi que você pediu melhorias no WebDiet. Estamos desenvolvendo, dentro do próprio WebDiet, um recurso que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
+> Oi, tudo bem? Vi que você pediu melhorias no WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
 
 ## 5. Usuárias satisfeitas (recurso dentro do webdiet)
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo, dentro do próprio WebDiet, um recurso que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
+> Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
 
 ## 6. Frias A: já sabendo do WebDiet (recurso dentro do webdiet)
 
 **Primeira mensagem:**
 
-> Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo, dentro do próprio WebDiet, um recurso que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
+> Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Quer ver como funciona?
 
 **Se disser que usa outra plataforma:**
 
@@ -88,7 +88,7 @@ A primeira mensagem só busca uma resposta. Depois da resposta, a conversa leva 
 
 **Se ela disser que usa o WebDiet:**
 
-> Legal. Estamos desenvolvendo, dentro do próprio WebDiet, um recurso que deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Te mostro em 15 minutos?
+> Legal. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ele deixa o contexto clínico da paciente do lado da tela na hora de prescrever, com uma IA que aprende o seu jeito e adianta o plano. Te mostro em 15 minutos?
 
 **Se disser outra plataforma:**
 
