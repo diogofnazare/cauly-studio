@@ -8,14 +8,16 @@ for l in open(rel):
     p = [x.strip() for x in l.split('|')]
     if len(p) < 3 or not p[0].isdigit(): continue
     r = by[p[0]]; t = p[2].lower()
-    if t.startswith('enviado'): st = 'enviado'
+    if t.startswith('enviado') or t.startswith('entregue'): st = 'enviado'
     elif 'não entregue' in t: st = 'nao_entregue'
     elif 'conversa' in t: st = 'ja_conversou'
     elif 'outra plataforma' in t or 'outro sistema' in t or 'outro software' in t: st = 'outra_plataforma'
     else: st = 'pular'
     r['status'] = st if st != 'pular' else 'pular (' + p[2].split(':', 1)[-1].strip() + ')'
     if st != 'pular':
-        d = {'st': st, 'v': r['segmento'], 'at': ts}
+        tx = p[3].split(' ')[0].lower() if len(p) > 3 else ''
+        seg = {'satisfeitas': 'engajadas', 'friasa': 'frias-a', 'friasb': 'frias-b'}.get(tx, tx if tx in ('sair','cobranca','suporte','recursos') else r['segmento'])
+        d = {'st': st, 'v': seg, 'at': ts}
         if st == 'enviado': d['sent'] = ts
         W.append({'op': 'set', 'collection': 'leads', 'doc_id': r['instagram'].lstrip('@'), 'data': d})
 w = csv.DictWriter(open(fila, 'w', newline=''), fieldnames=R[0].keys()); w.writeheader(); w.writerows(R)
