@@ -336,6 +336,9 @@ Revisão no fim da semana 4: série que não respondeu muda de formato, não de 
 
 ## 10. Decisões do Diego
 
+**Respostas de 05/11 23:43:** D1 manter a bio atual · D2 nomes sugeridos valem · D4 sem etiqueta de série na capa (a série se reconhece pelo layout, não por rótulo) · D5 Fernanda · D6 arquivar · D7 sim · D8 Reels sem pessoas, com voz e interativos · D9 é o @decade.wealth. Primeira semana em `docs/rebranding-semana-1.md`.
+
+
 | # | Decisão | Recomendação |
 |---|---|---|
 | D1 | Qual bio (A, B ou C) | A |

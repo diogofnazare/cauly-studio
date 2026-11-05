@@ -1,0 +1,21 @@
+{
+  "fundo": "grao",
+  "slides": [
+    { "t": "frase", "titulo": "Você lembraria?", "apoio": "Uma consulta, cinco frases.\nDepois, o plano." },
+    { "t": "falas", "rotulo": "A consulta", "titulo": "A Joana contou:", "falas": [
+      "Eu treino cedo, antes do trabalho.",
+      "Leite me faz mal. Iogurte eu até tolero.",
+      "Peixe eu não gosto. Só salmão.",
+      "Comecei a tomar ferro faz um mês.",
+      "Sábado eu almoço na minha mãe."
+    ] },
+    { "t": "frase", "titulo": "Agora o plano dela está aberto.", "apoio": "Sem voltar o carrossel." },
+    { "t": "quiz", "rotulo": "1 de 3", "titulo": "O que ela tolera?", "opcoes": ["Leite sem lactose", "Iogurte", "Nenhum laticínio"], "pede": "Guarda a resposta. Sem voltar." },
+    { "t": "quiz", "rotulo": "2 de 3", "titulo": "Qual peixe entra no plano?", "opcoes": ["Nenhum", "Salmão", "Tilápia"], "pede": "Guarda a resposta. Sem voltar." },
+    { "t": "quiz", "rotulo": "3 de 3", "titulo": "Quando ela treina?", "opcoes": ["De manhã cedo", "No almoço", "À noite"], "pede": "Guarda a resposta. Sem voltar." },
+    { "t": "respostas", "rotulo": "Respostas", "titulo": "Quantas você acertou?", "itens": [
+      ["O que ela tolera?", "B", "Iogurte"], ["Qual peixe entra no plano?", "B", "Salmão"], ["Quando ela treina?", "A", "De manhã cedo"]
+    ], "fecho": "Agora imagina com **todas** as pacientes da semana." },
+    { "t": "fim", "titulo": "Você também tem esse problema?", "apoio": "A gente quer resolver isso. E está testando o que está construindo com poucas nutricionistas.", "cta": "Quer testar? Chama a gente no direct" }
+  ]
+}

@@ -227,6 +227,24 @@ html, body { margin: 0; }
 .s.claro .veu, .s.claro.t-duas .meia .veu { background: var(--veu-claro) !important; }
 .s.claro.t-duas .corte { background: var(--paper); }
 .s.claro .foot .seta { color: var(--moss) !important; }
+
+/* ---------- série "Você lembraria?" (rebranding 05/11/2026): quiz em papel, pergunta na pílula ---------- */
+.t-falas .rot, .t-quiz .rot, .t-respostas .rot { position: absolute; left: var(--m); top: 170px; font: 600 22px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--moss); }
+.t-falas .tt, .t-respostas .tt { position: absolute; left: var(--m); right: var(--m); top: 225px; font-family: var(--serif); font-size: 76px; line-height: 1.04; letter-spacing: -.012em; text-wrap: balance; }
+.t-falas .lista { position: absolute; left: var(--m); right: var(--m); top: 410px; display: flex; flex-direction: column; gap: 22px; }
+.t-falas .fala { align-self: flex-start; max-width: 850px; font: 500 38px/1.34 var(--sans); background: var(--surface); border-radius: 28px; padding: 22px 34px; }
+.t-falas .fala:nth-child(even) { align-self: flex-end; }
+.t-quiz .tt { position: absolute; left: var(--m); right: 120px; top: 240px; font-family: var(--serif); font-size: 92px; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; }
+.t-quiz .ops { position: absolute; left: var(--m); right: var(--m); top: 640px; display: flex; flex-direction: column; gap: 26px; }
+.t-quiz .op, .t-respostas .op { display: flex; align-items: center; gap: 28px; border: 2px solid var(--ink); border-radius: 999px; padding: 26px 40px; font: 600 40px var(--sans); }
+.t-quiz .op b, .t-respostas .op b { flex: none; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; font: 700 30px var(--sans); background: var(--ink); color: var(--paper); }
+.t-quiz .pede { position: absolute; left: var(--m); right: var(--m); bottom: 150px; font: 500 30px/1.4 var(--sans); color: var(--muted); }
+.t-respostas .lista { position: absolute; left: var(--m); right: var(--m); top: 420px; display: flex; flex-direction: column; gap: 34px; }
+.t-respostas .q { font: 500 30px var(--sans); color: var(--muted); margin-bottom: 12px; }
+.t-respostas .op { border-color: var(--moss); background: var(--moss); color: var(--paper); }
+.t-respostas .op b { background: var(--paper); color: var(--moss); }
+.t-respostas .fecho { position: absolute; left: var(--m); right: 140px; bottom: 170px; font: 700 44px/1.28 var(--sans); letter-spacing: -.01em; }
+.t-respostas .fecho .accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); margin: 0 .1em; border-radius: 2px; }
 </style>
 </head>
 <body>
@@ -262,7 +280,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
   for (let i = 0; i < n; i++) {
     const s = D.slides[i], t = s.t;
     const isPhoto = ["capa", "legenda", "arte", "manchete", "duas", "fototexto"].includes(t) || ((t === "frase" || t === "fim") && s.foto);
-    const papel = ["tese", "item", "passo", "revista", "cartao", "topico", "pergunta", "numero", "caixas", "frase", "prova", "fim"].includes(t) && !isPhoto;
+    const papel = ["falas", "quiz", "respostas", "tese", "item", "passo", "revista", "cartao", "topico", "pergunta", "numero", "caixas", "frase", "prova", "fim"].includes(t) && !isPhoto;
     const fundo = s.fundo || D.fundo;
     const escuro = papel && (s.escuro ?? D.tema === "escuro");
     const claro = isPhoto && D.luz === "clara";
@@ -291,6 +309,9 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     if (t === "passo") { const f = el("div", "fluxo"); if (s.tag) f.appendChild(el("div", "tag", rich(s.tag))); f.appendChild(el("div", "q", rich(s.titulo)));
       if (s.img) { const im = el("div", "img"); im.style.backgroundImage = `url("${base}${s.img}")`; if (s.foco) im.style.backgroundPosition = s.foco; if (s.altura) im.style.height = s.altura + "px"; f.appendChild(im); }
       if (s.desc) f.appendChild(el("div", "desc", rich(s.desc))); if (s.aplica) f.appendChild(el("div", "aplica", rich(s.aplica))); root.appendChild(f); }
+    if (t === "falas") { if (s.rotulo) add("rot", s.rotulo); add("tt", s.titulo); const l = el("div", "lista"); (s.falas || []).forEach((f) => l.appendChild(el("div", "fala", rich("“" + f + "”")))); root.appendChild(l); }
+    if (t === "quiz") { if (s.rotulo) add("rot", s.rotulo); add("tt", s.titulo); const o = el("div", "ops"); (s.opcoes || []).forEach((x, k) => o.appendChild(el("div", "op", `<b>${"ABC"[k]}</b><span>${rich(x)}</span>`))); root.appendChild(o); if (s.pede) add("pede", s.pede); }
+    if (t === "respostas") { if (s.rotulo) add("rot", s.rotulo); add("tt", s.titulo); const l = el("div", "lista"); (s.itens || []).forEach(([q, letra, r]) => { const b = el("div", ""); b.appendChild(el("div", "q", rich(q))); b.appendChild(el("div", "op", `<b>${letra}</b><span>${rich(r)}</span>`)); l.appendChild(b); }); root.appendChild(l); if (s.fecho) add("fecho", s.fecho); }
     if (t === "legenda") { if (s.a) add("a", s.a); if (s.b) add("b", s.b); }
     if (t === "tese") { add("titulo", s.titulo); const a = el("div", "apoio"); (s.apoio || []).forEach((p) => a.appendChild(el("p", "", rich(p)))); root.appendChild(a); }
     if (t === "item") { if (!s.aplica) root.classList.add("solo"); add("num", s.num); add("titulo", s.titulo); add("desc", s.desc); const im = el("div", "img"); im.style.backgroundImage = `url("${base}${s.img}")`; root.appendChild(im); if (s.aplica) add("aplica", s.aplica); }
