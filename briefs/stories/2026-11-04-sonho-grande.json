@@ -1,0 +1,59 @@
+{
+  "_sobre": "Sonho grande da Cauly (stories), Diego 02/11 23:12: só sonho grande, mesmo padrão do manifesto (modelo 1, degradê escuro, série foto/ia/escuro sonho-*).",
+  "fundo": "grao",
+  "handle": "@caulyapp",
+  "size": [
+    1080,
+    1920
+  ],
+  "slides": [
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/sonho-1.png",
+      "a": "O nosso sonho é **simples de dizer.**",
+      "b": "Que nenhuma nutricionista prescreva sem **a paciente inteira.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/sonho-2.png",
+      "a": "Abrir o plano e **ela já estar ali.**",
+      "b": "A rotina, o que ela evita e o que mudou. Sem procurar."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/sonho-3.png",
+      "a": "Cada consulta **somando à próxima.**",
+      "b": "O que a paciente conta hoje continua ali no retorno, no plano seguinte, no ano que vem."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/sonho-4.png",
+      "a": "A tecnologia **some na rotina.**",
+      "b": "Você não nota a ferramenta. Nota que conhece **cada paciente melhor.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/sonho-5.png",
+      "a": "E a atenção **volta para a paciente.**",
+      "b": "Menos tempo remontando. Mais tempo olhando para ela."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/sonho-6.png",
+      "a": "A decisão **continua sua.**",
+      "b": "A inteligência organiza e lembra. Quem prescreve **é você.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/sonho-7.png",
+      "a": "É isso que a gente **está construindo.**",
+      "b": "Começando pela hora da prescrição, com poucas nutricionistas."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/escuro/sonho-8.png",
+      "titulo": "Quer construir isso com a gente?",
+      "cta": "Chama no direct"
+    }
+  ]
+}

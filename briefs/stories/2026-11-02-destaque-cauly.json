@@ -1,0 +1,17 @@
+{
+  "_sobre": "Destaque do Instagram 'Cauly - o que motiva a nossa existência'. Base: docs/tese.md. Story 1 é o ícone do destaque (não publicar como story).",
+  "size": [1080, 1920],
+  "handle": "@caulyapp",
+  "stories": [
+    { "tipo": "icone" },
+    { "tipo": "capa", "titulo": "O que motiva a nossa **existência**.", "apoio": "Quem somos, por que surgimos e aonde queremos chegar." },
+    { "tipo": "texto", "label": "Por que surgimos", "titulo": "A paciente conta tudo na consulta.", "apoio": "A rotina, o que ela não gosta, o que sente, o que mudou desde a última vez." },
+    { "tipo": "texto", "label": "Por que surgimos", "titulo": "Na hora de prescrever, quase nada disso está na tela.", "tamanho": "m", "apoio": "Ficou no caderno, na memória, no WhatsApp. E o plano sai do que deu para lembrar." },
+    { "tipo": "texto", "label": "Por que surgimos", "titulo": "Foi por isso que a Cauly **surgiu**." },
+    { "tipo": "texto", "label": "Quem somos", "pre": "Não somos um software.<br>Nem um serviço.", "titulo": "Somos uma camada de **inteligência** no dia a dia da nutricionista.", "tamanho": "m" },
+    { "tipo": "texto", "label": "O que fazemos", "titulo": "A Cauly conhece a **paciente**.", "apoio": "Tudo o que ela conta vira contexto, num lugar só, e aparece na hora da prescrição." },
+    { "tipo": "texto", "label": "O que fazemos", "titulo": "A decisão continua com **você**.", "apoio": "A gente organiza e lembra. Quem prescreve é a nutricionista." },
+    { "tipo": "sonho", "label": "Nosso sonho", "titulo": "Que nenhuma nutricionista precise prescrever sem conhecer a paciente **inteira**.", "tamanho": "m" },
+    { "tipo": "texto", "label": "Junte-se a nós", "titulo": "Estamos construindo isso com poucas **nutricionistas**.", "tamanho": "m", "apoio": "Quer ser uma delas?", "botao": "Chama a gente no direct" }
+  ]
+}
