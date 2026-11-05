@@ -1,0 +1,498 @@
+{
+ "_nota": "Reels 'Parei de prescrever com IA' v2 (31/10/2026), refação do v1 de 28/10 (79 s, 176 views, tempo médio 7 s). Tipo COMENTAR. Diagnóstico em https://claude.ai/artifact/9hDiWYAfA78e6HFQU5HnhH: v1 longo, quadro 1 escuro e abstrato (caixas vazias, linhas-esqueleto), pitch de produto no fim. v2: 33 s, foto real já no quadro 1 com o gancho escrito, chat com texto de verdade (nada de barras), três degraus, virada sobre foto real, CTA de uma palavra (sim ou não) com o comentário digitado na tela. Sem venda: só a dor. Voz Carla eleven_v4 take A, atempo 1,05. Fotos Pexels novas: 30179910, 12899144, 30179909.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 33.3,
+ "vo": [
+  {
+   "at": 0.15,
+   "end": 1.75,
+   "text": "Parei de prescrever com IA."
+  },
+  {
+   "at": 2.16,
+   "end": 3.39,
+   "text": "E não foi por medo."
+  },
+  {
+   "at": 3.9,
+   "end": 7.82,
+   "text": "Toda vez que eu abria o chat pra montar o plano da Marina, eu começava do zero."
+  },
+  {
+   "at": 8.28,
+   "end": 12.63,
+   "text": "Primeiro, explicava como eu prescrevo. Depois, colava o exame e a rotina dela."
+  },
+  {
+   "at": 13.01,
+   "end": 15.19,
+   "text": "E aí mandava os meus modelos, um por um."
+  },
+  {
+   "at": 15.65,
+   "end": 19.99,
+   "text": "Quando o plano chegava, eu ainda copiava refeição por refeição pro meu PDF."
+  },
+  {
+   "at": 20.73,
+   "end": 22.3,
+   "text": "A IA fazia em um minuto."
+  },
+  {
+   "at": 22.67,
+   "end": 25.3,
+   "text": "Só que eu passava uma hora explicando o que eu já sei."
+  },
+  {
+   "at": 25.8,
+   "end": 26.7,
+   "text": "Por isso eu parei."
+  },
+  {
+   "at": 27.3,
+   "end": 29.48,
+   "text": "E você, ainda usa IA pra prescrever?"
+  },
+  {
+   "at": 29.84,
+   "end": 30.89,
+   "text": "Comenta sim ou não."
+  }
+ ],
+ "keywords": [
+  "ia",
+  "medo",
+  "marina",
+  "zero",
+  "prescrevo",
+  "exame",
+  "modelos",
+  "pdf",
+  "minuto",
+  "hora",
+  "parei",
+  "sim"
+ ],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 2.18,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 4.1,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 5.6,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 5.9,
+   "type": "plim",
+   "g": 0.7
+  },
+  {
+   "at": 8.3,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 9.9,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 10.4,
+   "type": "plim",
+   "g": 0.7
+  },
+  {
+   "at": 11.0,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 12.4,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 13.0,
+   "type": "plim",
+   "g": 0.7
+  },
+  {
+   "at": 13.6,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 14.9,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 15.62,
+   "type": "whoosh",
+   "g": 0.5
+  },
+  {
+   "at": 16.6,
+   "type": "tick",
+   "g": 0.45
+  },
+  {
+   "at": 17.4,
+   "type": "tick",
+   "g": 0.45
+  },
+  {
+   "at": 18.2,
+   "type": "tick",
+   "g": 0.45
+  },
+  {
+   "at": 19.0,
+   "type": "tick",
+   "g": 0.45
+  },
+  {
+   "at": 19.5,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 20.7,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 26.42,
+   "type": "click",
+   "g": 0.6
+  },
+  {
+   "at": 28.6,
+   "type": "click",
+   "g": 0.5
+  },
+  {
+   "at": 29.95,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.12,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.3,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.75,
+   "type": "pop",
+   "g": 0.8
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/30179910-jpg.jpg",
+   "escuro": 0.05,
+   "topo": true,
+   "zoom": [
+    1.08,
+    1.2
+   ],
+   "origem": "70% 55%",
+   "lines": [
+    {
+     "t": "Parei de prescrever",
+     "at": -0.25,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "com **IA.**",
+     "at": -0.1,
+     "size": "big",
+     "y": 365
+    }
+   ],
+   "notas": [
+    {
+     "at": 2.18,
+     "t": "e não foi por medo.",
+     "x": 110,
+     "y": 1500,
+     "rot": -4,
+     "size": 80
+    }
+   ],
+   "cont": true
+  },
+  {
+   "at": 3.85,
+   "kind": "cena",
+   "scene": "escada",
+   "in": "whip",
+   "caps": false,
+   "degraus": [
+    "Eu",
+    "A paciente",
+    "Meus modelos"
+   ],
+   "alturas": [
+    90,
+    140,
+    190
+   ],
+   "steps": [
+    {
+     "al": 5.9,
+     "ok": 9.9
+    },
+    {
+     "al": 10.4,
+     "ok": 12.4
+    },
+    {
+     "al": 13.0,
+     "ok": 14.9
+    }
+   ],
+   "msgs": [
+    {
+     "at": 4.1,
+     "de": "eu",
+     "t": "Monta o plano alimentar da Marina"
+    },
+    {
+     "at": 5.6,
+     "de": "ia",
+     "t": "Claro. Antes, me conta: como você costuma prescrever?"
+    },
+    {
+     "at": 8.3,
+     "de": "eu",
+     "tipo": "longo",
+     "label": "Como eu prescrevo",
+     "texto": "Por equivalentes, café da manhã sempre com proteína, porção em medida caseira e nada de proibir alimento..."
+    },
+    {
+     "at": 10.4,
+     "de": "ia",
+     "t": "Entendi. E a Marina? Tem exames, rotina?"
+    },
+    {
+     "at": 11.0,
+     "de": "eu",
+     "tipo": "arquivos",
+     "arquivos": [
+      "Exames_Marina.pdf",
+      "Rotina: almoça fora, treina à noite"
+     ],
+     "passo": 0.5
+    },
+    {
+     "at": 13.0,
+     "de": "ia",
+     "t": "Perfeito. Você usa algum modelo de plano?"
+    },
+    {
+     "at": 13.6,
+     "de": "eu",
+     "tipo": "arquivos",
+     "arquivos": [
+      "Modelo_emagrecimento.pdf",
+      "Modelo_intestino.pdf",
+      "Substituicoes.pdf"
+     ],
+     "passo": 0.45
+    }
+   ],
+   "bg": "assets/acervo/foto/pexels/30179910-jpg.jpg",
+   "chatH": 1000,
+   "chatY": 620,
+   "lines": [
+    {
+     "t": "Começava do **zero.**",
+     "at": 6.55,
+     "size": "med",
+     "y": 1690,
+     "out": 8.1
+    }
+   ]
+  },
+  {
+   "at": 15.6,
+   "kind": "cena",
+   "scene": "foto",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/12899144-jpg.jpg",
+   "escuro": 0.35,
+   "topo": true,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "notas": [
+    {
+     "at": 16.6,
+     "t": "café da manhã",
+     "tipo": "check",
+     "x": 120,
+     "y": 240,
+     "rot": -2
+    },
+    {
+     "at": 17.4,
+     "t": "lanche",
+     "tipo": "check",
+     "x": 120,
+     "y": 350,
+     "rot": -2
+    },
+    {
+     "at": 18.2,
+     "t": "almoço",
+     "tipo": "check",
+     "x": 120,
+     "y": 460,
+     "rot": -2
+    },
+    {
+     "at": 19.0,
+     "t": "jantar",
+     "tipo": "check",
+     "x": 120,
+     "y": 570,
+     "rot": -2
+    },
+    {
+     "at": 19.5,
+     "t": "Plano_Marina.pdf",
+     "tipo": "chip",
+     "x": 130,
+     "y": 700,
+     "rot": -3,
+     "size": 56
+    }
+   ]
+  },
+  {
+   "at": 20.7,
+   "kind": "cena",
+   "scene": "foto",
+   "in": "cut",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/30179909-jpg.jpg",
+   "escuro": 0.5,
+   "topo": true,
+   "zoom": [
+    1.02,
+    1.1
+   ],
+   "lines": [
+    {
+     "t": "A IA fazia em **um minuto.**",
+     "at": 20.75,
+     "size": "med",
+     "y": 250,
+     "dimAt": 22.55
+    },
+    {
+     "t": "Eu passava uma hora",
+     "at": 22.67,
+     "size": "big",
+     "y": 380
+    },
+    {
+     "t": "explicando o que",
+     "at": 23.55,
+     "size": "big",
+     "y": 490
+    },
+    {
+     "t": "eu **já sei.**",
+     "at": 24.35,
+     "size": "big",
+     "y": 600
+    }
+   ]
+  },
+  {
+   "at": 25.7,
+   "kind": "cena",
+   "scene": "iachat",
+   "in": "cut",
+   "caps": false,
+   "texto": "Monta o plano da Marina",
+   "y": 820,
+   "tclose": 26.42,
+   "lines": [
+    {
+     "t": "Por isso eu **parei.**",
+     "at": 25.8,
+     "size": "big",
+     "y": 420
+    }
+   ]
+  },
+  {
+   "at": 27.2,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Você ainda usa IA<br>pra prescrever?",
+   "palavra": "não",
+   "ttoque": 28.6,
+   "tdig": [
+    29.95,
+    30.35
+   ],
+   "tpub": 30.75
+  },
+  {
+   "at": 31.15,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 31.3,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Parei de prescrever com IA. E não foi por medo.\n\nToda vez eu começava do zero: explicava como eu prescrevo, colava o exame e a rotina da paciente, mandava os meus modelos. Quando o plano chegava, ainda copiava refeição por refeição pro meu PDF.\n\nA IA fazia em um minuto. Eu passava uma hora explicando o que eu já sei.\n\nE você, ainda usa IA pra prescrever? Comenta sim ou não.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#inteligenciaartificial",
+   "#vidadenutricionista"
+  ],
+  "alt": "Reels com fotos reais e animação. Uma nutricionista olha o notebook à noite com a frase Parei de prescrever com IA. Num chat de IA ela pede o plano da paciente Marina e a IA pergunta como ela prescreve, os exames e os modelos; três degraus acendem: eu, a paciente, meus modelos. Depois, mãos no teclado e a lista café da manhã, lanche, almoço, jantar sendo copiada para o PDF. Sobre a foto de uma mulher cansada: A IA fazia em um minuto, eu passava uma hora explicando o que eu já sei. Ela fecha o chat. No fim, uma folha de comentários recebe a palavra não.",
+  "primeiro_comentario": "Se usa, conta também em que parte ela mais te ajuda."
+ }
+}

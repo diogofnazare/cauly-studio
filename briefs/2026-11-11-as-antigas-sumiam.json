@@ -1,0 +1,72 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2f-s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Eu postava\ntodo dia. A agenda\nnão enchia."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2f-s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Já gravei três vídeos hoje.\nNinguém marcou.",
+      "fotoB": "assets/acervo/foto/ia/2f-s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E as pacientes que você\njá atendeu? Cadê elas?"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2f-s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Essas aqui vieram uma vez\ne sumiram.",
+      "fotoB": "assets/acervo/foto/ia/2f-s3-baixo.jpg",
+      "focoB": "50% 100%",
+      "b": "Cada nome aí já confiou\nem você uma vez."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2f-s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "E eu mando o quê?\nPromoção?",
+      "fotoB": "assets/acervo/foto/ia/2f-s4-baixo.jpg",
+      "focoB": "50% 100%",
+      "b": "Pergunta como ficou aquele\njantar que ela queria mudar."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2f-s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Como você lembra do jantar\nde cada uma?",
+      "fotoB": "assets/acervo/foto/ia/2f-s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Eu não lembro.\nTá tudo na ficha dela."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2f-s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "Quantas pacientes\nsó estão esperando\numa mensagem sua?",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "Paciente nova dá trabalho para chegar. A antiga já confiou em você uma vez e só não voltou.\n\nUma mensagem sem promoção, lembrando do que ela queria mudar, reabre a conversa. Para isso, o que ela disse na consulta precisa estar guardado em algum lugar. Na Cauly, fica na ficha dela.\n\nQuantas pacientes só estão esperando uma mensagem sua? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#nutricionistaempreendedora",
+      "#consultorioproprio",
+      "#gestaodeconsultorio",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel com duas nutricionistas: a mais nova posta todo dia e a agenda não enche; a mais experiente pergunta pelas pacientes que já vieram, sugere uma mensagem sobre o jantar que a paciente queria mudar e conta que não precisa lembrar, porque está tudo na ficha.",
+    "threads": "Eu postava todo dia. A agenda não enchia.\n\nEnquanto isso, a lista de quem veio uma vez e sumiu só crescia. Cada nome ali já confiou em você. Uma mensagem lembrando do que ela queria mudar vale mais que mais um vídeo.\n\nQuantas pacientes só estão esperando uma mensagem sua?",
+    "threads_tag": "Nutricionistas"
+  }
+}

@@ -78,3 +78,74 @@
 @font-face { font-family: "Caveat"; font-weight: 500; font-style: normal;
   src: url("./fonts/caveat-latin-500-normal.woff2") format("woff2"); }
 :root { --hand: "Caveat", "Comic Sans MS", cursive; --paper-note: #FBFAF5; --pen: #22251F; }
+
+/* ============================================================
+   Réplica do WhatsApp (Android, tema claro) — EXCEÇÃO aprovada (Diego, 28/10/2026):
+   cenas que falam de WhatsApp usam a interface fiel do app, num celular realista
+   (componente templates/_shared/whatsapp.js). Só dentro da tela do celular; nunca em
+   texto, título, logo ou elemento da Cauly. Sem a logo do WhatsApp.
+   Fonte da UI: Inter (OFL 1.1, rsms/inter), próxima da fonte de sistema do celular.
+   ============================================================ */
+@font-face { font-family: "Inter UI"; font-weight: 400; src: url("./fonts/inter-latin-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter UI"; font-weight: 500; src: url("./fonts/inter-latin-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Inter UI"; font-weight: 600; src: url("./fonts/inter-latin-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter UI"; font-weight: 700; src: url("./fonts/inter-latin-Bold.woff2") format("woff2"); }
+:root {
+  --wa-font:     "Inter UI", system-ui, sans-serif;
+  --wa-green:    #1DAB61;  /* botões, badge de não lidas, áudio tocado */
+  --wa-green-2:  #25D366;  /* contador de não lidas e hora em verde na lista */
+  --wa-wall:     #EFEAE2;  /* papel de parede da conversa */
+  --wa-doodle:   rgba(84,101,111,.07); /* desenhos do papel de parede */
+  --wa-in:       #FFFFFF;  /* balão recebido */
+  --wa-out:      #D9FDD3;  /* balão enviado */
+  --wa-text:     #111B21;
+  --wa-meta:     #667781;  /* hora, status, legenda de arquivo */
+  --wa-icon:     #54656F;
+  --wa-line:     #E9EDEF;
+  --wa-tick:     #53BDEB;  /* tique azul (lido) */
+  --wa-unheard:  #34B7F1;  /* microfone do áudio ainda não ouvido */
+  --wa-chip:     #FFFFFF;
+  --wa-hl:       rgba(255, 229, 143, .9); /* mensagem destacada ao buscar */
+  --wa-pdf:      #E2574C;
+
+  /* figuras dos Reels quadro (templates/reels-quadro/figuras.js, 02/11/2026): pessoas e objetos em ilustração plana */
+  --ilu-pele:     #EDBE9A;
+  --ilu-pele-2:   #D79D76;  /* sombra da pele, orelha, pescoço */
+  --ilu-pele-b:   #A86F4C;  /* segunda pessoa */
+  --ilu-pele-b2:  #8C5A3A;
+  --ilu-cabelo:   #2B211C;
+  --ilu-cabelo-2: #7A5236;
+  --ilu-bochecha: #E99A86;
+  --ilu-boca:     #6E2F2A;
+  --ilu-enjoo:    #B7C79A;  /* rosto enjoado */
+  --ilu-roupa-2:  #C8D1BD;  /* roupa clara (moss claro) */
+  --ilu-gota:     #9EC3DD;  /* suor, água */
+  /* objetos desenhados nas cenas de motion (templates/reels-dinamico/cenas-motion.js, 31/10/2026) */
+  --obj-luz:          #FFF6D8;  /* luz quente da luminária */
+  --obj-ferro:        #2A2A2A;
+  --obj-ferro-2:      #3A3A3A;
+  --obj-madeira:      #4A4036;
+  --obj-linha:        #DDDDDD;  /* linhas de texto falso em documentos */
+  --obj-caderno:      #FFFDF6;
+  --obj-pauta:        #C9D8E8;
+  --obj-tinta:        #2B3A67;  /* caneta azul do caderno */
+  --obj-tecla-2:      #EFEBE2;
+  --obj-tecla-borda:  #DDD6C8;
+  --obj-tecla-sombra: #B9B3A6;
+  --obj-erro-bg:      #FBEEEE;
+  --obj-pasta:        #E8BD5A;
+  --obj-pasta-2:      #D7A73F;
+  --obj-pasta-aba:    #C9A24A;
+  --obj-pasta-tinta:  #4A3510;
+  --obj-planilha:     #1E7145;
+  --obj-celular:      #111111;
+  --obj-celular-borda:#333333;
+  --obj-tela:         #E9E6DF;
+  --obj-tique:        #9AA0A6;  /* tique cinza (enviado, não lido) */
+  --wa-sticker:  #FFC83D;
+  --wa-avatar:   #DFE5E7;  /* avatar sem foto */
+  --wa-phone:    #1B1C1E;  /* corpo do celular */
+  --wa-phone-edge: #3A3C40;
+  --wa-grp-1:   #1F7AEC; --wa-grp-2: #C4532D; --wa-grp-3: #7F66FF; --wa-grp-4: #027EB5; /* nomes no grupo */
+  --wa-lock-1:   #2B3A33; --wa-lock-2: #8FA394; /* papel de parede da tela bloqueada */
+}

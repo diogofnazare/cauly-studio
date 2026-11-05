@@ -1,0 +1,554 @@
+{
+ "_nota": "Reels d1 (02/11/2026), dor A do escopo (docs/escopo-dores.md): a paciente conta tudo na consulta, mas a prescrição acontece depois, com o que ela contou espalhado entre caderno, WhatsApp e memória; fica a dúvida (leite: intolerância ou não gostava?) e a nutri prescreve com o que deu pra lembrar. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 35.32,
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 2.54,
+   "text": "A paciente te contou tudo na consulta."
+  },
+  {
+   "at": 2.79,
+   "end": 4.8,
+   "text": "Só que você não prescreve na consulta."
+  },
+  {
+   "at": 5.1,
+   "end": 7.29,
+   "text": "Prescreve depois, com o plano aberto,"
+  },
+  {
+   "at": 7.44,
+   "end": 12.33,
+   "text": "e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória."
+  },
+  {
+   "at": 12.63,
+   "end": 18.06,
+   "text": "Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava?"
+  },
+  {
+   "at": 18.66,
+   "end": 21.27,
+   "text": "No fim, você prescreve com o que deu pra lembrar."
+  },
+  {
+   "at": 21.87,
+   "end": 25.36,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 25.71,
+   "end": 29.86,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
+  },
+  {
+   "at": 30.11,
+   "end": 32.32,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.15,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 0.75,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 1.35,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 1.95,
+   "type": "pop",
+   "g": 0.45
+  },
+  {
+   "at": 2.64,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 4.95,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 5.4,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 5.62,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 5.84,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.07,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.29,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.51,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.73,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.96,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.29,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 7.79,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 10.53,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 11.36,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 11.81,
+   "type": "whoosh",
+   "g": 0.5
+  },
+  {
+   "at": 12.48,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 14.98,
+   "type": "tick",
+   "g": 0.5
+  },
+  {
+   "at": 16.59,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 18.31,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 21.62,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 25.56,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 30.66,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 31.06,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.21,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.36,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.51,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.66,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.81,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.52,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 33.77,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "fala",
+   "caps": false,
+   "in": "cut",
+   "nome": "Bianca Rocha",
+   "sub": "1ª consulta",
+   "ini": "B",
+   "y": 520,
+   "tcala": 2.79,
+   "falas": [
+    {
+     "t": "trabalho em pé o dia todo",
+     "at": 0.15
+    },
+    {
+     "t": "não consigo comer cedo",
+     "at": 0.75
+    },
+    {
+     "t": "o <span class=\"mark\">leite</span> me faz mal",
+     "at": 1.35
+    },
+    {
+     "t": "intestino preso",
+     "at": 1.95
+    }
+   ],
+   "marca": {
+    "i": 2,
+    "at": 2.2
+   },
+   "lines": [
+    {
+     "t": "A paciente te contou",
+     "at": 0,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**tudo.**",
+     "at": 1.46,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 2.69,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Só que você",
+     "at": 2.79,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "**não prescreve**",
+     "at": 3.42,
+     "size": "big",
+     "y": 790
+    },
+    {
+     "t": "na consulta.",
+     "at": 4.17,
+     "size": "big",
+     "y": 910
+    }
+   ]
+  },
+  {
+   "at": 5.0,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "whip",
+   "titulo": "Plano alimentar · Bianca",
+   "y": 540,
+   "campos": [
+    {
+     "l": "Café da manhã",
+     "v": "Pão integral com",
+     "at": 5.4,
+     "cps": 9
+    },
+    {
+     "l": "Almoço",
+     "v": "",
+     "at": 99
+    },
+    {
+     "l": "Lanche da tarde",
+     "v": "",
+     "at": 99
+    }
+   ],
+   "lines": [
+    {
+     "t": "Prescreve **depois,**",
+     "at": 5.1,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "com o plano aberto.",
+     "at": 6.17,
+     "size": "med",
+     "y": 380
+    }
+   ]
+  },
+  {
+   "at": 7.34,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "whip",
+   "y": 520,
+   "leque": 11.81,
+   "cards": [
+    {
+     "tipo": "caderno",
+     "rotulo": "Anotações",
+     "at": 7.79,
+     "linhas": [
+      "Bianca · 1ª consulta",
+      "em pé o dia todo",
+      "leite → ?",
+      "não come cedo"
+     ]
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "Bianca",
+     "at": 10.53,
+     "linhas": [
+      [
+       "Nutri, esqueci de falar"
+      ],
+      [
+       "o leite me deixa estufada"
+      ],
+      [
+       "Anotado",
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "memoria",
+     "rotulo": "Memória",
+     "at": 11.36,
+     "linhas": [
+      "era leite ou queijo?",
+      "almoço correndo",
+      "intestino..."
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "O que ela contou",
+     "at": 7.44,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "ficou **espalhado.**",
+     "at": 8.66,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 12.53,
+   "kind": "cena",
+   "scene": "notas",
+   "caps": false,
+   "in": "whip",
+   "label": "Anotações · Bianca",
+   "tcafe": 14.98,
+   "tq": 16.59,
+   "notes": [
+    "em pé o dia todo",
+    "<span class=\"mark\">leite</span> → ?",
+    "não come cedo",
+    "intestino preso"
+   ],
+   "lines": [
+    {
+     "t": "Intolerância,",
+     "at": 15.65,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "ou **não gostava?**",
+     "at": 16.59,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 18.36,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "No fim, você prescreve",
+     "at": 18.66,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "com o que",
+     "at": 19.89,
+     "size": "med",
+     "y": 790
+    },
+    {
+     "t": "**deu pra lembrar.**",
+     "at": 20.42,
+     "size": "big",
+     "y": 880
+    }
+   ]
+  },
+  {
+   "at": 21.67,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Você também tem",
+     "at": 21.87,
+     "size": "med",
+     "y": 640,
+     "dimAt": 23.74
+    },
+    {
+     "t": "**esse problema?**",
+     "at": 22.83,
+     "size": "big",
+     "y": 730,
+     "dimAt": 23.74
+    },
+    {
+     "t": "A gente quer",
+     "at": 23.74,
+     "size": "med",
+     "y": 900
+    },
+    {
+     "t": "**resolver isso.**",
+     "at": 24.52,
+     "size": "big",
+     "y": 990
+    }
+   ]
+  },
+  {
+   "at": 25.61,
+   "kind": "cena",
+   "scene": "direct",
+   "caps": false,
+   "in": "whip",
+   "titulo": "Selecionando poucas<br>nutricionistas<br>pra testar.",
+   "t2": "Quer testar?<br>Chama a gente no direct.",
+   "at2": 30.11,
+   "nutris": [
+    "A",
+    "C",
+    "J",
+    "L",
+    "M"
+   ],
+   "sel": [
+    1,
+    3
+   ],
+   "tsel": 28.14,
+   "ttoque": 30.66,
+   "tdig": [
+    31.06,
+    31.86
+   ],
+   "tenvia": 32.52,
+   "msg": "Quero testar"
+  },
+  {
+   "at": 33.62,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 33.77,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A paciente te contou tudo na consulta. Só que você não prescreve na consulta.\n\nPrescreve depois, com o plano aberto, e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória. Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava? No fim, você prescreve com o que deu pra lembrar.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que a gente está construindo. Quer testar? Chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. A paciente Bianca fala na primeira consulta e as frases dela aparecem em balões: trabalho em pé o dia todo, não consigo comer cedo, o leite me faz mal, intestino preso. Depois, o plano alimentar dela aberto com o café da manhã pela metade. O que ela contou está num caderno, numa conversa de WhatsApp e numa nuvem de memória borrada. Nas anotações, leite está grifado com um ponto de interrogação. Frase: no fim, você prescreve com o que deu pra lembrar. Fecho: você também tem esse problema? A gente quer resolver isso. Uma mensagem Quero testar é enviada no direct da Cauly.",
+  "primeiro_comentario": "Na hora de prescrever, onde está o que a paciente te contou?"
+ }
+}

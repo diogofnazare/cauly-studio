@@ -1,0 +1,720 @@
+{
+ "_nota": "Reels d2 (02/11/2026), dor B do escopo (docs/escopo-dores.md): a consulta acabou e o plano não; modelo de outra paciente, troca, refaz quantidade, confere, e quando fecha lembra que ela não come de manhã e refaz o dia; um plano só, e a fila da semana esperando. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 35.83,
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 2.53,
+   "text": "A consulta da Marina acabou faz tempo."
+  },
+  {
+   "at": 2.73,
+   "end": 4.17,
+   "text": "O plano dela, não."
+  },
+  {
+   "at": 4.47,
+   "end": 6.63,
+   "text": "Você abre o modelo de outra paciente,"
+  },
+  {
+   "at": 6.75,
+   "end": 11.04,
+   "text": "troca o café da manhã, refaz as quantidades, confere na tabela,"
+  },
+  {
+   "at": 11.19,
+   "end": 14.8,
+   "text": "e quando parece que fechou, lembra que ela não come de manhã."
+  },
+  {
+   "at": 15.0,
+   "end": 16.67,
+   "text": "Aí refaz o dia inteiro."
+  },
+  {
+   "at": 17.27,
+   "end": 21.77,
+   "text": "E isso foi um plano só. Os outros da semana continuam esperando."
+  },
+  {
+   "at": 22.37,
+   "end": 25.94,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 26.29,
+   "end": 30.3,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
+  },
+  {
+   "at": 30.55,
+   "end": 32.83,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.7,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 3.85,
+   "type": "tick",
+   "g": 0.5
+  },
+  {
+   "at": 4.32,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.76,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 4.86,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 5.75,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 5.85,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 6.6,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 6.75,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.83,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.92,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.0,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.08,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.17,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.25,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 7.33,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.32,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.39,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.52,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.59,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.65,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.72,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 8.79,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 9.81,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 9.88,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 10.01,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 10.08,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 10.14,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 10.21,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 10.28,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 11.04,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 12.02,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 13.73,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 14.8,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 15.25,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 15.7,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 16.92,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 17.02,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 18.96,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 19.26,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 19.56,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 19.86,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 20.36,
+   "type": "whoosh",
+   "g": 0.5
+  },
+  {
+   "at": 22.12,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 26.14,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 31.1,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 31.5,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.65,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.8,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.95,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.1,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.25,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 33.03,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 34.28,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "metade",
+   "caps": false,
+   "in": "cut",
+   "label": "Plano alimentar · Marina",
+   "tvolta": 0.7,
+   "tab": 2.73,
+   "tmet": 3.85,
+   "pile": [
+    "Consulta · Marina",
+    "Anotações",
+    "WhatsApp",
+    "Agenda"
+   ],
+   "lines": [
+    {
+     "t": "A consulta acabou",
+     "at": 0.12,
+     "size": "med",
+     "y": 250,
+     "out": 2.63
+    },
+    {
+     "t": "**faz tempo.**",
+     "at": 1.9,
+     "size": "big",
+     "y": 340,
+     "out": 2.63
+    },
+    {
+     "t": "O plano dela,",
+     "at": 2.73,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**não.**",
+     "at": 3.85,
+     "size": "big",
+     "y": 340
+    }
+   ]
+  },
+  {
+   "at": 4.37,
+   "kind": "cena",
+   "scene": "teclas",
+   "caps": false,
+   "in": "whip",
+   "y": 780,
+   "seq": [
+    {
+     "at": 4.76,
+     "k": [
+      "Ctrl",
+      "C"
+     ]
+    },
+    {
+     "at": 5.75,
+     "k": [
+      "Ctrl",
+      "V"
+     ]
+    }
+   ],
+   "vezes": {
+    "at": 4.37,
+    "t": "Carla → Marina"
+   },
+   "lines": [
+    {
+     "t": "O modelo de",
+     "at": 4.47,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**outra paciente.**",
+     "at": 5.75,
+     "size": "big",
+     "y": 340
+    }
+   ]
+  },
+  {
+   "at": 6.65,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "whip",
+   "titulo": "Plano alimentar · Marina",
+   "y": 520,
+   "campos": [
+    {
+     "l": "Café da manhã",
+     "v": "Tapioca com ovo",
+     "at": 6.75,
+     "cps": 24
+    },
+    {
+     "l": "Quantidades",
+     "v": "2 col. de goma · 1 ovo",
+     "at": 8.32,
+     "cps": 30
+    },
+    {
+     "l": "Conferir na tabela",
+     "v": "energia, proteína, fibra",
+     "at": 9.81,
+     "cps": 30
+    }
+   ],
+   "lines": [
+    {
+     "t": "**Troca,**",
+     "at": 6.75,
+     "size": "big",
+     "y": 300,
+     "out": 8.27
+    },
+    {
+     "t": "**refaz,**",
+     "at": 8.32,
+     "size": "big",
+     "y": 300,
+     "out": 9.76
+    },
+    {
+     "t": "**confere.**",
+     "at": 9.81,
+     "size": "big",
+     "y": 300
+    }
+   ]
+  },
+  {
+   "at": 11.09,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Plano alimentar · Marina",
+   "y": 640,
+   "campos": [
+    {
+     "l": "Café da manhã",
+     "v": "Tapioca com ovo",
+     "at": 11.09,
+     "cps": 400
+    },
+    {
+     "l": "Almoço",
+     "v": "Arroz, feijão e frango",
+     "at": 11.09,
+     "cps": 400
+    },
+    {
+     "l": "Jantar",
+     "v": "Omelete e salada",
+     "at": 11.09,
+     "cps": 400
+    }
+   ],
+   "contador": {
+    "at": 12.02,
+    "t": "✓ pronto"
+   },
+   "erros": [
+    {
+     "campo": 0,
+     "at": 13.73
+    }
+   ],
+   "lines": [
+    {
+     "t": "Parece que **fechou.**",
+     "at": 11.72,
+     "size": "big",
+     "y": 250,
+     "out": 12.799999999999999
+    },
+    {
+     "t": "Ela não come",
+     "at": 12.85,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**de manhã.**",
+     "at": 13.73,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 14.9,
+   "kind": "cena",
+   "scene": "repete",
+   "caps": false,
+   "in": "whip",
+   "y": 440,
+   "vezes": [
+    14.95,
+    15.4,
+    15.85
+   ],
+   "rotulos": [
+    "Plano alimentar · Marina",
+    "Plano alimentar · Marina",
+    "Plano alimentar · Marina"
+   ],
+   "frases": [
+    "Lanche da manhã: fruta e iogurte",
+    "Almoço: arroz, feijão e frango",
+    "Jantar: omelete e salada"
+   ],
+   "contador": false,
+   "cps": 40,
+   "lines": [
+    {
+     "t": "Refaz o **dia inteiro.**",
+     "at": 15.0,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 16.97,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "whip",
+   "y": 640,
+   "leque": 20.36,
+   "cards": [
+    {
+     "tipo": "plano",
+     "rotulo": "Marina",
+     "at": 17.02
+    },
+    {
+     "tipo": "plano",
+     "rotulo": "Bruna",
+     "at": 18.96
+    },
+    {
+     "tipo": "plano",
+     "rotulo": "Paula",
+     "at": 19.26
+    },
+    {
+     "tipo": "plano",
+     "rotulo": "Renata",
+     "at": 19.56
+    },
+    {
+     "tipo": "plano",
+     "rotulo": "Carol",
+     "at": 19.86
+    }
+   ],
+   "lines": [
+    {
+     "t": "E isso foi",
+     "at": 17.27,
+     "size": "med",
+     "y": 250,
+     "out": 18.91
+    },
+    {
+     "t": "**um plano só.**",
+     "at": 18.04,
+     "size": "big",
+     "y": 340,
+     "out": 18.91
+    },
+    {
+     "t": "Os outros da semana",
+     "at": 18.96,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**continuam esperando.**",
+     "at": 20.36,
+     "size": "big",
+     "y": 340
+    }
+   ]
+  },
+  {
+   "at": 22.17,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Você também tem",
+     "at": 22.37,
+     "size": "med",
+     "y": 640,
+     "dimAt": 24.28
+    },
+    {
+     "t": "**esse problema?**",
+     "at": 23.35,
+     "size": "big",
+     "y": 730,
+     "dimAt": 24.28
+    },
+    {
+     "t": "A gente quer",
+     "at": 24.28,
+     "size": "med",
+     "y": 900
+    },
+    {
+     "t": "**resolver isso.**",
+     "at": 25.08,
+     "size": "big",
+     "y": 990
+    }
+   ]
+  },
+  {
+   "at": 26.19,
+   "kind": "cena",
+   "scene": "direct",
+   "caps": false,
+   "in": "whip",
+   "titulo": "Selecionando poucas<br>nutricionistas<br>pra testar.",
+   "t2": "Quer testar?<br>Chama a gente no direct.",
+   "at2": 30.55,
+   "nutris": [
+    "A",
+    "C",
+    "J",
+    "L",
+    "M"
+   ],
+   "sel": [
+    1,
+    3
+   ],
+   "tsel": 28.64,
+   "ttoque": 31.1,
+   "tdig": [
+    31.5,
+    32.3
+   ],
+   "tenvia": 33.03,
+   "msg": "Quero testar"
+  },
+  {
+   "at": 34.13,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 34.28,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A consulta da Marina acabou faz tempo. O plano dela, não.\n\nVocê abre o modelo de outra paciente, troca o café da manhã, refaz as quantidades, confere na tabela, e quando parece que fechou, lembra que ela não come de manhã. Aí refaz o dia inteiro. E isso foi um plano só. Os outros da semana continuam esperando.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que a gente está construindo. Quer testar? Chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. O plano alimentar da Marina aparece aberto pela metade. As teclas Ctrl C e Ctrl V copiam o modelo de outra paciente. No plano, o café da manhã vira tapioca com ovo, as quantidades e a conferência na tabela são digitadas. O plano ganha o selo pronto, mas o café da manhã fica vermelho e treme: ela não come de manhã. As refeições são digitadas de novo. Depois, cinco planos de pacientes diferentes se abrem em leque. Fecho: você também tem esse problema? A gente quer resolver isso. Uma mensagem Quero testar é enviada no direct da Cauly.",
+  "primeiro_comentario": "Quanto tempo levou a sua última prescrição?"
+ }
+}

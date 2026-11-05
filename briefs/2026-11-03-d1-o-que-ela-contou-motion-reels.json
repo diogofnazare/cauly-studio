@@ -1,0 +1,2252 @@
+{
+ "_nota": "Motion design próprio (03/11/2026) de Reels d1 (02/11/2026), dor A do escopo (docs/escopo-dores.md): a paciente conta tudo na consulta, mas a prescrição acontece depois, com o que ela contou espalhado entre caderno, WhatsApp e memória; fica a dúvida (leite: intolerância ou não gostava?) e a nutri prescreve com o que deu pra lembrar. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
+ "estilo": "motion",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 36.3,
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 2.54,
+   "text": "A paciente te contou tudo na consulta.",
+   "w": [
+    [
+     "A",
+     0.12,
+     0.24
+    ],
+    [
+     "paciente",
+     0.24,
+     0.72
+    ],
+    [
+     "te",
+     0.72,
+     0.96
+    ],
+    [
+     "contou",
+     0.96,
+     1.36
+    ],
+    [
+     "tudo",
+     1.36,
+     1.68
+    ],
+    [
+     "na",
+     1.68,
+     1.92
+    ],
+    [
+     "consulta.",
+     1.92,
+     2.54
+    ]
+   ]
+  },
+  {
+   "at": 2.79,
+   "end": 4.8,
+   "text": "Só que você não prescreve na consulta.",
+   "w": [
+    [
+     "Só",
+     2.79,
+     2.96
+    ],
+    [
+     "que",
+     2.96,
+     3.12
+    ],
+    [
+     "você",
+     3.12,
+     3.28
+    ],
+    [
+     "não",
+     3.28,
+     3.44
+    ],
+    [
+     "prescreve",
+     3.44,
+     4.08
+    ],
+    [
+     "na",
+     4.08,
+     4.24
+    ],
+    [
+     "consulta.",
+     4.24,
+     4.8
+    ]
+   ]
+  },
+  {
+   "at": 5.1,
+   "end": 7.29,
+   "text": "Prescreve depois, com o plano aberto,",
+   "w": [
+    [
+     "Prescreve",
+     5.1,
+     5.68
+    ],
+    [
+     "depois,",
+     5.68,
+     6.24
+    ],
+    [
+     "com",
+     6.24,
+     6.4
+    ],
+    [
+     "o",
+     6.4,
+     6.48
+    ],
+    [
+     "plano",
+     6.48,
+     6.8
+    ],
+    [
+     "aberto,",
+     6.8,
+     7.29
+    ]
+   ]
+  },
+  {
+   "at": 7.44,
+   "end": 12.33,
+   "text": "e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória.",
+   "w": [
+    [
+     "e",
+     7.44,
+     7.52
+    ],
+    [
+     "o",
+     7.52,
+     7.6
+    ],
+    [
+     "que",
+     7.6,
+     7.76
+    ],
+    [
+     "ela",
+     7.76,
+     7.92
+    ],
+    [
+     "contou",
+     7.92,
+     8.32
+    ],
+    [
+     "ficou",
+     8.32,
+     8.72
+    ],
+    [
+     "espalhado:",
+     8.72,
+     9.6
+    ],
+    [
+     "no",
+     9.6,
+     9.76
+    ],
+    [
+     "caderno,",
+     9.76,
+     10.48
+    ],
+    [
+     "no",
+     10.48,
+     10.64
+    ],
+    [
+     "WhatsApp,",
+     10.64,
+     11.36
+    ],
+    [
+     "na",
+     11.36,
+     11.6
+    ],
+    [
+     "sua",
+     11.6,
+     11.84
+    ],
+    [
+     "memória.",
+     11.84,
+     12.33
+    ]
+   ]
+  },
+  {
+   "at": 12.63,
+   "end": 18.06,
+   "text": "Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava?",
+   "w": [
+    [
+     "Aí",
+     12.63,
+     12.8
+    ],
+    [
+     "bate",
+     12.8,
+     13.2
+    ],
+    [
+     "a",
+     13.2,
+     13.36
+    ],
+    [
+     "dúvida:",
+     13.36,
+     14.08
+    ],
+    [
+     "o",
+     14.08,
+     14.24
+    ],
+    [
+     "problema",
+     14.24,
+     14.64
+    ],
+    [
+     "com",
+     14.64,
+     14.8
+    ],
+    [
+     "o",
+     14.8,
+     14.88
+    ],
+    [
+     "leite",
+     14.88,
+     15.36
+    ],
+    [
+     "era",
+     15.36,
+     15.68
+    ],
+    [
+     "intolerância,",
+     15.68,
+     16.56
+    ],
+    [
+     "ou",
+     16.56,
+     16.88
+    ],
+    [
+     "ela",
+     16.88,
+     17.12
+    ],
+    [
+     "só",
+     17.12,
+     17.36
+    ],
+    [
+     "não",
+     17.36,
+     17.52
+    ],
+    [
+     "gostava?",
+     17.52,
+     18.06
+    ]
+   ]
+  },
+  {
+   "at": 18.66,
+   "end": 21.27,
+   "text": "No fim, você prescreve com o que deu pra lembrar.",
+   "w": [
+    [
+     "No",
+     18.66,
+     18.8
+    ],
+    [
+     "fim,",
+     18.8,
+     19.28
+    ],
+    [
+     "você",
+     19.28,
+     19.52
+    ],
+    [
+     "prescreve",
+     19.52,
+     20.16
+    ],
+    [
+     "com",
+     20.16,
+     20.32
+    ],
+    [
+     "o",
+     20.32,
+     20.4
+    ],
+    [
+     "que",
+     20.4,
+     20.56
+    ],
+    [
+     "deu",
+     20.56,
+     20.8
+    ],
+    [
+     "pra",
+     20.8,
+     20.96
+    ],
+    [
+     "lembrar.",
+     20.96,
+     21.27
+    ]
+   ]
+  },
+  {
+   "at": 21.87,
+   "end": 25.36,
+   "text": "Você também tem esse problema? A gente quer resolver isso.",
+   "w": [
+    [
+     "Você",
+     21.87,
+     22.08
+    ],
+    [
+     "também",
+     22.08,
+     22.4
+    ],
+    [
+     "tem",
+     22.4,
+     22.72
+    ],
+    [
+     "esse",
+     22.72,
+     23.04
+    ],
+    [
+     "problema?",
+     23.04,
+     23.76
+    ],
+    [
+     "A",
+     23.76,
+     23.92
+    ],
+    [
+     "gente",
+     23.92,
+     24.16
+    ],
+    [
+     "quer",
+     24.16,
+     24.48
+    ],
+    [
+     "resolver",
+     24.48,
+     25.12
+    ],
+    [
+     "isso.",
+     25.12,
+     25.36
+    ]
+   ]
+  },
+  {
+   "at": 25.71,
+   "end": 30.39,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que estamos construindo.",
+   "w": [
+    [
+     "A",
+     25.71,
+     25.76
+    ],
+    [
+     "gente",
+     25.76,
+     26.0
+    ],
+    [
+     "está",
+     26.0,
+     26.24
+    ],
+    [
+     "selecionando",
+     26.24,
+     27.04
+    ],
+    [
+     "poucas",
+     27.04,
+     27.44
+    ],
+    [
+     "nutricionistas",
+     27.44,
+     28.4
+    ],
+    [
+     "pra",
+     28.4,
+     28.64
+    ],
+    [
+     "testar",
+     28.64,
+     29.04
+    ],
+    [
+     "o",
+     29.04,
+     29.2
+    ],
+    [
+     "que",
+     29.2,
+     29.44
+    ],
+    [
+     "estamos",
+     29.44,
+     29.68
+    ],
+    [
+     "construindo.",
+     29.68,
+     30.39
+    ]
+   ]
+  },
+  {
+   "at": 30.64,
+   "end": 32.85,
+   "text": "Quer testar? Chama a gente no direct.",
+   "w": [
+    [
+     "Quer",
+     30.64,
+     30.88
+    ],
+    [
+     "testar?",
+     30.88,
+     31.52
+    ],
+    [
+     "Chama",
+     31.52,
+     31.84
+    ],
+    [
+     "a",
+     31.84,
+     32.0
+    ],
+    [
+     "gente",
+     32.0,
+     32.16
+    ],
+    [
+     "no",
+     32.16,
+     32.32
+    ],
+    [
+     "direct.",
+     32.32,
+     32.85
+    ]
+   ]
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.02,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookOpen.ogg",
+   "g": 0.55
+  },
+  {
+   "at": 0.14,
+   "type": "caneta",
+   "g": 0.5,
+   "d": 2.15
+  },
+  {
+   "at": 4.53,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookClose.ogg",
+   "g": 0.8
+  },
+  {
+   "at": 4.7,
+   "type": "whoosh",
+   "g": 0.2,
+   "d": 0.6
+  },
+  {
+   "at": 7.19,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookFlip1.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 9.5,
+   "type": "arq",
+   "f": "kenney/rpg-audio/bookPlace1.ogg",
+   "g": 0.6
+  },
+  {
+   "at": 9.95,
+   "type": "caneta",
+   "g": 0.35,
+   "d": 0.5
+  },
+  {
+   "at": 10.33,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactGeneric_light_001.ogg",
+   "g": 0.45
+  },
+  {
+   "at": 10.73,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 11.26,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactGeneric_light_003.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 13.88,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 1.2
+  },
+  {
+   "at": 15.43,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_002.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 16.41,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_002.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 15.98,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 16.56,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 16.76,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 16.96,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.16,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.36,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.56,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.76,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 17.96,
+   "type": "arq",
+   "f": "kenney/interface-sounds/tick_002.ogg",
+   "g": 0.22
+  },
+  {
+   "at": 18.51,
+   "type": "whoosh",
+   "g": 0.2,
+   "d": 0.5
+  },
+  {
+   "at": 19.01,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 19.39,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 19.77,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 20.15,
+   "type": "pop",
+   "g": 0.35
+  },
+  {
+   "at": 20.9,
+   "type": "whoosh",
+   "g": 0.2,
+   "d": 0.7
+  },
+  {
+   "at": 21.52,
+   "type": "whoosh",
+   "g": 0.2,
+   "d": 0.6
+  },
+  {
+   "at": 23.81,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 24.26,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 24.71,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 24.08,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 24.53,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 23.9,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 24.35,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 24.8,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 24.17,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 24.62,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 23.99,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 24.44,
+   "type": "arq",
+   "f": "kenney/interface-sounds/drop_001.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 27.14,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_001.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 27.44,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_001.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 27.74,
+   "type": "arq",
+   "f": "kenney/interface-sounds/select_001.ogg",
+   "g": 0.3
+  },
+  {
+   "at": 30.59,
+   "type": "arq",
+   "f": "kenney/interface-sounds/maximize_001.ogg",
+   "g": 0.35
+  },
+  {
+   "at": 31.72,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 31.79,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 31.87,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 31.95,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.02,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.09,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.17,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.24,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.32,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.39,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.47,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 32.55,
+   "type": "arq",
+   "f": "kenney/interface-sounds/click_002.ogg",
+   "g": 0.12
+  },
+  {
+   "at": 33.0,
+   "type": "arq",
+   "f": "kenney/interface-sounds/confirmation_002.ogg",
+   "g": 0.5
+  }
+ ],
+ "segments": [],
+ "els": [
+  {
+   "tipo": "livro",
+   "ini": {
+    "x": 560,
+    "y": 1150,
+    "o": 1,
+    "s": 1.45,
+    "rx": 46,
+    "r": -4
+   },
+   "kf": [
+    {
+     "t": 0,
+     "d": 2.9,
+     "e": "out",
+     "x": 540,
+     "y": 1010,
+     "s": 1.04,
+     "rx": 10,
+     "r": 0
+    },
+    {
+     "t": 2.8,
+     "d": 1.2,
+     "e": "inOut",
+     "rx": 0
+    },
+    {
+     "t": 4.98,
+     "d": 0.7,
+     "e": "inOut",
+     "x": 330,
+     "s": 0.84
+    },
+    {
+     "t": 5.0,
+     "d": 0.6,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "fita": false,
+   "nome": "Ana Paula",
+   "notas": [
+    {
+     "t": "Treino à noite.",
+     "at": 0.12
+    },
+    {
+     "t": "O leite me faz mal.",
+     "at": 0.39
+    },
+    {
+     "t": "Não tomo café da manhã.",
+     "at": 0.66
+    },
+    {
+     "t": "Belisco à tarde.",
+     "at": 0.93
+    },
+    {
+     "t": "Durmo pouco.",
+     "at": 1.2
+    },
+    {
+     "t": "Não gosto de peixe.",
+     "at": 1.47
+    },
+    {
+     "t": "Muito café no dia.",
+     "at": 1.74
+    },
+    {
+     "t": "Doce depois do jantar.",
+     "at": 2.01
+    }
+   ],
+   "fecha": 3.98,
+   "w": 840,
+   "h": 580,
+   "id": "caderno",
+   "livre": true,
+   "z": 10
+  },
+  {
+   "tipo": "folha",
+   "ini": {
+    "x": 540,
+    "y": 1110,
+    "o": 0,
+    "rx": 62
+   },
+   "kf": [
+    {
+     "t": 7.24,
+     "d": 0.5,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 7.24,
+     "d": 1.1,
+     "e": "out",
+     "y": 1000,
+     "rx": 0
+    },
+    {
+     "t": 9.2,
+     "d": 0.7,
+     "e": "inOut",
+     "o": 0,
+     "s": 0.9
+    }
+   ],
+   "linhas": [
+    {
+     "l": "Café da manhã",
+     "w": 220
+    },
+    {
+     "l": "Almoço",
+     "w": 260
+    },
+    {
+     "l": "Lanche",
+     "w": 200
+    },
+    {
+     "l": "Jantar",
+     "w": 240
+    }
+   ],
+   "nome": "",
+   "w": 790,
+   "id": "plano",
+   "z": 8
+  },
+  {
+   "tipo": "foto",
+   "ini": {
+    "x": 325,
+    "y": 760,
+    "o": 0,
+    "s": 1.08,
+    "r": -4
+   },
+   "kf": [
+    {
+     "t": 9.45,
+     "d": 0.35,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 9.45,
+     "d": 0.75,
+     "e": "out",
+     "y": 800,
+     "r": -2
+    },
+    {
+     "t": 9.45,
+     "d": 1.0,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 12.68,
+     "d": 0.6,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/caderno-aberto-4554344.png",
+   "w": 520,
+   "h": 464,
+   "notas": [
+    "Treino à noite.",
+    "O leite me faz mal.",
+    "Não tomo café",
+    "da manhã.",
+    "Belisco à tarde."
+   ],
+   "nx": 9,
+   "ny": 11,
+   "nf": 21,
+   "nl": 34,
+   "grifo": [
+    [
+     0,
+     9.95
+    ]
+   ],
+   "id": "caderno2",
+   "z": 10
+  },
+  {
+   "tipo": "zap",
+   "ini": {
+    "x": 780,
+    "y": 950,
+    "o": 0,
+    "s": 1.08,
+    "r": 4
+   },
+   "kf": [
+    {
+     "t": 10.28,
+     "d": 0.35,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 10.28,
+     "d": 0.75,
+     "e": "out",
+     "y": 990,
+     "r": 2
+    },
+    {
+     "t": 10.28,
+     "d": 1.0,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 12.68,
+     "d": 0.6,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "w": 320,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Ana Paula",
+     "status": "online"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "me": true,
+      "txt": "Oi, Ana. Como está indo o plano?",
+      "h": ""
+     },
+     {
+      "txt": "Oi! Tudo certo por aqui.",
+      "h": ""
+     },
+     {
+      "txt": "Só esqueci de falar uma coisa",
+      "h": ""
+     },
+     {
+      "txt": "Não tomo café da manhã.",
+      "h": "",
+      "at": 10.73,
+      "hl": 11.08
+     }
+    ]
+   },
+   "id": "whatsapp",
+   "livre": true,
+   "z": 12
+  },
+  {
+   "tipo": "foto",
+   "ini": {
+    "x": 315,
+    "y": 1165,
+    "o": 0,
+    "s": 0.8640000000000001,
+    "r": 0
+   },
+   "kf": [
+    {
+     "t": 11.21,
+     "d": 0.35,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 11.21,
+     "d": 0.75,
+     "e": "out",
+     "y": 1205,
+     "r": 0
+    },
+    {
+     "t": 11.21,
+     "d": 1.0,
+     "e": "mola",
+     "s": 0.8
+    },
+    {
+     "t": 12.73,
+     "d": 1.1,
+     "e": "inOut",
+     "x": 540,
+     "y": 820,
+     "s": 1.15
+    },
+    {
+     "t": 18.21,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/cerebro-15410078.png",
+   "w": 560,
+   "h": 445,
+   "t": "O leite me faz mal.",
+   "qt": 40,
+   "tq": 11.84,
+   "apaga": 13.88,
+   "halo": true,
+   "pulsa": [
+    15.68,
+    18.06
+   ],
+   "id": "cerebro",
+   "z": 11
+  },
+  {
+   "tipo": "carta",
+   "ini": {
+    "x": 540,
+    "y": 1145,
+    "o": 0,
+    "s": 1.08,
+    "r": 0
+   },
+   "kf": [
+    {
+     "t": 15.43,
+     "d": 0.35,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 15.43,
+     "d": 0.75,
+     "e": "out",
+     "y": 1185,
+     "r": 0
+    },
+    {
+     "t": 15.43,
+     "d": 1.0,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 18.21,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "Intolerância?",
+   "cw": 700,
+   "chh": 130,
+   "tam": 58,
+   "liga": [
+    15.98,
+    16.56,
+    16.76,
+    16.96,
+    17.16,
+    17.36,
+    17.56,
+    17.76,
+    17.96
+   ],
+   "vel": 0.06,
+   "id": "op1",
+   "z": 12
+  },
+  {
+   "tipo": "carta",
+   "ini": {
+    "x": 540,
+    "y": 1295,
+    "o": 0,
+    "s": 1.08,
+    "r": 0
+   },
+   "kf": [
+    {
+     "t": 16.41,
+     "d": 0.35,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 16.41,
+     "d": 0.75,
+     "e": "out",
+     "y": 1335,
+     "r": 0
+    },
+    {
+     "t": 16.41,
+     "d": 1.0,
+     "e": "mola",
+     "s": 1
+    },
+    {
+     "t": 18.21,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "Ou só não gostava?",
+   "cw": 700,
+   "chh": 130,
+   "tam": 58,
+   "liga": [
+    16.56,
+    16.76,
+    16.96,
+    17.16,
+    17.36,
+    17.56,
+    17.76,
+    17.96
+   ],
+   "vel": 0.06,
+   "id": "op2",
+   "z": 12
+  },
+  {
+   "tipo": "foto",
+   "ini": {
+    "x": 540,
+    "y": 1080,
+    "o": 0,
+    "s": 1.04
+   },
+   "kf": [
+    {
+     "t": 18.51,
+     "d": 0.5,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 18.51,
+     "d": 1.2,
+     "e": "out",
+     "y": 1040,
+     "s": 1
+    },
+    {
+     "t": 21.67,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "modo": "cartao",
+   "src": "assets/acervo/foto/pexels/nutri-confusa-8837774.jpg",
+   "w": 800,
+   "h": 740,
+   "pos": "50% 22%",
+   "id": "nutri",
+   "z": 8
+  },
+  {
+   "tipo": "balao",
+   "ini": {
+    "x": 300,
+    "y": 720,
+    "o": 0,
+    "s": 0.4
+   },
+   "kf": [
+    {
+     "t": 19.01,
+     "d": 0.25,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 19.01,
+     "d": 0.6,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 21.67,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "Café da manhã",
+   "cauda": [
+    90,
+    110
+   ],
+   "id": "balao0",
+   "sobre": true,
+   "z": 14
+  },
+  {
+   "tipo": "balao",
+   "ini": {
+    "x": 760,
+    "y": 700,
+    "o": 0,
+    "s": 0.4
+   },
+   "kf": [
+    {
+     "t": 19.39,
+     "d": 0.25,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 19.39,
+     "d": 0.6,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 21.67,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "t": "Almoço",
+   "cauda": [
+    -80,
+    120
+   ],
+   "id": "balao1",
+   "sobre": true,
+   "z": 14
+  },
+  {
+   "tipo": "balao",
+   "ini": {
+    "x": 230,
+    "y": 905,
+    "o": 0,
+    "s": 0.4
+   },
+   "kf": [
+    {
+     "t": 19.77,
+     "d": 0.25,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 19.77,
+     "d": 0.6,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 20.9,
+     "d": 0.7,
+     "e": "inOut",
+     "o": 0,
+     "b": 8,
+     "y": 865
+    }
+   ],
+   "t": "Lanche",
+   "cauda": [
+    120,
+    30
+   ],
+   "id": "balao2",
+   "sobre": true,
+   "z": 14
+  },
+  {
+   "tipo": "balao",
+   "ini": {
+    "x": 800,
+    "y": 900,
+    "o": 0,
+    "s": 0.4
+   },
+   "kf": [
+    {
+     "t": 20.15,
+     "d": 0.25,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 20.15,
+     "d": 0.6,
+     "e": "pop",
+     "s": 1
+    },
+    {
+     "t": 21.1,
+     "d": 0.7,
+     "e": "inOut",
+     "o": 0,
+     "b": 8,
+     "y": 860
+    }
+   ],
+   "t": "Jantar",
+   "cauda": [
+    -120,
+    30
+   ],
+   "id": "balao3",
+   "sobre": true,
+   "z": 14
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 215,
+    "y": 860,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 23.81,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 23.81,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 830
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-10375983.jpg",
+   "dia": 176,
+   "id": "rosto0",
+   "z": 20,
+   "apaga": 28.5
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 425,
+    "y": 860,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 24.26,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 24.26,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 830
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-15641079.jpg",
+   "dia": 176,
+   "id": "rosto1",
+   "z": 20,
+   "apaga": 28.5
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 635,
+    "y": 860,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 24.71,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 24.71,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 830
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-18828741.jpg",
+   "dia": 176,
+   "id": "rosto2",
+   "z": 20,
+   "sel": 27.14
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 845,
+    "y": 860,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 24.08,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 24.08,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 830
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-29852895.jpg",
+   "dia": 176,
+   "id": "rosto3",
+   "z": 20,
+   "apaga": 28.5
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 215,
+    "y": 1075,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 24.53,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 24.53,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 1045
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-30004322.jpg",
+   "dia": 176,
+   "id": "rosto4",
+   "z": 20,
+   "apaga": 28.5
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 425,
+    "y": 1075,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 23.9,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 23.9,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 1045
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-30781747.jpg",
+   "dia": 176,
+   "id": "rosto5",
+   "z": 20,
+   "sel": 27.44
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 635,
+    "y": 1075,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 24.35,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 24.35,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 1045
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-3958872.jpg",
+   "dia": 176,
+   "id": "rosto6",
+   "z": 20,
+   "apaga": 28.5
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 845,
+    "y": 1075,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 24.8,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 24.8,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 1045
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-3714743.jpg",
+   "dia": 176,
+   "id": "rosto7",
+   "z": 20,
+   "apaga": 28.5
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 215,
+    "y": 1290,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 24.17,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 24.17,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 1260
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-40062811.jpg",
+   "dia": 176,
+   "id": "rosto8",
+   "z": 20,
+   "apaga": 28.5
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 425,
+    "y": 1290,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 24.62,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 24.62,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 1260
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-4173248.jpg",
+   "dia": 176,
+   "id": "rosto9",
+   "z": 20,
+   "apaga": 28.5
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 635,
+    "y": 1290,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 23.99,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 23.99,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 1260
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-7904416.jpg",
+   "dia": 176,
+   "id": "rosto10",
+   "z": 20,
+   "apaga": 28.5
+  },
+  {
+   "tipo": "rosto",
+   "ini": {
+    "x": 845,
+    "y": 1290,
+    "o": 0,
+    "s": 0.6
+   },
+   "kf": [
+    {
+     "t": 24.44,
+     "d": 0.3,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 24.44,
+     "d": 0.7,
+     "e": "pop",
+     "s": 1,
+     "y": 1260
+    },
+    {
+     "t": 30.34,
+     "d": 0.5,
+     "e": "inOut",
+     "o": 0
+    }
+   ],
+   "src": "assets/acervo/foto/pexels/rosto-34381970.jpg",
+   "dia": 176,
+   "id": "rosto11",
+   "z": 20,
+   "sel": 27.74
+  },
+  {
+   "tipo": "cta",
+   "ini": {
+    "x": 96,
+    "y": 940,
+    "o": 0,
+    "s": 0.97
+   },
+   "kf": [
+    {
+     "t": 30.59,
+     "d": 0.7,
+     "e": "out",
+     "o": 1
+    },
+    {
+     "t": 30.59,
+     "d": 1.0,
+     "e": "out",
+     "y": 900,
+     "s": 1
+    }
+   ],
+   "t": "Chama a gente<br>no direct.",
+   "msg": "Quero testar",
+   "dig": [
+    31.72,
+    32.62
+   ],
+   "envia": 33.0,
+   "ancora": "esq",
+   "id": "cta",
+   "z": 30
+  }
+ ],
+ "poeira": [],
+ "blocos": [
+  {
+   "linhas": [
+    {
+     "t": "A paciente te contou",
+     "at": 0.12,
+     "s": "med",
+     "w": [
+      0.12,
+      0.24,
+      0.72,
+      0.96
+     ]
+    },
+    {
+     "t": "==tudo.==",
+     "at": 1.36,
+     "s": "big",
+     "w": [
+      1.36
+     ]
+    }
+   ],
+   "out": 2.49
+  },
+  {
+   "linhas": [
+    {
+     "t": "Só que você não prescreve",
+     "at": 2.79,
+     "s": "med",
+     "w": [
+      2.79,
+      2.96,
+      3.12,
+      3.28,
+      3.44
+     ]
+    },
+    {
+     "t": "na ==consulta.==",
+     "at": 4.08,
+     "s": "big",
+     "w": [
+      4.08,
+      4.24
+     ]
+    }
+   ],
+   "out": 4.8
+  },
+  {
+   "linhas": [
+    {
+     "t": "Você prescreve",
+     "at": 5.1,
+     "s": "med",
+     "w": [
+      5.1,
+      5.22
+     ]
+    },
+    {
+     "t": "==depois,==",
+     "at": 5.68,
+     "s": "big",
+     "w": [
+      5.68
+     ]
+    },
+    {
+     "t": "com o plano aberto.",
+     "at": 6.24,
+     "s": "med",
+     "w": [
+      6.24,
+      6.4,
+      6.48,
+      6.8
+     ]
+    }
+   ],
+   "out": 7.19
+  },
+  {
+   "linhas": [
+    {
+     "t": "O que ela contou",
+     "at": 7.52,
+     "s": "med",
+     "w": [
+      7.52,
+      7.6,
+      7.76,
+      7.92
+     ]
+    },
+    {
+     "t": "ficou ==espalhado.==",
+     "at": 8.32,
+     "s": "big",
+     "w": [
+      8.32,
+      8.72
+     ]
+    }
+   ],
+   "out": 12.33
+  },
+  {
+   "linhas": [
+    {
+     "t": "Aí bate a",
+     "at": 12.63,
+     "s": "med",
+     "w": [
+      12.63,
+      12.8,
+      13.2
+     ]
+    },
+    {
+     "t": "==dúvida.==",
+     "at": 13.36,
+     "s": "big",
+     "w": [
+      13.36
+     ]
+    }
+   ],
+   "out": 18.36
+  },
+  {
+   "linhas": [
+    {
+     "t": "No fim, você prescreve",
+     "at": 18.66,
+     "s": "med",
+     "w": [
+      18.66,
+      18.8,
+      19.28,
+      19.52
+     ]
+    },
+    {
+     "t": "com o que deu",
+     "at": 20.16,
+     "s": "big",
+     "w": [
+      20.16,
+      20.32,
+      20.4,
+      20.56
+     ]
+    },
+    {
+     "t": "==pra lembrar.==",
+     "at": 20.8,
+     "s": "big",
+     "w": [
+      20.8,
+      20.96
+     ]
+    }
+   ],
+   "out": 21.57
+  },
+  {
+   "linhas": [
+    {
+     "t": "Você também tem",
+     "at": 21.87,
+     "s": "med",
+     "w": [
+      21.87,
+      22.08,
+      22.4
+     ]
+    },
+    {
+     "t": "esse ==problema?==",
+     "at": 22.72,
+     "s": "big",
+     "w": [
+      22.72,
+      23.04
+     ]
+    }
+   ],
+   "out": 23.46
+  },
+  {
+   "linhas": [
+    {
+     "t": "A gente quer",
+     "at": 23.76,
+     "s": "med",
+     "w": [
+      23.76,
+      23.92,
+      24.16
+     ]
+    },
+    {
+     "t": "==resolver isso.==",
+     "at": 24.48,
+     "s": "big",
+     "w": [
+      24.48,
+      25.12
+     ]
+    }
+   ],
+   "out": 25.41
+  },
+  {
+   "linhas": [
+    {
+     "t": "Poucas nutricionistas",
+     "at": 27.04,
+     "s": "med",
+     "w": [
+      27.04,
+      27.44
+     ]
+    },
+    {
+     "t": "para ==testar==",
+     "at": 28.4,
+     "s": "big",
+     "w": [
+      28.4,
+      28.64
+     ]
+    },
+    {
+     "t": "o que estamos construindo.",
+     "at": 29.04,
+     "s": "med",
+     "w": [
+      29.04,
+      29.2,
+      29.44,
+      29.68
+     ]
+    }
+   ],
+   "out": 30.34
+  },
+  {
+   "linhas": [
+    {
+     "t": "Quer ==testar?==",
+     "at": 30.64,
+     "s": "big",
+     "w": [
+      30.64,
+      30.88
+     ]
+    }
+   ]
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "d": 0.01,
+   "e": "linear",
+   "x": 540,
+   "y": 960,
+   "s": 1
+  }
+ ],
+ "punch": [],
+ "escuro": [
+  {
+   "de": 4.95,
+   "ate": 7.39,
+   "src": "assets/acervo/video/pexels/escrita-noite.webm",
+   "from": 1.0
+  },
+  {
+   "de": 21.72,
+   "ate": 23.66,
+   "src": "assets/acervo/video/pexels/noite-teclado.webm",
+   "from": 4.0
+  }
+ ],
+ "fim": 33.7,
+ "fimY": 1250,
+ "fimTam": 84,
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A paciente te contou tudo na consulta. Só que você não prescreve na consulta.\n\nPrescreve depois, com o plano aberto, e o que ela contou ficou espalhado: no caderno, no WhatsApp, na sua memória. Aí bate a dúvida: o problema com o leite era intolerância, ou ela só não gostava? No fim, você prescreve com o que deu pra lembrar.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que estamos construindo. Quer testar? Chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion design sobre fundo claro, com dois trechos escuros em vídeo. Abre com um caderno de capa verde inclinado sobre a mesa, onde as anotações da consulta da Ana Paula se escrevem uma a uma. O caderno fecha. Em vídeo, escuro, uma mão escreve à noite: você prescreve depois. A folha do plano alimentar pousa vazia. O caderno volta com treino à noite grifado, um celular com o WhatsApp recebe não tomo café da manhã, e um cérebro desenhado em traço verde guarda a frase o leite me faz mal, que se desfaz. Duas opções, intolerância? e ou só não gostava?, com o destaque pulando rápido entre elas. A caneta preenche só duas linhas da folha. Em vídeo escuro, mãos num teclado à noite: você também tem esse problema? A luz volta e as linhas vazias se completam em verde. Doze círculos, três escolhidos. No fim, um cartão verde: chama a gente no direct, com quero testar sendo escrito e enviado, e a logo.",
+  "primeiro_comentario": "Na hora de prescrever, onde está o que a paciente te contou?"
+ }
+}

@@ -36,7 +36,8 @@ def main():
     _, beats = librosa.beat.beat_track(y=librosa.resample(mono, orig_sr=SR, target_sr=22050), sr=22050)
     bt = librosa.frames_to_time(beats, sr=22050)
     period = float(np.median(np.diff(bt)))
-    snap = lambda s: float(bt[np.argmin(abs(bt - s))])
+    # encaixa na batida mais próxima só se houver uma perto (o detector às vezes perde as batidas do fim da faixa)
+    snap = lambda s: (lambda b: b if abs(b - s) <= period else s)(float(bt[np.argmin(abs(bt - s))]))
 
     segs = []
     for s in a.seg:
@@ -75,11 +76,11 @@ def main():
         # 1) nivela a trilha (-14 LUFS) e baixa para o nível de cama; 2) ducking pela voz; 3) mistura com voz+SFX
         fc = (f"[0:a]loudnorm=I=-14:TP=-2:LRA=11,volume={a.music_db + 8}dB,"
               f"highpass=f=40,equalizer=f=2500:t=q:w=1.2:g=-3[mus];"
-              f"[1:a]aresample={SR},pan=stereo|c0=c0|c1=c0[k1];"
+              f"[1:a]aresample={SR},pan=stereo|c0=c0|c1=c0,apad[k1];"  # apad: a voz acaba antes do vídeo; sem isso a trilha era cortada junto
               f"[mus][k1]sidechaincompress=threshold=0.03:ratio={a.ratio}:attack=60:release={a.release}:makeup=1[duck];"
-              f"[2:a]aresample={SR},aformat=channel_layouts=stereo[bed];"
+              f"[2:a]aresample={SR},aformat=channel_layouts=stereo,apad[bed];"
               f"[duck]asplit[d1][d2];[bed]asplit[b1][b2];"
-              f"[b1][d1]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.89[o]")
+              f"[b1][d1]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.89[o]")
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', mp, '-i', a.key, '-i', a.bed,
                         '-filter_complex', fc, '-map', '[o]', '-ar', str(SR), '-t', str(a.dur), a.out,
                         '-map', '[d2]', '-t', str(a.dur), stem + '-trilha.wav',

@@ -1,0 +1,490 @@
+{
+ "_nota": "Reels 6 de 10 dinâmicos (31/10/2026): a paciente que some no silêncio entre as consultas. Tipo COMENTAR (Comenta EU). Voz Fernanda eleven_v4, atempo 1,10. ChatGPT r6-agenda e r6-pizza; Pexels 6029103 e 12911950.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 30.0,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 1.73,
+   "text": "Ela amou a primeira consulta."
+  },
+  {
+   "at": 2.16,
+   "end": 3.78,
+   "text": "No retorno, remarcou."
+  },
+  {
+   "at": 4.22,
+   "end": 5.44,
+   "text": "Depois, sumiu."
+  },
+  {
+   "at": 5.87,
+   "end": 6.98,
+   "text": "E ninguém te avisa."
+  },
+  {
+   "at": 7.42,
+   "end": 11.9,
+   "text": "Você só percebe meses depois, quando passa a agenda e vê o nome dela lá atrás."
+  },
+  {
+   "at": 12.34,
+   "end": 14.27,
+   "text": "Ela não foi embora porque o plano era ruim."
+  },
+  {
+   "at": 14.71,
+   "end": 19.75,
+   "text": "Foi embora no meio, entre uma consulta e outra, quando a semana apertou e ela achou que tinha falhado."
+  },
+  {
+   "at": 20.45,
+   "end": 22.02,
+   "text": "A paciente não some num dia."
+  },
+  {
+   "at": 22.45,
+   "end": 24.24,
+   "text": "Ela some no silêncio entre as consultas."
+  },
+  {
+   "at": 24.86,
+   "end": 26.14,
+   "text": "Já aconteceu com você?"
+  },
+  {
+   "at": 26.58,
+   "end": 27.25,
+   "text": "Comenta EU."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.15,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 2.0,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 3.09,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 4.05,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 5.7,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 7.25,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 10.52,
+   "type": "clack",
+   "g": 0.35
+  },
+  {
+   "at": 11.38,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 12.15,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 14.71,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 17.08,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 18.11,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 18.56,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 20.3,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 24.7,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 26.5,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 26.85,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 27.02,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 27.5,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 28.1,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/6029103-jpg.jpg",
+   "topo": false,
+   "cont": true,
+   "escuro": 0.35,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "origem": "40% 50%",
+   "punch": [
+    0.15
+   ],
+   "notas": [
+    {
+     "at": 0.15,
+     "t": "Amou",
+     "x": 140,
+     "y": 1300,
+     "rot": -7,
+     "tipo": "stamp moss"
+    }
+   ],
+   "lines": [
+    {
+     "t": "A primeira consulta.",
+     "at": 0.0,
+     "size": "med",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "at": 2.05,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r6-agenda.jpg",
+   "topo": false,
+   "escuro": 0.35,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "punch": [
+    3.09
+   ],
+   "shake": [
+    3.09
+   ],
+   "notas": [
+    {
+     "at": 3.09,
+     "t": "Remarcou",
+     "x": 200,
+     "y": 1300,
+     "rot": 5,
+     "tipo": "stamp"
+    }
+   ],
+   "lines": [
+    {
+     "t": "No retorno,",
+     "at": 2.16,
+     "size": "med",
+     "y": 1500
+    }
+   ]
+  },
+  {
+   "at": 4.1,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "w": 700,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Bianca",
+     "status": "visto por último em 12/08",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-bruna.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "12 de agosto"
+     },
+     {
+      "txt": "Oi, Bianca, tudo bem? Vamos marcar seu retorno?",
+      "me": true,
+      "h": "09:30",
+      "lido": true
+     },
+     {
+      "txt": "Como foi a semana?",
+      "me": true,
+      "h": "18:02",
+      "lido": true
+     }
+    ]
+   },
+   "shake": [
+    4.91
+   ],
+   "lines": [
+    {
+     "t": "**Sumiu.**",
+     "at": 4.91,
+     "size": "big",
+     "y": 1700
+    }
+   ]
+  },
+  {
+   "at": 5.75,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "E ninguém",
+     "at": 5.87,
+     "size": "med",
+     "y": 760
+    },
+    {
+     "t": "te **avisa.**",
+     "at": 6.63,
+     "size": "big",
+     "y": 860
+    }
+   ]
+  },
+  {
+   "at": 7.3,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r6-agenda.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.45,
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "lines": [
+    {
+     "t": "Meses **depois...**",
+     "at": 7.42,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "setas": [
+    {
+     "at": 10.52,
+     "dur": 0.7,
+     "d": "M 330 1150 C 300 1310, 920 1340, 960 1190 C 990 1070, 600 1050, 360 1120"
+    }
+   ],
+   "notas": [
+    {
+     "at": 11.38,
+     "t": "lá atrás.",
+     "x": 600,
+     "y": 1500,
+     "rot": -4,
+     "size": 96
+    }
+   ]
+  },
+  {
+   "at": 12.2,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/12911950-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.4,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "origem": "50% 35%",
+   "lines": [
+    {
+     "t": "Não foi o **plano.**",
+     "at": 12.34,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "notas": [
+    {
+     "at": 14.71,
+     "t": "foi no meio,",
+     "x": 110,
+     "y": 1400,
+     "rot": -3,
+     "size": 84
+    },
+    {
+     "at": 17.08,
+     "t": "semana apertou",
+     "x": 110,
+     "y": 1540,
+     "rot": 2,
+     "tipo": "chip"
+    }
+   ]
+  },
+  {
+   "at": 18.16,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r6-pizza.jpg",
+   "topo": false,
+   "escuro": 0.45,
+   "zoom": [
+    1.05,
+    1.18
+   ],
+   "punch": [
+    19.35
+   ],
+   "notas": [
+    {
+     "at": 18.56,
+     "t": "achou que tinha falhado.",
+     "x": 90,
+     "y": 1540,
+     "rot": -4,
+     "size": 80
+    }
+   ]
+  },
+  {
+   "at": 20.35,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "A paciente não some",
+     "at": 20.45,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "**num dia.**",
+     "at": 21.57,
+     "size": "big",
+     "y": 800,
+     "dimAt": 22.349999999999998
+    },
+    {
+     "t": "Ela some no **silêncio**",
+     "at": 22.45,
+     "size": "med",
+     "y": 960
+    },
+    {
+     "t": "entre as consultas.",
+     "at": 23.39,
+     "size": "med",
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "at": 24.75,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Já aconteceu<br>com você?",
+   "palavra": "EU",
+   "ttoque": 26.5,
+   "tdig": [
+    26.85,
+    27.1
+   ],
+   "tpub": 27.5
+  },
+  {
+   "at": 27.95,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 28.1,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Ela amou a primeira consulta. No retorno, remarcou. Depois, sumiu.\n\nE ninguém avisa. Você só percebe meses depois, passando a agenda. Ela não foi embora porque o plano era ruim: foi no meio, quando a semana apertou e ela achou que tinha falhado.\n\nA paciente não some num dia. Ela some no silêncio entre as consultas. Já aconteceu com você? Comenta EU.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#adesaoaotratamento",
+   "#retornonutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos reais e geradas e WhatsApp. Carimbos batem: amou, sobre uma mulher com o celular; remarcou, sobre uma agenda de papel com Retorno Bianca circulado; e no WhatsApp as mensagens da nutricionista ficam sem resposta, sumiu. Meses depois, uma seta circula o nome na agenda. Uma mulher estressada no trabalho com as notas foi no meio e semana apertou; uma pizza de sábado com a nota achou que tinha falhado. A frase final diz: a paciente não some num dia, some no silêncio entre as consultas. No fim, a palavra EU é comentada.",
+  "primeiro_comentario": "Você manda mensagem pra paciente entre uma consulta e outra?"
+ }
+}

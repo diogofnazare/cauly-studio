@@ -13,7 +13,7 @@ Adaptado do `review-loop` do whaleyxbt/claude-motion e do "frame QA" do video-sh
   e, num trecho crítico, `--every 0.2`.
 
 ## 2. Abra a imagem e confira (todos)
-- [ ] Texto cortado, colado na borda (< 60 px) ou fora da safe zone de Reels (y 285–1635)?
+- [ ] Texto cortado, colado na borda (< 60 px) ou fora da área segura do Reels (texto entre y 240 e 1400, fora da coluna de botões x > 940 na metade de baixo; rodar `engine/tools/area_segura.py`, ver `docs/area-segura.md`)?
 - [ ] Texto colidindo com logo, seta, legenda ou outro texto?
 - [ ] Mais de um foco por frame? Mais de uma ênfase moss/itálica? Moss em título?
 - [ ] Frame 0 tem conteúdo (thumbnail)?

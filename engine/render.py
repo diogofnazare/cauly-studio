@@ -169,7 +169,8 @@ def contact(paths, labels, out, cols=4, tile_w=360):
 def cmd_sheet(a):
     from playwright.sync_api import sync_playwright
     httpd, port = serve()
-    tmp = Path(ROOT / "out" / ".sheet"); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
+    # pasta própria por saída: duas pranchas em paralelo não se misturam
+    tmp = Path(ROOT / "out" / f".sheet-{Path(a.out).stem}"); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
     with sync_playwright() as pw:
         b, page, size, meta, errs = open_page(pw, port, a.template, a.data, 0.5)
         if a.every:

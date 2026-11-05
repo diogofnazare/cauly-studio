@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Reels quadro</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* REELS QUADRO — variação clean (02/11/2026): folha branca quadriculada, a câmera anda pela folha de uma batida
+   para a outra. Só papel, caneta e marca-texto: nenhuma tela, campo, botão ou card de sistema.
+   Padrão de copy na tela (docs/copy-padrao.md): rótulo no topo, até 3 linhas no mesmo lugar, um marca-texto por bloco.
+   python engine/render.py sheet templates/reels-quadro --data briefs/X.json --out out/X-sheet.png --every 0.5
+   python engine/render.py video templates/reels-quadro --data briefs/X.json --out out/X.mp4 --audio final.wav */
+#frame { background-color: var(--paper);
+  --grade: color-mix(in srgb, var(--border) 70%, transparent);
+  --grade-forte: color-mix(in srgb, var(--border) 100%, var(--muted) 12%); }
+#grade { position: absolute; inset: 0; will-change: background-position, background-size;
+  background-image:
+    linear-gradient(var(--grade-forte) 2px, transparent 2px), linear-gradient(90deg, var(--grade-forte) 2px, transparent 2px),
+    linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px); }
+.bt { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; will-change: transform; }
+
+/* ---------- texto (posições fixas: é o "recuo" de toda peça) ---------- */
+.rot { position: absolute; left: 96px; top: 292px; display: flex; align-items: center; gap: 18px;
+  font: 600 30px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.rot i { display: block; width: 44px; height: 4px; background: var(--moss); transform-origin: 0 50%; }
+.blk { position: absolute; left: 96px; top: 352px; width: 860px; z-index: 20; }
+.rot { z-index: 20; }
+.ln { display: block; white-space: nowrap; }
+.ln.big { font: 700 108px/1.02 var(--sans); letter-spacing: -.035em; color: var(--ink); }
+.ln.med { font: 500 66px/1.2 var(--sans); letter-spacing: -.02em; color: var(--ink-2); margin-bottom: 6px; }
+.ln .w { padding-bottom: .1em; margin-bottom: -.1em; }
+.mk { position: relative; display: inline-block; white-space: nowrap; }
+.mk::before { content: ""; position: absolute; left: -.1em; right: -.1em; top: .06em; bottom: -.02em; background: var(--moss);
+  transform: scaleX(var(--p, 0)); transform-origin: 0 50%; z-index: -1; border-radius: .14em; }
+.ln { position: relative; z-index: 0; }
+
+/* ---------- objetos (zona de baixo: y 760 a 1380) ---------- */
+svg.tr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
+svg.tr path, svg.tr circle, svg.tr rect, svg.tr ellipse { fill: none; stroke: var(--pen); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+svg.tr .moss { stroke: var(--moss); }
+.folha { position: absolute; background: var(--paper); border: 3px solid var(--ink); border-radius: 10px;
+  box-shadow: 14px 14px 0 var(--green-soft); will-change: transform; }
+.folha .rg { position: absolute; left: 44px; right: 44px; height: 0; border-bottom: 3px dashed var(--border); }
+.selo { position: absolute; padding: 10px 28px; border: 5px solid var(--moss); border-radius: 12px; color: var(--moss);
+  font: 700 46px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; will-change: transform; }
+.fig { position: absolute; will-change: transform, opacity; transform-origin: 50% 100%; }
+.fig > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fig .xs { position: absolute; overflow: visible; }
+.fig .xs path { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.fig .ring, .fig .ring2 { position: absolute; border-radius: 50%; border: 7px solid var(--moss); will-change: transform, opacity; pointer-events: none; }
+.fig .ring2 { border-width: 4px; }
+.fig .bal { position: absolute; left: -18%; top: -16%; width: 136%; height: 128%; border-radius: 34px; background: var(--paper); border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--green-soft); z-index: -1; }
+.fig .bal::after { content: ""; position: absolute; bottom: -15px; width: 26px; height: 26px; background: var(--paper); border-right: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+.fig .bal.e::after { left: 26px; transform: rotate(45deg); } .fig .bal.d::after { right: 26px; transform: rotate(45deg); }
+.fig .lb { position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 16px; text-align: center; font: 700 42px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.cit { position: absolute; padding: 24px 38px 30px; background: var(--paper); border: 3px solid var(--ink); border-radius: 24px;
+  box-shadow: 12px 12px 0 var(--green-soft); font: 400 66px/1.05 var(--serif); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; will-change: transform; }
+.cit b { font-weight: 400; color: var(--moss); }
+.tit { position: absolute; font: 700 52px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.nota { position: absolute; font: 500 47px/1 var(--sans); letter-spacing: -.01em; color: var(--ink-2); white-space: nowrap; }
+.nv { color: var(--moss); font-weight: 700; transform-origin: 0 60%; }
+.lab { position: absolute; width: 240px; text-align: center; font: 600 26px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.frag { position: absolute; text-align: center; font: 400 44px/1.05 var(--serif); color: var(--ink); white-space: nowrap; }
+.pal { position: absolute; font: 400 150px/1 var(--serif); letter-spacing: -.02em; color: var(--ink); transform-origin: 30% 60%; }
+.pal.q { font-size: 330px; color: var(--moss); transform-origin: 50% 80%; }
+.op { position: absolute; font: 700 76px/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
+
+.nut { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper);
+  display: grid; place-items: center; font: 400 62px/1 var(--serif); color: var(--ink); }
+.nut.on { background: var(--moss); border-color: var(--moss); color: var(--paper); }
+.bil { padding: 40px 56px; height: auto; font: 700 78px/1 var(--sans); letter-spacing: -.03em; color: var(--ink); white-space: nowrap; transform-origin: 30% 50%; }
+.para { position: absolute; font: 700 50px/1 var(--sans); letter-spacing: -.02em; color: var(--moss); transform-origin: 20% 50%; }
+svg.tr .grosso { stroke-width: 10; }
+svg.tr .branco { stroke: var(--paper); stroke-width: 7; }
+svg.tr .ponto { stroke: var(--muted); stroke-width: 5; stroke-dasharray: .012 .02 !important; stroke-dashoffset: 0 !important; }
+svg.tr .cheio { fill: var(--paper); }
+.fim { position: absolute; left: 0; right: 0; top: 860px; display: flex; justify-content: center; }
+.fim .logo-lockup { font-size: 112px; }
+</style>
+</head>
+<body>
+<div id="frame"><div id="grade"></div></div>
+<script src="../../engine/runtime.js"></script>
+<script src="figuras.js"></script>
+<script>
+const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 4, beats: [
+  { at: 0, end: 4, rotulo: "Exemplo", blocos: [{ at: -.5, linhas: [{ t: "A folha", s: "big", at: -.5 }, { t: "==quadriculada.==", s: "big", at: .4 }] }], obj: { tipo: "nada" } } ] };
+const PAN = 0.5, CEL = 60;
+const NS = "http://www.w3.org/2000/svg";
+
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const [W, H] = D.size; const { prog, ease, clamp, spring, rand } = Cauly;
+  const frame = Cauly.$("#frame"), grade = Cauly.$("#grade");
+  const mk = (tag, cls, par, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (par) par.appendChild(e); return e; };
+  const svg = (par) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "tr"); s.setAttribute("viewBox", "0 0 1080 1920"); par.appendChild(s); return s; };
+  const path = (s, d, cls) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("pathLength", "1");
+    p.style.strokeDasharray = "1 1"; p.style.strokeDashoffset = "1"; if (cls) p.setAttribute("class", cls); s.appendChild(p); return p; };
+  const draw = (p, t, a, d = .35) => { p.style.strokeDashoffset = 1 - prog(t, a, a + d, ease.inOut); };
+  // caneta: texto à mão que aparece da esquerda para a direita, como se fosse escrito
+  const escreve = (el, t, a, d) => { const p = prog(t, a, a + (d ?? Math.max(.25, el.textContent.length * .045)), ease.linear);
+    el.style.clipPath = `inset(-30% ${(1 - p) * 100}% -30% -5%)`; el.style.opacity = p > 0 ? 1 : 0; };
+  const pop = (el, t, a, base = "") => { const s = a == null ? 1 : spring(t, a, "pop"); el.style.transform = `${base} scale(${Math.max(0, s)})`; el.style.opacity = t >= (a ?? -1) ? 1 : 0; };
+  // traço à mão "riscado": linha levemente torta, determinística
+  const risco = (x1, y, x2, k = 0) => `M${x1} ${y + 4} C ${x1 + (x2 - x1) * .3} ${y - 6 + rand(k) * 6} ${x1 + (x2 - x1) * .7} ${y + 8 - rand(k + 1) * 6} ${x2} ${y - 3}`;
+  const oval = (cx, cy, rx, ry, k = 0) => { const a = -.4; let d = ""; for (let i = 0; i <= 40; i++) { const u = a + i / 40 * Math.PI * 2, r = 1;
+    d += (i ? "L" : "M") + (cx + Math.cos(u) * rx * r).toFixed(1) + " " + (cy + Math.sin(u) * ry * r).toFixed(1); } return d; };
+  const tique = (x, y, s = 1) => `M${x} ${y} l${18 * s} ${20 * s} l${38 * s} ${-46 * s}`;
+
+  /* ---------- texto padrão ---------- */
+  function linha(par, L) {
+    const el = mk("div", "ln " + (L.s || "big"), par); const ws = []; const mks = [];
+    String(L.t).split(/(==.+?==)/).forEach((seg) => { if (!seg) return;
+      const isMk = /^==.+==$/.test(seg); const host = isMk ? mk("span", "mk", el) : el; if (isMk) mks.push(host);
+      seg.replace(/^==|==$/g, "").split(/(\s+)/).forEach((tok) => { if (!tok) return;
+        if (/^\s+$/.test(tok)) { host.appendChild(document.createTextNode(" ")); return; }
+        const w = mk("span", "w", host); ws.push(mk("span", "", w, tok.replace(/</g, "&lt;"))); }); });
+    return { el, ws, mks, L };
+  }
+  function bloco(par, B) { const el = mk("div", "blk", par); return { B, el, ls: B.linhas.map((L) => linha(el, L)) }; }
+  function textoSeek(o, t) {
+    const out = o.B.out;
+    o.ls.forEach(({ ws, mks, L }) => {
+      ws.forEach((s, i) => { const a = L.at + i * .055, p = prog(t, a, a + .5, ease.out);
+        const q = out != null ? prog(t, out + i * .012, out + i * .012 + .2, ease.in) : 0;
+        s.style.transform = `translateY(${(1 - p) * 108 - q * 108}%)`; });
+      const fim = L.at + ws.length * .055 + .3; mks.forEach((m) => { const p = prog(t, fim, fim + .3, ease.inOut) * (out != null ? 1 - prog(t, out - .1, out + .05) : 1);
+        m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--paper) ${Math.round(clamp((p - .35) / .5) * 100)}%, var(--ink))`; });
+    });
+    o.el.style.visibility = out != null && t > out + .5 ? "hidden" : "visible";
+  }
+
+  /* ---------- objetos ---------- */
+  const OBJ = {
+    // palco: figuras (pessoas e objetos) que entram, se movem, mudam de expressão, são riscadas e saem
+    palco(lay, o) {
+      const FG = window.FIGURAS;
+      const its = o.itens.map((it, i) => {
+        const F = FG[it.f]; const [vw, vh] = F.vb; const w = vw * (it.s ?? 1), h = vh * (it.s ?? 1);
+        const d = mk("div", "fig", lay); Object.assign(d.style, { left: it.x - w / 2 + "px", top: it.y - h + "px", width: w + "px", height: h + "px", zIndex: it.z ?? i + 1 });
+        if (it.balao) { const b = mk("div", "bal " + (it.balao.lado || "e"), d); }
+        d.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${vw} ${vh}">${F.svg(it.o || {})}</svg>`);
+        d.dataset.id = it.id || `${it.f}@${it.x}`; if (it.sobre) d.dataset.sobre = "1";
+        const lado = Math.max(w, h), quad = (k) => ({ left: (w - lado * k) / 2 + "px", top: (h - lado * k) / 2 + "px", width: lado * k + "px", height: lado * k + "px" });
+        let rk = null; if (it.risca != null) { const xs = document.createElementNS(NS, "svg"); xs.setAttribute("class", "xs"); xs.setAttribute("viewBox", "0 0 100 100"); Object.assign(xs.style, quad(.78)); d.appendChild(xs);
+          rk = [path(xs, "M8 8 L92 92"), path(xs, "M92 8 L8 92")]; }
+        let ci = null; if (it.circ != null) { ci = [mk("div", "ring", d), mk("div", "ring2", d)]; Object.assign(ci[0].style, quad(1.12)); Object.assign(ci[1].style, quad(1.12)); }
+        const lb = it.rot ? mk("div", "lb", d, it.rot) : null;
+        return { it, d, rk, ci, lb, F, i };
+      });
+      const ENT = {
+        pop: (q) => ({ sc: .55 + .45 * q, x: 0, y: 0, r: 0 }), zoom: (q) => ({ sc: 1.7 - .7 * q, x: 0, y: 0, r: 0 }),
+        cai: (q) => ({ sc: 1, x: 0, y: (1 - q) * -240, r: 0 }), sobe: (q) => ({ sc: 1, x: 0, y: (1 - q) * 200, r: 0 }),
+        esq: (q) => ({ sc: 1, x: (1 - q) * -300, y: 0, r: (1 - q) * -6 }), dir: (q) => ({ sc: 1, x: (1 - q) * 300, y: 0, r: (1 - q) * 6 }),
+        fica: () => ({ sc: 1, x: 0, y: 0, r: 0 }),
+      };
+      const MOLA = [16, 240, .8];
+      return (t) => its.forEach(({ it, d, rk, ci, lb, F, i }) => {
+        const a = it.at ?? -1, ent = ENT[it.ent || "pop"], q = it.ent === "fica" ? 1 : spring(t, a, MOLA), op = it.ent === "fica" ? 1 : clamp((t - a) / .18);
+        let { sc, x, y, r } = t >= a ? ent(q) : { sc: 0, x: 0, y: 0, r: 0 };
+        // aterrissagem: achata e volta
+        if (it.ent === "cai" && t > a) { const u = t - a - .28; if (u > 0 && u < .3) sc *= 1; d.style.transformOrigin = "50% 100%"; }
+        // movimentos [{at, x, y, s, r}]: vai de uma posição para a outra com mola
+        let mx = 0, my = 0, ms = 1, mr = 0; let px = it.x, py = it.y, ps = 1, pr = 0;
+        (it.mov || []).forEach((m) => { const k = spring(t, m.at, "settle"); const nx = m.x ?? px, ny = m.y ?? py, ns = m.s ?? ps, nr = m.r ?? pr;
+          mx += (nx - px) * k; my += (ny - py) * k; ms *= 1 + (ns / ps - 1) * k; mr += (nr - pr) * k; px = nx; py = ny; ps = ns; pr = nr; });
+        // saída
+        let so = 1; if (it.sai != null && t >= it.sai) { const z = prog(t, it.sai, it.sai + .22, ease.in), sd = it.saida || "pop"; so = sd === "corte" ? 0 : 1 - z;
+          if (sd === "pop") sc *= 1 - .35 * z; if (sd === "esq") x -= z * 260; if (sd === "dir") x += z * 260; if (sd === "cai") y += z * 200; if (sd === "sobe") y -= z * 300; }
+        const fase = it.id ? [...it.id].reduce((h, c) => h + c.charCodeAt(0), 0) : i; // mesma fase quando a figura continua na batida seguinte
+        const fl = it.flutua === false ? 0 : Math.sin(t * 1.4 + fase * 1.7) * 6;
+        const sh = (it.tremer || []).reduce((acc, k) => { const u = t - k; return u > 0 && u < .45 ? acc + Math.sin(u * 55) * 14 * (1 - u / .45) : acc; }, 0);
+        d.style.opacity = (t >= a ? op : 0) * so;
+        d.style.transform = `translate(${x + mx + sh}px, ${y + my + fl}px) rotate(${(it.r ?? 0) + r + mr}deg) scale(${sc * ms})`;
+        if (rk) { draw(rk[0], t, it.risca, .16); draw(rk[1], t, it.risca + .12, .16); }
+        if (ci) { const c = it.circ, p = spring(t, c, [16, 260, .8]); ci[0].style.opacity = t >= c ? clamp(p * 1.5) : 0; ci[0].style.transform = `scale(${.6 + .4 * p})`;
+          const u = prog(t, c + .1, c + .75, ease.out); ci[1].style.opacity = t >= c + .1 ? .7 * (1 - u) : 0; ci[1].style.transform = `scale(${1 + .4 * u})`; }
+        if (lb) lb.style.opacity = prog(t, (it.rotAt ?? a + .2), (it.rotAt ?? a + .2) + .25);
+        if (F.anima) F.anima(d, t, it, i);
+        // detalhes de objeto
+        if (it.f === "porta") { const g = d.querySelector(".folha-porta"); g.style.transformOrigin = "26px 50%"; g.style.transform = `scaleX(${it.fecha != null ? .18 + .82 * spring(t, it.fecha, "notch") : .18})`; }
+        if (it.f === "balanca") { const g = d.querySelector(".ponteiro"); g.style.transformOrigin = "140px 170px"; const [g0, g1] = it.gira || [a, a + 1];
+          g.style.transform = `rotate(${t < g0 ? -50 : t < g1 ? Math.sin((t - g0) * 14) * 70 : 40}deg)`; }
+        if (it.f === "sol") { const g = d.querySelector(".raios"); g.style.transformOrigin = "120px 120px"; g.style.transform = `rotate(${t * 30}deg)`; }
+        if (it.f === "xicara") { const g = d.querySelector(".vapor"); g.style.transform = `translateY(${-((t * 30) % 20)}px)`; g.style.opacity = .5 + .5 * Math.sin(t * 3); }
+      });
+    },
+    nada: () => () => {},
+    // o que a paciente contou: citações em serifa, em cartões que entram voando e assentam
+    citacoes(lay, o) {
+      const cs = o.itens.map((c, i) => { const e = mk("div", "cit", lay, `<b>“</b>${c.t}<b>”</b>`); Object.assign(e.style, { left: c.x + "px", top: c.y + "px" });
+        return { e, c, lado: c.x > 300 ? 1 : -1, i }; });
+      return (t) => cs.forEach(({ e, c, lado, i }) => { const p = spring(t, c.at, "pop"), q = clamp(p, 0, 1.3);
+        const fl = Math.sin(t * 1.7 + i * 1.3) * 5;
+        e.style.opacity = t >= c.at ? 1 : 0; e.style.transform = `translate(${(1 - q) * lado * 700}px, ${(1 - q) * 60 + fl}px) rotate(${(c.r ?? 0) + (1 - q) * lado * 14}deg) scale(${.9 + .1 * q})`;
+        if (c.some != null) e.style.opacity = 1 - prog(t, c.some, c.some + .25); });
+    },
+    // a folha do plano: título, itens, risco e troca, círculo, selo, X por cima, folha nova, tudo em tipografia limpa
+    folha(lay, o) {
+      const x = o.x ?? 120, y = o.y ?? 800, w = o.w ?? 800, h = o.h ?? 560, t0 = o.at ?? -1;
+      const wrap = mk("div", "", lay); Object.assign(wrap.style, { position: "absolute", inset: 0 });
+      const f = mk("div", "folha", wrap); Object.assign(f.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+      const s = svg(wrap); const el = (cls, html, st) => { const e = mk("div", cls, wrap, html); Object.assign(e.style, st); return e; };
+      const tit = o.titulo ? el("tit", o.titulo, { left: x + 48 + "px", top: y + 40 + "px" }) : null;
+      const tr = o.titulo_risca != null ? path(s, `M${x + 42} ${y + 72} H${x + 56 + (o.titulo_w ?? 360)}`) : null;
+      const tn = o.titulo_novo ? el("tit nv", o.titulo_novo.t, { left: x + 72 + (o.titulo_w ?? 360) + "px", top: y + 40 + "px" }) : null;
+      const rows = (o.linhas || []).map((r, i) => { const yy = y + 150 + i * 96;
+        const rg = mk("div", "rg", f); rg.style.top = 150 + i * 96 + 66 + "px";
+        const tx = r.t ? el("nota", r.t, { left: x + 52 + "px", top: yy + "px" }) : null;
+        const rk = r.risca != null ? path(s, `M${x + 46} ${yy + 32} H${x + 60 + (r.w ?? 360)}`) : null;
+        const nv = r.novo ? el("nota nv", r.novo.t, { left: x + 84 + (r.w ?? 360) + "px", top: yy + "px" }) : null;
+        const ci = r.circ != null ? path(s, oval(x + 52 + (r.w ?? 360) / 2, yy + 30, (r.w ?? 360) / 2 + 36, 50, 20 + i), "moss") : null;
+        const tq = r.tique != null ? path(s, tique(x + w - 110, yy + 30), "moss") : null;
+        return { r, tx, rk, nv, ci, tq }; });
+      const selo = o.selo ? el("selo", o.selo.t, { left: x + w - 330 + "px", top: y + h - 140 + "px" }) : null;
+      const xx = o.rabisco != null ? [path(s, `M${x + 40} ${y + 40} L${x + w - 40} ${y + h - 40}`, "grosso"), path(s, `M${x + w - 40} ${y + 40} L${x + 40} ${y + h - 40}`, "grosso")] : null;
+      const nova = o.nova != null ? mk("div", "folha", lay) : null;
+      if (nova) { Object.assign(nova.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+        for (let i = 0; i < 4; i++) { const rg = mk("div", "rg", nova); rg.style.top = 216 + i * 96 + "px"; }
+        if (o.nova_titulo) { const nt = mk("div", "tit", nova, o.nova_titulo); Object.assign(nt.style, { left: "45px", top: "37px" }); } }
+      const sobe = (e, a) => { if (!e) return; const p = prog(t_, a, a + .35, ease.out); e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * 26}px)`; };
+      const salta = (e, a) => { if (!e) return; const p = spring(t_, a, "pop"); e.style.opacity = t_ >= a ? 1 : 0; e.style.transform = `scale(${Math.max(0, p)})`; };
+      let t_ = 0;
+      return (t) => { t_ = t;
+        const sp = spring(t, t0, "settle"), sh = (o.tremer || []).reduce((a, k) => { const u = t - k; return u > 0 && u < .4 ? a + Math.sin(u * 60) * 12 * (1 - u / .4) : a; }, 0);
+        wrap.style.opacity = t >= t0 ? 1 : 0; wrap.style.transform = `translate(${sh}px, ${(1 - sp) * 520}px) rotate(${(1 - sp) * 6 - .8}deg)`; wrap.style.transformOrigin = `${x + w / 2}px ${y + h / 2}px`;
+        sobe(tit, o.titulo_at ?? t0 + .15); if (tr) draw(tr, t, o.titulo_risca, .2); salta(tn, o.titulo_novo?.at);
+        rows.forEach(({ r, tx, rk, nv, ci, tq }, i) => { sobe(tx, r.at ?? t0 + .3 + i * .08); if (rk) draw(rk, t, r.risca, .18); if (nv) salta(nv, r.novo.at); if (ci) draw(ci, t, r.circ, .4); if (tq) draw(tq, t, r.tique, .22); });
+        if (selo) { const k = o.selo.at, p = spring(t, k, "pop"); selo.style.opacity = t >= k ? 1 - (o.selo.some != null ? prog(t, o.selo.some, o.selo.some + .2) : 0) : 0;
+          selo.style.transform = `rotate(-8deg) scale(${2 - clamp(p, 0, 1.15)})`; }
+        if (xx) { draw(xx[0], t, o.rabisco, .22); draw(xx[1], t, o.rabisco + .18, .22); }
+        if (nova) { const q = spring(t, o.nova, "settle"); nova.style.opacity = t >= o.nova ? 1 : 0; nova.style.transform = `translate(${(1 - q) * 1000}px, ${(1 - q) * -80}px) rotate(${(1 - q) * 12 + 1.2}deg)`;
+          wrap.style.translate = `${-140 * prog(t, o.nova, o.nova + .5, ease.out)}px 0`; wrap.style.opacity = 1 - prog(t, o.nova, o.nova + .35); }
+      };
+    },
+    // o que ela contou se espalha: caderno, celular e memória (traço limpo), saindo do mesmo ponto; a memória se apaga
+    espalha(lay, o) {
+      const s = svg(lay), C = [540, 1060];
+      const itens = o.itens.map((it, i) => {
+        const g = document.createElementNS(NS, "g"); s.appendChild(g); const [X, Y] = it.pos; const ps = [];
+        const P = (d, c) => { const p = path(g, d, c); ps.push(p); return p; };
+        if (it.tipo === "caderno") { P(`M${X - 120} ${Y - 150} h240 a14 14 0 0 1 14 14 v272 a14 14 0 0 1 -14 14 h-240 z`); for (let k = 0; k < 6; k++) P(`M${X - 136} ${Y - 112 + k * 50} h32`); }
+        if (it.tipo === "celular") P(`M${X - 100} ${Y - 170} h200 a28 28 0 0 1 28 28 v284 a28 28 0 0 1 -28 28 h-200 a28 28 0 0 1 -28 -28 v-284 a28 28 0 0 1 28 -28 z`);
+        if (it.tipo === "memoria") P(oval(X, Y, 150, 150, 0));
+        const lab = mk("div", "lab", lay, it.rotulo); Object.assign(lab.style, { left: X - 120 + "px", top: Y + (it.tipo === "memoria" ? 172 : 196) + "px" });
+        const fr = mk("div", "frag", lay, it.frag); Object.assign(fr.style, { left: X - 130 + "px", top: Y - 26 + "px", width: "260px" });
+        return { it, g, ps, lab, fr, i };
+      });
+      return (t) => itens.forEach(({ it, g, ps, lab, fr, i }) => {
+        const p = spring(t, it.at, "pop"), [X, Y] = it.pos, dx = (C[0] - X) * (1 - p), dy = (C[1] - Y) * (1 - p), sc = .3 + .7 * clamp(p, 0, 1.15);
+        const fl = Math.sin(t * 1.5 + i * 2) * 6, rr = (1 - clamp(p, 0, 1.1)) * (i - 1) * 25;
+        const tf = `translate(${dx}px, ${dy + fl}px) rotate(${rr}deg) scale(${sc})`;
+        g.style.transformOrigin = `${X}px ${Y}px`; g.style.transform = tf; g.style.opacity = t >= it.at ? 1 : 0;
+        ps.forEach((q) => (q.style.strokeDashoffset = 1 - prog(t, it.at, it.at + .35, ease.out)));
+        [lab, fr].forEach((e) => { e.style.transformOrigin = `${X - e.offsetLeft}px ${Y - e.offsetTop}px`; e.style.transform = tf; });
+        lab.style.opacity = prog(t, it.at + .2, it.at + .45);
+        // antes de ir para o lugar, a frase espera no meio, junto com as outras (o que ela contou, ainda inteiro)
+        const ini = o.inicio ?? it.at, fo = prog(t, ini, ini + .3);
+        if (t < it.at + .6) { const q = clamp(p, 0, 1.1), mx = (C[0] - X) * (1 - q), my = (C[1] - 200 + i * 100 - Y) * (1 - q);
+          fr.style.transform = `translate(${mx}px, ${my + fl}px) rotate(${(1 - q) * (i - 1) * 4}deg) scale(${1.25 - .25 * q})`; }
+        const ap = it.apaga != null ? prog(t, it.apaga, it.apaga + .9, ease.inOut) : 0;
+        fr.style.opacity = fo * (1 - .85 * ap); fr.style.filter = `blur(${ap * 9}px)`;
+      });
+    },
+    // a dúvida: a palavra em serifa, circulada; o marca-texto pula entre as duas opções; a interrogação fica
+    duvida(lay, o) {
+      const s = svg(lay), y0 = o.y ?? 800;
+      const pal = mk("div", "pal", lay, o.palavra); Object.assign(pal.style, { left: "150px", top: y0 + "px" });
+      const ci = path(s, oval(150 + (o.pw ?? 250) / 2, y0 + 80, (o.pw ?? 250) / 2 + 56, 92, 5), "moss");
+      const ops = o.opcoes.map((op, i) => { const e = mk("div", "op", lay); Object.assign(e.style, { left: "150px", top: y0 + 250 + i * 130 + "px" });
+        const m = mk("span", "mk", e, op.t); return { op, e, m }; });
+      const q = mk("div", "pal q", lay, "?"); Object.assign(q.style, { left: "700px", top: y0 + 150 + "px" });
+      return (t) => { const pp = spring(t, o.at, "pop"); pal.style.opacity = t >= o.at ? 1 : 0; pal.style.transform = `scale(${Math.max(0, pp)})`; draw(ci, t, o.at + .25, .4);
+        const tr = (o.troca || []).filter((k) => k <= t); const ativo = tr.length ? (tr.length - 1) % 2 : -1, ult = tr.length ? tr[tr.length - 1] : 0;
+        ops.forEach(({ op, e, m }, i) => { const p = prog(t, op.at, op.at + .35, ease.out); e.style.opacity = p; e.style.transform = `translateX(${(1 - p) * -40}px)`;
+          m.style.setProperty("--p", i === ativo ? prog(t, ult, ult + .18, ease.out) : (i === 1 - ativo && ult ? 1 - prog(t, ult, ult + .12) : 0)); });
+        const qp = spring(t, o.tq, "pop"); q.style.opacity = t >= o.tq ? 1 : 0; q.style.transform = `scale(${Math.max(0, qp)}) rotate(${Math.sin((t - o.tq) * 6) * 6}deg)`; };
+    },
+    // a fila: folhas entrando de lado e assentando na pilha, cada uma com um nome
+    pilha(lay, o) {
+      const fs = o.itens.map((it, i) => { const f = mk("div", "folha", lay);
+        Object.assign(f.style, { left: "170px", top: 900 - i * 30 + "px", width: "640px", height: "420px", zIndex: i });
+        const h = mk("div", "tit", f, it.t); Object.assign(h.style, { left: "45px", top: "37px" });
+        for (let k = 0; k < 3; k++) { const rg = mk("div", "rg", f); rg.style.top = 160 + k * 80 + "px"; }
+        return { f, it, r: (rand(i + 4) - .5) * 8 }; });
+      return (t) => fs.forEach(({ f, it, r }) => { const p = spring(t, it.at, "settle");
+        f.style.opacity = t >= it.at ? 1 : 0; f.style.transform = `translate(${(1 - p) * 1000}px, ${(1 - p) * 100}px) rotate(${r * clamp(p, 0, 1.2) + (1 - p) * 16}deg)`; });
+    },
+    // convite: cinco nutris, duas escolhidas; o bilhete "Quero testar" vira avião de papel e voa até a Cauly
+    convite(lay, o) {
+      const s = svg(lay), y0 = o.y ?? 860;
+      const cs = o.nutris.map((l, i) => { const cx = 200 + i * 170; const c = mk("div", "nut", lay, l); Object.assign(c.style, { left: cx - 60 + "px", top: y0 - 60 + "px" });
+        const sel = o.sel.includes(i); const tq = sel ? path(s, tique(cx - 26, y0 + 4, .95), "branco") : null; return { c, tq, i, sel }; });
+      const bil = mk("div", "folha bil", lay, o.msg); Object.assign(bil.style, { left: "190px", top: y0 + 170 + "px" });
+      const ax = 470, ay = y0 + 260, bx = 840, by = y0 - 20;
+      const trilha = path(s, `M${ax} ${ay} C ${ax + 140} ${ay + 180} ${bx - 160} ${by + 300} ${bx - 30} ${by + 60}`, "ponto");
+      const av = document.createElementNS(NS, "g"); s.appendChild(av);
+      [["M-70 8 L76 -46 L-14 54 Z", "cheio"], ["M-70 8 L-6 20 L-14 54", ""], ["M-6 20 L76 -46", ""]].forEach(([d, c]) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); if (c) p.setAttribute("class", c); av.appendChild(p); });
+      const arr = mk("div", "para", lay, o.para || "@caulyapp"); Object.assign(arr.style, { left: "600px", top: by - 150 + "px" });
+      const curva = (u) => { const m = 1 - u; return [m * m * m * ax + 3 * m * m * u * (ax + 140) + 3 * m * u * u * (bx - 160) + u * u * u * (bx - 30), m * m * m * ay + 3 * m * m * u * (ay + 180) + 3 * m * u * u * (by + 300) + u * u * u * (by + 60)]; };
+      return (t) => {
+        const dim = t > o.tnota ? 1 - .75 * prog(t, o.tnota, o.tnota + .3) : 1;
+        cs.forEach(({ c, tq, i, sel }) => { const p = spring(t, o.at + i * .09, "pop"); c.style.opacity = (t >= o.at + i * .09 ? 1 : 0) * dim;
+          const ps = sel ? spring(t, o.tsel + (i === o.sel[1] ? .25 : 0), "pop") : 0;
+          c.style.transform = `scale(${Math.max(0, p) * (1 + .12 * clamp(ps, 0, 1.2) - .12 * clamp(ps - 1, 0, 1))})`; c.classList.toggle("on", sel && ps > .05);
+          if (tq) { draw(tq, t, o.tsel + (i === o.sel[1] ? .3 : .05), .2); tq.style.opacity = dim; } });
+        const ps = spring(t, o.tnota, "pop"), vo = prog(t, o.tvoo, o.tvoo + .22, ease.in);
+        bil.style.opacity = (t >= o.tnota ? 1 : 0) * (1 - vo); bil.style.transform = `scale(${Math.max(0, ps) * (1 - vo * .7)}) rotate(${-2 - vo * 20}deg)`;
+        const u = prog(t, o.tvoo + .08, o.tvoo + .95, ease.inOut);
+        trilha.style.opacity = u > 0 ? 1 : 0; trilha.style.clipPath = `inset(0 ${100 - clamp(u * 1.08) * 100}% 0 0)`;
+        const [px, py] = curva(u), [qx, qy] = curva(Math.min(1, u + .01)); const ang = Math.atan2(qy - py, qx - px) * 180 / Math.PI + 30;
+        av.setAttribute("transform", `translate(${px} ${py}) rotate(${ang}) scale(${1.1 + .5 * Math.sin(Math.PI * u)})`);
+        av.style.opacity = u > 0 ? (u < 1 ? 1 : 1 - prog(t, o.tvoo + .95, o.tvoo + 1.15)) : 0;
+        const ap = spring(t, o.tvoo + .85, "pop"); arr.style.opacity = t >= o.tvoo + .85 ? 1 : 0; arr.style.transform = `scale(${Math.max(0, ap)})`;
+      };
+    },
+    fim(lay, o) { const f = mk("div", "fim", lay); const l = mk("div", "", f); Cauly.logo(l, "../../", "dark");
+      return (t) => { const p = spring(t, o.at, "pop"); f.style.opacity = prog(t, o.at, o.at + .2); f.style.transform = `scale(${.7 + .3 * p})`; }; },
+  };
+
+  /* ---------- batidas: cada uma num lugar da folha; a câmera anda de uma para a outra ---------- */
+  const DIR = [[1, 0], [0, 1], [1, 0], [0, -1], [1, 0], [0, 1], [-1, 0], [0, 1], [1, 0], [0, -1], [1, 0], [0, 1]];
+  let wx = 0, wy = 0;
+  const BS = D.beats.map((b, i) => {
+    const dir = i ? (b.dir || DIR[(i - 1) % DIR.length]) : [0, 0];
+    if (i && !D.cortes) { wx += dir[0] * 1260; wy += dir[1] * 2100; }
+    const lay = mk("div", "bt", frame); lay.style.zIndex = i + 1;
+    const tx = mk("div", "", lay); Object.assign(tx.style, { position: "absolute", inset: 0, zIndex: 20 });
+    const rot = null; // rótulo no topo removido em 02/11 (Diego: cara de vídeo feito por IA)
+    const bl = (b.blocos || []).map((B) => bloco(tx, B));
+    if (b.meio) { if (rot) rot.style.top = "700px"; bl.forEach((o) => (o.el.style.top = "760px")); }
+    const o = b.obj || {}, ti = o.tipo || "nada";
+    // objetos pequenos crescem a partir do topo da zona de baixo (y 760); folha e pilha já vêm no tamanho
+    const esc = o.esc ?? ({ citacoes: 1.0, duvida: 1.12, convite: 1.1 }[ti] || 1);
+    const host = mk("div", "", lay); Object.assign(host.style, { position: "absolute", inset: 0, transformOrigin: "540px 760px" });
+    const ob = OBJ[ti](host, o);
+    return { b, lay, tx, host, esc, rot, bl, ob, wx, wy, dir, i };
+  });
+  // câmera (centro no mundo, escala) e o "atraso" dos objetos no caminho (paralaxe)
+  function camera(t) {
+    let k = 0; for (let i = 1; i < BS.length; i++) if (t >= BS[i].b.at - PAN) k = i;
+    const cur = BS[k], prev = BS[Math.max(0, k - 1)];
+    const p = k ? prog(t, cur.b.at - PAN, cur.b.at, ease.inOut) : 1;
+    let cx = prev.wx + (cur.wx - prev.wx) * p + 540, cy = prev.wy + (cur.wy - prev.wy) * p + 960;
+    const dentro = clamp((t - cur.b.at) / Math.max(1, (cur.b.end ?? cur.b.at + 3) - cur.b.at));
+    let s = D.cortes ? 1 + .02 * Math.sin(Math.PI * p) : (1 - .2 * Math.sin(Math.PI * p)) * (1 + .04 * (p < 1 ? 0 : dentro));
+    // abertura: começa colado no texto e abre (zoom0 = escala inicial, foco = ponto da folha)
+    if (cur.b.zoom0) { const z = prog(t, cur.b.at, cur.b.at + (cur.b.tzoom ?? .9), ease.inOut), [fx, fy] = cur.b.foco || [540, 500];
+      s *= cur.b.zoom0 + (1 - cur.b.zoom0) * z; cx += (fx - 540) * (1 - z); cy += (fy - 960) * (1 - z); }
+    // soco de câmera nas palavras fortes
+    (cur.b.punch || []).forEach((a) => { const u = t - a; if (u > 0 && u < .5) s *= 1 + .07 * Math.exp(-u * 9) * Math.sin(Math.min(u * 18, Math.PI)); });
+    let sx = 0, sy = 0; (cur.b.shake || []).forEach((a) => { const u = t - a; if (u > 0 && u < .35) { const e = 1 - u / .35; sx += Math.sin(u * 70) * 16 * e; sy += Math.cos(u * 55) * 10 * e; } });
+    const lag = D.cortes ? 0 : Math.sin(Math.PI * p) * 160;
+    return { cx: cx + sx, cy: cy + sy, s, lag: [cur.dir[0] * lag, cur.dir[1] * lag] };
+  }
+  const seek = (t) => {
+    const { cx, cy, s, lag } = camera(t);
+    // nos cortes a grade fica parada e nítida (escala 1, posição inteira): sem moiré quando o conteúdo dá soco
+    const gs = D.cortes ? 1 : s, g = CEL * gs, ox = D.cortes ? 0 : (540 - cx * s), oy = D.cortes ? 0 : (960 - cy * s);
+    grade.style.backgroundSize = `${g * 5}px ${g * 5}px, ${g * 5}px ${g * 5}px, ${g}px ${g}px, ${g}px ${g}px`;
+    grade.style.backgroundPosition = `${ox}px ${oy}px, ${ox}px ${oy}px, ${ox}px ${oy}px, ${ox}px ${oy}px`;
+    BS.forEach(({ b, lay, tx, host, esc, rot, bl, ob, wx: x, wy: y, i }) => {
+      const nxt = BS[i + 1]; const vis = t >= b.at - PAN - .3 && (!nxt || t < nxt.b.at + (D.cortes ? .3 : .1));
+      lay.style.display = vis ? "block" : "none"; if (!vis) return;
+      lay.style.transform = `translate(${(x - cx) * s + 540}px, ${(y - cy) * s + 960}px) scale(${s})`;
+      // objetos chegam um pouco atrás do texto (profundidade) e respiram parados
+      host.style.transform = `translate(${lag[0]}px, ${lag[1] + Math.sin(t * 1.2 + (D.cortes ? 0 : i)) * 4}px) scale(${esc})`;
+      tx.style.transform = `translate(${-lag[0] * .25}px, ${-lag[1] * .25}px)`;
+      if (rot) { const a = Math.min(b.at - .1, b.blocos?.[0]?.at ?? b.at); const p = prog(t, a, a + .4); rot.style.opacity = p; rot.firstChild.style.transform = `scaleX(${p})`; rot.style.translate = `${(1 - p) * -30}px 0`; }
+      bl.forEach((o) => textoSeek(o, t)); ob(t);
+    });
+  };
+  await Cauly.stage({ width: W, height: H, duration: D.duration, fps: D.fps, timeline: Object.fromEntries(D.beats.map((b, i) => ["b" + (i + 1), b.at])), seek });
+})();
+</script>
+</body>
+</html>

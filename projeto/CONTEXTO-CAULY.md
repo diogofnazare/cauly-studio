@@ -275,13 +275,18 @@ selo final. Toda transição é motivada por algo na tela. Sem wipe genérico.
 
 ---
 
-# Carrosséis: os 6 modelos
+# Carrosséis: modelos 1, 2 e 6
 
 _Fonte: `docs/carrossel-modelos.md`_
 
-# Carrossel editorial: os 6 modelos aprovados
+# Carrossel editorial: os 3 modelos em uso (1, 2 e 6)
 
 Template: `templates/carrossel-editorial`. Brief de referência de cada modelo em `briefs/modelos/`.
+
+**Desde 25/10/2026 só os modelos 1, 2 e 6 são usados e servem de referência para criar conteúdo.** Os modelos 3, 4 e 5
+saíram por decisão do Diego: os briefs ficam guardados em `briefs/modelos/pausados/` e não devem ser usados nem
+copiados até virem modelos novos aprovados. A numeração 1, 2 e 6 continua a mesma.
+
 Para criar um carrossel novo, copie o brief do modelo, troque copy e fotos, e renderize:
 
 ```
@@ -292,9 +297,6 @@ python engine/render.py slides templates/carrossel-editorial --data briefs/X.jso
 |---|---|---|---|---|
 | 1 | Foto com legenda | `1-foto-legenda.json` | Narrativa de dor ou rotina, uma cena por slide | `capa` → `legenda` → `fim` com foto |
 | 2 | Duas fotos | `2-duas-fotos.json` | A mesma narrativa em pares de cena (antes/depois, causa/efeito) | `capa` → `duas` → `fim` com foto |
-| 3 | Lista · preto | `3-lista-preto.json` | **Listas**: 3 perguntas, 5 dicas, 5 podcasts, 5 maneiras de... | `capa` → `topico` com `lado` → `topico` com `ui` (plataforma) → `fim` |
-| 4 | Lista · branco | `4-lista-branco.json` | Igual ao 3, em fundo branco | igual ao 3, com `"tema": "claro"` |
-| 5 | Foto de fundo | `5-foto-fundo.json` | Passo a passo ou perguntas com peso emocional, foto inteira | `capa` → `fototexto` → `topico` com `ui` (escuro) → `frase` com foto |
 | 6 | Manchete com foto | `6-manchete-foto.json` | Tema clínico ou notícia, com dado e fonte | `manchete` → `fototexto` → `numero` (escuro) → `fim` com foto |
 
 ## Regras de cada modelo
@@ -315,28 +317,24 @@ No slide, use `"veu": {"top": .72, "mid": .08, "bot": .78}` para o mockup não e
 - O amarelo é exclusivo deste modelo (ver `brand/tokens.css`). Capa e fim seguem a paleta.
 - As duas fotos de cada slide precisam ter a mesma família de cor.
 
-**3 e 4 · Lista (preto e branco)**
-- Formato dos carrosséis de lista da Tay na Vinci, nas fontes e cores da Cauly.
-- Título em DM Serif, sem aspas e sem numeração.
-- Imagem vertical à direita. Todo o texto fica na coluna à esquerda, centralizado na altura da imagem: 2 parágrafos no mesmo estilo, destaque verde só no segundo.
-- Um item da lista por slide.
-- O slide de plataforma (`"ui": true`) usa um recorte real da Cauly, leva a etiqueta "dados fictícios" e não inventa tela.
-
-**5 · Foto de fundo**
+**6 · Manchete com foto**
 - Rótulo pequeno sem caixa e título no topo à esquerda.
 - Apoio embaixo em branco, com destaque verde só nas palavras-chave.
-
-**6 · Manchete com foto**
-- Mesma estrutura de texto do 5.
 - Número com fonte citada na tela.
 - O fim fica centralizado sobre a foto, com gradiente e logo logo abaixo da mensagem.
+
+## Listas, passo a passo e perguntas
+Enquanto não houver modelo novo, use o **1** (um item por cena) ou o **6** (quando o item tem dado com fonte).
+Não recrie o layout de lista dos antigos 3 e 4.
 
 ## Regras que valem para todos
 - Rodapé com `@caulyapp` e seta. Sem marca nem contador de slides no topo; o topo só aparece com etiqueta obrigatória (ex.: "Na Cauly · dados fictícios").
 - Fontes: DM Serif Display para títulos, Plus Jakarta Sans para o resto, **sem itálico** (nem na capa nem no fim). Cores só de `brand/tokens.css`.
 - Nada de etiqueta verde em caixa no topo.
-- Fim sempre na mesma linguagem visual do resto do carrossel: com foto nos modelos de foto, liso nos de lista.
+- Fim sempre na mesma linguagem visual do resto do carrossel, com foto.
 - Fotos só de fontes livres (Pexels) ou do time.
+- **Nenhuma foto de post já publicado entra em outro post**, nem do mesmo modelo nem de outro. Antes do render,
+  `python engine/tools/acervo.py checar briefs/X.json`; depois de publicar, `acervo.py publicar briefs/X.json`.
 - Abrir e conferir a contact sheet antes de entregar.
 
 
@@ -362,7 +360,21 @@ legenda palavra a palavra gerada da voz, texto na tela fora das faixas de 250 px
 ## Quando usar cada formato de edição
 - **Motion da plataforma:** o assunto é a Cauly fazendo algo. Câmera vai até o controle, ação real, resultado.
 - **Post animado (sem explicação):** uma cena de dor que se entende sozinha; ritmo pela música.
-- **Narrado:** precisa explicar, opinar ou contar bastidor. A voz conduz; imagem muda a cada 2–4 s.
+- **Narrado:** precisa explicar, opinar ou contar bastidor. A voz conduz; imagem muda a cada 2–4 s, com motion próprio
+  como base e b-roll de apoio (ver seção abaixo).
+
+## Motion próprio é pilar da edição (decisão do Diogo, 25/10/2026)
+O estilo da Cauly não é "b-roll do Pexels com legenda". O que mais funcionou no manifesto foram as cenas criadas
+em código: cenários, objetos, metáforas e animações próprias, **e não só a interface da plataforma**.
+- **Motion conta a história, b-roll dá clima.** Conceito, processo, comparação, metáfora ou o produto trabalhando:
+  cena de motion. Cena concreta do dia a dia (noite, teclado, celular vibrando): b-roll pode entrar.
+- **Proporção:** b-roll em no máximo um terço das batidas. Referência: manifesto v6, 5 clipes em 14 segmentos.
+- **Três tipos de motion, não só tela:** (1) objetos e cenários desenhados (cards de caderno, WhatsApp, planilha,
+  relógio, cenas 3D); (2) metáforas animadas (multidão, gigante, caos que vira ordem); (3) tela real da Cauly.
+- **Objetos persistentes:** o mesmo objeto atravessa cenas e muda de estado (os cards do caos viram o resumo).
+- **Cena nova quando nenhuma serve:** se a fala pede uma imagem que não existe em `docs/motion-cenas.md`,
+  desenhar um `kind` novo no template em vez de cair no b-roll genérico, e registrar no catálogo.
+- No roteiro, a coluna de imagem diz em cada batida **motion (qual cena)** ou **b-roll (qual clipe)**.
 
 ## Regras de edição (todas)
 - Primeiro frame já em movimento; gancho em texto grande no centro.
@@ -394,7 +406,9 @@ _Fonte: `docs/motion-cenas.md`_
 
 # Cenas de motion (templates/reels-dinamico)
 
-Regra de uso: **vídeo do Pexels para clima, motion desenhado em código para contar a história.**
+Regra de uso: **vídeo do Pexels para clima, motion desenhado em código para contar a história.** Motion próprio é
+pilar do estilo (decisão de 25/10/2026, detalhes em `docs/reels-modelos.md`): b-roll em no máximo um terço das batidas,
+e quando nenhuma cena abaixo serve, cria-se um `kind` novo em vez de cair no b-roll genérico.
 Sempre que a fala descreve algo abstrato (um conceito, um processo, uma comparação, o produto trabalhando),
 a cena é motion, não b-roll. B-roll entra quando a fala é uma cena do dia a dia (noite, teclado, relógio).
 
@@ -459,6 +473,140 @@ Antes e depois · Cena reconhecível
 
 ---
 
+# Legendas e hashtags
+
+_Fonte: `docs/legendas.md`_
+
+# Legendas e hashtags
+
+> Toda peça sai com legenda. Ela não é um extra depois do render: é escrita junto com a copy, entra no
+> brief (campo `legenda`) e é checada com `python engine/tools/legenda.py checar briefs/X.json`.
+> Exemplos aplicados às peças já feitas: `docs/legendas-exemplos.md`.
+
+## 1. Quanto escrever: a legenda completa a peça
+
+A regra de bolso é inversa ao texto da peça. **Quanto mais a peça já explica, menor a legenda.**
+Antes de escrever, classifique a peça em `densidade`:
+
+| densidade | Quando | Exemplos | Instagram (caracteres) |
+|---|---|---|---|
+| `explicativa` | A peça conta a história inteira (narrativa slide a slide, Reels narrado) | Carrossel modelo 1 e 2, Reels com a voz do Diogo | 150 a 450 |
+| `media` | A peça mostra o dado ou a dica, mas o contexto e a fonte cabem melhor na legenda | Carrossel modelo 6 (dado, notícia, régua, recorte), post de número | 350 a 900 |
+| `enxuta` | A peça é uma frase, uma imagem ou um movimento sem fala | Post estático de frase, post animado, motion da plataforma sem voz | 600 a 1.800 |
+
+- **Explicativa:** não repita o que está nos slides ou na voz. Uma ou duas frases que dão o recorte da
+  cena com outras palavras, a virada em uma linha e o CTA.
+- **Média:** traga o que a peça não tem espaço para dizer: o número por extenso com ano e local, por que
+  importa na consulta, e a fonte completa.
+- **Enxuta:** é a legenda que carrega o conteúdo. Estrutura de mini-texto: cena concreta, virada,
+  o que muda na rotina, pergunta. Parágrafos de 1 a 3 frases, com linha em branco entre eles.
+
+## 2. Estrutura (Instagram, todas as famílias)
+
+1. **Primeira linha (até ~125 caracteres):** é o que aparece antes do "mais". Gancho com a palavra de busca
+   do tema (nutricionista, prontuário, consultório, retorno, diabetes...). Complementa a capa, não copia.
+2. **Corpo:** na densidade certa (tabela acima). Uma ideia por parágrafo. Dor como cena, nunca abstrata.
+3. **Fonte:** todo número da peça ou da legenda tem linha própria `Fonte: autor, título, ano.`
+   Hora e duração de uma cena ("21h", "três horas") são parte da história e não pedem fonte.
+4. **CTA:** uma ação só, **a mesma da peça** (se o slide final pede comentário, a legenda pede comentário).
+5. **Hashtags:** até 5, na última linha, depois de uma linha em branco.
+
+O que não entra: emoji, exclamação, itálico, nome de concorrente, nome comercial de remédio,
+"cliente" (é paciente), "revolucionário", "transforme", "potencialize", "inovador", "ecossistema",
+e nada que sugira que a nutri trabalhe menos ou descanse (a mensagem é "não precisava ser assim").
+Setas e pontos (`→`, `·`) continuam sendo os únicos ícones de texto. Legenda de dor não vende produto:
+a Cauly só aparece em post de produto.
+
+### CTA por objetivo
+
+| Objetivo | CTA | Quando |
+|---|---|---|
+| Conversa | "Conta nos comentários." / pergunta sobre a dor | Narrativa de dor (modelo 1, 2) |
+| Envio | "Manda para uma colega que está assim agora." | Reels de rotina, cena muito reconhecível |
+| Salvamento | "Salve para a próxima consulta." | Dica clínica, dado, data (modelo 6) |
+| Site | "→ cauly.co" | Só post de produto |
+
+## 3. Hashtags
+
+Desde dezembro de 2025 o Instagram aceita **no máximo 5 hashtags por post** (feed, carrossel e Reels),
+contando as da legenda e as dos comentários juntas. Hashtag em comentário não ajuda a busca: tudo vai na legenda.
+Hoje a busca lê mais as **palavras da legenda, o texto na tela e a fala do Reels** do que as hashtags,
+então a palavra-chave precisa estar no texto e as hashtags só confirmam o assunto.
+
+**Fórmula das 5:** 1 de quem (nicho) + 2 do tema da peça + 1 da rotina/dor + 1 livre (variação ou data).
+Minúsculas, sem acento, sem espaço. Nunca a mesma combinação em dois posts seguidos.
+
+Quem lê a Cauly é a **nutricionista**, não a paciente. Hashtag de público final (#emagrecimento,
+#dieta, #vidasaudavel) traz seguidor errado. Exceção: peça feita para a nutri **mandar para a paciente**
+pode levar uma tag de público (ex.: #comidadeverdade no recorte do Guia Alimentar).
+
+### Banco por tema
+
+| Grupo | Hashtags |
+|---|---|
+| Quem (nicho) | #nutricionista #nutricionistas #nutricao #nutri #vidadenutricionista |
+| Rotina e gestão | #rotinadenutricionista #consultoriodenutricao #gestaodeconsultorio #consultorioproprio #nutricionistaempreendedora |
+| Prontuário e consulta | #prontuarioeletronico #anamnese #atendimentonutricional #registroalimentar |
+| Retorno e adesão | #adesaoaotratamento #acompanhamentonutricional |
+| Clínico | #nutricaoclinica #obesidade #diabetes #glicemia #hipertensao #sodio #massamagra #glp1 |
+| Guias e dados | #guiaalimentar #vigitel |
+| Datas | #diamundialdodiabetes (14/11) #diadonutricionista (31/8) |
+| Público final (só exceção) | #comidadeverdade #alimentacaosaudavel |
+
+**Nunca usar:** #reels #viral #explore #fyp #foryou #instagood #love, nome de concorrente, nome comercial
+de remédio (use o princípio ativo ou a classe, como #glp1).
+
+Este banco é um ponto de partida: o volume de cada tag não foi medido. Todo mês, olhe nos insights quais
+posts vieram de "Hashtags" e "Busca", e troque as tags que não trazem ninguém. Registre aqui o que mudou.
+
+## 4. Por rede
+
+| | Instagram | TikTok | Threads |
+|---|---|---|---|
+| Limite | 2.200 caracteres; ~125 antes do "mais" | ~150 caracteres aparecem no feed | 500 caracteres por post |
+| Hashtags | até 5, na legenda | 3 a 5, na legenda | 1 tag de tópico |
+| Tom | Estrutura da seção 2 | Direto: palavra-chave e pergunta logo no começo, sem fonte longa | Conversa: o texto se sustenta sem a imagem, termina em pergunta |
+| Peça | Todas | Reels e carrossel em modo foto | Carrossel e estático (imagem junto), Reels opcional |
+
+- **Reels e TikTok:** fala, texto na tela e legenda usam a **mesma palavra-chave** nos primeiros segundos.
+  A plataforma entende o assunto quando os três concordam.
+- **Threads:** a tag de tópico é uma só, escolhida entre `Nutrição`, `Nutricionistas` ou o tema clínico
+  (`Diabetes`, `Obesidade`). O texto conta a cena em prosa curta; é a versão em que a legenda mais
+  se parece com um post de texto.
+- **Texto alternativo** (Instagram, configurações avançadas): uma frase descrevendo a imagem e o texto da capa.
+  Ajuda acessibilidade e busca. Vai no campo `alt` do brief.
+
+## 5. No brief
+
+```json
+"legenda": {
+  "densidade": "explicativa",
+  "instagram": "Primeira linha com a palavra-chave.\n\nCorpo.\n\nCTA.",
+  "hashtags": ["#nutricionista", "#rotinadenutricionista", "#consultoriodenutricao"],
+  "alt": "Descrição da capa para leitor de tela.",
+  "tiktok": "Versão curta para o TikTok.",
+  "tiktok_hashtags": ["#nutricionista", "#nutri"],
+  "threads": "Versão em prosa, até 500 caracteres.",
+  "threads_tag": "Nutrição"
+}
+```
+
+- `python engine/tools/legenda.py checar briefs/X.json` aponta emoji, exclamação, palavra proibida, hashtags
+  demais ou genéricas, número sem linha de fonte, tamanho fora da densidade e Threads acima de 500.
+- `python engine/tools/legenda.py exportar briefs/X.json` grava `out/X-legenda.md` com cada versão pronta
+  para copiar, e é esse arquivo que vai junto com os PNGs ou o MP4 na entrega.
+
+## 6. Autochecagem
+
+- A primeira linha faz sentido sozinha e tem a palavra que a nutri buscaria?
+- A legenda repete o que a peça já disse? Se sim, corte.
+- Todo número tem fonte? O CTA é o mesmo da peça?
+- As 5 hashtags falam com nutricionista e com o tema desta peça, não de qualquer post?
+- Leia em voz alta: soa sereno e direto, como o resto da Cauly?
+
+
+---
+
 # Roteirista (método)
 
 _Fonte: `.claude/skills/roteiro/SKILL.md`_
@@ -466,15 +614,19 @@ _Fonte: `.claude/skills/roteiro/SKILL.md`_
 # Roteiro (papel do roteirista)
 
 Leia antes: `brand/brand.md` (voz), `brand/DORES.md` (cenas de dor), `docs/reels-modelos.md` (R1–R5),
-`docs/ganchos.md` (o que já funcionou) e, para carrossel, `docs/carrossel-modelos.md`.
+`docs/ganchos.md` (o que já funcionou), `docs/legendas.md` (legenda e hashtags) e, para carrossel, `docs/carrossel-modelos.md`.
 
 ## Entrega (sempre neste formato)
 1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e por quê, em uma linha.
 2. **3 ganchos** de tipos diferentes, cada um com: frase falada (≤ 12 palavras), texto na tela (≤ 8 palavras),
    o que aparece no primeiro frame (com movimento).
-3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem.
+3. **Roteiro com tempos**: uma linha por batida (2–6 s), colunas tempo · fala · texto na tela · imagem. Na imagem,
+   dizer se é **motion** (qual cena de `docs/motion-cenas.md`, ou cena nova a criar) ou **b-roll**; b-roll em no máximo
+   um terço das batidas, só para cena concreta do dia a dia.
 4. **Fecho**: uma ação só (comentar ou mandar para uma colega).
-5. **Pendências**: todo número sem fonte e toda afirmação que o fundador precisa confirmar.
+5. **Legenda** (`docs/legendas.md`): densidade da peça, legenda do Instagram com até 5 hashtags, texto alternativo,
+   versão TikTok (Reels) e Threads (carrossel). Vai para o campo `legenda` do brief.
+6. **Pendências**: todo número sem fonte e toda afirmação que o fundador precisa confirmar.
 
 ## Como escrever para a voz do fundador
 - Primeira pessoa ("a gente", "eu"), frases de até 15 palavras, uma ideia por frase.
@@ -533,22 +685,31 @@ qualquer agente que leia este arquivo / `AGENTS.md`.
 | Família | Template | Saída | Skill |
 |---|---|---|---|
 | Post estático | `templates/post-estatico` | PNG 1080×1350 | `post-estatico` |
-| Carrossel | `templates/carrossel-editorial` (6 modelos em `briefs/modelos/`, guia em `docs/carrossel-modelos.md`) | PNGs 1080×1350 | `carrossel` |
+| Carrossel | `templates/carrossel-editorial` (modelos 1, 2 e 6 em `briefs/modelos/`, guia em `docs/carrossel-modelos.md`) | PNGs 1080×1350 | `carrossel` |
 | Post animado | `templates/post-animado` | MP4 4:5 ou 9:16 | `post-animado` |
 | Motion no app | `templates/motion-app` | MP4 9:16 | `motion-app` |
 | Vídeo narrado com b-roll | `templates/video-narrado` | MP4 9:16 + áudio | `video-narrado` |
 
 ## Fluxo padrão
-pauta → brief JSON em `briefs/` → **mostrar o plano ao usuário** → render → `revisao-de-frames` → corrigir → entregar em `out/`.
+pauta → brief JSON em `briefs/` (com o bloco `legenda`) → **mostrar o plano ao usuário** (copy, peça e legenda) → render →
+`revisao-de-frames` → corrigir → `legenda.py checar` → entregar em `out/` a peça e `out/X-legenda.md`.
 
 ## Comandos
 ```
 python engine/render.py still  templates/post-estatico --data briefs/X.json --out out/X.png
-python engine/render.py slides templates/carrossel     --data briefs/X.json --outdir out/X --sheet
+python engine/render.py slides templates/carrossel-editorial --data briefs/X.json --outdir out/X --sheet
 python engine/render.py sheet  templates/<família>     --data briefs/X.json --out out/X-sheet.png [--every 0.5] [--from 9 --to 12]
 python engine/render.py video  templates/<família>     --data briefs/X.json --out out/X.mp4 [--draft] [--audio voz.wav] [--music trilha.mp3]
+python engine/tools/legenda.py checar briefs/X.json      # regras da legenda (docs/legendas.md)
+python engine/tools/legenda.py exportar briefs/X.json    # out/X-legenda.md pronto para copiar
 python engine/serve.py         # preview no navegador com play/scrub
 ```
+- **Início de sessão (nuvem ou local):** rode `./setup.sh`. Ele instala o que falta, clona o acervo, cria os atalhos
+  `assets/acervo` e `assets/fotos/pexels`, lista fotos de briefs que faltam no acervo e faz um render de teste.
+- Carrosséis com slides `layout`/`title` (anteriores aos 6 modelos) são do template legado `templates/carrossel`;
+  os atuais (`t`/`titulo`) usam `templates/carrossel-editorial`. Brief no template errado sai em branco.
+- Na nuvem, a rede só libera npm, PyPI e GitHub: Pexels, Unsplash, CDNs e Google Fonts não baixam por script.
+  Mídia nova entra pelo Chrome do Diogo e vai para o acervo.
 
 ## Fonte da verdade
 O repositório **Cauly Video Studio** (`diogofnazare/cauly-content-studio`) é a referência canônica de marca
@@ -558,7 +719,7 @@ O repositório **Cauly Video Studio** (`diogofnazare/cauly-content-studio`) é a
 ## Acervo de mídia (nunca no computador do Diogo)
 Vídeos, fotos, músicas e referências ficam no repositório privado `diogofnazare/cauly-acervo`, clonado ao lado
 deste (`../cauly-acervo`; atalho local `assets/acervo`). **Procure primeiro:** `python engine/tools/acervo.py buscar <termos>`.
-Se nada servir: pesquise (Pexels, Pixabay sem Content ID, Unsplash), baixe pelo Chrome do Diogo, traga com
+Se nada servir: pesquise (Pexels, Pixabay sem Content ID, Unsplash) e siga a skill `baixar-midia`: baixe pelo navegador do Diogo, traga com
 `device_stage_files`, rode `acervo.py adicionar ... --url --tags --desc`, depois `acervo.py salvar "msg"` e **apague o
 arquivo da pasta Downloads do Diogo**. Pinterest e posts de terceiros vão só para `referencia/` (inspiração, nunca na peça).
 Registre sempre o link de origem de cada arquivo.
@@ -567,7 +728,11 @@ Registre sempre o link de origem de cada arquivo.
 - Nada de hex, fonte ou logo fora de `brand/`. Logo nunca redesenhado de memória.
 - Tudo é função pura de `t` (`seek(t)`): sem transição CSS, timers, `Math.random`, `Date`.
 - Número sem fonte → `"example": true`. Copy sem emoji, sem exclamação.
+- Toda peça sai com legenda (`docs/legendas.md`): tamanho inverso ao quanto a peça já explica, CTA igual ao da peça,
+  fonte de todo número, até 5 hashtags de nutricionista e do tema. Nada de #reels, #viral, #explore.
 - Não diga "pronto" sem ter aberto e checado o PNG / contact sheet.
+- Reels: motion próprio (cenários, objetos, metáforas, não só a interface) conta a história; b-roll só dá clima e
+  ocupa no máximo um terço das batidas. Ver `docs/reels-modelos.md` e `docs/motion-cenas.md`.
 - Músicas, fotos e b-roll só de fontes livres ou do próprio time. Nunca reaproveite marca, voz ou música de referência.
 
 ## Esforço sugerido (Opus)

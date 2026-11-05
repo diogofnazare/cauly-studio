@@ -1,0 +1,528 @@
+{
+ "_nota": "Reels 2 de 5 (31/10/2026), série 'a dor e a Cauly': o exame chega em PDF no WhatsApp e a nutri copia valor por valor; Cauly lê o PDF e a nutri só revisa. Tipo COMENTAR. Voz Fernanda eleven_v4, atempo 1,05. Fotos Pexels 15391542, 7578801. Tela: demo aprovada (envio de exame ~52,4 s, revisão ~58,3 s). 20 biomarcadores = quantidade extraída na demo.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 37.3,
+ "vo": [
+  {
+   "at": 0.15,
+   "end": 5.97,
+   "text": "O exame da paciente sempre chega do mesmo jeito: um PDF de doze páginas no meio do WhatsApp."
+  },
+  {
+   "at": 6.41,
+   "end": 11.45,
+   "text": "Aí eu abro, procuro a glicemia, a ferritina, a vitamina D, e passo pra planilha."
+  },
+  {
+   "at": 11.89,
+   "end": 12.92,
+   "text": "Um valor por vez."
+  },
+  {
+   "at": 13.36,
+   "end": 15.8,
+   "text": "São vinte biomarcadores por paciente."
+  },
+  {
+   "at": 16.24,
+   "end": 19.69,
+   "text": "E se eu erro uma vírgula, o plano sai em cima de um número errado."
+  },
+  {
+   "at": 20.43,
+   "end": 22.01,
+   "text": "O exame é o que mais importa,"
+  },
+  {
+   "at": 22.45,
+   "end": 24.12,
+   "text": "e é o que mais toma tempo pra copiar."
+  },
+  {
+   "at": 24.77,
+   "end": 28.25,
+   "text": "Na Cauly, você sobe o PDF e ela lê os exames pra você."
+  },
+  {
+   "at": 28.69,
+   "end": 32.49,
+   "text": "Você só revisa os valores e salva, e eles ficam no histórico da paciente."
+  },
+  {
+   "at": 32.93,
+   "end": 34.65,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 3.15,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 3.6,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 4.9,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 5.5,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 6.3,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 7.4,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 8.65,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 9.6,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 10.65,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 11.9,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 12.6,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 13.3,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 14.35,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 16.1,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 17.4,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 18.6,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 20.3,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 24.65,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 32.8,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 33.3,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 33.9,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 34.07,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 34.24,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 34.41,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 34.85,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 35.4,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15391542-jpg.jpg",
+   "topo": true,
+   "cont": true,
+   "escuro": 0.25,
+   "zoom": [
+    1.06,
+    1.16
+   ],
+   "origem": "45% 40%",
+   "lines": [
+    {
+     "t": "O exame da paciente",
+     "at": -0.25,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "chega **sempre igual.**",
+     "at": -0.1,
+     "size": "big",
+     "y": 345
+    }
+   ]
+  },
+  {
+   "at": 3.2,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Patrícia Melo",
+     "status": "online"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "Oi, nutri. Fiz os exames que você pediu",
+      "h": "19:02"
+     },
+     {
+      "k": "aud",
+      "dur": "0:41",
+      "h": "19:02"
+     },
+     {
+      "k": "doc",
+      "nome": "Exames_Patricia.pdf",
+      "info": "12 páginas • PDF • 3,1 MB",
+      "at": 3.6,
+      "h": "19:03",
+      "hl": 4.3
+     },
+     {
+      "txt": "Tá tudo aí",
+      "at": 4.9,
+      "h": "19:03"
+     },
+     {
+      "k": "stk",
+      "pic": "nervoso",
+      "at": 5.5,
+      "h": "19:04"
+     }
+    ]
+   }
+  },
+  {
+   "at": 6.35,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/7578801-jpg.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.45,
+   "zoom": [
+    1.6,
+    1.7
+   ],
+   "origem": "0% 100%",
+   "notas": [
+    {
+     "at": 7.4,
+     "t": "glicemia",
+     "x": 110,
+     "y": 240,
+     "rot": -2,
+     "tipo": "check",
+     "size": 60
+    },
+    {
+     "at": 8.65,
+     "t": "ferritina",
+     "x": 110,
+     "y": 350,
+     "rot": -2,
+     "tipo": "check",
+     "size": 60
+    },
+    {
+     "at": 9.6,
+     "t": "vitamina D",
+     "x": 110,
+     "y": 460,
+     "rot": -2,
+     "tipo": "check",
+     "size": 60
+    },
+    {
+     "at": 10.65,
+     "t": "planilha.xlsx",
+     "x": 120,
+     "y": 590,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 11.9,
+     "t": "1 de 20",
+     "x": 600,
+     "y": 1450,
+     "rot": 4,
+     "tipo": "chip",
+     "out": 12.55
+    },
+    {
+     "at": 12.6,
+     "t": "2 de 20",
+     "x": 600,
+     "y": 1450,
+     "rot": 4,
+     "tipo": "chip",
+     "out": 13.25
+    },
+    {
+     "at": 13.3,
+     "t": "3 de 20",
+     "x": 600,
+     "y": 1450,
+     "rot": 4,
+     "tipo": "chip",
+     "out": 14.3
+    },
+    {
+     "at": 14.35,
+     "t": "20 por paciente.",
+     "x": 140,
+     "y": 1600,
+     "rot": -3,
+     "size": 92
+    }
+   ]
+  },
+  {
+   "at": 16.15,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15391542-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.45,
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "origem": "70% 55%",
+   "lines": [
+    {
+     "t": "E se eu erro",
+     "at": 16.24,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**uma vírgula...**",
+     "at": 16.9,
+     "size": "big",
+     "y": 345
+    }
+   ],
+   "notas": [
+    {
+     "at": 17.4,
+     "t": "Ferritina: 5,4 ng/mL",
+     "x": 120,
+     "y": 1350,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 18.6,
+     "t": "plano errado.",
+     "x": 160,
+     "y": 1500,
+     "rot": -4,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "at": 20.35,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "O exame é o que",
+     "at": 20.43,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "**mais importa.**",
+     "at": 21.0,
+     "size": "big",
+     "y": 800,
+     "dimAt": 22.3
+    },
+    {
+     "t": "E é o que mais toma",
+     "at": 22.45,
+     "size": "med",
+     "y": 960
+    },
+    {
+     "t": "tempo pra **copiar.**",
+     "at": 23.25,
+     "size": "big",
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "at": 24.7,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 52.4,
+   "quadros": [
+    {
+     "at": 24.7,
+     "x": 520,
+     "y": 60,
+     "w": 900
+    },
+    {
+     "at": 28.6,
+     "x": 340,
+     "y": 140,
+     "w": 1000,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Você sobe o **PDF.**",
+     "at": 24.85,
+     "size": "big",
+     "y": 250,
+     "out": 28.5
+    },
+    {
+     "t": "Só **revisa** e salva.",
+     "at": 28.75,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cuts": [
+    {
+     "at": 28.6,
+     "from": 58.3
+    }
+   ],
+   "ch": 900,
+   "cy": 520
+  },
+  {
+   "at": 32.85,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 33.3,
+   "tdig": [
+    33.9,
+    34.45
+   ],
+   "tpub": 34.85
+  },
+  {
+   "at": 35.25,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 35.4,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "O exame sempre chega do mesmo jeito: um PDF de várias páginas no meio do WhatsApp.\n\nAí é abrir, procurar a glicemia, a ferritina, a vitamina D e passar pra planilha, um valor por vez. Uma vírgula errada e o plano sai em cima de um número errado.\n\nNa Cauly, você sobe o PDF e ela lê os exames pra você. Você revisa os valores, salva, e eles ficam no histórico da paciente.\n\nComenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#examesbioquimicos",
+   "#vidadenutricionista",
+   "#nutricaoclinica",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos reais, WhatsApp e telas da plataforma. Uma nutricionista no notebook com a frase O exame da paciente chega sempre igual. No WhatsApp, a paciente manda um PDF de 12 páginas entre áudio e figurinha. Sobre a folha do exame aparecem glicemia, ferritina, vitamina D e a contagem 1 de 20, 2 de 20, 3 de 20. Depois, Ferritina 5,4 com a nota plano errado. Na tela da Cauly, o PDF é enviado, os exames são lidos e a nutricionista revisa os valores antes de salvar, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quanto tempo você leva passando um exame pra planilha?"
+ }
+}

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Reels motion</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/whatsapp.css">
+<style>
+/* REELS MOTION — motion design próprio (Diego, 03/11/2026: "sinto falta de animações e motion design; a gente
+   aproveita muito conteúdo da internet e faz pouca coisa criativa"). Nada de vídeo de banco, nada de boneco.
+   Papel claro, profundidade suave, formas geométricas da marca. Cada cena nasce da anterior: o mesmo elemento
+   muda de papel (balões da consulta viram um ponto, o ponto vira a linha do tempo, o balão vira a dúvida...).
+   Elementos são declarados no brief com quadros-chave: { t, d, e, x, y, s, r, o, b(desfoque), p(traço), w, h }.
+   python engine/render.py sheet templates/reels-motion --data briefs/X.json --out out/X-sheet.png --every 1 */
+#frame { background: var(--surface); overflow: hidden; }
+#luz { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 42%, var(--paper) 0%, transparent 70%); }
+.mancha { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--green-soft) 70%, transparent), transparent); will-change: transform; }
+#grao { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 90; mix-blend-mode: multiply; pointer-events: none; image-rendering: pixelated; }
+#mundo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; will-change: transform; }
+.el { position: absolute; left: 0; top: 0; will-change: transform, opacity, filter; }
+.el > .in { position: absolute; transform: translate(-50%, -50%); }
+
+/* balão de fala da paciente */
+.bal .in { padding: 26px 40px 28px 34px; background: var(--paper); border-radius: 38px 38px 38px 10px; white-space: nowrap;
+  box-shadow: 0 22px 50px rgba(32,35,30,.10), 0 2px 6px rgba(32,35,30,.06); font: 400 56px/1.05 var(--serif); color: var(--ink); }
+.bal .in i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--moss); margin-right: 18px; vertical-align: .14em; }
+.bal.vazio .in { width: 300px; height: 92px; padding: 0; }
+.bal.vazio .in b { position: absolute; left: 34px; top: 38px; height: 14px; border-radius: 7px; background: var(--border); }
+.ponto .in { border-radius: 50%; background: var(--moss); }
+.anel .in { border-radius: 50%; border: 4px solid var(--moss); }
+.rot .in { font: 600 30px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.chip .in { padding: 26px 44px; border-radius: 60px; background: var(--paper); border: 3px solid var(--ink); font: 700 56px/1 var(--sans); letter-spacing: -.03em; color: var(--ink); white-space: nowrap; box-shadow: 0 18px 40px rgba(32,35,30,.08); }
+.chip.on .in { background: var(--ink); color: var(--paper); }
+svg.tr { position: absolute; left: 0; top: 0; overflow: visible; }
+svg.tr path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+svg.tr path.moss { stroke: var(--moss); stroke-width: 6; }
+svg.tr path.tracejado { stroke: var(--muted); stroke-dasharray: 2 16; }
+
+/* folha do plano */
+.folha .in { background: var(--paper); border-radius: 22px; box-shadow: 0 40px 90px rgba(32,35,30,.14), 0 3px 10px rgba(32,35,30,.06); padding: 50px 56px; }
+.folha .tt { font: 400 50px/1 var(--serif); color: var(--ink); padding-bottom: 26px; border-bottom: 2px solid var(--ink); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.folha .tt span { font: 600 30px/1 var(--sans); color: var(--muted); }
+.folha .lin { position: relative; height: 96px; border-bottom: 1px solid var(--border); }
+.folha .lin .rl { position: absolute; left: 0; top: 34px; font: 600 32px/1 var(--sans); color: var(--ink); }
+.folha .lin .tr { position: absolute; right: 0; top: 40px; height: 16px; border-radius: 8px; background: var(--ink-2); transform-origin: 0 50%; }
+.folha .lin .vz { position: absolute; right: 0; top: 46px; height: 0; border-top: 3px dashed var(--border); }
+.folha .lin .ok { position: absolute; right: 0; top: 40px; height: 16px; border-radius: 8px; background: var(--moss); transform-origin: 0 50%; }
+
+/* lugares onde o que ela contou foi parar */
+.cad .in { width: 250px; height: 300px; background: var(--paper); border-radius: 18px; box-shadow: 0 26px 60px rgba(32,35,30,.12);
+  background-image: repeating-linear-gradient(180deg, transparent 0 46px, var(--border) 46px 48px); background-position: 0 52px; }
+.cad .in::before { content: ""; position: absolute; left: 22px; right: 22px; top: -12px; height: 26px;
+  background: radial-gradient(circle, var(--ink-2) 6px, transparent 7px) 0 0 / 34px 26px repeat-x; }
+.cel .in { width: 190px; height: 330px; background: var(--ink-2); border-radius: 34px; padding: 14px; box-shadow: 0 26px 60px rgba(32,35,30,.18); }
+.cel .in > div { position: absolute; inset: 14px; border-radius: 24px; background: var(--paper); overflow: hidden; }
+.cel .in b { position: absolute; height: 34px; border-radius: 17px; background: var(--green-soft); }
+.cel .in b.e { background: var(--surface); }
+.mem .in { width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, var(--paper) 0%, var(--green-soft) 60%, color-mix(in srgb, var(--green-soft) 0%, transparent) 72%); }
+.poeira { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-2); will-change: transform, opacity; }
+
+.el.esq > .in { transform: translate(0, -50%); }
+.painel .in { background: var(--paper); border: 2px solid var(--border); border-radius: 30px; }
+.painel.esq > .in { transform: translate(0, -50%); }
+.item .in { display: flex; align-items: center; gap: 30px; width: 840px; height: 150px; padding: 0 36px; background: var(--paper); border-radius: 28px;
+  box-shadow: 0 18px 44px rgba(32,35,30,.08), 0 2px 6px rgba(32,35,30,.05); }
+.item .ico { flex: none; width: 74px; height: 74px; border-radius: 20px; background: var(--surface); position: relative; }
+.item .ico.caderno::before { content: ""; position: absolute; inset: 18px 20px; background: repeating-linear-gradient(180deg, var(--ink-2) 0 3px, transparent 3px 11px); }
+.item .ico.celular::before { content: ""; position: absolute; left: 25px; top: 14px; width: 24px; height: 46px; border: 3px solid var(--ink-2); border-radius: 7px; box-sizing: border-box; }
+.item .ico.memoria::before { content: ""; position: absolute; inset: 17px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, var(--paper), var(--moss) 120%); }
+.item .tx { display: flex; flex-direction: column; gap: 12px; }
+.item .tx small { font: 600 24px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.item .tx span { font: 400 50px/1 var(--serif); color: var(--ink); white-space: nowrap; }
+.opcao .in { display: flex; align-items: center; gap: 30px; width: 840px; height: 132px; padding: 0 40px; border-radius: 28px; background: var(--paper); border: 2px solid var(--border);
+  font: 700 56px/1 var(--sans); letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
+.opcao .rd { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--ink-2); position: relative; }
+.opcao .rd::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--moss); transform: scale(var(--q, 0)); }
+.opcao .in { border-color: color-mix(in srgb, var(--moss) calc(var(--q, 0) * 100%), var(--border)); }
+
+/* v3 (Diego, 04/11): a paciente fala sem balão nem marcador. Uma onda de voz e a frase dela, entre aspas, em serifa. */
+.onda .in { display: flex; align-items: center; gap: 14px; height: 200px; }
+.onda .in b { display: block; width: 12px; border-radius: 6px; background: var(--moss); }
+.fala .in { font: 400 var(--tam, 72px)/1.12 var(--serif); color: var(--ink); white-space: nowrap; text-align: center; }
+.fala.esq .in { text-align: left; }
+.fala .in q { quotes: "\201C" "\201D"; }
+/* lugares, cada um com a frase dentro */
+.caderno .in { width: 270px; height: 330px; background: var(--paper); border-radius: 18px; box-shadow: 0 26px 60px rgba(32,35,30,.12);
+  background-image: repeating-linear-gradient(180deg, transparent 0 50px, var(--border) 50px 52px); background-position: 0 30px; padding: 66px 26px 0 30px; box-sizing: border-box; }
+.caderno .in::before { content: ""; position: absolute; left: 22px; right: 22px; top: -12px; height: 26px;
+  background: radial-gradient(circle, var(--ink-2) 6px, transparent 7px) 0 0 / 34px 26px repeat-x; }
+.caderno .in span, .memoria .in span { font: 400 36px/52px var(--serif); color: var(--ink); display: block; }
+.celular .in { width: 240px; height: 440px; background: var(--ink-2); border-radius: 40px; padding: 12px; box-sizing: border-box; box-shadow: 0 30px 70px rgba(32,35,30,.2); }
+.celular .tela { position: absolute; inset: 12px; border-radius: 30px; background: var(--surface); overflow: hidden; }
+.celular .topo { height: 62px; background: var(--paper); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.celular .topo i { width: 32px; height: 32px; border-radius: 50%; background: var(--green-soft); }
+.celular .topo b { width: 90px; height: 12px; border-radius: 6px; background: var(--border); }
+.celular .msg { position: absolute; left: 14px; right: 30px; top: 96px; padding: 14px 16px 16px; background: var(--paper); border-radius: 6px 18px 18px 18px;
+  font: 500 25px/1.25 var(--sans); color: var(--ink); box-shadow: 0 1px 2px rgba(32,35,30,.08); }
+.celular .msg.e { top: auto; bottom: 90px; left: 60px; right: 14px; background: var(--green-soft); border-radius: 18px 6px 18px 18px; height: 28px; padding: 0; box-shadow: none; }
+.memoria .in { width: 290px; height: 290px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 44px; box-sizing: border-box;
+  background: radial-gradient(circle at 42% 40%, var(--paper) 0%, var(--green-soft) 62%, color-mix(in srgb, var(--green-soft) 0%, transparent) 72%); }
+/* CTA: cartão grande e claro, com a mensagem sendo escrita e enviada */
+.cta .in { width: 840px; box-sizing: border-box; padding: 64px 60px 56px; background: var(--moss); border-radius: 48px; box-shadow: 0 40px 90px rgba(32,35,30,.22); }
+.cta .tt { font: 700 82px/1.02 var(--sans); letter-spacing: -.035em; color: var(--paper); }
+.cta .env { height: 116px; margin: 34px 0 30px; position: relative; }
+.cta .env span { position: absolute; right: 0; top: 0; padding: 0 40px; height: 100px; display: flex; align-items: center; border-radius: 50px 50px 14px 50px;
+  background: var(--paper); font: 600 46px/1 var(--sans); color: var(--ink); letter-spacing: -.02em; white-space: nowrap; transform-origin: 100% 100%; }
+.cta .cx { display: flex; align-items: center; gap: 22px; height: 120px; padding: 0 14px 0 44px; border-radius: 60px; background: color-mix(in srgb, var(--paper) 16%, transparent); border: 2px solid color-mix(in srgb, var(--paper) 45%, transparent); }
+.cta .cx em { flex: 1; font: 600 46px/1 var(--sans); font-style: normal; color: var(--paper); letter-spacing: -.02em; white-space: nowrap; }
+.cta .cx em u { text-decoration: none; display: inline-block; width: 4px; height: 50px; margin-left: 4px; vertical-align: -8px; background: var(--paper); }
+.cta .cx .bt { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--paper); display: flex; align-items: center; justify-content: center; }
+.cta .cx .bt svg { width: 44px; height: 44px; }
+.cta .cx .bt path { fill: var(--moss); }
+
+/* v4 (Diego, 04/11 00:22: "fundo e legenda chegaram num bom nível; as interações e os artefatos do vídeo ainda não").
+   Objetos de verdade, com volume e luz: caderno que se escreve e fecha, folha que se levanta da mesa, caneta,
+   WhatsApp fiel, lembrança que se desfaz letra a letra, cartão que vira. */
+.livro .in { width: var(--lw, 840px); height: var(--lh, 580px); }
+.livro .pg { position: absolute; top: 0; width: 50%; height: 100%; background: var(--paper); box-sizing: border-box; padding: 64px 40px 0 48px; overflow: hidden;
+  background-image: repeating-linear-gradient(180deg, transparent 0 55px, color-mix(in srgb, var(--border) 80%, transparent) 55px 57px); background-position: 0 70px; }
+.livro .pg.e { left: 0; border-radius: 20px 4px 4px 20px; box-shadow: inset -40px 0 40px -26px rgba(32,35,30,.28); }
+.livro .pg::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0) 60%, rgba(32,35,30,.05)); }
+.livro .pg.d::after { background: linear-gradient(90deg, rgba(32,35,30,.06), rgba(255,255,255,0) 40%); }
+.livro .pg.d { left: 50%; border-radius: 4px 20px 20px 4px; transform-origin: 0 50%; box-shadow: inset 40px 0 40px -26px rgba(32,35,30,.28); }
+.livro .sombra { position: absolute; inset: -14px -14px -18px -14px; border-radius: 26px; background: linear-gradient(160deg, color-mix(in srgb, var(--moss) 85%, var(--paper)), var(--moss));
+  box-shadow: 0 50px 90px rgba(32,35,30,.22), 0 8px 18px rgba(32,35,30,.12); }
+.livro .sombra::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 12px; border-radius: 0 0 14px 14px;
+  background: repeating-linear-gradient(180deg, var(--paper) 0 2px, var(--border) 2px 3px); }
+.livro .fita { position: absolute; left: 84%; top: -6px; width: 26px; height: 120%; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--moss) 70%, black), var(--moss)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 96%, 0 100%); opacity: .9; }
+.livro .capa { position: absolute; inset: 0; border-radius: 4px 20px 20px 4px; background: linear-gradient(135deg, color-mix(in srgb, var(--moss) 88%, var(--paper)), var(--moss));
+  box-shadow: inset 6px 0 10px rgba(0,0,0,.18); display: none; }
+.livro .capa::after { content: ""; position: absolute; left: 34px; right: 34px; top: 46%; height: 70px; border-radius: 8px; background: color-mix(in srgb, var(--paper) 85%, transparent); }
+.livro .mola { position: absolute; left: 50%; top: 22px; bottom: 22px; width: 26px; margin-left: -13px;
+  background: radial-gradient(circle at 50% 50%, var(--ink-2) 5px, transparent 6px) 0 0 / 26px 34px repeat-y; z-index: 3; }
+.livro .nm { font: 400 40px/1 var(--serif); color: var(--ink); margin: -30px 0 14px; height: 40px; }
+.livro .l { font: 400 var(--lf, 32px)/57px var(--serif); color: var(--ink); white-space: nowrap; position: relative; display: block; width: max-content; }
+.livro .l::before { content: ""; position: absolute; left: -8px; right: -8px; top: 12px; bottom: 9px; background: var(--moss); border-radius: 6px; transform: scaleX(var(--g, 0)); transform-origin: 0 50%; z-index: -1; }
+.livro .l { z-index: 0; }
+.caneta .in { width: 0; height: 0; transform: none; }
+.caneta .corpo { position: absolute; left: 0; top: 0; width: 34px; height: 420px; transform-origin: 50% 0; transform: rotate(var(--a, 32deg)) translate(-50%, 0); }
+.caneta .ponta { position: absolute; left: 0; top: 0; width: 34px; height: 64px; background: linear-gradient(90deg, #0000 0, #0000 0); }
+.caneta .ponta::before { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(90deg, var(--ink-2), var(--muted)); }
+.caneta .haste { position: absolute; left: 0; top: 62px; width: 34px; height: 358px; border-radius: 6px 6px 17px 17px; background: linear-gradient(90deg, var(--ink-2) 0%, var(--muted) 38%, var(--ink-2) 100%); }
+.caneta .haste::before { content: ""; position: absolute; left: 0; right: 0; top: 70px; height: 26px; background: linear-gradient(90deg, color-mix(in srgb, var(--moss) 80%, black), var(--green-soft) 40%, var(--moss)); }
+.caneta .sb { position: absolute; left: 30px; top: 40px; width: 30px; height: 380px; border-radius: 20px; background: rgba(32,35,30,.16); filter: blur(14px); transform-origin: 0 0; transform: rotate(var(--a, 32deg)); }
+.zap .in { }
+.lembra .in { font: 400 var(--tam, 90px)/1.1 var(--serif); color: var(--ink); white-space: nowrap; }
+.lembra .ch { display: inline-block; will-change: transform, opacity, filter; }
+.carta .in { width: var(--cw, 820px); height: var(--ch, 380px); }
+.carta .face { position: absolute; inset: 0; border-radius: 34px; background: var(--paper); display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 400 86px/1.08 var(--serif); color: var(--ink); box-shadow: 0 46px 90px rgba(32,35,30,.16), 0 4px 12px rgba(32,35,30,.08); padding: 0 50px; box-sizing: border-box; }
+.carta .face.v { background: var(--ink-2); color: var(--paper); }
+
+/* v6 (Diego, 04/11 01:06): vídeo de banco em alguns momentos, numa variação escura; a maior parte segue clara. */
+#escuro { position: absolute; inset: 0; z-index: 45; opacity: 0; background: var(--night); overflow: hidden; }
+#escuro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  filter: saturate(.66) contrast(1.05) brightness(.9) sepia(.14); will-change: transform, opacity; }
+#escuro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,14,.72) 0%, rgba(14,14,14,.25) 34%, rgba(14,14,14,.1) 60%, rgba(14,14,14,.45) 100%); }
+#txt .ln.big { color: color-mix(in srgb, var(--paper) calc(var(--d, 0) * 100%), var(--ink)); }
+#txt .ln.med { color: color-mix(in srgb, var(--paper) calc(var(--d, 0) * 100%), var(--ink-2)); }
+/* cérebro: traço que se desenha, faíscas correndo pelas dobras; a lembrança some dentro dele */
+.cerebro .in { width: var(--bw, 460px); }
+.cerebro svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cerebro path { fill: none; stroke: var(--moss); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.cerebro path.dobra { stroke-width: 4; opacity: .8; }
+.cerebro path.fundo { fill: color-mix(in srgb, var(--green-soft) 70%, transparent); stroke: none; }
+.cerebro circle { fill: var(--moss); }
+.cerebro circle.halo { fill: color-mix(in srgb, var(--moss) 30%, transparent); }
+.cerebro .q { padding: 8px 20px 12px; border-radius: 16px; box-shadow: 0 8px 22px rgba(32,35,30,.08); position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font: 400 var(--qt, 40px)/1.1 var(--serif); color: var(--ink); white-space: nowrap; }
+.cerebro .q .ch { display: inline-block; }
+
+/* v7 (Diego, 04/11 01:31): coisas de verdade. Caderno, cérebro e nutri são fotos (Pexels, acervo), recortadas;
+   cada objeto no seu canto, sem se sobrepor. Balões de pensamento na cabeça da nutri; rostos nos círculos da seleção. */
+.foto .in { overflow: visible; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto.recorte img { object-fit: contain; filter: drop-shadow(0 30px 40px rgba(32,35,30,.18)) drop-shadow(0 6px 10px rgba(32,35,30,.10)); }
+.foto.cartao .in { border-radius: 36px; overflow: hidden; box-shadow: 0 40px 90px rgba(32,35,30,.18), 0 4px 12px rgba(32,35,30,.08); }
+.foto .nt { position: absolute; font: 400 var(--nf, 22px)/var(--nl, 33px) var(--serif); color: var(--ink); white-space: nowrap; }
+.foto .nt span { display: block; position: relative; width: max-content; z-index: 0; }
+.foto .nt span::before { content: ""; position: absolute; left: -6px; right: -6px; top: 4px; bottom: 3px; background: var(--moss); border-radius: 5px; transform: scaleX(var(--g, 0)); transform-origin: 0 50%; z-index: -1; }
+.foto .q { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 24px 14px; border-radius: 18px; font: 400 var(--qt, 40px)/1.1 var(--serif); color: var(--ink); white-space: nowrap; box-shadow: 0 10px 26px rgba(32,35,30,.12); }
+.foto .q .ch { display: inline-block; }
+.foto .halo { position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--green-soft) 90%, transparent), transparent); z-index: -1; }
+.balao .in { padding: 22px 34px 24px; background: var(--paper); border-radius: 60px; font: 700 44px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap;
+  box-shadow: 0 18px 40px rgba(32,35,30,.16), 0 2px 6px rgba(32,35,30,.08); }
+.balao .in i { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); box-shadow: 0 8px 18px rgba(32,35,30,.14); }
+.balao .in i + i { width: 14px; height: 14px; }
+.rosto .in { width: var(--dia, 170px); height: var(--dia, 170px); border-radius: 50%; overflow: hidden; box-shadow: 0 16px 34px rgba(32,35,30,.16); background: var(--surface); }
+.rosto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rosto .anel2 { position: absolute; inset: -12px; border-radius: 50%; border: 8px solid var(--moss); transform: scale(var(--s2, 0)); opacity: var(--s2, 0); }
+.rosto .ok { position: absolute; right: -6px; bottom: -6px; width: 54px; height: 54px; border-radius: 50%; background: var(--moss); border: 4px solid var(--paper); transform: scale(var(--s2, 0)); }
+.rosto .ok::after { content: ""; position: absolute; left: 15px; top: 10px; width: 12px; height: 22px; border: solid var(--paper); border-width: 0 5px 5px 0; transform: rotate(45deg); }
+
+/* texto padrão */
+#txt { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+.blk { position: absolute; left: 96px; top: 300px; width: 880px; }
+.blk.meio { top: 760px; }
+.ln { display: block; white-space: nowrap; position: relative; z-index: 0; transform-origin: 0 80%; }
+.ln.big { font: 700 104px/1.04 var(--sans); letter-spacing: -.035em; color: var(--ink); }
+.ln.med { font: 500 60px/1.22 var(--sans); letter-spacing: -.02em; color: var(--ink-2); margin-bottom: 4px; }
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
+.w > span { display: inline-block; will-change: transform; }
+.ch { display: inline-block; will-change: transform; }
+.mk { position: relative; display: inline-block; white-space: nowrap; will-change: transform; transform-origin: 0 60%; }
+.mk::before { content: ""; position: absolute; left: -.08em; right: -.08em; top: .08em; bottom: -.02em; background: var(--moss);
+  transform: scaleX(var(--p, 0)); transform-origin: 0 50%; z-index: -1; border-radius: .1em; }
+.fim { position: absolute; left: 0; right: 0; top: var(--fim-y, 860px); display: flex; justify-content: center; z-index: 60; }
+.fim .logo-lockup { font-size: var(--fim-tam, 112px); }
+</style>
+</head>
+<body>
+<div id="frame"><div id="luz"></div><div id="m1" class="mancha"></div><div id="m2" class="mancha"></div><div id="mundo"></div><div id="escuro"></div><div id="txt"></div><canvas id="grao"></canvas></div>
+<script src="../../engine/runtime.js"></script>
+<script src="../_shared/whatsapp.js"></script>
+<script>
+const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, els: [], blocos: [], camera: [] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { prog, ease, clamp, spring, rand } = Cauly;
+  const NS = "http://www.w3.org/2000/svg";
+  const frame = Cauly.$("#frame"), MUNDO = Cauly.$("#mundo"), TX = Cauly.$("#txt"), grao = Cauly.$("#grao");
+  const mk = (tag, cls, par, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (par) par.appendChild(e); return e; };
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  /* ---------- quadros-chave: cada passo leva as propriedades do valor atual ao alvo, de t a t+d ---------- */
+  const EASE = { out: ease.out, in: ease.in, inOut: ease.inOut, linear: (x) => x };
+  function valor(ini, kf, t) {
+    const v = Object.assign({ x: 540, y: 960, s: 1, r: 0, o: 1, b: 0, p: 1, w: 0, h: 0, dy: 0, rx: 0, ry: 0, z: 0 }, ini);
+    for (const k of kf || []) { if (t < k.t) break;
+      const q = k.e === "mola" ? spring(t, k.t, [15, 190, .72]) : k.e === "pop" ? spring(t, k.t, "pop") : EASE[k.e || "inOut"](prog(t, k.t, k.t + (k.d ?? .5)));
+      for (const p in k) if (!["t", "d", "e"].includes(p)) v[p] = v[p] + (k[p] - v[p]) * q; }
+    return v;
+  }
+
+  /* ---------- elementos ---------- */
+  const TIPOS = {
+    bal(e, a) { e.classList.toggle("vazio", !a.t); const i = mk("div", "in", e, a.t ? `<i></i>${esc(a.t)}` : "");
+      if (!a.t) { const b = mk("b", "", i); b.style.width = (a.lw || 200) + "px"; }
+      if (a.apaga != null) { i.innerHTML = "<i></i>" + [...a.t].map((c) => `<span class="ch">${esc(c)}</span>`).join(""); }
+      return (t) => { if (a.apaga != null) i.querySelectorAll(".ch").forEach((c, k) => { const ti = a.apaga + rand(k * 7.1 + (a.seed || 0)) * (a.dur ?? 1.4);
+        c.style.opacity = rand(k * 3.3 + (a.seed || 0)) < (a.resta ?? .2) ? 1 : 1 - prog(t, ti, ti + .25); }); }; },
+    ponto(e, a) { const i = mk("div", "in", e); Object.assign(i.style, { width: (a.dia || 40) + "px", height: (a.dia || 40) + "px" }); if (a.cor) i.style.background = `var(--${a.cor})`; },
+    anel(e, a) { const i = mk("div", "in", e); Object.assign(i.style, { width: (a.dia || 120) + "px", height: (a.dia || 120) + "px" }); },
+    rot(e, a) { mk("div", "in", e, esc(a.t)); },
+    chip(e, a) { const i = mk("div", "in", e, esc(a.t)); return (t) => e.classList.toggle("on", (a.liga || []).filter((x) => t >= x).length % 2 === 1); },
+    cad(e) { mk("div", "in", e); }, mem(e) { mk("div", "in", e); },
+    // painel: fundo de papel que cresce por trás de outros elementos (w e h nos quadros-chave)
+    painel(e, a) { const i = mk("div", "in", e); return (t, v) => { i.style.width = v.w + "px"; i.style.height = v.h + "px"; }; },
+    // item: ícone geométrico + rótulo + o que a paciente disse ("borra" desfoca o texto: a memória)
+    item(e, a) { const i = mk("div", "in", e, `<div class="ico ${a.ico}"></div><div class="tx"><small>${esc(a.rot)}</small><span>${esc(a.t)}</span></div>`);
+      const sp = i.querySelector(".tx span"); return (t) => { const b = a.borra ? a.borra.reduce((acc, [x, v]) => (t >= x ? v : acc), 0) : 0; sp.style.filter = b ? `blur(${b}px)` : ""; }; },
+    // opção de resposta com marcador que liga e desliga nos tempos "liga" (alternando)
+    opcao(e, a) { const i = mk("div", "in", e, `<div class="rd"></div>${esc(a.t)}`);
+      return (t) => { const ls = (a.liga || []).filter((x) => t >= x); const on = ls.length % 2 === 1; const last = ls[ls.length - 1];
+        const q = last == null ? 0 : (on ? prog(t, last, last + .3, ease.out) : 1 - prog(t, last, last + .3, ease.out)); i.style.setProperty("--q", q); }; },
+    cel(e) { const i = mk("div", "in", e); const s = mk("div", "", i);
+      [[18, 30, 110, ""], [52, 80, 120, "e"], [18, 130, 90, ""], [40, 180, 112, "e"]].forEach(([l, t, w, c]) => { const b = mk("b", c, s); Object.assign(b.style, { left: l + "px", top: t + "px", width: w + "px" }); }); },
+    // linha: de (x1,y1) até (x2,y2), em coordenadas do mundo; "p" no quadro-chave é quanto já foi desenhado
+    linha(e, a) { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "tr"); s.setAttribute("width", 1080); s.setAttribute("height", 1920); e.appendChild(s);
+      const p = document.createElementNS(NS, "path"); p.setAttribute("d", a.d || `M${a.x1} ${a.y1} L${a.x2} ${a.y2}`); p.setAttribute("pathLength", "1");
+      if (a.cls) p.setAttribute("class", a.cls); if (a.cls !== "tracejado") { p.style.strokeDasharray = "1 1"; } s.appendChild(p);
+      e.dataset.solto = "1"; return (t, v) => { if (a.cls !== "tracejado") p.style.strokeDashoffset = 1 - v.p; else s.style.clipPath = `inset(0 ${(1 - v.p) * 100}% 0 0)`; }; },
+    folha(e, a) { const i = mk("div", "in", e); i.style.width = (a.w || 720) + "px";
+      mk("div", "tt", i, `${esc(a.titulo || "Plano alimentar")}<span>${esc(a.nome || "")}</span>`);
+      const ls = (a.linhas || []).map((L) => { const d = mk("div", "lin", i); mk("div", "rl", d, esc(L.l));
+        const vz = mk("i", "vz", d); vz.style.width = (L.w || 260) + "px"; const tr = mk("i", "tr", d); tr.style.width = (L.w || 260) + "px";
+        const ok = mk("i", "ok", d); ok.style.width = (L.w || 260) + "px"; return { L, tr, ok, vz }; });
+      return (t) => ls.forEach(({ L, tr, ok, vz }) => { const p = L.enche != null ? prog(t, L.enche, L.enche + .4, ease.out) : 0; tr.style.transform = `scaleX(${p})`;
+        const q = L.ok != null ? prog(t, L.ok, L.ok + .45, ease.inOut) : 0; ok.style.transform = `scaleX(${q})`; vz.style.opacity = 1 - Math.max(p, q); }); },
+    // onda de voz: barras que respiram como fala; "p" nos quadros-chave é a força da voz (0 = calada)
+    onda(e, a) { const i = mk("div", "in", e); const n = a.n || 25;
+      const bs = Array.from({ length: n }, () => mk("b", "", i));
+      return (t, v) => bs.forEach((b, k) => { const c = 1 - Math.abs(k - (n - 1) / 2) / ((n - 1) / 2) * .55;
+        const f = .5 + .25 * Math.sin(t * 7.3 + k * 1.7) + .25 * Math.sin(t * 11.1 + k * .63 + Math.sin(t * 1.9 + k) * 2);
+        b.style.height = (12 + v.p * c * f * (a.alt || 170)) + "px"; }); },
+    // fala da paciente: a frase dela entre aspas, em serifa
+    fala(e, a) { const i = mk("div", "in", e, a.aspas === false ? esc(a.t) : `<q>${esc(a.t)}</q>`); if (a.tam) i.style.setProperty("--tam", a.tam + "px"); },
+    caderno(e, a) { mk("div", "in", e, `<span>${esc(a.t)}</span>`); },
+    celular(e, a) { mk("div", "in", e, `<div class="tela"><div class="topo"><i></i><b></b></div><div class="msg">${esc(a.t)}</div><div class="msg e"></div></div>`); },
+    memoria(e, a) { const i = mk("div", "in", e, `<span>${esc(a.t)}</span>`); const sp = i.querySelector("span");
+      return (t) => { const b = a.borra ? a.borra.reduce((acc, [x, v, d]) => (t >= x ? acc + (v - acc) * prog(t, x, x + (d ?? .8), ease.inOut) : acc), 0) : 0; sp.style.filter = b > .05 ? `blur(${b}px)` : ""; }; },
+    // CTA: título, a mensagem "Quero testar" sendo escrita na caixa e enviada (sobe para um balão)
+    cta(e, a) { const i = mk("div", "in", e, `<div class="tt">${a.t}</div><div class="env"><span>${esc(a.msg)}</span></div>
+        <div class="cx"><em></em><div class="bt"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z"/></svg></div></div>`);
+      const em = i.querySelector("em"), bal = i.querySelector(".env span"), bt = i.querySelector(".bt"); const M = [...a.msg];
+      return (t) => { const [d0, d1] = a.dig; const n = t >= a.envia ? 0 : Math.round(M.length * prog(t, d0, d1));
+        const pisca = t >= a.envia || (t > d1 && Math.floor((t - d1) * 2.2) % 2 === 1) || t < d0 - .6 ? 0 : 1;
+        em.innerHTML = esc(M.slice(0, n).join("")) + `<u style="opacity:${pisca}"></u>`;
+        const pr = prog(t, a.envia - .12, a.envia + .08) * (1 - prog(t, a.envia + .08, a.envia + .3)); bt.style.transform = `scale(${1 - .12 * pr})`;
+        const sb = spring(t, a.envia, [12, 150, .9]); bal.style.opacity = prog(t, a.envia, a.envia + .25);
+        bal.style.transform = t < a.envia ? "translateY(40px) scale(.8)" : `translateY(${40 * (1 - sb)}px) scale(${.8 + .2 * sb})`; }; },
+    // caderno aberto: anotações da consulta se escrevem uma a uma (L.at); "fecha" vira a página da direita sobre a esquerda;
+    // "grifo": [[índice, t]] passa o marca-texto numa linha
+    livro(e, a) { const i = mk("div", "in", e); if (a.w) i.style.setProperty("--lw", a.w + "px"); if (a.h) i.style.setProperty("--lh", a.h + "px");
+      const sb = mk("div", "sombra", i); const pe = mk("div", "pg e", i), pd = mk("div", "pg d", i); mk("div", "mola", i); const fita = a.fita === false ? null : mk("div", "fita", pd); const capa = mk("div", "capa", pd);
+      if (a.nome) mk("div", "nm", pe, esc(a.nome)); if (a.nome) mk("div", "nm", pd, "");
+      const ls = (a.notas || []).map((n, k) => { const l = mk("span", "l", k < (a.porPag || 4) ? pe : pd, esc(n.t)); return { n, l, k }; });
+      return (t) => { ls.forEach(({ n, l, k }) => { const p = n.at == null ? 1 : prog(t, n.at, n.at + (n.d ?? .45), ease.inOut);
+          l.style.clipPath = `inset(-10px ${(1 - p) * 104}% -10px -12px)`;
+          const g = (a.grifo || []).find(([j]) => j === k); l.style.setProperty("--g", g ? prog(t, g[1], g[1] + .6, ease.inOut) : 0);
+          if (g) l.style.color = `color-mix(in srgb, var(--paper) ${Math.round(prog(t, g[1] + .2, g[1] + .55) * 100)}%, var(--ink))`; });
+        const f = a.fecha != null ? prog(t, a.fecha, a.fecha + (a.dfecha ?? 1.0), ease.inOut) : 0; const ang = -180 * f;
+        pd.style.transform = f ? `perspective(2200px) rotateY(${ang}deg)` : ""; const atras = ang < -90;
+        capa.style.display = atras ? "block" : "none"; capa.style.transform = "scaleX(-1)"; pd.style.zIndex = 4;
+        [...pd.children].forEach((c) => { if (c !== capa) c.style.visibility = atras ? "hidden" : "visible"; });
+        pd.style.backgroundImage = atras ? "none" : ""; sb.style.right = atras ? "calc(50% - 14px)" : "-14px"; pd.style.background = atras ? "transparent" : ""; }; },
+    // caneta: a posição do elemento é a ponta
+    caneta(e, a) { const i = mk("div", "in", e); mk("div", "sb", i); const c = mk("div", "corpo", i); mk("div", "ponta", c); mk("div", "haste", c);
+      if (a.ang) i.style.setProperty("--a", a.ang + "deg"); },
+    // WhatsApp fiel (templates/_shared/whatsapp.js)
+    zap(e, a) { const i = mk("div", "in", e); const ph = WA.phone(i, Object.assign({ x: 0, y: 0, w: a.w || 420, hora: false }, a.wa || {}));
+      i.style.width = ph.el.style.width; i.style.height = ph.el.style.height; return (t) => ph.update(t); },
+    // lembrança: a frase se desfaz letra a letra (sobe, borra e some), a partir de "apaga"; "resta" letras ficam fracas
+    lembra(e, a) { const i = mk("div", "in", e); if (a.tam) i.style.setProperty("--tam", a.tam + "px");
+      const cs = [...(a.aspas === false ? a.t : "\u201C" + a.t + "\u201D")].map((c) => c === " " ? (i.appendChild(document.createTextNode(" ")), null) : mk("span", "ch", i, esc(c))).filter(Boolean);
+      return (t) => cs.forEach((c, k) => { const r0 = rand(k * 7.3 + 1.1), ti = a.apaga + r0 * (a.dur ?? 1.4); const u = prog(t, ti, ti + .9, ease.inOut);
+        const fica = rand(k * 3.1 + 2.7) < (a.resta ?? .2); const o = fica ? 1 - .7 * u : 1 - u;
+        c.style.opacity = o; c.style.filter = u > .01 ? `blur(${(fica ? 3 : 10) * u}px)` : "";
+        c.style.transform = u > .001 ? `translate(${(rand(k * 5.9) - .5) * 60 * u}px, ${-(fica ? 10 : 70) * u}px)` : ""; }); },
+    // cartão que vira (ry nos quadros-chave, em graus): frente "t", verso "t2"
+    carta(e, a) { const i = mk("div", "in", e); if (a.cw) i.style.setProperty("--cw", a.cw + "px"); if (a.chh) i.style.setProperty("--ch", a.chh + "px");
+      const fr = mk("div", "face", i, esc(a.t)), vs = mk("div", "face v", i, esc(a.t2));
+      if (a.t2 == null) vs.remove(); if (a.tam) fr.style.fontSize = a.tam + "px";
+      return (t, v) => { if (a.liga) { const n = a.liga.filter((x) => t >= x).length, last = a.liga[n - 1]; const on = n % 2 === 1;
+          const vl = a.vel ?? .35; const q = last == null ? 0 : on ? prog(t, last, last + vl, ease.out) : 1 - prog(t, last, last + vl, ease.out);
+          fr.style.background = `color-mix(in srgb, var(--ink-2) ${Math.round(q * 100)}%, var(--paper))`; fr.style.color = `color-mix(in srgb, var(--paper) ${Math.round(q * 100)}%, var(--ink))`; }
+        const ang = v.ry; const c = Math.cos(ang * Math.PI / 180); i.style.transform = `translate(-50%, -50%) perspective(2400px) rotateY(${ang}deg)`;
+        fr.style.visibility = c >= 0 ? "visible" : "hidden"; vs.style.visibility = c < 0 ? "visible" : "hidden"; vs.style.transform = "rotateY(180deg)"; }; },
+    // cérebro: o contorno se desenha (p), faíscas correm pelas dobras; "t" é a lembrança dentro dele, que se desfaz a partir de "apaga"
+    cerebro(e, a) { const i = mk("div", "in", e); if (a.bw) i.style.setProperty("--bw", a.bw + "px");
+      const C = "M70 170C40 150 40 95 80 75C95 40 150 25 190 40C220 20 280 25 300 55C345 60 370 100 355 140C375 170 350 215 310 215C300 240 260 250 235 235C215 255 175 250 160 230C130 245 90 230 90 205C65 200 55 185 70 170Z";
+      const DB = ["M95 120C120 100 140 130 165 110", "M110 165C135 150 160 175 185 150", "M180 70C200 95 225 80 240 100", "M200 130C225 115 250 140 280 120",
+        "M255 70C280 80 300 95 320 90", "M250 175C270 160 300 180 330 160", "M160 200C185 190 205 210 230 195", "M300 215C315 245 290 262 268 250", "M235 235C238 255 236 270 232 285", "M110 150C160 140 210 160 260 150C290 145 310 160 335 170", "M85 95C105 85 115 100 135 90", "M140 55C150 75 170 65 185 80", "M265 45C270 60 285 62 295 75", "M320 120C335 130 345 125 355 140", "M120 190C140 180 150 195 170 185", "M285 150C300 140 315 150 330 140", "M215 165C230 150 235 175 250 160"];
+      i.innerHTML = `<svg viewBox="30 15 350 280"><path class="fundo" d="${C}"/><path class="ct" d="${C}" pathLength="1"/>${DB.map((d) => `<path class="dobra" d="${d}" pathLength="1"/>`).join("")}${DB.slice(0, 7).map(() => `<circle class="halo" r="12"/><circle r="5"/>`).join("")}</svg>`;
+      const ps = [...i.querySelectorAll("path.ct, path.dobra")], fundo = i.querySelector(".fundo"), cs = [...i.querySelectorAll("circle")], dobras = [...i.querySelectorAll("path.dobra")];
+      ps.forEach((p) => { p.style.strokeDasharray = "1 1"; });
+      let q = null, chs = [];
+      if (a.t) { q = mk("div", "q", i); if (a.qt) q.style.setProperty("--qt", a.qt + "px"); chs = [...("\u201C" + a.t + "\u201D")].map((c) => c === " " ? (q.appendChild(document.createTextNode(" ")), null) : mk("span", "ch", q, esc(c))).filter(Boolean); }
+      return (t, v) => { const d0 = a.desenha ?? 0;
+        ps.forEach((p, k) => { const u = prog(t, d0 + k * .06, d0 + k * .06 + .9, ease.inOut); p.style.strokeDashoffset = 1 - u; });
+        fundo.style.opacity = prog(t, d0 + .3, d0 + 1.0) * (a.apaga != null ? 1 - .5 * prog(t, a.apaga, a.apaga + 1.2) : 1);
+        const vivo = a.apaga != null ? 1 - prog(t, a.apaga, a.apaga + 1.4) : 1;
+        for (let k = 0; k < 7; k++) { const pth = dobras[k], L = pth.getTotalLength(), per = 1.1 + rand(k * 3.3) * .6, ph = rand(k * 7.7);
+          const u = ((t - d0) / per + ph) % 1, pt = pth.getPointAtLength(Math.max(0, u) * L); const on = t > d0 + .5 ? vivo * Math.sin(Math.PI * u) : 0;
+          [cs[2 * k], cs[2 * k + 1]].forEach((c) => { c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y); c.style.opacity = on; }); }
+        if (q) { q.style.opacity = prog(t, a.tq ?? d0 + .4, (a.tq ?? d0 + .4) + .5); const fv = a.apaga != null ? 1 - prog(t, a.apaga + .4, a.apaga + 1.6) : 1;
+          q.style.background = `color-mix(in srgb, var(--paper) ${Math.round(fv * 92)}%, transparent)`; q.style.boxShadow = fv > .05 ? "" : "none";
+          chs.forEach((c, k) => { const ti = a.apaga + rand(k * 7.3 + 1.1) * 1.3; const u = a.apaga != null ? prog(t, ti, ti + .8, ease.inOut) : 0;
+            c.style.opacity = 1 - u; c.style.filter = u > .01 ? `blur(${8 * u}px)` : ""; c.style.transform = u > .001 ? `translate(${(rand(k * 5.9) - .5) * 50 * u}px, ${-50 * u}px)` : ""; }); } }; },
+    // foto (acervo): "recorte" (PNG sem fundo, com sombra) ou "cartao" (cantos redondos); "notas" escreve por cima
+    // (caderno), "t" põe uma lembrança no meio que se desfaz em "apaga", "halo" acende um brilho atrás
+    foto(e, a) { e.classList.add(a.modo || "recorte"); const i = mk("div", "in", e); i.style.width = a.w + "px"; i.style.height = a.h + "px";
+      if (a.halo) mk("div", "halo", i); const img = mk("img", "", i); img.src = "../../" + a.src; if (a.pos) img.style.objectPosition = a.pos;
+      let ls = [], q = null, chs = [], halo = i.querySelector(".halo");
+      if (a.notas) { const nt = mk("div", "nt", i); Object.assign(nt.style, { left: a.nx + "%", top: a.ny + "%" }); if (a.nf) nt.style.setProperty("--nf", a.nf + "px"); if (a.nl) nt.style.setProperty("--nl", a.nl + "px");
+        ls = a.notas.map((n) => mk("span", "", nt, esc(n))); }
+      if (a.t) { q = mk("div", "q", i); if (a.qt) q.style.setProperty("--qt", a.qt + "px");
+        chs = [...("\u201C" + a.t + "\u201D")].map((c) => c === " " ? (q.appendChild(document.createTextNode(" ")), null) : mk("span", "ch", q, esc(c))).filter(Boolean); }
+      return (t) => { ls.forEach((l, k) => { const g = (a.grifo || []).find(([j]) => j === k); const p = g ? prog(t, g[1], g[1] + .6, ease.inOut) : 0;
+          l.style.setProperty("--g", p); l.style.color = g ? `color-mix(in srgb, var(--paper) ${Math.round(prog(t, g[1] + .2, g[1] + .55) * 100)}%, var(--ink))` : ""; });
+        if (halo) halo.style.opacity = a.pulsa ? (.55 + .45 * Math.sin(t * 9)) * prog(t, a.pulsa[0], a.pulsa[0] + .3) * (1 - prog(t, a.pulsa[1], a.pulsa[1] + .3)) : 0;
+        if (q) { q.style.opacity = prog(t, a.tq ?? 0, (a.tq ?? 0) + .45); const fv = a.apaga != null ? 1 - prog(t, a.apaga + .4, a.apaga + 1.6) : 1;
+          q.style.background = `color-mix(in srgb, var(--paper) ${Math.round(fv * 94)}%, transparent)`; q.style.boxShadow = fv > .05 ? "" : "none";
+          chs.forEach((c, k) => { const ti = a.apaga + rand(k * 7.3 + 1.1) * 1.3; const u = a.apaga != null ? prog(t, ti, ti + .8, ease.inOut) : 0;
+            c.style.opacity = 1 - u; c.style.filter = u > .01 ? `blur(${8 * u}px)` : ""; c.style.transform = u > .001 ? `translate(${(rand(k * 5.9) - .5) * 50 * u}px, ${-50 * u}px)` : ""; }); } }; },
+    // balão de pensamento: pílula com duas bolinhas apontando para a cabeça (cauda: [dx, dy] em px, a partir do centro)
+    balao(e, a) { const i = mk("div", "in", e, esc(a.t)); const [dx, dy] = a.cauda || [0, 80]; const b1 = mk("i", "", i), b2 = mk("i", "", i);
+      const pos = (b, f, r) => Object.assign(b.style, { left: `calc(50% + ${dx * f - r}px)`, top: `calc(50% + ${dy * f - r}px)` }); pos(b1, .62, 13); pos(b2, .95, 7);
+      i.style.zIndex = 0; },
+    // rosto: foto redonda; em "sel" ganha anel verde e o selo; em "apaga" fica cinza e some um pouco
+    rosto(e, a) { const i = mk("div", "in", e); if (a.dia) i.style.setProperty("--dia", a.dia + "px"); const img = mk("img", "", i); img.src = "../../" + a.src;
+      const w = mk("div", "", e); w.style.cssText = "position:absolute;left:0;top:0"; const an = mk("div", "anel2", i.parentNode === e ? i : i); mk("div", "ok", i);
+      i.style.overflow = "visible"; img.style.borderRadius = "50%";
+      return (t) => { const s2 = a.sel != null ? spring(t, a.sel, "pop") : 0; i.style.setProperty("--s2", Math.max(0, Math.min(1.2, s2)));
+        const ap = a.apaga != null ? prog(t, a.apaga, a.apaga + .6) : 0; img.style.filter = ap ? `grayscale(${ap}) opacity(${1 - .55 * ap})` : ""; }; },
+  };
+  const ELS = (D.els || []).map((a, k) => { const e = mk("div", "el " + a.tipo + (a.ancora === "esq" ? " esq" : ""), MUNDO); e.dataset.id = a.id || a.tipo + k; if (a.sobre) e.dataset.sobre = "1"; if (a.livre) e.dataset.livre = "1"; e.style.zIndex = a.z ?? k + 1;
+    const f = TIPOS[a.tipo](e, a); return { a, e, f, in: e.firstElementChild }; });
+
+  // poeira: o que ela contou se desfaz em partículas que caem
+  const POE = (D.poeira || []).map((P, k) => Array.from({ length: P.n || 40 }, (_, i) => { const d = mk("div", "poeira", MUNDO); d.style.zIndex = 40;
+    return { d, P, x: P.x + (rand(i * 3.7 + k) - .5) * P.w, y: P.y + (rand(i * 5.1 + k) - .5) * P.h, a: P.t + rand(i * 1.3 + k) * (P.dur || 1), vx: (rand(i * 9.2 + k) - .5) * 80, s: .4 + rand(i * 2.2 + k) * .9 }; })).flat();
+
+  /* ---------- texto (máscara que sobe com leve escala; "letra" sobe letra a letra; sem entradas laterais) ---------- */
+  const blocos = (D.blocos || []).map((B) => { const el = mk("div", "blk" + (B.meio ? " meio" : ""), TX);
+    const ls = B.linhas.map((L) => { const ln = mk("div", "ln " + (L.s || "big"), el); const ws = [], mks = [];
+      String(L.t).split(/(==.+?==)/).forEach((seg) => { if (!seg) return; const isMk = /^==.+==$/.test(seg); const host = isMk ? mk("span", "mk", ln) : ln; if (isMk) mks.push(host);
+        seg.replace(/^==|==$/g, "").split(/(\s+)/).forEach((tok) => { if (!tok) return; if (/^\s+$/.test(tok)) { host.appendChild(document.createTextNode(" ")); return; }
+          const w = mk("span", "w", host); const inner = mk("span", "", w);
+          if (L.a === "letra") [...tok].forEach((c) => ws.push(mk("span", "ch", inner, esc(c)))); else { inner.innerHTML = esc(tok); ws.push(inner); } }); });
+      return { ws, mks, L, ln }; });
+    return { B, el, ls }; });
+  // v3 (Diego, 04/11): cada palavra entra quando a voz a diz (L.w, tempos de engine/tools/palavras.py), subindo devagar,
+  // sem escala na linha. O grifo nasce quando a voz diz a palavra grifada e fica até o bloco sair. Saída: some com calma.
+  const textoSeek = (t) => blocos.forEach(({ B, el, ls }) => { const out = B.out;
+    const ini = Math.min(...B.linhas.map((L) => (L.w ? L.w[0] : L.at)));
+    el.style.visibility = t < ini - .05 || (out != null && t > out + .6) ? "hidden" : "visible";
+    const sai = out != null ? prog(t, out, out + .5, ease.inOut) : 0;
+    el.style.opacity = 1 - sai; el.style.transform = sai ? `translateY(${-24 * sai}px)` : "";
+    ls.forEach(({ ws, mks, L, ln }) => { const passo = L.a === "letra" ? .028 : .07;
+      const tw = (i) => (L.w ? L.w[Math.min(i, L.w.length - 1)] : L.at + i * passo);
+      ws.forEach((s, i) => { const a = tw(i) - .06, p = prog(t, a, a + .55, ease.out);
+        s.style.transform = `translateY(${(1 - p) * 100}%)`; s.style.opacity = .2 + .8 * prog(t, a, a + .3); });
+      mks.forEach((m) => { const k = ws.indexOf(m.querySelector(".w > span")); const a = tw(Math.max(0, k)) + (L.mkd ?? .12);
+        const p = prog(t, a, a + .7, ease.inOut);
+        m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--paper) ${Math.round(clamp((p - .35) / .45) * 100)}%, var(--ink))`;
+      }); }); });
+
+  // variação escura com vídeo: D.escuro = [{ de, ate, src, from, zoom }]
+  const ESC = Cauly.$("#escuro"), pend = [];
+  const EV = (D.escuro || []).map((c) => { const v = mk("video", "", ESC); v.src = "../../" + c.src; v.muted = true; v.preload = "auto"; v.playsInline = true; return { c, v }; });
+  const vseek = (v, x) => { const d = v.duration || 9999; x = Math.min(Math.max(0, x), d - .05);
+    if (Math.abs(v.currentTime - x) > .001) pend.push(new Promise((r) => { v.addEventListener("seeked", r, { once: true }); setTimeout(r, 3000); v.currentTime = x; })); };
+  const escuroSeek = (t) => { let tot = 0;
+    EV.forEach(({ c, v }) => { const q = prog(t, c.de - .25, c.de + .25, ease.inOut) * (1 - prog(t, c.ate - .25, c.ate + .25, ease.inOut)); tot = Math.max(tot, q);
+      v.style.opacity = q; if (q > 0) { vseek(v, (c.from || 0) + (t - c.de)); v.style.transform = `scale(${(c.zoom || 1.06) + .04 * prog(t, c.de, c.ate)})`; } });
+    ESC.style.opacity = tot; TX.style.setProperty("--d", tot); };
+
+  const fimEl = D.fim != null ? (() => { const f = mk("div", "fim", frame); if (D.fimY) f.style.setProperty("--fim-y", D.fimY + "px"); if (D.fimTam) f.style.setProperty("--fim-tam", D.fimTam + "px"); Cauly.logo(mk("div", "", f), "../../", "dark"); return f; })() : null;
+
+  const seek = async (t) => { pend.length = 0; escuroSeek(t);
+    // câmera: centro e escala no mundo
+    const c = valor({ x: 540, y: 960, s: 1, r: 0 }, D.camera, t);
+    const pk = (D.punch || []).reduce((acc, a) => { const u = t - a; return u > 0 && u < .5 ? acc + .035 * Math.exp(-u * 8) * Math.sin(Math.min(u * 16, Math.PI)) : acc; }, 0);
+    const s = c.s * (1 + pk);
+    MUNDO.style.transform = `translate(${540 - c.x * s}px, ${960 - c.y * s}px) scale(${s}) rotate(${c.r}deg)`;
+    ELS.forEach(({ a, e, f, in: i }) => { const v = valor(a.ini || {}, a.kf, t);
+      const vis = v.o > .002 && (a.de == null || t >= a.de) && (a.ate == null || t < a.ate); e.style.display = vis ? "block" : "none"; if (!vis) return;
+      e.style.opacity = v.o; e.style.filter = v.b > .05 ? `blur(${v.b}px)` : "";
+      if (e.dataset.solto) e.style.transform = v.dy ? `translateY(${v.dy}px)` : ""; else e.style.transform = `translate(${v.x}px, ${v.y}px)` + (v.rx || v.z || (v.ry && a.tipo !== "carta") ? ` perspective(1800px) translateZ(${v.z}px) rotateX(${v.rx}deg) rotateY(${a.tipo === "carta" ? 0 : v.ry}deg)` : "") + ` rotate(${v.r}deg) scale(${v.s})`;
+      if (f) f(t, v); });
+    POE.forEach(({ d, P, x, y, a, vx, s }) => { const u = t - a; if (u < 0 || u > 1.4) { d.style.opacity = 0; return; }
+      d.style.opacity = (1 - u / 1.4) * .8; d.style.transform = `translate(${x + vx * u}px, ${y + 260 * u * u + 40 * u}px) scale(${s})`; });
+    if (fimEl) { const p = spring(t, D.fim, "settle"); fimEl.style.opacity = prog(t, D.fim, D.fim + .35); fimEl.style.transform = `scale(${.92 + .08 * p})`; }
+    Cauly.$("#m1").style.transform = `translate(${-300 + Math.sin(t * .31) * 160}px, ${900 + Math.cos(t * .23) * 220}px)`;
+    Cauly.$("#m2").style.transform = `translate(${380 + Math.cos(t * .27) * 150}px, ${-80 + Math.sin(t * .19) * 200}px)`;
+    textoSeek(t); Cauly.grain(grao, t, .05);
+    if (pend.length) await Promise.all(pend);
+  };
+  await Cauly.stage({ width: 1080, height: 1920, duration: D.duration, fps: D.fps, timeline: {}, seek });
+})();
+</script>
+</body>
+</html>

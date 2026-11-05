@@ -1,0 +1,404 @@
+{
+ "_nota": "Reels 'Uma hora de consulta' (27/10/2026): dores reais da rotina encadeadas, CTA de comentário. Voz Arnold (ElevenLabs, take 1). Roteiro: doc 'Roteiro · Reels Dores reais da nutri'. Tudo em motion próprio (cena), escuro, sem relógio. Júlia e os nomes das pacientes são cena fictícia.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 56.6,
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 1.39,
+   "text": "Uma hora de consulta."
+  },
+  {
+   "at": 1.7,
+   "end": 2.73,
+   "text": "Três horas de plano."
+  },
+  {
+   "at": 3.36,
+   "end": 7.56,
+   "text": "Você abre as anotações e tenta lembrar o que ela falou sobre o café da manhã."
+  },
+  {
+   "at": 8.13,
+   "end": 11.98,
+   "text": "Começa o plano, confere as quantidades, ajusta pra rotina dela."
+  },
+  {
+   "at": 12.48,
+   "end": 14.57,
+   "text": "Aí lembra que ela tinha mandado um exame."
+  },
+  {
+   "at": 15.1,
+   "end": 16.39,
+   "text": "O exame está no WhatsApp."
+  },
+  {
+   "at": 16.82,
+   "end": 19.8,
+   "text": "E no WhatsApp tem três pacientes esperando resposta."
+  },
+  {
+   "at": 20.34,
+   "end": 25.88,
+   "text": "Você responde, confirma o retorno de amanhã e percebe que ainda não emitiu a nota da semana."
+  },
+  {
+   "at": 26.39,
+   "end": 27.16,
+   "text": "Emite a nota."
+  },
+  {
+   "at": 27.64,
+   "end": 29.85,
+   "text": "Pensa no post que ficou de gravar pra semana."
+  },
+  {
+   "at": 30.36,
+   "end": 31.27,
+   "text": "Deixa pra depois."
+  },
+  {
+   "at": 31.7,
+   "end": 34.68,
+   "text": "E quando volta, o plano dela ainda está lá."
+  },
+  {
+   "at": 35.11,
+   "end": 35.7,
+   "text": "Aberto."
+  },
+  {
+   "at": 36.1,
+   "end": 36.81,
+   "text": "Pela metade."
+  },
+  {
+   "at": 37.42,
+   "end": 41.13,
+   "text": "Se você fez pelo menos uma dessas hoje, sabe do que eu tô falando."
+  },
+  {
+   "at": 41.7,
+   "end": 43.24,
+   "text": "Não é falta de organização."
+  },
+  {
+   "at": 43.62,
+   "end": 45.99,
+   "text": "É coisa demais em cima de uma pessoa só."
+  },
+  {
+   "at": 46.42,
+   "end": 47.73,
+   "text": "Não precisava ser assim."
+  },
+  {
+   "at": 48.35,
+   "end": 48.82,
+   "text": "E você,"
+  },
+  {
+   "at": 49.19,
+   "end": 50.94,
+   "text": "onde mais perde tempo no seu dia?"
+  },
+  {
+   "at": 51.42,
+   "end": 52.96,
+   "text": "Me conta aqui nos comentários."
+  }
+ ],
+ "keywords": [
+  "plano",
+  "café",
+  "exame",
+  "whatsapp",
+  "três",
+  "nota",
+  "post",
+  "depois",
+  "metade",
+  "demais",
+  "só",
+  "tempo"
+ ],
+ "sfx": [
+  {
+   "at": 0.05,
+   "type": "pop"
+  },
+  {
+   "at": 1.72,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "at": 6.9,
+   "type": "pop"
+  },
+  {
+   "at": 9.35,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 9.55,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 9.75,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 14.1,
+   "type": "pop"
+  },
+  {
+   "at": 15.95,
+   "type": "tick"
+  },
+  {
+   "at": 17.85,
+   "type": "buzz"
+  },
+  {
+   "at": 18.15,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 18.45,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 20.6,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 20.9,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 21.2,
+   "type": "tick",
+   "g": 0.7
+  },
+  {
+   "at": 21.75,
+   "type": "tick"
+  },
+  {
+   "at": 24.92,
+   "type": "pop"
+  },
+  {
+   "at": 26.45,
+   "type": "click"
+  },
+  {
+   "at": 27.75,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 30.4,
+   "type": "pop"
+  },
+  {
+   "at": 31.75,
+   "type": "whoosh",
+   "g": 0.6
+  },
+  {
+   "at": 35.1,
+   "type": "tick"
+  },
+  {
+   "at": 36.1,
+   "type": "click"
+  },
+  {
+   "at": 38.93,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 39.15,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 39.37,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 39.59,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 39.81,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 40.03,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 40.25,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 41.75,
+   "type": "click"
+  },
+  {
+   "at": 46.4,
+   "type": "whoosh",
+   "g": 0.5
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "blocos",
+   "tplano": 1.72,
+   "tpush": 2.75,
+   "lines": [
+    {
+     "t": "1h de consulta.",
+     "at": -0.3,
+     "y": 380,
+     "out": 2.8
+    },
+    {
+     "t": "3h de **plano.**",
+     "at": 1.72,
+     "y": 520,
+     "out": 2.8
+    }
+   ]
+  },
+  {
+   "at": 3.25,
+   "kind": "cena",
+   "scene": "notas",
+   "in": "zoom",
+   "label": "Anotações · Júlia",
+   "tcafe": 6.7,
+   "tq": 7.1
+  },
+  {
+   "at": 8.0,
+   "kind": "cena",
+   "scene": "plano",
+   "in": "whip",
+   "label": "Plano alimentar · Júlia",
+   "tfill": 8.2,
+   "tqty": 9.35,
+   "tadj": 10.55,
+   "tex": 14.1
+  },
+  {
+   "at": 14.95,
+   "kind": "cena",
+   "scene": "zap",
+   "in": "whip",
+   "nome": "Júlia",
+   "tfound": 15.9,
+   "tbadges": [
+    17.85,
+    18.15,
+    18.45
+   ],
+   "tcount": 18.2,
+   "treply": [
+    20.6,
+    20.9,
+    21.2
+   ]
+  },
+  {
+   "at": 21.5,
+   "kind": "cena",
+   "scene": "mesa",
+   "in": "whip",
+   "tconf": 21.75,
+   "tpa": 22.95,
+   "tnota": 23.2,
+   "tpend": 24.92,
+   "temite": 26.45,
+   "tpn": 27.1,
+   "tpost": 27.75,
+   "tdep": 30.4,
+   "tpp": 30.95
+  },
+  {
+   "at": 31.55,
+   "kind": "cena",
+   "scene": "metade",
+   "in": "zoom",
+   "label": "Plano alimentar · Júlia",
+   "tvolta": 31.75,
+   "tab": 35.1,
+   "tmet": 36.1,
+   "lines": [
+    {
+     "t": "Ainda pela\n**metade.**",
+     "at": 36.1,
+     "y": 290
+    }
+   ]
+  },
+  {
+   "at": 37.3,
+   "kind": "cena",
+   "scene": "janelas",
+   "tflash": 38.93,
+   "torg": 41.75,
+   "tpeso": 43.75,
+   "tleve": 46.4,
+   "shake": [
+    44.3
+   ],
+   "lines": [
+    {
+     "t": "Coisa demais\nem cima de\n**uma pessoa só.**",
+     "at": 43.75,
+     "y": 200,
+     "out": 46.25
+    },
+    {
+     "t": "Não precisava\nser **assim.**",
+     "at": 46.5,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "at": 48.2,
+   "kind": "end",
+   "in": "zoom",
+   "t": "E você, onde mais\nperde tempo\nno seu **dia?**",
+   "campo": "Adicione um comentário…",
+   "t2": "Me conta aqui\nnos **comentários.**",
+   "at2": 51.35,
+   "tlogo": 53.4
+  }
+ ]
+}

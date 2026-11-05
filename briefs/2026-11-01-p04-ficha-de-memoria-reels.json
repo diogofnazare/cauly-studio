@@ -1,0 +1,317 @@
+{
+ "_nota": "Reels p04 (01/11/2026): à noite, a nutri escreve as fichas do dia de memória, porque na consulta não deu tempo, e o detalhe se perde. Na Cauly, a consulta é transcrita enquanto ela atende e o contexto sai pronto (hábitos, preferências, alergias, logística) (demo ~78,5 s e ~89,4 s). Motion: consultório com a luz, fichas empilhando com contador, anotações com dúvida. Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 28.56,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 3.34,
+   "text": "O dia de consultas acabou, mas a sua noite ainda não."
+  },
+  {
+   "at": 3.61,
+   "end": 11.04,
+   "text": "Agora é hora de lembrar o que cada paciente contou e escrever tudo na ficha, de memória, porque no meio da consulta não deu tempo."
+  },
+  {
+   "at": 11.32,
+   "end": 14.45,
+   "text": "E quanto mais tarde fica, mais detalhe se perde."
+  },
+  {
+   "at": 14.99,
+   "end": 23.51,
+   "text": "Na Cauly, a consulta é transcrita enquanto você atende, e no fim o contexto já está pronto: hábitos, preferências, alergias e a rotina dela."
+  },
+  {
+   "at": 23.96,
+   "end": 25.84,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.25,
+   "type": "click",
+   "g": 0.8
+  },
+  {
+   "at": 3.46,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.37,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 6.49,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 7.86,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 11.17,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 13.01,
+   "type": "tick",
+   "g": 0.5
+  },
+  {
+   "at": 13.86,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 14.84,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 23.81,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 24.41,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 24.96,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 25.13,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 25.3,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 25.86,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 27.11,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "cadeira",
+   "caps": false,
+   "in": "cut",
+   "tluz": 0.25,
+   "lines": [
+    {
+     "t": "O dia **acabou.**",
+     "at": 0.1,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "A sua noite, ainda não.",
+     "at": 1.74,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 3.51,
+   "kind": "cena",
+   "scene": "repete",
+   "caps": false,
+   "in": "whip",
+   "y": 620,
+   "rotulos": [
+    "Ficha · Mariana",
+    "Ficha · Bruna",
+    "Ficha · Paula"
+   ],
+   "frases": [
+    "Pula o café da manhã, fome à noite. Acho que era isso.",
+    "Treina de manhã, ou era à tarde?",
+    "Falou alguma coisa do leite."
+   ],
+   "vezes": [
+    4.52,
+    6.64,
+    8.01
+   ],
+   "rotuloContador": "{n}ª ficha da noite",
+   "cps": 34,
+   "lines": [
+    {
+     "t": "Lembrar o que **cada uma** contou,",
+     "at": 3.66,
+     "size": "big",
+     "y": 250,
+     "out": 7.91
+    },
+    {
+     "t": "tudo **de memória,**",
+     "at": 8.01,
+     "size": "big",
+     "y": 250,
+     "out": 8.6
+    },
+    {
+     "t": "porque **não deu tempo.**",
+     "at": 8.7,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 11.22,
+   "kind": "cena",
+   "scene": "notas",
+   "caps": false,
+   "in": "whip",
+   "label": "Anotações · Paula",
+   "tcafe": 13.01,
+   "tq": 13.86,
+   "notes": [
+    "fome no fim da tarde",
+    "<span class=\"mark\">leite?</span> →",
+    "treino: manhã ou tarde?",
+    "água: ?"
+   ],
+   "lines": [
+    {
+     "t": "E o **detalhe**",
+     "at": 13.01,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "se perde.",
+     "at": 13.86,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 14.89,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 78.5,
+   "quadros": [
+    {
+     "at": 14.89,
+     "x": 1360,
+     "y": 100,
+     "w": 560
+    },
+    {
+     "at": 18.299999999999997,
+     "x": 140,
+     "y": 40,
+     "w": 640,
+     "dur": 0.01
+    },
+    {
+     "at": 21.99,
+     "x": 140,
+     "y": 440,
+     "w": 640,
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "t": "**Transcrita** enquanto você atende,",
+     "at": 15.04,
+     "size": "big",
+     "y": 250,
+     "out": 18.25
+    },
+    {
+     "t": "e o **contexto** já pronto.",
+     "at": 18.4,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 18.299999999999997,
+     "from": 89.4
+    }
+   ],
+   "speed": 0.6
+  },
+  {
+   "at": 23.86,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 24.41,
+   "tdig": [
+    24.96,
+    25.46
+   ],
+   "tpub": 25.86
+  },
+  {
+   "at": 26.96,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 27.11,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "O dia de consultas acabou, mas a sua noite ainda não.\n\nAgora é hora de lembrar o que cada paciente contou e escrever tudo na ficha, de memória, porque no meio da consulta não deu tempo. E quanto mais tarde fica, mais detalhe se perde.\n\nNa Cauly, a consulta é transcrita enquanto você atende, e no fim o contexto já está pronto: hábitos, preferências, alergias e a rotina dela. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#prontuarionutricional",
+   "#rotinadenutricionista",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Um consultório desenhado com a luz acesa sobre a cadeira vazia, com a frase o dia acabou. Três fichas de pacientes se empilham enquanto frases incompletas são digitadas, como acho que era isso e ou era à tarde?, com o contador de fichas da noite. Uma folha de anotações tem leite? grifado e um ponto de interrogação. Na tela da Cauly, a transcrição da consulta em andamento e depois o contexto após a consulta com hábitos, preferências, alergias e logística, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você escreve a ficha durante ou depois da consulta?"
+ }
+}

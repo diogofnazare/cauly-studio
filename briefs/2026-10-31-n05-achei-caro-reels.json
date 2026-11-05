@@ -1,0 +1,462 @@
+{
+ "_nota": "Reels 5 de 10 dinâmicos (31/10/2026): 'achei caro' e o trabalho invisível do mês (iceberg). Tipo COMPARTILHAR. Voz Carla eleven_v4, atempo 1,10. ChatGPT r5-plano; Pexels 7108388.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 26.6,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 1.4,
+   "text": "Achei caro, nutri."
+  },
+  {
+   "at": 1.84,
+   "end": 4.36,
+   "text": "E eu entendo, porque ela só vê a consulta."
+  },
+  {
+   "at": 4.8,
+   "end": 7.06,
+   "text": "Ela não vê os exames que eu li antes de ela chegar."
+  },
+  {
+   "at": 7.5,
+   "end": 11.71,
+   "text": "Nem o plano que eu montei refeição por refeição, pensando na rotina dela."
+  },
+  {
+   "at": 12.14,
+   "end": 16.45,
+   "text": "Nem a troca do peixe, porque ela não gosta, nem as dúvidas que eu respondi no fim de semana."
+  },
+  {
+   "at": 17.16,
+   "end": 18.38,
+   "text": "Ela paga uma hora."
+  },
+  {
+   "at": 18.82,
+   "end": 20.77,
+   "text": "Mas o trabalho dura o mês inteiro."
+  },
+  {
+   "at": 21.39,
+   "end": 24.22,
+   "text": "Manda pra uma nutri que já ouviu esse achei caro."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.12,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 1.7,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.65,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 5.29,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 6.18,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 7.35,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 9.0,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 10.33,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 12.0,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 12.33,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 14.06,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 14.21,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 15.8,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 17.0,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 18.67,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 21.25,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 23.3,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 24.1,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 24.75,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Patrícia",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "txt": "Oi, nutri. Vi o valor da consulta",
+      "h": "16:20"
+     },
+     {
+      "txt": "Achei caro, nutri",
+      "at": 0.12,
+      "h": "16:21",
+      "hl": 0.55
+     }
+    ]
+   },
+   "cont": true,
+   "shake": [
+    0.12
+   ],
+   "zoom": [
+    0.3,
+    0.9,
+    1.3,
+    1450
+   ]
+  },
+  {
+   "at": 1.75,
+   "kind": "cena",
+   "scene": "iceberg",
+   "in": "whip",
+   "ttag": 2.0,
+   "tdown": 99,
+   "items": [
+    "Exames lidos antes",
+    "Plano refeição por refeição",
+    "A troca do peixe",
+    "Dúvida no fim de semana"
+   ],
+   "tits": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "lines": [
+    {
+     "t": "Ela só vê",
+     "at": 2.04,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "a **consulta.**",
+     "at": 3.7,
+     "size": "big",
+     "y": 345
+    }
+   ]
+  },
+  {
+   "at": 4.7,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/7108388-jpg.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.4,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "notas": [
+    {
+     "at": 5.29,
+     "t": "exames",
+     "x": 110,
+     "y": 1300,
+     "rot": -2,
+     "tipo": "check",
+     "size": 76
+    },
+    {
+     "at": 6.18,
+     "t": "lidos antes de ela chegar.",
+     "x": 110,
+     "y": 1440,
+     "rot": -3,
+     "size": 74
+    }
+   ]
+  },
+  {
+   "at": 7.4,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r5-plano.jpg",
+   "topo": false,
+   "escuro": 0.4,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "punch": [
+    9.0
+   ],
+   "notas": [
+    {
+     "at": 9.0,
+     "t": "refeição por refeição",
+     "x": 110,
+     "y": 300,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 10.33,
+     "t": "pensando na rotina dela.",
+     "x": 110,
+     "y": 1560,
+     "rot": -3,
+     "size": 74
+    }
+   ]
+  },
+  {
+   "at": 12.05,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r5-plano.jpg",
+   "topo": false,
+   "escuro": 0.5,
+   "zoom": [
+    1.45,
+    1.55
+   ],
+   "origem": "100% 42%",
+   "notas": [
+    {
+     "at": 12.33,
+     "t": "ela não gosta de peixe",
+     "x": 110,
+     "y": 300,
+     "rot": -3,
+     "size": 76
+    }
+   ]
+  },
+  {
+   "at": 14.110000000000001,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Patrícia",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Sábado"
+     },
+     {
+      "txt": "Nutri, posso trocar o arroz por batata?",
+      "at": 14.21,
+      "h": "13:12"
+     },
+     {
+      "txt": "Pode sim, mesma quantidade",
+      "me": true,
+      "at": 15.8,
+      "h": "13:15"
+     }
+    ]
+   },
+   "zoom": [
+    16.05,
+    16.65,
+    1.22,
+    1450
+   ]
+  },
+  {
+   "at": 17.05,
+   "kind": "cena",
+   "scene": "iceberg",
+   "in": "cut",
+   "ttag": 16.9,
+   "tdown": 17.1,
+   "tits": [
+    17.5,
+    17.7,
+    17.9,
+    18.1
+   ],
+   "items": [
+    "Exames lidos antes",
+    "Plano refeição por refeição",
+    "A troca do peixe",
+    "Dúvida no fim de semana"
+   ],
+   "lines": [
+    {
+     "t": "Ela paga **uma hora.**",
+     "at": 17.16,
+     "size": "big",
+     "y": 1560
+    }
+   ]
+  },
+  {
+   "at": 18.72,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Mas o trabalho",
+     "at": 18.82,
+     "size": "med",
+     "y": 760
+    },
+    {
+     "t": "dura o **mês inteiro.**",
+     "at": 19.68,
+     "size": "big",
+     "y": 860
+    }
+   ]
+  },
+  {
+   "at": 21.3,
+   "kind": "cena",
+   "scene": "envia",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Manda pra uma nutri<br>que já ouviu esse<br>achei caro.",
+   "alvo": 1,
+   "ttoque": 23.3,
+   "tenvia": 24.1,
+   "pessoas": [
+    {
+     "nome": "Mãe",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-mae.jpg"
+    },
+    {
+     "nome": "Juliana<br>nutri",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-juliana.jpg"
+    },
+    {
+     "nome": "Renata",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-renata.jpg"
+    },
+    {
+     "nome": "Carol",
+     "foto": "assets/acervo/foto/ia/nutri-escuta/avatar-carol.jpg"
+    }
+   ]
+  },
+  {
+   "at": 24.6,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 24.75,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Achei caro, nutri.\n\nEla só vê a consulta. Não vê os exames lidos antes de ela chegar, o plano montado refeição por refeição, a troca do peixe porque ela não gosta, as dúvidas respondidas no fim de semana. Ela paga uma hora, mas o trabalho dura o mês inteiro.\n\nManda pra uma nutri que já ouviu esse achei caro.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#valorizacaoprofissional",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels com WhatsApp, iceberg em motion e fotos. A mensagem Achei caro, nutri chega no WhatsApp. Um iceberg mostra só a ponta, a consulta; embaixo d'água aparecem exames lidos antes, plano refeição por refeição, a troca do peixe e a dúvida no fim de semana. Uma mão segura o exame, um plano alimentar impresso tem a seta trocar peixe por frango, e no sábado a paciente pergunta se pode trocar o arroz por batata. Depois: Ela paga uma hora. Mas o trabalho dura o mês inteiro. No fim, a folha Enviar para manda o vídeo para uma amiga nutri.",
+  "primeiro_comentario": "Qual parte do seu trabalho a paciente não vê?"
+ }
+}

@@ -1,0 +1,434 @@
+{
+ "_nota": "Reels p10 (01/11/2026): o plano fica pronto e começa a outra parte: exportar o PDF, renomear, achar a conversa, anexar e perguntar se ela recebeu. Na Cauly, a nutri ativa a prescrição e o plano aparece no portal da paciente, refeição por refeição (demo ~120,6 s, ~124,2 s e ~127,2 s). Motion: plano preenchido, PDF baixado e renomeado caindo na pasta, lista do WhatsApp, documento enviado sem resposta. Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 24.88,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 2.8,
+   "text": "O plano ficou pronto. Agora vem a outra parte."
+  },
+  {
+   "at": 3.07,
+   "end": 8.41,
+   "text": "Exportar o PDF, renomear com o nome dela, achar a conversa no WhatsApp e anexar."
+  },
+  {
+   "at": 8.68,
+   "end": 13.68,
+   "text": "E depois ainda perguntar se ela recebeu, porque o arquivo pode ter ficado lá embaixo, sem ninguém abrir."
+  },
+  {
+   "at": 14.23,
+   "end": 19.83,
+   "text": "Na Cauly, você ativa a prescrição e o plano já aparece no portal dela, refeição por refeição."
+  },
+  {
+   "at": 20.28,
+   "end": 22.1,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 2.92,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 3.02,
+   "type": "notif",
+   "g": 0.5
+  },
+  {
+   "at": 3.77,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 4.14,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 4.25,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 4.36,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 4.47,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 4.58,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 4.69,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 4.8,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 4.91,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 5.14,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 5.72,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 7.61,
+   "type": "click",
+   "g": 0.6
+  },
+  {
+   "at": 8.53,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 8.63,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 9.88,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 14.08,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 20.13,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 20.73,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 21.28,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 21.45,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 21.62,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 22.18,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 23.43,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Plano alimentar · Bruna",
+   "y": 620,
+   "campos": [
+    {
+     "l": "Café da manhã",
+     "v": "Iogurte natural com aveia",
+     "at": 0.08,
+     "cps": 400
+    },
+    {
+     "l": "Almoço",
+     "v": "Arroz, feijão e frango",
+     "at": 0.3,
+     "cps": 400
+    },
+    {
+     "l": "Lanche da tarde",
+     "v": "Fruta e castanhas",
+     "at": 0.52,
+     "cps": 400
+    },
+    {
+     "l": "Jantar",
+     "v": "Omelete com legumes",
+     "at": 0.74,
+     "cps": 400
+    }
+   ],
+   "contador": {
+    "at": 0.56,
+    "t": "pronto"
+   },
+   "lines": [
+    {
+     "t": "O plano **ficou pronto.**",
+     "at": 0.1,
+     "size": "big",
+     "y": 250,
+     "out": 1.2899999999999998
+    },
+    {
+     "t": "Agora vem **a outra parte.**",
+     "at": 1.39,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 2.97,
+   "kind": "cena",
+   "scene": "pdfvoa",
+   "caps": false,
+   "in": "whip",
+   "y": 450,
+   "arquivo": "Plano_alimentar.pdf",
+   "nome": "plano_bruna_costa.pdf",
+   "pasta": "Pacientes",
+   "tbaixa": 3.07,
+   "trenomeia": 4.14,
+   "tpasta": 4.74,
+   "lines": [
+    {
+     "t": "**Exportar,** renomear,",
+     "at": 3.07,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 5.77,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 540,
+   "wa": {
+    "tela": "lista",
+    "hora": false,
+    "toque": [
+     7.609999999999999,
+     3
+    ],
+    "conversas": [
+     {
+      "nome": "Paula Lima",
+      "prev": "Obrigada, nutri",
+      "hora": "agora"
+     },
+     {
+      "nome": "Família",
+      "prev": "Mãe: vem jantar?",
+      "hora": "agora"
+     },
+     {
+      "nome": "Renata Dias",
+      "prev": "Confirma amanhã?",
+      "hora": "agora"
+     },
+     {
+      "nome": "Bruna Costa",
+      "prev": "Fico no aguardo do plano",
+      "hora": "ontem"
+     },
+     {
+      "nome": "Camila Rocha",
+      "prev": "Te mandei meus exames",
+      "hora": "ontem"
+     }
+    ]
+   }
+  },
+  {
+   "at": 8.58,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Bruna Costa",
+     "status": "visto por último hoje"
+    },
+    "msgs": [
+     {
+      "txt": "Fico no aguardo do plano",
+      "h": "ontem"
+     },
+     {
+      "k": "doc",
+      "me": true,
+      "nome": "plano_bruna_costa.pdf",
+      "info": "6 páginas • PDF • 1,1 MB",
+      "at": 8.629999999999999,
+      "h": "agora"
+     },
+     {
+      "me": true,
+      "txt": "Recebeu?",
+      "at": 9.88,
+      "h": "agora"
+     }
+    ],
+    "data": "Hoje"
+   },
+   "zoom": [
+    12.24,
+    12.94,
+    1.12,
+    900
+   ]
+  },
+  {
+   "at": 14.13,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 120.6,
+   "quadros": [
+    {
+     "at": 14.13,
+     "x": 560,
+     "y": 300,
+     "w": 820
+    },
+    {
+     "at": 16.169999999999998,
+     "x": 700,
+     "y": 160,
+     "w": 640,
+     "dur": 0.01
+    },
+    {
+     "at": 18.4,
+     "x": 680,
+     "y": 380,
+     "w": 560,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Você **ativa** a prescrição",
+     "at": 14.28,
+     "size": "big",
+     "y": 250,
+     "out": 16.12
+    },
+    {
+     "t": "e o plano **aparece no portal,**",
+     "at": 16.27,
+     "size": "big",
+     "y": 250,
+     "out": 18.35
+    },
+    {
+     "t": "**refeição** por refeição.",
+     "at": 18.5,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 16.169999999999998,
+     "from": 124.2
+    },
+    {
+     "at": 18.4,
+     "from": 127.2
+    }
+   ],
+   "speed": 0.5
+  },
+  {
+   "at": 20.18,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 20.73,
+   "tdig": [
+    21.28,
+    21.78
+   ],
+   "tpub": 22.18
+  },
+  {
+   "at": 23.28,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 23.43,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "O plano ficou pronto. Agora vem a outra parte.\n\nExportar o PDF, renomear com o nome dela, achar a conversa no WhatsApp e anexar. E depois ainda perguntar se ela recebeu, porque o arquivo pode ter ficado lá embaixo, sem ninguém abrir.\n\nNa Cauly, você ativa a prescrição e o plano já aparece no portal dela, refeição por refeição. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#planoalimentar",
+   "#prescricaonutricional",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Um plano alimentar é preenchido de uma vez e ganha o selo pronto. O PDF é baixado, renomeado para plano_bruna_costa.pdf e cai numa pasta entre muitas. Na lista do WhatsApp, a conversa da paciente é tocada. O documento é enviado, seguido de recebeu?, sem resposta. Na tela da Cauly, a prescrição é ativada e o plano aparece no portal da paciente no celular, refeição por refeição, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quanto tempo leva entre terminar o plano e ele chegar na paciente?"
+ }
+}

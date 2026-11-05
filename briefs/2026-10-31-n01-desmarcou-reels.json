@@ -1,0 +1,501 @@
+{
+ "_nota": "Reels 1 de 10 dinâmicos (31/10/2026): desmarcação em cima da hora depois de a nutri ter estudado o caso. Tipo COMENTAR (Comenta o número). Voz Carla eleven_v4, atempo 1,10. Imagens ChatGPT r1-mesa e r1-agenda (foto/ia/reels-10), Pexels 15319035.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 31.0,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 2.14,
+   "text": "Ela desmarcou uma hora antes."
+  },
+  {
+   "at": 2.57,
+   "end": 4.71,
+   "text": "E eu já tinha estudado o caso dela inteiro."
+  },
+  {
+   "at": 5.14,
+   "end": 8.95,
+   "text": "Separei os exames, revisei o plano anterior e pensei no que ia ajustar."
+  },
+  {
+   "at": 9.38,
+   "end": 10.61,
+   "text": "Aí chega a mensagem:"
+  },
+  {
+   "at": 11.04,
+   "end": 13.65,
+   "text": "nutri, surgiu um imprevisto, posso remarcar?"
+  },
+  {
+   "at": 14.09,
+   "end": 17.75,
+   "text": "E o horário fica ali, vazio, sem tempo de chamar mais ninguém."
+  },
+  {
+   "at": 18.19,
+   "end": 20.0,
+   "text": "Porque não é só uma consulta que some."
+  },
+  {
+   "at": 20.71,
+   "end": 23.95,
+   "text": "É a preparação, é o horário e é o mês que não fecha."
+  },
+  {
+   "at": 24.39,
+   "end": 27.11,
+   "text": "E aí, quantas desmarcaram em cima da hora essa semana?"
+  },
+  {
+   "at": 27.73,
+   "end": 28.59,
+   "text": "Comenta o número."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.3,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 2.4,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.95,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 5.14,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 6.16,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 7.61,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 9.2,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 11.04,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 12.77,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 13.9,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 15.8,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 18.0,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 20.5,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 20.96,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 21.96,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 22.83,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 24.2,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 27.55,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 27.9,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.45,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 29.1,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r1-mesa.jpg",
+   "topo": false,
+   "cont": true,
+   "escuro": 0.35,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "punch": [
+    0.05,
+    1.11
+   ],
+   "shake": [
+    0.4
+   ],
+   "banners": [
+    {
+     "at": 0.3,
+     "nome": "Renata",
+     "foto": "assets/acervo/foto/ia/so-nutri/avatar-renata.jpg",
+     "txt": "Nutri, surgiu um imprevisto. Posso remarcar?",
+     "y": 120
+    }
+   ],
+   "lines": [
+    {
+     "t": "Ela desmarcou",
+     "at": -0.25,
+     "size": "big",
+     "y": 1380
+    },
+    {
+     "t": "**uma hora antes.**",
+     "at": 1.11,
+     "size": "big",
+     "y": 1490
+    }
+   ]
+  },
+  {
+   "at": 2.45,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319035-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.3,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "origem": "50% 40%",
+   "lines": [
+    {
+     "t": "E eu já tinha estudado",
+     "at": 2.57,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "o caso **inteiro.**",
+     "at": 3.72,
+     "size": "big",
+     "y": 345
+    }
+   ]
+  },
+  {
+   "at": 5.0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r1-mesa.jpg",
+   "topo": false,
+   "escuro": 0.5,
+   "zoom": [
+    1.35,
+    1.45
+   ],
+   "origem": "50% 35%",
+   "punch": [
+    5.14,
+    6.16,
+    7.61
+   ],
+   "notas": [
+    {
+     "at": 5.14,
+     "t": "exames separados",
+     "x": 110,
+     "y": 1180,
+     "rot": -2,
+     "tipo": "check",
+     "size": 70
+    },
+    {
+     "at": 6.16,
+     "t": "plano anterior revisado",
+     "x": 110,
+     "y": 1310,
+     "rot": -2,
+     "tipo": "check",
+     "size": 70
+    },
+    {
+     "at": 7.61,
+     "t": "ajustes pensados",
+     "x": 110,
+     "y": 1440,
+     "rot": -2,
+     "tipo": "check",
+     "size": 70
+    }
+   ]
+  },
+  {
+   "at": 9.25,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Renata Lima",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-renata.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Ontem"
+     },
+     {
+      "txt": "Confirmadíssimo, nutri. Até amanhã",
+      "h": "18:40"
+     },
+     {
+      "txt": "Te espero",
+      "me": true,
+      "h": "18:42",
+      "lido": true
+     },
+     {
+      "k": "data",
+      "txt": "Hoje",
+      "at": 9.4
+     },
+     {
+      "txt": "Nutri, surgiu um imprevisto",
+      "at": 11.04,
+      "h": "13:02"
+     },
+     {
+      "txt": "Posso remarcar?",
+      "at": 12.77,
+      "h": "13:02",
+      "hl": 13.12
+     }
+    ],
+    "digitando": [
+     9.7,
+     10.989999999999998
+    ]
+   },
+   "shake": [
+    11.04
+   ],
+   "zoom": [
+    12.77,
+    13.37,
+    1.15,
+    1450
+   ]
+  },
+  {
+   "at": 13.95,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r1-agenda.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.4,
+   "zoom": [
+    1.05,
+    1.18
+   ],
+   "lines": [
+    {
+     "t": "E o horário fica",
+     "at": 14.09,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**vazio.**",
+     "at": 15.39,
+     "size": "big",
+     "y": 345
+    }
+   ],
+   "notas": [
+    {
+     "at": 15.8,
+     "t": "sem tempo de chamar ninguém.",
+     "x": 90,
+     "y": 1580,
+     "rot": -3,
+     "size": 70
+    }
+   ]
+  },
+  {
+   "at": 18.05,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Não é só uma consulta",
+     "at": 18.19,
+     "size": "med",
+     "y": 760
+    },
+    {
+     "t": "que **some.**",
+     "at": 19.76,
+     "size": "big",
+     "y": 860
+    }
+   ]
+  },
+  {
+   "at": 20.55,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319035-jpg.jpg",
+   "topo": false,
+   "escuro": 0.62,
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "origem": "40% 40%",
+   "punch": [
+    20.96,
+    21.96,
+    22.83
+   ],
+   "shake": [
+    22.83
+   ],
+   "notas": [
+    {
+     "at": 20.96,
+     "t": "A preparação",
+     "x": 120,
+     "y": 560,
+     "rot": -6,
+     "tipo": "stamp"
+    },
+    {
+     "at": 21.96,
+     "t": "O horário",
+     "x": 330,
+     "y": 860,
+     "rot": 4,
+     "tipo": "stamp"
+    },
+    {
+     "at": 22.83,
+     "t": "O mês",
+     "x": 220,
+     "y": 1160,
+     "rot": -3,
+     "tipo": "stamp moss"
+    }
+   ]
+  },
+  {
+   "at": 24.25,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Quantas desmarcaram<br>em cima da hora<br>essa semana?",
+   "palavra": "3",
+   "ttoque": 27.55,
+   "tdig": [
+    27.9,
+    28.05
+   ],
+   "tpub": 28.45
+  },
+  {
+   "at": 28.95,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 29.1,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Ela desmarcou uma hora antes. E o caso já estava estudado.\n\nExames separados, plano anterior revisado, ajustes pensados. E o horário fica ali, vazio, sem tempo de chamar mais ninguém. Não é só uma consulta que some: é a preparação, o horário e o mês.\n\nQuantas desmarcaram em cima da hora essa semana? Comenta o número.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#consultorionutricional",
+   "#agendadenutricionista",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos reais e geradas. Sobre a mesa de uma nutricionista, com exames e plano alimentar, cai a notificação: Nutri, surgiu um imprevisto, posso remarcar? A nutricionista aparece estudando o caso, os itens exames separados, plano anterior revisado e ajustes pensados recebem um visto. No WhatsApp, a paciente desmarca. Uma agenda de papel mostra o nome riscado e a nota sem tempo de chamar ninguém. Carimbos batem na tela: a preparação, o horário, o mês. No fim, alguém comenta o número 3.",
+  "primeiro_comentario": "Você cobra alguma coisa quando a paciente desmarca em cima da hora?"
+ }
+}

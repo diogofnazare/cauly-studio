@@ -1,0 +1,374 @@
+{
+ "_nota": "Reels 3 de 5 (31/10/2026), série 'a dor e a Cauly': a paciente espalhada em seis lugares (WhatsApp, agenda, exames, caderno, planilha, programa do plano); na Cauly tudo fica na ficha da paciente. Tipo COMENTAR. Voz Carla eleven_v4, atempo 1,05. Fotos Pexels 6173693, 5240084. Tela: demo aprovada (ficha ~68,6 s e ~92 s).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 34.4,
+ "vo": [
+  {
+   "at": 0.15,
+   "end": 3.07,
+   "text": "Pra atender uma paciente, eu abro seis lugares."
+  },
+  {
+   "at": 3.5,
+   "end": 4.96,
+   "text": "O WhatsApp, pra ver o que ela mandou."
+  },
+  {
+   "at": 5.4,
+   "end": 8.02,
+   "text": "A agenda do celular, pra lembrar da última consulta."
+  },
+  {
+   "at": 8.46,
+   "end": 17.95,
+   "text": "A pasta dos exames. O caderno. A planilha do financeiro. E o programa onde eu monto o plano. E quando ela me pergunta alguma coisa, eu fico procurando em qual dos seis está a resposta."
+  },
+  {
+   "at": 18.7,
+   "end": 20.27,
+   "text": "Não é falta de organização."
+  },
+  {
+   "at": 20.7,
+   "end": 22.97,
+   "text": "É a paciente espalhada em lugar demais."
+  },
+  {
+   "at": 23.62,
+   "end": 29.57,
+   "text": "Na Cauly, ela fica num lugar só: a agenda, os exames, a consulta e o plano, na mesma ficha."
+  },
+  {
+   "at": 30.01,
+   "end": 31.41,
+   "text": "Comenta CAULY pra conhecer."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 3.4,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 3.5,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 5.4,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.5,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 9.65,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 10.6,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 12.0,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 16.2,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 18.55,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 23.5,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 29.85,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 30.4,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 31.0,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.17,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.34,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.51,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.95,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 32.55,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/6173693-jpg.jpg",
+   "topo": true,
+   "cont": true,
+   "escuro": 0.25,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "origem": "45% 35%",
+   "lines": [
+    {
+     "t": "Pra atender uma paciente,",
+     "at": -0.25,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "eu abro **seis lugares.**",
+     "at": -0.1,
+     "size": "big",
+     "y": 345
+    }
+   ]
+  },
+  {
+   "at": 3.45,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/5240084-jpg.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.3,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "notas": [
+    {
+     "at": 3.5,
+     "t": "WhatsApp",
+     "x": 640,
+     "y": 230,
+     "rot": 3,
+     "tipo": "chip"
+    },
+    {
+     "at": 5.4,
+     "t": "Agenda do celular",
+     "x": 560,
+     "y": 350,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 8.5,
+     "t": "Pasta dos exames",
+     "x": 90,
+     "y": 1130,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 9.65,
+     "t": "Caderno",
+     "x": 640,
+     "y": 1250,
+     "rot": 3,
+     "tipo": "chip"
+    },
+    {
+     "at": 10.6,
+     "t": "Planilha do financeiro",
+     "x": 90,
+     "y": 1370,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 12.0,
+     "t": "Programa do plano",
+     "x": 520,
+     "y": 1490,
+     "rot": 2,
+     "tipo": "chip"
+    },
+    {
+     "at": 16.2,
+     "t": "em qual dos seis?",
+     "x": 120,
+     "y": 1660,
+     "rot": -4,
+     "size": 88
+    }
+   ]
+  },
+  {
+   "at": 18.6,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Não é falta de",
+     "at": 18.7,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "**organização.**",
+     "at": 19.3,
+     "size": "big",
+     "y": 800,
+     "dimAt": 20.6
+    },
+    {
+     "t": "É a paciente espalhada",
+     "at": 20.7,
+     "size": "med",
+     "y": 960
+    },
+    {
+     "t": "em **lugar demais.**",
+     "at": 21.75,
+     "size": "big",
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "at": 23.55,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 68.6,
+   "quadros": [
+    {
+     "at": 23.55,
+     "x": 100,
+     "y": 20,
+     "w": 640
+    },
+    {
+     "at": 25.4,
+     "x": 900,
+     "y": 100,
+     "w": 940,
+     "dur": 1.2
+    },
+    {
+     "at": 27.3,
+     "x": 660,
+     "y": 180,
+     "w": 760,
+     "dur": 0.01
+    },
+    {
+     "at": 28.5,
+     "x": 300,
+     "y": 0,
+     "w": 940,
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "t": "Num **lugar só.**",
+     "at": 24.0,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cuts": [
+    {
+     "at": 27.3,
+     "from": 92.0
+    }
+   ]
+  },
+  {
+   "at": 29.9,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>pra conhecer.",
+   "palavra": "CAULY",
+   "ttoque": 30.4,
+   "tdig": [
+    31.0,
+    31.55
+   ],
+   "tpub": 31.95
+  },
+  {
+   "at": 32.4,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 32.55,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Pra atender uma paciente, quantos lugares você abre?\n\nO WhatsApp, a agenda do celular, a pasta dos exames, o caderno, a planilha do financeiro e o programa do plano. E quando ela pergunta alguma coisa, começa a procura.\n\nNão é falta de organização. É a paciente espalhada em lugar demais. Na Cauly, a agenda, os exames, a consulta e o plano ficam na mesma ficha.\n\nComenta CAULY pra conhecer.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#consultorionutricional",
+   "#gestaodeconsultorio",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos reais e telas da plataforma. Uma mulher ao telefone com caderno e notebook, com a frase Pra atender uma paciente, eu abro seis lugares. Sobre a foto de uma nutricionista cansada aparecem seis etiquetas: WhatsApp, Agenda do celular, Pasta dos exames, Caderno, Planilha do financeiro, Programa do plano, e a nota em qual dos seis. Na tela da Cauly, a ficha da paciente reúne resumo clínico, consultas e exames, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Conta aqui: quantos lugares você abre pra atender uma paciente?"
+ }
+}

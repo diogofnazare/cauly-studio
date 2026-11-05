@@ -1,0 +1,775 @@
+{
+ "_nota": "Direção editorial (02/11/2026, 22:56) de Reels d2 (02/11/2026), dor B do escopo (docs/escopo-dores.md): a consulta acabou e o plano não; modelo de outra paciente, troca, refaz quantidade, confere, e quando fecha lembra que ela não come de manhã e refaz o dia; um plano só, e a fila da semana esperando. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
+ "estilo": "editorial",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 35.28,
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 2.53,
+   "text": "A consulta da Marina acabou faz tempo."
+  },
+  {
+   "at": 2.73,
+   "end": 4.17,
+   "text": "O plano dela, não."
+  },
+  {
+   "at": 4.47,
+   "end": 6.63,
+   "text": "Você abre o modelo de outra paciente,"
+  },
+  {
+   "at": 6.75,
+   "end": 11.04,
+   "text": "troca o café da manhã, refaz as quantidades, confere na tabela,"
+  },
+  {
+   "at": 11.19,
+   "end": 14.8,
+   "text": "e quando parece que fechou, lembra que ela não come de manhã."
+  },
+  {
+   "at": 15.0,
+   "end": 16.67,
+   "text": "Aí refaz o dia inteiro."
+  },
+  {
+   "at": 17.27,
+   "end": 21.77,
+   "text": "E isso foi um plano só. Os outros da semana continuam esperando."
+  },
+  {
+   "at": 22.37,
+   "end": 25.94,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 26.29,
+   "end": 30.3,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
+  },
+  {
+   "at": 30.55,
+   "end": 32.83,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.02,
+   "type": "arq",
+   "g": 0.55,
+   "f": "kenney/impact-sounds/impactSoft_heavy_001.ogg"
+  },
+  {
+   "at": 0,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.6
+  },
+  {
+   "at": 1.98,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 4.5,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 6.32,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 8.85,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 12.71,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 15.01,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 16.27,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 18.66,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 21.6,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 24.09,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 25.65,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 29.21,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 32.06,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 12.75,
+   "type": "arq",
+   "g": 0.45,
+   "f": "kenney/interface-sounds/scratch_002.ogg"
+  },
+  {
+   "at": 0.5,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/interface-sounds/pluck_001.ogg"
+  },
+  {
+   "at": 2.3,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.4
+  },
+  {
+   "at": 2.56,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/impact-sounds/impactSoft_heavy_001.ogg"
+  },
+  {
+   "at": 4.22,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.5
+  },
+  {
+   "at": 4.3,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 4.47,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/rpg-audio/bookPlace1.ogg"
+  },
+  {
+   "at": 6.2,
+   "type": "arq",
+   "g": 0.45,
+   "f": "kenney/interface-sounds/scratch_002.ogg"
+  },
+  {
+   "at": 6.75,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/rpg-audio/bookFlip1.ogg"
+  },
+  {
+   "at": 15.52,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/rpg-audio/bookFlip1.ogg"
+  },
+  {
+   "at": 13.73,
+   "type": "arq",
+   "g": 0.6,
+   "f": "kenney/interface-sounds/scratch_002.ogg"
+  },
+  {
+   "at": 8.32,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/rpg-audio/bookFlip1.ogg"
+  },
+  {
+   "at": 8.67,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/rpg-audio/bookFlip1.ogg"
+  },
+  {
+   "at": 9.02,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/rpg-audio/bookFlip1.ogg"
+  },
+  {
+   "at": 15.22,
+   "type": "arq",
+   "g": 0.45,
+   "f": "kenney/rpg-audio/bookFlip3.ogg"
+  },
+  {
+   "at": 13.73,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 16.79,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.4
+  },
+  {
+   "at": 17.05,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/impact-sounds/impactSoft_heavy_001.ogg"
+  },
+  {
+   "at": 17.37,
+   "type": "arq",
+   "g": 0.3,
+   "f": "kenney/interface-sounds/confirmation_001.ogg"
+  },
+  {
+   "at": 21.97,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.5
+  },
+  {
+   "at": 22.05,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 25.89,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.5
+  },
+  {
+   "at": 25.97,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 28.64,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/select_001.ogg"
+  },
+  {
+   "at": 28.82,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/select_002.ogg"
+  },
+  {
+   "at": 29.0,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/select_003.ogg"
+  },
+  {
+   "at": 30.15,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.5
+  },
+  {
+   "at": 30.23,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 31.45,
+   "type": "arq",
+   "g": 0.4,
+   "f": "kenney/interface-sounds/pluck_002.ogg"
+  },
+  {
+   "at": 32.88,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.5
+  },
+  {
+   "at": 33.28,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.5
+  },
+  {
+   "at": 33.36,
+   "type": "arq",
+   "g": 0.22,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 33.48,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/confirmation_002.ogg"
+  }
+ ],
+ "segments": [],
+ "cenas": [
+  {
+   "tipo": "clip",
+   "at": 0,
+   "src": "assets/acervo/video/pexels/sala-escura.webm",
+   "zoom": [
+    1.25,
+    1.06
+   ],
+   "foco": [
+    50,
+    45
+   ],
+   "luz": 1.35,
+   "falas": [
+    {
+     "t": "“Até a próxima.”",
+     "x": 96,
+     "y": 1180,
+     "at": 0.5,
+     "sai": 1.9
+    }
+   ]
+  },
+  {
+   "tipo": "clip",
+   "at": 2.58,
+   "src": "assets/acervo/video/pexels/escrita-noite.webm",
+   "zoom": [
+    1.06,
+    1.14
+   ],
+   "foco": [
+    40,
+    55
+   ],
+   "tr": "marca",
+   "deBloco": 0
+  },
+  {
+   "tipo": "doc",
+   "at": 4.32,
+   "titulo": "Plano alimentar",
+   "nome0": "Carla",
+   "nome1": "Marina",
+   "ttroca": 6.2,
+   "linhas": [
+    {
+     "l": "Café da manhã",
+     "v": "pão, ovo, café",
+     "novos": [
+      "tapioca, ovo",
+      "iogurte, fruta"
+     ],
+     "em": [
+      6.75,
+      15.52
+     ],
+     "risca": 13.73
+    },
+    {
+     "l": "Almoço",
+     "v": "arroz, feijão, frango",
+     "novos": [
+      "120 g de frango"
+     ],
+     "em": [
+      8.32
+     ]
+    },
+    {
+     "l": "Lanche",
+     "v": "fruta e castanhas",
+     "novos": [
+      "iogurte natural"
+     ],
+     "em": [
+      8.67
+     ]
+    },
+    {
+     "l": "Jantar",
+     "v": "sopa de legumes",
+     "novos": [
+      "omelete, salada"
+     ],
+     "em": [
+      9.02
+     ]
+    }
+   ],
+   "t0": 4.47,
+   "confere": 9.81,
+   "refaz": 15.22,
+   "tremer": [
+    13.73
+   ],
+   "tr": "empurra"
+  },
+  {
+   "tipo": "fila",
+   "at": 17.07,
+   "nomes": [
+    "Marina",
+    "Paula",
+    "Renata",
+    "Júlia",
+    "Camila",
+    "Luiza"
+   ],
+   "ok": "pronto",
+   "esp": "esperando",
+   "at1": 17.37,
+   "atn": 18.96,
+   "tr": "marca",
+   "deBloco": 6
+  },
+  {
+   "tipo": "clip",
+   "at": 22.07,
+   "src": "assets/acervo/video/pexels/celular-maos.webm",
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "foco": [
+    50,
+    50
+   ],
+   "vel": 0.45,
+   "tr": "linha"
+  },
+  {
+   "tipo": "selecao",
+   "at": 25.99,
+   "t0": 26.29,
+   "n": 12,
+   "sel": [
+    2,
+    7,
+    9
+   ],
+   "tsel": 28.64,
+   "tr": "empurra"
+  },
+  {
+   "tipo": "direct",
+   "at": 30.25,
+   "msg": "Quero testar",
+   "tmsg": 31.45,
+   "tenvia": 32.88,
+   "tr": "empurra"
+  },
+  {
+   "tipo": "fim",
+   "at": 33.38,
+   "ent": "funde"
+  }
+ ],
+ "blocos": [
+  {
+   "linhas": [
+    {
+     "t": "A consulta da Marina",
+     "at": 0.17,
+     "s": "med"
+    },
+    {
+     "t": "==acabou==",
+     "at": 1.45,
+     "s": "big",
+     "a": "zoom"
+    },
+    {
+     "t": "faz tempo.",
+     "at": 1.9,
+     "s": "med"
+    }
+   ],
+   "out": 2.53,
+   "fica": true
+  },
+  {
+   "linhas": [
+    {
+     "t": "O plano dela,",
+     "at": 2.73,
+     "s": "med",
+     "a": "desliza"
+    },
+    {
+     "t": "==não.==",
+     "at": 3.85,
+     "s": "big",
+     "a": "letra"
+    }
+   ],
+   "out": 4.07
+  },
+  {
+   "linhas": [
+    {
+     "t": "Você abre o modelo de",
+     "at": 4.47,
+     "s": "med"
+    },
+    {
+     "t": "==outra paciente.==",
+     "at": 5.75,
+     "s": "big",
+     "a": "desliza"
+    }
+   ],
+   "out": 6.4
+  },
+  {
+   "linhas": [
+    {
+     "t": "Troca.",
+     "at": 6.75,
+     "s": "big",
+     "a": "sobe"
+    },
+    {
+     "t": "==Refaz.==",
+     "at": 8.32,
+     "s": "big"
+    },
+    {
+     "t": "Confere.",
+     "at": 9.81,
+     "s": "big"
+    }
+   ],
+   "out": 10.84
+  },
+  {
+   "linhas": [
+    {
+     "t": "Quando parece",
+     "at": 11.19,
+     "s": "med"
+    },
+    {
+     "t": "que ==fechou.==",
+     "at": 12.14,
+     "s": "big",
+     "risca": 12.75,
+     "a": "zoom"
+    }
+   ],
+   "out": 12.55
+  },
+  {
+   "linhas": [
+    {
+     "t": "ela não come",
+     "at": 12.85,
+     "s": "med",
+     "a": "desliza"
+    },
+    {
+     "t": "==de manhã.==",
+     "at": 14.27,
+     "s": "big",
+     "a": "letra"
+    }
+   ],
+   "out": 14.65
+  },
+  {
+   "linhas": [
+    {
+     "t": "Aí refaz",
+     "at": 15.0,
+     "s": "med"
+    },
+    {
+     "t": "o dia ==inteiro.==",
+     "at": 15.65,
+     "s": "big",
+     "a": "desliza"
+    }
+   ],
+   "out": 17.02,
+   "fica": true
+  },
+  {
+   "linhas": [
+    {
+     "t": "E isso foi",
+     "at": 17.27,
+     "s": "med",
+     "a": "desliza"
+    },
+    {
+     "t": "==um plano só.==",
+     "at": 18.04,
+     "s": "big",
+     "a": "sobe"
+    }
+   ],
+   "out": 18.66
+  },
+  {
+   "linhas": [
+    {
+     "t": "Os outros da semana",
+     "at": 18.96,
+     "s": "med"
+    },
+    {
+     "t": "==esperando.==",
+     "at": 21.07,
+     "s": "big",
+     "a": "zoom"
+    }
+   ],
+   "out": 21.82
+  },
+  {
+   "linhas": [
+    {
+     "t": "Você também tem",
+     "at": 22.37,
+     "s": "med",
+     "a": "desliza"
+    },
+    {
+     "t": "esse ==problema?==",
+     "at": 23.35,
+     "s": "big",
+     "a": "letra"
+    }
+   ],
+   "out": 23.96
+  },
+  {
+   "linhas": [
+    {
+     "t": "A gente quer",
+     "at": 24.28,
+     "s": "med"
+    },
+    {
+     "t": "==resolver isso.==",
+     "at": 25.08,
+     "s": "big",
+     "a": "desliza"
+    }
+   ],
+   "out": 25.84
+  },
+  {
+   "linhas": [
+    {
+     "t": "Poucas nutricionistas",
+     "at": 26.29,
+     "s": "med",
+     "a": "desliza"
+    },
+    {
+     "t": "para ==testar==",
+     "at": 28.64,
+     "s": "big",
+     "a": "sobe"
+    },
+    {
+     "t": "o que estamos construindo.",
+     "at": 29.18,
+     "s": "med",
+     "a": "desliza"
+    }
+   ],
+   "out": 30.1
+  },
+  {
+   "linhas": [
+    {
+     "t": "Quer testar?",
+     "at": 30.55,
+     "s": "big",
+     "a": "zoom"
+    },
+    {
+     "t": "Chama a gente no ==direct.==",
+     "at": 31.35,
+     "s": "med"
+    }
+   ],
+   "out": 32.98
+  }
+ ],
+ "punch": [
+  2.0,
+  4.52,
+  6.34,
+  8.87,
+  12.73,
+  15.03,
+  16.29,
+  18.68,
+  21.62,
+  24.11,
+  25.67,
+  29.23,
+  32.08
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A consulta da Marina acabou faz tempo. O plano dela, não.\n\nVocê abre o modelo de outra paciente, troca o café da manhã, refaz as quantidades, confere na tabela, e quando parece que fechou, lembra que ela não come de manhã. Aí refaz o dia inteiro. E isso foi um plano só. Os outros da semana continuam esperando.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que estamos construindo. Quer testar? Chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels com imagens reais em tom escuro e quente e texto branco. Um consultório vazio: a consulta da Marina acabou. À noite, alguém escreve. Uma folha impressa de plano alimentar com o nome Carla: o nome é riscado e vira Marina, as refeições são trocadas, as quantidades refeitas e uma faixa confere linha por linha. O café da manhã é riscado e o dia inteiro é reescrito. Depois, uma lista de pacientes da semana: Marina pronta, as outras esperando. Fecho: você também tem esse problema? A gente quer resolver isso. Doze círculos, três escolhidos, e a mensagem Quero testar enviada.",
+  "primeiro_comentario": "Quanto tempo levou a sua última prescrição?"
+ }
+}

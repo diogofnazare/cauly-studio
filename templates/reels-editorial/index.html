@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Reels editorial</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* REELS EDITORIAL — direção premium (Diego, 02/11/2026 22:56: "muito infantil; quero algo mais clean, profissional,
+   com motion integrado que toque no problema"). Nada de bonecos ou ícones desenhados.
+   - Imagem real com cor única (quente, escura, grão), corte seco com leve empurrão; ou fundo noite com tipografia.
+   - O motion mora dentro da cena: falas da paciente que aparecem e se apagam, painéis que dividem a tela,
+     a folha do plano que é trocada, riscada e refeita, a fila de pacientes da semana.
+   - Texto no mesmo lugar sempre (x 96, y 300), branco; um destaque por bloco (bloco verde claro, letra escura).
+   python engine/render.py sheet templates/reels-editorial --data briefs/X.json --out out/X-sheet.png --every 1
+   python engine/render.py video templates/reels-editorial --data briefs/X.json --out out/X.mp4 --audio final.wav */
+#frame { background: var(--night); overflow: hidden; }
+.cn { position: absolute; inset: 0; overflow: hidden; will-change: transform, opacity, clip-path; }
+.cn .mv { position: absolute; inset: 0; will-change: transform; }
+.cn video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(.66) contrast(1.06) brightness(.9) sepia(.14); }
+.cn .esc { position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(14,14,14,.86) 0%, rgba(14,14,14,.45) 28%, rgba(14,14,14,0) 50%, rgba(14,14,14,.3) 100%); }
+.cn .vin { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 55%, transparent 55%, rgba(0,0,0,.55) 100%); }
+.noite { position: absolute; inset: 0; background: var(--night); }
+.luz { position: absolute; width: 1400px; height: 1400px; left: -160px; top: 520px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--moss) 30%, transparent), transparent); will-change: transform; }
+#grao { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 90; mix-blend-mode: overlay; pointer-events: none; image-rendering: pixelated; }
+
+/* texto padrão */
+#txt { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+.blk { position: absolute; left: 96px; top: 300px; width: 880px; }
+.ln { display: block; white-space: nowrap; position: relative; z-index: 0; }
+.ln.big { font: 700 104px/1.04 var(--sans); letter-spacing: -.035em; color: var(--paper); }
+.ln.med { font: 500 60px/1.22 var(--sans); letter-spacing: -.02em; color: color-mix(in srgb, var(--paper) 78%, transparent); margin-bottom: 4px; }
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .1em; margin-bottom: -.1em; }
+.w > span { display: inline-block; will-change: transform; }
+.mk { position: relative; display: inline-block; white-space: nowrap; }
+.mk::before { content: ""; position: absolute; left: -.08em; right: -.08em; top: .08em; bottom: -.02em; background: var(--green-soft);
+  transform: scaleX(var(--p, 0)); transform-origin: 0 50%; z-index: -1; border-radius: .1em; }
+
+.ln.a-letra .w, .ln.a-desliza .w, .ln.a-zoom .w { overflow: visible; }
+.ln.a-zoom { transform-origin: 0 80%; will-change: transform; }
+.ln .rs { position: absolute; left: -.04em; top: 52%; height: .09em; width: calc(100% + .08em); background: var(--green-soft); transform-origin: 0 50%; transform: scaleX(0); z-index: 2; border-radius: .05em; }
+.mk { will-change: transform; transform-origin: 0 60%; }
+/* passagens que ligam uma cena à outra */
+.tro { position: absolute; z-index: 70; background: var(--green-soft); will-change: left, top, width, height; display: none; border-radius: 14px; }
+.trl { position: absolute; left: 0; width: 1080px; height: 8px; z-index: 70; background: var(--green-soft); display: none; box-shadow: 0 0 40px color-mix(in srgb, var(--green-soft) 60%, transparent); }
+
+/* falas da paciente */
+.fr { position: absolute; font: 400 60px/1.1 var(--serif); color: var(--paper); white-space: nowrap; will-change: transform, opacity, filter;
+  text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.fr .ch { display: inline-block; white-space: pre; }
+.fr::before { content: ""; position: absolute; left: -26px; top: .18em; bottom: .12em; width: 3px; background: var(--green-soft); transform: scaleY(var(--b, 1)); transform-origin: 50% 0; }
+
+/* painéis */
+.pn { position: absolute; top: 0; height: 1920px; overflow: hidden; will-change: clip-path; }
+.pn video { position: absolute; left: -360px; width: 1080px; height: 1920px; object-fit: cover; filter: saturate(.66) contrast(1.06) brightness(.86) sepia(.14); }
+.pn .esc { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,14,.92) 0%, rgba(14,14,14,.5) 32%, rgba(14,14,14,.15) 60%, rgba(14,14,14,.5) 100%); }
+.pn .lb { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font: 600 30px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--paper); }
+.pn .lb i { display: block; width: 40px; height: 3px; margin: 0 auto 22px; background: var(--green-soft); transform-origin: 50% 50%; }
+.sep { position: absolute; top: 0; width: 2px; height: 1920px; background: var(--night); }
+
+/* dúvida */
+.cit { position: absolute; left: 96px; top: 700px; font: 400 76px/1.1 var(--serif); color: var(--paper); white-space: nowrap; }
+.op { position: absolute; left: 96px; font: 700 92px/1 var(--sans); letter-spacing: -.035em; color: var(--paper); white-space: nowrap; will-change: opacity, filter, transform; }
+.op small { display: block; font: 600 28px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: color-mix(in srgb, var(--paper) 55%, transparent); margin-bottom: 18px; }
+.barra { position: absolute; left: 60px; width: 5px; background: var(--green-soft); border-radius: 3px; will-change: transform; }
+
+/* folha do plano (papel impresso, não tela) */
+.doc { position: absolute; left: 110px; top: 690px; width: 860px; height: 760px; background: var(--paper); border-radius: 6px;
+  box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 4px 14px rgba(0,0,0,.35); transform-origin: 50% 0; will-change: transform; padding: 54px 60px; }
+.doc .hd { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: 22px; }
+.doc .tt { font: 400 58px/1 var(--serif); color: var(--ink); }
+.doc .nm { position: relative; font: 600 40px/1 var(--sans); color: var(--ink-2); height: 40px; min-width: 200px; text-align: right; }
+.doc .nm span { position: absolute; right: 0; top: 0; white-space: nowrap; }
+.doc .nm .x { position: absolute; right: -6px; top: 17px; height: 3px; background: var(--ink); transform-origin: 0 50%; }
+.doc .row { position: relative; display: flex; align-items: center; justify-content: space-between; height: 128px; border-bottom: 1px solid var(--border); }
+.doc .rl { font: 600 40px/1 var(--sans); color: var(--ink); }
+.doc .rd { position: relative; font: 500 34px/1 var(--sans); color: var(--muted); text-align: right; white-space: nowrap; height: 34px; min-width: 300px; }
+.doc .rd span { position: absolute; right: 0; top: 0; }
+.doc .rx { position: absolute; left: -10px; right: -10px; top: 50%; height: 4px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+.doc .scan { position: absolute; left: 0; right: 0; height: 128px; background: color-mix(in srgb, var(--green-soft) 70%, transparent); mix-blend-mode: multiply; opacity: 0; }
+
+/* semana: fila */
+.fila { position: absolute; left: 96px; top: 740px; width: 820px; }
+.fl { display: flex; align-items: center; gap: 28px; height: 104px; border-bottom: 1px solid rgba(255,255,255,.12); font: 600 54px/1 var(--sans); letter-spacing: -.02em; color: var(--paper); will-change: opacity, transform; }
+.fl b { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.4); flex: none; }
+.fl.ok b { background: var(--green-soft); border-color: var(--green-soft); }
+.fl em { font-style: normal; margin-left: auto; font: 500 28px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+
+/* seleção e direct */
+.pts { position: absolute; left: 96px; top: 860px; width: 840px; display: grid; grid-template-columns: repeat(6, 1fr); row-gap: 48px; }
+.pt { width: 96px; height: 96px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); will-change: transform, background; }
+.msg { position: absolute; right: 160px; top: 1020px; padding: 36px 54px; border-radius: 54px 54px 12px 54px; background: var(--green-soft);
+  font: 600 58px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); will-change: transform, opacity; }
+.fim { position: absolute; left: 0; right: 0; top: 860px; display: flex; justify-content: center; }
+.fim .logo-lockup { font-size: 112px; color: var(--paper); }
+</style>
+</head>
+<body>
+<div id="frame"><canvas id="grao"></canvas><div id="txt"></div></div>
+<script src="../../engine/runtime.js"></script>
+<script>
+const DEFAULTS = { size: [1080, 1920], fps: 30, duration: 3, cenas: [{ at: 0, tipo: "noite" }], blocos: [] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { prog, ease, clamp, spring, rand } = Cauly;
+  const frame = Cauly.$("#frame"), TX = Cauly.$("#txt"), grao = Cauly.$("#grao");
+  const mk = (tag, cls, par, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (par) par.appendChild(e); return e; };
+  const pend = [];
+  const video = (par, src) => { const v = mk("video", "", par); v.src = "../../" + src; v.muted = true; v.preload = "auto"; v.playsInline = true; return v; };
+  const vseek = (v, s) => { const d = v.duration || 9999; const x = Math.min(Math.max(0, s), d - .05);
+    if (Math.abs(v.currentTime - x) > .001) pend.push(new Promise((r) => { v.addEventListener("seeked", r, { once: true }); setTimeout(r, 3000); v.currentTime = x; })); };
+
+  /* ---------- texto (igual ao padrão: linhas sobem de dentro da máscara, um destaque por bloco) ---------- */
+  const blocos = (D.blocos || []).map((B) => { const el = mk("div", "blk", TX); if (B.y) el.style.top = B.y + "px";
+    const ls = B.linhas.map((L) => { const ln = mk("div", "ln " + (L.s || "big") + (L.a ? " a-" + L.a : ""), el); const ws = [], mks = [];
+      String(L.t).split(/(==.+?==)/).forEach((seg) => { if (!seg) return; const isMk = /^==.+==$/.test(seg); const host = isMk ? mk("span", "mk", ln) : ln; if (isMk) mks.push(host);
+        seg.replace(/^==|==$/g, "").split(/(\s+)/).forEach((tok) => { if (!tok) return; if (/^\s+$/.test(tok)) { host.appendChild(document.createTextNode(" ")); return; }
+          const w = mk("span", "w", host); ws.push(mk("span", "", w, tok.replace(/</g, "&lt;"))); }); });
+      const rs = L.risca != null ? mk("i", "rs", ln) : null;
+      return { ws, mks, L, ln, rs }; });
+    return { B, el, ls }; });
+  // animação de entrada de cada linha ("a"): sobe (padrão, de dentro da máscara), zoom (chega grande e assenta),
+  // letra (palavra a palavra, com desfoque), desliza (da esquerda). Destaque dá um soco ao terminar; "risca" corta a linha.
+  const textoSeek = (t) => blocos.forEach(({ B, el, ls }) => { const out = B.out;
+    el.style.visibility = t < B.linhas[0].at - .05 || (out != null && t > out + (B.fica ? .05 : .45)) ? "hidden" : "visible";
+    ls.forEach(({ ws, mks, L, ln, rs }) => { const an = L.a || "sobe";
+      ws.forEach((s, i) => { const q = out != null ? prog(t, out + i * .01, out + i * .01 + .2, ease.in) : 0;
+        if (an === "letra") { const a = L.at + i * .09, p = prog(t, a, a + .45, ease.out);
+          s.style.opacity = p * (1 - q); s.style.filter = `blur(${(1 - p) * 12}px)`; s.style.transform = `translateY(${(1 - p) * 40 - q * 60}px)`; }
+        else if (an === "desliza") { const a = L.at + i * .06, p = prog(t, a, a + .5, ease.out);
+          s.style.opacity = p * (1 - q); s.style.transform = `translateX(${(1 - p) * -80 - q * 60}px)`; }
+        else if (an === "zoom") { const p = prog(t, L.at, L.at + .2); s.style.opacity = p * (1 - q); s.style.transform = `translateY(${-q * 40}px)`; }
+        else { const a = L.at + i * .045, p = prog(t, a, a + .42, ease.out); s.style.transform = `translateY(${(1 - p) * 110 - q * 110}%)`; } });
+      if (an === "zoom") { const sp = spring(t, L.at, [14, 200, .7]); ln.style.transform = `scale(${t < L.at ? 1.4 : 1.4 - .4 * sp})`; }
+      const fim = L.at + (an === "letra" ? ws.length * .09 + .3 : ws.length * .045 + .22);
+      mks.forEach((m) => { const p = prog(t, fim, fim + .32, ease.inOut) * (out != null && !B.fica ? 1 - prog(t, out - .08, out + .06) : 1);
+        m.style.setProperty("--p", p); m.style.color = `color-mix(in srgb, var(--ink) ${Math.round(clamp((p - .3) / .5) * 100)}%, var(--paper))`;
+        const u = t - (fim + .28); m.style.transform = u > 0 && u < .5 ? `scale(${1 + .07 * Math.exp(-u * 9) * Math.sin(Math.min(u * 16, Math.PI))})` : ""; });
+      if (rs) rs.style.transform = `scaleX(${prog(t, L.risca, L.risca + .3, ease.inOut)})`;
+    }); });
+  // origem de cada passagem "marca": o destaque do bloco que termina na passagem
+  const fr0 = () => frame.getBoundingClientRect();
+  const caixa = (e) => { const f = fr0(), r = e.getBoundingClientRect(), k = f.width / 1080; return [(r.left - f.left) / k, (r.top - f.top) / k, r.width / k, r.height / k]; };
+
+  /* ---------- falas da paciente: entram nítidas, saem desfocando; "apaga" tira letras (a memória falhando) ---------- */
+  function falas(par, lista) {
+    return (lista || []).map((f, k) => { const e = mk("div", "fr", par); Object.assign(e.style, { left: f.x + "px", top: f.y + "px" });
+      const chs = [...f.t].map((c) => mk("span", "ch", e, c === "<" ? "&lt;" : c)); return { f, e, chs, k }; });
+  }
+  function falasSeek(L, t) {
+    L.forEach(({ f, e, chs, k }) => { const p = prog(t, f.at, f.at + .55, ease.out); const z = f.sai != null ? prog(t, f.sai, f.sai + .5, ease.in) : 0;
+      e.style.opacity = p * (1 - z); e.style.filter = `blur(${(1 - p) * 10 + z * 14}px)`;
+      e.style.transform = `translateY(${(1 - p) * 24 - z * 30 + Math.sin(t * .9 + k * 2) * 4}px)`; e.style.setProperty("--b", prog(t, f.at + .1, f.at + .5, ease.out));
+      if (f.apaga != null) chs.forEach((c, i) => { const ti = f.apaga + rand(i * 7.3 + k * 31) * (f.dur ?? 1.6); const fica = rand(i * 3.1 + k) < (f.resta ?? .25);
+        c.style.opacity = fica ? 1 : 1 - prog(t, ti, ti + .25); });
+    });
+  }
+
+  /* ---------- cenas ---------- */
+  const CENA = {
+    clip(el, c) { const mv = mk("div", "mv", el); const v = video(mv, c.src); if (c.luz || c.desfoca) v.style.filter = `saturate(.66) contrast(1.06) brightness(${.9 * (c.luz || 1)}) sepia(.14) blur(${c.desfoca || 0}px)`; mk("div", "esc", el); mk("div", "vin", el);
+      const fl = falas(el, c.falas);
+      return (t, lt, dur) => { vseek(v, (c.from || 0) + lt * (c.vel ?? 1)); const [z0, z1] = c.zoom || [1.04, 1.12]; const [fx, fy] = c.foco || [50, 50];
+        mv.style.transformOrigin = `${fx}% ${fy}%`; mv.style.transform = `scale(${z0 + (z1 - z0) * clamp(lt / Math.max(1, dur))})`; falasSeek(fl, t); }; },
+    noite(el, c) { mk("div", "noite", el); const lz = mk("div", "luz", el);
+      return (t) => { lz.style.transform = `translate(${Math.sin(t * .35) * 120}px, ${Math.cos(t * .27) * 90}px)`; }; },
+    paineis(el, c) { mk("div", "noite", el); const n = c.itens.length, w = 1080 / n;
+      const ps = c.itens.map((p, i) => { const d = mk("div", "pn", el); Object.assign(d.style, { left: i * w + "px", width: w + "px" });
+        const v = video(d, p.src); v.style.left = (w - 1080) / 2 + "px"; if (p.desfoca) v.style.filter = `saturate(.66) contrast(1.06) brightness(.86) sepia(.14) blur(${p.desfoca}px)`; mk("div", "esc", d); const lb = mk("div", "lb", d, `<i></i>${p.lb}`); return { p, d, v, lb }; });
+      for (let i = 1; i < n; i++) { const s = mk("div", "sep", el); s.style.left = i * w - 1 + "px"; }
+      return (t, lt) => ps.forEach(({ p, d, v, lb }) => { const q = prog(t, p.at - .05, p.at + .45, ease.inOut); d.style.clipPath = `inset(${(1 - q) * 100}% 0 0 0)`;
+        vseek(v, (p.from || 0) + Math.max(0, t - p.at)); v.style.transform = `scale(${1.12 - .08 * q})`;
+        const u = prog(t, p.at + .25, p.at + .6, ease.out); lb.style.opacity = u; lb.style.transform = `translateY(${(1 - u) * 20}px)`; lb.firstChild.style.transform = `scaleX(${u})`; }); },
+    duvida(el, c) { mk("div", "noite", el); const lz = mk("div", "luz", el); const ci = mk("div", "cit", el, c.cit);
+      const ops = c.ops.map((o, i) => { const e = mk("div", "op", el, `<small>${o.lb}</small>${o.t}`); e.style.top = (c.y0 ?? 980) + i * 210 + "px"; return { o, e }; });
+      const br = mk("div", "barra", el); br.style.height = "150px";
+      return (t) => { lz.style.transform = `translate(${Math.sin(t * .35) * 120}px, ${Math.cos(t * .27) * 90}px)`;
+        const p = prog(t, c.tcit, c.tcit + .6, ease.out); ci.style.opacity = p; ci.style.filter = `blur(${(1 - p) * 8}px)`; ci.style.transform = `translateY(${(1 - p) * 20}px)`;
+        // foco alterna entre as duas respostas (a dúvida): quem está em foco fica nítida, a outra apaga e desfoca
+        let foco = -1; (c.alterna || []).forEach((a, k) => { if (t >= a) foco = k % 2; });
+        ops.forEach(({ o, e }, i) => { const q = prog(t, o.at, o.at + .5, ease.out); const ativo = foco < 0 || foco === i;
+          const f = foco < 0 ? 1 : (ativo ? 1 : .28); e.style.opacity = q * f; e.style.filter = `blur(${(1 - q) * 8 + (ativo ? 0 : 5)}px)`; e.style.transform = `translateX(${(1 - q) * -30}px)`; });
+        // barra que marca a resposta em foco: desliza de uma para a outra
+        const al = c.alterna || [], k = al.filter((x) => t >= x).length - 1;
+        const de = k > 0 ? (k - 1) % 2 : 0, para = k >= 0 ? k % 2 : 0, sp = k >= 0 ? spring(t, al[k], "settle") : 1;
+        const yy = (c.y0 ?? 980) + 210 * (de + (para - de) * sp) - 8;
+        br.style.transform = `translateY(${yy}px)`; br.style.opacity = foco < 0 ? 0 : prog(t, c.alterna[0], c.alterna[0] + .2); }; },
+    doc(el, c) { mk("div", "noite", el); const lz = mk("div", "luz", el); const d = mk("div", "doc", el);
+      const hd = mk("div", "hd", d); mk("div", "tt", hd, c.titulo || "Plano alimentar"); const nm = mk("div", "nm", hd);
+      const n0 = mk("span", "", nm, c.nome0), n1 = mk("span", "", nm, c.nome1 || ""), nx = mk("i", "x", nm); nx.style.width = (c.nome0.length * 21 + 12) + "px";
+      const scan = mk("div", "scan", d);
+      const rows = c.linhas.map((r, i) => { const e = mk("div", "row", d); mk("div", "rl", e, r.l); const rd = mk("div", "rd", e);
+        const vs = [r.v, ...(r.novos || [])].map((v) => mk("span", "", rd, v)); const rx = mk("i", "rx", e); return { r, e, vs, rx, i }; });
+      return (t, lt) => { lz.style.transform = `translate(${Math.sin(t * .35) * 120}px, ${Math.cos(t * .27) * 90}px)`;
+        const a = c.t0 ?? c.at; const p = spring(t, a, "settle"); const tilt = 1 - p;
+        let sh = 0; (c.tremer || []).forEach((k) => { const u = t - k; if (u > 0 && u < .4) sh += Math.sin(u * 50) * 10 * (1 - u / .4); });
+        d.style.opacity = prog(t, a, a + .25); d.style.transform = `perspective(2200px) translate(${sh}px, ${tilt * 160 + Math.sin(t * .8) * 4}px) rotateX(${tilt * 24 + 4}deg) rotateZ(${-1.2 + tilt * -3}deg) scale(${.96 + .04 * p})`;
+        // nome: o de outra paciente é riscado e o certo entra
+        const tr = c.ttroca ?? 1e9; nx.style.transform = `scaleX(${prog(t, tr, tr + .3, ease.inOut)})`;
+        const u = prog(t, tr + .35, tr + .7, ease.out); n0.style.opacity = 1 - prog(t, tr + .3, tr + .5); n1.style.opacity = u; n1.style.transform = `translateY(${(1 - u) * 16}px)`;
+        nx.style.opacity = 1 - prog(t, tr + .3, tr + .45);
+        // linhas: trocam de valor nos tempos "em", podem ser riscadas e o dia inteiro pode ser refeito ("refaz": apaga e reescreve)
+        rows.forEach(({ r, e, vs, rx, i }) => { let k = 0; (r.em || []).forEach((x) => { if (t >= x) k++; });
+          const refaz = c.refaz != null ? c.refaz + i * .12 : 1e9; const apaga = prog(t, refaz, refaz + .15), volta = prog(t, refaz + .5, refaz + .75, ease.out);
+          vs.forEach((v, j) => { const ultima = (r.em || [])[j - 1] ?? -1; const on = j === Math.min(k, vs.length - 1);
+            const q = on ? (j ? prog(t, ultima, ultima + .3, ease.out) : 1) : 0; v.style.opacity = q; v.style.transform = `translateY(${(1 - q) * 14}px)`; });
+          e.style.opacity = 1 - apaga + volta * apaga; e.style.transform = `translateX(${apaga * (1 - volta) * -20}px)`;
+          rx.style.transform = `scaleX(${r.risca != null ? prog(t, r.risca, r.risca + .32, ease.inOut) * (1 - prog(t, refaz, refaz + .15)) : 0})`; });
+        // conferir: faixa que desce linha por linha
+        if (c.confere != null) { const q = prog(t, c.confere, c.confere + 1.1, ease.inOut); scan.style.opacity = q > 0 && q < 1 ? 1 : 0;
+          scan.style.top = 54 + 84 + q * (rows.length - 1) * 128 + "px"; } }; },
+    fila(el, c) { mk("div", "noite", el); const lz = mk("div", "luz", el); const f = mk("div", "fila", el);
+      const ls = c.nomes.map((n, i) => { const e = mk("div", "fl" + (i === 0 ? " ok" : ""), f, `<b></b>${n}<em>${i === 0 ? c.ok || "" : c.esp || ""}</em>`); return { e, i }; });
+      return (t) => { lz.style.transform = `translate(${Math.sin(t * .35) * 120}px, ${Math.cos(t * .27) * 90}px)`;
+        ls.forEach(({ e, i }) => { const a = i === 0 ? c.at1 : c.atn + (i - 1) * .12; const q = prog(t, a, a + .4, ease.out);
+          e.style.opacity = q * (i === 0 ? 1 : Math.max(.25, .85 - i * .08)); e.style.transform = `translateY(${(1 - q) * 30}px)`; });
+        f.style.transform = `translateY(${-prog(t, c.atn, c.atn + 4, ease.inOut) * 60}px)`; }; },
+    selecao(el, c) { mk("div", "noite", el); const lz = mk("div", "luz", el); const g = mk("div", "pts", el);
+      const ps = Array.from({ length: c.n || 12 }, (_, i) => mk("div", "pt", g));
+      return (t) => { lz.style.transform = `translate(${Math.sin(t * .35) * 120}px, ${Math.cos(t * .27) * 90}px)`;
+        ps.forEach((p, i) => { const a = c.t0 + i * .04; const q = prog(t, a, a + .35, ease.out); const sel = (c.sel || []).indexOf(i);
+          const ts = sel >= 0 ? c.tsel + sel * .18 : 1e9; const on = spring(t, ts, "pop"); const off = sel < 0 ? prog(t, c.tsel, c.tsel + .4) : 0;
+          p.style.opacity = q * (1 - .65 * off); p.style.transform = `scale(${(.6 + .4 * q) * (t >= ts ? .85 + .15 * on : 1)})`;
+          p.style.background = t >= ts ? "var(--green-soft)" : "transparent"; p.style.borderColor = t >= ts ? "var(--green-soft)" : ""; }); }; },
+    direct(el, c) { mk("div", "noite", el); const lz = mk("div", "luz", el); const m = mk("div", "msg", el, c.msg);
+      return (t) => { lz.style.transform = `translate(${Math.sin(t * .35) * 120}px, ${Math.cos(t * .27) * 90}px)`;
+        const s = spring(t, c.tmsg, "pop"); m.style.opacity = prog(t, c.tmsg, c.tmsg + .15); m.style.transform = `translateY(${(1 - Math.min(1, s)) * 60}px) scale(${.8 + .2 * s})`;
+        const v = prog(t, c.tenvia, c.tenvia + .45, ease.in); if (t >= c.tenvia) { m.style.transform = `translate(${v * 80}px, ${-v * 260}px) scale(${1 - .3 * v})`; m.style.opacity = 1 - v; } }; },
+    fim(el, c) { mk("div", "noite", el); const f = mk("div", "fim", el); const l = mk("div", "", f); Cauly.logo(l, "../../", "light");
+      return (t) => { const p = spring(t, c.at + .1, "settle"); f.style.opacity = prog(t, c.at + .1, c.at + .5); f.style.transform = `scale(${.94 + .06 * p})`; }; },
+  };
+  const CS = D.cenas.map((c, i) => { const el = mk("div", "cn", frame); el.style.zIndex = i + 1; const fn = CENA[c.tipo](el, c);
+    const fim = D.cenas[i + 1] ? D.cenas[i + 1].at : D.duration; return { c, el, fn, fim, i }; });
+
+  const TRO = mk("div", "tro", frame), TRL = mk("div", "trl", frame);
+  const PUNCH = D.punch || [];
+  const seek = async (t) => {
+    pend.length = 0;
+    // soco: a imagem dá um pequeno empurrão nas palavras fortes
+    const pk = PUNCH.reduce((acc, a) => { const u = t - a; return u > 0 && u < .5 ? acc + .045 * Math.exp(-u * 8) * Math.sin(Math.min(u * 16, Math.PI)) : acc; }, 0);
+    TRO.style.display = TRL.style.display = "none";
+    CS.forEach(({ c }) => {
+      // passagem "marca": o destaque do texto cresce até cobrir a tela e se abre para a cena nova
+      if (c.tr === "marca" && t >= c.at - .3 && t < c.at + .3) { const mm = c.deBloco != null ? blocos[c.deBloco].ls.flatMap((l) => l.mks).pop() : null; const o = mm ? caixa(mm) : (c.de || [96, 300, 400, 110]);
+        TRO.style.display = "block";
+        if (t < c.at) { const q = ease.in(prog(t, c.at - .3, c.at)); const [x, y, w, h] = o;
+          Object.assign(TRO.style, { left: x * (1 - q) + "px", top: y * (1 - q) + "px", width: w + (1080 - w) * q + "px", height: h + (1920 - h) * q + "px", borderRadius: 14 * (1 - q) + "px" }); }
+        else { const q = ease.out(prog(t, c.at, c.at + .3)); Object.assign(TRO.style, { left: "0px", width: "1080px", top: q * 1920 + "px", height: (1 - q) * 1920 + "px", borderRadius: "0px" }); } }
+    });
+    CS.forEach(({ c, el, fn, fim, i }) => {
+      const nx = D.cenas[i + 1]; const extra = nx && (nx.tr === "linha" || nx.tr === "empurra") ? .42 : nx && nx.tr === "marca" ? .05 : .02;
+      const vis = t >= c.at - .02 && t < fim + extra; el.style.display = vis ? "block" : "none"; if (!vis) return;
+      const lt = t - c.at;
+      // passagem "linha": uma linha clara sobe e vai revelando a cena nova por baixo dela
+      if (c.tr === "linha") { const q = prog(t, c.at - .02, c.at + .4, ease.inOut); el.style.clipPath = `inset(${(1 - q) * 100}% 0 0 0)`;
+        if (q > 0 && q < 1) { TRL.style.display = "block"; TRL.style.top = (1 - q) * 1920 - 4 + "px"; } }
+      // entrada: corte seco com empurrão curto (ou cortina para "cortina")
+      const q = prog(t, c.at, c.at + .5, ease.out);
+      if (c.ent === "cortina") { el.style.clipPath = `inset(${(1 - prog(t, c.at, c.at + .45, ease.inOut)) * 100}% 0 0 0)`; el.style.transform = ""; }
+      else if (c.ent === "funde") { el.style.opacity = prog(t, c.at, c.at + .35); el.style.transform = ""; }
+      else el.style.transform = `scale(${(i ? 1.05 - .05 * q : 1) * (1 + pk)})`;
+      // passagem "empurra": a cena nova empurra a antiga para a esquerda, com rastro de movimento
+      const ep = (a) => ease.inOut(prog(t, a - .04, a + .38)); el.style.filter = "";
+      if (c.tr === "empurra" && t < c.at + .4) { const q = ep(c.at); el.style.transform = `translateX(${(1 - q) * 1080}px) scale(${1 + pk})`; el.style.filter = q > 0 && q < 1 ? `blur(${Math.sin(q * Math.PI) * 6}px)` : ""; }
+      if (nx && nx.tr === "empurra" && t >= nx.at - .04) { const q = ep(nx.at); el.style.transform = `translateX(${-q * 1080}px)`; el.style.filter = `blur(${Math.sin(q * Math.PI) * 6}px)`; }
+      fn(t, lt, fim - c.at);
+    });
+    textoSeek(t); Cauly.grain(grao, t, .07);
+    if (pend.length) await Promise.all(pend);
+  };
+  await Cauly.stage({ width: 1080, height: 1920, duration: D.duration, fps: D.fps, timeline: Object.fromEntries(D.cenas.map((c, i) => ["c" + (i + 1), c.at])), seek });
+})();
+</script>
+</body>
+</html>

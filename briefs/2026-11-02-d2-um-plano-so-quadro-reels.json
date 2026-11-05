@@ -1,0 +1,1487 @@
+{
+ "_nota": "Variação quadro (02/11/2026) de Reels d2 (02/11/2026), dor B do escopo (docs/escopo-dores.md): a consulta acabou e o plano não; modelo de outra paciente, troca, refaz quantidade, confere, e quando fecha lembra que ela não come de manhã e refaz o dia; um plano só, e a fila da semana esperando. Fecho: pergunta + convite para testar no direct. Sem tela da plataforma. Paciente fictícia. Voz Fernanda (ElevenLabs).",
+ "estilo": "quadro",
+ "cortes": true,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 35.45,
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 2.53,
+   "text": "A consulta da Marina acabou faz tempo."
+  },
+  {
+   "at": 2.73,
+   "end": 4.17,
+   "text": "O plano dela, não."
+  },
+  {
+   "at": 4.47,
+   "end": 6.63,
+   "text": "Você abre o modelo de outra paciente,"
+  },
+  {
+   "at": 6.75,
+   "end": 11.04,
+   "text": "troca o café da manhã, refaz as quantidades, confere na tabela,"
+  },
+  {
+   "at": 11.19,
+   "end": 14.8,
+   "text": "e quando parece que fechou, lembra que ela não come de manhã."
+  },
+  {
+   "at": 15.0,
+   "end": 16.67,
+   "text": "Aí refaz o dia inteiro."
+  },
+  {
+   "at": 17.27,
+   "end": 21.77,
+   "text": "E isso foi um plano só. Os outros da semana continuam esperando."
+  },
+  {
+   "at": 22.37,
+   "end": 25.94,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 26.29,
+   "end": 30.3,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que está construindo."
+  },
+  {
+   "at": 30.55,
+   "end": 32.83,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.0,
+   "type": "whoosh",
+   "g": 0.55,
+   "d": 0.7
+  },
+  {
+   "at": 0.05,
+   "type": "arq",
+   "f": "kenney/impact-sounds/impactSoft_heavy_001.ogg",
+   "g": 0.8
+  },
+  {
+   "at": 1.5,
+   "type": "arq",
+   "g": 0.9,
+   "f": "kenney/rpg-audio/doorClose_2.ogg"
+  },
+  {
+   "at": 1.53,
+   "type": "arq",
+   "g": 0.6,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 2.78,
+   "type": "arq",
+   "g": 0.7,
+   "f": "kenney/rpg-audio/bookPlace1.ogg"
+  },
+  {
+   "at": 3.88,
+   "type": "arq",
+   "g": 0.6,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 3.89,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 3.9,
+   "type": "arq",
+   "g": 0.55,
+   "f": "kenney/impact-sounds/impactSoft_medium_003.ogg"
+  },
+  {
+   "at": 3.92,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 4.27,
+   "type": "arq",
+   "g": 0.6,
+   "f": "kenney/rpg-audio/cloth1.ogg"
+  },
+  {
+   "at": 5.67,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 5.7,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.35
+  },
+  {
+   "at": 6.17,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 6.2,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 6.55,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 6.9,
+   "type": "arq",
+   "g": 0.8,
+   "f": "kenney/interface-sounds/scratch_002.ogg"
+  },
+  {
+   "at": 7.35,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.4
+  },
+  {
+   "at": 7.47,
+   "type": "arq",
+   "g": 0.6,
+   "f": "kenney/rpg-audio/cloth2.ogg"
+  },
+  {
+   "at": 8.24,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 8.32,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 8.5,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 8.68,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 8.86,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 9.04,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 9.22,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 9.4,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 9.58,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 9.73,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 9.83,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 10.06,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.35
+  },
+  {
+   "at": 10.56,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.35
+  },
+  {
+   "at": 10.61,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 10.64,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 11.06,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.35
+  },
+  {
+   "at": 11.07,
+   "type": "arq",
+   "g": 0.7,
+   "f": "kenney/rpg-audio/bookPlace1.ogg"
+  },
+  {
+   "at": 12.24,
+   "type": "arq",
+   "g": 0.7,
+   "f": "kenney/impact-sounds/impactPunch_medium_001.ogg"
+  },
+  {
+   "at": 12.27,
+   "type": "arq",
+   "g": 0.7,
+   "f": "kenney/impact-sounds/impactPunch_heavy_001.ogg"
+  },
+  {
+   "at": 12.87,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 13.07,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 13.71,
+   "type": "arq",
+   "g": 0.6,
+   "f": "kenney/impact-sounds/impactSoft_medium_002.ogg"
+  },
+  {
+   "at": 13.73,
+   "type": "arq",
+   "g": 0.55,
+   "f": "kenney/impact-sounds/impactSoft_medium_003.ogg"
+  },
+  {
+   "at": 13.73,
+   "type": "arq",
+   "g": 0.8,
+   "f": "kenney/interface-sounds/scratch_002.ogg"
+  },
+  {
+   "at": 14.42,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 14.45,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 14.8,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 15.37,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 15.67,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 15.92,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/rpg-audio/cloth3.ogg"
+  },
+  {
+   "at": 16.57,
+   "type": "arq",
+   "g": 0.55,
+   "f": "kenney/impact-sounds/impactSoft_medium_003.ogg"
+  },
+  {
+   "at": 16.62,
+   "type": "arq",
+   "g": 0.55,
+   "f": "kenney/impact-sounds/impactSoft_medium_003.ogg"
+  },
+  {
+   "at": 16.67,
+   "type": "arq",
+   "g": 0.55,
+   "f": "kenney/impact-sounds/impactSoft_medium_003.ogg"
+  },
+  {
+   "at": 16.69,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 16.72,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 17.12,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.35
+  },
+  {
+   "at": 18.98,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/rpg-audio/cloth3.ogg"
+  },
+  {
+   "at": 19.18,
+   "type": "arq",
+   "g": 0.7,
+   "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
+  },
+  {
+   "at": 19.26,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/rpg-audio/cloth3.ogg"
+  },
+  {
+   "at": 19.46,
+   "type": "arq",
+   "g": 0.7,
+   "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
+  },
+  {
+   "at": 19.54,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/rpg-audio/cloth3.ogg"
+  },
+  {
+   "at": 19.74,
+   "type": "arq",
+   "g": 0.7,
+   "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
+  },
+  {
+   "at": 19.82,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/rpg-audio/cloth3.ogg"
+  },
+  {
+   "at": 20.02,
+   "type": "arq",
+   "g": 0.7,
+   "f": "kenney/impact-sounds/impactSoft_medium_001.ogg"
+  },
+  {
+   "at": 21.07,
+   "type": "arq",
+   "g": 0.45,
+   "f": "kenney/interface-sounds/minimize_006.ogg"
+  },
+  {
+   "at": 21.17,
+   "type": "arq",
+   "g": 0.45,
+   "f": "kenney/interface-sounds/minimize_006.ogg"
+  },
+  {
+   "at": 21.27,
+   "type": "arq",
+   "g": 0.45,
+   "f": "kenney/interface-sounds/minimize_006.ogg"
+  },
+  {
+   "at": 21.37,
+   "type": "arq",
+   "g": 0.45,
+   "f": "kenney/interface-sounds/minimize_006.ogg"
+  },
+  {
+   "at": 21.79,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 21.82,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 22.17,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/rpg-audio/cloth3.ogg"
+  },
+  {
+   "at": 23.35,
+   "type": "arq",
+   "g": 0.45,
+   "f": "kenney/interface-sounds/question_002.ogg"
+  },
+  {
+   "at": 24.28,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/confirmation_001.ogg"
+  },
+  {
+   "at": 25.71,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 25.74,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 26.09,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 26.51,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 26.61,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 26.71,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/drop_002.ogg"
+  },
+  {
+   "at": 28.64,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.3
+  },
+  {
+   "at": 28.84,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/confirmation_001.ogg"
+  },
+  {
+   "at": 28.84,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/confirmation_001.ogg"
+  },
+  {
+   "at": 28.84,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/confirmation_001.ogg"
+  },
+  {
+   "at": 28.84,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/interface-sounds/confirmation_001.ogg"
+  },
+  {
+   "at": 28.89,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.3
+  },
+  {
+   "at": 30.72,
+   "type": "arq",
+   "g": 0.6,
+   "f": "kenney/rpg-audio/cloth1.ogg"
+  },
+  {
+   "at": 32.2,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.35
+  },
+  {
+   "at": 33.0,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.4
+  },
+  {
+   "at": 33.07,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 33.1,
+   "type": "arq",
+   "g": 0.35,
+   "f": "kenney/rpg-audio/cloth4.ogg"
+  },
+  {
+   "at": 33.45,
+   "type": "arq",
+   "g": 0.5,
+   "f": "kenney/interface-sounds/confirmation_002.ogg"
+  }
+ ],
+ "segments": [],
+ "beats": [
+  {
+   "at": 0,
+   "blocos": [
+    {
+     "at": -0.6,
+     "linhas": [
+      {
+       "t": "A consulta",
+       "at": -0.6,
+       "s": "big"
+      },
+      {
+       "t": "==acabou.==",
+       "at": 1.45,
+       "s": "big"
+      }
+     ],
+     "out": 2.43
+    },
+    {
+     "at": 2.73,
+     "linhas": [
+      {
+       "t": "O plano dela,",
+       "at": 2.73,
+       "s": "med"
+      },
+      {
+       "t": "==não.==",
+       "at": 3.85,
+       "s": "big"
+      }
+     ],
+     "out": 4.03
+    }
+   ],
+   "obj": {
+    "tipo": "palco",
+    "itens": [
+     {
+      "f": "porta",
+      "x": 290,
+      "y": 1400,
+      "s": 1.25,
+      "at": -1,
+      "fecha": 1.5,
+      "sai": 4.11,
+      "saida": "pop"
+     },
+     {
+      "f": "pessoa",
+      "x": 290,
+      "y": 1400,
+      "s": 1.05,
+      "at": -1,
+      "sobre": true,
+      "o": {
+       "cabelo": "curto",
+       "pele": "b",
+       "roupa": "clara"
+      },
+      "expr": [
+       {
+        "at": -1,
+        "e": "tchau"
+       }
+      ],
+      "sai": 1.2,
+      "saida": "some",
+      "z": 5
+     },
+     {
+      "f": "folha",
+      "x": 740,
+      "y": 1360,
+      "s": 1.0,
+      "at": 2.68,
+      "ent": "cai",
+      "r": 3,
+      "o": {
+       "vazia": true
+      },
+      "tremer": [
+       3.9
+      ],
+      "sai": 4.11,
+      "saida": "pop"
+     }
+    ]
+   },
+   "zoom0": 1.3,
+   "foco": [
+    436,
+    430
+   ],
+   "tzoom": 1.0,
+   "punch": [
+    1.55,
+    3.9
+   ],
+   "end": 4.37
+  },
+  {
+   "at": 4.37,
+   "blocos": [
+    {
+     "at": 4.47,
+     "linhas": [
+      {
+       "t": "Você abre o modelo de",
+       "at": 4.47,
+       "s": "med"
+      },
+      {
+       "t": "==outra paciente.==",
+       "at": 5.75,
+       "s": "big"
+      }
+     ],
+     "out": 6.31
+    }
+   ],
+   "obj": {
+    "tipo": "palco",
+    "itens": [
+     {
+      "f": "folha",
+      "x": 310,
+      "y": 1320,
+      "s": 1.0,
+      "at": 4.25,
+      "ent": "esq",
+      "r": -3,
+      "rot": "Carla",
+      "sai": 6.39,
+      "saida": "pop"
+     },
+     {
+      "f": "folha",
+      "x": 310,
+      "y": 1320,
+      "s": 1.0,
+      "at": 5.65,
+      "r": -3,
+      "rot": "Marina",
+      "z": 5,
+      "sobre": true,
+      "mov": [
+       {
+        "at": 5.75,
+        "x": 740,
+        "r": 3
+       }
+      ],
+      "sai": 6.39,
+      "saida": "pop"
+     }
+    ]
+   },
+   "end": 6.65
+  },
+  {
+   "at": 6.65,
+   "blocos": [
+    {
+     "at": 6.75,
+     "linhas": [
+      {
+       "t": "Troca.",
+       "at": 6.75,
+       "s": "big"
+      },
+      {
+       "t": "Refaz.",
+       "at": 8.32,
+       "s": "big"
+      },
+      {
+       "t": "==Confere.==",
+       "at": 9.81,
+       "s": "big"
+      }
+     ],
+     "out": 10.75
+    }
+   ],
+   "obj": {
+    "tipo": "palco",
+    "itens": [
+     {
+      "f": "pao",
+      "x": 230,
+      "y": 1130,
+      "s": 0.85,
+      "at": 6.53,
+      "risca": 6.9,
+      "sai": 7.35,
+      "saida": "esq"
+     },
+     {
+      "f": "tapioca",
+      "x": 230,
+      "y": 1130,
+      "s": 0.85,
+      "at": 7.45,
+      "ent": "dir",
+      "sai": 10.83,
+      "saida": "pop"
+     },
+     {
+      "f": "balanca",
+      "x": 545,
+      "y": 1250,
+      "s": 0.8,
+      "at": 8.22,
+      "gira": [
+       8.32,
+       9.610000000000001
+      ],
+      "sai": 10.83,
+      "saida": "pop"
+     },
+     {
+      "f": "livro",
+      "x": 820,
+      "y": 1220,
+      "s": 0.68,
+      "at": 9.71,
+      "sai": 10.83,
+      "saida": "pop"
+     },
+     {
+      "f": "lupa",
+      "x": 790,
+      "y": 1170,
+      "s": 0.55,
+      "at": 9.81,
+      "z": 9,
+      "sobre": true,
+      "mov": [
+       {
+        "at": 10.11,
+        "x": 870
+       },
+       {
+        "at": 10.61,
+        "x": 780
+       },
+       {
+        "at": 11.11,
+        "x": 860
+       }
+      ],
+      "sai": 10.83,
+      "saida": "pop"
+     }
+    ]
+   },
+   "end": 11.09
+  },
+  {
+   "at": 11.09,
+   "blocos": [
+    {
+     "at": 11.19,
+     "linhas": [
+      {
+       "t": "Parece que",
+       "at": 11.19,
+       "s": "med"
+      },
+      {
+       "t": "==fechou.==",
+       "at": 12.07,
+       "s": "big"
+      }
+     ],
+     "out": 12.55
+    },
+    {
+     "at": 12.85,
+     "linhas": [
+      {
+       "t": "Lembra que ela",
+       "at": 12.85,
+       "s": "med"
+      },
+      {
+       "t": "não come",
+       "at": 13.73,
+       "s": "big"
+      },
+      {
+       "t": "de ==manhã.==",
+       "at": 14.27,
+       "s": "big"
+      }
+     ],
+     "out": 14.56
+    }
+   ],
+   "obj": {
+    "tipo": "palco",
+    "itens": [
+     {
+      "f": "folha",
+      "x": 300,
+      "y": 1380,
+      "s": 1.05,
+      "at": 10.97,
+      "ent": "cai",
+      "r": -3,
+      "tremer": [
+       13.73
+      ],
+      "sai": 14.64,
+      "saida": "pop"
+     },
+     {
+      "f": "selo",
+      "x": 330,
+      "y": 1150,
+      "s": 1.0,
+      "at": 12.22,
+      "sobre": true,
+      "ent": "zoom",
+      "r": -10,
+      "sai": 12.85,
+      "saida": "pop",
+      "z": 8
+     },
+     {
+      "f": "sol",
+      "x": 790,
+      "y": 1000,
+      "s": 0.7,
+      "at": 12.85,
+      "z": 3,
+      "sai": 14.64,
+      "saida": "pop"
+     },
+     {
+      "f": "xicara",
+      "x": 780,
+      "y": 1360,
+      "s": 0.85,
+      "at": 13.05,
+      "risca": 13.73,
+      "sai": 14.64,
+      "saida": "pop"
+     }
+    ]
+   },
+   "punch": [
+    13.73
+   ],
+   "end": 14.9
+  },
+  {
+   "at": 14.9,
+   "blocos": [
+    {
+     "at": 15.0,
+     "linhas": [
+      {
+       "t": "Aí refaz",
+       "at": 15.0,
+       "s": "med"
+      },
+      {
+       "t": "o dia ==inteiro.==",
+       "at": 15.65,
+       "s": "big"
+      }
+     ],
+     "out": 16.83
+    }
+   ],
+   "obj": {
+    "tipo": "palco",
+    "itens": [
+     {
+      "f": "sol",
+      "x": 220,
+      "y": 1060,
+      "s": 0.8,
+      "at": 14.78,
+      "tremer": [
+       16.57
+      ],
+      "sai": 16.91,
+      "saida": "pop"
+     },
+     {
+      "f": "tigela",
+      "x": 540,
+      "y": 1010,
+      "s": 0.8,
+      "at": 15.35,
+      "tremer": [
+       16.62
+      ],
+      "sai": 16.91,
+      "saida": "pop"
+     },
+     {
+      "f": "lua",
+      "x": 805,
+      "y": 1060,
+      "s": 0.72,
+      "at": 15.65,
+      "tremer": [
+       16.67
+      ],
+      "sai": 16.91,
+      "saida": "pop"
+     },
+     {
+      "f": "folha",
+      "x": 540,
+      "y": 1400,
+      "s": 0.7,
+      "at": 15.9,
+      "ent": "sobe",
+      "id": "plano",
+      "sai": 16.87,
+      "saida": "corte"
+     }
+    ]
+   },
+   "end": 17.17
+  },
+  {
+   "at": 17.17,
+   "blocos": [
+    {
+     "at": 17.27,
+     "linhas": [
+      {
+       "t": "E isso foi",
+       "at": 17.27,
+       "s": "med"
+      },
+      {
+       "t": "==um plano só.==",
+       "at": 18.04,
+       "s": "big"
+      }
+     ],
+     "out": 18.66
+    },
+    {
+     "at": 18.96,
+     "linhas": [
+      {
+       "t": "Os outros da semana",
+       "at": 18.96,
+       "s": "med"
+      },
+      {
+       "t": "==esperando.==",
+       "at": 21.07,
+       "s": "big"
+      }
+     ],
+     "out": 21.93
+    }
+   ],
+   "obj": {
+    "tipo": "palco",
+    "itens": [
+     {
+      "f": "folha",
+      "x": 540,
+      "y": 1400,
+      "s": 0.7,
+      "at": 16.87,
+      "ent": "fica",
+      "id": "plano",
+      "rot": "Marina",
+      "sai": 18.86,
+      "saida": "pop",
+      "sobre": true,
+      "mov": [
+       {
+        "at": 17.17,
+        "x": 540,
+        "y": 1300,
+        "s": 1.571
+       }
+      ]
+     },
+     {
+      "f": "cadeira",
+      "x": 190,
+      "y": 1390,
+      "s": 0.78,
+      "at": 18.96,
+      "ent": "sobe",
+      "sai": 22.01,
+      "saida": "pop"
+     },
+     {
+      "f": "cadeira",
+      "x": 405,
+      "y": 1390,
+      "s": 0.78,
+      "at": 19.24,
+      "ent": "sobe",
+      "sai": 22.01,
+      "saida": "pop"
+     },
+     {
+      "f": "cadeira",
+      "x": 620,
+      "y": 1390,
+      "s": 0.78,
+      "at": 19.52,
+      "ent": "sobe",
+      "sai": 22.01,
+      "saida": "pop"
+     },
+     {
+      "f": "cadeira",
+      "x": 835,
+      "y": 1390,
+      "s": 0.78,
+      "at": 19.8,
+      "ent": "sobe",
+      "sai": 22.01,
+      "saida": "pop"
+     },
+     {
+      "f": "pessoa",
+      "x": 190,
+      "y": 1300,
+      "s": 0.5,
+      "at": 19.08,
+      "ent": "cai",
+      "z": 6,
+      "sobre": true,
+      "o": {
+       "cabelo": "longo"
+      },
+      "expr": [
+       {
+        "at": 0,
+        "e": "neutro"
+       },
+       {
+        "at": 21.07,
+        "e": "cansada"
+       }
+      ],
+      "sai": 22.01,
+      "saida": "pop"
+     },
+     {
+      "f": "pessoa",
+      "x": 405,
+      "y": 1300,
+      "s": 0.5,
+      "at": 19.36,
+      "ent": "cai",
+      "z": 7,
+      "sobre": true,
+      "o": {
+       "cabelo": "curto",
+       "pele": "b"
+      },
+      "expr": [
+       {
+        "at": 0,
+        "e": "neutro"
+       },
+       {
+        "at": 21.17,
+        "e": "cansada"
+       }
+      ],
+      "sai": 22.01,
+      "saida": "pop"
+     },
+     {
+      "f": "pessoa",
+      "x": 620,
+      "y": 1300,
+      "s": 0.5,
+      "at": 19.64,
+      "ent": "cai",
+      "z": 8,
+      "sobre": true,
+      "o": {
+       "cabelo": "coque",
+       "cabeloCor": 2
+      },
+      "expr": [
+       {
+        "at": 0,
+        "e": "neutro"
+       },
+       {
+        "at": 21.27,
+        "e": "cansada"
+       }
+      ],
+      "sai": 22.01,
+      "saida": "pop"
+     },
+     {
+      "f": "pessoa",
+      "x": 835,
+      "y": 1300,
+      "s": 0.5,
+      "at": 19.92,
+      "ent": "cai",
+      "z": 9,
+      "sobre": true,
+      "o": {
+       "cabelo": "longo",
+       "pele": "b",
+       "roupa": "clara"
+      },
+      "expr": [
+       {
+        "at": 0,
+        "e": "neutro"
+       },
+       {
+        "at": 21.37,
+        "e": "cansada"
+       }
+      ],
+      "sai": 22.01,
+      "saida": "pop"
+     }
+    ]
+   },
+   "end": 22.27
+  },
+  {
+   "at": 22.27,
+   "blocos": [
+    {
+     "at": 22.37,
+     "linhas": [
+      {
+       "t": "Você também tem",
+       "at": 22.37,
+       "s": "med"
+      },
+      {
+       "t": "esse ==problema?==",
+       "at": 23.35,
+       "s": "big"
+      }
+     ],
+     "out": 23.98
+    },
+    {
+     "at": 24.28,
+     "linhas": [
+      {
+       "t": "A gente quer",
+       "at": 24.28,
+       "s": "med"
+      },
+      {
+       "t": "==resolver isso.==",
+       "at": 25.08,
+       "s": "big"
+      }
+     ],
+     "out": 25.85
+    }
+   ],
+   "obj": {
+    "tipo": "palco",
+    "itens": [
+     {
+      "f": "pessoa",
+      "x": 540,
+      "y": 1400,
+      "s": 1.3,
+      "at": 22.15,
+      "ent": "sobe",
+      "id": "nutri",
+      "o": {
+       "cabelo": "coque",
+       "jaleco": true
+      },
+      "expr": [
+       {
+        "at": 21.37,
+        "e": "neutro"
+       },
+       {
+        "at": 23.35,
+        "e": "duvida"
+       },
+       {
+        "at": 24.28,
+        "e": "sorri"
+       }
+      ],
+      "sai": 25.93,
+      "saida": "pop"
+     }
+    ]
+   },
+   "end": 26.19
+  },
+  {
+   "at": 26.19,
+   "blocos": [
+    {
+     "at": 26.29,
+     "linhas": [
+      {
+       "t": "Poucas nutricionistas",
+       "at": 26.29,
+       "s": "med"
+      },
+      {
+       "t": "para ==testar==",
+       "at": 28.64,
+       "s": "big"
+      },
+      {
+       "t": "o que estamos construindo.",
+       "at": 29.18,
+       "s": "med"
+      }
+     ],
+     "out": 30.25
+    },
+    {
+     "at": 30.55,
+     "linhas": [
+      {
+       "t": "Quer testar?",
+       "at": 30.55,
+       "s": "big"
+      },
+      {
+       "t": "Chama a gente no ==direct.==",
+       "at": 31.35,
+       "s": "med"
+      }
+     ],
+     "out": 33.21
+    }
+   ],
+   "obj": {
+    "tipo": "palco",
+    "itens": [
+     {
+      "f": "pessoa",
+      "x": 180,
+      "y": 1150,
+      "s": 0.48,
+      "at": 26.07,
+      "o": {
+       "cabelo": "longo",
+       "jaleco": true
+      },
+      "sai": 30.5,
+      "saida": "pop",
+      "expr": [
+       {
+        "at": 26.29,
+        "e": "neutro"
+       },
+       {
+        "at": 28.84,
+        "e": "sorri"
+       }
+      ]
+     },
+     {
+      "f": "pessoa",
+      "x": 380,
+      "y": 1150,
+      "s": 0.48,
+      "at": 26.49,
+      "o": {
+       "cabelo": "coque",
+       "pele": "b",
+       "jaleco": true
+      },
+      "sai": 30.54,
+      "saida": "pop",
+      "circ": 28.64,
+      "expr": [
+       {
+        "at": 26.29,
+        "e": "neutro"
+       },
+       {
+        "at": 28.84,
+        "e": "sorri"
+       }
+      ]
+     },
+     {
+      "f": "pessoa",
+      "x": 580,
+      "y": 1150,
+      "s": 0.48,
+      "at": 26.59,
+      "o": {
+       "cabelo": "curto",
+       "cabeloCor": 2,
+       "jaleco": true
+      },
+      "sai": 30.58,
+      "saida": "pop",
+      "expr": [
+       {
+        "at": 26.29,
+        "e": "neutro"
+       },
+       {
+        "at": 28.84,
+        "e": "sorri"
+       }
+      ]
+     },
+     {
+      "f": "pessoa",
+      "x": 780,
+      "y": 1150,
+      "s": 0.48,
+      "at": 26.69,
+      "o": {
+       "cabelo": "longo",
+       "pele": "b",
+       "roupa": "clara",
+       "jaleco": true
+      },
+      "sai": 30.62,
+      "saida": "pop",
+      "circ": 28.89,
+      "expr": [
+       {
+        "at": 26.29,
+        "e": "neutro"
+       },
+       {
+        "at": 28.84,
+        "e": "sorri"
+       }
+      ]
+     },
+     {
+      "f": "aviao",
+      "x": 330,
+      "y": 1250,
+      "s": 1.5,
+      "at": 30.7,
+      "ent": "esq",
+      "rot": "Quero testar",
+      "mov": [
+       {
+        "at": 32.25,
+        "x": 780,
+        "y": 880,
+        "s": 0.6,
+        "r": -18
+       }
+      ],
+      "sai": 33.0,
+      "saida": "sobe"
+     }
+    ]
+   },
+   "end": 33.55
+  },
+  {
+   "at": 33.55,
+   "blocos": [],
+   "obj": {
+    "tipo": "fim",
+    "at": 33.449999999999996
+   },
+   "end": 35.45
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A consulta da Marina acabou faz tempo. O plano dela, não.\n\nVocê abre o modelo de outra paciente, troca o café da manhã, refaz as quantidades, confere na tabela, e quando parece que fechou, lembra que ela não come de manhã. Aí refaz o dia inteiro. E isso foi um plano só. Os outros da semana continuam esperando.\n\nVocê também tem esse problema? A gente quer resolver isso.\n\nEstamos selecionando poucas nutricionistas para testar o que estamos construindo. Quer testar? Chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion sobre uma folha branca quadriculada, com ilustrações e texto grande. A paciente Marina acena e a porta do consultório fecha. O plano dela cai em branco. A folha da Carla é copiada para a Marina. O pão é riscado e vira tapioca, o ponteiro da balança gira e uma lupa confere o livro. O selo fechou aparece, mas a xícara do café da manhã é riscada. Sol, almoço e lua voltam. Depois, quatro pacientes esperam sentadas. Fecho: você também tem esse problema? A gente quer resolver isso. Cinco nutricionistas, duas escolhidas, e um avião de papel Quero testar.",
+  "primeiro_comentario": "Quanto tempo levou a sua última prescrição?"
+ }
+}

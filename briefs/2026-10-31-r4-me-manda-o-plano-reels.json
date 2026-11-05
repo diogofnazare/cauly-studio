@@ -1,0 +1,455 @@
+{
+ "_nota": "Reels 4 de 5 (31/10/2026), série 'a dor e a Cauly': a paciente pede o plano de novo e ele está enterrado no WhatsApp; na Cauly a prescrição ativada aparece no portal da paciente. Tipo COMENTAR. Voz Fernanda eleven_v4, atempo 1,05. Fotos Pexels 6994196, 8804984. Tela: demo aprovada (ativar prescrição ~119,9 s, portal ~124,9 s).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 35.8,
+ "vo": [
+  {
+   "at": 0.15,
+   "end": 2.09,
+   "text": "Nutri, me manda de novo o plano?"
+  },
+  {
+   "at": 2.52,
+   "end": 4.75,
+   "text": "É a terceira vez esse mês."
+  },
+  {
+   "at": 5.19,
+   "end": 9.9,
+   "text": "O PDF que eu mandei ficou lá em cima, enterrado entre áudio, figurinha e foto de prato."
+  },
+  {
+   "at": 10.34,
+   "end": 14.01,
+   "text": "Aí eu procuro, encaminho, e ela pergunta de novo a quantidade do arroz."
+  },
+  {
+   "at": 14.45,
+   "end": 17.8,
+   "text": "E a cada versão nova, eu fico sem saber qual delas ela tá seguindo."
+  },
+  {
+   "at": 18.54,
+   "end": 19.61,
+   "text": "O plano tá pronto."
+  },
+  {
+   "at": 20.05,
+   "end": 21.38,
+   "text": "Só não tá onde ela procura."
+  },
+  {
+   "at": 22.03,
+   "end": 26.79,
+   "text": "Na Cauly, quando você ativa a prescrição, ela aparece no portal da paciente, no celular dela:"
+  },
+  {
+   "at": 27.23,
+   "end": 31.04,
+   "text": "refeições, suplementos e orientações, sempre na versão certa."
+  },
+  {
+   "at": 31.48,
+   "end": 33.18,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 2.6,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 5.05,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 7.0,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 8.0,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 9.0,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 11.2,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 12.9,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 14.35,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 14.9,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 15.6,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 16.3,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 17.0,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 18.4,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 21.9,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 31.35,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 31.85,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 32.45,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.62,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.79,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.96,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 33.4,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 33.95,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/6994196-jpg.jpg",
+   "topo": true,
+   "cont": true,
+   "escuro": 0.25,
+   "zoom": [
+    1.05,
+    1.14
+   ],
+   "origem": "45% 40%",
+   "lines": [
+    {
+     "t": "“Nutri, me manda",
+     "at": -0.25,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "de novo o **plano?**”",
+     "at": -0.1,
+     "size": "big",
+     "y": 365
+    }
+   ],
+   "notas": [
+    {
+     "at": 2.6,
+     "t": "3ª vez esse mês.",
+     "x": 120,
+     "y": 1560,
+     "rot": -4,
+     "size": 88
+    }
+   ]
+  },
+  {
+   "at": 5.1,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "zoom": [
+    12.5,
+    13.1,
+    1.15,
+    1450
+   ],
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Camila Rocha",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Segunda-feira"
+     },
+     {
+      "k": "doc",
+      "nome": "Plano_Camila.pdf",
+      "info": "3 páginas • PDF • 240 kB",
+      "me": true,
+      "h": "10:02",
+      "hl": 5.6
+     },
+     {
+      "txt": "Obrigada, nutri",
+      "h": "10:15"
+     },
+     {
+      "k": "data",
+      "txt": "Hoje",
+      "at": 6.4
+     },
+     {
+      "k": "aud",
+      "dur": "1:12",
+      "at": 7.0,
+      "h": "12:31"
+     },
+     {
+      "k": "stk",
+      "pic": "nervoso",
+      "at": 8.0,
+      "h": "12:32"
+     },
+     {
+      "k": "img",
+      "pic": "prato",
+      "txt": "Olha meu almoço",
+      "at": 9.0,
+      "h": "12:40"
+     },
+     {
+      "k": "doc",
+      "nome": "Plano_Camila.pdf",
+      "info": "Encaminhada",
+      "me": true,
+      "at": 11.2,
+      "h": "20:10"
+     },
+     {
+      "txt": "Nutri, era quanto de arroz mesmo?",
+      "at": 12.9,
+      "h": "20:14",
+      "hl": 13.3
+     }
+    ]
+   }
+  },
+  {
+   "at": 14.4,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/8804984-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.3,
+   "zoom": [
+    1.04,
+    1.14
+   ],
+   "notas": [
+    {
+     "at": 14.9,
+     "t": "plano_v1.pdf",
+     "x": 100,
+     "y": 240,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 15.6,
+     "t": "plano_v2.pdf",
+     "x": 100,
+     "y": 350,
+     "rot": 2,
+     "tipo": "chip"
+    },
+    {
+     "at": 16.3,
+     "t": "plano_v3_final.pdf",
+     "x": 100,
+     "y": 460,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 17.0,
+     "t": "qual ela segue?",
+     "x": 130,
+     "y": 1600,
+     "rot": -4,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "at": 18.45,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "O plano tá **pronto.**",
+     "at": 18.54,
+     "size": "big",
+     "y": 760,
+     "dimAt": 20.0
+    },
+    {
+     "t": "Só não tá onde",
+     "at": 20.05,
+     "size": "med",
+     "y": 920
+    },
+    {
+     "t": "**ela procura.**",
+     "at": 20.6,
+     "size": "big",
+     "y": 1020
+    }
+   ]
+  },
+  {
+   "at": 21.95,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 119.9,
+   "quadros": [
+    {
+     "at": 21.95,
+     "x": 570,
+     "y": 270,
+     "w": 780
+    },
+    {
+     "at": 24.2,
+     "x": 560,
+     "y": 100,
+     "w": 800,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Você **ativa.**",
+     "at": 22.1,
+     "size": "big",
+     "y": 250,
+     "out": 24.1
+    },
+    {
+     "t": "Tá no **celular dela.**",
+     "at": 24.3,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cuts": [
+    {
+     "at": 24.2,
+     "from": 124.9
+    }
+   ]
+  },
+  {
+   "at": 31.4,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 31.85,
+   "tdig": [
+    32.45,
+    33.0
+   ],
+   "tpub": 33.4
+  },
+  {
+   "at": 33.8,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 33.95,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Nutri, me manda de novo o plano?\n\nO PDF ficou lá em cima no WhatsApp, enterrado entre áudio, figurinha e foto de prato. Você encaminha, e logo vem a pergunta sobre a quantidade do arroz. E a cada versão nova, fica a dúvida de qual delas ela está seguindo.\n\nO plano está pronto. Só não está onde ela procura. Na Cauly, quando você ativa a prescrição, ela aparece no portal da paciente, no celular dela, sempre na versão certa.\n\nComenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#planoalimentar",
+   "#vidadenutricionista",
+   "#adesaoaotratamento",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos reais, WhatsApp e telas da plataforma. Uma mulher na frente da geladeira com o celular e a frase Nutri, me manda de novo o plano. No WhatsApp, o PDF do plano fica enterrado entre áudio, figurinha e foto de prato; a nutricionista encaminha e a paciente pergunta quanto era de arroz. Etiquetas plano_v1, v2 e v3_final aparecem sobre um celular. Na tela da Cauly, a nutricionista ativa a prescrição e o plano aparece no portal da paciente, com refeições e suplementos, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quantas vezes por semana você reenvia um plano?"
+ }
+}
