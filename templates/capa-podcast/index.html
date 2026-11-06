@@ -16,11 +16,14 @@ html, body { margin: 0; }
   background: radial-gradient(ellipse 70% 55% at 50% 48%, var(--surface) 0%, var(--paper) 100%); }
 .s.show { visibility: visible; }
 .ep { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 600 26px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.tt { position: absolute; left: 110px; right: 110px; top: 610px; height: 560px; display: flex; align-items: center; justify-content: center; text-align: center;
+.tt { position: absolute; left: 110px; right: 110px; top: 630px; height: 560px; display: flex; align-items: center; justify-content: center; text-align: center;
   font-family: var(--serif); font-size: var(--fs, 128px); line-height: 1.04; letter-spacing: -.015em; text-wrap: balance; }
 .tt .k { color: var(--moss); position: relative; white-space: nowrap; }
-.tt .k::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: -.04em; height: .045em; background: var(--moss); border-radius: 2px; }
+.tt .k::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: .1em; height: .04em; background: var(--moss); border-radius: 2px; }
 .quem { position: absolute; left: 0; right: 0; top: 1230px; text-align: center; font: 500 32px var(--sans); color: var(--ink-2); }
+.s.escuro { color: var(--paper); background: radial-gradient(ellipse 70% 55% at 50% 48%, var(--ink-2) 0%, var(--night) 100%); }
+.escuro .tt .k { color: var(--green-soft); }
+.escuro .tt .k::after { background: var(--green-soft); }
 .marca { position: absolute; left: 0; right: 0; top: 1500px; display: flex; justify-content: center; font-size: 38px; opacity: .9; }
 </style>
 </head>
@@ -37,15 +40,15 @@ const DEFAULTS = { serie: "Conversa entre nutris", capas: [ { ep: "01", titulo: 
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const frame = $("#frame"); const S = [];
   for (const c of D.capas) {
-    const r = el("div", "s");
-    r.appendChild(el("div", "ep", `${D.serie} · ${c.ep}`));
+    const esc = (c.fundo || D.fundo) === "escuro"; const r = el("div", "s" + (esc ? " escuro" : ""));
+    if (D.serie && D.rotulo !== false) r.appendChild(el("div", "ep", `${D.serie} · ${c.ep}`));
     const t = el("div", "tt", "<div>" + rich(c.titulo) + "</div>"); if (c.fs) t.style.setProperty("--fs", c.fs + "px"); r.appendChild(t);
     if (c.quem) r.appendChild(el("div", "quem", c.quem));
-    const m = el("div", "marca"); logo(m, base, "dark"); r.appendChild(m);
+    const m = el("div", "marca"); logo(m, base, esc ? "light" : "dark"); r.appendChild(m);
     frame.appendChild(r); S.push(r);
   }
   const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; g.style.mixBlendMode = "multiply"; frame.appendChild(g);
-  const show = (i) => { S.forEach((r, k) => r.classList.toggle("show", k === i)); Cauly.grain(g, i, .045); };
+  const show = (i) => { S.forEach((r, k) => r.classList.toggle("show", k === i)); const e = S[i].classList.contains("escuro"); g.style.mixBlendMode = e ? "screen" : "multiply"; Cauly.grain(g, i, .045); };
   await Cauly.stage({ width: 1080, height: 1920, slides: S.length, seek: () => {}, showSlide: show });
 })();
 </script>
