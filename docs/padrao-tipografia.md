@@ -17,3 +17,13 @@ Diego: cores claras, fundo muito claro, mensagem clara, edição muito boa, víd
 ## Capas (`templates/capa-podcast`)
 Mesmo papel e serifa; rótulo pequeno da série em cima, a frase no meio, logo pequena embaixo, tudo dentro do
 recorte da grade (y 240 a 1680).
+
+## Reels de história (`templates/reels-historia`, `briefs_h.py`, `refazer_h.sh`) — Diego, 06/11 00:54
+A referência vale pelas cores, fontes e fundos. Reels que conta história precisa de motion: gancho visual no
+primeiro segundo, objetos que se mexem e transições bem feitas. Não basta só texto na tela.
+- Cenas: `folha` (plano que se escreve, risca, destaca linha, dúvida "?", nota com anel, números que contam e se
+  ligam), `conversa` (falas da paciente; desfaz em borrão e a palavra-chave voa até a folha), `cartas` (A/B que
+  alternam no respiro), `direct` (cartão musgo, "Quero testar" digitado e enviado), `texto`.
+- Transições: `corte`, `empurra`, `zoom`, `afasta`, `mascara` (círculo; usada para o escuro da virada), `sobe`.
+- Gancho: câmera sai de perto da linha da dor, inclinada, e abre a folha em 1,5 s, com som.
+- Texto em cena com objeto fica no topo (até 96 px); texto puro fica no centro.
