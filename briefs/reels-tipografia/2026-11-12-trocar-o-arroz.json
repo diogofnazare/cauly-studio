@@ -1,0 +1,490 @@
+{
+ "duration": 37.58,
+ "fps": 30,
+ "voz": "ElevenLabs · Fernanda",
+ "roteiro": "r2",
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 4.69,
+   "text": "Ela pediu pra trocar o arroz. E a troca levou mais tempo que a consulta."
+  },
+  {
+   "at": 4.99,
+   "end": 8.19,
+   "text": "A Renata não come arroz à noite, e pediu batata no lugar."
+  },
+  {
+   "at": 8.44,
+   "end": 10.6,
+   "text": "Parece uma troca só. Conta comigo."
+  },
+  {
+   "at": 10.9,
+   "end": 13.04,
+   "text": "A batata muda a quantidade,"
+  },
+  {
+   "at": 13.16,
+   "end": 14.9,
+   "text": "que muda o carboidrato do dia,"
+  },
+  {
+   "at": 15.02,
+   "end": 16.4,
+   "text": "que muda o lanche da tarde,"
+  },
+  {
+   "at": 16.52,
+   "end": 19.13,
+   "text": "e como ela treina à noite, muda o jantar também."
+  },
+  {
+   "at": 19.43,
+   "end": 21.83,
+   "text": "Aí você confere na tabela, e refaz."
+  },
+  {
+   "at": 22.33,
+   "end": 25.06,
+   "text": "Uma troca. O plano inteiro de novo."
+  },
+  {
+   "at": 25.66,
+   "end": 29.16,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 29.51,
+   "end": 33.72,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que estamos construindo."
+  },
+  {
+   "at": 33.97,
+   "end": 36.18,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "telas": [
+  {
+   "at": 0,
+   "linhas": [
+    "Ela pediu"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 0.69,
+   "linhas": [
+    "pra trocar"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 1.17,
+   "linhas": [
+    "o arroz."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 1.97,
+   "linhas": [
+    "E a troca levou"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 3.25,
+   "linhas": [
+    "mais tempo"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 3.73,
+   "linhas": [
+    "que a consulta."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 4.96,
+   "linhas": [
+    "A Renata"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 5.41,
+   "linhas": [
+    "não come arroz"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 6.29,
+   "linhas": [
+    "à noite,"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 6.69,
+   "linhas": [
+    "e pediu batata"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 7.73,
+   "linhas": [
+    "no lugar."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 8.41,
+   "linhas": [
+    "Parece"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 8.77,
+   "linhas": [
+    "uma troca só."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 9.81,
+   "linhas": [
+    "Conta comigo."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 11.01,
+   "linhas": [
+    "A batata muda"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 1,
+   "nNovo": true
+  },
+  {
+   "at": 12.13,
+   "linhas": [
+    "a quantidade,"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 1,
+   "nNovo": false
+  },
+  {
+   "at": 13.13,
+   "linhas": [
+    "que muda"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 2,
+   "nNovo": true
+  },
+  {
+   "at": 13.49,
+   "linhas": [
+    "o carboidrato"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 2,
+   "nNovo": false
+  },
+  {
+   "at": 14.29,
+   "linhas": [
+    "do dia,"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 2,
+   "nNovo": false
+  },
+  {
+   "at": 14.99,
+   "linhas": [
+    "que muda"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 3,
+   "nNovo": true
+  },
+  {
+   "at": 15.33,
+   "linhas": [
+    "o lanche da tarde,"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 3,
+   "nNovo": false
+  },
+  {
+   "at": 16.49,
+   "linhas": [
+    "e como ela treina"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 4,
+   "nNovo": true
+  },
+  {
+   "at": 17.33,
+   "linhas": [
+    "à noite,"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 4,
+   "nNovo": false
+  },
+  {
+   "at": 17.81,
+   "linhas": [
+    "muda o jantar"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 4,
+   "nNovo": false
+  },
+  {
+   "at": 18.77,
+   "linhas": [
+    "também."
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "n": 4,
+   "nNovo": false
+  },
+  {
+   "at": 19.4,
+   "linhas": [
+    "Aí você confere"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 20.29,
+   "linhas": [
+    "na tabela,"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 20.93,
+   "linhas": [
+    "e refaz."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 22.3,
+   "linhas": [
+    "Uma troca."
+   ],
+   "novo": 0,
+   "fundo": "escuro",
+   "grupo": 1
+  },
+  {
+   "at": 23.41,
+   "linhas": [
+    "Uma troca.",
+    "O plano inteiro"
+   ],
+   "novo": 1,
+   "fundo": "escuro",
+   "grupo": 1
+  },
+  {
+   "at": 24.53,
+   "linhas": [
+    "Uma troca.",
+    "O plano inteiro",
+    "de **__novo__**."
+   ],
+   "novo": 2,
+   "fundo": "escuro",
+   "grupo": 1
+  },
+  {
+   "at": 25.63,
+   "linhas": [
+    "Você também"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 26.21,
+   "linhas": [
+    "tem esse"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 26.77,
+   "linhas": [
+    "problema?"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 27.49,
+   "linhas": [
+    "A gente quer"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "grupo": 2
+  },
+  {
+   "at": 28.29,
+   "linhas": [
+    "A gente quer",
+    "resolver **isso**."
+   ],
+   "novo": 1,
+   "fundo": "claro",
+   "grupo": 2
+  },
+  {
+   "at": 29.48,
+   "linhas": [
+    "A gente está"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 29.97,
+   "linhas": [
+    "selecionando"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 30.69,
+   "linhas": [
+    "poucas"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 31.09,
+   "linhas": [
+    "nutricionistas"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 31.97,
+   "linhas": [
+    "pra testar"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 32.45,
+   "linhas": [
+    "o que estamos"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 33.09,
+   "linhas": [
+    "construindo."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 33.94,
+   "linhas": [
+    "Quer testar?"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "logo": true,
+   "grupo": 3
+  },
+  {
+   "at": 34.77,
+   "linhas": [
+    "Quer testar?",
+    "Chama a gente"
+   ],
+   "novo": 1,
+   "fundo": "claro",
+   "logo": true,
+   "grupo": 3
+  },
+  {
+   "at": 35.49,
+   "linhas": [
+    "Quer testar?",
+    "Chama a gente",
+    "no **__direct__**."
+   ],
+   "novo": 2,
+   "fundo": "claro",
+   "logo": true,
+   "grupo": 3
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Ela pediu batata no lugar do arroz. Parece uma troca só.\n\nMas mexe na quantidade, no carboidrato do dia, no lanche e no jantar de quem treina à noite.\n\nVocê também tem esse problema? A gente quer resolver isso. Estamos selecionando poucas nutricionistas para testar o que estamos construindo: chama a gente no direct.\n\nQuantas coisas uma troca muda no seu plano? Comenta o número.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#vidadenutricionista"
+  ],
+  "alt": "Vídeo só com texto em serifa sobre fundo claro, no ritmo da voz: uma troca de arroz por batata pedida pela paciente obriga a nutricionista a refazer quatro partes do plano, contadas de um a quatro na tela."
+ }
+}

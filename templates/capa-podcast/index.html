@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Capa de episódio</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* CAPA DOS EPISÓDIOS DE CONVERSA (06/11/2026). 1080×1920 para o Reels, com tudo o que importa dentro do recorte
+   da grade (1080×1440, y 240 a 1680). Estilo da referência "Você cuida do paciente.": papel muito claro,
+   uma frase em serifa, ponto final, musgo só na palavra que conclui, um traço embaixo dela.
+   python engine/render.py slides templates/capa-podcast --data briefs/capas/X.json --outdir out/X --sheet */
+html, body { margin: 0; }
+#frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+.s { position: absolute; inset: 0; visibility: hidden; color: var(--ink);
+  background: radial-gradient(ellipse 70% 55% at 50% 48%, var(--surface) 0%, var(--paper) 100%); }
+.s.show { visibility: visible; }
+.ep { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 600 26px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.tt { position: absolute; left: 110px; right: 110px; top: 610px; height: 560px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--serif); font-size: var(--fs, 128px); line-height: 1.04; letter-spacing: -.015em; text-wrap: balance; }
+.tt .k { color: var(--moss); position: relative; white-space: nowrap; }
+.tt .k::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: -.04em; height: .045em; background: var(--moss); border-radius: 2px; }
+.quem { position: absolute; left: 0; right: 0; top: 1230px; text-align: center; font: 500 32px var(--sans); color: var(--ink-2); }
+.marca { position: absolute; left: 0; right: 0; top: 1500px; display: flex; justify-content: center; font-size: 38px; opacity: .9; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<canvas class="grain" id="grain"></canvas>
+<script src="../../engine/runtime.js"></script>
+<script>
+const DEFAULTS = { serie: "Conversa entre nutris", capas: [ { ep: "01", titulo: "Ser nutri vai além de **prescrever**." } ] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { $, logo } = Cauly; const base = "../../";
+  const rich = (x) => String(x).replace(/\*\*([\s\S]+?)\*\*/g, '<span class="k">$1</span>').replace(/\n/g, "<br>");
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const frame = $("#frame"); const S = [];
+  for (const c of D.capas) {
+    const r = el("div", "s");
+    r.appendChild(el("div", "ep", `${D.serie} · ${c.ep}`));
+    const t = el("div", "tt", "<div>" + rich(c.titulo) + "</div>"); if (c.fs) t.style.setProperty("--fs", c.fs + "px"); r.appendChild(t);
+    if (c.quem) r.appendChild(el("div", "quem", c.quem));
+    const m = el("div", "marca"); logo(m, base, "dark"); r.appendChild(m);
+    frame.appendChild(r); S.push(r);
+  }
+  const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; g.style.mixBlendMode = "multiply"; frame.appendChild(g);
+  const show = (i) => { S.forEach((r, k) => r.classList.toggle("show", k === i)); Cauly.grain(g, i, .045); };
+  await Cauly.stage({ width: 1080, height: 1920, slides: S.length, seek: () => {}, showSlide: show });
+})();
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent)); from roteiros_d import R
 
 ap = argparse.ArgumentParser(); ap.add_argument("r"); ap.add_argument("take"); ap.add_argument("--rotulo", default="ElevenLabs")
 ap.add_argument("--tempo", type=float, default=1.0)
+ap.add_argument("--min", type=float, default=.15, help="silêncio mínimo entre frases, em s")
 ap.add_argument("--forca", action="append", default=[], help="N=SEG: a fronteira depois da frase N fica no silêncio mais perto de SEG (s do take)")
 a = ap.parse_args(); FORCA = {int(x.split("=")[0]): float(x.split("=")[1]) for x in a.forca}
 SR = 48000; tmp = Path(tempfile.mkdtemp())
@@ -27,7 +28,7 @@ while k < n:
     if sil[k]:
         m = k
         while m < n and sil[m]: m += 1
-        if m - k >= 15: runs.append((k / 100, m / 100))
+        if m - k >= round(a.min * 100): runs.append((k / 100, m / 100))
         k = m
     else: k += 1
 sp = np.where(~sil)[0]; s0, s1 = sp[0] / 100, (sp[-1] + 1) / 100
