@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Kit de stories</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* KIT DE STORIES (rebranding 05/11/2026). 1080×1920, texto só entre y 250 e y 1580 (área segura do story).
+   Os adesivos interativos (enquete, quiz, caixinha) são postos no app: o slide deixa o espaço vazio em "vaga".
+   Tipos (campo "t"):
+     pergunta  rótulo + pergunta em serifa + vaga para o adesivo + dica pequena
+     repost    cartão com a capa do post (img) + chamada em cima e embaixo
+     resposta  respostas da caixinha em cartões (anônimas)
+     resultado resultado de enquete em barras (valores reais, digitados do app)
+     frase     foto escura + frase em serifa (manifesto, Pela paciente)
+     convite   fecho: pergunta + "Chama a gente no direct" + logo
+   "nota" em cada slide é instrução de publicação (não aparece na arte).
+   python engine/render.py slides templates/stories-kit --data briefs/stories/X.json --outdir out/X --sheet */
+:root { --m: 96px; }
+html, body { margin: 0; }
+#frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+.s { position: absolute; inset: 0; visibility: hidden; overflow: hidden; color: var(--ink); background: var(--surface); }
+.s.show { visibility: visible; }
+.s.escuro { background: var(--night); color: var(--paper); }
+.ph { position: absolute; inset: 0; background: var(--night) center/cover no-repeat; }
+.veu { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.35) 40%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.85) 100%); }
+.accent { color: var(--paper); background: var(--moss); box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); border-radius: 2px; margin: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.rot { position: absolute; left: var(--m); top: 300px; font: 600 26px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--moss); }
+.escuro .rot { color: var(--green-soft); }
+.tt { position: absolute; left: var(--m); right: var(--m); top: 360px; font-family: var(--serif); font-size: 96px; line-height: 1.03; letter-spacing: -.012em; text-wrap: balance; }
+.vaga { position: absolute; left: 140px; right: 140px; top: 980px; height: 380px; }
+.dica { position: absolute; left: var(--m); right: var(--m); top: 1440px; font: 500 32px/1.4 var(--sans); color: var(--muted); }
+.escuro .dica { color: rgba(255,255,255,.7); }
+.marca { position: absolute; left: 0; right: 0; top: 1600px; display: flex; justify-content: center; font-size: 44px; }
+.escuro .marca { color: var(--paper); }
+.t-repost .card { position: absolute; left: 180px; right: 180px; top: 560px; aspect-ratio: 4 / 5; border-radius: 22px; background: var(--night) center/cover no-repeat; box-shadow: 0 30px 80px rgba(0,0,0,.18); }
+.t-repost .tt { font-size: 76px; top: 300px; }
+.t-repost .dica { top: 1500px; text-align: center; font-weight: 600; color: var(--ink); }
+.t-resposta .lista { position: absolute; left: var(--m); right: var(--m); top: 760px; display: flex; flex-direction: column; gap: 30px; }
+.t-resposta .cx { background: var(--paper); border-radius: 26px; padding: 34px 40px; font: 500 40px/1.36 var(--sans); box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+.t-resposta .tt { font-size: 80px; }
+.t-resultado .barras { position: absolute; left: var(--m); right: var(--m); top: 820px; display: flex; flex-direction: column; gap: 34px; }
+.t-resultado .br { position: relative; height: 118px; border-radius: 999px; background: var(--paper); overflow: hidden; }
+.t-resultado .br i { position: absolute; inset: 0 auto 0 0; background: var(--green-soft); }
+.t-resultado .br span { position: absolute; left: 40px; right: 40px; top: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; font: 600 40px var(--sans); }
+.t-frase .tt { top: auto; bottom: 520px; font-size: 92px; color: var(--paper); }
+.t-convite .tt { top: 620px; text-align: center; }
+.t-convite .cta { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; }
+.t-convite .cta span { display: inline-block; font: 600 40px var(--sans); background: var(--moss); color: var(--paper); padding: 30px 56px; border-radius: 999px; }
+.t-convite .ap { position: absolute; left: 140px; right: 140px; top: 900px; text-align: center; font: 500 38px/1.4 var(--sans); }
+.escuro .ap { color: rgba(255,255,255,.85); }
+.tt .accent { background: none; box-shadow: none; margin: 0; color: var(--moss); }
+.escuro .tt .accent { color: var(--green-soft); }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<canvas class="grain" id="grain"></canvas>
+<script src="../../engine/runtime.js"></script>
+<script>
+const DEFAULTS = { slides: [ { t: "pergunta", rotulo: "Enquete", titulo: "Pergunta?", dica: "Responde aqui" } ] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { $, logo } = Cauly; const base = "../../";
+  const rich = (x) => String(x).replace(/\*\*([\s\S]+?)\*\*/g, '<span class="accent">$1</span>').replace(/\n/g, "<br>");
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const frame = $("#frame"); const S = [];
+  for (const s of D.slides) {
+    const foto = s.t === "frase" || (s.foto && s.t !== "repost");
+    const r = el("div", `s t-${s.t} ${foto || s.escuro ? "escuro" : ""}`);
+    if (foto && s.foto) { const p = el("div", "ph"); p.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) p.style.backgroundPosition = s.foco; r.appendChild(p); r.appendChild(el("div", "veu")); }
+    const add = (c, h) => { if (h == null) return; const e = el("div", c, rich(h)); r.appendChild(e); return e; };
+    add("rot", s.rotulo); add("tt", s.titulo);
+    if (s.t === "pergunta") { r.appendChild(el("div", "vaga")); add("dica", s.dica); }
+    if (s.t === "repost") { const c = el("div", "card"); c.style.backgroundImage = `url("${base}${s.img}")`; r.appendChild(c); add("dica", s.dica); }
+    if (s.t === "resposta") { const l = el("div", "lista"); (s.respostas || []).forEach((x) => l.appendChild(el("div", "cx", rich("“" + x + "”")))); r.appendChild(l); add("dica", s.dica); }
+    if (s.t === "resultado") { const l = el("div", "barras"); (s.itens || []).forEach(([k, v]) => { const b = el("div", "br", `<i style="width:${v}%"></i><span><b>${rich(k)}</b><b>${v}%</b></span>`); l.appendChild(b); }); r.appendChild(l); add("dica", s.dica); }
+    if (s.t === "convite") { add("ap", s.apoio); r.appendChild(el("div", "cta", `<span>${s.cta || "Chama a gente no direct"}</span>`)); }
+    if (s.t === "convite" || s.logo) { const m = el("div", "marca"); logo(m, base, r.classList.contains("escuro") ? "light" : "dark"); r.appendChild(m); }
+    frame.appendChild(r); S.push(r);
+  }
+  const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; frame.appendChild(g);
+  const show = (i) => { S.forEach((r, k) => r.classList.toggle("show", k === i)); const esc = S[i].classList.contains("escuro");
+    Cauly.grain(g, i, esc ? .05 : .05); g.style.mixBlendMode = esc ? "screen" : "multiply"; };
+  await Cauly.stage({ width: 1080, height: 1920, slides: S.length, seek: () => {}, showSlide: show });
+})();
+</script>
+</body>
+</html>

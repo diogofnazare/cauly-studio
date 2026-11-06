@@ -24,6 +24,29 @@ R = {
  ("Quer testar? Chama a gente no direct.", 0)]),
 }
 
+# Rebranding semana 1 (05/11/2026, docs/rebranding-semana-1.md): Reels interativos, voz Fernanda.
+FECHO = [("Você também tem esse problema? A gente quer resolver isso.", .35),
+ ("A gente está selecionando poucas nutricionistas pra testar o que estamos construindo.", .25),
+ ("Quer testar? Chama a gente no direct.", 0)]
+R["r1"] = ("antes-ou-depois-do-cafe", [
+ ("Ela falou do remédio que toma. Só não lembro se era antes ou depois do café.", .3),
+ ("A Marina contou que toma remédio pra tireoide todo dia, e treina antes do trabalho.", .25),
+ ("Você anotou remédio, no canto da folha.", .25),
+ ("Agora o plano dela está aberto.", .3),
+ ("E aí: antes do café, ou depois?", .9),
+ ("Isso muda o café da manhã inteiro. E a resposta ficou na consulta.", .5),
+ ("Ela contou. Só não chegou até o plano.", .6)] + FECHO)
+R["r2"] = ("trocar-o-arroz", [
+ ("Ela pediu pra trocar o arroz. E a troca levou mais tempo que a consulta.", .3),
+ ("A Renata não come arroz à noite, e pediu batata no lugar.", .25),
+ ("Parece uma troca só. Conta comigo.", .3),
+ ("A batata muda a quantidade,", .12),
+ ("que muda o carboidrato do dia,", .12),
+ ("que muda o lanche da tarde,", .12),
+ ("e como ela treina à noite, muda o jantar também.", .3),
+ ("Aí você confere na tabela, e refaz.", .5),
+ ("Uma troca. O plano inteiro de novo.", .6)] + FECHO)
+
 # d3/d4 (03/11/2026): rascunho da pauta 4c, esperando o Diego validar o modelo editorial antes de gerar a voz.
 # O convite já usa "o que estamos construindo" (correção do Diego, 02/11).
 # Ficam fora de R até ter voz (os geradores leem assets/audio/<r>/voz.frases.json de tudo que está em R).
