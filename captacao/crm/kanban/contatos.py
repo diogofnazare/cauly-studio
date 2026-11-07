@@ -108,6 +108,17 @@ def _dias(desde):
     return (datetime.now(BRT).date() - d).days
 
 
+FECHO = re.compile(r"^\W*(ok|okay|perfeito|obrigad|show|combinado|beleza|top|certo|fechado|ótimo|otimo|vou analisar|até|ate )", re.I)
+
+
+def ela_encerrou(c):
+    """A última fala dela fecha o assunto (\"perfeito\", \"obrigada, vou analisar\") ou a reunião já está marcada: nada a responder."""
+    if c.get("etapa") == "reuniao" and c.get("reuniao_em") and (_dias(c["reuniao_em"]) or 0) <= 0 and c.get("reuniao_status") != "nao_compareceu":
+        return True
+    dela = [m for m in c.get("trecho") or [] if m.get("de") == "ela"]
+    return bool(dela) and bool(FECHO.match(dela[-1].get("t", "")))
+
+
 def proxima_acao(c):
     """Calcula o que fazer com o card hoje. Devolve dict com acao, rotulo, dias, fu_enviados, vence_em_dias."""
     e = c.get("etapa")
@@ -115,7 +126,7 @@ def proxima_acao(c):
     out = {"acao": "", "rotulo": "", "dias": dias, "fu_enviados": 0, "vence_em": None}
     if e in TERMINAIS or e is None:
         return out
-    if c.get("ultima_de") == "ela" and e in ("respondeu", "conversando", "reuniao", "followup"):
+    if c.get("ultima_de") == "ela" and e in ("respondeu", "conversando", "reuniao", "followup") and not ela_encerrou(c):
         out.update(acao="responder", rotulo="Responder", vence_em=0)
         return out
     if e == "reuniao":
@@ -133,7 +144,7 @@ def proxima_acao(c):
             out.update(acao="confirmar", rotulo="Confirmar se a reunião aconteceu", vence_em=0)
         return out
     cad = CADENCIA.get(e)
-    if not cad or c.get("ultima_de") != "nos" or dias is None:
+    if not cad or (c.get("ultima_de") != "nos" and not ela_encerrou(c)) or dias is None:
         return out
     # nossas mensagens seguidas desde a última dela: a 1ª delas é a resposta/2ª mensagem, o resto são follow-ups
     seguidas = c.get("nossas_seguidas")

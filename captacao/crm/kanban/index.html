@@ -197,9 +197,9 @@ function cardHTML(c) {
   const info = [c.nome, c.plataforma].filter(x => x && x !== "-").map(esc).join(" · ");
   const acao = linhaAcao(c);
   const manual = ["responder", "lembrete", "remarcar", "confirmar"].includes(a.acao);
-  const botoes = u === "agir" && manual ? `<div class="botoes">${sg.texto ? `<button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(c.h)}">Direct</a>${["responder", "lembrete", "remarcar"].includes(a.acao) ? `<button class="btn" data-feito="${esc(c.h)}" title="Marca que a mensagem foi enviada hoje">Enviei</button>` : ""}${a.acao === "confirmar" ? `<button class="btn" data-reu="${esc(c.h)}|feita">Aconteceu</button><button class="btn" data-reu="${esc(c.h)}|nao_compareceu">Não veio</button>` : ""}</div>` : "";
+  const botoes = u === "agir" && manual ? `<div class="botoes">${sg.texto ? `<button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button>` : ""}<a class="btn" target="_blank" rel="noopener" href="${c.h.startsWith("sem-arroba") ? "https://www.instagram.com/direct/inbox/" : "https://ig.me/m/" + encodeURIComponent(c.h)}">${c.h.startsWith("sem-arroba") ? "Caixa do direct" : "Direct"}</a>${["responder", "lembrete", "remarcar"].includes(a.acao) ? `<button class="btn" data-feito="${esc(c.h)}" title="Marca que a mensagem foi enviada hoje">Enviei</button>` : ""}${a.acao === "confirmar" ? `<button class="btn" data-reu="${esc(c.h)}|feita">Aconteceu</button><button class="btn" data-reu="${esc(c.h)}|nao_compareceu">Não veio</button>` : ""}</div>` : "";
   return `<div class="card ${u}" draggable="true" data-h="${esc(c.h)}">
-    <div class="lin1"><span class="h">${c.h.startsWith("sem-arroba") ? "sem @" : "@" + esc(c.h)}</span><span class="quando" title="última mensagem">${quando}</span></div>
+    <div class="lin1"><span class="h">${c.h.startsWith("sem-arroba") ? "Usuário do Instagram (sem @)" : "@" + esc(c.h)}</span><span class="quando" title="última mensagem">${quando}</span></div>
     ${info ? `<div class="n">${info}</div>` : ""}
     ${acao ? `<div class="acao-l">${esc(acao)}</div>` : ""}
     ${c.resumo ? `<div class="r">${esc(c.resumo)}</div>` : ""}${botoes}</div>`;

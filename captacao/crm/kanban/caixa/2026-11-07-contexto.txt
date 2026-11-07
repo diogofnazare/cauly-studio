@@ -54,7 +54,7 @@ nutri_karolyne|2026-10-29|nos|2|follow-up: qual sistema usa?|Sim|2º follow-up|O
 thaina_fmartins|2026-10-29|nos|1|apresentação da plataforma|Sim|follow-up|Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?
 leticiahriguete|2026-10-28|nos|1|contexto sobre tempo de prescrição|Webdiet|follow-up|Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para te mostrar em 15 minutos?
 nutricionista_luanasantos|2026-10-28|nos|1|qual plataforma usa?|Pode sim|follow-up|Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?
-annapaulaliberato|2026-10-26|ela|1|apresentação|qual seria o valor? Pra eu analisar|responder o preço|
+annapaulaliberato|2026-10-26|ela|1|apresentação e preço|Perfeito, obrigada, vou analisar e entro em contato|aguardar o retorno dela; follow-up de contexto|Oi, tudo bem? Conseguiu analisar? Se ajudar, te mostro em 15 minutos como funciona junto com a sua rotina, qual dia fica bom para você?
 anacarolnutri|2026-10-26|nos|1|cadastro rápido, 15 dias gratuitos|Sim|perguntar se cadastrou|Oi, tudo bem? Sei que a rotina com bebê pequeno é corrida; quando tiver um tempinho, te mostro em 15 minutos, qual dia fica bom para você?
 nutridayana|2026-10-26|nos|1|você usa o webdiet, certo?|Ok aviso sim|follow-up|Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?
 regianenutriesaude|2026-11-04|nos|1|Tem interesse em testar?|-|follow-up|Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?

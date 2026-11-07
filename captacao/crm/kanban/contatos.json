@@ -37,7 +37,7 @@
    }
   ],
   "o_que_falta": "perguntar se cadastrou",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Sei que a rotina com bebê pequeno é corrida; quando tiver um tempinho, te mostro em 15 minutos, qual dia fica bom para você?"
  },
@@ -79,7 +79,7 @@
    }
   ],
   "o_que_falta": "mandar o link",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0
  },
  {
@@ -162,18 +162,19 @@
   "trecho": [
    {
     "de": "nos",
-    "t": "apresentação",
+    "t": "apresentação e preço",
     "em": ""
    },
    {
     "de": "ela",
-    "t": "qual seria o valor? Pra eu analisar",
+    "t": "Perfeito, obrigada, vou analisar e entro em contato",
     "em": "2026-10-26"
    }
   ],
-  "o_que_falta": "responder o preço",
-  "contexto_em": "2026-11-07T17:22:07Z",
-  "nossas_seguidas": 0
+  "o_que_falta": "aguardar o retorno dela; follow-up de contexto",
+  "contexto_em": "2026-11-07T17:40:56Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "Oi, tudo bem? Conseguiu analisar? Se ajudar, te mostro em 15 minutos como funciona junto com a sua rotina, qual dia fica bom para você?"
  },
  {
   "h": "avinecaroline",
@@ -239,7 +240,7 @@
    }
   ],
   "o_que_falta": "follow-up com horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
  },
@@ -385,7 +386,7 @@
    }
   ],
   "o_que_falta": "2º follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 2,
   "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
@@ -453,7 +454,7 @@
    }
   ],
   "o_que_falta": "2º follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 2,
   "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
@@ -495,7 +496,7 @@
    }
   ],
   "o_que_falta": "novo horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 2,
   "rascunho_fu": "Oi, tudo bem? Qual dia e horário ficam bons para você esta semana? São 15 minutos por vídeo."
  },
@@ -815,7 +816,7 @@
    }
   ],
   "o_que_falta": "2º follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 2,
   "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
@@ -962,7 +963,7 @@
    }
   ],
   "o_que_falta": "follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
@@ -1083,7 +1084,7 @@
    }
   ],
   "o_que_falta": "responder e convidar para call",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0,
   "rascunho_fu": "Faz sentido, é exatamente isso que estamos tentando resolver, para você não precisar reescrever o que a paciente já contou. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
@@ -1125,7 +1126,7 @@
    }
   ],
   "o_que_falta": "retomar e propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -1220,7 +1221,7 @@
    }
   ],
   "o_que_falta": "confirmar vídeo",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Conseguiu ver o vídeo? Se quiser, te mostro ao vivo em 15 minutos, qual dia fica bom para você?"
  },
@@ -1262,7 +1263,7 @@
    }
   ],
   "o_que_falta": "follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Em resumo, é algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
@@ -1357,7 +1358,7 @@
    }
   ],
   "o_que_falta": "perguntar se testou",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0
  },
  {
@@ -1398,7 +1399,7 @@
    }
   ],
   "o_que_falta": "esclarecer e propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Não fica dentro do WebDiet, funciona junto com ele, ao lado do perfil da paciente enquanto você prescreve; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
@@ -1440,7 +1441,7 @@
    }
   ],
   "o_que_falta": "follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -1482,7 +1483,7 @@
    }
   ],
   "o_que_falta": "follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -1698,7 +1699,7 @@
    }
   ],
   "o_que_falta": "2º follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 2,
   "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
@@ -1871,7 +1872,7 @@
    }
   ],
   "o_que_falta": "follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -1939,7 +1940,7 @@
    }
   ],
   "o_que_falta": "follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
@@ -2061,7 +2062,7 @@
    }
   ],
   "o_que_falta": "perguntar se olhou",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Conseguiu dar uma olhada? Se quiser, te mostro em 15 minutos por vídeo, qual dia fica bom para você?"
  },
@@ -2234,7 +2235,7 @@
    }
   ],
   "o_que_falta": "2º follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 2,
   "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
@@ -2410,7 +2411,7 @@
    }
   ],
   "o_que_falta": "2º follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 2,
   "rascunho_fu": "Oi, tudo bem? Você comentou que queria testar; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
@@ -2688,7 +2689,7 @@
    }
   ],
   "o_que_falta": "follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
@@ -3012,7 +3013,7 @@
    }
   ],
   "o_que_falta": "propor horário e esclarecer cálculos",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "ultima_em": "2026-11-04",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Você comentou que na semana que vem daria para agendar; qual dia e horário ficam bons? Aproveito para te mostrar como fica a parte de cálculos."
@@ -3231,7 +3232,7 @@
    }
   ],
   "o_que_falta": "aguardar; se não voltar, propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -3353,7 +3354,7 @@
    }
   ],
   "o_que_falta": "follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "ultima_em": "2026-11-04",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
@@ -3538,7 +3539,7 @@
    }
   ],
   "o_que_falta": "novo horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
@@ -3960,7 +3961,7 @@
    }
   ],
   "o_que_falta": "responder e propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Somos novos sim, por isso estamos mostrando para poucas nutris e ouvindo o que falta no dia a dia; qual dia e horário ficam bons para você esta semana?"
  },
@@ -4059,7 +4060,7 @@
    }
   ],
   "o_que_falta": "horário concreto, ela prefere fim do dia",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Você comentou que fica livre depois dos atendimentos; qual dia desta semana, no fim da tarde, fica bom para os 15 minutos?"
  },
@@ -4328,7 +4329,7 @@
    }
   ],
   "o_que_falta": "novo horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
@@ -5954,7 +5955,7 @@
    }
   ],
   "o_que_falta": "confirmar seg 09/11 10h e pedir email",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Confirmando a nossa conversa na segunda, 09/11, às 10h: qual email posso usar para te mandar o convite?"
  },
@@ -7029,7 +7030,7 @@
    }
   ],
   "o_que_falta": "propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, Regina, tudo bem? Se fizer sentido, te mostro em 15 minutos por vídeo como funciona junto com o WebDiet; qual dia e horário ficam bons para você esta semana?"
  },
@@ -7111,7 +7112,7 @@
    }
   ],
   "o_que_falta": "novo horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
@@ -7340,7 +7341,7 @@
    }
   ],
   "o_que_falta": "propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -7915,7 +7916,7 @@
    }
   ],
   "o_que_falta": "follow-up com horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Na prática, quando você abre o perfil da paciente no WebDiet, aparece ao lado o que importa do histórico dela; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
@@ -8082,7 +8083,7 @@
    }
   ],
   "o_que_falta": "novo horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
@@ -8385,7 +8386,7 @@
    }
   ],
   "o_que_falta": "propor dia e hora",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0,
   "rascunho_fu": "Ótimo. Qual dia e horário ficam bons para você esta semana? São 15 minutos por vídeo."
  },
@@ -8817,7 +8818,7 @@
    }
   ],
   "o_que_falta": "follow-up com horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
  },
@@ -9027,7 +9028,7 @@
    }
   ],
   "o_que_falta": "responder e propor call",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Não somos do WebDiet, é algo independente que estamos desenvolvendo para funcionar junto com ele; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
@@ -9075,7 +9076,7 @@
    }
   ],
   "o_que_falta": "follow-up com horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
  },
@@ -9146,7 +9147,7 @@
    }
   ],
   "o_que_falta": "novo horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Sim, uma call rápida de 15 minutos; qual dia e horário ficam bons para você esta semana?"
  },
@@ -9374,7 +9375,7 @@
    }
   ],
   "o_que_falta": "follow-up",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
  },
@@ -9524,7 +9525,7 @@
    }
   ],
   "o_que_falta": "horário depois das 17h30",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Qual dia desta semana fica bom para você depois das 17h30? São só 15 minutos."
  },
@@ -10007,7 +10008,7 @@
    }
   ],
   "o_que_falta": "follow-up com horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -10218,7 +10219,7 @@
    }
   ],
   "o_que_falta": "propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -10611,7 +10612,7 @@
    }
   ],
   "o_que_falta": "propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -10659,7 +10660,7 @@
    }
   ],
   "o_que_falta": "follow-up curto com horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Em resumo, é algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
@@ -10996,7 +10997,7 @@
    }
   ],
   "o_que_falta": "confirmar quinta 12/11",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Quinta, 12/11, funciona para a gente; qual horário fica melhor para você?"
  },
@@ -11110,7 +11111,7 @@
    }
   ],
   "o_que_falta": "propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
@@ -11260,7 +11261,7 @@
    }
   ],
   "o_que_falta": "propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -11308,7 +11309,7 @@
    }
   ],
   "o_que_falta": "propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -12594,7 +12595,7 @@
    }
   ],
   "o_que_falta": "follow-up com horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 1,
   "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
@@ -13439,7 +13440,7 @@
    }
   ],
   "o_que_falta": "apresentar e propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0,
   "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
@@ -13725,7 +13726,7 @@
    }
   ],
   "o_que_falta": "explicar e convidar para call",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0,
   "rascunho_fu": "É uma ferramenta que estamos desenvolvendo para funcionar junto com o WebDiet: na hora de prescrever, ela mostra ao lado do perfil da paciente o histórico e o que ela já te contou. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
@@ -13926,7 +13927,7 @@
    }
   ],
   "o_que_falta": "apresentar e propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0,
   "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
@@ -14008,7 +14009,7 @@
    }
   ],
   "o_que_falta": "propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0,
   "rascunho_fu": "Ótimo. Te mostro em 15 minutos por vídeo como funciona junto com o WebDiet, qual dia e horário ficam bons para você esta semana?"
  },
@@ -14073,7 +14074,7 @@
    }
   ],
   "o_que_falta": "apresentar e propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0,
   "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
@@ -14495,7 +14496,7 @@
    }
   ],
   "o_que_falta": "explicar e convidar para call de 15 min",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0,
   "rascunho_fu": "É uma ferramenta que estamos desenvolvendo para funcionar junto com o WebDiet: enquanto você prescreve, ela mostra ao lado do perfil da paciente o que importa do histórico dela. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
@@ -14628,7 +14629,7 @@
    }
   ],
   "o_que_falta": "apresentar e propor horário",
-  "contexto_em": "2026-11-07T17:22:07Z",
+  "contexto_em": "2026-11-07T17:40:56Z",
   "nossas_seguidas": 0,
   "rascunho_fu": "Tudo bem, e você? Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
