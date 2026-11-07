@@ -6,7 +6,7 @@ Cada card é uma pessoa abordada no direct. As colunas são as etapas da convers
 
 ```
 cd captacao/crm/kanban
-python servidor.py          # abre em http://localhost:8765
+python servidor.py          # abre em http://localhost:8765 (no Windows: py -3 servidor.py)
 ```
 
 Só precisa de Python 3 (nada para instalar).
