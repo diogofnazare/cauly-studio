@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Instagram</title>
+<link rel="stylesheet" href="/brand/tokens.css">
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); color: var(--ink-2); font: 14px/1.45 var(--sans); }
+a { color: inherit; }
+header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+h1 { font: 22px/1.1 var(--serif); color: var(--ink); margin: 0 12px 0 0; font-weight: 400; }
+.tabs { display: flex; gap: 4px; }
+.tab { border: 1px solid var(--border); background: var(--paper); padding: 6px 12px; border-radius: 999px; cursor: pointer; font: 600 13px var(--sans); color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.grow { flex: 1; }
+input[type=search], select, input[type=date], input[type=text], textarea { font: 13px var(--sans); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; background: var(--paper); color: var(--ink-2); }
+input[type=search] { width: 220px; }
+.btn { border: 1px solid var(--border); background: var(--paper); border-radius: 8px; padding: 7px 12px; cursor: pointer; font: 600 13px var(--sans); }
+.funil { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; padding: 14px 16px 4px; }
+.kpi { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.kpi b { display: block; font: 26px/1.1 var(--serif); color: var(--ink); font-weight: 400; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.kpi em { font-style: normal; font-weight: 700; color: var(--moss); font-size: 12px; margin-left: 4px; }
+.board { display: flex; gap: 10px; padding: 12px 16px 24px; overflow-x: auto; align-items: flex-start; min-height: calc(100vh - 220px); }
+.col { flex: 0 0 272px; background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 12px; display: flex; flex-direction: column; max-height: calc(100vh - 230px); }
+.col.over { outline: 2px solid var(--moss); }
+.col h2 { font: 700 12px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); margin: 0; padding: 10px 12px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--ui-border); }
+.col h2 span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.col.fora h2 { color: var(--muted); }
+.cards { overflow-y: auto; padding: 8px; display: grid; gap: 6px; }
+.card { background: var(--paper); border: 1px solid var(--ui-border); border-radius: 9px; padding: 8px 10px; cursor: grab; }
+.card:hover { border-color: var(--muted); }
+.card .h { font-weight: 700; color: var(--ink); font-size: 13px; word-break: break-all; }
+.card .n { color: var(--muted); font-size: 12px; }
+.card .r { font-size: 12px; margin-top: 4px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--ui-pill); color: var(--ui-muted); }
+.tag.alerta { background: var(--ui-record); color: var(--paper); }
+.tag.ok { background: var(--green-soft); color: var(--moss); font-weight: 700; }
+.mais { margin: 4px 8px 10px; }
+.vazio { color: var(--muted); font-size: 12px; padding: 8px; }
+.painel { padding: 12px 16px 32px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.box { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.box.largo { grid-column: span 2; }
+@media (max-width: 760px) { .box.largo { grid-column: auto; } .box { overflow-x: auto; } }
+.box h3 { margin: 0 0 10px; font: 18px var(--serif); font-weight: 400; color: var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--ui-border); }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 4px; background: var(--moss); }
+.gaveta { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: var(--paper); border-left: 1px solid var(--border); z-index: 10; padding: 18px; overflow-y: auto; box-shadow: -8px 0 24px rgba(0,0,0,.06); }
+.gaveta h3 { font: 24px var(--serif); margin: 0; color: var(--ink); font-weight: 400; word-break: break-all; }
+.gaveta label { display: block; font-size: 12px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
+.gaveta textarea { width: 100%; min-height: 110px; }
+.gaveta select, .gaveta input[type=text] { width: 100%; }
+.linha { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.hist { font-size: 12px; color: var(--muted); margin: 0; padding-left: 16px; }
+.fechar { float: right; }
+.toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 8px; font-size: 13px; z-index: 20; }
+@media (max-width: 640px) { input[type=search] { width: 100%; } .col { flex-basis: 84vw; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CRM Instagram</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-v="kanban" aria-selected="true">Kanban</button>
+    <button class="tab" role="tab" data-v="numeros" aria-selected="false">Números</button>
+  </div>
+  <div class="grow"></div>
+  <input type="search" id="busca" placeholder="Buscar @ ou nome">
+  <select id="fTexto"><option value="">Todos os textos</option></select>
+  <button class="btn" id="recarregar">Recarregar</button>
+</header>
+<section class="funil" id="funil"></section>
+<main id="kanban" class="board"></main>
+<main id="numeros" class="painel" hidden></main>
+<aside class="gaveta" id="gaveta" hidden></aside>
+<div class="toast" id="toast" hidden></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NOME_TEXTO = {"webdiet-curto":"Curto WebDiet","engajadas":"Engajadas","sair":"Quer sair","cobranca":"Cobrança","suporte":"Suporte","recursos":"Recursos","frias-a":"Frias A","frias-b":"Frias B","satisfeitas":"Satisfeitas"};
+const FORA = new Set(["sem_interesse","outra_plataforma","nao_entregue"]);
+const LIMITE = 60;
+let D = {etapas: [], contatos: [], funil: {}}, abertos = {}, aberto = null;
+let busca = "", fTexto = "";
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "";
+const dias = iso => iso ? Math.max(0, Math.floor((Date.now() - new Date(iso.length === 10 ? iso + "T12:00:00Z" : iso)) / 864e5)) : null;
+const ultimo = c => c.ultima_em || c.enviado_em;
+function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
+
+async function carregar() {
+  const r = await fetch("/api/contatos", {cache: "no-store"});
+  D = await r.json();
+  const ts = [...new Set(D.contatos.map(c => c.texto).filter(Boolean))].sort();
+  $("fTexto").innerHTML = '<option value="">Todos os textos</option>' + ts.map(t => `<option value="${esc(t)}"${t === fTexto ? " selected" : ""}>${esc(NOME_TEXTO[t] || t)}</option>`).join("");
+  render();
+}
+async function post(rota, corpo) {
+  const r = await fetch(rota, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)});
+  const j = await r.json();
+  if (!r.ok) { toast(j.erro || "Erro ao salvar"); return null; }
+  const i = D.contatos.findIndex(c => c.h === j.contato.h);
+  D.contatos[i] = j.contato; D.funil = j.funil;
+  return j.contato;
+}
+const filtrados = () => D.contatos.filter(c =>
+  (!fTexto || c.texto === fTexto) &&
+  (!busca || (c.h + " " + (c.nome || "")).toLowerCase().includes(busca)));
+
+function renderFunil() {
+  const f = D.funil;
+  const k = [
+    ["Abordadas", f.abordadas, ""],
+    ["Entregues", f.entregues, pct(f.entregues, f.abordadas)],
+    ["Responderam a 1ª", f.responderam_1a, pct(f.responderam_1a, f.entregues)],
+    ["Receberam a 2ª", f.receberam_2a, ""],
+    ["Responderam a 2ª", f.responderam_2a, pct(f.responderam_2a, f.receberam_2a)],
+    ["Reuniões", f.reunioes, pct(f.reunioes, f.responderam_1a)],
+    ["Não usam WebDiet", f.nao_usam_webdiet, ""],
+    ["Sem interesse", f.sem_interesse, ""],
+  ];
+  $("funil").innerHTML = k.map(([n, v, p]) => `<div class="kpi"><b>${v ?? 0}</b><span>${n}</span>${p ? `<em>${p}</em>` : ""}</div>`).join("");
+}
+
+function cardHTML(c) {
+  const d = dias(ultimo(c));
+  const atrasado = c.etapa === "followup" && d !== null && d >= 3;
+  const responder = c.etapa === "respondeu";
+  const tags = [];
+  if (c.texto) tags.push(`<span class="tag">${esc(NOME_TEXTO[c.texto] || c.texto)}</span>`);
+  if (d !== null) tags.push(`<span class="tag${atrasado ? " alerta" : ""}">${d === 0 ? "hoje" : d + " d"}</span>`);
+  if (responder) tags.push('<span class="tag alerta">responder</span>');
+  if (c.plataforma) tags.push(`<span class="tag">${esc(c.plataforma)}</span>`);
+  if (c.auto_resposta && c.etapa === "enviada") tags.push('<span class="tag">resposta automática</span>');
+  if (c.proximo_em) tags.push(`<span class="tag ok">${esc(c.proximo_em.slice(8,10) + "/" + c.proximo_em.slice(5,7))}</span>`);
+  return `<div class="card" draggable="true" data-h="${esc(c.h)}">
+    <div class="h">@${esc(c.h)}</div>${c.nome ? `<div class="n">${esc(c.nome)}</div>` : ""}
+    ${c.resumo ? `<div class="r">${esc(c.resumo)}</div>` : ""}
+    <div class="tags">${tags.join("")}</div></div>`;
+}
+
+function renderKanban() {
+  const cs = filtrados();
+  $("kanban").innerHTML = D.etapas.map(e => {
+    let lista = cs.filter(c => c.etapa === e.id);
+    // mais antigo primeiro nas etapas que pedem ação; mais recente primeiro nas demais
+    const acao = ["respondeu", "followup"].includes(e.id);
+    lista.sort((a, b) => (acao ? 1 : -1) * ((ultimo(a) || "") < (ultimo(b) || "") ? -1 : 1));
+    const lim = abertos[e.id] ? lista.length : LIMITE;
+    return `<section class="col${FORA.has(e.id) ? " fora" : ""}" data-etapa="${e.id}">
+      <h2>${esc(e.nome)} <span>${lista.length}</span></h2>
+      <div class="cards">${lista.slice(0, lim).map(cardHTML).join("") || '<div class="vazio">Nenhum contato</div>'}</div>
+      ${lista.length > lim ? `<button class="btn mais" data-mais="${e.id}">Mostrar mais ${lista.length - lim}</button>` : ""}
+    </section>`;
+  }).join("");
+}
+
+function renderNumeros() {
+  const cs = filtrados();
+  const porTexto = {};
+  for (const c of cs) {
+    const t = c.texto || "sem texto";
+    const x = porTexto[t] ||= {env: 0, ent: 0, r1: 0, reu: 0, out: 0};
+    x.env++; if (c.etapa !== "nao_entregue") x.ent++;
+    if ((c.n_dela || 0) >= 1 && c.etapa !== "enviada" && c.etapa !== "nao_entregue") x.r1++;
+    if (["reuniao", "testando"].includes(c.etapa)) x.reu++;
+    if (c.etapa === "outra_plataforma") x.out++;
+  }
+  const linhasT = Object.entries(porTexto).sort((a, b) => b[1].env - a[1].env).map(([t, x]) =>
+    `<tr><td>${esc(NOME_TEXTO[t] || t)}</td><td class="num">${x.ent}</td><td class="num">${x.r1}</td><td class="num">${pct(x.r1, x.ent)}</td><td class="num">${x.reu}</td><td class="num">${x.out}</td></tr>`).join("");
+  const fu = cs.filter(c => ["respondeu", "followup", "conversando"].includes(c.etapa))
+    .map(c => ({c, d: dias(ultimo(c))})).sort((a, b) => (b.d ?? 0) - (a.d ?? 0));
+  const linhasF = fu.map(({c, d}) => `<tr><td><a href="#" data-abrir="${esc(c.h)}">@${esc(c.h)}</a></td><td>${esc(D.etapas.find(e => e.id === c.etapa)?.nome)}</td><td class="num">${d ?? ""}</td><td>${esc(c.proximo_passo || (c.etapa === "respondeu" ? "Mandar a 2ª mensagem" : c.etapa === "followup" ? "Follow-up" : ""))}</td></tr>`).join("");
+  const plat = {};
+  for (const c of cs) if (c.plataforma) plat[c.plataforma] = (plat[c.plataforma] || 0) + 1;
+  const linhasP = Object.entries(plat).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<tr><td>${esc(p)}</td><td class="num">${n}</td></tr>`).join("");
+  const porEtapa = D.etapas.map(e => [e.nome, cs.filter(c => c.etapa === e.id).length]);
+  const max = Math.max(1, ...porEtapa.map(x => x[1]));
+  $("numeros").innerHTML = `
+    <div class="box"><h3>Cards por etapa</h3><table>${porEtapa.map(([n, v]) => `<tr><td>${esc(n)}</td><td style="width:45%"><div class="bar" style="width:${Math.max(2, 100 * v / max)}%"></div></td><td class="num">${v}</td></tr>`).join("")}</table></div>
+    <div class="box"><h3>Resultado por texto</h3><table><tr><th>Texto</th><th class="num">Entregues</th><th class="num">Resp. 1ª</th><th class="num">Taxa</th><th class="num">Reuniões</th><th class="num">Não usa</th></tr>${linhasT}</table></div>
+    <div class="box largo"><h3>Fila de follow-up</h3>${linhasF ? `<table><tr><th>Contato</th><th>Etapa</th><th class="num">Dias parado</th><th>Próximo passo</th></tr>${linhasF}</table>` : '<p class="vazio">Ninguém esperando resposta.</p>'}</div>
+    <div class="box"><h3>Plataformas citadas por quem não usa WebDiet</h3>${linhasP ? `<table><tr><th>Plataforma</th><th class="num">Contatos</th></tr>${linhasP}</table>` : '<p class="vazio">Nenhuma registrada ainda.</p>'}</div>`;
+}
+
+function abrir(h) {
+  const c = D.contatos.find(x => x.h === h); if (!c) return;
+  aberto = h;
+  const g = $("gaveta");
+  g.innerHTML = `<button class="btn fechar" id="fechar">Fechar</button>
+    <h3>@${esc(c.h)}</h3><div class="n">${esc(c.nome || "")}</div>
+    <div class="linha"><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/${encodeURIComponent(c.h)}/">Perfil</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(c.h)}">Abrir direct</a></div>
+    <label>Etapa</label><select id="gEtapa">${D.etapas.map(e => `<option value="${e.id}"${e.id === c.etapa ? " selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
+    <label>Onde a conversa está</label><div>${esc(c.resumo || "Sem resposta registrada")}</div>
+    <label>Mensagens</label><div>${c.n_nossas ?? 1} nossas, ${c.n_dela ?? 0} dela${c.ultima_em ? ", última em " + esc(c.ultima_em) + (c.ultima_de ? (c.ultima_de === "nos" ? " (nossa)" : " (dela)") : "") : ""}</div>
+    <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>
+    <label>Próximo passo</label><input type="text" id="gProx" value="${esc(c.proximo_passo || "")}" placeholder="Ex.: mandar link da agenda">
+    <label>Data do próximo passo</label><input type="date" id="gProxEm" value="${esc(c.proximo_em || "")}">
+    <label>Notas</label><textarea id="gNotas">${esc(c.notas || "")}</textarea>
+    <label>Histórico</label><ul class="hist">${(c.historico || []).slice().reverse().map(x => `<li>${esc(D.etapas.find(e => e.id === x.etapa)?.nome || x.etapa)} · ${esc(x.em.slice(0, 16).replace("T", " "))} · ${x.por === "manual" ? "à mão" : "automático"}</li>`).join("")}</ul>`;
+  g.hidden = false;
+  $("fechar").onclick = () => { g.hidden = true; aberto = null; };
+  $("gEtapa").onchange = async e => { if (await post("/api/mover", {h, etapa: e.target.value})) { toast("Etapa salva"); render(); abrir(h); } };
+  $("gNotas").onchange = async e => { if (await post("/api/nota", {h, notas: e.target.value})) toast("Notas salvas"); };
+  const prox = async () => { if (await post("/api/proximo", {h, proximo_passo: $("gProx").value, proximo_em: $("gProxEm").value})) { toast("Próximo passo salvo"); render(); } };
+  $("gProx").onchange = prox; $("gProxEm").onchange = prox;
+}
+
+function render() {
+  renderFunil();
+  if (!$("kanban").hidden) renderKanban(); else renderNumeros();
+}
+
+// eventos
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
+  $("kanban").hidden = t.dataset.v !== "kanban"; $("numeros").hidden = t.dataset.v !== "numeros";
+  try { localStorage.setItem("crm-aba", t.dataset.v); } catch (e) {}
+  render();
+});
+$("busca").oninput = e => { busca = e.target.value.trim().toLowerCase().replace(/^@/, ""); render(); };
+$("fTexto").onchange = e => { fTexto = e.target.value; render(); };
+$("recarregar").onclick = async () => {
+  toast("Buscando novidades...");
+  let msg = "Atualizado";
+  try { const r = await (await fetch("/api/sincronizar", {method: "POST"})).json(); if (!r.ok) msg = "Sem conexão com o GitHub, mostrando o que já está aqui"; } catch (e) {}
+  await carregar(); toast(msg);
+};
+document.addEventListener("click", e => {
+  const m = e.target.closest("[data-mais]"); if (m) { abertos[m.dataset.mais] = true; renderKanban(); return; }
+  const a = e.target.closest("[data-abrir]"); if (a) { e.preventDefault(); abrir(a.dataset.abrir); return; }
+  const c = e.target.closest(".card"); if (c) abrir(c.dataset.h);
+});
+let arrastando = null;
+document.addEventListener("dragstart", e => { const c = e.target.closest(".card"); if (c) { arrastando = c.dataset.h; e.dataTransfer.effectAllowed = "move"; } });
+document.addEventListener("dragover", e => { const col = e.target.closest(".col"); if (col && arrastando) { e.preventDefault(); document.querySelectorAll(".col.over").forEach(x => x !== col && x.classList.remove("over")); col.classList.add("over"); } });
+document.addEventListener("dragleave", e => { const col = e.target.closest(".col"); if (col && !col.contains(e.relatedTarget)) col.classList.remove("over"); });
+document.addEventListener("drop", async e => {
+  const col = e.target.closest(".col"); document.querySelectorAll(".col.over").forEach(x => x.classList.remove("over"));
+  if (!col || !arrastando) return; e.preventDefault();
+  const h = arrastando; arrastando = null;
+  const c = D.contatos.find(x => x.h === h);
+  if (c && c.etapa !== col.dataset.etapa && await post("/api/mover", {h, etapa: col.dataset.etapa})) { toast("Movido para " + D.etapas.find(x => x.id === col.dataset.etapa).nome); render(); if (aberto === h) abrir(h); }
+});
+document.addEventListener("dragend", () => { arrastando = null; });
+try { const a = localStorage.getItem("crm-aba"); if (a === "numeros") document.querySelector('.tab[data-v="numeros"]').click(); } catch (e) {}
+carregar();
+setInterval(() => { if (!aberto && !arrastando) carregar(); }, 60000);
+</script>
+</body>
+</html>

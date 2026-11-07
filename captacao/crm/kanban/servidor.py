@@ -1,0 +1,82 @@
+"""Servidor local do CRM kanban.  Uso:  python servidor.py [porta]   (padrão 8765)  ->  http://localhost:8765
+
+Só biblioteca padrão do Python. Lê e grava contatos.json nesta pasta.
+"""
+import json, os, subprocess, sys, threading
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+import contatos as C
+
+AQUI = C.AQUI
+RAIZ = os.path.dirname(C.CAPT)  # raiz do cauly-studio (para /brand/)
+TRAVA = threading.Lock()
+ETAPA_IDS = {e for e, _, _ in C.ETAPAS}
+
+
+class H(SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=AQUI, **k)
+
+    def log_message(self, *a):
+        pass
+
+    def translate_path(self, path):
+        if path.startswith("/brand/"):
+            return os.path.join(RAIZ, path.split("?")[0].lstrip("/"))
+        return super().translate_path(path)
+
+    def _json(self, obj, code=200):
+        b = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
+    def do_GET(self):
+        if self.path.startswith("/api/contatos"):
+            cs = C.com_ajustes()
+            return self._json({"etapas": [{"id": e, "nome": n, "rank": r} for e, n, r in C.ETAPAS],
+                               "contatos": list(cs.values()), "funil": C.funil(cs)})
+        return super().do_GET()
+
+    def do_POST(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        try:
+            d = json.loads(self.rfile.read(n) or b"{}")
+        except ValueError:
+            return self._json({"erro": "json inválido"}, 400)
+        if self.path == "/api/sincronizar":
+            # puxa do GitHub o contatos.json que a automação atualiza (ajustes.json não vai para o git)
+            try:
+                r = subprocess.run(["git", "pull", "--ff-only", "-q"], cwd=RAIZ, capture_output=True, text=True, timeout=60)
+                ok, msg = r.returncode == 0, (r.stderr or r.stdout).strip()[:300]
+            except (OSError, subprocess.TimeoutExpired) as e:
+                ok, msg = False, str(e)
+            return self._json({"ok": ok, "msg": msg})
+        with TRAVA:
+            cs = C.com_ajustes()
+            h = str(d.get("h", ""))
+            if h not in cs:
+                return self._json({"erro": "contato não encontrado"}, 404)
+            aj = C.carregar_ajustes()
+            a = aj.setdefault(h, {})
+            if self.path == "/api/mover":
+                if d.get("etapa") not in ETAPA_IDS:
+                    return self._json({"erro": "etapa inválida"}, 400)
+                a["etapa"], a["em"] = d["etapa"], C.AGORA()
+            elif self.path == "/api/nota":
+                a["notas"] = str(d.get("notas", ""))[:4000]
+            elif self.path == "/api/proximo":
+                a["proximo_passo"] = str(d.get("proximo_passo", ""))[:300]
+                a["proximo_em"] = str(d.get("proximo_em", ""))[:10]
+            else:
+                return self._json({"erro": "rota desconhecida"}, 404)
+            C.salvar_ajustes(aj)
+            cs = C.com_ajustes()
+            return self._json({"ok": True, "contato": cs[h], "funil": C.funil(cs)})
+
+if __name__ == "__main__":
+    porta = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    print(f"CRM kanban em http://localhost:{porta}  (Ctrl+C para parar)")
+    ThreadingHTTPServer(("127.0.0.1", porta), H).serve_forever()

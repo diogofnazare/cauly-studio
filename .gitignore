@@ -18,3 +18,5 @@ assets/audio/trilhas/candidatas/
 assets/audio/trilhas/candidatas/
 assets/audio/*.stem-*.wav
 assets/acervo
+captacao/crm/kanban/ajustes.json
+captacao/crm/kanban/*.tmp
