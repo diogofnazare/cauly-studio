@@ -64,3 +64,14 @@ Gostou do fundo e de como a legenda aparece. Ajustes que viraram regra:
 - **Som de legenda (07/11, 03:28):** "tóc" curto (`texto` em sfx.py) quando entra a palavra de destaque em musgo, e um sopro
   agudo (`marca`) quando o traço se desenha. Não em toda linha: só nos destaques e nunca a menos de 0,45 s de outro som
   de cena. Trilha padrão: Esperançosa (`kulakovka-hopeful`), ~12 dB sob a voz.
+
+## Sons gravados (07/11, 14:10)
+Estudo de 5 Reels do @jeffoeditor e da referência do YouTube (cauly-acervo, branch `sons/2026-11-07-epidemic-vozes`,
+`ESTUDO-SOM.md`): a legenda palavra a palavra entra seca; só a palavra-chave ganha um pop curto; troca grande de cena
+leva whoosh com grave; riser (1,5 a 3 s) só antes da virada; objeto em cena usa o som real dele; trilha 12 a 20 dB
+sob a voz. O Epidemic Sound exige assinatura (conta grátis não baixa), então a biblioteca é do Pixabay (Pixabay
+Content License, sem Content ID): 42 efeitos em `assets/acervo/sfx/pixabay/` (pop, click, swish, whoosh, riser, gear,
+shutter, objeto, celular, ambiente), com link e autor no `catalogo.json`.
+`sfx.py` usa a biblioteca por padrão (tabela `LIB`: tipo do brief → arquivo; pico alinhado ao momento do evento e
+volume casado com o som gerado); `--sons codigo` volta aos sons gerados. Os dois ambientes ainda não foram ouvidos:
+conferir se não há voz ao fundo antes de usar.

@@ -139,6 +139,7 @@ def r1():
            texto=ct(b.bloco("titulo:Ela contou."), b.bloco("setup:só não chegou | titulo:até o **__plano.__**")))
     # 10. fecho
     d = b.t() - .1
+    b.sfx.append({"at": round(d - 1.6, 3), "type": "riser", "g": .3, "d": 1.6})  # riser só antes da virada (estudo de som)
     b.cena(de=d, entra="mergulho", fundo="claro",
            texto=ct(b.bloco("titulo:Você também | titulo:tem esse | destaque:**problema?**"), b.bloco("setup:a gente quer | titulo:resolver **isso.**")))
     d = b.t() - .08; tt = [b.t(b.k + i) for i in (3, 4, 5)]

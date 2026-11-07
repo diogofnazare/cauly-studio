@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sons de edição gerados por código (sem banco de sons de terceiros) a partir de um brief do reels-dinamico.
+"""Sons de edição (biblioteca Pixabay do acervo por padrão, ou gerados por código com --sons codigo) a partir de um brief do reels-dinamico.
 
   python engine/tools/sfx.py briefs/X.json --voice assets/audio/X-voz.wav --out assets/audio/X-mix.wav
 
@@ -109,9 +109,56 @@ def marca(d=0.26):  # traço que se desenha embaixo da palavra: sopro agudo e cu
 
 SONS = {"texto": texto, "marca": marca, "caneta": caneta, "plim": plim, "notif": notif, "tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser, "clack": clack, "beep": beep}
 
+# Biblioteca gravada (Pixabay Content License, acervo sfx/pixabay, origem no catalogo.json; estudo em
+# docs/padrao-edicao-broll.md). Cada tipo do brief usa um arquivo: o pico do arquivo cai onde caía o pico do som
+# gerado ("alvo", s depois de "at"), o volume é casado pelo RMS com o som gerado (os "g" do brief continuam valendo)
+# e "max" corta a cauda com fade. Use --sons codigo para voltar aos sons gerados.
+PX = Path(__file__).resolve().parents[2] / "assets/acervo/sfx/pixabay"
+LIB = {  # tipo: (arquivo, alvo, max)
+    "texto":  ("pop-sharp-328170.mp3", 0.0, 0.25),             # palavra-chave entrando
+    "marca":  ("swish-agudo-561933.mp3", 0.10, 0.35),          # traço que se desenha
+    "pop":    ("pop-bubble-351337.mp3", 0.0, 0.3),             # pílulas
+    "whoosh": ("whoosh-simples-382724.mp3", None, 0.6),        # flash, fusão, saída do celular (alvo = meio do som)
+    "thump":  ("whoosh-impacto-cinematico-454392.mp3", 0.03, 1.6),  # mergulho no escuro / musgo
+    "clack":  ("objeto-papel-na-mesa-46599.mp3", 0.0, 0.6),    # polaroide caindo na mesa
+    "caneta": ("objeto-caneta-escrevendo-102967.mp3", None, None),  # trecho do tamanho do traço
+    "tick":   ("click-ui-43196.mp3", 0.0, 0.12),               # tecla do celular
+    "notif":  ("celular-mensagem-enviada-292621.mp3", 0.05, 0.9),  # mensagem enviada
+    "riser":  ("riser-curto-130954.mp3", None, None),          # termina no corte (alvo = fim)
+}
+
+def _rms(y):
+    a = np.abs(y); m = a > a.max() * 0.05
+    return float(np.sqrt(np.mean(y[m] ** 2))) if m.any() else 1e-9
+
+@lru_cache(None)
+def _carrega(f):
+    import librosa
+    y, _ = librosa.load(str(PX / f), sr=SR, mono=True)
+    i = np.where(np.abs(y) > np.abs(y).max() * 0.01)[0]; y = y[i[0]:]
+    e = np.convolve(y ** 2, np.ones(256) / 256, mode="same")
+    return y, int(e.argmax())
+
+def gravado(tipo, d=None):
+    """Som da biblioteca para o tipo: (sinal, deslocamento em s em relação a "at")."""
+    f, alvo, mx = LIB[tipo]; y, pk = _carrega(f)
+    ref = SONS[tipo](d) if d is not None else SONS[tipo]()
+    if tipo == "caneta":  # pega o trecho de escrita mais denso do tamanho pedido
+        n = int((d or 0.5) * SR); y = y[int(0.4 * SR): int(0.4 * SR) + n].copy(); pk = 0; alvo = 0
+    if tipo == "riser":
+        n = int((d or 0.9) * SR); y = y[max(0, pk - n): pk].copy(); pk = len(y); alvo = d or 0.9
+    if mx: y = y[: pk + int(mx * SR)].copy()
+    k = min(len(y), int(0.08 * SR)); y[-k:] *= np.linspace(1, 0, k)
+    if alvo is None: alvo = len(ref) / SR / 2
+    y = y / _rms(y) * _rms(ref)
+    pr = np.abs(ref).max() * 1.2  # som granulado (caneta) não pode passar muito do pico do gerado
+    if np.abs(y).max() > pr: y = y * pr / np.abs(y).max()
+    return y, alvo - pk / SR
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("brief"); ap.add_argument("--voice", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--gain", type=float, default=0.16)
+    ap.add_argument("--sons", choices=["pixabay", "codigo"], default="pixabay", help="biblioteca gravada (padrão) ou sons gerados")
     a = ap.parse_args()
     B = json.load(open(a.brief, encoding="utf-8")); dur = B["duration"]
     track = np.zeros(int((dur + 1) * SR))
@@ -130,6 +177,8 @@ def main():
     # eventos explícitos do brief ("sfx": [{at, type, g?, d?}]) e um tique a cada horário novo do relógio do canto
     for k in B.get("sfx", []):
         if k["type"] == "arq": put(arq(k["f"]), k["at"], k.get("g", 1.0)); continue
+        if a.sons == "pixabay" and k["type"] in LIB:
+            y, dt = gravado(k["type"], k.get("d")); put(y, max(0, k["at"] + dt), k.get("g", 1.0)); continue
         put(SONS[k["type"]](k["d"]) if "d" in k else SONS[k["type"]](), k["at"], k.get("g", 1.0))
     for c in B.get("clock", [])[1:]: put(tick(), c["at"], 0.8); put(tick(), c["at"] + 0.5, 0.5)
     track = track / max(1e-9, np.abs(track).max()) * a.gain
