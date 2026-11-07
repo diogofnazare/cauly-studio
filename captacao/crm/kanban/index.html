@@ -52,6 +52,15 @@ th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--ui-b
 th { color: var(--muted); font-weight: 600; font-size: 12px; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .bar { height: 8px; border-radius: 4px; background: var(--moss); }
+.acao { border-top: 1px solid var(--ui-border); padding: 10px 0; display: grid; gap: 6px; }
+.acao:first-of-type { border-top: 0; }
+.acao .msg { background: var(--surface); border-radius: 8px; padding: 8px 10px; font-size: 13px; white-space: pre-wrap; }
+.acao .linha { margin-top: 0; }
+.heat { border-collapse: separate; border-spacing: 3px; width: 100%; }
+.heat th { font-size: 12px; text-align: left; }
+.heat td { text-align: center; border-radius: 6px; font-size: 12px; font-variant-numeric: tabular-nums; padding: 8px 4px; cursor: pointer; border: 0; }
+.heat td.nome { text-align: left; cursor: default; font-weight: 600; }
+.legenda { font-size: 12px; color: var(--muted); }
 .gaveta { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: var(--paper); border-left: 1px solid var(--border); z-index: 10; padding: 18px; overflow-y: auto; box-shadow: -8px 0 24px rgba(0,0,0,.06); }
 .gaveta h3 { font: 24px var(--serif); margin: 0; color: var(--ink); font-weight: 400; word-break: break-all; }
 .gaveta label { display: block; font-size: 12px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
@@ -69,7 +78,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   <h1>CRM Instagram</h1>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="kanban" aria-selected="true">Kanban</button>
+    <button class="tab" role="tab" data-v="hoje" aria-selected="false">Hoje</button>
     <button class="tab" role="tab" data-v="numeros" aria-selected="false">Números</button>
+    <button class="tab" role="tab" data-v="mercado" aria-selected="false">Mercado</button>
   </div>
   <div class="grow"></div>
   <input type="search" id="busca" placeholder="Buscar @ ou nome">
@@ -78,7 +89,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 </header>
 <section class="funil" id="funil"></section>
 <main id="kanban" class="board"></main>
+<main id="hoje" class="painel" hidden></main>
 <main id="numeros" class="painel" hidden></main>
+<main id="mercado" class="painel" hidden></main>
 <aside class="gaveta" id="gaveta" hidden></aside>
 <div class="toast" id="toast" hidden></div>
 <script>
@@ -116,7 +129,7 @@ const filtrados = () => D.contatos.filter(c =>
 function renderFunil() {
   const f = D.funil;
   const k = [
-    ["Abordadas", f.abordadas, ""],
+    ["Abordadas desde " + DIA(D.inicio || ""), f.abordadas, ""],
     ["Entregues", f.entregues, pct(f.entregues, f.abordadas)],
     ["Responderam a 1ª", f.responderam_1a, pct(f.responderam_1a, f.entregues)],
     ["Receberam a 2ª", f.receberam_2a, ""],
@@ -129,25 +142,35 @@ function renderFunil() {
   $("funil").innerHTML = k.map(([n, v, p]) => `<div class="kpi"><b>${v ?? 0}</b><span>${n}</span>${p ? `<em>${p}</em>` : ""}</div>`).join("");
 }
 
+const DIA = iso => iso ? iso.slice(8,10) + "/" + iso.slice(5,7) : "";
+function chipAcao(c) {
+  const a = c.proxima || {};
+  if (!a.acao) return "";
+  if (a.acao === "responder") return '<span class="tag alerta">responder</span>';
+  if (a.acao === "confirmar") return '<span class="tag alerta">confirmar se aconteceu</span>';
+  if (a.acao === "remarcar") return '<span class="tag alerta">não compareceu, remarcar</span>';
+  if (a.acao === "lembrete") return `<span class="tag${a.vence_em === 0 ? " alerta" : " ok"}">lembrete ${a.vence_em === 0 ? "hoje" : "em " + a.vence_em + " d"}</span>`;
+  if (a.acao === "aguardar") return `<span class="tag">aguardando após FU${a.fu_enviados}</span>`;
+  if (a.acao.startsWith("fu")) return `<span class="tag${a.vence_em === 0 ? " alerta" : ""}">${esc(a.rotulo)} ${a.vence_em === 0 ? "hoje" : "em " + a.vence_em + " d"}</span>`;
+  return "";
+}
 function cardHTML(c) {
-  const d = dias(ultimo(c));
-  const ativa = ["respondeu", "followup", "conversando", "reuniao"].includes(c.etapa);
-  const responder = c.etapa === "respondeu" || (ativa && c.ultima_de === "ela");
-  const atrasado = !responder && ["followup", "conversando"].includes(c.etapa) && d !== null && d >= 3;
+  const a = c.proxima || {};
   const tags = [];
   if (c.texto) tags.push(`<span class="tag">${esc(NOME_TEXTO[c.texto] || c.texto)}</span>`);
-  if (d !== null) tags.push(`<span class="tag${atrasado ? " alerta" : ""}">${d === 0 ? "hoje" : d + " d"}</span>`);
-  if (responder) tags.push('<span class="tag alerta">responder</span>');
+  if (a.dias !== null && a.dias !== undefined && c.ultima_de !== "ela" && !FORA.has(c.etapa)) tags.push(`<span class="tag">${a.dias === 0 ? "hoje" : a.dias + " d sem resposta"}</span>`);
+  if (c.ultima_de === "ela" && a.dias) tags.push(`<span class="tag">esperando há ${a.dias} d</span>`);
+  if (a.fu_enviados) tags.push(`<span class="tag">FU${a.fu_enviados} enviado</span>`);
+  tags.push(chipAcao(c));
   if (c.plataforma) tags.push(`<span class="tag">${esc(c.plataforma)}</span>`);
+  if (c.motivo_perda) tags.push(`<span class="tag">${esc(c.motivo_perda)}</span>`);
   if (c.auto_resposta && c.etapa === "enviada") tags.push('<span class="tag">resposta automática</span>');
-  if (c.reuniao_em) tags.push(`<span class="tag ok">Reunião ${esc(c.reuniao_em.slice(8,10) + "/" + c.reuniao_em.slice(5,7) + (c.reuniao_em.length > 10 ? " " + c.reuniao_em.slice(11,16) : ""))}</span>`);
-  if (c.reuniao_status === "nao_compareceu") tags.push('<span class="tag alerta">não compareceu, remarcar</span>');
-  if (c.etapa === "reuniao_feita" && c.reuniao_status !== "feita") tags.push('<span class="tag alerta">confirmar se aconteceu</span>');
-  if (c.proximo_em) tags.push(`<span class="tag ok">${esc(c.proximo_em.slice(8,10) + "/" + c.proximo_em.slice(5,7))}</span>`);
+  if (c.reuniao_em) tags.push(`<span class="tag ok">Reunião ${esc(DIA(c.reuniao_em) + (c.reuniao_em.length > 10 ? " " + c.reuniao_em.slice(11,16) : ""))}</span>`);
+  if (c.proximo_em) tags.push(`<span class="tag ok">${esc(DIA(c.proximo_em))}</span>`);
   return `<div class="card" draggable="true" data-h="${esc(c.h)}">
     <div class="h">@${esc(c.h)}</div>${c.nome ? `<div class="n">${esc(c.nome)}</div>` : ""}
     ${c.resumo ? `<div class="r">${esc(c.resumo)}</div>` : ""}
-    <div class="tags">${tags.join("")}</div></div>`;
+    <div class="tags">${tags.filter(Boolean).join("")}</div></div>`;
 }
 
 function renderKanban() {
@@ -166,33 +189,112 @@ function renderKanban() {
   }).join("");
 }
 
+const primeiroNome = c => ((c.nome || "").split(" ")[0] || "").replace(/^Dra?\.?$/, "") || "tudo bem";
+function sugestao(c) {
+  const a = c.proxima || {}, M = D.modelos || {};
+  const nome = primeiroNome(c);
+  const f = t => (t || "").replace("{nome}", nome).replace("Oi, tudo bem, tudo bem?", "Oi, tudo bem?").replace("{quando}", c.reuniao_em ? (DIA(c.reuniao_em) + " às " + c.reuniao_em.slice(11, 16)) : "");
+  if (c.rascunho_fu && (a.acao.startsWith("fu") || a.acao === "responder")) return {texto: c.rascunho_fu, origem: "rascunho pelo contexto da conversa"};
+  if (c.etapa === "followup" && (a.acao === "fu1" || a.acao === "fu2")) return {texto: f(M[a.acao]), origem: "modelo " + a.acao.toUpperCase()};
+  if (a.acao === "lembrete") return {texto: f(M.lembrete), origem: "modelo de lembrete"};
+  if (a.acao === "remarcar") return {texto: f(M.remarcar), origem: "modelo para remarcar"};
+  if (a.acao.startsWith("fu")) return {texto: "", origem: "follow-up de contexto: o rascunho sai na leitura diária da conversa"};
+  return {texto: "", origem: ""};
+}
+const GRUPOS = [
+  ["responder", "Responder agora", "Ela escreveu por último e está esperando a gente."],
+  ["fu", "Follow-up para hoje", "Venceu o prazo da cadência sem resposta dela."],
+  ["reuniao", "Reuniões", "Lembretes, remarcações e confirmações."],
+  ["breve", "Follow-up nos próximos dias", "Ainda dentro do prazo. Nada a fazer hoje."],
+];
+function grupoDe(c) {
+  const a = c.proxima || {};
+  if (a.acao === "responder") return "responder";
+  if (["lembrete", "remarcar", "confirmar"].includes(a.acao)) return a.vence_em === 0 ? "reuniao" : "breve";
+  if (a.acao && a.acao.startsWith("fu")) return a.vence_em === 0 ? "fu" : "breve";
+  return null;
+}
+function renderHoje() {
+  const cs = filtrados();
+  const cad = D.cadencia || {};
+  const blocos = GRUPOS.map(([id, nome, desc]) => {
+    const lista = cs.filter(c => grupoDe(c) === id).sort((a, b) => (a.proxima.vence_em - b.proxima.vence_em) || ((b.proxima.dias || 0) - (a.proxima.dias || 0)));
+    const itens = lista.map(c => {
+      const a = c.proxima, sg = sugestao(c);
+      return `<div class="acao"><div><a href="#" data-abrir="${esc(c.h)}"><b>@${esc(c.h)}</b></a> ${c.nome ? "· " + esc(c.nome) : ""}</div>
+        <div class="tags"><span class="tag">${esc(D.etapas.find(e => e.id === c.etapa)?.nome)}</span>${c.texto ? `<span class="tag">${esc(NOME_TEXTO[c.texto] || c.texto)}</span>` : ""}${chipAcao(c)}${a.dias != null ? `<span class="tag">${a.dias} d desde a última mensagem</span>` : ""}</div>
+        ${c.resumo ? `<div class="n">${esc(c.resumo)}</div>` : ""}
+        ${sg.texto ? `<div class="msg">${esc(sg.texto)}</div><div class="legenda">${esc(sg.origem)}</div>` : sg.origem ? `<div class="legenda">${esc(sg.origem)}</div>` : ""}
+        <div class="linha">${sg.texto ? `<button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(c.h)}">Abrir direct</a></div></div>`;
+    }).join("");
+    return `<div class="box${id === "breve" ? "" : " largo"}"><h3>${esc(nome)} <span class="legenda">${lista.length}</span></h3><p class="legenda">${esc(desc)}</p>${itens || '<p class="vazio">Nada aqui.</p>'}</div>`;
+  }).join("");
+  const regra = `<div class="box"><h3>Cadência</h3><table>
+    <tr><td>Respondeu a 1ª</td><td>Responder no mesmo dia</td></tr>
+    <tr><td>Sem resposta à 2ª</td><td>FU1 com ${cad.followup?.intervalo ?? 5} dias, FU2 ${cad.followup?.intervalo ?? 5} dias depois. Sem resposta após o FU2: vai para Sem interesse com o motivo "sumiu"</td></tr>
+    <tr><td>Conversando</td><td>Follow-up de contexto com ${cad.conversando?.intervalo ?? 2} dias parada do lado dela, no máximo ${cad.conversando?.max ?? 2}</td></tr>
+    <tr><td>Reunião marcada</td><td>Lembrete na véspera; se não comparecer, remarcar</td></tr>
+    <tr><td>Reunião feita</td><td>Confirmar se aconteceu e registrar o resultado</td></tr></table></div>`;
+  $("hoje").innerHTML = blocos + regra;
+}
+
 function renderNumeros() {
   const cs = filtrados();
+  const f = D.funil;
+  const passos = (f.passos || []).map((p, i, arr) => {
+    const ant = i ? arr[i - 1].n : 0;
+    return `<tr><td><b>${esc(p.nome)}</b></td><td class="num">${p.n}</td><td class="num">${i ? pct(p.n, ant) : ""}</td>
+      <td class="legenda">${p.composicao.map(x => `${esc(x.nome)} ${x.n}`).join(" · ")}</td></tr>`;
+  }).join("");
   const porTexto = {};
   for (const c of cs) {
     const t = c.texto || "sem texto";
-    const x = porTexto[t] ||= {env: 0, ent: 0, r1: 0, reu: 0, out: 0};
-    x.env++; if (c.etapa !== "nao_entregue") x.ent++;
-    if ((c.n_dela || 0) >= 1 && c.etapa !== "enviada" && c.etapa !== "nao_entregue") x.r1++;
-    if (["reuniao", "testando"].includes(c.etapa)) x.reu++;
+    const x = porTexto[t] ||= {ent: 0, r1: 0, r2: 0, reu: 0, out: 0};
+    if (c.etapa !== "nao_entregue") x.ent++;
+    if (((c.n_dela || 0) >= 1 && !["enviada", "nao_entregue"].includes(c.etapa)) || ["reuniao", "reuniao_feita"].includes(c.etapa)) x.r1++;
+    if ((c.n_dela || 0) >= 2 || ["conversando", "reuniao", "reuniao_feita"].includes(c.etapa)) x.r2++;
+    if (["reuniao", "reuniao_feita"].includes(c.etapa)) x.reu++;
     if (c.etapa === "outra_plataforma") x.out++;
   }
-  const linhasT = Object.entries(porTexto).sort((a, b) => b[1].env - a[1].env).map(([t, x]) =>
-    `<tr><td>${esc(NOME_TEXTO[t] || t)}</td><td class="num">${x.ent}</td><td class="num">${x.r1}</td><td class="num">${pct(x.r1, x.ent)}</td><td class="num">${x.reu}</td><td class="num">${x.out}</td></tr>`).join("");
-  const fu = cs.filter(c => ["respondeu", "followup", "conversando", "reuniao"].includes(c.etapa))
-    .map(c => ({c, d: dias(ultimo(c)), r: c.ultima_de === "ela" || c.etapa === "respondeu"}))
-    .sort((a, b) => (b.r - a.r) || (a.r ? (b.d ?? 0) - (a.d ?? 0) : (a.d ?? 0) - (b.d ?? 0)));
-  const linhasF = fu.map(({c, d}) => `<tr><td><a href="#" data-abrir="${esc(c.h)}">@${esc(c.h)}</a></td><td>${esc(D.etapas.find(e => e.id === c.etapa)?.nome)}</td><td class="num">${d ?? ""}</td><td>${esc(c.proximo_passo || (c.ultima_de === "ela" || c.etapa === "respondeu" ? "Responder" : "Follow-up"))}</td></tr>`).join("");
+  const linhasT = Object.entries(porTexto).sort((a, b) => b[1].ent - a[1].ent).map(([t, x]) =>
+    `<tr><td>${esc(NOME_TEXTO[t] || t)}</td><td class="num">${x.ent}</td><td class="num">${x.r1}</td><td class="num">${pct(x.r1, x.ent)}</td><td class="num">${x.r2}</td><td class="num">${x.reu}</td><td class="num">${x.out}</td></tr>`).join("");
+  const porEtapa = D.etapas.map(e => [e.nome, cs.filter(c => c.etapa === e.id).length]);
+  const max = Math.max(1, ...porEtapa.map(x => x[1]));
   const plat = {};
   for (const c of cs) if (c.plataforma) plat[c.plataforma] = (plat[c.plataforma] || 0) + 1;
   const linhasP = Object.entries(plat).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<tr><td>${esc(p)}</td><td class="num">${n}</td></tr>`).join("");
-  const porEtapa = D.etapas.map(e => [e.nome, cs.filter(c => c.etapa === e.id).length]);
-  const max = Math.max(1, ...porEtapa.map(x => x[1]));
   $("numeros").innerHTML = `
-    <div class="box"><h3>Cards por etapa</h3><table>${porEtapa.map(([n, v]) => `<tr><td>${esc(n)}</td><td style="width:45%"><div class="bar" style="width:${Math.max(2, 100 * v / max)}%"></div></td><td class="num">${v}</td></tr>`).join("")}</table></div>
-    <div class="box"><h3>Resultado por texto</h3><table><tr><th>Texto</th><th class="num">Entregues</th><th class="num">Resp. 1ª</th><th class="num">Taxa</th><th class="num">Reuniões</th><th class="num">Não usa</th></tr>${linhasT}</table></div>
-    <div class="box largo"><h3>Fila de follow-up</h3>${linhasF ? `<table><tr><th>Contato</th><th>Etapa</th><th class="num">Dias parado</th><th>Próximo passo</th></tr>${linhasF}</table>` : '<p class="vazio">Ninguém esperando resposta.</p>'}</div>
-    <div class="box"><h3>Plataformas citadas por quem não usa WebDiet</h3>${linhasP ? `<table><tr><th>Plataforma</th><th class="num">Contatos</th></tr>${linhasP}</table>` : '<p class="vazio">Nenhuma registrada ainda.</p>'}</div>`;
+    <div class="box largo"><h3>Funil acumulado</h3><p class="legenda">Quantas pessoas passaram por cada passo desde ${esc(DIA(D.inicio || ""))}. Quem está em Conversando também conta em "Responderam a 1ª" e em "Responderam a 2ª"; por isso estes números são maiores que os das colunas. À direita, onde essas pessoas estão agora.</p>
+      <table><tr><th>Passo</th><th class="num">Pessoas</th><th class="num">Do passo anterior</th><th>Onde estão agora</th></tr>${passos}</table></div>
+    <div class="box"><h3>Onde estão agora</h3><p class="legenda">É o número no topo de cada coluna do Kanban.</p><table>${porEtapa.map(([n, v]) => `<tr><td>${esc(n)}</td><td style="width:45%"><div class="bar" style="width:${Math.max(2, 100 * v / max)}%"></div></td><td class="num">${v}</td></tr>`).join("")}</table></div>
+    <div class="box largo"><h3>Resultado por tipo de abordagem</h3><table><tr><th>Abordagem</th><th class="num">Entregues</th><th class="num">Resp. 1ª</th><th class="num">Taxa</th><th class="num">Resp. 2ª</th><th class="num">Reuniões</th><th class="num">Não usa</th></tr>${linhasT}</table></div>
+    <div class="box"><h3>Plataformas de quem não usa WebDiet</h3>${linhasP ? `<table>${linhasP}</table>` : '<p class="vazio">Nenhuma registrada.</p>'}</div>`;
+}
+
+let MERC = null, mercSel = null;
+async function renderMercado() {
+  if (!MERC) MERC = await (await fetch("/api/mercado", {cache: "no-store"})).json();
+  const M = MERC;
+  if (!M.plataformas.length) { $("mercado").innerHTML = '<div class="box"><p class="vazio">Rode python mercado.py para gerar o mapa.</p></div>'; return; }
+  const temas = M.temas.filter(t => M.plataformas.some(p => M.mapa[p]?.[t.id]));
+  const maxN = Math.max(1, ...M.plataformas.flatMap(p => temas.map(t => { const c = M.mapa[p]?.[t.id]; return c ? c.pos + c.neg + c.pedido : 0; })));
+  const cor = c => {
+    if (!c) return "background: var(--ui-surface); color: var(--muted)";
+    const n = c.pos + c.neg + c.pedido, alfa = 0.15 + 0.85 * Math.sqrt(n / maxN);
+    const base = c.neg >= c.pos && c.neg >= c.pedido ? "var(--ui-record)" : c.pos >= c.pedido ? "var(--moss)" : "var(--muted)";
+    return `background: color-mix(in srgb, ${base} ${Math.round(alfa * 100)}%, var(--paper)); color: ${alfa > .55 ? "var(--paper)" : "var(--ink-2)"}`;
+  };
+  const linhas = M.plataformas.map(p => `<tr><td class="nome">${esc(p)} <span class="legenda">${M.falas[p]} falas</span></td>${temas.map(t => {
+    const c = M.mapa[p]?.[t.id];
+    return `<td style="${cor(c)}" data-cel="${esc(p)}|${t.id}" title="${c ? `${c.pos} elogios, ${c.neg} críticas, ${c.pedido} pedidos` : ""}">${c ? `${c.neg ? "−" + c.neg : ""}${c.pos ? " +" + c.pos : ""}${c.pedido ? " ?" + c.pedido : ""}` : ""}</td>`; }).join("")}</tr>`).join("");
+  let det = "";
+  if (mercSel) {
+    const [p, t] = mercSel.split("|"); const c = M.mapa[p]?.[t];
+    if (c) det = `<div class="box largo"><h3>${esc(p)} · ${esc(M.temas.find(x => x.id === t)?.nome)}</h3><table>${c.citacoes.map(q => `<tr><td><span class="tag${q.tom === "neg" ? " alerta" : q.tom === "pos" ? " ok" : ""}">${q.tom === "neg" ? "crítica" : q.tom === "pos" ? "elogio" : "pedido"}</span></td><td>${esc(q.t)}</td><td class="legenda">${esc(q.origem)}${q.h ? " · @" + esc(q.h) : ""}</td></tr>`).join("")}</table></div>`;
+  }
+  $("mercado").innerHTML = `<div class="box largo" style="grid-column: 1 / -1; overflow-x: auto"><h3>Mapa de calor: o que as nutris falam de cada plataforma</h3>
+    <p class="legenda">Cor pela maioria: vermelho é crítica, verde é elogio, cinza é pedido de recurso. Quanto mais forte, mais falas. −críticas +elogios ?pedidos. Clique numa célula para ver as falas. ${M.usadas} falas classificadas, de comentários no perfil da WebDiet e das conversas no direct.</p>
+    <table class="heat"><tr><th></th>${temas.map(t => `<th>${esc(t.nome)}</th>`).join("")}</tr>${linhas}</table></div>${det}`;
 }
 
 function abrir(h) {
@@ -205,6 +307,8 @@ function abrir(h) {
     <a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(c.h)}">Abrir direct</a></div>
     <label>Etapa</label><select id="gEtapa">${D.etapas.map(e => `<option value="${e.id}"${e.id === c.etapa ? " selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
     <label>Onde a conversa está</label><div>${esc(c.resumo || "Sem resposta registrada")}</div>
+    ${c.proxima && c.proxima.acao ? `<label>Próxima ação</label><div class="tags">${chipAcao(c)}</div>${(() => { const sg = sugestao(c); return sg.texto ? `<div class="acao"><div class="msg">${esc(sg.texto)}</div><div class="legenda">${esc(sg.origem)}</div><div class="linha"><button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button></div></div>` : ""; })()}` : ""}
+    ${(c.trecho || []).length ? `<label>Últimas mensagens</label>${c.trecho.map(m => `<div class="msg" style="margin:4px 0; ${m.de === "nos" ? "margin-left:24px" : "margin-right:24px; background: var(--green-soft)"}">${esc(m.t)}<div class="legenda">${m.de === "nos" ? "nós" : "ela"} · ${esc(m.em || "")}</div></div>`).join("")}` : ""}
     <label>Mensagens</label><div>${c.n_nossas ?? 1} nossas, ${c.n_dela ?? 0} dela${c.ultima_em ? ", última em " + esc(c.ultima_em) + (c.ultima_de ? (c.ultima_de === "nos" ? " (nossa)" : " (dela)") : "") : ""}</div>
     <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>
     <label>Data e hora da reunião</label><input type="datetime-local" id="gReu" value="${esc((c.reuniao_em || "").replace(" ", "T"))}">
@@ -225,13 +329,16 @@ function abrir(h) {
 
 function render() {
   renderFunil();
-  if (!$("kanban").hidden) renderKanban(); else renderNumeros();
+  if (!$("kanban").hidden) renderKanban();
+  else if (!$("hoje").hidden) renderHoje();
+  else if (!$("mercado").hidden) renderMercado();
+  else renderNumeros();
 }
 
 // eventos
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
-  $("kanban").hidden = t.dataset.v !== "kanban"; $("numeros").hidden = t.dataset.v !== "numeros";
+  for (const v of ["kanban", "hoje", "numeros", "mercado"]) $(v).hidden = t.dataset.v !== v;
   try { localStorage.setItem("crm-aba", t.dataset.v); } catch (e) {}
   render();
 });
@@ -246,6 +353,9 @@ $("recarregar").onclick = async () => {
 document.addEventListener("click", e => {
   const m = e.target.closest("[data-mais]"); if (m) { abertos[m.dataset.mais] = true; renderKanban(); return; }
   const a = e.target.closest("[data-abrir]"); if (a) { e.preventDefault(); abrir(a.dataset.abrir); return; }
+  const cp = e.target.closest("[data-copiar]");
+  if (cp) { const c = D.contatos.find(x => x.h === cp.dataset.copiar); const t = c && sugestao(c).texto; if (t) navigator.clipboard?.writeText(t).then(() => toast("Texto copiado"), () => toast("Não deu para copiar")); return; }
+  const cel = e.target.closest("[data-cel]"); if (cel) { mercSel = cel.dataset.cel; renderMercado(); return; }
   const c = e.target.closest(".card"); if (c) abrir(c.dataset.h);
 });
 let arrastando = null;
@@ -260,7 +370,7 @@ document.addEventListener("drop", async e => {
   if (c && c.etapa !== col.dataset.etapa && await post("/api/mover", {h, etapa: col.dataset.etapa})) { toast("Movido para " + D.etapas.find(x => x.id === col.dataset.etapa).nome); render(); if (aberto === h) abrir(h); }
 });
 document.addEventListener("dragend", () => { arrastando = null; });
-try { const a = localStorage.getItem("crm-aba"); if (a === "numeros") document.querySelector('.tab[data-v="numeros"]').click(); } catch (e) {}
+try { const a = localStorage.getItem("crm-aba"); if (a && a !== "kanban") document.querySelector(`.tab[data-v="${a}"]`)?.click(); } catch (e) {}
 carregar();
 setInterval(() => { if (!aberto && !arrastando) carregar(); }, 60000);
 </script>

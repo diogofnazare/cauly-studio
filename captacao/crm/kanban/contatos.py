@@ -65,8 +65,88 @@ def salvar_ajustes(aj):
     os.replace(tmp, AJUSTES)
 
 
+try:
+    from zoneinfo import ZoneInfo
+    BRT = ZoneInfo("America/Sao_Paulo")
+except Exception:  # Windows sem tzdata: usa UTC-3 fixo
+    from datetime import timedelta
+    BRT = timezone(timedelta(hours=-3))
+
+
 def hoje_iso():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    """Agora no horário de Brasília (reuniões e conversas são registradas nesse horário)."""
+    return datetime.now(BRT).strftime("%Y-%m-%d %H:%M")
+
+
+# ---------------------------------------------------------------- follow-up
+# Cadência por etapa: depois de quantos dias sem resposta sai cada follow-up, e quantos no máximo.
+# Esgotados os follow-ups e passado mais um intervalo, o card vai para "Sem interesse" com o motivo "sumiu".
+CADENCIA = {
+    "followup":    {"intervalo": 5, "max": 2, "tipo": "modelo"},    # mandamos a 2ª e ela não respondeu
+    "conversando": {"intervalo": 2, "max": 2, "tipo": "contexto"},  # conversa parada do lado dela
+    "enviada":     None,                                            # 1ª mensagem: sem follow-up por enquanto
+}
+
+
+# Textos de follow-up (sem emoji, sem exclamação, "estamos desenvolvendo", "funciona junto com o WebDiet").
+# {nome} = primeiro nome. Os de contexto são escritos para cada conversa e ficam no campo rascunho_fu do card.
+MODELOS = {
+    "fu1": "Oi, {nome}, tudo bem? Passando para saber se ainda faz sentido te mostrar o que estamos desenvolvendo. Funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela. Te mostro em 15 minutos, qual dia fica bom para você?",
+    "fu2": "Oi, {nome}. Última mensagem por aqui para não te incomodar. Se em algum momento quiser ver o contexto clínico da paciente ao lado do perfil dela, junto com o WebDiet, é só responder esta mensagem.",
+    "lembrete": "Oi, {nome}, tudo certo para a nossa conversa {quando}? Te mando o link 10 minutos antes.",
+    "remarcar": "Oi, {nome}, não conseguimos nos falar no horário combinado. Quer remarcar? Qual dia e horário ficam melhores para você esta semana?",
+}
+
+
+def _dias(desde):
+    if not desde:
+        return None
+    try:
+        d = datetime.strptime(desde[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    return (datetime.now(BRT).date() - d).days
+
+
+def proxima_acao(c):
+    """Calcula o que fazer com o card hoje. Devolve dict com acao, rotulo, dias, fu_enviados, vence_em_dias."""
+    e = c.get("etapa")
+    dias = _dias(c.get("ultima_em") or c.get("enviado_em"))
+    out = {"acao": "", "rotulo": "", "dias": dias, "fu_enviados": 0, "vence_em": None}
+    if e in TERMINAIS or e is None:
+        return out
+    if c.get("ultima_de") == "ela" and e in ("respondeu", "conversando", "reuniao", "followup"):
+        out.update(acao="responder", rotulo="Responder", vence_em=0)
+        return out
+    if e == "reuniao":
+        r = c.get("reuniao_em", "")
+        if c.get("reuniao_status") == "nao_compareceu":
+            out.update(acao="remarcar", rotulo="Remarcar reunião", vence_em=0)
+        elif r:
+            dd = -(_dias(r) or 0)
+            out.update(acao="lembrete", rotulo="Lembrete da reunião", vence_em=max(0, dd - 1) if dd >= 1 else 0)
+        return out
+    if e == "reuniao_feita":
+        if c.get("reuniao_status") != "feita":
+            out.update(acao="confirmar", rotulo="Confirmar se a reunião aconteceu", vence_em=0)
+        return out
+    cad = CADENCIA.get(e)
+    if not cad or c.get("ultima_de") != "nos" or dias is None:
+        return out
+    # nossas mensagens seguidas desde a última dela: a 1ª delas é a resposta/2ª mensagem, o resto são follow-ups
+    seguidas = c.get("nossas_seguidas")
+    if seguidas is None:
+        seguidas = 1 if e == "conversando" else max(1, (c.get("n_nossas") or 2) - 1)
+    fu = max(0, seguidas - 1)
+    out["fu_enviados"] = fu
+    falta = cad["intervalo"] - dias
+    if fu >= cad["max"]:
+        out.update(acao="encerrar" if falta <= 0 else "aguardar", rotulo="Sumiu após os follow-ups" if falta <= 0 else f"Aguardando após FU{fu}", vence_em=max(0, falta))
+    else:
+        n = fu + 1
+        tipo = "de contexto" if cad["tipo"] == "contexto" else ""
+        out.update(acao=f"fu{n}", rotulo=(f"Follow-up {n} {tipo}").strip(), vence_em=max(0, falta))
+    return out
 
 
 def primeiro(c):
@@ -81,7 +161,7 @@ def regras_de_leitura(c):
     r = c.get("reuniao_em")
     if not r or c.get("etapa") in ("sem_interesse", "outra_plataforma", "nao_entregue"):
         return c
-    passou = r <= hoje_iso()
+    passou = r[:16] <= hoje_iso()
     if c.get("reuniao_status") == "nao_compareceu":
         alvo = "reuniao"
     elif passou or c.get("reuniao_status") == "feita":
@@ -94,7 +174,18 @@ def regras_de_leitura(c):
 
 
 def visiveis(cs):
-    return {h: regras_de_leitura(c) for h, c in cs.items() if primeiro(c) >= DATA_INICIO}
+    out = {}
+    for h, c in cs.items():
+        if primeiro(c) < DATA_INICIO:
+            continue
+        c = regras_de_leitura(c)
+        a = proxima_acao(c)
+        if a["acao"] == "encerrar" and not c.get("manual"):
+            c["etapa"], c["motivo_perda"] = "sem_interesse", "sumiu após 2 follow-ups"
+            a = proxima_acao(c)
+        c["proxima"] = a
+        out[h] = c
+    return out
 
 
 def com_ajustes():
@@ -301,20 +392,53 @@ def reunioes(rel):
 
 
 def funil(cs):
+    """Dois jeitos de contar:
+    - por_etapa: onde cada card ESTÁ agora (o número no topo de cada coluna).
+    - passos: quantos PASSARAM por cada passo do funil (acumulado). Quem respondeu a 1ª e hoje está em
+      Conversando conta em "Responderam a 1ª" e também em "Responderam a 2ª". Por isso os passos são maiores que as colunas.
+    Cada passo traz a composição por etapa atual, para fechar a conta."""
     lista = list(cs.values())
-    entregues = [c for c in lista if c.get("etapa") != "nao_entregue"]
-    resp1 = [c for c in entregues if (c.get("n_dela") or 0) >= 1 and c.get("etapa") != "enviada"]
-    seg = [c for c in entregues if (c.get("n_nossas") or 0) >= 2 or (RANK.get(c.get("etapa") or "") or -1) >= 2]
-    resp2 = [c for c in seg if c.get("etapa") in ("conversando", "reuniao", "reuniao_feita") or (c.get("n_dela") or 0) >= 2]
+    nomes = {e: n for e, n, _ in ETAPAS}
+    ent = [c for c in lista if c.get("etapa") != "nao_entregue"]
+    reu = ("reuniao", "reuniao_feita")
+    r1 = [c for c in ent if ((c.get("n_dela") or 0) >= 1 and c.get("etapa") != "enviada") or c.get("etapa") in reu]
+    s2 = [c for c in r1 if (c.get("n_nossas") or 0) >= 2 or (RANK.get(c.get("etapa") or "") or -1) >= 2 or c.get("etapa") in reu]
+    r2 = [c for c in s2 if (c.get("n_dela") or 0) >= 2 or c.get("etapa") in ("conversando", "reuniao", "reuniao_feita")]
+    rm = [c for c in lista if c.get("etapa") in ("reuniao", "reuniao_feita") or c.get("reuniao_em")]
+    rf = [c for c in lista if c.get("etapa") == "reuniao_feita"]
     conta = lambda e: sum(1 for c in lista if c.get("etapa") == e)
-    return {
-        "abordadas": len(lista), "entregues": len(entregues), "responderam_1a": len(resp1),
-        "receberam_2a": len(seg), "responderam_2a": len(resp2),
-        "reunioes": conta("reuniao") + conta("reuniao_feita"), "reunioes_feitas": conta("reuniao_feita"),
-        "nao_usam_webdiet": conta("outra_plataforma"), "sem_interesse": conta("sem_interesse"),
-        "nao_entregues": conta("nao_entregue"), "auto_resposta": sum(1 for c in lista if c.get("auto_resposta")),
-        "por_etapa": {e: conta(e) for e, _, _ in ETAPAS},
-    }
+
+    def comp(grupo):
+        d = {}
+        for c in grupo:
+            d[c.get("etapa")] = d.get(c.get("etapa"), 0) + 1
+        return [{"etapa": e, "nome": nomes.get(e, e), "n": d[e]} for e, _, _ in ETAPAS if d.get(e)]
+    passos = [("abordadas", "Abordadas", lista), ("entregues", "Entregues", ent), ("responderam_1a", "Responderam a 1ª", r1),
+              ("receberam_2a", "Receberam a 2ª", s2), ("responderam_2a", "Responderam a 2ª", r2),
+              ("reunioes", "Reunião marcada", rm), ("reunioes_feitas", "Reunião feita", rf)]
+    out = {k: len(g) for k, _, g in passos}
+    out["passos"] = [{"id": k, "nome": n, "n": len(g), "composicao": comp(g)} for k, n, g in passos]
+    out.update({"nao_usam_webdiet": conta("outra_plataforma"), "sem_interesse": conta("sem_interesse"),
+                "nao_entregues": conta("nao_entregue"), "auto_resposta": sum(1 for c in lista if c.get("auto_resposta")),
+                "por_etapa": {e: conta(e) for e, _, _ in ETAPAS}})
+    return out
+
+def exportar(destino):
+    """CSV pronto para importar no Notion: uma linha por contato visível."""
+    import csv as _csv
+    nomes = {e: n for e, n, _ in ETAPAS}
+    with open(destino, "w", encoding="utf-8", newline="") as f:
+        w = _csv.writer(f)
+        w.writerow(["Instagram", "Nome", "Etapa", "Abordagem", "Primeira mensagem", "Última mensagem", "Última de",
+                    "Dias sem resposta", "Follow-ups enviados", "Próxima ação", "Vence em (dias)", "Reunião",
+                    "Situação da reunião", "Plataforma", "Motivo da perda", "Resumo", "Perfil"])
+        for c in sorted(com_ajustes().values(), key=lambda c: (RANK.get(c.get("etapa")) is None, primeiro(c) or "")):
+            p = c.get("proxima") or {}
+            w.writerow(["@" + c["h"], c.get("nome", ""), nomes.get(c.get("etapa"), c.get("etapa")), c.get("texto", ""),
+                        primeiro(c) or "", c.get("ultima_em", ""), c.get("ultima_de", ""), p.get("dias", ""),
+                        p.get("fu_enviados", ""), p.get("rotulo", ""), p.get("vence_em", ""), c.get("reuniao_em", ""),
+                        c.get("reuniao_status", ""), c.get("plataforma", ""), c.get("motivo_perda", ""), c.get("resumo", ""),
+                        "https://instagram.com/" + c["h"]])
 
 
 if __name__ == "__main__":
@@ -328,6 +452,9 @@ if __name__ == "__main__":
         cs = datas(sys.argv[2])
     elif cmd == "reunioes":
         cs = reunioes(sys.argv[2])
+    elif cmd == "exportar":
+        exportar(sys.argv[2] if len(sys.argv) > 2 else os.path.join(AQUI, "contatos-notion.csv"))
+        sys.exit(0)
     else:
         cs = carregar()
     print(json.dumps(funil(visiveis(cs)), ensure_ascii=False, indent=1))

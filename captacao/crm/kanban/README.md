@@ -58,3 +58,25 @@ Todo dia, a sessão na nuvem faz quatro coisas:
 2. Aplica o relatório com `contatos.py caixa`.
 3. Roda `contatos.py montar` para incluir os envios novos das filas.
 4. Faz commit e push.
+
+## Follow-up (regras lidas na hora, sem trabalho manual)
+| Etapa | Gatilho | Ação |
+|---|---|---|
+| Respondeu a 1ª | ela escreveu por último | responder no mesmo dia |
+| Sem resposta à 2ª | 5 dias sem resposta | FU1; mais 5 dias, FU2; mais 5 dias, vai para Sem interesse ("sumiu após 2 follow-ups") |
+| Conversando | 2 dias parada do lado dela | follow-up de contexto (até 2), depois Sem interesse |
+| Reunião marcada | véspera | lembrete; se não compareceu, remarcar |
+| Reunião feita | horário passou | confirmar se aconteceu e registrar o resultado |
+
+Os textos-modelo (FU1, FU2, lembrete, remarcar) ficam em `MODELOS` no `contatos.py`; em Conversando o texto
+vem do rascunho de contexto (`rascunho_fu`) quando existe.
+
+## Números
+Os KPIs do topo são **acumulados** (quem passou pelo passo), as colunas mostram **onde a pessoa está agora**.
+Ex.: quem está em Conversando conta em "Responderam a 1ª" e em "Responderam a 2ª". A aba Números mostra a
+composição de cada passo.
+
+## Mercado e Notion
+- `python mercado.py` gera `mercado.json` (aba Mercado) e `mercado.csv` (Notion).
+- `python contatos.py exportar` gera `contatos-notion.csv`, uma linha por contato com etapa, dias sem resposta,
+  follow-ups e próxima ação, pronta para importar como base no Notion.
