@@ -6,7 +6,7 @@ export PLAYWRIGHT_BROWSERS_PATH=${PLAYWRIGHT_BROWSERS_PATH:-/opt/pw-browsers}
 python engine/tools/geradores/briefs_b.py ${SO:-r1 r2}
 m=assets/acervo/musica/pixabay/kulakovka-hopeful-614905.mp3  # Esperançosa (escolha do Diego, 07/11)
 mkdir -p out/b
-for x in "r1 2026-11-07-antes-ou-depois-do-cafe-broll" "r2 2026-11-07-o-plano-dela-tem-leite-broll"; do
+for x in "r1 2026-11-07-antes-ou-depois-do-cafe-broll" "r2 2026-11-07-o-plano-dela-tem-leite-broll" "r3 2026-11-07-dez-anos-broll"; do
   set -- $x; r=$1; n=$2; [ -n "$SO" ] && [ "$SO" != "$r" ] && continue; b=briefs/reels-broll/$n.json
   dur=$(python3 -c "import json;print(json.load(open('$b'))['duration'])")
   python engine/tools/legenda.py checar $b

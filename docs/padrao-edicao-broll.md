@@ -100,3 +100,9 @@ conferir se não há voz ao fundo antes de usar.
 - **duvida**: cartão de decisão na hora de prescrever. Cabeçalho (`rotulo`) com o círculo "?" (`q`), opções empilhadas com
   caixa de seleção, título em serifa e consequência em uma linha (`sub`). Cada opção entra no seu `at`; o foco alterna
   pelos tempos de `alt` (tick em cada troca) e é solto em `solta`. Nada jogado solto na tela: a dúvida é sempre esse cartão.
+
+### Objetos `busca` e `perde` (Reels "Dez anos", 07/11)
+- **busca**: a informação espalhada. Cartões de papel tortos (`itens`: ic email/audio/caderno/exame, tit, sub, onda, at, x, y, rot)
+  entram quando a voz nomeia o lugar; a lupa musgo (`lupa`: [{at, i}]) salta de um cartão para o outro e acende o cartão em que está.
+- **perde**: anotações de anos diferentes (`itens`: ano, txt, at, y, x, rot, cai, dx, gira) empilham e, no `cai`, escorregam,
+  desfocam e somem: a história da paciente se perdendo no tempo. Par com a `ficha`: vazia na dor, completa no desejo.

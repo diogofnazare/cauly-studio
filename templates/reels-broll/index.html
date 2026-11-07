@@ -57,6 +57,26 @@ html, body { margin: 0; }
 .k i { position: absolute; left: 0; bottom: .02em; height: .045em; width: calc(var(--p, 0) * 100%); background: currentColor; border-radius: 3px; }
 
 /* objetos */
+/* busca (Diego, 07/11 15:33, Reels "dez anos"): a informação espalhada em lugares diferentes; cartões de papel tortos,
+   um por lugar, entram quando a voz os nomeia; a lupa musgo passa de um para o outro e acende o cartão em que está */
+.busca { left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+.busca .bc { position: absolute; width: 640px; box-sizing: border-box; padding: 30px 34px; background: var(--paper); border: 3px solid transparent; border-radius: 8px;
+  display: flex; align-items: center; gap: 28px; color: var(--ink);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 14%, transparent), 0 22px 46px -10px color-mix(in srgb, var(--ink) 34%, transparent); }
+.busca .bc.on { border-color: var(--moss); }
+.busca .bc .ic { width: 92px; height: 92px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--moss) 10%, var(--paper)); display: flex; align-items: center; justify-content: center; }
+.busca .bc .tx b { display: block; font: 400 54px/1.05 var(--serif); letter-spacing: -.01em; }
+.busca .bc .tx small { display: block; font: 500 26px/1.3 var(--sans); color: var(--muted); margin-top: 8px; }
+.busca .bc .wv { display: flex; align-items: center; gap: 5px; height: 40px; margin-top: 10px; }
+.busca .bc .wv i { width: 6px; border-radius: 3px; background: var(--moss); opacity: .55; }
+.busca .lupa { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: var(--moss); display: flex; align-items: center; justify-content: center; z-index: 2;
+  box-shadow: 0 16px 34px -8px color-mix(in srgb, var(--ink) 45%, transparent); }
+/* perde: anotações de anos diferentes empilhadas; uma a uma escorregam e somem (a história se perdendo no tempo) */
+.perde { left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+.perde .pd { position: absolute; left: 200px; width: 680px; box-sizing: border-box; padding: 30px 40px 34px; background: var(--paper-note);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 14%, transparent), 0 20px 40px -12px color-mix(in srgb, var(--ink) 40%, transparent); }
+.perde .pd small { display: block; font: 700 20px/1 var(--sans); letter-spacing: .2em; color: var(--moss); text-transform: uppercase; }
+.perde .pd span { display: block; font: 500 64px/1.1 var(--hand); color: var(--pen); margin-top: 14px; white-space: nowrap; }
 .obj { position: absolute; will-change: transform, opacity; }
 /* card girando (07/11 14:33, como na referência): quadrado com foto que entra com pop e gira devagar enquanto a legenda corre */
 .giro { position: absolute; z-index: 3; perspective: 900px; will-change: transform, opacity; }
@@ -212,6 +232,23 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
         x.ops = (o.opcoes || []).map((op) => { const e2 = el("div", "op"); e2.innerHTML = `<div class="cx"></div><div class="tx"><b>${op.txt}</b><small>${op.sub || ""}</small></div>`; oe.appendChild(e2); return { op, e2 }; });
         x.q = el("div", "q", "?"); oe.appendChild(x.q);
       }
+      if (o.tipo === "busca") {
+        oe = el("div", "obj busca");
+        const IB = { email: '<rect x="5" y="9" width="30" height="22" rx="3"/><path d="M6 11l14 11 14-11"/>',
+          audio: '<path d="M8 32l2.5-7A13 13 0 1 1 15 30z"/><path d="M15 16v8M20 13v14M25 16v8"/>',
+          caderno: '<rect x="9" y="5" width="23" height="30" rx="2"/><path d="M14 5v30M18 13h10M18 19h10M18 25h7"/>',
+          exame: '<path d="M11 5h14l6 6v24H11z"/><path d="M25 5v6h6M15 20h12M15 26h9"/>' };
+        x.bcs = (o.itens || []).map((it) => { const bc = el("div", "bc");
+          const wv = it.onda ? `<div class="wv">${Array.from({ length: 28 }, (_, k) => `<i style="height:${(8 + 30 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * .45))).toFixed(0)}px"></i>`).join("")}</div>` : "";
+          bc.innerHTML = `<div class="ic"><svg width="52" height="52" viewBox="0 0 40 40" fill="none" stroke="var(--moss)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${IB[it.ic] || ""}</svg></div><div class="tx"><b>${it.tit}</b><small>${it.sub || ""}</small>${wv}</div>`;
+          bc.style.left = (it.x ?? 220) + "px"; bc.style.top = it.y + "px"; oe.appendChild(bc); return { it, bc }; });
+        if (o.lupa) { x.lupa = el("div", "lupa"); x.lupa.innerHTML = '<svg width="62" height="62" viewBox="0 0 40 40" fill="none" stroke="var(--paper)" stroke-width="3.4" stroke-linecap="round"><circle cx="17" cy="17" r="10"/><path d="M25 25l9 9"/></svg>'; oe.appendChild(x.lupa); }
+      }
+      if (o.tipo === "perde") {
+        oe = el("div", "obj perde");
+        x.pds = (o.itens || []).map((it, k) => { const pd = el("div", "pd"); pd.innerHTML = `<small>${it.ano}</small><span>${it.txt}</span>`;
+          pd.style.top = it.y + "px"; if (it.x != null) pd.style.left = it.x + "px"; pd.style.zIndex = k; oe.appendChild(pd); return { it, pd }; });
+      }
       if (o.tipo === "nota") {
         oe = el("div", "obj nota"); x.esc = [];
         (o.linhas || []).forEach((l, q) => { const h = el("div", "h" + (q === 0 ? " t1" : "")), sp = el("span", "", l.txt ?? l); h.appendChild(sp); oe.appendChild(h); x.esc.push({ sp, at: l.at ?? 0, d: l.d ?? .5 }); });
@@ -296,6 +333,23 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
             e2.style.opacity = q.toFixed(3); e2.style.transform = `translateX(${(1 - q) * 60}px)`; e2.classList.toggle("on", foco === i); });
           const qa = o.q ?? 1e9, qq = t < qa ? 0 : t - qa < .18 ? lerp(0, 1.15, ease.out((t - qa) / .18)) : lerp(1.15, 1, ease.inOut(prog(t - qa, .18, .3)));
           x.q.style.transform = `scale(${qq})`; }
+        if (o.tipo === "busca") {
+          x.bcs.forEach(({ it, bc }) => { const a = t - it.at, q = a < 0 ? 0 : ease.out(prog(a, 0, .35));
+            bc.style.opacity = q.toFixed(3); bc.style.transform = `translateY(${((1 - q) * 90).toFixed(1)}px) rotate(${(it.rot ?? 0) + (1 - q) * 4}deg) scale(${lerp(.94, 1, q).toFixed(3)})`; });
+          if (x.lupa) { // lupa: [{at, i}] vai até o cartão i (canto direito) em .35 s; sai em o.solta
+            const L = o.lupa; let k = -1; L.forEach((s2, j) => { if (t >= s2.at) k = j; });
+            const pos = (j) => { const { it } = x.bcs[L[j].i]; return [(it.x ?? 220) + 560, it.y - 30]; };
+            let px = 0, py = 0, sc = 0;
+            if (k >= 0) { const [x1, y1] = pos(k); if (k === 0) { px = x1; py = y1; sc = ease.out(prog(t, L[0].at, L[0].at + .3)); }
+              else { const [x0, y0] = pos(k - 1), m = ease.inOut(prog(t, L[k].at, L[k].at + .35)); px = lerp(x0, x1, m); py = lerp(y0, y1, m) - Math.sin(m * Math.PI) * 60; sc = 1; } }
+            if (o.solta != null) sc *= 1 - ease.inOut(prog(t, o.solta, o.solta + .25));
+            x.lupa.style.opacity = sc > 0 ? 1 : 0; x.lupa.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+            x.bcs.forEach(({ bc }, j) => bc.classList.toggle("on", k >= 0 && sc > .5 && L[k].i === j && t >= L[k].at + .3)); } }
+        if (o.tipo === "perde") x.pds.forEach(({ it, pd }) => { const a = t - it.at, q = a < 0 ? 0 : ease.out(prog(a, 0, .35));
+          const c2 = it.cai != null ? ease.in(prog(t, it.cai, it.cai + .7)) : 0;
+          pd.style.opacity = (q * (1 - c2)).toFixed(3);
+          pd.style.transform = `translate(${(c2 * (it.dx ?? 120)).toFixed(1)}px, ${((1 - q) * -70 + c2 * 360).toFixed(1)}px) rotate(${((it.rot ?? 0) + c2 * (it.gira ?? 14)).toFixed(2)}deg)`;
+          pd.style.filter = c2 > 0 ? `blur(${(c2 * 6).toFixed(1)}px)` : ""; });
         if (o.tipo === "nota") { const p = ease.out(prog(ot, 0, .45)), d = clamp(ot / Math.max(1, len), 0, 1);
           oe.style.opacity = p; oe.style.transform = `translateY(${(1 - p) * 120}px) rotate(${lerp(-5, -2, p)}deg) scale(${1 + .035 * d})`;
           x.esc.forEach(({ sp, at, d: du }) => { const w = prog(t, at, at + du); sp.style.clipPath = `inset(-20% ${((1 - w) * 100).toFixed(1)}% -20% -4%)`; });

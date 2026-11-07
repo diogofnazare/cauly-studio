@@ -259,6 +259,93 @@ def r2():
     b.salvar("2026-11-07-o-plano-dela-tem-leite-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
              voz="ElevenLabs · Will (narrador) e Roberta (a nutri)")
 
+def r3():
+    """"Dez anos" (Diego, 07/11 15:33): 30-40 s só sobre a desordem. Paciente de dez anos chega e a nutri começa do zero;
+    a informação está em lugares diferentes e se perde no tempo. Roberta é a nutri (gancho e desejo), Will narra."""
+    b = B("r3")
+    tp = lambda *bl: {"pos": "topo", "blocos": list(bl)}
+    ct = lambda *bl: {"pos": "centro", "blocos": list(bl)}
+    W = lambda i: b.w[i][1]
+    # 1. gancho (Roberta): a ficha da Célia já no quadro 1, o campo "filha" vazio ganha um "?" quando ela diz "filha"
+    b1 = b.bloco("titulo:Eu esqueci o nome | titulo:da **filha** dela.", at=0)
+    for x in b1["linhas"][0]["p"]: x[1] = -1   # primeira linha já escrita no quadro 1
+    tf = W(5)
+    b.cena(de=0, fundo="escuro", obj={"tipo": "ficha", "rotulo": "consulta de hoje", "at": -1, "campos": [
+               {"rot": "Paciente", "val": "Célia", "at": -1}, {"rot": "Desde", "val": "2016", "at": -1},
+               {"rot": "Filha"}, {"rot": "Exames"}, {"rot": "Rotina"}],
+               "canto": {"txt": "filha?", "at": tf + .1, "d": .35}, "anel": tf + .5},
+           giro={"src": FP + "mae-filha-abracadas-piquenique-36393879.jpg", "at": tf, "x": 790, "y": 590, "w": 170, "rot": 8, "pos": "50% 30%"},
+           texto={**tp(b1, b.bloco("setup:e ela é minha paciente | titulo:há **__dez anos.__**")), "top": 240, "altura": 360})
+    b.sfx += [{"at": 0.02, "type": "thump", "g": .5}, {"at": tf + .1, "type": "caneta", "g": .3, "d": .35}]
+    # 2. corte seco (flash) para a Célia na consulta
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "encaixe", "src": VP + "consulta-mulher-grisalha-blazer-mesa-8343831.webm", "tag": "a Célia", "from": .5, "pos": "40% 35%"},
+           texto=tp(b.bloco("setup:a Célia senta, sorri | setup:e pergunta | titulo:se o **exame** melhorou.")))
+    # 3. "aí começa a busca": mãos revirando papéis (b-roll só aqui, clima)
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="video", src=VP + "maos-folheando-papeis-pasta-7710454.webm", from_=0,
+           texto=ct(b.bloco("titulo:aí começa | titulo:a **busca.**")))
+    b.cenas[-1]["from"] = b.cenas[-1].pop("from_") + 1.0
+    # 4. os três lugares: cartões tortos entram quando a voz os nomeia; a lupa passa de um para o outro
+    d = b.t() - .1; te, ta, tc = W(30), W(35), W(46)
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "busca", "itens": [
+               {"ic": "email", "tit": "No e-mail", "sub": "o exame de sangue", "at": te - .05, "x": 150, "y": 690, "rot": -2.5},
+               {"ic": "audio", "tit": "Num áudio", "sub": "WhatsApp · a filha", "onda": True, "at": ta - .05, "x": 290, "y": 930, "rot": 2},
+               {"ic": "caderno", "tit": "No caderno", "sub": "anotações antigas", "at": tc - .1, "x": 170, "y": 1190, "rot": -1.5}],
+               "lupa": [{"at": W(33), "i": 0}, {"at": W(38), "i": 1}, {"at": W(47) + .1, "i": 2}]},
+           texto={**tp(b.bloco("setup:o exame está | titulo:no **e-mail.**"), b.bloco("setup:a filha apareceu | titulo:num **áudio** -do -WhatsApp"),
+                       b.bloco("setup:e o resto ficou | titulo:num **caderno** antigo.")), "top": 240, "altura": 380})
+    b.sfx += [{"at": x + .3, "type": "tick", "g": .25} for x in (W(33), W(38), W(47) + .1)]
+    # 5. a história se perdendo: anotações de anos diferentes empilham e uma a uma escorregam e somem
+    d = b.t() - .08; tq = W(57)
+    ap = [d + .15, W(50), W(52), W(53) + .1]
+    b.cena(de=d, entra="mergulho", fundo="escuro", obj={"tipo": "perde", "itens": [
+               {"ano": "2016 · primeira consulta", "txt": "filha: Marina", "at": ap[0], "y": 700, "rot": -3, "cai": tq - .55, "dx": -140, "gira": -16},
+               {"ano": "2019", "txt": "ferritina baixa", "at": ap[1], "y": 860, "x": 230, "rot": 2.5, "cai": tq - .25},
+               {"ano": "2022", "txt": "não gosta de peixe", "at": ap[2], "y": 1020, "x": 170, "rot": -1.5, "cai": tq + .05, "dx": -100},
+               {"ano": "2024", "txt": "caminha cedo", "at": ap[3], "y": 1180, "x": 240, "rot": 3, "cai": tq + .3}]},
+           texto={**tp(b.bloco("setup:-porque entre uma paciente | setup:e outra, | titulo:tudo vai se **perdendo.**")), "top": 240, "altura": 380})
+    b.sfx += [{"at": tq - .55, "type": "whoosh", "g": .22, "d": .9}]
+    # 6. dez anos de história, ficha zerada
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "ficha", "rotulo": "consulta de hoje", "campos": [
+               {"rot": "Paciente", "val": "Célia", "at": d + .3, "d": .3}, {"rot": "Família"}, {"rot": "Exames"}, {"rot": "Rotina"}, {"rot": "Não gosta"}]},
+           texto={**tp(b.bloco("setup:ela chega com | titulo:**dez anos** de história."), b.bloco("setup:e você começa | destaque:do **__zero.__**")), "top": 240, "altura": 360})
+    b.sfx += [{"at": d + .3, "type": "caneta", "g": .25, "d": .3}]
+    # 7. o desejo (Roberta): a mesma ficha, agora com o contexto inteiro, escrito campo a campo
+    d = b.t() - .12; tw = [W(73), W(75), W(77), W(79), W(81)]
+    b.cena(de=d, entra="fusao", fundo="claro", obj={"tipo": "ficha", "rotulo": "consulta de hoje", "campos": [
+               {"rot": "Paciente", "val": "Célia · desde 2016", "at": d + .15, "d": .45}, {"rot": "Família", "val": "filha Marina", "at": tw[1], "d": .4},
+               {"rot": "Exames", "val": "ferritina baixa", "at": tw[2], "d": .45}, {"rot": "Rotina", "val": "caminha cedo", "at": tw[3], "d": .4},
+               {"rot": "Não gosta", "val": "peixe", "at": tw[4], "d": .3}]},
+           texto={**tp(b.bloco("setup:seria tão bom ter | titulo:o **contexto clínico** | titulo:de cada paciente"),
+                       b.bloco("setup:ali, na hora | titulo:da **__consulta.__**")), "top": 240, "altura": 380})
+    b.sfx += [{"at": x, "type": "caneta", "g": .22, "d": .4} for x in [d + .15] + tw[1:]]
+    # 8. pergunta e intenção
+    d = b.t() - .08
+    b.sfx.append({"at": round(d - 1.2, 3), "type": "riser", "g": .25, "d": 1.2})
+    b.cena(de=d, entra="mergulho", fundo="escuro",
+           texto=ct(b.bloco("titulo:Você também | titulo:sente **isso?**"), b.bloco("setup:a gente quer | titulo:**resolver.**")))
+    # 9. convite
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro", texto=ct(b.bloco("setup:e está chamando | titulo:**poucas** | titulo:nutricionistas | titulo:pra **testar.**")))
+    # 10. direct
+    d = b.t() - .08; td = d + .45; te = td + 1.05; b.pula(5); sai = te + .7; lg = sai + .25
+    b.cena(de=d, entra="flash", fundo="musgo", obj={"tipo": "direct", "texto": "Quero testar", "digita": [td, td + .75], "envia": te, "at": d, "sai": sai, "top": 230, "w": 560})
+    b.sfx += [{"at": td + i * .07, "type": "tick", "g": .18} for i in range(11)] + [{"at": te, "type": "notif", "g": .45}, {"at": sai, "type": "whoosh", "g": .3, "d": .4}]
+    leg = {"densidade": "explicativa",
+           "instagram": ("Dez anos de paciente, e o nome da filha dela não veio na hora.\n\n"
+                         "O exame está no e-mail, a conversa sobre a família num áudio do WhatsApp, o resto num caderno antigo. "
+                         "Entre uma paciente e outra, a história vai ficando pelo caminho, e cada consulta começa do zero.\n\n"
+                         "Você também sente isso? A gente quer resolver. Estamos chamando poucas nutricionistas "
+                         "para testar: chama a gente no direct.\n\nOnde fica a história das suas pacientes hoje? Comenta."),
+           "hashtags": ["#nutricionista", "#nutricaoclinica", "#consultorionutricional", "#vidadenutricionista", "#atendimentonutricional"],
+           "alt": ("Vídeo com fundo de papel e cenas no escuro: a ficha da paciente com o campo da filha vazio, a paciente na consulta, "
+                   "mãos revirando papéis, cartões de e-mail, áudio e caderno com uma lupa passando, anotações de anos diferentes "
+                   "caindo e a ficha preenchida por inteiro; termina no direct do Instagram.")}
+    b.salvar("2026-11-07-dez-anos-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
+             voz="ElevenLabs · Roberta (a nutri) e Will (narrador)")
+
 LEG = json.load(open(Path(__file__).parent / "legendas_t.json"))
 
 if __name__ == "__main__":

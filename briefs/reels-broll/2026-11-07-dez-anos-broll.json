@@ -1,0 +1,1320 @@
+{
+ "duration": 38.45,
+ "fps": 30,
+ "voz": "ElevenLabs · Roberta (a nutri) e Will (narrador)",
+ "roteiro": "r3",
+ "segments": [],
+ "sfx": [
+  {
+   "at": 3.12,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 3.53,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 3.89,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 1.04,
+   "type": "pop",
+   "g": 0.35,
+   "st": 3
+  },
+  {
+   "at": 0.02,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 1.1400000000000001,
+   "type": "caneta",
+   "g": 0.3,
+   "d": 0.35
+  },
+  {
+   "at": 6.96,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 4.2,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 8.040000000000001,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 10.48,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 12.24,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 9.620000000000001,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 9.95,
+   "type": "pop",
+   "g": 0.5,
+   "st": 0
+  },
+  {
+   "at": 11.309999999999999,
+   "type": "pop",
+   "g": 0.5,
+   "st": 1
+  },
+  {
+   "at": 14.540000000000001,
+   "type": "pop",
+   "g": 0.5,
+   "st": 2
+  },
+  {
+   "at": 10.940000000000001,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 12.780000000000001,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 15.52,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 15.549999999999999,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 15.75,
+   "type": "pop",
+   "g": 0.5,
+   "st": 0
+  },
+  {
+   "at": 16.32,
+   "type": "pop",
+   "g": 0.5,
+   "st": 1
+  },
+  {
+   "at": 16.96,
+   "type": "pop",
+   "g": 0.5,
+   "st": 2
+  },
+  {
+   "at": 17.3,
+   "type": "pop",
+   "g": 0.5,
+   "st": 3
+  },
+  {
+   "at": 17.849999999999998,
+   "type": "whoosh",
+   "g": 0.22,
+   "d": 0.9
+  },
+  {
+   "at": 19.92,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 22.48,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 22.81,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 23.17,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 18.84,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 19.26,
+   "type": "caneta",
+   "g": 0.25,
+   "d": 0.3
+  },
+  {
+   "at": 28.17,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 28.53,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 23.139999999999997,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.7
+  },
+  {
+   "at": 23.389999999999997,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.4
+  },
+  {
+   "at": 24.72,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.4
+  },
+  {
+   "at": 25.76,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.4
+  },
+  {
+   "at": 26.24,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.4
+  },
+  {
+   "at": 27.44,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.4
+  },
+  {
+   "at": 27.6,
+   "type": "riser",
+   "g": 0.25,
+   "d": 1.2
+  },
+  {
+   "at": 30.0,
+   "type": "pergunta",
+   "g": 0.5
+  },
+  {
+   "at": 28.75,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 32.64,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 31.56,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 34.28,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 34.4,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 34.85,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.92,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.99,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.06,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.13,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.2,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.27,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.34,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.410000000000004,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.480000000000004,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.550000000000004,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.9,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 36.6,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.4
+  }
+ ],
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 35.75,
+   "text": "Eu esqueci o nome da filha dela. E ela é minha paciente há 10 anos. A Célia senta, sorri e pergunta se o exame melhorou. Aí começa a busca. O exame está no e-mail. A filha apareceu num áudio do WhatsApp e o resto ficou num caderno antigo. Porque entre uma paciente e outra, tudo vai se perdendo. Ela chega com 10 anos de história. E você começa do zero. Seria tão bom ter o contexto clínico de cada paciente ali na hora da consulta. Você também sente isso? A gente quer resolver e está chamando poucas nutricionistas para testar. Chama a gente no direct."
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "ficha",
+    "rotulo": "consulta de hoje",
+    "at": -1,
+    "campos": [
+     {
+      "rot": "Paciente",
+      "val": "Célia",
+      "at": -1
+     },
+     {
+      "rot": "Desde",
+      "val": "2016",
+      "at": -1
+     },
+     {
+      "rot": "Filha"
+     },
+     {
+      "rot": "Exames"
+     },
+     {
+      "rot": "Rotina"
+     }
+    ],
+    "canto": {
+     "txt": "filha?",
+     "at": 1.1400000000000001,
+     "d": 0.35
+    },
+    "anel": 1.54
+   },
+   "giro": {
+    "src": "assets/acervo/foto/pexels/mae-filha-abracadas-piquenique-36393879.jpg",
+    "at": 1.04,
+    "x": 790,
+    "y": 590,
+    "w": 170,
+    "rot": 8,
+    "pos": "50% 30%"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Eu",
+          -1
+         ],
+         [
+          "esqueci",
+          -1
+         ],
+         [
+          "o",
+          -1
+         ],
+         [
+          "nome",
+          -1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "da",
+          0.94
+         ],
+         [
+          "filha",
+          1.02,
+          1
+         ],
+         [
+          "dela.",
+          1.34
+         ]
+        ]
+       }
+      ],
+      "at": 0
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          1.82
+         ],
+         [
+          "ela",
+          2.06
+         ],
+         [
+          "é",
+          2.22
+         ],
+         [
+          "minha",
+          2.38
+         ],
+         [
+          "paciente",
+          2.62
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "há",
+          3.1
+         ],
+         [
+          "dez",
+          3.34,
+          2
+         ],
+         [
+          "anos.",
+          3.74,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 360
+   },
+   "ate": 4.32
+  },
+  {
+   "de": 4.32,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/video/pexels/consulta-mulher-grisalha-blazer-mesa-8343831.webm",
+    "tag": "a Célia",
+    "from": 0.5,
+    "pos": "40% 35%"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          4.38
+         ],
+         [
+          "Célia",
+          4.54
+         ],
+         [
+          "senta,",
+          5.1
+         ],
+         [
+          "sorri",
+          5.66
+         ]
+        ]
+       },
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          6.3
+         ],
+         [
+          "pergunta",
+          6.46
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "se",
+          6.94
+         ],
+         [
+          "o",
+          7.1
+         ],
+         [
+          "exame",
+          7.26,
+          1
+         ],
+         [
+          "melhorou.",
+          7.58
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 8.16
+  },
+  {
+   "de": 8.16,
+   "entra": "flash",
+   "fundo": "video",
+   "src": "assets/acervo/video/pexels/maos-folheando-papeis-pasta-7710454.webm",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "aí",
+          8.22
+         ],
+         [
+          "começa",
+          8.7
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "a",
+          9.18
+         ],
+         [
+          "busca.",
+          9.26,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": 1.0,
+   "ate": 9.74
+  },
+  {
+   "de": 9.74,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "busca",
+    "itens": [
+     {
+      "ic": "email",
+      "tit": "No e-mail",
+      "sub": "o exame de sangue",
+      "at": 9.95,
+      "x": 150,
+      "y": 690,
+      "rot": -2.5
+     },
+     {
+      "ic": "audio",
+      "tit": "Num áudio",
+      "sub": "WhatsApp · a filha",
+      "onda": true,
+      "at": 11.309999999999999,
+      "x": 290,
+      "y": 930,
+      "rot": 2
+     },
+     {
+      "ic": "caderno",
+      "tit": "No caderno",
+      "sub": "anotações antigas",
+      "at": 14.540000000000001,
+      "x": 170,
+      "y": 1190,
+      "rot": -1.5
+     }
+    ],
+    "lupa": [
+     {
+      "at": 10.64,
+      "i": 0
+     },
+     {
+      "at": 12.48,
+      "i": 1
+     },
+     {
+      "at": 15.219999999999999,
+      "i": 2
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "o",
+          9.82
+         ],
+         [
+          "exame",
+          9.98
+         ],
+         [
+          "está",
+          10.3
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "no",
+          10.46
+         ],
+         [
+          "e-mail.",
+          10.62,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          11.18
+         ],
+         [
+          "filha",
+          11.34
+         ],
+         [
+          "apareceu",
+          11.74
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "num",
+          12.22
+         ],
+         [
+          "áudio",
+          12.46,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          13.5
+         ],
+         [
+          "o",
+          13.66
+         ],
+         [
+          "resto",
+          13.74
+         ],
+         [
+          "ficou",
+          14.06
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "num",
+          14.46
+         ],
+         [
+          "caderno",
+          14.62,
+          1
+         ],
+         [
+          "antigo.",
+          15.1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 15.6
+  },
+  {
+   "de": 15.6,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "perde",
+    "itens": [
+     {
+      "ano": "2016 · primeira consulta",
+      "txt": "filha: Marina",
+      "at": 15.75,
+      "y": 700,
+      "rot": -3,
+      "cai": 17.849999999999998,
+      "dx": -140,
+      "gira": -16
+     },
+     {
+      "ano": "2019",
+      "txt": "ferritina baixa",
+      "at": 16.32,
+      "y": 860,
+      "x": 230,
+      "rot": 2.5,
+      "cai": 18.15
+     },
+     {
+      "ano": "2022",
+      "txt": "não gosta de peixe",
+      "at": 16.96,
+      "y": 1020,
+      "x": 170,
+      "rot": -1.5,
+      "cai": 18.45,
+      "dx": -100
+     },
+     {
+      "ano": "2024",
+      "txt": "caminha cedo",
+      "at": 17.3,
+      "y": 1180,
+      "x": 240,
+      "rot": 3,
+      "cai": 18.7
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "entre",
+          16.06
+         ],
+         [
+          "uma",
+          16.3
+         ],
+         [
+          "paciente",
+          16.54
+         ]
+        ]
+       },
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          16.94
+         ],
+         [
+          "outra,",
+          17.18
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tudo",
+          17.74
+         ],
+         [
+          "vai",
+          17.98
+         ],
+         [
+          "se",
+          18.22
+         ],
+         [
+          "perdendo.",
+          18.38,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 18.96
+  },
+  {
+   "de": 18.96,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "ficha",
+    "rotulo": "consulta de hoje",
+    "campos": [
+     {
+      "rot": "Paciente",
+      "val": "Célia",
+      "at": 19.26,
+      "d": 0.3
+     },
+     {
+      "rot": "Família"
+     },
+     {
+      "rot": "Exames"
+     },
+     {
+      "rot": "Rotina"
+     },
+     {
+      "rot": "Não gosta"
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "ela",
+          19.02
+         ],
+         [
+          "chega",
+          19.34
+         ],
+         [
+          "com",
+          19.66
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "dez",
+          19.9,
+          1
+         ],
+         [
+          "anos",
+          20.3,
+          1
+         ],
+         [
+          "de",
+          20.54
+         ],
+         [
+          "história.",
+          20.7
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          21.26
+         ],
+         [
+          "você",
+          21.5
+         ],
+         [
+          "começa",
+          21.9
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "do",
+          22.46
+         ],
+         [
+          "zero.",
+          22.62,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 360
+   },
+   "ate": 23.24
+  },
+  {
+   "de": 23.24,
+   "entra": "fusao",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "ficha",
+    "rotulo": "consulta de hoje",
+    "campos": [
+     {
+      "rot": "Paciente",
+      "val": "Célia · desde 2016",
+      "at": 23.389999999999997,
+      "d": 0.45
+     },
+     {
+      "rot": "Família",
+      "val": "filha Marina",
+      "at": 24.72,
+      "d": 0.4
+     },
+     {
+      "rot": "Exames",
+      "val": "ferritina baixa",
+      "at": 25.76,
+      "d": 0.45
+     },
+     {
+      "rot": "Rotina",
+      "val": "caminha cedo",
+      "at": 26.24,
+      "d": 0.4
+     },
+     {
+      "rot": "Não gosta",
+      "val": "peixe",
+      "at": 27.44,
+      "d": 0.3
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "seria",
+          23.34
+         ],
+         [
+          "tão",
+          23.82
+         ],
+         [
+          "bom",
+          24.06
+         ],
+         [
+          "ter",
+          24.38
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "o",
+          24.62
+         ],
+         [
+          "contexto",
+          24.7,
+          1
+         ],
+         [
+          "clínico",
+          25.2,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "de",
+          25.74
+         ],
+         [
+          "cada",
+          25.9
+         ],
+         [
+          "paciente",
+          26.22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "ali,",
+          26.94
+         ],
+         [
+          "na",
+          27.42
+         ],
+         [
+          "hora",
+          27.58
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "da",
+          27.82
+         ],
+         [
+          "consulta.",
+          27.98,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 28.8
+  },
+  {
+   "de": 28.8,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Você",
+          28.86
+         ],
+         [
+          "também",
+          29.18
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "sente",
+          29.5
+         ],
+         [
+          "isso?",
+          29.98,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          30.38
+         ],
+         [
+          "gente",
+          30.54
+         ],
+         [
+          "quer",
+          30.78
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "resolver.",
+          31.1,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 31.68
+  },
+  {
+   "de": 31.68,
+   "entra": "flash",
+   "fundo": "claro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          31.74
+         ],
+         [
+          "está",
+          31.98
+         ],
+         [
+          "chamando",
+          32.22
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "poucas",
+          32.62,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "nutricionistas",
+          32.94
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "pra",
+          33.82
+         ],
+         [
+          "testar.",
+          33.98,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 34.4
+  },
+  {
+   "de": 34.4,
+   "entra": "flash",
+   "fundo": "musgo",
+   "obj": {
+    "tipo": "direct",
+    "texto": "Quero testar",
+    "digita": [
+     34.85,
+     35.6
+    ],
+    "envia": 35.9,
+    "at": 34.4,
+    "sai": 36.6,
+    "top": 230,
+    "w": 560
+   },
+   "ate": 38.45
+  }
+ ],
+ "logo": {
+  "at": 36.85,
+  "y": 880,
+  "fs": 104
+ },
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Dez anos de paciente, e o nome da filha dela não veio na hora.\n\nO exame está no e-mail, a conversa sobre a família num áudio do WhatsApp, o resto num caderno antigo. Entre uma paciente e outra, a história vai ficando pelo caminho, e cada consulta começa do zero.\n\nVocê também sente isso? A gente quer resolver. Estamos chamando poucas nutricionistas para testar: chama a gente no direct.\n\nOnde fica a história das suas pacientes hoje? Comenta.",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoclinica",
+   "#consultorionutricional",
+   "#vidadenutricionista",
+   "#atendimentonutricional"
+  ],
+  "alt": "Vídeo com fundo de papel e cenas no escuro: a ficha da paciente com o campo da filha vazio, a paciente na consulta, mãos revirando papéis, cartões de e-mail, áudio e caderno com uma lupa passando, anotações de anos diferentes caindo e a ficha preenchida por inteiro; termina no direct do Instagram."
+ }
+}
