@@ -41,6 +41,11 @@ Vale igual para carrossel: a última frase de um slide puxa a primeira do próxi
 Com mais de um personagem, a tabela ganha a coluna "Quem" e a passagem entre eles é marcada em voz, som e tela
 (guia, seção 4b).
 
+## Revisão obrigatória (Diego, 07/11)
+Antes de mostrar ao Diego ou gerar voz, o roteiro passa pelo agente `revisor-de-roteiro` (skill `revisao-de-roteiro`),
+em conversa separada. Só segue com APROVADO. Regra que nasceu ali: **tudo que o gancho abre, o roteiro paga** (se o
+gancho fala da filha, a filha precisa importar para o plano e voltar no fim).
+
 ## Entrega (sempre neste formato)
 0. **Texto corrido** do roteiro inteiro, com a palavra-fio destacada, antes de qualquer tabela.
 1. **Modelo escolhido** (R1–R5 ou carrossel 1–6) e **objetivo** (salvar, compartilhar, curtir ou comentar), em uma linha.

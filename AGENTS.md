@@ -36,7 +36,7 @@ gerada pelo Chrome do Diego, ou a voz dele. Regras, pauta e exemplos: `docs/esco
 | Vídeo narrado com b-roll | `templates/video-narrado` | MP4 9:16 + áudio | `video-narrado` |
 
 ## Fluxo padrão
-pauta → brief JSON em `briefs/` (com o bloco `legenda`) → **mostrar o plano ao usuário** (copy, peça e legenda) → render →
+pauta → roteiro (skill `roteiro`) → **revisão por outra pessoa** (agente `revisor-de-roteiro`, até APROVADO) → brief JSON em `briefs/` (com o bloco `legenda`) → **mostrar o plano ao usuário** (copy, peça e legenda) → render →
 `revisao-de-frames` → corrigir → `legenda.py checar` → entregar em `out/` a peça e `out/X-legenda.md`.
 
 ## Comandos
