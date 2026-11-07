@@ -78,9 +78,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   <h1>CRM Instagram</h1>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="kanban" aria-selected="true">Kanban</button>
-    <button class="tab" role="tab" data-v="hoje" aria-selected="false">Hoje</button>
-    <button class="tab" role="tab" data-v="numeros" aria-selected="false">Números</button>
-    <button class="tab" role="tab" data-v="mercado" aria-selected="false">Mercado</button>
+    <button class="tab" role="tab" data-v="mercado" aria-selected="false">Persona</button>
   </div>
   <div class="grow"></div>
   <input type="search" id="busca" placeholder="Buscar @ ou nome">
@@ -272,72 +270,39 @@ function renderNumeros() {
 }
 
 let MERC = null, mercSel = null;
+let PER = null;
 async function renderMercado() {
-  if (!MERC) MERC = await (await fetch("/api/mercado", {cache: "no-store"})).json();
-  const M = MERC;
-  if (!M.plataformas.length) { $("mercado").innerHTML = '<div class="box"><p class="vazio">Rode python mercado.py para gerar o mapa.</p></div>'; return; }
-  const nomeT = id => M.temas.find(x => x.id === id)?.nome || id;
-  const lista = (p, tom, rot) => {
-    const itens = Object.entries(M.mapa[p] || {}).filter(([, c]) => c[tom] > 0).sort((x, y) => y[1][tom] - x[1][tom]);
-    if (!itens.length) return "";
-    return `<div style="margin-top:10px"><b style="font-size:13px">${rot}</b><ul style="margin:4px 0 0 18px; padding:0">${itens.slice(0, 5).map(([t, c]) => {
-      const q = c.citacoes.find(x => x.tom === tom);
-      return `<li style="margin:3px 0"><a href="#" data-cel="${esc(p)}|${t}">${esc(nomeT(t))}</a> <span class="legenda">${c[tom]}</span>${q ? `<div class="legenda">"${esc(q.t.slice(0, 140))}"</div>` : ""}</li>`; }).join("")}</ul></div>`;
-  };
-  const cards = M.plataformas.map(p => `<div class="box"><h3>${esc(p)} <span class="legenda">${M.falas[p]} falas</span></h3>
-    ${lista(p, "pos", "O que elogiam")}${lista(p, "neg", "O que criticam ou dói")}${lista(p, "pedido", "O que pedem")}</div>`).join("");
-  let det = "";
-  if (mercSel) {
-    const [p, t] = mercSel.split("|"); const c = M.mapa[p]?.[t];
-    if (c) det = `<div class="box largo" style="grid-column: 1 / -1"><h3>${esc(p)} · ${esc(nomeT(t))}</h3><table>${c.citacoes.map(q => `<tr><td><span class="tag${q.tom === "neg" ? " alerta" : q.tom === "pos" ? " ok" : ""}">${q.tom === "neg" ? "crítica" : q.tom === "pos" ? "elogio" : "pedido"}</span></td><td>${esc(q.t)}</td><td class="legenda">${esc(q.origem)}${q.h ? " · @" + esc(q.h) : ""}</td></tr>`).join("")}</table></div>`;
-  }
-  $("mercado").innerHTML = `<div class="box largo" style="grid-column: 1 / -1"><h3>O que as nutris falam de cada ferramenta</h3>
-    <p class="legenda">Resumo por ferramenta, com o número de falas por tema. Clique num tema para ver todas as falas. Fontes: comentários no perfil da WebDiet e conversas no direct. Fora do WebDiet, poucas pessoas por ferramenta.</p></div>${det}${cards}`;
-}
-
-function abrir(h) {
-  const c = D.contatos.find(x => x.h === h); if (!c) return;
-  aberto = h;
-  const g = $("gaveta");
-  g.innerHTML = `<button class="btn fechar" id="fechar">Fechar</button>
-    <h3>@${esc(c.h)}</h3><div class="n">${esc(c.nome || "")}</div>
-    <div class="linha"><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/${encodeURIComponent(c.h)}/">Perfil</a>
-    <a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(c.h)}">Abrir direct</a></div>
-    <label>Etapa</label><select id="gEtapa">${D.etapas.map(e => `<option value="${e.id}"${e.id === c.etapa ? " selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
-    <label>Onde a conversa está</label><div>${esc(c.resumo || "Sem resposta registrada")}</div>
-    ${c.proxima && c.proxima.acao ? `<label>Próxima ação</label><div class="tags">${chipAcao(c)}</div>${(() => { const sg = sugestao(c); return sg.texto ? `<div class="acao"><div class="msg">${esc(sg.texto)}</div><div class="legenda">${esc(sg.origem)}</div><div class="linha"><button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button></div></div>` : ""; })()}` : ""}
-    ${c.o_que_falta ? `<label>O que falta</label><div>${esc(c.o_que_falta)}</div>` : ""}
-    ${(c.trecho || []).length ? `<label>Últimas mensagens</label>${c.trecho.map(m => `<div class="msg" style="margin:4px 0; ${m.de === "nos" ? "margin-left:24px" : "margin-right:24px; background: var(--green-soft)"}">${esc(m.t)}<div class="legenda">${m.de === "nos" ? "nós" : "ela"} · ${esc(m.em || "")}</div></div>`).join("")}` : ""}
-    <label>Mensagens</label><div>${c.n_nossas ?? 1} nossas, ${c.n_dela ?? 0} dela${c.ultima_em ? ", última em " + esc(c.ultima_em) + (c.ultima_de ? (c.ultima_de === "nos" ? " (nossa)" : " (dela)") : "") : ""}</div>
-    <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>
-    <label>Data e hora da reunião</label><input type="datetime-local" id="gReu" value="${esc((c.reuniao_em || "").replace(" ", "T"))}">
-    <label>Situação da reunião</label><select id="gReuSt">${[["","Sem reunião"],["marcada","Marcada"],["feita","Feita"],["nao_compareceu","Não compareceu"],["remarcar","Remarcar"]].map(([v,n]) => `<option value="${v}"${(c.reuniao_status || "") === v ? " selected" : ""}>${n}</option>`).join("")}</select>
-    <label>Próximo passo</label><input type="text" id="gProx" value="${esc(c.proximo_passo || "")}" placeholder="Ex.: mandar link da agenda">
-    <label>Data do próximo passo</label><input type="date" id="gProxEm" value="${esc(c.proximo_em || "")}">
-    <label>Notas</label><textarea id="gNotas">${esc(c.notas || "")}</textarea>
-    <label>Histórico</label><ul class="hist">${(c.historico || []).slice().reverse().map(x => `<li>${esc(D.etapas.find(e => e.id === x.etapa)?.nome || x.etapa)} · ${esc(x.em.slice(0, 16).replace("T", " "))} · ${x.por === "manual" ? "à mão" : "automático"}</li>`).join("")}</ul>`;
-  g.hidden = false;
-  $("fechar").onclick = () => { g.hidden = true; aberto = null; };
-  $("gEtapa").onchange = async e => { if (await post("/api/mover", {h, etapa: e.target.value})) { toast("Etapa salva"); render(); abrir(h); } };
-  $("gNotas").onchange = async e => { if (await post("/api/nota", {h, notas: e.target.value})) toast("Notas salvas"); };
-  const prox = async () => { if (await post("/api/proximo", {h, proximo_passo: $("gProx").value, proximo_em: $("gProxEm").value})) { toast("Próximo passo salvo"); render(); } };
-  const reu = async () => { if (await post("/api/reuniao", {h, reuniao_em: $("gReu").value, reuniao_status: $("gReuSt").value || ($("gReu").value ? "marcada" : "")})) { toast("Reunião salva"); render(); abrir(h); } };
-  $("gReu").onchange = reu; $("gReuSt").onchange = reu;
-  $("gProx").onchange = prox; $("gProxEm").onchange = prox;
+  if (!PER) PER = await (await fetch("/api/persona", {cache: "no-store"})).json();
+  const P = PER;
+  if (!P.nome) { $("mercado").innerHTML = '<div class="box"><p class="vazio">persona.json não encontrado.</p></div>'; return; }
+  const li = xs => `<ul style="margin:6px 0 0 18px; padding:0">${xs.map(x => `<li style="margin:5px 0">${esc(x)}</li>`).join("")}</ul>`;
+  const caixa = (t, xs) => `<div class="box"><h3>${t}</h3>${li(xs)}</div>`;
+  const peso = p => p === "alto" ? " alerta" : p === "médio" ? "" : " ok";
+  const dores = P.dores.map(d => `<tr><td style="width:28%"><b>${esc(d.titulo)}</b><div style="margin-top:4px"><span class="tag${peso(d.peso)}">${esc(d.peso)}</span></div></td>
+    <td>${esc(d.texto)}<div class="legenda" style="margin-top:4px">${d.citacoes.map(c => `"${esc(c)}"`).join(" · ")}</div></td>
+    <td class="legenda" style="width:18%">${esc(d.n)}</td></tr>`).join("");
+  $("mercado").innerHTML = `
+    <div class="box largo" style="grid-column: 1 / -1"><h3>${esc(P.nome)}</h3>
+      <p style="font-size:17px; line-height:1.45; margin:6px 0 10px; max-width:900px">${esc(P.frase)}</p>${li(P.quem_e)}</div>
+    <div class="box largo" style="grid-column: 1 / -1"><h3>Dores, da mais forte para a mais fraca</h3>
+      <table><tr><th>Dor</th><th>O que ela vive e fala</th><th>Evidência</th></tr>${dores}</table></div>
+    ${caixa("O que ela quer", P.quer)}${caixa("O que ela valoriza", P.valoriza)}
+    ${caixa("Antes de dizer sim, ela quer saber", P.antes_do_sim)}${caixa("Por que diz não", P.objecoes)}
+    ${caixa("Rotina", P.rotina)}${caixa("Como falar com ela", P.como_falar)}
+    <div class="box"><h3>Persona secundária</h3><p><b>${esc(P.secundaria.nome)}</b></p><p>${esc(P.secundaria.texto)}</p></div>
+    <div class="box"><h3>Fontes e limites</h3><p>${esc(P.fontes)}</p><p class="legenda">${esc(P.limites)}</p><p class="legenda">Atualizado em ${esc(P.atualizado)}.</p></div>`;
 }
 
 function render() {
   renderFunil();
   if (!$("kanban").hidden) renderKanban();
-  else if (!$("hoje").hidden) renderHoje();
-  else if (!$("mercado").hidden) renderMercado();
-  else renderNumeros();
+  else renderMercado();
 }
 
 // eventos
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
-  for (const v of ["kanban", "hoje", "numeros", "mercado"]) $(v).hidden = t.dataset.v !== v;
+  for (const v of ["kanban", "hoje", "numeros", "mercado"]) if ($(v)) $(v).hidden = t.dataset.v !== v;
   try { localStorage.setItem("crm-aba", t.dataset.v); } catch (e) {}
   render();
 });

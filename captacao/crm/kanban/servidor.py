@@ -39,6 +39,11 @@ class H(SimpleHTTPRequestHandler):
             return self._json({"etapas": [{"id": e, "nome": n, "rank": r} for e, n, r in C.ETAPAS],
                                "contatos": list(cs.values()), "funil": C.funil(cs), "modelos": C.MODELOS,
                                "cadencia": C.CADENCIA, "inicio": C.DATA_INICIO})
+        if self.path.startswith("/api/persona"):
+            try:
+                return self._json(json.load(open(os.path.join(AQUI, "persona.json"), encoding="utf-8")))
+            except (OSError, ValueError):
+                return self._json({})
         if self.path.startswith("/api/mercado"):
             try:
                 return self._json(json.load(open(os.path.join(AQUI, "mercado.json"), encoding="utf-8")))
