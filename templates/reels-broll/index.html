@@ -171,7 +171,7 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
     p.setAttribute("transform", `rotate(-4 ${w / 2} ${h / 2})`); s.appendChild(p); x.obj.appendChild(s); const L = p.getTotalLength(); p.style.strokeDasharray = L; x.anel = { p, L };
     x.e.style.visibility = ""; });
 
-  const marca = el("div", "marca"); f.insertBefore(marca, veu); if (D.logo && D.logo.y != null) marca.style.top = D.logo.y + "px"; if (D.logo) logo(marca, base, "light");
+  const marca = el("div", "marca"); f.insertBefore(marca, veu); if (D.logo && D.logo.y != null) marca.style.top = D.logo.y + "px"; if (D.logo && D.logo.fs) marca.style.fontSize = D.logo.fs + "px"; if (D.logo) logo(marca, base, "light");
   const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; g.style.pointerEvents = "none"; g.style.zIndex = 7; f.appendChild(g);
 
   async function seek(t) {
@@ -199,7 +199,8 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
           if (x.anel) { const q = ease.inOut(prog(t, o.anel ?? 1e9, (o.anel ?? 1e9) + .45)); x.anel.p.style.strokeDashoffset = (x.anel.L * (1 - q)).toFixed(1); x.anel.p.style.opacity = q > 0 ? 1 : 0; } }
         if (o.tipo === "polaroides") x.polas.forEach(({ p, pe }) => { const a = t - p.at, q = ease.out(prog(a, 0, .4)); pe.style.opacity = a < 0 ? 0 : 1;
           pe.style.transform = `translateY(${(1 - q) * -1300}px) rotate(${lerp((p.rot ?? -3) - 8, p.rot ?? -3, q)}deg)`; });
-        if (o.tipo === "direct") { const p = ease.out(prog(ot, 0, .5)); oe.style.opacity = p; oe.style.transform = `translateY(${(1 - p) * 420}px)`; x.ig.update(t); }
+        if (o.tipo === "direct") { const p = ease.out(prog(ot, 0, .5)), q = ease.inOut(prog(t, o.sai ?? 1e9, (o.sai ?? 1e9) + .4)); oe.style.opacity = ot < 0 ? 0 : p * (1 - q);
+          oe.style.transform = `translateY(${(1 - p) * 420 + q * 140}px) scale(${1 - .06 * q})`; x.ig.update(t); }
         if (o.tipo === "pilulas") x.pils.forEach(({ p, pe }) => { const a = t - p.at; const s = a < 0 ? 0 : a < .18 ? lerp(0, 1.1, ease.out(a / .18)) : lerp(1.1, 1, ease.inOut(prog(a, .18, .27)));
           pe.style.opacity = a < 0 ? 0 : 1; pe.style.transform = `translateX(-50%) translateX(${p.x || 0}px) rotate(${p.rot || 0}deg) scale(${s})`; });
       }
