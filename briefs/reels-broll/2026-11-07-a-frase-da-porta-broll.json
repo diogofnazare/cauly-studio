@@ -1,0 +1,1248 @@
+{
+ "duration": 37.65,
+ "fps": 30,
+ "voz": "ElevenLabs · Roberta (a nutri) e Will (narrador)",
+ "roteiro": "r4",
+ "segments": [],
+ "sfx": [
+  {
+   "at": 1.76,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 3.76,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 4.16,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 4.33,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 4.69,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 0.02,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 6.64,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 5.08,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 8.75,
+   "type": "pop",
+   "g": 0.5,
+   "st": 0
+  },
+  {
+   "at": 9.709999999999999,
+   "type": "pop",
+   "g": 0.5,
+   "st": 1
+  },
+  {
+   "at": 9.07,
+   "type": "clack",
+   "g": 0.22
+  },
+  {
+   "at": 10.03,
+   "type": "clack",
+   "g": 0.22
+  },
+  {
+   "at": 11.84,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 13.12,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 13.29,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 13.65,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 10.19,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 10.44,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.3
+  },
+  {
+   "at": 10.74,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.3
+  },
+  {
+   "at": 11.19,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.3
+  },
+  {
+   "at": 12.8,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 13.64,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 14.08,
+   "type": "clack",
+   "g": 0.25
+  },
+  {
+   "at": 15.629999999999999,
+   "type": "pop",
+   "g": 0.4,
+   "st": 2
+  },
+  {
+   "at": 18.48,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 16.599999999999998,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.7
+  },
+  {
+   "at": 20.09,
+   "type": "riser",
+   "g": 0.25,
+   "d": 1.2
+  },
+  {
+   "at": 22.88,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 26.57,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 26.93,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 21.24,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 26.299999999999997,
+   "type": "caneta",
+   "g": 0.3,
+   "d": 0.6
+  },
+  {
+   "at": 27.0,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 28.88,
+   "type": "pergunta",
+   "g": 0.5
+  },
+  {
+   "at": 30.16,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 30.64,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 27.56,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 31.92,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 33.480000000000004,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 33.6,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 34.050000000000004,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.120000000000005,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.190000000000005,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.260000000000005,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.330000000000005,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.400000000000006,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.470000000000006,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.540000000000006,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.61000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.68000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.75000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.1,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 35.800000000000004,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.4
+  }
+ ],
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 34.99,
+   "text": "A Bruna me contou que está tentando engravidar, e montei o plano dela como se não soubesse. Ela contou na porta, de bolsa no ombro. Aí entrou a próxima, e a outra. Quando fui montar o plano, a frase da porta tinha sumido. Só voltou no retorno, quando ela contou de novo. Até lá, a Bruna seguiu um plano feito para quem não tenta engravidar. Seria tão bom ter o contexto clínico de cada paciente na hora do plano. Até a frase da porta. Você também tem esse problema? A gente quer resolver isso. E está chamando poucas nutricionistas para testar. Chama a gente no direct."
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "plano",
+    "at": -1,
+    "rotulo": "semana 1",
+    "nome": "Bruna",
+    "sub": "Plano individual · revisão em 30 dias",
+    "refeicoes": [
+     {
+      "titulo": "Café da manhã",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "copo",
+        "txt": "Iogurte natural",
+        "qtd": "1 pote <em>·</em> 170 g"
+       },
+       {
+        "ic": "xicara",
+        "txt": "Aveia em flocos",
+        "qtd": "2 colheres <em>·</em> 30 g"
+       },
+       {
+        "ic": "fruta",
+        "txt": "Morango",
+        "qtd": "10 unidades <em>·</em> 120 g"
+       },
+       {
+        "ic": "xicara",
+        "txt": "Café coado",
+        "qtd": "1 xícara <em>·</em> 100 ml"
+       }
+      ],
+      "obs": "<b>Pode trocar:</b> morango por mamão (150 g)"
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "A",
+          -1
+         ],
+         [
+          "Bruna",
+          -1
+         ],
+         [
+          "me",
+          -1
+         ],
+         [
+          "contou",
+          -1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "que",
+          1.02
+         ],
+         [
+          "está",
+          1.18
+         ],
+         [
+          "tentando",
+          1.34
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "engravidar.",
+          1.74,
+          1
+         ]
+        ]
+       }
+      ],
+      "at": 0
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          2.54
+         ],
+         [
+          "montei",
+          2.7
+         ],
+         [
+          "o",
+          3.1
+         ],
+         [
+          "plano",
+          3.18
+         ],
+         [
+          "dela",
+          3.5
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "como",
+          3.74
+         ],
+         [
+          "se",
+          3.98
+         ],
+         [
+          "não",
+          4.14,
+          2
+         ],
+         [
+          "soubesse.",
+          4.38,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 360
+   },
+   "ate": 5.2
+  },
+  {
+   "de": 5.2,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/video/pexels/porta-mulher-bolsa-ombro-saindo-12909804.webm",
+    "tag": "a Bruna",
+    "from": 1.0,
+    "pos": "50% 22%"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "ela",
+          5.26
+         ],
+         [
+          "contou",
+          5.5
+         ],
+         [
+          "na",
+          5.98
+         ],
+         [
+          "porta,",
+          6.14
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "de",
+          6.62
+         ],
+         [
+          "bolsa",
+          6.86,
+          1
+         ],
+         [
+          "no",
+          7.26
+         ],
+         [
+          "ombro.",
+          7.42
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 7.82
+  },
+  {
+   "de": 7.82,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "polaroides",
+    "itens": [
+     {
+      "src": "assets/acervo/foto/pexels/retrato-mulher-cachos-camisa-xadrez-32506651.jpg",
+      "at": 8.75,
+      "x": 70,
+      "y": 790,
+      "rot": -6
+     },
+     {
+      "src": "assets/acervo/foto/pexels/retrato-mulher-morena-vestido-florido-33406785.jpg",
+      "at": 9.709999999999999,
+      "x": 560,
+      "y": 760,
+      "rot": 5
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "aí",
+          7.9
+         ],
+         [
+          "entrou",
+          8.22
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "a",
+          8.7
+         ],
+         [
+          "próxima,",
+          8.78,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "e",
+          9.34
+         ],
+         [
+          "a",
+          9.58
+         ],
+         [
+          "outra.",
+          9.74,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 10.24
+  },
+  {
+   "de": 10.24,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "ficha",
+    "rotulo": "consulta de hoje",
+    "campos": [
+     {
+      "rot": "Paciente",
+      "val": "Bruna",
+      "at": 10.44,
+      "d": 0.3
+     },
+     {
+      "rot": "Rotina",
+      "val": "trabalha em casa",
+      "at": 10.74,
+      "d": 0.45
+     },
+     {
+      "rot": "Não gosta",
+      "val": "peixe",
+      "at": 11.19,
+      "d": 0.3
+     },
+     {
+      "rot": "Observações",
+      "falta": 12.8
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "quando",
+          10.3
+         ],
+         [
+          "fui",
+          10.54
+         ],
+         [
+          "montar",
+          10.86
+         ],
+         [
+          "o",
+          11.18
+         ],
+         [
+          "plano,",
+          11.34
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "a",
+          11.82
+         ],
+         [
+          "frase",
+          11.98,
+          1
+         ],
+         [
+          "da",
+          12.3,
+          1
+         ],
+         [
+          "porta",
+          12.46,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tinha",
+          12.78
+         ],
+         [
+          "sumido.",
+          13.1,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 13.76
+  },
+  {
+   "de": 13.76,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "polaroide",
+    "src": "assets/acervo/foto/pexels/retrato-mulher-cachos-cerca-madeira-17483568.jpg",
+    "legenda": "Bruna · retorno",
+    "rot": -3
+   },
+   "fala": {
+    "txt": "“Ah, e eu tô tentando engravidar.”",
+    "at": 15.629999999999999,
+    "x": 120,
+    "y": 1170,
+    "w": 700
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "só",
+          13.82
+         ],
+         [
+          "voltou",
+          14.06
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "no",
+          14.46
+         ],
+         [
+          "retorno,",
+          14.62,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "quando",
+          15.26
+         ],
+         [
+          "ela",
+          15.42
+         ],
+         [
+          "contou",
+          15.66
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "de",
+          16.06
+         ],
+         [
+          "novo.",
+          16.14,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 16.7
+  },
+  {
+   "de": 16.7,
+   "entra": "fusao",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "plano",
+    "at": 16.7,
+    "rotulo": "em uso desde a consulta",
+    "nome": "Bruna",
+    "sub": "Plano individual · revisão em 30 dias",
+    "refeicoes": [
+     {
+      "titulo": "Café da manhã",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "copo",
+        "txt": "Iogurte natural",
+        "qtd": "1 pote <em>·</em> 170 g"
+       },
+       {
+        "ic": "xicara",
+        "txt": "Aveia em flocos",
+        "qtd": "2 colheres <em>·</em> 30 g"
+       },
+       {
+        "ic": "fruta",
+        "txt": "Morango",
+        "qtd": "10 unidades <em>·</em> 120 g"
+       },
+       {
+        "ic": "xicara",
+        "txt": "Café coado",
+        "qtd": "1 xícara <em>·</em> 100 ml"
+       }
+      ],
+      "obs": "<b>Pode trocar:</b> morango por mamão (150 g)"
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          17.34
+         ],
+         [
+          "Bruna",
+          17.5
+         ],
+         [
+          "seguiu",
+          17.98
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "um",
+          18.46
+         ],
+         [
+          "plano",
+          18.54
+         ],
+         [
+          "feito",
+          18.86
+         ],
+         [
+          "pra",
+          19.18
+         ],
+         [
+          "quem",
+          19.42
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "não",
+          19.66,
+          1
+         ],
+         [
+          "tenta",
+          19.82,
+          1
+         ],
+         [
+          "engravidar.",
+          20.3
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 21.29
+  },
+  {
+   "de": 21.29,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "ficha",
+    "rotulo": "consulta de hoje",
+    "at": 21.290000000000003,
+    "campos": [
+     {
+      "rot": "Paciente",
+      "val": "Bruna",
+      "at": -1
+     },
+     {
+      "rot": "Rotina",
+      "val": "trabalha em casa",
+      "at": -1
+     },
+     {
+      "rot": "Não gosta",
+      "val": "peixe",
+      "at": -1
+     },
+     {
+      "rot": "Observações",
+      "val": "tentando engravidar",
+      "fs": 50,
+      "at": 26.299999999999997,
+      "d": 0.6,
+      "grifa": 27.0
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "seria",
+          21.42
+         ],
+         [
+          "tão",
+          21.9
+         ],
+         [
+          "bom",
+          22.14
+         ],
+         [
+          "ter",
+          22.46
+         ],
+         [
+          "o",
+          22.7
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "contexto",
+          22.86,
+          1
+         ],
+         [
+          "clínico",
+          23.34,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "de",
+          23.82
+         ],
+         [
+          "cada",
+          24.06
+         ],
+         [
+          "paciente",
+          24.3
+         ]
+        ]
+       },
+       {
+        "n": "setup",
+        "p": [
+         [
+          "na",
+          24.86
+         ],
+         [
+          "hora",
+          25.02
+         ],
+         [
+          "do",
+          25.18
+         ],
+         [
+          "plano.",
+          25.34
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "até",
+          25.98
+         ],
+         [
+          "a",
+          26.3
+         ],
+         [
+          "frase",
+          26.38,
+          2
+         ],
+         [
+          "da",
+          26.78,
+          2
+         ],
+         [
+          "porta.",
+          26.94,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 27.68
+  },
+  {
+   "de": 27.68,
+   "entra": "flash",
+   "fundo": "claro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Você",
+          27.74
+         ],
+         [
+          "também",
+          28.06
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tem",
+          28.38
+         ],
+         [
+          "esse",
+          28.7
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "problema?",
+          28.86,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          29.5
+         ],
+         [
+          "gente",
+          29.58
+         ],
+         [
+          "quer",
+          29.82
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "resolver",
+          30.14
+         ],
+         [
+          "isso.",
+          30.62,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 30.88
+  },
+  {
+   "de": 30.88,
+   "fundo": "escuro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          30.94
+         ],
+         [
+          "está",
+          31.26
+         ],
+         [
+          "chamando",
+          31.5
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "poucas",
+          31.9,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "nutricionistas",
+          32.22
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "pra",
+          33.02
+         ],
+         [
+          "testar.",
+          33.18,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 33.6
+  },
+  {
+   "de": 33.6,
+   "entra": "flash",
+   "fundo": "musgo",
+   "obj": {
+    "tipo": "direct",
+    "texto": "Quero testar",
+    "digita": [
+     34.050000000000004,
+     34.800000000000004
+    ],
+    "envia": 35.1,
+    "at": 33.6,
+    "sai": 35.800000000000004,
+    "top": 230,
+    "w": 560
+   },
+   "ate": 37.65
+  }
+ ],
+ "logo": {
+  "at": 36.05,
+  "y": 880,
+  "fs": 104
+ },
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "A Bruna contou na porta, de bolsa no ombro, que está tentando engravidar. Aí entrou a próxima paciente, e a outra.\n\nNa hora do plano, a frase da porta tinha sumido. Você também tem esse problema? A gente quer resolver isso. Estamos chamando poucas nutricionistas para testar: chama a gente no direct.\n\nQual foi a última frase da porta que você quase perdeu? Comenta.",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoclinica",
+   "#consultorionutricional",
+   "#vidadenutricionista",
+   "#prescricaonutricional"
+  ],
+  "alt": "Vídeo com fundo de papel e cenas no escuro: o plano alimentar da Bruna, ela saindo pela porta de bolsa no ombro, fotos de outras pacientes caindo, a ficha da consulta com o campo de observações vazio, a Bruna no retorno dizendo que está tentando engravidar e a ficha completa com a frase grifada; termina no direct do Instagram."
+ }
+}

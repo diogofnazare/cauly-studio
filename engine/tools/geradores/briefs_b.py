@@ -346,6 +346,90 @@ def r3():
     b.salvar("2026-11-07-dez-anos-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
              voz="ElevenLabs · Roberta (a nutri) e Will (narrador)")
 
+def PLANO_BRUNA(rotulo="semana 1", at=-1):
+    return {"tipo": "plano", "at": at, "rotulo": rotulo, "nome": "Bruna", "sub": "Plano individual · revisão em 30 dias", "refeicoes": [
+        {"titulo": "Café da manhã", "nota": "todos os dias", "itens": [
+            {"ic": "copo", "txt": "Iogurte natural", "qtd": "1 pote <em>·</em> 170 g"},
+            {"ic": "xicara", "txt": "Aveia em flocos", "qtd": "2 colheres <em>·</em> 30 g"},
+            {"ic": "fruta", "txt": "Morango", "qtd": "10 unidades <em>·</em> 120 g"},
+            {"ic": "xicara", "txt": "Café coado", "qtd": "1 xícara <em>·</em> 100 ml"}],
+         "obs": "<b>Pode trocar:</b> morango por mamão (150 g)"}]}
+
+def r4():
+    """"A frase da porta" (Diego, 07/11 16:25; roteiro revisado em 3 rodadas pelo revisor-de-roteiro): a Bruna conta na porta
+    que está tentando engravidar; a frase se perde entre uma paciente e outra; o plano sai sem ela. Roberta é a nutri, Will narra."""
+    b = B("r4")
+    tp = lambda *bl: {"pos": "topo", "blocos": list(bl)}
+    ct = lambda *bl: {"pos": "centro", "blocos": list(bl)}
+    W = lambda i: b.w[i][1]
+    # 1. gancho (Roberta): o plano da Bruna, bonito e completo, já no quadro 1 (a ironia do "como se não soubesse")
+    b1 = b.bloco("titulo:A Bruna me contou | titulo:que está tentando | destaque:**engravidar.**", at=0)
+    for x in b1["linhas"][0]["p"]: x[1] = -1
+    b.cena(de=0, fundo="escuro", obj=PLANO_BRUNA(),
+           texto={**tp(b1, b.bloco("setup:e montei o plano dela | titulo:como se **__não soubesse.__**")), "top": 240, "altura": 360})
+    b.sfx += [{"at": 0.02, "type": "thump", "g": .5}]
+    # 2. a porta: ela sai de bolsa no ombro (b-roll encaixado)
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "encaixe", "src": VP + "porta-mulher-bolsa-ombro-saindo-12909804.webm", "tag": "a Bruna", "from": 1.0, "pos": "50% 22%"},
+           texto=tp(b.bloco("setup:ela contou na porta, | titulo:de **bolsa** no ombro.")))
+    # 3. a próxima, e a outra: duas pacientes caem por cima
+    d = b.t() - .1; tt = [W(28) - .05, W(31) - .05]
+    b.cena(de=d, fundo="escuro", obj={"tipo": "polaroides", "itens": [
+               {"src": FP + "retrato-mulher-cachos-camisa-xadrez-32506651.jpg", "at": tt[0], "x": 70, "y": 790, "rot": -6},
+               {"src": FP + "retrato-mulher-morena-vestido-florido-33406785.jpg", "at": tt[1], "x": 560, "y": 760, "rot": 5}]},
+           texto=tp(b.bloco("setup:aí entrou | titulo:a **próxima,** | titulo:e a **outra.**")))
+    b.sfx += [{"at": x + .32, "type": "clack", "g": .22} for x in tt]
+    # 4. na hora do plano: a ficha da consulta preenchida, menos o que ela disse na porta
+    d = b.t() - .08
+    b.cena(de=d, entra="mergulho", fundo="escuro", obj={"tipo": "ficha", "rotulo": "consulta de hoje", "campos": [
+               {"rot": "Paciente", "val": "Bruna", "at": d + .2, "d": .3}, {"rot": "Rotina", "val": "trabalha em casa", "at": d + .5, "d": .45},
+               {"rot": "Não gosta", "val": "peixe", "at": d + .95, "d": .3}, {"rot": "Observações", "falta": W(41)}]},
+           texto={**tp(b.bloco("setup:quando fui montar o plano, | titulo:a **frase da porta** | titulo:tinha **__sumido.__**")), "top": 240, "altura": 380})
+    b.sfx += [{"at": x, "type": "caneta", "g": .22, "d": .3} for x in (d + .2, d + .5, d + .95)] + [{"at": W(41), "type": "tick", "g": .3}]
+    # 5. o retorno: a Bruna conta de novo (balão com a frase)
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "polaroide", "src": FP + "retrato-mulher-cachos-cerca-madeira-17483568.jpg", "legenda": "Bruna · retorno", "rot": -3},
+           fala={"txt": "“Ah, e eu tô tentando engravidar.”", "at": W(49) - .05, "x": 120, "y": 1170, "w": 700},
+           texto=tp(b.bloco("setup:só voltou | titulo:no **retorno,**"), b.bloco("setup:quando ela contou | titulo:de **novo.**")))
+    b.sfx += [{"at": W(49) - .05, "type": "pop", "g": .4, "st": 2}]
+    # 6. o custo: o mesmo plano, em uso, que não sabe
+    d = b.t() - .1
+    b.cena(de=d, entra="fusao", fundo="claro", obj=PLANO_BRUNA("em uso desde a consulta", at=d),
+           texto={**tp(b.bloco("setup:-até -lá, a Bruna seguiu | titulo:um plano feito pra quem | titulo:**não tenta** engravidar.")), "top": 240, "altura": 380})
+    # 7. o desejo (Roberta): a ficha inteira, com a frase da porta escrita e grifada
+    d = b.t() - .15
+    b.sfx.append({"at": round(d - 1.2, 3), "type": "riser", "g": .25, "d": 1.2})
+    tf = W(81)
+    b.cena(de=d, entra="mergulho", fundo="escuro", obj={"tipo": "ficha", "rotulo": "consulta de hoje", "at": d, "campos": [
+               {"rot": "Paciente", "val": "Bruna", "at": -1}, {"rot": "Rotina", "val": "trabalha em casa", "at": -1},
+               {"rot": "Não gosta", "val": "peixe", "at": -1},
+               {"rot": "Observações", "val": "tentando engravidar", "fs": 50, "at": tf - .1, "d": .6, "grifa": tf + .6}]},
+           texto={**tp(b.bloco("setup:seria tão bom ter o | titulo:**contexto clínico** | titulo:de cada paciente | setup:na hora do plano."),
+                       b.bloco("titulo:até a **__frase da porta.__**")), "top": 240, "altura": 380})
+    b.sfx += [{"at": tf - .1, "type": "caneta", "g": .3, "d": .6}, {"at": tf + .6, "type": "marca", "g": .3}]
+    # 8. pergunta e intenção
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro",
+           texto=ct(b.bloco("titulo:Você também | titulo:tem esse | destaque:**problema?**"), b.bloco("setup:a gente quer | titulo:resolver **isso.**")))
+    # 9. convite
+    d = b.t() - .08
+    b.cena(de=d, fundo="escuro", texto=ct(b.bloco("setup:e está chamando | titulo:**poucas** | titulo:nutricionistas | titulo:pra **testar.**")))
+    # 10. direct
+    d = b.t() - .08; td = d + .45; te = td + 1.05; b.pula(5); sai = te + .7; lg = sai + .25
+    b.cena(de=d, entra="flash", fundo="musgo", obj={"tipo": "direct", "texto": "Quero testar", "digita": [td, td + .75], "envia": te, "at": d, "sai": sai, "top": 230, "w": 560})
+    b.sfx += [{"at": td + i * .07, "type": "tick", "g": .18} for i in range(11)] + [{"at": te, "type": "notif", "g": .45}, {"at": sai, "type": "whoosh", "g": .3, "d": .4}]
+    leg = {"densidade": "explicativa",
+           "instagram": ("A Bruna contou na porta, de bolsa no ombro, que está tentando engravidar. Aí entrou a próxima paciente, e a outra.\n\n"
+                         "Na hora do plano, a frase da porta tinha sumido. Você também tem esse problema? A gente quer resolver isso. "
+                         "Estamos chamando poucas nutricionistas para testar: chama a gente no direct.\n\n"
+                         "Qual foi a última frase da porta que você quase perdeu? Comenta."),
+           "hashtags": ["#nutricionista", "#nutricaoclinica", "#consultorionutricional", "#vidadenutricionista", "#prescricaonutricional"],
+           "alt": ("Vídeo com fundo de papel e cenas no escuro: o plano alimentar da Bruna, ela saindo pela porta de bolsa no ombro, "
+                   "fotos de outras pacientes caindo, a ficha da consulta com o campo de observações vazio, a Bruna no retorno dizendo que "
+                   "está tentando engravidar e a ficha completa com a frase grifada; termina no direct do Instagram.")}
+    b.salvar("2026-11-07-a-frase-da-porta-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
+             voz="ElevenLabs · Roberta (a nutri) e Will (narrador)")
+
 LEG = json.load(open(Path(__file__).parent / "legendas_t.json"))
 
 if __name__ == "__main__":
