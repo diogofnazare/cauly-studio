@@ -112,6 +112,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .card .botoes { display: flex; gap: 4px; margin-top: 8px; }
 .card .botoes .btn { padding: 4px 8px; font-size: 12px; text-decoration: none; }
 .gaveta { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: var(--paper); border-left: 1px solid var(--border); z-index: 10; padding: 18px; overflow-y: auto; box-shadow: -8px 0 24px rgba(0,0,0,.06); }
+.gaveta .gtopo { position: sticky; top: -18px; margin: -18px -18px 0; padding: 18px 18px 10px; background: var(--paper); border-bottom: 1px solid var(--border); z-index: 2; }
 .gaveta h3 { font: 24px var(--serif); margin: 0; color: var(--ink); font-weight: 400; word-break: break-all; }
 .gaveta label { display: block; font-size: 12px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
 .gaveta textarea { width: 100%; min-height: 110px; }
@@ -326,6 +327,9 @@ async function renderMercado() {
 const ABERTURA = {"webdiet-curto": "Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo algo que funciona junto com ele e mostra o contexto clínico da paciente ao lado do perfil dela. Quer ver?"};
 function chatHTML(c, msgs, completa) {
   const nome = c.h.startsWith("sem-arroba") ? (c.nome || "Usuário do Instagram") : c.h;
+  // mensagem sem data herda o dia da próxima datada, para o separador vir antes dela
+  msgs = msgs.map(m => ({...m}));
+  for (let i = msgs.length - 2; i >= 0; i--) if (!(msgs[i].em || "").slice(0, 10) && msgs[i + 1].em) msgs[i].em = msgs[i + 1].em.slice(0, 10);
   let dia = "", out = `<div class="cab"><div class="av">${esc((c.nome || c.h)[0].toUpperCase())}</div><div><b>${esc(c.nome || nome)}</b><div class="legenda">${c.h.startsWith("sem-arroba") ? "sem @" : "@" + esc(c.h)}</div></div></div>`;
   for (const m of msgs) {
     const d = (m.em || "").slice(0, 10);
@@ -351,8 +355,8 @@ function abrir(h) {
   const c = D.contatos.find(x => x.h === h); if (!c) return;
   aberto = h;
   const g = $("gaveta");
-  g.innerHTML = `<button class="btn fechar" id="fechar">Fechar</button>
-    <h3>@${esc(c.h)}</h3><div class="n">${esc(c.nome || "")}</div>
+  g.innerHTML = `<div class="gtopo"><button class="btn fechar" id="fechar">Fechar</button>
+    <h3>@${esc(c.h)}</h3><div class="n">${esc(c.nome || "")}</div></div>
     <div class="linha"><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/${encodeURIComponent(c.h)}/">Perfil</a>
     <a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(c.h)}">Abrir direct</a></div>
     <label>Etapa</label><select id="gEtapa">${D.etapas.map(e => `<option value="${e.id}"${e.id === c.etapa ? " selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
@@ -426,6 +430,7 @@ function render() {
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
   for (const v of ["kanban", "agentes", "mercado"]) $(v).hidden = t.dataset.v !== v;
+  $("gaveta").hidden = true; aberto = null;
   try { localStorage.setItem("crm-aba", t.dataset.v); } catch (e) {}
   render();
 });
