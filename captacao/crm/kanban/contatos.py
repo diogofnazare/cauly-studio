@@ -197,8 +197,94 @@ def visiveis(cs):
             c["etapa"], c["motivo_perda"] = "sem_interesse", "sumiu após 2 follow-ups"
             a = proxima_acao(c)
         c["proxima"] = a
+        c["flags"] = flags(c)
         out[h] = c
     return out
+
+
+NOME_ABORDAGEM = {"webdiet-curto": "Curto WebDiet", "engajadas": "Engajadas", "sair": "Quer sair", "cobranca": "Cobrança", "suporte": "Suporte",
+                  "recursos": "Recursos", "frias-a": "Frias A", "frias-b": "Frias B", "satisfeitas": "Satisfeitas", "anterior": "Antes das filas"}
+GRUPOS_FLAG = ["Bola com", "Tempo parado", "Interesse", "O que ela pediu", "Objeção", "Reunião", "Follow-up", "Ferramenta", "Abordagem"]
+_PEDIU = [
+    ("Entender o que é", r"o que seria|como funciona|o que [eé]\b|qual seria o app|seria tipo|com quem fal|o que seria a cauly"),
+    ("Preço", r"valor|pre[cç]o|custo|gr[aá]tis|gratuito|quanto"),
+    ("Testar sozinha", r"testar|teste|link|cadastr|por aqui mesmo"),
+    ("Ver em call", r"quero ver|quero conhecer|pode mostrar|pode apresentar|pediu para mostrar|topou|aceitou|quer agendar|quer ver|seria uma call|boras"),
+    ("Se funciona com o WebDiet", r"dentro d[ao] (plataforma do )?webdiet|parceria|diferen[cç]a dele para"),
+    ("Dúvida de produto", r"c[aá]lculo|app do paciente|alimentos|receitas|anota|escrever sempre|tipo uma ia"),
+    ("Deu horário ou data", r"segunda|ter[cç]a|quarta|quinta|sexta|amanh[aã]|\d{1,2}[h:]\d{0,2}|depois das|semana que vem|de manh[aã]"),
+]
+_OBJ = [
+    ("Preço", r"mesmo valor|j[aá] pago|caro|valor da assinatura"),
+    ("Sem tempo", r"agenda (est[aá] )?cheia|correria|beb[eê]|trabalho o dia todo|sem tempo|sem prazo"),
+    ("Acabou de trocar", r"acabei de assinar|migrei|migrando|fase de adapta"),
+    ("Estudante", r"estudante|forma[cç][aã]o|faculdade"),
+    ("Tem software próprio", r"pr[oó]prio software"),
+]
+
+
+def _faixa(d):
+    if d is None:
+        return None
+    return "0-1 d" if d <= 1 else "2-4 d" if d <= 4 else "5-9 d" if d <= 9 else "10+ d"
+
+
+def flags(c):
+    """Etiquetas fixas para filtrar: derivadas da etapa, das datas e das falas dela."""
+    e, a = c.get("etapa"), c.get("proxima") or {}
+    dela = " ".join(m.get("t", "") for m in (c.get("trecho") or []) if m.get("de") == "ela")
+    txt = (dela + " " + (c.get("resumo") or "")).lower()
+    sinais = c.get("sinais") or []
+    f = {}
+    if e in TERMINAIS:
+        f["Bola com"] = ["Encerrado"]
+    elif e == "enviada" and not (c.get("n_dela") or 0):
+        f["Bola com"] = ["Sem resposta à 1ª"]
+    elif a.get("acao") in ("responder", "confirmar", "remarcar"):
+        f["Bola com"] = ["Com a gente"]
+    elif e in ("reuniao", "reuniao_feita"):
+        f["Bola com"] = ["Reunião em andamento"]
+    else:
+        f["Bola com"] = ["Com ela"]
+    fx = _faixa(_dias(c.get("ultima_em") or c.get("enviado_em")))
+    if fx and e not in TERMINAIS:
+        f["Tempo parado"] = [fx]
+    pediu = [n for n, rx in _PEDIU if re.search(rx, txt)]
+    if "quer_testar" in sinais and "Testar sozinha" not in pediu:
+        pediu.append("Testar sozinha")
+    if "pediu_info" in sinais and "Entender o que é" not in pediu:
+        pediu.append("Entender o que é")
+    if pediu:
+        f["O que ela pediu"] = pediu
+    obj = [n for n, rx in _OBJ if re.search(rx, txt + " " + (c.get("motivo_perda") or "").lower())]
+    if e == "outra_plataforma":
+        obj.append("Usa outra ferramenta")
+    if obj:
+        f["Objeção"] = obj
+    if e in ("sem_interesse", "outra_plataforma", "nao_entregue"):
+        f["Interesse"] = ["Não"]
+    elif e in ("reuniao", "reuniao_feita") or set(pediu) & {"Ver em call", "Testar sozinha", "Preço", "Deu horário ou data"}:
+        f["Interesse"] = ["Quente"]
+    elif (c.get("n_dela") or 0) or e != "enviada":
+        f["Interesse"] = ["Frio"] if f["Bola com"] == ["Com ela"] and (_dias(c.get("ultima_em")) or 0) >= 10 else ["Morno"]
+    st = c.get("reuniao_status")
+    if e == "reuniao":
+        f["Reunião"] = ["Remarcar"] if st == "nao_compareceu" else ["Marcada"]
+    elif e == "reuniao_feita":
+        f["Reunião"] = ["Feita"] if st == "feita" else ["Confirmar se aconteceu"]
+    elif e == "conversando" and re.search(r"hor[aá]rio|propusemos|disponibilidade|marcar", (c.get("resumo") or "") + (c.get("o_que_falta") or ""), re.I):
+        f["Reunião"] = ["Horário em negociação"]
+    if e in ("followup", "conversando"):
+        fu = a.get("fu_enviados") or 0
+        v = ["Nenhum enviado"] if not fu else [f"FU{fu} enviado"]
+        if a.get("acao", "").startswith("fu") and a.get("vence_em") == 0:
+            v.append("Vence hoje")
+        f["Follow-up"] = v
+    plat = c.get("plataforma")
+    f["Ferramenta"] = [plat if plat and plat != "não disse qual" else ("Não disse" if e == "outra_plataforma" else "WebDiet")]
+    if c.get("texto"):
+        f["Abordagem"] = [NOME_ABORDAGEM.get(c["texto"], c["texto"])]
+    return f
 
 
 def com_ajustes():
@@ -486,14 +572,14 @@ def exportar(destino):
         w = _csv.writer(f)
         w.writerow(["Instagram", "Nome", "Etapa", "Abordagem", "Primeira mensagem", "Última mensagem", "Última de",
                     "Dias sem resposta", "Follow-ups enviados", "Próxima ação", "Vence em (dias)", "Reunião",
-                    "Situação da reunião", "Plataforma", "Motivo da perda", "Resumo", "Perfil"])
+                    "Situação da reunião", "Plataforma", "Motivo da perda", "Resumo", "Perfil"] + GRUPOS_FLAG)
         for c in sorted(com_ajustes().values(), key=lambda c: (RANK.get(c.get("etapa")) is None, primeiro(c) or "")):
             p = c.get("proxima") or {}
             w.writerow(["@" + c["h"], c.get("nome", ""), nomes.get(c.get("etapa"), c.get("etapa")), c.get("texto", ""),
                         primeiro(c) or "", c.get("ultima_em", ""), c.get("ultima_de", ""), p.get("dias", ""),
                         p.get("fu_enviados", ""), p.get("rotulo", ""), p.get("vence_em", ""), c.get("reuniao_em", ""),
                         c.get("reuniao_status", ""), c.get("plataforma", ""), c.get("motivo_perda", ""), c.get("resumo", ""),
-                        "https://instagram.com/" + c["h"]])
+                        "https://instagram.com/" + c["h"]] + [", ".join(c.get("flags", {}).get(g, [])) for g in GRUPOS_FLAG])
 
 
 if __name__ == "__main__":

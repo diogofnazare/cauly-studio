@@ -61,6 +61,17 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .heat td { text-align: center; border-radius: 6px; font-size: 12px; font-variant-numeric: tabular-nums; padding: 8px 4px; cursor: pointer; border: 0; }
 .heat td.nome { text-align: left; cursor: default; font-weight: 600; }
 .legenda { font-size: 12px; color: var(--muted); }
+.filtros { margin: 8px 16px 0; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; display: grid; gap: 6px; }
+.filtros .g { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.filtros .g > span { font-size: 12px; font-weight: 700; color: var(--muted); width: 118px; flex: 0 0 118px; }
+.fl { border: 1px solid var(--ui-border); background: var(--paper); border-radius: 999px; padding: 2px 9px; font: 12px var(--sans); cursor: pointer; color: var(--ink-2); }
+.fl i { font-style: normal; color: var(--muted); margin-left: 4px; font-variant-numeric: tabular-nums; }
+.fl[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.fl[aria-pressed="true"] i { color: var(--paper); }
+.fl:disabled { opacity: .35; cursor: default; }
+.flagc { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--ui-pill); color: var(--ui-muted); }
+.flagc.gente { background: var(--ui-record); color: var(--paper); }
+.flagc.quente { background: var(--green-soft); color: var(--moss); font-weight: 700; }
 .topo { padding: 10px 16px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .foco { border: 1px solid var(--border); background: var(--paper); border-radius: 10px; padding: 8px 14px; cursor: pointer; font: 13px var(--sans); color: var(--ink-2); display: flex; gap: 8px; align-items: baseline; }
 .foco b { font: 22px/1 var(--serif); font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -108,10 +119,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   <div class="grow"></div>
   <input type="search" id="busca" placeholder="Buscar @ ou nome">
   <select id="fTexto"><option value="">Todos os textos</option></select>
+  <button class="btn" id="bFiltros">Filtros</button>
   <button class="btn" id="recarregar">Recarregar</button>
 </header>
 <section class="topo" id="topo"></section>
 <div class="numeros" id="numeros-linha"></div>
+<section class="filtros" id="filtros" hidden></section>
 <main id="kanban" class="board"></main>
 <main id="mercado" class="painel" hidden></main>
 <aside class="gaveta" id="gaveta" hidden></aside>
@@ -144,7 +157,10 @@ async function post(rota, corpo) {
   D.contatos[i] = j.contato; D.funil = j.funil;
   return j.contato;
 }
-const filtrados = () => D.contatos.filter(c =>
+const GRUPOS_F = ["Bola com", "Interesse", "O que ela pediu", "Objeção", "Reunião", "Follow-up", "Tempo parado", "Ferramenta", "Abordagem"];
+let sel = {};   // grupo -> Set de valores
+const passaFlags = (c, ignorar) => Object.entries(sel).every(([g, vs]) => g === ignorar || !vs.size || (c.flags?.[g] || []).some(v => vs.has(v)));
+const filtrados = () => D.contatos.filter(c => passaFlags(c) &&
   (!fTexto || c.texto === fTexto) &&
   (!busca || (c.h + " " + (c.nome || "")).toLowerCase().includes(busca)));
 
@@ -191,6 +207,16 @@ function linhaAcao(c) {
   if (c.motivo_perda) return c.motivo_perda;
   return "";
 }
+function chipsFlags(c) {
+  const f = c.flags || {}, out = [];
+  const bola = (f["Bola com"] || [])[0];
+  if (bola && !["Sem resposta à 1ª", "Encerrado"].includes(bola)) out.push(`<span class="flagc${bola === "Com a gente" ? " gente" : ""}">${esc(bola)}</span>`);
+  if ((f["Interesse"] || [])[0] === "Quente") out.push('<span class="flagc quente">Quente</span>');
+  for (const v of (f["O que ela pediu"] || []).slice(0, 2)) out.push(`<span class="flagc">${esc(v)}</span>`);
+  for (const v of (f["Objeção"] || []).slice(0, 1)) out.push(`<span class="flagc">${esc(v)}</span>`);
+  if ((f["Reunião"] || [])[0] === "Horário em negociação") out.push('<span class="flagc">Horário em negociação</span>');
+  return out.join("");
+}
 function cardHTML(c) {
   const a = c.proxima || {}, u = urg(c), sg = u === "agir" ? sugestao(c) : {texto: ""};
   const quando = ultimo(c) ? (dias(ultimo(c)) === 0 ? "hoje" : dias(ultimo(c)) + " d") : "";
@@ -202,7 +228,7 @@ function cardHTML(c) {
     <div class="lin1"><span class="h">${c.h.startsWith("sem-arroba") ? "Usuário do Instagram (sem @)" : "@" + esc(c.h)}</span><span class="quando" title="última mensagem">${quando}</span></div>
     ${info ? `<div class="n">${info}</div>` : ""}
     ${acao ? `<div class="acao-l">${esc(acao)}</div>` : ""}
-    ${c.resumo ? `<div class="r">${esc(c.resumo)}</div>` : ""}${botoes}</div>`;
+    <div class="tags">${chipsFlags(c)}</div>${botoes}</div>`;
 }
 const ORDEM_U = {agir: 0, auto: 1, marcada: 2, "": 3};
 const SEMANA = iso => ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][new Date(iso.slice(0, 10) + "T12:00:00").getDay()];
@@ -274,7 +300,53 @@ async function renderMercado() {
     <div class="box"><h3>Fontes e limites</h3><p>${esc(P.fontes)}</p><p class="legenda">${esc(P.limites)}</p><p class="legenda">Atualizado em ${esc(P.atualizado)}.</p></div>`;
 }
 
+
+function abrir(h) {
+  const c = D.contatos.find(x => x.h === h); if (!c) return;
+  aberto = h;
+  const g = $("gaveta");
+  g.innerHTML = `<button class="btn fechar" id="fechar">Fechar</button>
+    <h3>@${esc(c.h)}</h3><div class="n">${esc(c.nome || "")}</div>
+    <div class="linha"><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/${encodeURIComponent(c.h)}/">Perfil</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(c.h)}">Abrir direct</a></div>
+    <label>Etapa</label><select id="gEtapa">${D.etapas.map(e => `<option value="${e.id}"${e.id === c.etapa ? " selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
+    <label>Etiquetas</label>${Object.entries(c.flags || {}).map(([g, vs]) => `<div style="margin:3px 0"><span class="legenda" style="display:inline-block; width:110px">${esc(g)}</span>${vs.map(v => `<span class="flagc">${esc(v)}</span>`).join(" ")}</div>`).join("")}
+    <label>Resumo da conversa</label><div>${esc(c.resumo || "Sem resposta registrada")}</div>
+    ${c.proxima && c.proxima.acao ? `<label>Próxima ação</label><div class="tags">${chipAcao(c)}</div>${(() => { const sg = sugestao(c); return sg.texto ? `<div class="acao"><div class="msg">${esc(sg.texto)}</div><div class="legenda">${esc(sg.origem)}</div><div class="linha"><button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button></div></div>` : ""; })()}` : ""}
+    ${c.o_que_falta ? `<label>O que falta</label><div>${esc(c.o_que_falta)}</div>` : ""}
+    ${(c.trecho || []).length ? `<label>Últimas mensagens</label>${c.trecho.map(m => `<div class="msg" style="margin:4px 0; ${m.de === "nos" ? "margin-left:24px" : "margin-right:24px; background: var(--green-soft)"}">${esc(m.t)}<div class="legenda">${m.de === "nos" ? "nós" : "ela"} · ${esc(m.em || "")}</div></div>`).join("")}` : ""}
+    <label>Mensagens</label><div>${c.n_nossas ?? 1} nossas, ${c.n_dela ?? 0} dela${c.ultima_em ? ", última em " + esc(c.ultima_em) + (c.ultima_de ? (c.ultima_de === "nos" ? " (nossa)" : " (dela)") : "") : ""}</div>
+    <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>
+    <label>Data e hora da reunião</label><input type="datetime-local" id="gReu" value="${esc((c.reuniao_em || "").replace(" ", "T"))}">
+    <label>Situação da reunião</label><select id="gReuSt">${[["","Sem reunião"],["marcada","Marcada"],["feita","Feita"],["nao_compareceu","Não compareceu"],["remarcar","Remarcar"]].map(([v,n]) => `<option value="${v}"${(c.reuniao_status || "") === v ? " selected" : ""}>${n}</option>`).join("")}</select>
+    <label>Próximo passo</label><input type="text" id="gProx" value="${esc(c.proximo_passo || "")}" placeholder="Ex.: mandar link da agenda">
+    <label>Data do próximo passo</label><input type="date" id="gProxEm" value="${esc(c.proximo_em || "")}">
+    <label>Notas</label><textarea id="gNotas">${esc(c.notas || "")}</textarea>
+    <label>Histórico</label><ul class="hist">${(c.historico || []).slice().reverse().map(x => `<li>${esc(D.etapas.find(e => e.id === x.etapa)?.nome || x.etapa)} · ${esc(x.em.slice(0, 16).replace("T", " "))} · ${x.por === "manual" ? "à mão" : "automático"}</li>`).join("")}</ul>`;
+  g.hidden = false;
+  $("fechar").onclick = () => { g.hidden = true; aberto = null; };
+  $("gEtapa").onchange = async e => { if (await post("/api/mover", {h, etapa: e.target.value})) { toast("Etapa salva"); render(); abrir(h); } };
+  $("gNotas").onchange = async e => { if (await post("/api/nota", {h, notas: e.target.value})) toast("Notas salvas"); };
+  const prox = async () => { if (await post("/api/proximo", {h, proximo_passo: $("gProx").value, proximo_em: $("gProxEm").value})) { toast("Próximo passo salvo"); render(); } };
+  const reu = async () => { if (await post("/api/reuniao", {h, reuniao_em: $("gReu").value, reuniao_status: $("gReuSt").value || ($("gReu").value ? "marcada" : "")})) { toast("Reunião salva"); render(); abrir(h); } };
+  $("gReu").onchange = reu; $("gReuSt").onchange = reu;
+  $("gProx").onchange = prox; $("gProxEm").onchange = prox;
+}
+function renderFiltros() {
+  const n = Object.values(sel).reduce((s, v) => s + v.size, 0);
+  $("bFiltros").textContent = n ? `Filtros (${n})` : "Filtros";
+  if ($("filtros").hidden) return;
+  const base = D.contatos.filter(c => (!fTexto || c.texto === fTexto) && (!busca || (c.h + " " + (c.nome || "")).toLowerCase().includes(busca)) && (!foco || grupoDe(c) === foco));
+  $("filtros").innerHTML = GRUPOS_F.map(g => {
+    const cont = {};
+    for (const c of base) if (passaFlags(c, g)) for (const v of (c.flags?.[g] || [])) cont[v] = (cont[v] || 0) + 1;
+    const todos = [...new Set(D.contatos.flatMap(c => c.flags?.[g] || []))].sort((a, b) => (cont[b] || 0) - (cont[a] || 0));
+    if (!todos.length) return "";
+    return `<div class="g"><span>${esc(g)}</span>${todos.map(v => `<button class="fl" data-fl="${esc(g)}|${esc(v)}" aria-pressed="${!!sel[g]?.has(v)}"${!cont[v] && !sel[g]?.has(v) ? " disabled" : ""}>${esc(v)}<i>${cont[v] || 0}</i></button>`).join("")}</div>`;
+  }).join("") + (n ? '<div class="g"><span></span><button class="btn" data-limpar>Limpar filtros</button></div>' : "");
+}
 function render() {
+  renderFiltros();
   renderFunil();
   if (!$("kanban").hidden) renderKanban();
   else renderMercado();
@@ -296,6 +368,9 @@ $("recarregar").onclick = async () => {
   await carregar(); toast(msg);
 };
 document.addEventListener("click", async e => {
+  const fl = e.target.closest("[data-fl]"); if (fl) { const [g, v] = fl.dataset.fl.split("|"); const s = sel[g] ||= new Set(); s.has(v) ? s.delete(v) : s.add(v); render(); return; }
+  if (e.target.closest("[data-limpar]")) { sel = {}; render(); return; }
+  if (e.target.closest("#bFiltros")) { $("filtros").hidden = !$("filtros").hidden; render(); return; }
   const fo = e.target.closest("[data-foco]"); if (fo) { foco = foco === fo.dataset.foco ? "" : fo.dataset.foco; render(); return; }
   const m = e.target.closest("[data-mais]"); if (m) { abertos[m.dataset.mais] = true; renderKanban(); return; }
   const mt = e.target.closest("[data-mais-tudo]"); if (mt) { abertos[mt.dataset.maisTudo] = "tudo"; renderKanban(); return; }
