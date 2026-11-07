@@ -53,6 +53,12 @@ class B:
                 if tk.startswith("**") and not tk.endswith("**"): em = k
                 if tk.endswith("**"): em = 0
             linhas.append({"n": n, "p": p})
+            # som de legenda (Diego, 07/11): só nas palavras de destaque (musgo); o traço ganha um sopro
+            kw = [x for x in p if len(x) > 2]
+            if kw and n in ("titulo", "destaque"):
+                t0 = kw[0][1] + .02
+                if all(abs(t0 - e["at"]) > .5 for e in s.sfx): s.sfx.append({"at": round(max(0, t0), 3), "type": "texto", "g": .55})
+                if any(x[2] == 2 for x in kw): s.sfx.append({"at": round(t0 + .17, 3), "type": "marca", "g": .35})
         b = {"linhas": linhas}
         if at is not None: b["at"] = round(at, 3)
         return b
@@ -69,6 +75,8 @@ class B:
         return c
     def salvar(s, nome, legenda, logo_at, extra=None, fim=None):
         assert s.k == len(s.w), f"{s.r}: legenda usou {s.k} de {len(s.w)} palavras ({s.w[s.k:][:5]})"
+        outros = [e["at"] for e in s.sfx if e["type"] not in ("texto", "marca", "tick")]
+        s.sfx = [e for e in s.sfx if e["type"] not in ("texto",) or all(abs(e["at"] - o) > .45 for o in outros)]
         dur = round(max(s.dur_voz + 1.4, fim or 0), 2); s.cenas[-1]["ate"] = dur
         b = {"duration": dur, "fps": 30, "voz": "ElevenLabs · Fernanda", "roteiro": s.r, "segments": [], "sfx": s.sfx,
              "vo": [{"at": s.w[0][1], "end": s.dur_voz, "text": " ".join(x[0] for x in s.w)}],

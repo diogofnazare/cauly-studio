@@ -97,7 +97,17 @@ def caneta(d=0.5):
     borda = np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.06)
     return y * tr * borda * 0.35
 
-SONS = {"caneta": caneta, "plim": plim, "notif": notif, "tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser, "clack": clack, "beep": beep}
+def texto(d=0.11):  # entrada de legenda: "tóc" curto e limpo (ataque de ruído + nota que cai um pouco)
+    n = int(d * SR); t = np.arange(n) / SR
+    tom = np.sin(2 * np.pi * (1500 * t - 2200 * t * t)) * np.exp(-t * 48) * 0.55
+    ata = rng.standard_normal(n) * np.exp(-t * 400) * 0.35
+    corpo = np.sin(2 * np.pi * 420 * t) * np.exp(-t * 60) * 0.35
+    return tom + ata + corpo
+
+def marca(d=0.26):  # traço que se desenha embaixo da palavra: sopro agudo e curto
+    return whoosh(d, 2500, 9000) * 0.55
+
+SONS = {"texto": texto, "marca": marca, "caneta": caneta, "plim": plim, "notif": notif, "tick": tick, "click": click, "buzz": buzz, "pop": pop, "thump": thump, "whoosh": whoosh, "riser": riser, "clack": clack, "beep": beep}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("brief"); ap.add_argument("--voice", required=True); ap.add_argument("--out", required=True)
