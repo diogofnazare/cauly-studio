@@ -61,7 +61,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .heat td { text-align: center; border-radius: 6px; font-size: 12px; font-variant-numeric: tabular-nums; padding: 8px 4px; cursor: pointer; border: 0; }
 .heat td.nome { text-align: left; cursor: default; font-weight: 600; }
 .legenda { font-size: 12px; color: var(--muted); }
-.filtros { margin: 8px 16px 0; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; display: grid; gap: 6px; }
+.filtros { max-height: 46vh; overflow-y: auto; margin: 8px 16px 0; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; display: grid; gap: 6px; }
 .filtros .g { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .filtros .g > span { font-size: 12px; font-weight: 700; color: var(--muted); width: 118px; flex: 0 0 118px; }
 .fl { border: 1px solid var(--ui-border); background: var(--paper); border-radius: 999px; padding: 2px 9px; font: 12px var(--sans); cursor: pointer; color: var(--ink-2); }
@@ -125,6 +125,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 <section class="topo" id="topo"></section>
 <div class="numeros" id="numeros-linha"></div>
 <section class="filtros" id="filtros" hidden></section>
+<div class="numeros" id="ativos" hidden></div>
 <main id="kanban" class="board"></main>
 <main id="mercado" class="painel" hidden></main>
 <aside class="gaveta" id="gaveta" hidden></aside>
@@ -335,15 +336,19 @@ function abrir(h) {
 function renderFiltros() {
   const n = Object.values(sel).reduce((s, v) => s + v.size, 0);
   $("bFiltros").textContent = n ? `Filtros (${n})` : "Filtros";
+  $("ativos").innerHTML = n ? "Filtrando: " + Object.entries(sel).flatMap(([g, vs]) => [...vs].map(v => `<button class="fl" aria-pressed="true" data-fl="${esc(g)}|${esc(v)}" title="Tirar">${esc(g)}: ${esc(v)} ×</button>`)).join(" ") + ' <button class="fl" data-limpar>Limpar</button>' : "";
+  $("ativos").hidden = !n;
   if ($("filtros").hidden) return;
   const base = D.contatos.filter(c => (!fTexto || c.texto === fTexto) && (!busca || (c.h + " " + (c.nome || "")).toLowerCase().includes(busca)) && (!foco || grupoDe(c) === foco));
   $("filtros").innerHTML = GRUPOS_F.map(g => {
     const cont = {};
     for (const c of base) if (passaFlags(c, g)) for (const v of (c.flags?.[g] || [])) cont[v] = (cont[v] || 0) + 1;
-    const todos = [...new Set(D.contatos.flatMap(c => c.flags?.[g] || []))].sort((a, b) => (cont[b] || 0) - (cont[a] || 0));
+    const ordem = (D.ordem_flags || {})[g] || [];
+    const pos = v => { const i = ordem.indexOf(v); return i < 0 ? 999 : i; };
+    const todos = [...new Set(D.contatos.flatMap(c => c.flags?.[g] || []))].sort((a, b) => (pos(a) - pos(b)) || a.localeCompare(b, "pt"));
     if (!todos.length) return "";
     return `<div class="g"><span>${esc(g)}</span>${todos.map(v => `<button class="fl" data-fl="${esc(g)}|${esc(v)}" aria-pressed="${!!sel[g]?.has(v)}"${!cont[v] && !sel[g]?.has(v) ? " disabled" : ""}>${esc(v)}<i>${cont[v] || 0}</i></button>`).join("")}</div>`;
-  }).join("") + (n ? '<div class="g"><span></span><button class="btn" data-limpar>Limpar filtros</button></div>' : "");
+  }).join("") + `<div class="g"><span></span>${n ? '<button class="btn" data-limpar>Limpar filtros</button>' : ""}<button class="btn" id="fecharFiltros">Fechar</button></div>`;
 }
 function render() {
   renderFiltros();
@@ -370,6 +375,7 @@ $("recarregar").onclick = async () => {
 document.addEventListener("click", async e => {
   const fl = e.target.closest("[data-fl]"); if (fl) { const [g, v] = fl.dataset.fl.split("|"); const s = sel[g] ||= new Set(); s.has(v) ? s.delete(v) : s.add(v); render(); return; }
   if (e.target.closest("[data-limpar]")) { sel = {}; render(); return; }
+  if (e.target.closest("#fecharFiltros")) { $("filtros").hidden = true; render(); return; }
   if (e.target.closest("#bFiltros")) { $("filtros").hidden = !$("filtros").hidden; render(); return; }
   const fo = e.target.closest("[data-foco]"); if (fo) { foco = foco === fo.dataset.foco ? "" : fo.dataset.foco; render(); return; }
   const m = e.target.closest("[data-mais]"); if (m) { abertos[m.dataset.mais] = true; renderKanban(); return; }

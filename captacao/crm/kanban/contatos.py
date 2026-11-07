@@ -204,6 +204,15 @@ def visiveis(cs):
 
 NOME_ABORDAGEM = {"webdiet-curto": "Curto WebDiet", "engajadas": "Engajadas", "sair": "Quer sair", "cobranca": "Cobrança", "suporte": "Suporte",
                   "recursos": "Recursos", "frias-a": "Frias A", "frias-b": "Frias B", "satisfeitas": "Satisfeitas", "anterior": "Antes das filas"}
+ORDEM_FLAG = {
+    "Bola com": ["Com a gente", "Com ela", "Reunião marcada", "Sem resposta à 1ª", "Encerrado"],
+    "Interesse": ["Quente", "Morno", "Frio", "Não"],
+    "O que ela pediu": ["Ver em call", "Testar sozinha", "Entender o que é", "Preço", "Se funciona com o WebDiet", "Dúvida de produto", "Deu horário ou data"],
+    "Objeção": ["Preço", "Sem tempo", "Acabou de trocar", "Usa outra ferramenta", "Estudante", "Tem software próprio"],
+    "Reunião": ["Horário em negociação", "Marcada", "Remarcar", "Confirmar se aconteceu", "Feita"],
+    "Follow-up": ["Vence hoje", "Nenhum enviado", "FU1 enviado", "FU2 enviado"],
+    "Tempo parado": ["0-1 d", "2-4 d", "5-9 d", "10+ d"],
+}
 GRUPOS_FLAG = ["Bola com", "Tempo parado", "Interesse", "O que ela pediu", "Objeção", "Reunião", "Follow-up", "Ferramenta", "Abordagem"]
 _PEDIU = [
     ("Entender o que é", r"o que seria|como funciona|o que [eé]\b|qual seria o app|seria tipo|com quem fal|o que seria a cauly"),
@@ -243,11 +252,11 @@ def flags(c):
     elif a.get("acao") in ("responder", "confirmar", "remarcar"):
         f["Bola com"] = ["Com a gente"]
     elif e in ("reuniao", "reuniao_feita"):
-        f["Bola com"] = ["Reunião em andamento"]
+        f["Bola com"] = ["Reunião marcada"]
     else:
         f["Bola com"] = ["Com ela"]
     fx = _faixa(_dias(c.get("ultima_em") or c.get("enviado_em")))
-    if fx and e not in TERMINAIS:
+    if fx and e not in TERMINAIS and e != "enviada":
         f["Tempo parado"] = [fx]
     pediu = [n for n, rx in _PEDIU if re.search(rx, txt)]
     if "quer_testar" in sinais and "Testar sozinha" not in pediu:
@@ -263,7 +272,7 @@ def flags(c):
         f["Objeção"] = obj
     if e in ("sem_interesse", "outra_plataforma", "nao_entregue"):
         f["Interesse"] = ["Não"]
-    elif e in ("reuniao", "reuniao_feita") or set(pediu) & {"Ver em call", "Testar sozinha", "Preço", "Deu horário ou data"}:
+    elif e in ("reuniao", "reuniao_feita") or set(pediu) & {"Testar sozinha", "Preço", "Deu horário ou data"}:
         f["Interesse"] = ["Quente"]
     elif (c.get("n_dela") or 0) or e != "enviada":
         f["Interesse"] = ["Frio"] if f["Bola com"] == ["Com ela"] and (_dias(c.get("ultima_em")) or 0) >= 10 else ["Morno"]

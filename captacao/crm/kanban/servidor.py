@@ -38,7 +38,7 @@ class H(SimpleHTTPRequestHandler):
             cs = C.com_ajustes()
             return self._json({"etapas": [{"id": e, "nome": n, "rank": r} for e, n, r in C.ETAPAS],
                                "contatos": list(cs.values()), "funil": C.funil(cs), "modelos": C.MODELOS,
-                               "cadencia": C.CADENCIA, "inicio": C.DATA_INICIO})
+                               "cadencia": C.CADENCIA, "ordem_flags": C.ORDEM_FLAG, "inicio": C.DATA_INICIO})
         if self.path.startswith("/api/persona"):
             try:
                 return self._json(json.load(open(os.path.join(AQUI, "persona.json"), encoding="utf-8")))
