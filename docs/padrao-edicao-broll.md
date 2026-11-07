@@ -1,0 +1,43 @@
+# Padrão de edição com b-roll (07/11/2026)
+
+Referência do Diego: vídeo do YouTube IUm5BYsTL8c, estudado quadro a quadro. A análise completa e 22 quadros estão no
+cauly-acervo, branch `referencia/edicao-youtube-IUm5BYsTL8c` (`ANALISE.md`). É material de terceiros e serve só de
+referência: nada dele entra numa peça. O assunto do vídeo não importa; o que vale é a **linguagem de edição**.
+
+O que o Diego gostou: edição limpa, fundo claro com animações, texto que aparece rápido e vídeos encaixados no meio.
+O que muda: fundo, fonte e motion seguem a Cauly. Vale para todo o rebranding, inclusive qualquer edição com b-roll.
+
+Template: `templates/reels-broll`. Gerador: `engine/tools/geradores/briefs_b.py`. Pipeline: `engine/tools/geradores/refazer_b.sh`.
+
+## Tradução para a marca
+
+| Na referência | Na Cauly |
+|---|---|
+| Papel off-white com grade e vinheta | `--paper` → `--surface`, grade de 54 px em `--border`, vinheta suave |
+| Preto com grade | `--night` com grade em `--ink-2` |
+| Vermelho radial para impacto | musgo radial (`--moss` → noite) |
+| Vídeo tingido de vermelho em tela cheia | b-roll em preto e branco tingido de musgo, com sombra nas bordas |
+| Vermelho como cor única de destaque | musgo (`--moss`; `--green-soft` no escuro) |
+| Setup itálico pequeno | Plus Jakarta Sans 500, minúsculas como falado. Sem itálico (regra da marca) |
+| Título condensado em caixa-alta | DM Serif Display |
+| Destaque itálico pesado | DM Serif Display em musgo, com traço que se desenha na palavra que conclui |
+| Polaroide, sticker em meio-tom, card 3D | polaroide que cai, bilhete em perspectiva com anel desenhado, vídeo encaixado em moldura branca. Sem telas da plataforma |
+| Pílulas vermelhas com pop | pílulas musgo (ou papel) com pop de 0 a 110 a 100% |
+
+## Regras
+
+1. **Um fundo por cena, alternando:** claro, escuro, claro, musgo... O b-roll em tela cheia entra no gancho e na virada.
+2. **Cerca de 3 cenas a cada 10 s**, com algo novo na tela a cada segundo.
+3. **Legenda dinâmica:** cada palavra entra no tempo em que é falada (fade de 0,2 s, sem deslizar nem escalar). O tempo
+   vem do Parakeet sobre a narração inteira (`assets/audio/<r>/voz.palavras.json`). Um bloco de até 4 linhas por vez; o
+   bloco some 0,16 s antes do corte.
+4. **Duas faixas no 9:16:** texto no terço de cima (alinhado à esquerda) e objeto no meio (y 740 a 1390). Texto puro e
+   b-roll em tela cheia ficam centralizados.
+5. **Vídeo encaixado:** 810 px de largura, moldura branca de 10 px, canto reto, etiqueta musgo no canto (o assunto, nunca
+   a fonte), entra em fade de 0,3 s começando 3% maior. Só o objeto se mexe; a cena fica parada.
+6. **Transições:** corte seco na maioria; flash claro de 4 quadros; mergulho no escuro nas viradas; uma fusão por vídeo.
+   Nada de zoom de transição, whip ou shake.
+7. **Som:** trilha baixa constante (-20 dB) e efeito só na troca de cena (whoosh no flash, grave no mergulho e no musgo,
+   pop nas pílulas, estalo na polaroide). Nunca um efeito por palavra.
+8. **B-roll:** só de fonte livre (Pexels, Pixabay) ou do time, sempre do acervo e com link de origem. Fica no máximo um
+   terço das cenas; o resto é motion próprio (polaroide, bilhete, pílulas, texto).

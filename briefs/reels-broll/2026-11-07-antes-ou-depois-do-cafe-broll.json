@@ -1,0 +1,999 @@
+{
+ "duration": 39.68,
+ "fps": 30,
+ "voz": "ElevenLabs · Fernanda",
+ "roteiro": "r1",
+ "segments": [],
+ "sfx": [
+  {
+   "at": 1.96,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 2.4499999999999997,
+   "type": "clack",
+   "g": 0.25
+  },
+  {
+   "at": 10.5,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 13.389999999999999,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 15.58,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 16.56,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 18.24,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 19.22,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 24.07,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.7
+  },
+  {
+   "at": 27.29,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 31.16,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 35.92,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 38.01,
+   "type": "pop",
+   "g": 0.5
+  }
+ ],
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 38.28,
+   "text": "Ela falou do remédio que toma. Só não lembro se era antes ou depois do café. A Marina contou que toma remédio pra tireoide todo dia e treina antes do trabalho. Você anotou o remédio no canto da folha. Agora o plano dela está aberto. E aí, antes do café? Ou depois? Isso muda o café da manhã inteiro. E a resposta ficou na consulta. Ela contou. Só não chegou até o plano. Você também tem esse problema? A gente quer resolver isso. A gente está selecionando poucas nutricionistas para testar o que estamos construindo. Quer testar? Chama a gente no direct."
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "fundo": "video",
+   "src": "assets/acervo/video/pexels/escrita-noite.webm",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Ela",
+          -1
+         ],
+         [
+          "falou",
+          0.3
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "do",
+          0.62
+         ],
+         [
+          "remédio",
+          0.78,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "que",
+          1.26
+         ],
+         [
+          "toma.",
+          1.5
+         ]
+        ]
+       }
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "ate": 2.08
+  },
+  {
+   "de": 2.08,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "polaroide",
+    "src": "assets/acervo/foto/pexels/15774255.jpg",
+    "legenda": "café da manhã",
+    "rot": -3,
+    "at": 2.13
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "só",
+          2.14
+         ],
+         [
+          "não",
+          2.38
+         ],
+         [
+          "lembro",
+          2.54
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "se",
+          2.94
+         ],
+         [
+          "era",
+          3.1
+         ],
+         [
+          "antes",
+          3.34
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "ou",
+          3.82
+         ],
+         [
+          "depois",
+          3.98
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "do",
+          4.38
+         ],
+         [
+          "café.",
+          4.54,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 5.18
+  },
+  {
+   "de": 5.18,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/video/pexels/caneta-papel.webm",
+    "tag": "na consulta"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          5.26
+         ],
+         [
+          "Marina",
+          5.42
+         ],
+         [
+          "contou",
+          5.9
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "que",
+          6.3
+         ],
+         [
+          "toma",
+          6.46
+         ],
+         [
+          "remédio",
+          6.7
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "pra",
+          7.02
+         ],
+         [
+          "tireoide",
+          7.26,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "todo",
+          7.98
+         ],
+         [
+          "dia,",
+          8.3
+         ],
+         [
+          "e",
+          8.78
+         ],
+         [
+          "treina",
+          8.94
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "antes",
+          9.5
+         ],
+         [
+          "do",
+          9.82
+         ],
+         [
+          "trabalho.",
+          9.98,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 10.62
+  },
+  {
+   "de": 10.62,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "nota",
+    "linhas": [
+     "Marina",
+     "tireoide",
+     "treina cedo"
+    ],
+    "canto": "remédio",
+    "anel": 11.62
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "você",
+          10.7
+         ],
+         [
+          "anotou",
+          10.94
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "o",
+          11.42
+         ],
+         [
+          "remédio,",
+          11.5,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "setup",
+        "p": [
+         [
+          "no",
+          12.14
+         ],
+         [
+          "canto",
+          12.3
+         ],
+         [
+          "da",
+          12.7
+         ],
+         [
+          "folha.",
+          12.86
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 13.44
+  },
+  {
+   "de": 13.44,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/video/pexels/abajur.webm",
+    "tag": "o plano dela",
+    "at": 13.54
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "agora",
+          13.5
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "o",
+          13.9
+         ],
+         [
+          "plano",
+          14.06
+         ],
+         [
+          "dela",
+          14.38
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "está",
+          14.7
+         ],
+         [
+          "aberto.",
+          14.94,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 15.58
+  },
+  {
+   "de": 15.58,
+   "fundo": "musgo",
+   "obj": {
+    "tipo": "pilulas",
+    "itens": [
+     {
+      "txt": "antes do café",
+      "at": 16.56,
+      "y": 860,
+      "x": -70,
+      "rot": -3
+     },
+     {
+      "txt": "depois do café",
+      "at": 18.24,
+      "y": 1040,
+      "x": 60,
+      "rot": 2,
+      "clara": true
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          15.66
+         ],
+         [
+          "aí,",
+          15.9
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "antes",
+          16.54
+         ],
+         [
+          "do",
+          16.94
+         ],
+         [
+          "café?",
+          17.1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "ou",
+          18.22
+         ],
+         [
+          "depois?",
+          18.62,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 19.34
+  },
+  {
+   "de": 19.34,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/video/pexels/pratos-mesa.webm",
+    "tag": "café da manhã"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "isso",
+          19.42
+         ],
+         [
+          "muda",
+          19.82
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "o",
+          20.14
+         ],
+         [
+          "café",
+          20.22
+         ],
+         [
+          "da",
+          20.54
+         ],
+         [
+          "manhã",
+          20.7
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "inteiro.",
+          21.1,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 21.9
+  },
+  {
+   "de": 21.9,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/video/pexels/caderno-anotacao.webm",
+    "tag": "na consulta"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          21.98
+         ],
+         [
+          "a",
+          22.22
+         ],
+         [
+          "resposta",
+          22.3
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "ficou",
+          22.86
+         ],
+         [
+          "na",
+          23.26
+         ],
+         [
+          "consulta.",
+          23.42,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 24.17
+  },
+  {
+   "de": 24.17,
+   "entra": "fusao",
+   "fundo": "video",
+   "src": "assets/acervo/video/pexels/luminaria.webm",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Ela",
+          24.3
+         ],
+         [
+          "contou.",
+          24.62
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "só",
+          25.58
+         ],
+         [
+          "não",
+          25.9
+         ],
+         [
+          "chegou",
+          26.06
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "até",
+          26.46
+         ],
+         [
+          "o",
+          26.62
+         ],
+         [
+          "plano.",
+          26.78,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 27.34
+  },
+  {
+   "de": 27.34,
+   "entra": "mergulho",
+   "fundo": "claro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Você",
+          27.42
+         ],
+         [
+          "também",
+          27.74
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tem",
+          28.06
+         ],
+         [
+          "esse",
+          28.3
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "problema?",
+          28.62,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          29.34
+         ],
+         [
+          "gente",
+          29.5
+         ],
+         [
+          "quer",
+          29.82
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "resolver",
+          30.14
+         ],
+         [
+          "isso.",
+          30.78,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 31.28
+  },
+  {
+   "de": 31.28,
+   "entra": "flash",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/video/pexels/janela-sol.webm",
+    "tag": "teste"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          31.34
+         ],
+         [
+          "gente",
+          31.42
+         ],
+         [
+          "está",
+          31.74
+         ],
+         [
+          "selecionando",
+          31.9
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "poucas",
+          32.7,
+          1
+         ],
+         [
+          "nutricionistas",
+          33.1
+         ]
+        ]
+       },
+       {
+        "n": "setup",
+        "p": [
+         [
+          "pra",
+          33.98
+         ],
+         [
+          "testar",
+          34.14
+         ],
+         [
+          "o",
+          34.54
+         ],
+         [
+          "que",
+          34.7
+         ],
+         [
+          "estamos",
+          34.86
+         ],
+         [
+          "construindo.",
+          35.1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 35.92
+  },
+  {
+   "de": 35.92,
+   "fundo": "musgo",
+   "obj": {
+    "tipo": "pilulas",
+    "itens": [
+     {
+      "txt": "Quero testar",
+      "at": 38.01,
+      "y": 940,
+      "rot": -2,
+      "clara": true
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Quer",
+          35.98
+         ],
+         [
+          "testar?",
+          36.3,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "chama",
+          36.86
+         ],
+         [
+          "a",
+          37.26
+         ],
+         [
+          "gente",
+          37.34
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "no",
+          37.58
+         ],
+         [
+          "direct.",
+          37.74,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 39.68
+  }
+ ],
+ "logo": {
+  "at": 38.38
+ },
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Antes do café ou depois? A paciente contou na consulta, e a resposta muda o café da manhã inteiro.\n\nO que ela diz na conversa nem sempre chega até o plano. Você também tem esse problema? A gente quer resolver isso. Estamos selecionando poucas nutricionistas para testar o que estamos construindo: chama a gente no direct.\n\nE você, lembraria? Comenta antes ou depois.",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoclinica",
+   "#prescricaonutricional",
+   "#consultorionutricional",
+   "#vidadenutricionista"
+  ],
+  "alt": "Vídeo com fundo de papel quadriculado, cenas no escuro e b-roll em moldura branca, texto em serifa entrando no tempo da voz: uma paciente contou do remédio da tireoide e a nutricionista não lembra se era antes ou depois do café na hora de montar o plano."
+ }
+}
