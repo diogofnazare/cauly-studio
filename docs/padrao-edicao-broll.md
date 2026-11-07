@@ -75,3 +75,15 @@ shutter, objeto, celular, ambiente), com link e autor no `catalogo.json`.
 `sfx.py` usa a biblioteca por padrão (tabela `LIB`: tipo do brief → arquivo; pico alinhado ao momento do evento e
 volume casado com o som gerado); `--sons codigo` volta aos sons gerados. Os dois ambientes ainda não foram ouvidos:
 conferir se não há voz ao fundo antes de usar.
+
+## Reels de 20 a 30 s, duas vozes e sons por destaque (07/11, 14:38)
+- Estrutura em 4 tempos (gancho 0-3 s, história 3-15, ferroada 15-19, fecho 19-28), 65 a 80 palavras. Doc:
+  https://claude.ai/artifact/49G5jxzNHN5W74PfQNXhDw
+- Vozes padrão (Diego): **Will** (ElevenLabs CstacWqMhJQlnfLPxRG4) narra a história e a dor; **Roberta**
+  (RGymW84CSmfVugnA5tvA) é o pensamento da nutri, quando o vídeo está no lugar dela.
+- Som da legenda por tipo (briefs_b.py → sfx.py): palavra comum seca; primeira linha grande do bloco `linha`
+  (sopro baixo); palavra em musgo `texto` (pop-minimal); musgo terminando em "?" `pergunta` (pop duplo); traço
+  `marca` + `conclui` (pop tonal no fim); itens em sequência com `st` (meio tom acima a cada item). Um som de legenda
+  a cada 0,35 s no máximo, e nenhum a menos de 0,45 s de uma troca de cena.
+- Card girando (`giro` na cena: `{src, at, x, y, w, rot, vel, sai}`): quadrado com foto, entra com pop e gira devagar.
+  Padrão no canto de baixo do vídeo encaixado (x 820, y 1210, 180 px), dentro da área útil.

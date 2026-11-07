@@ -40,6 +40,10 @@ class B:
         s.w = out; s.k = 0; s.cenas = []; s.sfx = []
     def t(s, k=None): return s.w[s.k if k is None else k][1]
     def pula(s, n): s.k += n
+    LEG = ("texto", "linha", "pergunta", "marca", "conclui")
+    def som(s, at, tipo, g, gap=.35):
+        """Som de legenda: no máximo um a cada `gap` s."""
+        if all(abs(at - e["at"]) > gap for e in s.sfx if e["type"] in s.LEG): s.sfx.append({"at": round(max(0, at), 3), "type": tipo, "g": g})
     def bloco(s, spec, at=None):
         linhas = []
         for part in spec.split(" | "):
@@ -53,12 +57,16 @@ class B:
                 if tk.startswith("**") and not tk.endswith("**"): em = k
                 if tk.endswith("**"): em = 0
             linhas.append({"n": n, "p": p})
-            # som de legenda (Diego, 07/11): só nas palavras de destaque (musgo); o traço ganha um sopro
-            kw = [x for x in p if len(x) > 2]
-            if kw and n in ("titulo", "destaque"):
-                t0 = kw[0][1] + .02
-                if all(abs(t0 - e["at"]) > .5 for e in s.sfx): s.sfx.append({"at": round(max(0, t0), 3), "type": "texto", "g": .55})
-                if any(x[2] == 2 for x in kw): s.sfx.append({"at": round(t0 + .17, 3), "type": "marca", "g": .35})
+            # som de legenda por tipo de destaque (Diego, 07/11 14:33; docs/padrao-edicao-broll.md): palavra comum entra
+            # seca; linha grande ganha um sopro baixo; palavra em musgo, um pop; "?" em musgo, pop duplo; traço, sopro + pop tonal
+            if n in ("titulo", "destaque") and p and not any(l["n"] in ("titulo", "destaque") for l in linhas[:-1]):
+                s.som(p[0][1] + .02, "linha", .22)
+            runs = [x for j, x in enumerate(p) if len(x) > 2 and (j == 0 or len(p[j - 1]) < 3)]
+            if n in ("titulo", "destaque"):
+                for x in runs:
+                    fim = next((y for y in p[p.index(x):] if len(y) > 2 and y[0].endswith("?")), None)
+                    s.som(x[1] + .02, "pergunta" if fim is not None and fim is x else "texto", .5)
+                    if x[2] == 2: s.sfx.append({"at": round(x[1] + .19, 3), "type": "marca", "g": .3}); s.sfx.append({"at": round(x[1] + .55, 3), "type": "conclui", "g": .4})
         b = {"linhas": linhas}
         if at is not None: b["at"] = round(at, 3)
         return b
@@ -70,13 +78,14 @@ class B:
         if e == "mergulho": s.sfx.append({"at": max(0, d - .05), "type": "thump", "g": .55})
         if e == "fusao": s.sfx.append({"at": max(0, d - .1), "type": "whoosh", "g": .3, "d": .7})
         if c.get("fundo") == "musgo": s.sfx.append({"at": d, "type": "thump", "g": .45})
-        for p in (c.get("obj") or {}).get("itens", []): s.sfx.append({"at": p["at"], "type": "pop", "g": .5})
+        for g in ([c["giro"]] if isinstance(c.get("giro"), dict) else c.get("giro") or []): s.sfx.append({"at": g.get("at", d), "type": "pop", "g": .35, "st": 3})
+        for i, p in enumerate((c.get("obj") or {}).get("itens", [])): s.sfx.append({"at": p["at"], "type": "pop", "g": .5, "st": i})
         if (c.get("obj") or {}).get("tipo") == "polaroide": s.sfx.append({"at": c["obj"].get("at", d) + .32, "type": "clack", "g": .25})
         return c
     def salvar(s, nome, legenda, logo_at, extra=None, fim=None):
         assert s.k == len(s.w), f"{s.r}: legenda usou {s.k} de {len(s.w)} palavras ({s.w[s.k:][:5]})"
-        outros = [e["at"] for e in s.sfx if e["type"] not in ("texto", "marca", "tick")]
-        s.sfx = [e for e in s.sfx if e["type"] not in ("texto",) or all(abs(e["at"] - o) > .45 for o in outros)]
+        outros = [e["at"] for e in s.sfx if e["type"] not in s.LEG + ("tick",)]
+        s.sfx = [e for e in s.sfx if e["type"] not in ("texto", "linha", "pergunta") or all(abs(e["at"] - o) > .45 for o in outros)]
         dur = round(max(s.dur_voz + 1.4, fim or 0), 2); s.cenas[-1]["ate"] = dur
         b = {"duration": dur, "fps": 30, "voz": "ElevenLabs · Fernanda", "roteiro": s.r, "segments": [], "sfx": s.sfx,
              "vo": [{"at": s.w[0][1], "end": s.dur_voz, "text": " ".join(x[0] for x in s.w)}],
