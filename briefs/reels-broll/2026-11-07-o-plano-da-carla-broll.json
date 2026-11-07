@@ -1,0 +1,1276 @@
+{
+ "duration": 37.81,
+ "fps": 30,
+ "voz": "ElevenLabs · Roberta (a nutri) e Will (narrador)",
+ "roteiro": "r5",
+ "segments": [],
+ "sfx": [
+  {
+   "at": 3.84,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 4.4,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 5.45,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 5.81,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 0.02,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 1.8199999999999998,
+   "type": "caneta",
+   "g": 0.3,
+   "d": 0.3
+  },
+  {
+   "at": 2.0300000000000002,
+   "type": "caneta",
+   "g": 0.3,
+   "d": 0.45
+  },
+  {
+   "at": 7.92,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 9.45,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 9.81,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 5.72,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 7.36,
+   "type": "whoosh",
+   "g": 0.2,
+   "d": 0.5
+  },
+  {
+   "at": 9.069999999999999,
+   "type": "pop",
+   "g": 0.4,
+   "st": 0
+  },
+  {
+   "at": 15.52,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 16.4,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 17.52,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 18.33,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 18.69,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 9.629999999999999,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 11.34,
+   "type": "pop",
+   "g": 0.4,
+   "st": 0
+  },
+  {
+   "at": 12.82,
+   "type": "caneta",
+   "g": 0.3,
+   "d": 0.3
+  },
+  {
+   "at": 18.06,
+   "type": "pop",
+   "g": 0.4,
+   "st": 2
+  },
+  {
+   "at": 20.0,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 22.48,
+   "type": "pergunta",
+   "g": 0.5
+  },
+  {
+   "at": 21.55,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 21.93,
+   "type": "riser",
+   "g": 0.25,
+   "d": 1.2
+  },
+  {
+   "at": 24.96,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 26.48,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 27.04,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 27.21,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 27.57,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 23.029999999999998,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.7
+  },
+  {
+   "at": 29.12,
+   "type": "pergunta",
+   "g": 0.5
+  },
+  {
+   "at": 30.4,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 27.79,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 32.08,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 31.0,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 33.64,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 33.76,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 34.21000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.28000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.35000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.42000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.49000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.56000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.63000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.70000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.77000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.84000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 34.91000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 35.260000000000005,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 35.96000000000001,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.4
+  }
+ ],
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 35.19,
+   "text": "Copiei o plano da Carla para montar o da Lívia. E passei a tarde tirando a Carla de dentro dele. Na ficha, as duas pareciam iguais, só que não eram. O frango do almoço era da Carla. A Lívia é vegetariana. E quando achei que tinha acabado, ainda sobrou um sem lactose, também da Carla. E enquanto isso, a Lívia mandou mensagem. O plano já saiu? Seria tão bom se o plano já nascesse da Lívia e não da Carla. Você também tem esse problema? A gente quer resolver isso e está chamando poucas nutricionistas para testar. Chama a gente no direct."
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "plano",
+    "at": -1,
+    "rotulo": "semana 1",
+    "nome": "Carla",
+    "sub": "Plano individual · revisão em 30 dias",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g"
+       },
+       {
+        "ic": "frango",
+        "txt": "Frango grelhado",
+        "qtd": "1 filé <em>·</em> 120 g"
+       },
+       {
+        "ic": "folha",
+        "txt": "Salada de folhas",
+        "qtd": "à vontade"
+       }
+      ],
+      "obs": "<b>Leite e derivados:</b> sempre sem lactose"
+     }
+    ],
+    "troca": {
+     "nome": "Lívia",
+     "risca": 1.8199999999999998,
+     "escreve": 2.0300000000000002,
+     "d": 0.45
+    }
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Copiei",
+          -1
+         ],
+         [
+          "o",
+          -1
+         ],
+         [
+          "plano",
+          -1
+         ],
+         [
+          "da",
+          -1
+         ],
+         [
+          "Carla",
+          -1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "pra",
+          1.34
+         ],
+         [
+          "montar",
+          1.5
+         ],
+         [
+          "o",
+          1.82
+         ],
+         [
+          "da",
+          1.9
+         ],
+         [
+          "Lívia.",
+          2.06,
+          1
+         ]
+        ]
+       }
+      ],
+      "at": 0
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          2.7
+         ],
+         [
+          "passei",
+          2.86
+         ],
+         [
+          "a",
+          3.34
+         ],
+         [
+          "tarde",
+          3.42
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tirando",
+          3.82
+         ],
+         [
+          "a",
+          4.22
+         ],
+         [
+          "Carla",
+          4.38,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "de",
+          4.78
+         ],
+         [
+          "dentro",
+          4.94
+         ],
+         [
+          "dele.",
+          5.26,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 360
+   },
+   "ate": 5.84
+  },
+  {
+   "de": 5.84,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "gemeas",
+    "junta": 7.36,
+    "separa": 9.069999999999999,
+    "fichas": [
+     {
+      "nome": "Carla",
+      "campos": [
+       [
+        "idade",
+        "32"
+       ],
+       [
+        "objetivo",
+        "emagrecer"
+       ],
+       [
+        "rotina",
+        "em casa"
+       ]
+      ],
+      "dif": [
+       "come",
+       "de tudo"
+      ]
+     },
+     {
+      "nome": "Lívia",
+      "campos": [
+       [
+        "idade",
+        "32"
+       ],
+       [
+        "objetivo",
+        "emagrecer"
+       ],
+       [
+        "rotina",
+        "em casa"
+       ]
+      ],
+      "dif": [
+       "come",
+       "sem carne"
+      ]
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "na",
+          5.9
+         ],
+         [
+          "ficha,",
+          6.14
+         ],
+         [
+          "as",
+          6.78
+         ],
+         [
+          "duas",
+          6.94
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "pareciam",
+          7.34
+         ],
+         [
+          "iguais.",
+          7.9,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "só",
+          8.7
+         ],
+         [
+          "que",
+          8.94
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "não",
+          9.1
+         ],
+         [
+          "eram.",
+          9.26,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 9.68
+  },
+  {
+   "de": 9.68,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "plano",
+    "at": -1,
+    "rotulo": "semana 1",
+    "nome": "Carla",
+    "sub": "Plano individual · revisão em 30 dias",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g"
+       },
+       {
+        "ic": "frango",
+        "txt": "Frango grelhado",
+        "qtd": "1 filé <em>·</em> 120 g",
+        "tag": {
+         "txt": "Carla",
+         "at": 11.34
+        },
+        "risca": 12.82
+       },
+       {
+        "ic": "folha",
+        "txt": "Salada de folhas",
+        "qtd": "à vontade"
+       }
+      ],
+      "obs": "<b>Leite e derivados:</b> sempre sem lactose",
+      "obsGrifa": 16.4,
+      "obsTag": {
+       "txt": "Carla",
+       "at": 18.06
+      }
+     }
+    ],
+    "troca": {
+     "nome": "Lívia",
+     "risca": -1,
+     "escreve": -1,
+     "d": 0.45
+    }
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "o",
+          9.74
+         ],
+         [
+          "frango",
+          9.9
+         ],
+         [
+          "do",
+          10.3
+         ],
+         [
+          "almoço",
+          10.54
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "era",
+          11.1
+         ],
+         [
+          "da",
+          11.26
+         ],
+         [
+          "Carla.",
+          11.42,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          11.98
+         ],
+         [
+          "Lívia",
+          12.14
+         ],
+         [
+          "é",
+          12.54
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "vegetariana.",
+          12.7,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          13.66
+         ],
+         [
+          "quando",
+          13.9
+         ],
+         [
+          "achei",
+          14.14
+         ],
+         [
+          "que",
+          14.46
+         ],
+         [
+          "tinha",
+          14.62
+         ],
+         [
+          "acabado,",
+          14.86
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "ainda",
+          15.5
+         ],
+         [
+          "sobrou",
+          15.82
+         ],
+         [
+          "um",
+          16.22
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "sem",
+          16.38,
+          1
+         ],
+         [
+          "lactose.",
+          16.62,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "também",
+          17.5
+         ],
+         [
+          "da",
+          17.98
+         ],
+         [
+          "Carla.",
+          18.14,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 18.8
+  },
+  {
+   "de": 18.8,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "plano",
+    "at": -1,
+    "rotulo": "semana 1",
+    "nome": "Carla",
+    "sub": "Plano individual · revisão em 30 dias",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g"
+       },
+       {
+        "ic": "frango",
+        "txt": "Frango grelhado",
+        "qtd": "1 filé <em>·</em> 120 g",
+        "tag": {
+         "txt": "Carla",
+         "at": -1
+        },
+        "risca": -1
+       },
+       {
+        "ic": "folha",
+        "txt": "Salada de folhas",
+        "qtd": "à vontade"
+       }
+      ],
+      "obs": "<b>Leite e derivados:</b> sempre sem lactose",
+      "obsGrifa": -1,
+      "obsTag": {
+       "txt": "Carla",
+       "at": -1
+      }
+     }
+    ],
+    "troca": {
+     "nome": "Lívia",
+     "risca": -1,
+     "escreve": -1,
+     "d": 0.45
+    }
+   },
+   "fala": {
+    "de": "Lívia · WhatsApp",
+    "txt": "Oi, o plano já saiu?",
+    "at": 21.55,
+    "x": 300,
+    "y": 1130,
+    "w": 640
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          18.86
+         ],
+         [
+          "enquanto",
+          19.1
+         ],
+         [
+          "isso,",
+          19.58
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "a",
+          19.98
+         ],
+         [
+          "Lívia",
+          20.14,
+          1
+         ],
+         [
+          "mandou",
+          20.54
+         ],
+         [
+          "mensagem:",
+          20.94
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "o",
+          21.58
+         ],
+         [
+          "plano",
+          21.74
+         ],
+         [
+          "já",
+          22.3
+         ],
+         [
+          "saiu?",
+          22.46,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 360
+   },
+   "ate": 23.13
+  },
+  {
+   "de": 23.13,
+   "entra": "fusao",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "plano",
+    "at": 23.230000000000004,
+    "rotulo": "semana 1",
+    "nome": "Lívia",
+    "sub": "Plano individual · vegetariana",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Grão-de-bico",
+        "qtd": "4 colheres <em>·</em> 120 g"
+       },
+       {
+        "ic": "folha",
+        "txt": "Salada de folhas",
+        "qtd": "à vontade"
+       }
+      ],
+      "obs": "<b>Pode trocar:</b> grão-de-bico por lentilha (120 g)"
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "seria",
+          23.26
+         ],
+         [
+          "tão",
+          23.74
+         ],
+         [
+          "bom",
+          23.98
+         ],
+         [
+          "se",
+          24.3
+         ],
+         [
+          "o",
+          24.54
+         ],
+         [
+          "plano",
+          24.62
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "já",
+          24.94
+         ],
+         [
+          "nascesse",
+          25.1,
+          1
+         ],
+         [
+          "da",
+          25.66
+         ],
+         [
+          "Lívia.",
+          25.82
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "e",
+          26.46
+         ],
+         [
+          "não",
+          26.62
+         ],
+         [
+          "da",
+          26.86
+         ],
+         [
+          "Carla.",
+          27.02,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 360
+   },
+   "ate": 27.84
+  },
+  {
+   "de": 27.84,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Você",
+          27.9
+         ],
+         [
+          "também",
+          28.3
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tem",
+          28.62
+         ],
+         [
+          "esse",
+          28.86
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "problema?",
+          29.1,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          29.66
+         ],
+         [
+          "gente",
+          29.82
+         ],
+         [
+          "quer",
+          30.06
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "resolver",
+          30.38
+         ],
+         [
+          "isso.",
+          30.86,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 31.12
+  },
+  {
+   "de": 31.12,
+   "entra": "flash",
+   "fundo": "claro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          31.18
+         ],
+         [
+          "está",
+          31.42
+         ],
+         [
+          "chamando",
+          31.66
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "poucas",
+          32.06,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "nutricionistas",
+          32.38
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "pra",
+          33.18
+         ],
+         [
+          "testar.",
+          33.34,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 33.76
+  },
+  {
+   "de": 33.76,
+   "entra": "flash",
+   "fundo": "musgo",
+   "obj": {
+    "tipo": "direct",
+    "texto": "Quero testar",
+    "digita": [
+     34.21000000000001,
+     34.96000000000001
+    ],
+    "envia": 35.260000000000005,
+    "at": 33.760000000000005,
+    "sai": 35.96000000000001,
+    "top": 230,
+    "w": 560
+   },
+   "ate": 37.81
+  }
+ ],
+ "logo": {
+  "at": 36.21,
+  "y": 880,
+  "fs": 104
+ },
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Copiei o plano da Carla para montar o da Lívia. Na ficha, as duas pareciam iguais. Só que não eram: o frango do almoço era da Carla, e ainda sobrou um sem lactose que também era dela.\n\nVocê também tem esse problema? A gente quer resolver isso. Estamos chamando poucas nutricionistas para testar: chama a gente no direct.\n\nDe quem foi o último plano que você copiou? Comenta.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#vidadenutricionista"
+  ],
+  "alt": "Vídeo com fundo de papel e cenas no escuro: um plano alimentar com o nome Carla riscado e Lívia escrito por cima, duas fichas iguais que se separam, o frango e o sem lactose marcados como da Carla, a mensagem da Lívia perguntando se o plano saiu e uma página nova com o nome dela; termina no direct do Instagram."
+ }
+}

@@ -430,6 +430,86 @@ def r4():
     b.salvar("2026-11-07-a-frase-da-porta-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
              voz="ElevenLabs · Roberta (a nutri) e Will (narrador)")
 
+def PLANO_ALMOCO(nome, sub, itens, obs, rotulo="semana 1", at=-1, troca=None, obsGrifa=None, obsTag=None):
+    o = {"tipo": "plano", "at": at, "rotulo": rotulo, "nome": nome, "sub": sub, "refeicoes": [
+        {"titulo": "Almoço", "nota": "todos os dias", "itens": itens, "obs": obs}]}
+    if troca: o["troca"] = troca
+    if obsGrifa is not None: o["refeicoes"][0]["obsGrifa"] = obsGrifa
+    if obsTag: o["refeicoes"][0]["obsTag"] = obsTag
+    return o
+
+def r5():
+    """"O plano da Carla" (07/11 18:24, dor B; roteiro revisado em 2 rodadas): para ganhar tempo a nutri parte do plano de uma
+    paciente parecida e passa a tarde tirando a outra de dentro dele. Roberta é a nutri, Will narra."""
+    b = B("r5", juntar=())
+    tp = lambda *bl: {"pos": "topo", "blocos": list(bl)}
+    ct = lambda *bl: {"pos": "centro", "blocos": list(bl)}
+    W = lambda i: b.w[i][1]
+    base = [{"ic": "xicara", "txt": "Arroz integral", "qtd": "4 colheres <em>·</em> 100 g"},
+            {"ic": "graos", "txt": "Feijão carioca", "qtd": "1 concha <em>·</em> 80 g"}]
+    sal = {"ic": "folha", "txt": "Salada de folhas", "qtd": "à vontade"}
+    obs_c = "<b>Leite e derivados:</b> sempre sem lactose"
+    # 1. gancho (Roberta): o plano da Carla, o nome riscado e "Lívia" escrito por cima
+    b1 = b.bloco("titulo:Copiei o plano da Carla | titulo:pra montar o da **Lívia.**", at=0)
+    for x in b1["linhas"][0]["p"]: x[1] = -1
+    tr = {"nome": "Lívia", "risca": W(8) - .1, "escreve": W(9) - .05, "d": .45}
+    frango = {"ic": "frango", "txt": "Frango grelhado", "qtd": "1 filé <em>·</em> 120 g"}
+    b.cena(de=0, fundo="escuro", obj=PLANO_ALMOCO("Carla", "Plano individual · revisão em 30 dias", base + [frango, sal], obs_c, troca=tr),
+           texto={**tp(b1, b.bloco("setup:e passei a tarde | titulo:tirando a **Carla** | titulo:de dentro **__dele.__**")), "top": 240, "altura": 360})
+    b.sfx += [{"at": 0.02, "type": "thump", "g": .5}, {"at": tr["risca"], "type": "caneta", "g": .3, "d": .3}, {"at": tr["escreve"], "type": "caneta", "g": .3, "d": .45}]
+    # 2. na ficha, iguais: duas fichas que se juntam e, no "não eram", se separam mostrando a diferença
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "gemeas", "junta": W(24), "separa": W(28) - .05, "fichas": [
+               {"nome": "Carla", "campos": [["idade", "32"], ["objetivo", "emagrecer"], ["rotina", "em casa"]], "dif": ["come", "de tudo"]},
+               {"nome": "Lívia", "campos": [["idade", "32"], ["objetivo", "emagrecer"], ["rotina", "em casa"]], "dif": ["come", "sem carne"]}]},
+           texto=tp(b.bloco("setup:na ficha, as duas | titulo:pareciam **iguais.**"), b.bloco("setup:só que | titulo:não **__eram.__**")))
+    b.sfx += [{"at": W(24), "type": "whoosh", "g": .2, "d": .5}, {"at": W(28) - .05, "type": "pop", "g": .4, "st": 0}]
+    # 3. tirando a Carla: o frango ganha a etiqueta "Carla" e é riscado; depois o "sem lactose" é grifado, também da Carla
+    d = b.t() - .08; tf = W(36); tl = W(50)
+    fr = {**frango, "tag": {"txt": "Carla", "at": tf - .1}, "risca": W(40) + .1}
+    b.cena(de=d, entra="mergulho", fundo="escuro", obj=PLANO_ALMOCO("Carla", "Plano individual · revisão em 30 dias", base + [fr, sal], obs_c,
+               troca={**tr, "risca": -1, "escreve": -1}, obsGrifa=tl, obsTag={"txt": "Carla", "at": W(54) - .1}),
+           texto={**tp(b.bloco("setup:o frango do almoço | titulo:era da **Carla.**"), b.bloco("setup:a Lívia é | titulo:**vegetariana.**"),
+                       b.bloco("setup:e quando achei que tinha acabado, | titulo:ainda sobrou um | destaque:**sem lactose.**"),
+                       b.bloco("titulo:também da **__Carla.__**")), "top": 240, "altura": 380})
+    b.sfx += [{"at": tf - .1, "type": "pop", "g": .4, "st": 0}, {"at": W(40) + .1, "type": "caneta", "g": .3, "d": .3},
+              {"at": W(54) - .1, "type": "pop", "g": .4, "st": 2}]
+    # 4. a mensagem: o plano ainda aberto e a Lívia perguntando
+    d = b.t() - .08; tm = W(62) - .05
+    b.cena(de=d, fundo="escuro", obj=PLANO_ALMOCO("Carla", "Plano individual · revisão em 30 dias", base + [{**fr, "tag": {"txt": "Carla", "at": -1}, "risca": -1}, sal], obs_c,
+               troca={**tr, "risca": -1, "escreve": -1}, obsGrifa=-1, obsTag={"txt": "Carla", "at": -1}),
+           fala={"de": "Lívia · WhatsApp", "txt": "Oi, o plano já saiu?", "at": tm, "x": 300, "y": 1130, "w": 640},
+           texto={**tp(b.bloco("setup:e enquanto isso, | titulo:a **Lívia** mandou mensagem:"), b.bloco("destaque:o plano já **saiu?**")), "top": 240, "altura": 360})
+    b.sfx += [{"at": tm, "type": "notif", "g": .45}]
+    # 5. o desejo (Roberta): uma página nova, que já nasce da Lívia
+    d = b.t() - .15
+    b.sfx.append({"at": round(d - 1.2, 3), "type": "riser", "g": .25, "d": 1.2})
+    b.cena(de=d, entra="fusao", fundo="claro", obj=PLANO_ALMOCO("Lívia", "Plano individual · vegetariana", base + [
+               {"ic": "graos", "txt": "Grão-de-bico", "qtd": "4 colheres <em>·</em> 120 g"}, sal], "<b>Pode trocar:</b> grão-de-bico por lentilha (120 g)", at=d + .1),
+           texto={**tp(b.bloco("setup:seria tão bom se o plano | titulo:já **nascesse** da Lívia."), b.bloco("titulo:e não da **__Carla.__**")), "top": 240, "altura": 360})
+    # 6. pergunta e intenção
+    d = b.t() - .08
+    b.cena(de=d, entra="mergulho", fundo="escuro",
+           texto=ct(b.bloco("titulo:Você também | titulo:tem esse | destaque:**problema?**"), b.bloco("setup:a gente quer | titulo:resolver **isso.**")))
+    # 7. convite
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro", texto=ct(b.bloco("setup:e está chamando | titulo:**poucas** | titulo:nutricionistas | titulo:pra **testar.**")))
+    # 8. direct
+    d = b.t() - .08; td = d + .45; te = td + 1.05; b.pula(5); sai = te + .7; lg = sai + .25
+    b.cena(de=d, entra="flash", fundo="musgo", obj={"tipo": "direct", "texto": "Quero testar", "digita": [td, td + .75], "envia": te, "at": d, "sai": sai, "top": 230, "w": 560})
+    b.sfx += [{"at": td + i * .07, "type": "tick", "g": .18} for i in range(11)] + [{"at": te, "type": "notif", "g": .45}, {"at": sai, "type": "whoosh", "g": .3, "d": .4}]
+    leg = {"densidade": "explicativa",
+           "instagram": ("Copiei o plano da Carla para montar o da Lívia. Na ficha, as duas pareciam iguais. Só que não eram: o frango "
+                         "do almoço era da Carla, e ainda sobrou um sem lactose que também era dela.\n\n"
+                         "Você também tem esse problema? A gente quer resolver isso. Estamos chamando poucas nutricionistas para testar: "
+                         "chama a gente no direct.\n\nDe quem foi o último plano que você copiou? Comenta."),
+           "hashtags": ["#nutricionista", "#prescricaonutricional", "#planoalimentar", "#consultorionutricional", "#vidadenutricionista"],
+           "alt": ("Vídeo com fundo de papel e cenas no escuro: um plano alimentar com o nome Carla riscado e Lívia escrito por cima, "
+                   "duas fichas iguais que se separam, o frango e o sem lactose marcados como da Carla, a mensagem da Lívia perguntando "
+                   "se o plano saiu e uma página nova com o nome dela; termina no direct do Instagram.")}
+    b.salvar("2026-11-07-o-plano-da-carla-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
+             voz="ElevenLabs · Roberta (a nutri) e Will (narrador)")
+
 LEG = json.load(open(Path(__file__).parent / "legendas_t.json"))
 
 if __name__ == "__main__":
