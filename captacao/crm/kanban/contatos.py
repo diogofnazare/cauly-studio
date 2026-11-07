@@ -180,6 +180,10 @@ def caixa(rel):
         if len(p) < 7 or not p[0].lstrip("@"):
             continue
         h = p[0].lstrip("@")
+        if h.startswith("(") or " " in h:
+            # conversa sem @ visível (conta apagada ou "Usuário do Instagram"): id estável pelo nome e data
+            base = p[1] if p[1] not in ("", "-") else "usuario"
+            h = "sem-arroba-" + re.sub(r"[^a-z0-9]+", "-", (base + "-" + p[5]).lower()).strip("-")
         try:
             nn, nd = int(re.sub(r"\D", "", p[2]) or 0), int(re.sub(r"\D", "", p[3]) or 0)
         except ValueError:
@@ -189,17 +193,17 @@ def caixa(rel):
         c = cs.get(h)
         if not c:
             # conversa fora das filas (ex.: já existia): entra marcada como origem caixa
-            c = cs[h] = {"h": h, "nome": p[1], "rodada": "caixa", "texto": "", "enviado_em": ""}
+            c = cs[h] = {"h": h, "nome": p[1] if p[1] != "-" else "", "rodada": "caixa", "texto": "anterior", "enviado_em": ""}
             novos.append(h)
         if p[1] and not c.get("nome"):
             c["nome"] = p[1]
-        c.update({"n_nossas": nn, "n_dela": nd, "ultima_de": ultima, "ultima_em": p[5], "sinais": sinais,
+        c.update({"n_nossas": nn, "n_dela": nd, "ultima_de": ultima, "ultima_em": p[5] if re.match(r"\d{4}-\d{2}-\d{2}$", p[5]) else c.get("ultima_em", ""), "sinais": sinais,
                   "resumo": p[7] if len(p) > 7 and p[7] else c.get("resumo", ""), "lido_em": AGORA()})
         if "automatica" in sinais:
             c["auto_resposta"] = True
         plat = [x.split(":", 1)[1] for x in sinais if x.startswith("outra_plataforma:")]
         if plat:
-            c["plataforma"] = plat[0]
+            c["plataforma"] = plat[0].capitalize() if plat[0].isupper() else (plat[0] if plat[0] not in ("?", "") else "não disse qual")
         if mover(c, classificar(nn, nd, ultima, sinais), motivo="leitura da caixa"):
             mudou.append(h)
     salvar(cs)

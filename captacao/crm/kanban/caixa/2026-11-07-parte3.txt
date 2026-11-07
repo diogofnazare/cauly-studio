@@ -1,0 +1,41 @@
+nutriednaherrera|Edna Herrera|4|2|nos|2026-10-20|interessada|"Pode sim"; oferta de teste sem retorno
+dayanearaujonutri|Dayane Araújo|5|1|nos|2026-10-20|interessada|Disse sim; follow-up sem resposta
+nutrikaiquefigueredo|Kaique Figueredo|6|2|nos|2026-10-20|pediu_info|Perguntou a diferença; explicamos, sem retorno
+larafragnutri|Lara Fragoso|4|3|nos|2026-10-20|interessada|"Pode sim"; propusemos call, sem retorno
+paula.nutri|Paula|4|1|nos|2026-10-20|interessada|"Pode sim"; sem continuidade
+gizanellato.nutri|Giza Nellato|4|6|ela|2026-10-19|outra_plataforma:Gaia|Acabou de assinar o Gaia
+isadoraamaralfm|Isadora Amaral|6|2|nos|2026-10-19|nao_nutri,interessada|Estudante com interesse
+nutri.anibelila|Anibelila|4|1|nos|2026-10-19|quer_testar|Achou bacana; recebeu link, sem retorno
+avinecaroline|Avine Caroline|3|1|nos|2026-10-18|interessada|Indicação; propusemos falar na semana seguinte, sem retorno
+carolinebenevenutri|Caroline Benevenuti|4|2|ela|2026-10-16|nao_nutri|Estudante, ainda não é nutricionista
+ste_feldberg|Ste Feldberg|5|1|nos|2026-10-18|interessada|"Pode ser"; propusemos call, sem retorno
+mariabarreto.nutricionista|Maria Barreto|4|1|nos|2026-10-17|interessada|Disse sim; follow-up sem resposta
+rafamirandadaily|Rafaela Miranda|4|3|ela|2026-10-17|nao_nutri,sem_interesse|Estudante, sem interesse por enquanto
+nutri.millenachayamiti|Millena Chayamiti|5|1|nos|2026-10-17|interessada|"Pode sim"; recebeu link, sem retorno
+nutrithomaee|Iara Thomae|6|10|nos|-|quer_testar|Conversa longa, acertou os próximos passos e agradeceu
+cybellefacanhanutri|Cybelle Façanha|5|1|nos|2026-10-15|interessada|"Pode sim"; oferta de teste sem retorno
+nutribrunaazeredo|Bruna Azeredo|4|1|nos|2026-10-15|interessada|Quer conhecer; oferta de lançamento sem retorno
+nutri_feniluck|Fenilu|5|1|nos|2026-10-15|interessada|"Pode sim"; oferta sem retorno
+lauracarmonutri|Laura Carmo|4|1|nos|2026-10-15|interessada|"Claro"; oferecemos 15 dias grátis, sem retorno
+biatoder|Bia Toder|6|2|nos|2026-10-13|interessada|Aceitou responder a pesquisa por aqui; sem continuidade
+paulapratti|Paula Pratti|5|1|nos|2026-10-10|interessada|"Podemos ver isso"; propusemos 30 min, sem retorno
+nutrisamaraquinta|Samara Quinta|4|1|nos|2026-10-10|pediu_info|Perguntou como funciona; respondemos, sem retorno
+analauramtts.nutri|Ana Laura|3|10|ela|2026-10-08|interessada|Proposta de collab/parceria; mandou e-mail
+nutri_rayssabritto|Rayssa Britto|4|1|nos|2026-10-05|quer_testar|"Quero"; recebeu link
+daisyfaria.nutri|Daisy Faria|4|5|nos|2026-10-02|pediu_info|Perguntou sobre a migração; explicamos, sem retorno
+nutri.dereknani|Derek Nani|4|6|ela|2026-10-02|quer_testar|Vai testar; agradeceu
+lanvegsaocamilo|Vitória|4|1|nos|2026-10-02|nao_nutri|Diretora de outro negócio; propusemos reunião, sem retorno
+nutrirodolfoscatolon|-|1|2|ela|2026-10-02|automatica|Resposta automática (IA)
+neyfelipef|-|1|1|ela|2026-04-02|automatica|Resposta automática com link de livro
+nutri_hannah|Hannah|3|3|nos|2026-09-30|interessada|Procurou a Cauly e mandou e-mail para contato@
+nutrisimonelopes|Simone Lopes|2|1|nos|2026-09-30|pediu_info|Perguntou o valor; informamos o preço e o teste de 14 dias
+nutri_pollysantana|Polly Santana|1|1|nos|2026-09-26|pediu_info|Mandou "Olá"; respondemos, sem continuidade
+julianaseverodra|Juliana Severo|3|1|nos|2026-09-11|quer_testar|Recebeu link e cupom
+jamilaazevedoo|Jamila Azevedo|3|1|nos|2026-09-11|quer_testar|Recebeu link e cupom FUNDADOR50
+ludymillaramos|Ludymilla Ramos|5|1|nos|2026-09-10|quer_testar|Tem interesse; recebeu cupom FUNDADOR50
+quasenutrideiaecher|Deia Echer|4|2|ela|2026-09-10|nao_nutri|Estudante; agradeceu
+giovannahusni|Giovanna Husni|5|2|nos|2026-09-07|pediu_info|Pediu explicação; mandamos o site
+jaquelinesantosr|Jaqueline Santos|6|1|nos|2026-04-22|interessada|"Pode ser sim"; propusemos papo, sem retorno
+nutrifernandaimamura|Fernanda Imamura|4|1|nos|2026-04-03|interessada|"Podemos sim"; sem continuidade
+deniseperez_nutricionista|Denise Perez|1|2|ela|2026-11-07|outra_plataforma:próprio software|Não usa WebDiet, tem software próprio
+carlenapupa.nutri|Carlena Pupa|1|1|ela|2026-11-07|interessada|Respondeu "Sim" hoje

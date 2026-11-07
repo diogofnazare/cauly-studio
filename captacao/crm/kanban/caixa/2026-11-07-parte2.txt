@@ -1,0 +1,49 @@
+fabi_romanutri|-|1|1|ela|2026-11-04|automatica|Resposta automática
+nutriamandabelussi|-|1|1|ela|2026-11-04|automatica|Mensagem automática de boas-vindas
+lusantos.nutri|Lu Santos|5|4|ela|2026-11-04|interessada|Usa WebDiet, sente falta de anotações; ouviu a proposta
+anapaulasantosnutri|-|1|1|ela|2026-11-04|automatica|Mensagem automática de boas-vindas
+gelismarafernandesnutri|Gelismara Fernandes|2|2|nos|2026-11-04|interessada|Respondeu sim; sem continuidade
+barbosajoyce.nutri|Joyce Barbosa|5|2|nos|2026-11-03|interessada|Usa WebDiet, quer conhecer; propusemos 15 min, sem retorno
+nutriamandasl|Amanda|2|1|nos|2026-11-03|outra_plataforma:Nutrium|Usa Nutrium
+nutri.iaradipp|Iara Dipp|7|2|nos|2026-11-03|interessada|Usa WebDiet; propusemos mostrar na prática, sem retorno
+luizabrito.nutri|Luiza Brito|5|3|ela|2026-10-31|outra_plataforma:Dietbox|Usa Dietbox
+natashanavarronutri|Natasha Navarro|7|2|nos|2026-10-31|interessada|Usa WebDiet; oferecemos teste, sem retorno
+anaju.nutrifibro|Ana Ju|7|3|nos|2026-10-30|quer_testar|Recebeu link da Cauly e disse que vai fazer
+nutriforce.monique|Monique|7|3|nos|2026-10-30|quer_testar,outra_plataforma:Dietitian|Usa Dietitian; quer testar, recebeu link
+nutri.marinavictoria|Marina Victoria|6|2|nos|2026-10-30|interessada|Pediu para mostrar; follow-up sem resposta
+nutri.ismaelbonfim|Ismael Bonfim|6|1|nos|2026-10-30|interessada|"Pode sim"; follow-up sem resposta
+naiana_l|Naiana|6|1|nos|2026-10-30|interessada|"Pode sim"; follow-up sem resposta
+dudsnutri|Duda|6|3|nos|2026-10-30|quer_testar|Quer testar, perguntou quando; falta marcar
+nutrigrasielamachado|Grasiela Machado|4|2|nos|2026-10-29|outra_plataforma:Nutrium|Usa Nutrium
+madu_nutricao|Madu|7|2|nos|2026-10-29|interessada|Recebeu link da Cauly; sem retorno
+nutrirayaneribeiro|Rayane Ribeiro|4|1|nos|2026-10-29|interessada|Disse sim; follow-up sem resposta
+danilincknutricionista|Dani Linck|4|1|nos|2026-10-29|interessada|"Pode sim"; follow-up sem resposta
+dudawolski|Duda Wolski|5|2|nos|2026-10-29|interessada|Pode apresentar; follow-up sem resposta
+nutriwithbe|Bia|4|1|nos|2026-10-29|quer_testar|"Gostaria de testar"; recebeu link, sem retorno
+karolynestumm|Karolyne Stumm|4|1|nos|2026-10-29|interessada|"Pode sim"; follow-up sem resposta
+nutri_karolyne|Karolyne|4|1|nos|2026-10-29|interessada|Disse sim; follow-up sem resposta
+nutrianacarolweirich|Ana Carol Weirich|6|6|nos|2026-10-29|interessada|Pediu contato no WhatsApp; conversa seguiu pelo Whats
+lauragoncalves.nutri|Laura Gonçalves|5|5|nos|2026-10-29|outra_plataforma:Dietbox|Testando WebDiet e Dietbox, satisfeita com os dois
+nutri.raissafernandes|Raíssa Fernandes|5|4|nos|2026-10-29|outra_plataforma:Word|Monta dietas no Word, poucos pacientes
+thaina_fmartins|Thainá Martins|3|1|nos|2026-10-29|interessada|Disse sim; follow-up sem resposta
+leticiahriguete|Letícia Riguete|5|3|nos|2026-10-28|interessada|Usa WebDiet; follow-up sem resposta
+nutricionista_luanasantos|Luana Santos|2|1|nos|2026-10-28|interessada|"Pode sim"; perguntamos a plataforma, sem retorno
+lilianamouronutricionista|Liliana Mouro|3|3|nos|2026-10-28|interessada|Disse sim; sem continuidade
+vannutribari|Vanessa|3|2|nos|2026-10-27|outra_plataforma:Zenklub|Usa Zenklub
+annapaulaliberato|Anna Paula Liberato|5|3|nos|2026-10-26|quer_testar|Vai analisar o cadastro e retornar
+anapaulaparsekian|Ana Paula Parsekian|6|8|ela|2026-10-26|sem_interesse|Trabalha com Ayurveda, não se encaixa; ficou na lista de espera
+anacarolnutri|Ana Carol|8|3|nos|2026-10-26|quer_testar|Recebeu link; está com bebê pequeno, sem prazo
+nutrithaimartins|Thai Martins|3|5|nos|2026-10-26|reuniao_marcada|Pediu para falar no WhatsApp na hora; seguiu por lá
+suely.iglesias|-|1|1|ela|2026-10-26|automatica|Resposta automática
+nutridayana|Dayana|5|3|nos|2026-10-26|quer_testar|Gosta da plataforma atual, aceitou conhecer; ficou de avisar
+nutri_carla|-|0|1|ela|2026-10-26|automatica|Resposta automática
+nutrihelooliveira|Helo Oliveira|4|1|nos|2026-10-22|interessada|"Pode sim"; oferecemos 15 dias grátis, sem retorno
+nutricionistadeouro|-|4|1|nos|2026-10-22|sem_interesse|Agradeceu, sem interesse no momento
+helonutri.oliveira|Helo|6|3|nos|2026-10-22|interessada|Topou agendar; perguntamos o dia, sem retorno
+saalaysla|Laysla|6|1|nos|2026-10-21|nao_nutri|Ainda finalizando a faculdade; recebeu link
+nutrinataliapereira|Natália Pereira|3|1|nos|2026-10-21|pediu_info|Pesquisa: disse que iria responder
+graziorosco.nutri|Grazi|2|1|ela|2026-10-21|automatica|Mensagem automática de boas-vindas
+nutrifabiomattos|Fabio Mattos|7|2|nos|2026-10-21|interessada|Aceita olhar se o preço for igual ou menor
+giovannacoelhonutri|Giovanna Coelho|6|4|nos|2026-10-21|interessada|Usa WebDiet, topou a pesquisa; sem continuidade
+fernandamoreira.nutricionista|Fernanda Moreira|4|1|nos|2026-10-21|interessada|Disse sim; oferecemos 15 dias grátis, sem retorno
+nutrimayarafortunato|Mayara Fortunato|4|3|nos|2026-10-20|interessada|Disse sim (e resposta automática); sem retorno

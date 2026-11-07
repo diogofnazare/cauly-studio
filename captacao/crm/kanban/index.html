@@ -84,7 +84,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const NOME_TEXTO = {"webdiet-curto":"Curto WebDiet","engajadas":"Engajadas","sair":"Quer sair","cobranca":"Cobrança","suporte":"Suporte","recursos":"Recursos","frias-a":"Frias A","frias-b":"Frias B","satisfeitas":"Satisfeitas"};
+const NOME_TEXTO = {"webdiet-curto":"Curto WebDiet","engajadas":"Engajadas","sair":"Quer sair","cobranca":"Cobrança","suporte":"Suporte","recursos":"Recursos","frias-a":"Frias A","frias-b":"Frias B","satisfeitas":"Satisfeitas","anterior":"Abordagem anterior"};
 const FORA = new Set(["sem_interesse","outra_plataforma","nao_entregue"]);
 const LIMITE = 60;
 let D = {etapas: [], contatos: [], funil: {}}, abertos = {}, aberto = null;
@@ -130,8 +130,9 @@ function renderFunil() {
 
 function cardHTML(c) {
   const d = dias(ultimo(c));
-  const atrasado = c.etapa === "followup" && d !== null && d >= 3;
-  const responder = c.etapa === "respondeu";
+  const ativa = ["respondeu", "followup", "conversando", "reuniao"].includes(c.etapa);
+  const responder = c.etapa === "respondeu" || (ativa && c.ultima_de === "ela");
+  const atrasado = !responder && ["followup", "conversando"].includes(c.etapa) && d !== null && d >= 3;
   const tags = [];
   if (c.texto) tags.push(`<span class="tag">${esc(NOME_TEXTO[c.texto] || c.texto)}</span>`);
   if (d !== null) tags.push(`<span class="tag${atrasado ? " alerta" : ""}">${d === 0 ? "hoje" : d + " d"}</span>`);
@@ -174,9 +175,10 @@ function renderNumeros() {
   }
   const linhasT = Object.entries(porTexto).sort((a, b) => b[1].env - a[1].env).map(([t, x]) =>
     `<tr><td>${esc(NOME_TEXTO[t] || t)}</td><td class="num">${x.ent}</td><td class="num">${x.r1}</td><td class="num">${pct(x.r1, x.ent)}</td><td class="num">${x.reu}</td><td class="num">${x.out}</td></tr>`).join("");
-  const fu = cs.filter(c => ["respondeu", "followup", "conversando"].includes(c.etapa))
-    .map(c => ({c, d: dias(ultimo(c))})).sort((a, b) => (b.d ?? 0) - (a.d ?? 0));
-  const linhasF = fu.map(({c, d}) => `<tr><td><a href="#" data-abrir="${esc(c.h)}">@${esc(c.h)}</a></td><td>${esc(D.etapas.find(e => e.id === c.etapa)?.nome)}</td><td class="num">${d ?? ""}</td><td>${esc(c.proximo_passo || (c.etapa === "respondeu" ? "Mandar a 2ª mensagem" : c.etapa === "followup" ? "Follow-up" : ""))}</td></tr>`).join("");
+  const fu = cs.filter(c => ["respondeu", "followup", "conversando", "reuniao"].includes(c.etapa))
+    .map(c => ({c, d: dias(ultimo(c)), r: c.ultima_de === "ela" || c.etapa === "respondeu"}))
+    .sort((a, b) => (b.r - a.r) || (a.r ? (b.d ?? 0) - (a.d ?? 0) : (a.d ?? 0) - (b.d ?? 0)));
+  const linhasF = fu.map(({c, d}) => `<tr><td><a href="#" data-abrir="${esc(c.h)}">@${esc(c.h)}</a></td><td>${esc(D.etapas.find(e => e.id === c.etapa)?.nome)}</td><td class="num">${d ?? ""}</td><td>${esc(c.proximo_passo || (c.ultima_de === "ela" || c.etapa === "respondeu" ? "Responder" : "Follow-up"))}</td></tr>`).join("");
   const plat = {};
   for (const c of cs) if (c.plataforma) plat[c.plataforma] = (plat[c.plataforma] || 0) + 1;
   const linhasP = Object.entries(plat).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<tr><td>${esc(p)}</td><td class="num">${n}</td></tr>`).join("");
