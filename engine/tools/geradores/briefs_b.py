@@ -82,12 +82,12 @@ class B:
         for i, p in enumerate((c.get("obj") or {}).get("itens", [])): s.sfx.append({"at": p["at"], "type": "pop", "g": .5, "st": i})
         if (c.get("obj") or {}).get("tipo") == "polaroide": s.sfx.append({"at": c["obj"].get("at", d) + .32, "type": "clack", "g": .25})
         return c
-    def salvar(s, nome, legenda, logo_at, extra=None, fim=None):
+    def salvar(s, nome, legenda, logo_at, extra=None, fim=None, voz="ElevenLabs · Fernanda"):
         assert s.k == len(s.w), f"{s.r}: legenda usou {s.k} de {len(s.w)} palavras ({s.w[s.k:][:5]})"
         outros = [e["at"] for e in s.sfx if e["type"] not in s.LEG + ("tick",)]
         s.sfx = [e for e in s.sfx if e["type"] not in ("texto", "linha", "pergunta") or all(abs(e["at"] - o) > .45 for o in outros)]
         dur = round(max(s.dur_voz + 1.4, fim or 0), 2); s.cenas[-1]["ate"] = dur
-        b = {"duration": dur, "fps": 30, "voz": "ElevenLabs · Fernanda", "roteiro": s.r, "segments": [], "sfx": s.sfx,
+        b = {"duration": dur, "fps": 30, "voz": voz, "roteiro": s.r, "segments": [], "sfx": s.sfx,
              "vo": [{"at": s.w[0][1], "end": s.dur_voz, "text": " ".join(x[0] for x in s.w)}],
              "cenas": s.cenas, "logo": {"at": round(logo_at, 3)}, "legenda": legenda, **(extra or {})}
         p = Path(f"briefs/reels-broll/{nome}.json"); p.parent.mkdir(parents=True, exist_ok=True)
@@ -171,7 +171,85 @@ def r1():
                   "uma paciente contou do remédio da tireoide e a nutricionista não lembra se era antes ou depois do café na hora de montar o plano.")
     b.salvar("2026-11-07-antes-ou-depois-do-cafe-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6)
 
+FP = "assets/acervo/foto/pexels/"; VP = "assets/acervo/video/pexels/"
+def r2():
+    """"O plano dela tem leite" (07/11 14:40): 25-30 s, gancho de uma frase com corte seco, Will narra e Roberta é a nutri."""
+    b = B("r2")
+    tp = lambda *bl: {"pos": "topo", "blocos": list(bl)}
+    ct = lambda *bl: {"pos": "centro", "blocos": list(bl)}
+    W = lambda i: b.w[i][1]
+    # 1. gancho (Will): a folha do plano já no quadro 1, "1 copo de leite" circulado quando ele diz "leite"; impacto no quadro 1
+    b1 = b.bloco("titulo:O plano dela | destaque:tem **leite.**", at=0)
+    for x in b1["linhas"][0]["p"]: x[1] = -1   # a primeira linha já está escrita no quadro 1
+    b.cena(de=0, fundo="escuro", obj={"tipo": "nota", "at": -1, "linhas": [{"txt": "Júlia · plano", "at": -1, "d": .1}, {"txt": "café da manhã:", "at": -1, "d": .1},
+                                                                           {"txt": "pão com ovo", "at": -1, "d": .1}],
+                                     "canto": {"txt": "1 copo de leite", "at": -1, "d": .1}, "anel": W(4) - .05},
+           texto=tp(b1))
+    b.sfx += [{"at": 0.02, "type": "thump", "g": .5}]
+    # 2. corte seco (flash) para a Júlia falando na consulta; o copo de leite gira no canto
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "encaixe", "src": VP + "conversa-mesa-mulher-falando-10374303.webm", "tag": "a Júlia", "from": 1.0, "pos": "60% 30%"},
+           giro={"src": FP + "leite-copo-garrafa-mesa-5946733.jpg", "at": W(11) - .05, "pos": "30% 60%"},
+           texto=tp(b.bloco("setup:e a Júlia te contou | titulo:que **leite** estufa.")))
+    # 3. a terceira do dia: três fichas caem, a Júlia é a terceira
+    d = b.t() - .1; tt = [W(14) + .05, W(17) - .1, W(19)]
+    b.cena(de=d, fundo="escuro", obj={"tipo": "polaroides", "itens": [
+               {"src": FP + "retrato-mulher-negra-sueter-branco-32222185.jpg", "at": tt[0], "x": 60, "y": 800, "rot": -6},
+               {"src": FP + "retrato-mulher-idosa-sorrindo-16852335.jpg", "at": tt[1], "x": 610, "y": 770, "rot": 5},
+               {"src": FP + "julia-conversa-still-10374303.jpg", "at": tt[2], "x": 335, "y": 820, "rot": -2, "legenda": "Júlia"}]},
+           texto=tp(b.bloco("setup:-foi no meio da consulta, | titulo:a **terceira** do dia.")))
+    b.sfx += [{"at": x + .32, "type": "clack", "g": .22} for x in tt]
+    # 4. depois dela, mais quatro: fichas empilham por cima, um pop por ficha subindo meio tom
+    d = b.t() - .1; t4 = [d + .2 + i * .32 for i in range(4)]
+    fotos = ["retrato-mulher-cachos-camisa-xadrez-14603125", "retrato-mulher-ruiva-fundo-bege-8727454",
+             "retrato-mulher-trancas-oculos-31062143", "retrato-mulher-oculos-jaqueta-jeans-16937143"]
+    pos = [(90, 780, -7), (560, 760, 6), (180, 900, 3), (470, 880, -4)]
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "polaroides", "itens": [
+               {"src": FP + f + ".jpg", "at": t, "x": x, "y": y, "rot": r} for f, t, (x, y, r) in zip(fotos, t4, pos)]},
+           texto=tp(b.bloco("setup:depois dela, | titulo:vieram mais **quatro.**")))
+    b.sfx += [{"at": t + .3, "type": "pop", "g": .4, "st": i} for i, t in enumerate(t4)]
+    # 5. na hora do plano: a folha de anotação, "leite" escrito no canto e circulado
+    d = b.t() - .08; tl = W(39) - .05
+    b.cena(de=d, entra="mergulho", fundo="escuro", obj={"tipo": "nota", "linhas": [{"txt": "Júlia", "at": d + .3, "d": .3}, {"txt": "3ª do dia", "at": d + .6, "d": .4},
+                                                                                     {"txt": "trabalha fora", "at": d + 1.0, "d": .45}],
+                                                     "canto": {"txt": "leite", "at": tl - .1, "d": .3}, "anel": tl + .15},
+           texto=tp(b.bloco("setup:na hora do plano, | titulo:só sobrou | titulo:uma **palavra.** -no -canto -da -folha"),
+                    b.bloco("destaque:**__leite.__**")))
+    b.sfx.append({"at": tl, "type": "caneta", "g": .35, "d": .35})
+    # 6. a dúvida (Roberta, pensamento da nutri): duas pílulas no musgo
+    d = b.t() - .1; ta, tb = W(40), W(43)
+    b.cena(de=d, fundo="musgo", obj={"tipo": "pilulas", "itens": [{"txt": "intolerância", "at": ta + .05, "y": 860, "x": -70, "rot": -3},
+                                                                 {"txt": "só não gosta", "at": tb, "y": 1040, "x": 60, "rot": 2, "clara": True}]},
+           texto=tp(b.bloco("titulo:**intolerância?**"), b.bloco("setup:ou ela | titulo:só não **gosta?**")))
+    # 7. ferroada: riser antes, mergulho no escuro, texto no centro
+    d = b.t() - .1
+    b.sfx.append({"at": round(d - 1.4, 3), "type": "riser", "g": .3, "d": 1.4})
+    b.cena(de=d, entra="mergulho", fundo="escuro",
+           texto=ct(b.bloco("titulo:Ela te **contou.**"), b.bloco("setup:quem não ficou sabendo | titulo:foi **__o plano.__**")))
+    # 8. pergunta e intenção
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro",
+           texto=ct(b.bloco("titulo:Você também | titulo:tem esse | destaque:**problema?**"), b.bloco("setup:a gente quer | titulo:resolver **isso.**")))
+    # 9. convite: poucas nutricionistas; o copo de leite gira de novo no canto
+    d = b.t() - .08
+    b.cena(de=d, fundo="escuro", texto=ct(b.bloco("setup:e está chamando | titulo:**poucas** | titulo:nutricionistas | titulo:pra **testar.**")))
+    # 10. direct: "Chama a gente no direct." com o celular inteiro na área útil; a logo fica no centro
+    d = b.t() - .08; td = d + .45; te = td + 1.05; b.pula(5); sai = te + .7; lg = sai + .25
+    b.cena(de=d, entra="flash", fundo="musgo", obj={"tipo": "direct", "texto": "Quero testar", "digita": [td, td + .75], "envia": te, "at": d, "sai": sai, "top": 230, "w": 560})
+    b.sfx += [{"at": td + i * .07, "type": "tick", "g": .18} for i in range(11)] + [{"at": te, "type": "notif", "g": .45}, {"at": sai, "type": "whoosh", "g": .3, "d": .4}]
+    leg = {"densidade": "explicativa",
+           "instagram": ("O plano dela tem leite. E ela tinha contado, no meio da consulta, que leite estufa.\n\n"
+                         "Depois dela vieram outras consultas, e na hora do plano sobrou uma palavra no canto da folha. "
+                         "Você também tem esse problema? A gente quer resolver isso. Estamos chamando poucas nutricionistas "
+                         "para testar o que estamos construindo: chama a gente no direct.\n\nO que fica no canto da sua folha? Comenta."),
+           "hashtags": ["#nutricionista", "#nutricaoclinica", "#prescricaonutricional", "#consultorionutricional", "#vidadenutricionista"],
+           "alt": ("Vídeo com fundo de papel quadriculado e cenas no escuro: a folha do plano com um copo de leite circulado, a paciente "
+                   "falando na consulta, fichas de pacientes caindo e a anotação com a palavra leite no canto; termina no direct do Instagram.")}
+    b.salvar("2026-11-07-o-plano-dela-tem-leite-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
+             voz="ElevenLabs · Will (narrador) e Roberta (a nutri)")
+
 LEG = json.load(open(Path(__file__).parent / "legendas_t.json"))
 
 if __name__ == "__main__":
-    os.chdir(Path(__file__).resolve().parents[3]); r1()
+    os.chdir(Path(__file__).resolve().parents[3])
+    for f in (sys.argv[1:] or ["r1", "r2"]): globals()[f]()

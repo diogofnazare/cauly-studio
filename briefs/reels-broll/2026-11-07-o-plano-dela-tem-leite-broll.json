@@ -1,0 +1,1055 @@
+{
+ "duration": 29.33,
+ "fps": 30,
+ "voz": "ElevenLabs · Will (narrador) e Roberta (a nutri)",
+ "roteiro": "r2",
+ "segments": [],
+ "sfx": [
+  {
+   "at": 0.02,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 1.6400000000000001,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 3.23,
+   "type": "pop",
+   "g": 0.35,
+   "st": 3
+  },
+  {
+   "at": 4.6899999999999995,
+   "type": "pop",
+   "g": 0.5,
+   "st": 0
+  },
+  {
+   "at": 5.1000000000000005,
+   "type": "pop",
+   "g": 0.5,
+   "st": 1
+  },
+  {
+   "at": 6.08,
+   "type": "pop",
+   "g": 0.5,
+   "st": 2
+  },
+  {
+   "at": 5.01,
+   "type": "clack",
+   "g": 0.22
+  },
+  {
+   "at": 5.420000000000001,
+   "type": "clack",
+   "g": 0.22
+  },
+  {
+   "at": 6.4,
+   "type": "clack",
+   "g": 0.22
+  },
+  {
+   "at": 6.9799999999999995,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 7.300000000000001,
+   "type": "pop",
+   "g": 0.5,
+   "st": 0
+  },
+  {
+   "at": 7.620000000000001,
+   "type": "pop",
+   "g": 0.5,
+   "st": 1
+  },
+  {
+   "at": 7.94,
+   "type": "pop",
+   "g": 0.5,
+   "st": 2
+  },
+  {
+   "at": 8.260000000000002,
+   "type": "pop",
+   "g": 0.5,
+   "st": 3
+  },
+  {
+   "at": 7.6000000000000005,
+   "type": "pop",
+   "g": 0.4,
+   "st": 0
+  },
+  {
+   "at": 7.920000000000001,
+   "type": "pop",
+   "g": 0.4,
+   "st": 1
+  },
+  {
+   "at": 8.24,
+   "type": "pop",
+   "g": 0.4,
+   "st": 2
+  },
+  {
+   "at": 8.560000000000002,
+   "type": "pop",
+   "g": 0.4,
+   "st": 3
+  },
+  {
+   "at": 10.48,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 11.52,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 13.29,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 13.65,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 9.309999999999999,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 13.069999999999999,
+   "type": "caneta",
+   "g": 0.35,
+   "d": 0.35
+  },
+  {
+   "at": 13.82,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 13.97,
+   "type": "pop",
+   "g": 0.5,
+   "st": 0
+  },
+  {
+   "at": 15.68,
+   "type": "pop",
+   "g": 0.5,
+   "st": 1
+  },
+  {
+   "at": 15.3,
+   "type": "riser",
+   "g": 0.3,
+   "d": 1.4
+  },
+  {
+   "at": 17.28,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 18.88,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 19.29,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 19.65,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 16.65,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 20.72,
+   "type": "pergunta",
+   "g": 0.5
+  },
+  {
+   "at": 21.84,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 22.32,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 19.56,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 23.52,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 25.16,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 25.28,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 25.73,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 25.8,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 25.87,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 25.94,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 26.01,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 26.080000000000002,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 26.150000000000002,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 26.22,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 26.29,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 26.36,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 26.43,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 26.78,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 27.48,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.4
+  }
+ ],
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 26.66,
+   "text": "O plano dela tem leite. E a Júlia te contou que leite estufa. Foi no meio da consulta, a terceira do dia. Depois dela, vieram mais quatro. Na hora do plano, só sobrou uma palavra no canto da folha leite. Intolerância? Ou ela só não gosta? Ela te contou. Quem não ficou sabendo foi o plano. Você também tem esse problema? A gente quer resolver isso. E está chamando poucas nutricionistas para testar. Chama a gente no direct."
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "nota",
+    "at": -1,
+    "linhas": [
+     {
+      "txt": "Júlia · plano",
+      "at": -1,
+      "d": 0.1
+     },
+     {
+      "txt": "café da manhã:",
+      "at": -1,
+      "d": 0.1
+     },
+     {
+      "txt": "pão com ovo",
+      "at": -1,
+      "d": 0.1
+     }
+    ],
+    "canto": {
+     "txt": "1 copo de leite",
+     "at": -1,
+     "d": 0.1
+    },
+    "anel": 1.23
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "O",
+          -1
+         ],
+         [
+          "plano",
+          -1
+         ],
+         [
+          "dela",
+          -1
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "tem",
+          0.94
+         ],
+         [
+          "leite.",
+          1.26,
+          1
+         ]
+        ]
+       }
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "ate": 1.76
+  },
+  {
+   "de": 1.76,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/video/pexels/conversa-mesa-mulher-falando-10374303.webm",
+    "tag": "a Júlia",
+    "from": 1.0,
+    "pos": "60% 30%"
+   },
+   "giro": {
+    "src": "assets/acervo/foto/pexels/leite-copo-garrafa-mesa-5946733.jpg",
+    "at": 3.23,
+    "pos": "30% 60%"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          1.82
+         ],
+         [
+          "a",
+          2.06
+         ],
+         [
+          "Júlia",
+          2.14
+         ],
+         [
+          "te",
+          2.62
+         ],
+         [
+          "contou",
+          2.7
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "que",
+          3.02
+         ],
+         [
+          "leite",
+          3.26,
+          1
+         ],
+         [
+          "estufa.",
+          3.66
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 4.3
+  },
+  {
+   "de": 4.3,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "polaroides",
+    "itens": [
+     {
+      "src": "assets/acervo/foto/pexels/retrato-mulher-negra-sueter-branco-32222185.jpg",
+      "at": 4.6899999999999995,
+      "x": 60,
+      "y": 800,
+      "rot": -6
+     },
+     {
+      "src": "assets/acervo/foto/pexels/retrato-mulher-idosa-sorrindo-16852335.jpg",
+      "at": 5.1000000000000005,
+      "x": 610,
+      "y": 770,
+      "rot": 5
+     },
+     {
+      "src": "assets/acervo/foto/pexels/julia-conversa-still-10374303.jpg",
+      "at": 6.08,
+      "x": 335,
+      "y": 820,
+      "rot": -2,
+      "legenda": "Júlia"
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "no",
+          4.62
+         ],
+         [
+          "meio",
+          4.78
+         ],
+         [
+          "da",
+          5.02
+         ],
+         [
+          "consulta,",
+          5.18
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "a",
+          5.9
+         ],
+         [
+          "terceira",
+          6.06,
+          1
+         ],
+         [
+          "do",
+          6.54
+         ],
+         [
+          "dia.",
+          6.7
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 7.1
+  },
+  {
+   "de": 7.1,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "polaroides",
+    "itens": [
+     {
+      "src": "assets/acervo/foto/pexels/retrato-mulher-cachos-camisa-xadrez-14603125.jpg",
+      "at": 7.300000000000001,
+      "x": 90,
+      "y": 780,
+      "rot": -7
+     },
+     {
+      "src": "assets/acervo/foto/pexels/retrato-mulher-ruiva-fundo-bege-8727454.jpg",
+      "at": 7.620000000000001,
+      "x": 560,
+      "y": 760,
+      "rot": 6
+     },
+     {
+      "src": "assets/acervo/foto/pexels/retrato-mulher-trancas-oculos-31062143.jpg",
+      "at": 7.94,
+      "x": 180,
+      "y": 900,
+      "rot": 3
+     },
+     {
+      "src": "assets/acervo/foto/pexels/retrato-mulher-oculos-jaqueta-jeans-16937143.jpg",
+      "at": 8.260000000000002,
+      "x": 470,
+      "y": 880,
+      "rot": -4
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "depois",
+          7.18
+         ],
+         [
+          "dela,",
+          7.58
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "vieram",
+          7.98
+         ],
+         [
+          "mais",
+          8.54
+         ],
+         [
+          "quatro.",
+          8.78,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 9.36
+  },
+  {
+   "de": 9.36,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "nota",
+    "linhas": [
+     {
+      "txt": "Júlia",
+      "at": 9.66,
+      "d": 0.3
+     },
+     {
+      "txt": "3ª do dia",
+      "at": 9.959999999999999,
+      "d": 0.4
+     },
+     {
+      "txt": "trabalha fora",
+      "at": 10.36,
+      "d": 0.45
+     }
+    ],
+    "canto": {
+     "txt": "leite",
+     "at": 12.969999999999999,
+     "d": 0.3
+    },
+    "anel": 13.219999999999999
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "na",
+          9.42
+         ],
+         [
+          "hora",
+          9.58
+         ],
+         [
+          "do",
+          9.82
+         ],
+         [
+          "plano,",
+          9.9
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "só",
+          10.46
+         ],
+         [
+          "sobrou",
+          10.7
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "uma",
+          11.18
+         ],
+         [
+          "palavra.",
+          11.5,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "leite.",
+          13.1,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 13.82
+  },
+  {
+   "de": 13.82,
+   "fundo": "musgo",
+   "obj": {
+    "tipo": "pilulas",
+    "itens": [
+     {
+      "txt": "intolerância",
+      "at": 13.97,
+      "y": 860,
+      "x": -70,
+      "rot": -3
+     },
+     {
+      "txt": "só não gosta",
+      "at": 15.68,
+      "y": 1040,
+      "x": 60,
+      "rot": 2,
+      "clara": true
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "intolerância?",
+          13.9,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "ou",
+          15.02
+         ],
+         [
+          "ela",
+          15.34
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "só",
+          15.66
+         ],
+         [
+          "não",
+          15.82
+         ],
+         [
+          "gosta?",
+          16.06,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 16.7
+  },
+  {
+   "de": 16.7,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Ela",
+          16.78
+         ],
+         [
+          "te",
+          17.1
+         ],
+         [
+          "contou.",
+          17.26,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "quem",
+          17.82
+         ],
+         [
+          "não",
+          18.06
+         ],
+         [
+          "ficou",
+          18.14
+         ],
+         [
+          "sabendo",
+          18.46
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "foi",
+          18.86
+         ],
+         [
+          "o",
+          19.1,
+          2
+         ],
+         [
+          "plano.",
+          19.18,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 19.68
+  },
+  {
+   "de": 19.68,
+   "entra": "flash",
+   "fundo": "claro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Você",
+          19.74
+         ],
+         [
+          "também",
+          19.98
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tem",
+          20.3
+         ],
+         [
+          "esse",
+          20.54
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "problema?",
+          20.7,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          21.26
+         ],
+         [
+          "gente",
+          21.34
+         ],
+         [
+          "quer",
+          21.58
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "resolver",
+          21.82
+         ],
+         [
+          "isso.",
+          22.3,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 22.64
+  },
+  {
+   "de": 22.64,
+   "fundo": "escuro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          22.7
+         ],
+         [
+          "está",
+          22.86
+         ],
+         [
+          "chamando",
+          23.1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "poucas",
+          23.5,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "nutricionistas",
+          23.82
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "pra",
+          24.7
+         ],
+         [
+          "testar.",
+          24.86,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 25.28
+  },
+  {
+   "de": 25.28,
+   "entra": "flash",
+   "fundo": "musgo",
+   "obj": {
+    "tipo": "direct",
+    "texto": "Quero testar",
+    "digita": [
+     25.73,
+     26.48
+    ],
+    "envia": 26.78,
+    "at": 25.28,
+    "sai": 27.48,
+    "top": 230,
+    "w": 560
+   },
+   "ate": 29.33
+  }
+ ],
+ "logo": {
+  "at": 27.73,
+  "y": 880,
+  "fs": 104
+ },
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "O plano dela tem leite. E ela tinha contado, no meio da consulta, que leite estufa.\n\nDepois dela vieram outras consultas, e na hora do plano sobrou uma palavra no canto da folha. Você também tem esse problema? A gente quer resolver isso. Estamos chamando poucas nutricionistas para testar o que estamos construindo: chama a gente no direct.\n\nO que fica no canto da sua folha? Comenta.",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoclinica",
+   "#prescricaonutricional",
+   "#consultorionutricional",
+   "#vidadenutricionista"
+  ],
+  "alt": "Vídeo com fundo de papel quadriculado e cenas no escuro: a folha do plano com um copo de leite circulado, a paciente falando na consulta, fichas de pacientes caindo e a anotação com a palavra leite no canto; termina no direct do Instagram."
+ }
+}
