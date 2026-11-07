@@ -46,6 +46,7 @@ class B:
             n, txt = part.split(":", 1)
             toks = txt.split(); p = []; em = 0
             for tk in toks:
+                if tk.startswith("-") and len(tk) > 1: s.k += 1; continue   # falada, mas fora da tela (legenda enxuta)
                 k = 2 if tk.startswith("**__") else 1 if tk.startswith("**") else em
                 raw = tk.replace("**", "").replace("__", "")
                 p.append([raw, round(s.t() - .02, 3), k] if k else [raw, round(s.t() - .02, 3)]); s.k += 1
@@ -75,30 +76,42 @@ class B:
         p = Path(f"briefs/reels-broll/{nome}.json"); p.parent.mkdir(parents=True, exist_ok=True)
         json.dump(b, open(p, "w"), ensure_ascii=False, indent=1); print(p, dur, "s,", len(s.cenas), "cenas")
 
+M = {  # mídia por cena (briefs/reels-broll/*.midia.md); trocar pelo que vier do banco
+    "c01": V + "escrita-noite.webm", "c02": F + "15774255.jpg", "c03": V + "caneta-papel.webm", "c03b": V + "janela-sol.webm",
+    "c05": V + "abajur.webm", "c07": V + "pratos-mesa.webm", "c08": V + "caderno-anotacao.webm", "c09": V + "luminaria.webm",
+    "c11": [F + "12899142.jpg", F + "30215680.jpg", F + "5473879-jpg.jpg"]}
+MP = Path("assets/acervo/midia-cafe-v2.json")
+if MP.exists(): M.update(json.load(open(MP)))
+
 def r1():
     b = B("r1", juntar={22})
     tp = lambda *bl: {"pos": "topo", "blocos": list(bl)}
     ct = lambda *bl: {"pos": "centro", "blocos": list(bl)}
-    # 1. gancho: b-roll tingido de musgo em tela cheia, frase grande já no primeiro quadro
-    b1 = b.bloco("titulo:Ela falou | titulo:do **remédio** | titulo:que toma.", at=0); b1["linhas"][0]["p"][0][1] = -1
-    b.cena(de=0, fundo="video", src=V + "escrita-noite.webm", texto=ct(b1))
-    # 2. a dúvida: flash para o papel, a polaroide do café cai
+    # 1. gancho: o comprimido na mão, em tela cheia tingida de musgo, frase grande já no primeiro quadro
+    b1 = b.bloco("titulo:Ela falou | titulo:do **remédio** -que -toma.", at=0); b1["linhas"][0]["p"][0][1] = -1
+    b.cena(de=0, fundo="video", src=M["c01"], texto=ct(b1))
+    # 2. a dúvida: flash para o papel, a polaroide do café com o comprimido cai
     d = b.t() - .08
-    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "polaroide", "src": F + "15774255.jpg", "legenda": "café da manhã", "rot": -3, "at": d + .05},
-           texto=tp(b.bloco("setup:só não lembro | titulo:se era antes | titulo:ou depois | destaque:do **__café.__**")))
-    # 3. o que ela contou: vídeo encaixado no escuro
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "polaroide", "src": M["c02"], "legenda": "café da manhã", "rot": -3, "at": d + .05},
+           texto=tp(b.bloco("setup:-só não lembro | titulo:-se -era antes ou depois | destaque:do **__café.__**")))
+    # 3. o que ela contou (consulta) e o treino cedo
     d = b.t() - .1
-    b.cena(de=d, fundo="escuro", obj={"tipo": "encaixe", "src": V + "caneta-papel.webm", "tag": "na consulta"},
-           texto=tp(b.bloco("setup:a Marina contou | titulo:que toma remédio | titulo:pra **tireoide**"),
-                    b.bloco("setup:todo dia, e treina | destaque:antes do **trabalho.**")))
-    # 4. a anotação: bilhete em perspectiva, a palavra do canto ganha um anel
+    b.cena(de=d, fundo="escuro", obj={"tipo": "encaixe", "src": M["c03"], "tag": "na consulta", "pos": "50% 18%"},
+           texto=tp(b.bloco("setup:a Marina contou | titulo:-que -toma remédio pra **tireoide**")))
     d = b.t() - .1
-    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "nota", "linhas": ["Marina", "tireoide", "treina cedo"], "canto": "remédio", "anel": b.t(b.k + 3) + .1},
-           texto=tp(b.bloco("setup:você anotou | titulo:o **remédio**, | setup:no canto da folha.")))
+    b.cena(de=d, fundo="escuro", obj={"tipo": "encaixe", "src": M["c03b"], "tag": "antes do trabalho"},
+           texto=tp(b.bloco("setup:-todo -dia, -e treina | titulo:antes do **trabalho.**")))
+    # 4. a anotação: folha de verdade sendo escrita, "remédio" no canto e circulado
+    d = b.t() - .1; tr = b.t(b.k + 3)
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "nota", "linhas": [{"txt": "Marina", "at": d + .3, "d": .35}, {"txt": "almoça fora", "at": d + .6, "d": .5},
+                                                                               {"txt": "treina cedo", "at": d + 1.0, "d": .4}],
+                                                     "canto": {"txt": "remédio", "at": tr, "d": .4}, "anel": tr + .5},
+           texto=tp(b.bloco("setup:você anotou | titulo:-o -remédio, no canto | titulo:da **folha.**")))
+    b.sfx.append({"at": tr, "type": "caneta", "g": .35})
     # 5. o plano aberto: mergulho no escuro
     d = b.t() - .08
-    b.cena(de=d, entra="mergulho", fundo="escuro", obj={"tipo": "encaixe", "src": V + "abajur.webm", "tag": "o plano dela", "at": d + .1},
-           texto=tp(b.bloco("setup:agora | titulo:o plano dela | destaque:está **aberto.**")))
+    b.cena(de=d, entra="mergulho", fundo="escuro", obj={"tipo": "encaixe", "src": M["c05"], "tag": "o plano dela", "at": d + .1},
+           texto=tp(b.bloco("setup:agora | titulo:o plano dela | destaque:-está **aberto.**")))
     # 6. a pergunta, no musgo: duas pílulas
     d = b.t() - .1; ta, tb = b.t(b.k + 2), b.t(b.k + 5)
     b.cena(de=d, fundo="musgo", obj={"tipo": "pilulas", "itens": [{"txt": "antes do café", "at": ta, "y": 860, "x": -70, "rot": -3},
@@ -106,29 +119,33 @@ def r1():
            texto=tp(b.bloco("setup:e aí, | titulo:antes do café?"), b.bloco("titulo:ou **depois?**")))
     # 7. muda o café inteiro
     d = b.t() - .1
-    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "encaixe", "src": V + "pratos-mesa.webm", "tag": "café da manhã"},
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "encaixe", "src": M["c07"], "tag": "café da manhã"},
            texto=tp(b.bloco("setup:isso muda | titulo:o café da manhã | destaque:**__inteiro.__**")))
-    # 8. a resposta ficou na consulta
+    # 8. a resposta ficou na consulta: a cadeira vazia
     d = b.t() - .1
-    b.cena(de=d, fundo="escuro", obj={"tipo": "encaixe", "src": V + "caderno-anotacao.webm", "tag": "na consulta"},
-           texto=tp(b.bloco("setup:e a resposta | titulo:ficou na **consulta.**")))
-    # 9. a virada: fusão para b-roll tingido
+    b.cena(de=d, fundo="escuro", obj={"tipo": "encaixe", "src": M["c08"], "tag": "depois da consulta"},
+           texto=tp(b.bloco("setup:-e -a resposta | titulo:ficou na **consulta.**")))
+    # 9. a virada: fusão para a saída dela, tingida
     d = b.t() - .15
-    b.cena(de=d, entra="fusao", fundo="video", src=V + "luminaria.webm",
+    b.cena(de=d, entra="fusao", fundo="video", src=M["c09"],
            texto=ct(b.bloco("titulo:Ela contou."), b.bloco("setup:só não chegou | titulo:até o **__plano.__**")))
     # 10. fecho
     d = b.t() - .1
     b.cena(de=d, entra="mergulho", fundo="claro",
            texto=ct(b.bloco("titulo:Você também | titulo:tem esse | destaque:**problema?**"), b.bloco("setup:a gente quer | titulo:resolver **isso.**")))
+    d = b.t() - .08; tt = [b.t(b.k + i) for i in (3, 4, 5)]
+    b.cena(de=d, entra="flash", fundo="claro", obj={"tipo": "polaroides", "itens": [
+               {"src": M["c11"][0], "at": tt[0], "x": 50, "y": 790, "rot": -5}, {"src": M["c11"][1], "at": tt[1], "x": 330, "y": 750, "rot": 3},
+               {"src": M["c11"][2], "at": tt[2], "x": 600, "y": 820, "rot": -2}]},
+           texto=tp(b.bloco("setup:-a -gente -está selecionando | titulo:**poucas** nutricionistas"),
+                    b.bloco("titulo:pra **testar.** -o -que -estamos -construindo.")))
+    b.sfx += [{"at": x + .32, "type": "clack", "g": .22} for x in tt]
     d = b.t() - .08
-    b.cena(de=d, entra="flash", fundo="escuro", obj={"tipo": "encaixe", "src": V + "janela-sol.webm", "tag": "teste"},
-           texto=tp(b.bloco("setup:a gente está selecionando | titulo:**poucas** nutricionistas | setup:pra testar o que estamos construindo.")))
-    d = b.t() - .08; tq = b.t(b.k + 2)
     b.cena(de=d, fundo="musgo", obj={"tipo": "pilulas", "itens": [{"txt": "Quero testar", "at": b.t(b.k + 6) + .25, "y": 940, "rot": -2, "clara": True}]},
            texto=tp(b.bloco("titulo:Quer **testar?**"), b.bloco("setup:chama a gente | titulo:no **direct.**")))
     leg = dict(LEG.get("r1", {}))
     if leg: leg["instagram"] = leg["instagram"].replace("E você, lembraria? Comenta A ou B. Sem chutar.", "E você, lembraria? Comenta antes ou depois.")
-    leg["alt"] = ("Vídeo com fundo de papel quadriculado, cenas no escuro e b-roll em moldura branca, texto em serifa entrando no tempo da voz: "
+    leg["alt"] = ("Vídeo com fundo de papel quadriculado, cenas no escuro e vídeos em moldura branca, texto em serifa entrando no tempo da voz: "
                   "uma paciente contou do remédio da tireoide e a nutricionista não lembra se era antes ou depois do café na hora de montar o plano.")
     b.salvar("2026-11-07-antes-ou-depois-do-cafe-broll", leg, b.dur_voz + .1)
 

@@ -66,12 +66,23 @@ html, body { margin: 0; }
   box-shadow: 0 30px 50px color-mix(in srgb, var(--ink) 26%, transparent); }
 .pola .ft { width: 100%; height: 512px; background-size: cover; background-position: center; }
 .pola .cap { font: 600 34px/1 var(--sans); color: var(--ink-2); text-align: center; padding: 30px 0 34px; }
-.nota { left: 190px; width: 700px; top: 780px; height: 520px; background: var(--paper-note); box-sizing: border-box; padding: 60px 64px;
-  box-shadow: 0 30px 60px color-mix(in srgb, var(--ink) 24%, transparent);
-  background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--border) 70%, transparent) 0 2px, transparent 2px 64px); background-position: 0 40px; }
-.nota .h { font: 500 64px/64px var(--hand); color: var(--pen); white-space: nowrap; }
-.nota .h.canto { position: absolute; right: 70px; bottom: 70px; font-size: 76px; }
+.nota { left: 190px; width: 700px; top: 770px; height: 610px; box-sizing: border-box; padding: 64px 50px 0 120px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 70px, color-mix(in srgb, var(--border) 85%, transparent) 70px 72px) 0 52px / 100% 100% no-repeat,
+    linear-gradient(165deg, var(--paper) 0%, var(--paper-note) 55%, color-mix(in srgb, var(--paper-note) 90%, var(--border)) 100%);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 14%, transparent), 0 14px 24px color-mix(in srgb, var(--ink) 14%, transparent),
+    0 46px 70px -18px color-mix(in srgb, var(--ink) 30%, transparent); }
+.nota::before { content: ""; position: absolute; left: 92px; top: 0; bottom: 0; width: 2px; background: color-mix(in srgb, var(--moss) 40%, transparent); }
+.nota::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 60%, color-mix(in srgb, var(--paper) 50%, transparent) 75%, transparent 90%); pointer-events: none; }
+.nota .h { font: 500 64px/72px var(--hand); color: var(--pen); white-space: nowrap; }
+.nota .h.t1 { font-size: 76px; }
+.nota .h span { display: inline-block; }
+.nota .h.canto { position: absolute; right: 64px; bottom: 58px; font-size: 80px; }
 .nota svg { position: absolute; overflow: visible; }
+.polas { left: 0; right: 0; top: 0; height: 1920px; }
+.polas .pola { position: absolute; width: 410px; padding: 18px 18px 0; left: 0; top: 0; }
+.polas .pola .ft { height: 400px; }
+.polas .pola .cap { font-size: 26px; padding: 20px 0 22px; }
 .pils { left: 0; right: 0; top: 0; height: 1920px; }
 .pil { position: absolute; left: 50%; background: var(--moss); color: var(--paper); font: 700 58px/1 var(--sans); padding: 30px 46px 32px;
   border-radius: 16px; white-space: nowrap; box-shadow: 0 20px 44px color-mix(in srgb, var(--ink) 25%, transparent); }
@@ -106,15 +117,18 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
       let oe;
       if (o.tipo === "encaixe") {
         oe = el("div", "obj enc"); const cx = el("div", "cx"); oe.appendChild(cx);
-        if (o.src.endsWith(".webm") || o.src.endsWith(".mp4")) { const v = vid(o.src); cx.appendChild(v); x.vids.push({ v, from: o.from || 0, at: o.at ?? c.de }); }
+        if (o.src.endsWith(".webm") || o.src.endsWith(".mp4")) { const v = vid(o.src); if (o.pos) v.style.objectPosition = o.pos; cx.appendChild(v); x.vids.push({ v, from: o.from || 0, at: o.at ?? c.de }); }
         else { const ft = el("div", "ft"); ft.style.backgroundImage = `url("${base + o.src}")`; cx.appendChild(ft); }
         if (o.tag) cx.appendChild(el("div", "tag", o.tag));
       }
       if (o.tipo === "polaroide") { oe = el("div", "obj pola"); const ft = el("div", "ft"); ft.style.backgroundImage = `url("${base + o.src}")`; oe.appendChild(ft); oe.appendChild(el("div", "cap", o.legenda || "")); }
       if (o.tipo === "nota") {
-        oe = el("div", "obj nota"); (o.linhas || []).forEach((l) => oe.appendChild(el("div", "h", l)));
-        if (o.canto) { const h = el("div", "h canto", o.canto); oe.appendChild(h); x.canto = h; }
+        oe = el("div", "obj nota"); x.esc = [];
+        (o.linhas || []).forEach((l, q) => { const h = el("div", "h" + (q === 0 ? " t1" : "")), sp = el("span", "", l.txt ?? l); h.appendChild(sp); oe.appendChild(h); x.esc.push({ sp, at: l.at ?? 0, d: l.d ?? .5 }); });
+        if (o.canto) { const h = el("div", "h canto"), sp = el("span", "", o.canto.txt ?? o.canto); h.appendChild(sp); oe.appendChild(h); x.canto = h; x.esc.push({ sp, at: o.canto.at ?? 0, d: o.canto.d ?? .45 }); }
       }
+      if (o.tipo === "polaroides") { oe = el("div", "obj polas"); x.polas = o.itens.map((p) => { const pe = el("div", "pola"), ft = el("div", "ft"); ft.style.backgroundImage = `url("${base + p.src}")`;
+        pe.appendChild(ft); pe.appendChild(el("div", "cap", p.legenda || "")); pe.style.left = p.x + "px"; pe.style.top = p.y + "px"; oe.appendChild(pe); return { p, pe }; }); }
       if (o.tipo === "pilulas") { oe = el("div", "obj pils"); x.pils = o.itens.map((p) => { const pe = el("div", "pil" + (p.clara ? " clara" : ""), p.txt); pe.style.top = p.y + "px"; oe.appendChild(pe); return { p, pe }; }); }
       ["top", "left", "width", "height"].forEach((k) => { if (o[k] != null) oe.style[k] = o[k] + "px"; });
       e.appendChild(oe); x.obj = oe;
@@ -172,9 +186,12 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
         if (o.tipo === "encaixe") { const p = ease.out(prog(ot, 0, .3)); oe.style.opacity = p; oe.style.transform = `scale(${lerp(1.03, 1, p) * lerp(1, 1.03, clamp(ot / Math.max(1, len), 0, 1))}) rotate(${o.rot || 0}deg)`; }
         if (o.tipo === "polaroide") { const p = ease.out(prog(ot, 0, .4)); oe.style.opacity = ot < 0 ? 0 : 1;
           oe.style.transform = `translateY(${(1 - p) * -1150}px) rotate(${lerp((o.rot ?? -3) - 7, o.rot ?? -3, p)}deg)`; }
-        if (o.tipo === "nota") { const p = ease.out(prog(ot, 0, .5)), d = clamp(ot / Math.max(1, len), 0, 1);
-          oe.style.opacity = p; oe.style.transform = `perspective(1400px) rotateY(${lerp(-22, -8, p) + 4 * d}deg) rotateX(${lerp(10, 5, p)}deg) translateY(${(1 - p) * 40 - 20 * d}px) scale(${lerp(.96, 1, p) + .04 * d})`;
-          if (x.anel) x.anel.p.style.strokeDashoffset = (x.anel.L * (1 - ease.inOut(prog(t, o.anel ?? 1e9, (o.anel ?? 1e9) + .45)))).toFixed(1); }
+        if (o.tipo === "nota") { const p = ease.out(prog(ot, 0, .45)), d = clamp(ot / Math.max(1, len), 0, 1);
+          oe.style.opacity = p; oe.style.transform = `translateY(${(1 - p) * 120}px) rotate(${lerp(-5, -2, p)}deg) scale(${1 + .035 * d})`;
+          x.esc.forEach(({ sp, at, d: du }) => { const w = prog(t, at, at + du); sp.style.clipPath = `inset(-20% ${((1 - w) * 100).toFixed(1)}% -20% -4%)`; });
+          if (x.anel) { const q = ease.inOut(prog(t, o.anel ?? 1e9, (o.anel ?? 1e9) + .45)); x.anel.p.style.strokeDashoffset = (x.anel.L * (1 - q)).toFixed(1); x.anel.p.style.opacity = q > 0 ? 1 : 0; } }
+        if (o.tipo === "polaroides") x.polas.forEach(({ p, pe }) => { const a = t - p.at, q = ease.out(prog(a, 0, .4)); pe.style.opacity = a < 0 ? 0 : 1;
+          pe.style.transform = `translateY(${(1 - q) * -1300}px) rotate(${lerp((p.rot ?? -3) - 8, p.rot ?? -3, q)}deg)`; });
         if (o.tipo === "pilulas") x.pils.forEach(({ p, pe }) => { const a = t - p.at; const s = a < 0 ? 0 : a < .18 ? lerp(0, 1.1, ease.out(a / .18)) : lerp(1.1, 1, ease.inOut(prog(a, .18, .27)));
           pe.style.opacity = a < 0 ? 0 : 1; pe.style.transform = `translateX(-50%) translateX(${p.x || 0}px) rotate(${p.rot || 0}deg) scale(${s})`; });
       }

@@ -41,3 +41,16 @@ Template: `templates/reels-broll`. Gerador: `engine/tools/geradores/briefs_b.py`
    pop nas pílulas, estalo na polaroide). Nunca um efeito por palavra.
 8. **B-roll:** só de fonte livre (Pexels, Pixabay) ou do time, sempre do acervo e com link de origem. Fica no máximo um
    terço das cenas; o resto é motion próprio (polaroide, bilhete, pílulas, texto).
+
+## Revisão do Diego (07/11/2026, 01:10)
+Gostou do fundo e de como a legenda aparece. Ajustes que viraram regra:
+- **Mídia casada com a fala:** cada vídeo, foto e fundo ilustra literalmente a frase daquele trecho. Pode buscar na
+  internet (Pexels, Pixabay) ou gerar no ChatGPT. Processo na skill `.claude/skills/midia-por-fala` e lista por cena
+  em `briefs/reels-broll/<nome>.midia.md`.
+- **Legenda enxuta:** no máximo 2 ou 3 linhas curtas por tela; a voz pode dizer mais do que a tela mostra
+  (no gerador, palavra com `-` na frente é falada mas não aparece). Ex.: "a gente está selecionando poucas nutricionistas
+  pra testar o que estamos construindo" vira "selecionando / poucas nutricionistas" e depois "pra testar."
+- **Objeto de verdade:** anotação é uma folha de caderno com pauta, margem, sombra em camadas e letra que se escreve na
+  hora (`tipo: nota`, linhas com `at`), com o anel desenhado na palavra-chave. Retratos entram como polaroides que caem
+  uma a uma (`tipo: polaroides`).
+- Clipes horizontais funcionam melhor no encaixe (810×620); vertical só se o assunto estiver no centro.

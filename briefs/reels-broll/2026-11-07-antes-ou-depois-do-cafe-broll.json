@@ -23,6 +23,11 @@
    "d": 0.3
   },
   {
+   "at": 11.52,
+   "type": "caneta",
+   "g": 0.35
+  },
+  {
    "at": 13.389999999999999,
    "type": "thump",
    "g": 0.55
@@ -66,6 +71,36 @@
    "d": 0.3
   },
   {
+   "at": 31.92,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 32.72,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 33.12,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 32.24,
+   "type": "clack",
+   "g": 0.22
+  },
+  {
+   "at": 33.04,
+   "type": "clack",
+   "g": 0.22
+  },
+  {
+   "at": 33.44,
+   "type": "clack",
+   "g": 0.22
+  },
+  {
    "at": 35.92,
    "type": "thump",
    "g": 0.45
@@ -87,7 +122,7 @@
   {
    "de": 0,
    "fundo": "video",
-   "src": "assets/acervo/video/pexels/escrita-noite.webm",
+   "src": "assets/acervo/video/pexels/comprimidos-frasco-mao-6801319.webm",
    "texto": {
     "pos": "centro",
     "blocos": [
@@ -119,19 +154,6 @@
           1
          ]
         ]
-       },
-       {
-        "n": "titulo",
-        "p": [
-         [
-          "que",
-          1.26
-         ],
-         [
-          "toma.",
-          1.5
-         ]
-        ]
        }
       ],
       "at": 0
@@ -146,7 +168,7 @@
    "fundo": "claro",
    "obj": {
     "tipo": "polaroide",
-    "src": "assets/acervo/foto/pexels/15774255.jpg",
+    "src": "assets/acervo/foto/pexels/cafe-capsulas-mesa-17891281.jpg",
     "legenda": "café da manhã",
     "rot": -3,
     "at": 2.13
@@ -159,10 +181,6 @@
        {
         "n": "setup",
         "p": [
-         [
-          "só",
-          2.14
-         ],
          [
           "não",
           2.38
@@ -177,22 +195,9 @@
         "n": "titulo",
         "p": [
          [
-          "se",
-          2.94
-         ],
-         [
-          "era",
-          3.1
-         ],
-         [
           "antes",
           3.34
-         ]
-        ]
-       },
-       {
-        "n": "titulo",
-        "p": [
+         ],
          [
           "ou",
           3.82
@@ -228,8 +233,9 @@
    "fundo": "escuro",
    "obj": {
     "tipo": "encaixe",
-    "src": "assets/acervo/video/pexels/caneta-papel.webm",
-    "tag": "na consulta"
+    "src": "assets/acervo/video/pexels/consulta-blazer-amarelo-8844274.webm",
+    "tag": "na consulta",
+    "pos": "50% 18%"
    },
    "texto": {
     "pos": "topo",
@@ -257,22 +263,9 @@
         "n": "titulo",
         "p": [
          [
-          "que",
-          6.3
-         ],
-         [
-          "toma",
-          6.46
-         ],
-         [
           "remédio",
           6.7
-         ]
-        ]
-       },
-       {
-        "n": "titulo",
-        "p": [
+         ],
          [
           "pra",
           7.02
@@ -285,24 +278,27 @@
         ]
        }
       ]
-     },
+     }
+    ]
+   },
+   "ate": 7.9
+  },
+  {
+   "de": 7.9,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/video/pexels/corrida-parque-amanhecer-7876574.webm",
+    "tag": "antes do trabalho"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
      {
       "linhas": [
        {
         "n": "setup",
         "p": [
-         [
-          "todo",
-          7.98
-         ],
-         [
-          "dia,",
-          8.3
-         ],
-         [
-          "e",
-          8.78
-         ],
          [
           "treina",
           8.94
@@ -310,7 +306,7 @@
         ]
        },
        {
-        "n": "destaque",
+        "n": "titulo",
         "p": [
          [
           "antes",
@@ -340,12 +336,28 @@
    "obj": {
     "tipo": "nota",
     "linhas": [
-     "Marina",
-     "tireoide",
-     "treina cedo"
+     {
+      "txt": "Marina",
+      "at": 10.920000000000002,
+      "d": 0.35
+     },
+     {
+      "txt": "almoça fora",
+      "at": 11.22,
+      "d": 0.5
+     },
+     {
+      "txt": "treina cedo",
+      "at": 11.620000000000001,
+      "d": 0.4
+     }
     ],
-    "canto": "remédio",
-    "anel": 11.62
+    "canto": {
+     "txt": "remédio",
+     "at": 11.52,
+     "d": 0.4
+    },
+    "anel": 12.02
    },
    "texto": {
     "pos": "topo",
@@ -369,34 +381,26 @@
         "n": "titulo",
         "p": [
          [
-          "o",
-          11.42
-         ],
-         [
-          "remédio,",
-          11.5,
-          1
-         ]
-        ]
-       },
-       {
-        "n": "setup",
-        "p": [
-         [
           "no",
           12.14
          ],
          [
           "canto",
           12.3
-         ],
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
          [
           "da",
           12.7
          ],
          [
           "folha.",
-          12.86
+          12.86,
+          1
          ]
         ]
        }
@@ -412,7 +416,7 @@
    "fundo": "escuro",
    "obj": {
     "tipo": "encaixe",
-    "src": "assets/acervo/video/pexels/abajur.webm",
+    "src": "assets/acervo/video/pexels/nutri-rosa-escrevendo-8844930.webm",
     "tag": "o plano dela",
     "at": 13.54
    },
@@ -450,10 +454,6 @@
        {
         "n": "destaque",
         "p": [
-         [
-          "está",
-          14.7
-         ],
          [
           "aberto.",
           14.94,
@@ -555,7 +555,7 @@
    "fundo": "claro",
    "obj": {
     "tipo": "encaixe",
-    "src": "assets/acervo/video/pexels/pratos-mesa.webm",
+    "src": "assets/acervo/video/pexels/cafe-da-manha-mesa-cima-11654916.webm",
     "tag": "café da manhã"
    },
    "texto": {
@@ -618,8 +618,8 @@
    "fundo": "escuro",
    "obj": {
     "tipo": "encaixe",
-    "src": "assets/acervo/video/pexels/caderno-anotacao.webm",
-    "tag": "na consulta"
+    "src": "assets/acervo/video/pexels/cadeira-vazia-mesa-7239153.webm",
+    "tag": "depois da consulta"
    },
    "texto": {
     "pos": "topo",
@@ -629,14 +629,6 @@
        {
         "n": "setup",
         "p": [
-         [
-          "e",
-          21.98
-         ],
-         [
-          "a",
-          22.22
-         ],
          [
           "resposta",
           22.3
@@ -671,7 +663,7 @@
    "de": 24.17,
    "entra": "fusao",
    "fundo": "video",
-   "src": "assets/acervo/video/pexels/luminaria.webm",
+   "src": "assets/acervo/video/pexels/mulher-corredor-costas-5971278.webm",
    "texto": {
     "pos": "centro",
     "blocos": [
@@ -824,11 +816,32 @@
   {
    "de": 31.28,
    "entra": "flash",
-   "fundo": "escuro",
+   "fundo": "claro",
    "obj": {
-    "tipo": "encaixe",
-    "src": "assets/acervo/video/pexels/janela-sol.webm",
-    "tag": "teste"
+    "tipo": "polaroides",
+    "itens": [
+     {
+      "src": "assets/acervo/foto/pexels/nutri-rosa-sorrindo-8852029.jpg",
+      "at": 31.92,
+      "x": 50,
+      "y": 790,
+      "rot": -5
+     },
+     {
+      "src": "assets/acervo/foto/pexels/nutri-blazer-amarelo-8844274.jpg",
+      "at": 32.72,
+      "x": 330,
+      "y": 750,
+      "rot": 3
+     },
+     {
+      "src": "assets/acervo/foto/pexels/mulher-escritorio-perfil-40402987.jpg",
+      "at": 33.12,
+      "x": 600,
+      "y": 820,
+      "rot": -2
+     }
+    ]
    },
    "texto": {
     "pos": "topo",
@@ -838,18 +851,6 @@
        {
         "n": "setup",
         "p": [
-         [
-          "a",
-          31.34
-         ],
-         [
-          "gente",
-          31.42
-         ],
-         [
-          "está",
-          31.74
-         ],
          [
           "selecionando",
           31.9
@@ -869,33 +870,22 @@
           33.1
          ]
         ]
-       },
+       }
+      ]
+     },
+     {
+      "linhas": [
        {
-        "n": "setup",
+        "n": "titulo",
         "p": [
          [
           "pra",
           33.98
          ],
          [
-          "testar",
-          34.14
-         ],
-         [
-          "o",
-          34.54
-         ],
-         [
-          "que",
-          34.7
-         ],
-         [
-          "estamos",
-          34.86
-         ],
-         [
-          "construindo.",
-          35.1
+          "testar.",
+          34.14,
+          1
          ]
         ]
        }
@@ -994,6 +984,6 @@
    "#consultorionutricional",
    "#vidadenutricionista"
   ],
-  "alt": "Vídeo com fundo de papel quadriculado, cenas no escuro e b-roll em moldura branca, texto em serifa entrando no tempo da voz: uma paciente contou do remédio da tireoide e a nutricionista não lembra se era antes ou depois do café na hora de montar o plano."
+  "alt": "Vídeo com fundo de papel quadriculado, cenas no escuro e vídeos em moldura branca, texto em serifa entrando no tempo da voz: uma paciente contou do remédio da tireoide e a nutricionista não lembra se era antes ou depois do café na hora de montar o plano."
  }
 }
