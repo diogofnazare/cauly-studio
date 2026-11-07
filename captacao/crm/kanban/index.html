@@ -84,7 +84,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const NOME_TEXTO = {"webdiet-curto":"Curto WebDiet","engajadas":"Engajadas","sair":"Quer sair","cobranca":"Cobrança","suporte":"Suporte","recursos":"Recursos","frias-a":"Frias A","frias-b":"Frias B","satisfeitas":"Satisfeitas","anterior":"Abordagem anterior"};
+const NOME_TEXTO = {"webdiet-curto":"Curto WebDiet","engajadas":"Engajadas","sair":"Quer sair","cobranca":"Cobrança","suporte":"Suporte","recursos":"Recursos","frias-a":"Frias A","frias-b":"Frias B","satisfeitas":"Satisfeitas","anterior":"Antes das filas"};
 const FORA = new Set(["sem_interesse","outra_plataforma","nao_entregue"]);
 const LIMITE = 60;
 let D = {etapas: [], contatos: [], funil: {}}, abertos = {}, aberto = null;
@@ -121,7 +121,8 @@ function renderFunil() {
     ["Responderam a 1ª", f.responderam_1a, pct(f.responderam_1a, f.entregues)],
     ["Receberam a 2ª", f.receberam_2a, ""],
     ["Responderam a 2ª", f.responderam_2a, pct(f.responderam_2a, f.receberam_2a)],
-    ["Reuniões", f.reunioes, pct(f.reunioes, f.responderam_1a)],
+    ["Reuniões marcadas", f.reunioes, pct(f.reunioes, f.responderam_1a)],
+    ["Reuniões feitas", f.reunioes_feitas, pct(f.reunioes_feitas, f.reunioes)],
     ["Não usam WebDiet", f.nao_usam_webdiet, ""],
     ["Sem interesse", f.sem_interesse, ""],
   ];
@@ -139,6 +140,9 @@ function cardHTML(c) {
   if (responder) tags.push('<span class="tag alerta">responder</span>');
   if (c.plataforma) tags.push(`<span class="tag">${esc(c.plataforma)}</span>`);
   if (c.auto_resposta && c.etapa === "enviada") tags.push('<span class="tag">resposta automática</span>');
+  if (c.reuniao_em) tags.push(`<span class="tag ok">Reunião ${esc(c.reuniao_em.slice(8,10) + "/" + c.reuniao_em.slice(5,7) + (c.reuniao_em.length > 10 ? " " + c.reuniao_em.slice(11,16) : ""))}</span>`);
+  if (c.reuniao_status === "nao_compareceu") tags.push('<span class="tag alerta">não compareceu, remarcar</span>');
+  if (c.etapa === "reuniao_feita" && c.reuniao_status !== "feita") tags.push('<span class="tag alerta">confirmar se aconteceu</span>');
   if (c.proximo_em) tags.push(`<span class="tag ok">${esc(c.proximo_em.slice(8,10) + "/" + c.proximo_em.slice(5,7))}</span>`);
   return `<div class="card" draggable="true" data-h="${esc(c.h)}">
     <div class="h">@${esc(c.h)}</div>${c.nome ? `<div class="n">${esc(c.nome)}</div>` : ""}
@@ -203,6 +207,8 @@ function abrir(h) {
     <label>Onde a conversa está</label><div>${esc(c.resumo || "Sem resposta registrada")}</div>
     <label>Mensagens</label><div>${c.n_nossas ?? 1} nossas, ${c.n_dela ?? 0} dela${c.ultima_em ? ", última em " + esc(c.ultima_em) + (c.ultima_de ? (c.ultima_de === "nos" ? " (nossa)" : " (dela)") : "") : ""}</div>
     <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>
+    <label>Data e hora da reunião</label><input type="datetime-local" id="gReu" value="${esc((c.reuniao_em || "").replace(" ", "T"))}">
+    <label>Situação da reunião</label><select id="gReuSt">${[["","Sem reunião"],["marcada","Marcada"],["feita","Feita"],["nao_compareceu","Não compareceu"],["remarcar","Remarcar"]].map(([v,n]) => `<option value="${v}"${(c.reuniao_status || "") === v ? " selected" : ""}>${n}</option>`).join("")}</select>
     <label>Próximo passo</label><input type="text" id="gProx" value="${esc(c.proximo_passo || "")}" placeholder="Ex.: mandar link da agenda">
     <label>Data do próximo passo</label><input type="date" id="gProxEm" value="${esc(c.proximo_em || "")}">
     <label>Notas</label><textarea id="gNotas">${esc(c.notas || "")}</textarea>
@@ -212,6 +218,8 @@ function abrir(h) {
   $("gEtapa").onchange = async e => { if (await post("/api/mover", {h, etapa: e.target.value})) { toast("Etapa salva"); render(); abrir(h); } };
   $("gNotas").onchange = async e => { if (await post("/api/nota", {h, notas: e.target.value})) toast("Notas salvas"); };
   const prox = async () => { if (await post("/api/proximo", {h, proximo_passo: $("gProx").value, proximo_em: $("gProxEm").value})) { toast("Próximo passo salvo"); render(); } };
+  const reu = async () => { if (await post("/api/reuniao", {h, reuniao_em: $("gReu").value, reuniao_status: $("gReuSt").value || ($("gReu").value ? "marcada" : "")})) { toast("Reunião salva"); render(); abrir(h); } };
+  $("gReu").onchange = reu; $("gReuSt").onchange = reu;
   $("gProx").onchange = prox; $("gProxEm").onchange = prox;
 }
 

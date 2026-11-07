@@ -11,19 +11,30 @@ python servidor.py          # abre em http://localhost:8765 (no Windows: py -3 s
 
 Só precisa de Python 3 (nada para instalar).
 
-## Etapas
+## Período
 
-| Etapa | Quando |
-|---|---|
-| 1ª mensagem enviada | Mandamos a 1ª e ela não respondeu (resposta automática não conta) |
-| Respondeu a 1ª | Ela respondeu e a gente ainda não mandou a 2ª. Card com a etiqueta "responder" |
-| Sem resposta à 2ª | Mandamos a 2ª e ela não respondeu. Fica vermelho depois de 3 dias: hora do follow-up |
-| Conversando | Ela respondeu à 2ª |
-| Reunião marcada | Call combinada |
-| Reunião feita / testando | Já conversou e está testando |
-| Sem interesse | Disse que não quer, ou não é nutri |
-| Não usa WebDiet | Usa outra plataforma. A plataforma citada aparece no card |
-| Não entregue | O perfil não aceita mensagem |
+O quadro mostra só contatos cuja 1ª mensagem foi em 26/10/2026 ou depois. A data fica em `DATA_INICIO`, no arquivo `contatos.py`.
+
+## Etapas e regras de movimentação
+
+Funil: 1ª mensagem enviada → Respondeu a 1ª → Sem resposta à 2ª → Conversando → Reunião marcada → Reunião feita.
+Não convertem: Sem interesse, Não usa WebDiet, Não entregue.
+
+| Etapa | Entra quando | Quem move |
+|---|---|---|
+| 1ª mensagem enviada | A mensagem saiu e ela não respondeu (resposta automática não conta) | Fila de envio |
+| Respondeu a 1ª | Ela respondeu e a gente ainda não mandou a 2ª | Leitura diária da caixa |
+| Sem resposta à 2ª | Mandamos a 2ª e ela respondeu só uma vez | Leitura diária da caixa |
+| Conversando | Ela respondeu à 2ª (2 ou mais mensagens dela) | Leitura diária da caixa |
+| Reunião marcada | Os dois lados aceitaram dia e hora. Proposta de horário sem aceite continua em Conversando | Leitura da caixa ou você, preenchendo a data da reunião no card |
+| Reunião feita | A data da reunião passou. O card fica com "confirmar se aconteceu" até a situação ser marcada como Feita | Automático pela data. A confirmação é sua |
+| Sem interesse / Não usa WebDiet | Ela disse isso na conversa | Leitura diária da caixa |
+| Não entregue | O perfil não aceita mensagem | Fila de envio |
+
+Mais três regras:
+- Se a situação da reunião for "Não compareceu", o card volta para Reunião marcada com o aviso "remarcar".
+- O card só anda para a frente sozinho. Para voltar uma etapa, arraste o card. Seu ajuste vale até a automação encontrar algo mais à frente.
+- A leitura do PC não enxerga a agenda da Monize nem o WhatsApp. Reunião combinada fora do direct entra preenchendo a data no card.
 
 ## De onde vêm os dados
 

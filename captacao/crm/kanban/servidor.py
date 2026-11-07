@@ -67,6 +67,9 @@ class H(SimpleHTTPRequestHandler):
                 a["etapa"], a["em"] = d["etapa"], C.AGORA()
             elif self.path == "/api/nota":
                 a["notas"] = str(d.get("notas", ""))[:4000]
+            elif self.path == "/api/reuniao":
+                a["reuniao_em"] = str(d.get("reuniao_em", ""))[:16].replace("T", " ")
+                a["reuniao_status"] = str(d.get("reuniao_status", ""))[:20]
             elif self.path == "/api/proximo":
                 a["proximo_passo"] = str(d.get("proximo_passo", ""))[:300]
                 a["proximo_em"] = str(d.get("proximo_em", ""))[:10]
