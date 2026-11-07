@@ -133,9 +133,9 @@ Cada contato recebe etiquetas fixas, calculadas na leitura (`flags()` em `contat
 
 ## Agentes de follow-up
 
-Definidos em `agentes.json` (estilo, quando funciona melhor, textos FU1 e FU2). Cada pessoa em follow-up recebe um agente por sorteio fixo pelo @ entre os agentes aprovados e fica com ele depois do 1º follow-up. A rotina registra cada envio com `python contatos.py fus arquivo.txt` (linhas `@|agente|fu1|AAAA-MM-DD`). A aba Agentes de FU compara: pessoas com FU, quantas responderam depois do 1º FU e quantas chegaram a reunião.
+Definidos em `agentes.json` (estilo, quando funciona melhor, textos FU1 e FU2). Cada pessoa em Sem resposta à 2ª recebe um agente por sorteio fixo pelo @ entre os agentes aprovados e fica com ele depois do 1º follow-up. Quem está em Conversando fica sempre com o Padrão, que retoma o ponto exato da conversa. A rotina registra cada envio com `python contatos.py fus arquivo.txt` (linhas `@|agente|fu1|AAAA-MM-DD`). A aba Agentes de FU compara: pessoas com FU, quantas responderam depois do 1º FU e quantas chegaram a reunião.
 
 - **Padrão** (em uso): Os textos aprovados em 07/11. Em Conversando, retoma o ponto exato em que a conversa parou (rascunho escrito para cada contato).
 - **Direta** (aguardando aprovação): Curta e objetiva: pula a explicação e pede dia e horário.
-- **Dor** (aguardando aprovação): Abre pela cena da dor (lembrar o que a paciente contou na hora de prescrever) e só depois convida.
+- **Dor** (em uso desde 07/11): Abre pela cena da dor (lembrar o que a paciente contou na hora de prescrever) e só depois convida.
 - **Leve** (aguardando aprovação): Sem pressão: oferece um vídeo curto para ver quando puder, em vez de call.

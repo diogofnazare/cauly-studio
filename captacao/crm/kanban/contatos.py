@@ -366,6 +366,9 @@ def agente_de(c, ags=None):
     fus = c.get("fus") or []
     if fus:
         return fus[0]["agente"]
+    # Em Conversando a conversa já tem contexto: o FU retoma o ponto exato (rascunho), então fica com o Padrão.
+    if c.get("etapa") == "conversando":
+        return "padrao"
     ativos = [a["id"] for a in (ags or carregar_agentes())["agentes"] if a.get("aprovado")] or ["padrao"]
     import hashlib
     return ativos[int(hashlib.md5(c["h"].encode()).hexdigest(), 16) % len(ativos)]

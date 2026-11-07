@@ -11,7 +11,7 @@
    "quando_brilha": "Quem já disse sim e só falta marcar.",
    "fu1": "Oi, {nome}, tudo bem? Consegue 15 minutos esta semana para eu te mostrar? Me diz o dia e o horário que ficam melhores.",
    "fu2": "Oi, {nome}. Vou parar por aqui para não te incomodar; se quiser ver depois, é só responder esta mensagem."},
-  {"id": "dor", "nome": "Dor", "aprovado": false,
+  {"id": "dor", "nome": "Dor", "aprovado": true,
    "estilo": "Abre pela cena da dor (lembrar o que a paciente contou na hora de prescrever) e só depois convida.",
    "quando_brilha": "Quem respondeu morno ou perguntou o que é.",
    "fu1": "Oi, {nome}, tudo bem? Sabe quando você vai prescrever e precisa lembrar o que a paciente contou na consulta passada? É isso que estamos desenvolvendo, junto com o WebDiet; te mostro em 15 minutos, qual dia fica bom?",
