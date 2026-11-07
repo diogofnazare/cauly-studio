@@ -54,3 +54,6 @@ Gostou do fundo e de como a legenda aparece. Ajustes que viraram regra:
   hora (`tipo: nota`, linhas com `at`), com o anel desenhado na palavra-chave. Retratos entram como polaroides que caem
   uma a uma (`tipo: polaroides`).
 - Clipes horizontais funcionam melhor no encaixe (810×620); vertical só se o assunto estiver no centro.
+- **Convite no direct de verdade (07/11, 02:06):** o fecho mostra o direct do Instagram num celular (`tipo: direct`,
+  componente `templates/_shared/insta-dm.js`, cores `--ig-*` em brand/tokens.css): conversa com a Cauly aberta, teclado
+  aberto, "Quero testar" digitado letra a letra, "Enviar" em azul, balão roxo-azul e "Enviado". Som de teclas e de envio.

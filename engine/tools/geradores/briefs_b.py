@@ -140,14 +140,17 @@ def r1():
            texto=tp(b.bloco("setup:-a -gente -está selecionando | titulo:**poucas** nutricionistas"),
                     b.bloco("titulo:pra **testar.** -o -que -estamos -construindo.")))
     b.sfx += [{"at": x + .32, "type": "clack", "g": .22} for x in tt]
-    d = b.t() - .08
-    b.cena(de=d, fundo="musgo", obj={"tipo": "pilulas", "itens": [{"txt": "Quero testar", "at": b.t(b.k + 6) + .25, "y": 940, "rot": -2, "clara": True}]},
-           texto=tp(b.bloco("titulo:Quer **testar?**"), b.bloco("setup:chama a gente | titulo:no **direct.**")))
+    # 12. convite: o direct do Instagram de verdade, "Quero testar" digitado e enviado
+    d = b.t() - .08; td = b.t(b.k + 2); te = b.t(b.k + 6) + .3; lg = te + .55
+    b1, b2 = b.bloco("titulo:Quer **testar?**"), b.bloco("setup:chama a gente | titulo:no **direct.**"); b2["ate"] = round(lg - .05, 3)
+    b.cena(de=d, fundo="musgo", obj={"tipo": "direct", "texto": "Quero testar", "digita": [td, td + .75], "envia": te, "top": 560, "w": 600},
+           texto={"pos": "topo", "top": 220, "altura": 310, "blocos": [b1, b2]})
+    b.sfx += [{"at": td + i * .07, "type": "tick", "g": .18} for i in range(11)] + [{"at": te, "type": "notif", "g": .45}]
     leg = dict(LEG.get("r1", {}))
     if leg: leg["instagram"] = leg["instagram"].replace("E você, lembraria? Comenta A ou B. Sem chutar.", "E você, lembraria? Comenta antes ou depois.")
     leg["alt"] = ("Vídeo com fundo de papel quadriculado, cenas no escuro e vídeos em moldura branca, texto em serifa entrando no tempo da voz: "
                   "uma paciente contou do remédio da tireoide e a nutricionista não lembra se era antes ou depois do café na hora de montar o plano.")
-    b.salvar("2026-11-07-antes-ou-depois-do-cafe-broll", leg, b.dur_voz + .1)
+    b.salvar("2026-11-07-antes-ou-depois-do-cafe-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 300}})
 
 LEG = json.load(open(Path(__file__).parent / "legendas_t.json"))
 

@@ -149,3 +149,23 @@
   --wa-grp-1:   #1F7AEC; --wa-grp-2: #C4532D; --wa-grp-3: #7F66FF; --wa-grp-4: #027EB5; /* nomes no grupo */
   --wa-lock-1:   #2B3A33; --wa-lock-2: #8FA394; /* papel de parede da tela bloqueada */
 }
+
+/* ============================================================
+   Réplica do direct do Instagram (tema claro) — EXCEÇÃO (Diego, 07/11/2026): o convite final dos Reels mostra
+   a mensagem "Quero testar" sendo enviada no direct, como acontece de fato. Só dentro da tela do celular
+   (templates/_shared/insta-dm.js); nunca em texto, título ou elemento da Cauly. Sem a logo do Instagram.
+   ============================================================ */
+:root {
+  --ig-bg:     #FFFFFF;
+  --ig-text:   #000000;
+  --ig-muted:  #737373;
+  --ig-line:   #DBDBDB;
+  --ig-field:  #EFEFEF;  /* campo de mensagem e botão "Ver perfil" */
+  --ig-blue:   #0095F6;  /* "Enviar" */
+  --ig-cam:    #3797F0;  /* botão da câmera no campo */
+  --ig-out-a:  #7A3FF2;  /* balão enviado: gradiente roxo → azul */
+  --ig-out-b:  #3D6EF7;
+  --ig-kb:     #E3E5E8;  /* teclado */
+  --ig-key:    #FFFFFF;
+  --ig-key-2:  #C9CDD3;
+}
