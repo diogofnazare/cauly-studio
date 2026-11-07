@@ -57,3 +57,7 @@ Gostou do fundo e de como a legenda aparece. Ajustes que viraram regra:
 - **Convite no direct de verdade (07/11, 02:06):** o fecho mostra o direct do Instagram num celular (`tipo: direct`,
   componente `templates/_shared/insta-dm.js`, cores `--ig-*` em brand/tokens.css): conversa com a Cauly aberta, teclado
   aberto, "Quero testar" digitado letra a letra, "Enviar" em azul, balão roxo-azul e "Enviado". Som de teclas e de envio.
+- **Área útil do Reels (07/11, 02:44):** tudo que precisa ser lido fica entre y 230 e 1415 (nada nos cantos de cima nem
+  na faixa de baixo, onde fica a interface do Instagram), inclusive o celular inteiro. A logo do fim fica no centro (y 880).
+- **Música presente:** trilha de piano que cresce (`kulakovka-inspiring-piano-cinematic-trailer`), ~12 dB sob a voz,
+  subindo nas pausas; antes estava a -20 dB e quase não se ouvia.
