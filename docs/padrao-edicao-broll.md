@@ -61,3 +61,6 @@ Gostou do fundo e de como a legenda aparece. Ajustes que viraram regra:
   na faixa de baixo, onde fica a interface do Instagram), inclusive o celular inteiro. A logo do fim fica no centro (y 880).
 - **Música presente:** trilha de piano que cresce (`kulakovka-inspiring-piano-cinematic-trailer`), ~12 dB sob a voz,
   subindo nas pausas; antes estava a -20 dB e quase não se ouvia.
+- **Som de legenda (07/11, 03:28):** "tóc" curto (`texto` em sfx.py) quando entra a palavra de destaque em musgo, e um sopro
+  agudo (`marca`) quando o traço se desenha. Não em toda linha: só nos destaques e nunca a menos de 0,45 s de outro som
+  de cena. Trilha padrão: Esperançosa (`kulakovka-hopeful`), ~12 dB sob a voz.
