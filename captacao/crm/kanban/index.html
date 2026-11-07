@@ -308,6 +308,7 @@ function abrir(h) {
     <label>Etapa</label><select id="gEtapa">${D.etapas.map(e => `<option value="${e.id}"${e.id === c.etapa ? " selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
     <label>Onde a conversa está</label><div>${esc(c.resumo || "Sem resposta registrada")}</div>
     ${c.proxima && c.proxima.acao ? `<label>Próxima ação</label><div class="tags">${chipAcao(c)}</div>${(() => { const sg = sugestao(c); return sg.texto ? `<div class="acao"><div class="msg">${esc(sg.texto)}</div><div class="legenda">${esc(sg.origem)}</div><div class="linha"><button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button></div></div>` : ""; })()}` : ""}
+    ${c.o_que_falta ? `<label>O que falta</label><div>${esc(c.o_que_falta)}</div>` : ""}
     ${(c.trecho || []).length ? `<label>Últimas mensagens</label>${c.trecho.map(m => `<div class="msg" style="margin:4px 0; ${m.de === "nos" ? "margin-left:24px" : "margin-right:24px; background: var(--green-soft)"}">${esc(m.t)}<div class="legenda">${m.de === "nos" ? "nós" : "ela"} · ${esc(m.em || "")}</div></div>`).join("")}` : ""}
     <label>Mensagens</label><div>${c.n_nossas ?? 1} nossas, ${c.n_dela ?? 0} dela${c.ultima_em ? ", última em " + esc(c.ultima_em) + (c.ultima_de ? (c.ultima_de === "nos" ? " (nossa)" : " (dela)") : "") : ""}</div>
     <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>

@@ -62,16 +62,36 @@
   }
  ],
  "plataformas": [
-  "WebDiet"
+  "WebDiet",
+  "Não disse qual",
+  "Nutrium",
+  "Nutrio",
+  "Canva",
+  "Dietitian",
+  "Dietbox",
+  "Nutridiet",
+  "Nenhum",
+  "Gaia",
+  "Word"
  ],
  "falas": {
-  "WebDiet": 403
+  "WebDiet": 423,
+  "Dietbox": 2,
+  "Nutrium": 5,
+  "Nutrio": 5,
+  "Dietitian": 3,
+  "Gaia": 1,
+  "Nutridiet": 2,
+  "Canva": 4,
+  "Word": 1,
+  "Nenhum": 2,
+  "Não disse qual": 9
  },
  "mapa": {
   "WebDiet": {
    "preco": {
     "pos": 1,
-    "neg": 30,
+    "neg": 33,
     "pedido": 25,
     "citacoes": [
      {
@@ -149,8 +169,8 @@
     ]
    },
    "ia": {
-    "pos": 1,
-    "neg": 1,
+    "pos": 2,
+    "neg": 2,
     "pedido": 11,
     "citacoes": [
      {
@@ -228,7 +248,7 @@
     ]
    },
    "geral": {
-    "pos": 73,
+    "pos": 77,
     "neg": 32,
     "pedido": 17,
     "citacoes": [
@@ -454,7 +474,7 @@
    },
    "plano": {
     "pos": 5,
-    "neg": 8,
+    "neg": 11,
     "pedido": 26,
     "citacoes": [
      {
@@ -533,7 +553,7 @@
    },
    "estabilidade": {
     "pos": 1,
-    "neg": 24,
+    "neg": 29,
     "pedido": 5,
     "citacoes": [
      {
@@ -715,7 +735,7 @@
     ]
    },
    "anamnese": {
-    "pos": 0,
+    "pos": 1,
     "neg": 3,
     "pedido": 15,
     "citacoes": [
@@ -874,7 +894,7 @@
    },
    "tempo": {
     "pos": 22,
-    "neg": 0,
+    "neg": 4,
     "pedido": 12,
     "citacoes": [
      {
@@ -953,7 +973,7 @@
    },
    "dados": {
     "pos": 0,
-    "neg": 6,
+    "neg": 7,
     "pedido": 8,
     "citacoes": [
      {
@@ -1031,7 +1051,7 @@
     ]
    },
    "conteudo": {
-    "pos": 2,
+    "pos": 3,
     "neg": 0,
     "pedido": 5,
     "citacoes": [
@@ -1076,6 +1096,12 @@
       "tom": "pedido",
       "origem": "comentário no perfil da WebDiet",
       "h": "ludimilanutricao"
+     },
+     {
+      "t": "aulas para nutris: Eu uso o Webdiet e gosto bastante, por ser mais intuitivo, ter avaliação física por IA, lâminas educativas e aulas pra nutris também.",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "jaquelinesantosr"
      }
     ]
    },
@@ -1110,7 +1136,438 @@
      }
     ]
    }
+  },
+  "Dietbox": {
+   "geral": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "achou perfeito: Estou testando o Webdiet e o Dietbox / Achei perfeito os dois / Nada a reclamar",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "lauragoncalves.nutri"
+     }
+    ]
+   },
+   "preco": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "preço: Estou testando o Webdiet e o Dietbox / Achei perfeito os dois / Nada a reclamar",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lauragoncalves.nutri"
+     }
+    ]
+   }
+  },
+  "Nutrium": {
+   "geral": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "tem atendido bem: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     }
+    ]
+   },
+   "plano": {
+    "pos": 0,
+    "neg": 3,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "pouca variedade de alimentos: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     },
+     {
+      "t": "não dá para adicionar receitas: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     },
+     {
+      "t": "prescrição demorada: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     }
+    ]
+   },
+   "contexto": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "organização de notas: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     }
+    ]
+   },
+   "tempo": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "prescrição demorada: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     }
+    ]
+   }
+  },
+  "Nutrio": {
+   "preco": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "custo-benefício: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     }
+    ]
+   },
+   "geral": {
+    "pos": 2,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "entrega o que promete: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     },
+     {
+      "t": "abertos a feedback: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     },
+     {
+      "t": "captação de pacientes: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     }
+    ]
+   },
+   "suporte": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "suporte muito bom: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     }
+    ]
+   }
+  },
+  "Dietitian": {
+   "geral": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "plataforma que gosta muito: Dietitian só não tem avaliação por foto ainda, mas acredito que em breve. É uma plataforma que gosto muito",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "nutriforce.monique"
+     }
+    ]
+   },
+   "anamnese": {
+    "pos": 0,
+    "neg": 2,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "não tem avaliação por foto: Dietitian só não tem avaliação por foto ainda, mas acredito que em breve. É uma plataforma que gosto muito",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutriforce.monique"
+     },
+     {
+      "t": "avaliação: Dietitian só não tem avaliação por foto ainda, mas acredito que em breve. É uma plataforma que gosto muito",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutriforce.monique"
+     }
+    ]
+   }
+  },
+  "Gaia": {
+   "dados": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "migração de dados: tem menos de 1 mês que migrei, ainda estou em fase de adaptação",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.palomasg"
+     }
+    ]
+   }
+  },
+  "Nutridiet": {
+   "geral": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "usa duas ferramentas: O nutridiet uso para fazer a dieta / Uso outro software para fazer a avaliação",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anacarolnutri"
+     }
+    ]
+   },
+   "tempo": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "falta de tempo: O nutridiet uso para fazer a dieta / Uso outro software para fazer a avaliação",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anacarolnutri"
+     }
+    ]
+   }
+  },
+  "Canva": {
+   "anamnese": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "software traz anamnese, contratos, financeiro: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   },
+   "documentos": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "software traz anamnese, contratos, financeiro: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   },
+   "plano": {
+    "pos": 0,
+    "neg": 2,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "prescrição de software não serve ao público dela: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     },
+     {
+      "t": "prescrição demorada: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   },
+   "tempo": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "prescrição demorada: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   },
+   "preco": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "preço: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   }
+  },
+  "Word": {
+   "geral": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "poucos pacientes: Faço em word / Vou montando. Ainda tenho poucos pacientes",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.raissafernandes"
+     }
+    ]
+   }
+  },
+  "Nenhum": {
+   "ia": {
+    "pos": 0,
+    "neg": 2,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "IA que precisa ser corrigida sempre: Não uso ainda não encontrei uma que me atenda preciso corrigir sempre ela",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anapaulaparsekian"
+     },
+     {
+      "t": "IA não atende nichos: Não uso ainda não encontrei uma que me atenda preciso corrigir sempre ela",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anapaulaparsekian"
+     }
+    ]
+   }
+  },
+  "Não disse qual": {
+   "plano": {
+    "pos": 0,
+    "neg": 3,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "dieta sem cálculo: Sem cálculos, a dieta é igual a IA faz, nesse caso não é interessante",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.leticiafs"
+     },
+     {
+      "t": "cálculo: Sem cálculos, a dieta é igual a IA faz, nesse caso não é interessante",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.leticiafs"
+     },
+     {
+      "t": "banco de alimentos e receitas: E tem alimentos e receitas ja no app ? / Meu paciente tem acesso ao app ?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutrithomaee"
+     }
+    ]
+   },
+   "tempo": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "falta de tempo: Sem cálculos, a dieta é igual a IA faz, nesse caso não é interessante",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.leticiafs"
+     }
+    ]
+   },
+   "app_paciente": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "app do paciente: E tem alimentos e receitas ja no app ? / Meu paciente tem acesso ao app ?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutrithomaee"
+     }
+    ]
+   },
+   "dados": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "migração de dados: Gostaria de saber como é feita a migração?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "daisyfaria.nutri"
+     }
+    ]
+   },
+   "preco": {
+    "pos": 0,
+    "neg": 2,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "preço: Valor da assinatura?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutrisimonelopes"
+     },
+     {
+      "t": "preço: como funciona o plano gratuito para estudantes, quais recursos estão disponíveis e se existe algum custo após a formação?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "quasenutrideiaecher"
+     }
+    ]
+   },
+   "geral": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "confiança: Vocês são novos no mercado?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "isabellagomez.nutri"
+     }
+    ]
+   }
   }
  },
- "usadas": 403
+ "usadas": 457
 }

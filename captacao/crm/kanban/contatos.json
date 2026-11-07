@@ -23,7 +23,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-26"
+  "primeiro_em": "2026-10-26",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "cadastro rápido, 15 dias gratuitos",
+    "em": "2026-10-26"
+   }
+  ],
+  "o_que_falta": "perguntar se cadastrou",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Sei que a rotina com bebê pequeno é corrida; quando tiver um tempinho, te mostro em 15 minutos, qual dia fica bom para você?"
  },
  {
   "h": "anaju.nutrifibro",
@@ -33,7 +49,7 @@
   "enviado_em": "",
   "n_nossas": 7,
   "n_dela": 3,
-  "ultima_de": "nos",
+  "ultima_de": "ela",
   "ultima_em": "2026-10-30",
   "sinais": [
    "quer_testar"
@@ -49,7 +65,22 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-22"
+  "primeiro_em": "2026-10-22",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "posso te mandar o link?",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Pode",
+    "em": "2026-10-30"
+   }
+  ],
+  "o_que_falta": "mandar o link",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "analauramtts.nutri",
@@ -111,7 +142,7 @@
   "enviado_em": "",
   "n_nossas": 5,
   "n_dela": 3,
-  "ultima_de": "nos",
+  "ultima_de": "ela",
   "ultima_em": "2026-10-26",
   "sinais": [
    "quer_testar"
@@ -127,7 +158,22 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-26"
+  "primeiro_em": "2026-10-26",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "apresentação",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "qual seria o valor? Pra eu analisar",
+    "em": "2026-10-26"
+   }
+  ],
+  "o_que_falta": "responder o preço",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "avinecaroline",
@@ -179,7 +225,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-21"
+  "primeiro_em": "2026-10-21",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Webdiet",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "podemos marcar 15 minutinhos essa semana?",
+    "em": "2026-11-03"
+   }
+  ],
+  "o_que_falta": "follow-up com horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "biatoder",
@@ -309,7 +371,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-22"
+  "primeiro_em": "2026-10-22",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Pode sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "follow-up: qual sistema usa?",
+    "em": "2026-10-29"
+   }
+  ],
+  "o_que_falta": "2º follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
  {
   "h": "dayanearaujonutri",
@@ -361,7 +439,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-23"
+  "primeiro_em": "2026-10-23",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Claro, pode apresentar sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "follow-up: qual sistema usa?",
+    "em": "2026-10-29"
+   }
+  ],
+  "o_que_falta": "2º follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
  {
   "h": "dudsnutri",
@@ -387,7 +481,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-27"
+  "primeiro_em": "2026-10-27",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Quando podemos?",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você tem alguma disponibilidade hoje?",
+    "em": "2026-10-30"
+   }
+  ],
+  "o_que_falta": "novo horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Qual dia e horário ficam bons para você esta semana? São 15 minutos por vídeo."
  },
  {
   "h": "fernandamoreira.nutricionista",
@@ -691,7 +801,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-23"
+  "primeiro_em": "2026-10-23",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "claro pode sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "follow-up: qual sistema usa?",
+    "em": "2026-10-29"
+   }
+  ],
+  "o_que_falta": "2º follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
  {
   "h": "lanvegsaocamilo",
@@ -822,7 +948,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-28"
+  "primeiro_em": "2026-10-28",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Webdiet",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "contexto sobre tempo de prescrição",
+    "em": "2026-10-28"
+   }
+  ],
+  "o_que_falta": "follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
  {
   "h": "lilianamouronutricionista",
@@ -927,7 +1069,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-30"
+  "primeiro_em": "2026-10-30",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "queríamos saber se isso é um problema recorrente",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Tenho que escrever sempre",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "responder e convidar para call",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "Faz sentido, é exatamente isso que estamos tentando resolver, para você não precisar reescrever o que a paciente já contou. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "madu_nutricao",
@@ -953,7 +1111,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-29"
+  "primeiro_em": "2026-10-29",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Claro",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "boaa",
+    "em": "2026-10-29"
+   }
+  ],
+  "o_que_falta": "retomar e propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "mariabarreto.nutricionista",
@@ -1032,7 +1206,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-30"
+  "primeiro_em": "2026-10-30",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Pode sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "vou te mandar um vídeo",
+    "em": "2026-10-30"
+   }
+  ],
+  "o_que_falta": "confirmar vídeo",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Conseguiu ver o vídeo? Se quiser, te mostro ao vivo em 15 minutos, qual dia fica bom para você?"
  },
  {
   "h": "natashanavarronutri",
@@ -1058,7 +1248,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-29"
+  "primeiro_em": "2026-10-29",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "O que seria a Cauly?",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "você gostaria de testar?",
+    "em": "2026-10-31"
+   }
+  ],
+  "o_que_falta": "follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Em resumo, é algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
  {
   "h": "neyfelipef",
@@ -1137,7 +1343,22 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-02"
+  "primeiro_em": "2026-10-02",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "se tiver alguma dúvida, pode mandar msg aqui",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Obrigado",
+    "em": "2026-10-02"
+   }
+  ],
+  "o_que_falta": "perguntar se testou",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "nutri.iaradipp",
@@ -1163,7 +1384,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-29"
+  "primeiro_em": "2026-10-29",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "perguntou se a experiência é dentro do WebDiet",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Tem 15 minutinhos essa semana?",
+    "em": "2026-11-03"
+   }
+  ],
+  "o_que_falta": "esclarecer e propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Não fica dentro do WebDiet, funciona junto com ele, ao lado do perfil da paciente enquanto você prescreve; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
  {
   "h": "nutri.ismaelbonfim",
@@ -1189,7 +1426,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-30"
+  "primeiro_em": "2026-10-30",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Olá, pode sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "o que você usa pros seus atendimentos?",
+    "em": "2026-10-30"
+   }
+  ],
+  "o_que_falta": "follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri.marinavictoria",
@@ -1215,7 +1468,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-30"
+  "primeiro_em": "2026-10-30",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Pode mostrar sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "já testou outra plataforma?",
+    "em": "2026-10-30"
+   }
+  ],
+  "o_que_falta": "follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri.millenachayamiti",
@@ -1415,7 +1684,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-23"
+  "primeiro_em": "2026-10-23",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "follow-up: qual sistema usa?",
+    "em": "2026-10-29"
+   }
+  ],
+  "o_que_falta": "2º follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
  {
   "h": "nutri_pollysantana",
@@ -1572,7 +1857,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-28"
+  "primeiro_em": "2026-10-28",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Pode sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "qual plataforma usa?",
+    "em": "2026-10-28"
+   }
+  ],
+  "o_que_falta": "follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutricionistadeouro",
@@ -1624,7 +1925,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-21"
+  "primeiro_em": "2026-10-21",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Ok aviso sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "você usa o webdiet, certo?",
+    "em": "2026-10-26"
+   }
+  ],
+  "o_que_falta": "follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
  {
   "h": "nutriednaherrera",
@@ -1730,7 +2047,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-30"
+  "primeiro_em": "2026-10-30",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Quero sim, vou olhar com muito carinho",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "link enviado",
+    "em": "2026-10-30"
+   }
+  ],
+  "o_que_falta": "perguntar se olhou",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Conseguiu dar uma olhada? Se quiser, te mostro em 15 minutos por vídeo, qual dia fica bom para você?"
  },
  {
   "h": "nutrigrasielamachado",
@@ -1887,7 +2220,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-22"
+  "primeiro_em": "2026-10-22",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "follow-up: qual sistema usa?",
+    "em": "2026-10-29"
+   }
+  ],
+  "o_que_falta": "2º follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
  {
   "h": "nutrirodolfoscatolon",
@@ -2047,7 +2396,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-23"
+  "primeiro_em": "2026-10-23",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "amei, gostaria de testar sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "follow-up: que softwares tem testado?",
+    "em": "2026-10-29"
+   }
+  ],
+  "o_que_falta": "2º follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Você comentou que queria testar; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
  {
   "h": "paula.nutri",
@@ -2309,7 +2674,23 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "primeiro_em": "2026-10-26"
+  "primeiro_em": "2026-10-26",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "apresentação da plataforma",
+    "em": "2026-10-29"
+   }
+  ],
+  "o_que_falta": "follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
  {
   "h": "vannutribari",
@@ -2616,7 +2997,25 @@
    }
   ],
   "resumo": "Oi, bom dia! Faz os cálculos da dieta tbm? Pode me enviar pra eu testar",
-  "n_dela": 1
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "semana que vem podemos agendar",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "não precisa mais anotar alergias, exames",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "propor horário e esclarecer cálculos",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "ultima_em": "2026-11-04",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Você comentou que na semana que vem daria para agendar; qual dia e horário ficam bons? Aproveito para te mostrar como fica a parte de cálculos."
  },
  {
   "h": "nutri.stefanyserafim",
@@ -2818,7 +3217,23 @@
    "interessada"
   ],
   "resumo": "\"Parece bacana, boras\"; perguntamos se topa falar, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Parece bacana, boras",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você toparia falar?",
+    "em": "2026-11-07"
+   }
+  ],
+  "o_que_falta": "aguardar; se não voltar, propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutriisaramos",
@@ -2928,7 +3343,20 @@
    }
   ],
   "resumo": "reagiu com joinha",
-  "n_dela": 1
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "Tem interesse em testar?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "ultima_em": "2026-11-04",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
  },
  {
   "h": "sarahkaline",
@@ -3096,7 +3524,23 @@
    "interessada"
   ],
   "resumo": "\"Quero ver\"; propusemos horário, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Olá sim quero ver",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "pode ser hoje a tarde?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "novo horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "larissamendesnutri",
@@ -3502,7 +3946,23 @@
    "interessada"
   ],
   "resumo": "Quer ver como funciona; perguntamos disponibilidade",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Vocês são novos no mercado?",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Podemos marcar 15 minutinhos",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "responder e propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Somos novos sim, por isso estamos mostrando para poucas nutris e ouvindo o que falta no dia a dia; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri.claudiacampos",
@@ -3585,7 +4045,23 @@
    "interessada"
   ],
   "resumo": "Tem interesse; perguntamos disponibilidade, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "se tiverem disponibilidade eu consigo hoje. Ou agendamos para outro dia",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Pela manhã funcionaria?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "horário concreto, ela prefere fim do dia",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Você comentou que fica livre depois dos atendimentos; qual dia desta semana, no fim da tarde, fica bom para os 15 minutos?"
  },
  {
   "h": "nutri.victoriaricartes",
@@ -3838,7 +4314,23 @@
   "sinais": [
    "interessada"
   ],
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você teria 15 minutinhos hoje ou amanhã?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "novo horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri.renatacosta",
@@ -5448,7 +5940,23 @@
    "interessada"
   ],
   "resumo": "Topou call; propusemos segunda 10h, aguardando confirmação",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim, amanhã de manhã pode ser? Ou na segunda-feira pela manhã",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Pode ser na segunda. Que tal às 10h?",
+    "em": "2026-11-06"
+   }
+  ],
+  "o_que_falta": "confirmar seg 09/11 10h e pedir email",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Confirmando a nossa conversa na segunda, 09/11, às 10h: qual email posso usar para te mandar o convite?"
  },
  {
   "h": "anajunqueiranutri",
@@ -6507,7 +7015,23 @@
   "sinais": [
    "pediu_info"
   ],
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "com quem falo?",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "apresentação",
+    "em": "2026-11-06"
+   }
+  ],
+  "o_que_falta": "propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, Regina, tudo bem? Se fizer sentido, te mostro em 15 minutos por vídeo como funciona junto com o WebDiet; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "rita_nutri_e_massoterapeuta_",
@@ -6573,7 +7097,23 @@
    "interessada"
   ],
   "resumo": "\"Quero sim\"; propusemos amanhã à tarde, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Quero sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você toparia falar amanhã pela tarde?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "novo horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "biancabraganutri",
@@ -6786,7 +7326,23 @@
    "interessada"
   ],
   "resumo": "Disse sim; perguntamos se topa falar, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você toparia falar?",
+    "em": "2026-11-05"
+   }
+  ],
+  "o_que_falta": "propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri.sofiamelo",
@@ -7345,7 +7901,23 @@
    "pediu_info"
   ],
   "resumo": "Quer saber como funciona; propusemos 15 min, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Gostaria de saber como funciona",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você tem 15 minutinhos?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "follow-up com horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Na prática, quando você abre o perfil da paciente no WebDiet, aparece ao lado o que importa do histórico dela; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
  {
   "h": "nutrivaleriamesquita",
@@ -7496,7 +8068,23 @@
    "interessada"
   ],
   "resumo": "\"Quero sim\"; propusemos 15 min hoje, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Quero sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você teria 15 minutinhos hoje?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "novo horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "leticiakanasironutri",
@@ -7783,7 +8371,23 @@
    "interessada"
   ],
   "resumo": "Aceitou conversar (\"Sim\"); falta marcar horário",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "Você toparia falar?",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": "2026-11-07"
+   }
+  ],
+  "o_que_falta": "propor dia e hora",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "Ótimo. Qual dia e horário ficam bons para você esta semana? São 15 minutos por vídeo."
  },
  {
   "h": "lucianeblp.nutri",
@@ -8199,7 +8803,23 @@
    "interessada"
   ],
   "resumo": "Usa WebDiet; perguntamos se topa falar, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "WebDiet",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Toparia falar?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "follow-up com horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "eunutriyasmin",
@@ -8393,7 +9013,23 @@
    "pediu_info"
   ],
   "resumo": "Perguntou se há parceria com WebDiet; explicamos, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "perguntou se há parceria com o WebDiet",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "é bem rapidinho, 15min",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "responder e propor call",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Não somos do WebDiet, é algo independente que estamos desenvolvendo para funcionar junto com ele; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
  {
   "h": "nutri.ingridmarcele",
@@ -8425,7 +9061,23 @@
    "interessada"
   ],
   "resumo": "Usa WebDiet; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Olá Webdiet",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Voce toparia falar?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "follow-up com horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri.jaqueferreira",
@@ -8480,7 +9132,23 @@
   "sinais": [
    "interessada"
   ],
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Pode apresentar sim, no caso seria uma call?",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "você tem disponibilidade hoje à tarde?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "novo horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Sim, uma call rápida de 15 minutos; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri.sonalyrocha",
@@ -8692,7 +9360,23 @@
    "interessada"
   ],
   "resumo": "Usa WebDiet; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Olá, utilizo webdiet",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "podemos te mostrar na pratica, 15min",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "follow-up",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutrilaviniamaria",
@@ -8826,7 +9510,23 @@
    "interessada"
   ],
   "resumo": "Usa WebDiet, topou; propusemos 18h, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "só depois de 17:30",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "pode ser às 18h?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "horário depois das 17h30",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Qual dia desta semana fica bom para você depois das 17h30? São só 15 minutos."
  },
  {
   "h": "andreiavaznutri",
@@ -9293,7 +9993,23 @@
    "interessada"
   ],
   "resumo": "Respondeu sim; aguardamos horário",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você toparia falar?",
+    "em": "2026-11-06"
+   }
+  ],
+  "o_que_falta": "follow-up com horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri.solangearaujo",
@@ -9488,7 +10204,23 @@
    "interessada"
   ],
   "resumo": "Disse sim; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Oi, sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Voce toparia falar?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "adrianasoutoesteticaenutricao",
@@ -9865,7 +10597,23 @@
   "sinais": [
    "interessada"
   ],
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "você topa?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutrilararocha",
@@ -9897,7 +10645,23 @@
    "pediu_info"
   ],
   "resumo": "Perguntou o que seria; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "O que seria?",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "sugiro 15min de uma chamada de video",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "follow-up curto com horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Em resumo, é algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; qual dia e horário ficam bons para te mostrar em 15 minutos?"
  },
  {
   "h": "nutritatianesesering",
@@ -10218,7 +10982,23 @@
    "interessada"
   ],
   "resumo": "Quer agendar; trocando horários",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "podemos tentar marcar na quinta-feira?",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Pra você é melhor de manhã?",
+    "em": "2026-11-05"
+   }
+  ],
+  "o_que_falta": "confirmar quinta 12/11",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Quinta, 12/11, funciona para a gente; qual horário fica melhor para você?"
  },
  {
   "h": "evilaziofreitasnutri",
@@ -10316,7 +11096,23 @@
    "interessada"
   ],
   "resumo": "Respondeu \"Ok\"; propusemos 15 min, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Ok",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você teria 15 minutinhos amanhã?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "leticiacavalcantenutri",
@@ -10450,7 +11246,23 @@
    "interessada"
   ],
   "resumo": "Disse sim; follow-up \"topa falar?\" sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Olá sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Voce toparia falar?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri_nayarahemerly",
@@ -10482,7 +11294,23 @@
    "interessada"
   ],
   "resumo": "Disse sim; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Voce toparia falar?",
+    "em": "2026-11-04"
+   }
+  ],
+  "o_que_falta": "propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutricao.eduardofrancois",
@@ -11752,7 +12580,23 @@
    "interessada"
   ],
   "resumo": "Disse sim; perguntamos se topa falar, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": ""
+   },
+   {
+    "de": "nos",
+    "t": "Você toparia falar?",
+    "em": "2026-11-06"
+   }
+  ],
+  "o_que_falta": "follow-up com horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 1,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "kimfurquim_nutri",
@@ -12581,7 +13425,23 @@
    "interessada"
   ],
   "resumo": "Respondeu \"Sim\" hoje",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "[abertura]",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": "2026-11-07"
+   }
+  ],
+  "o_que_falta": "apresentar e propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "cibellevasconcelosnutri",
@@ -12851,7 +13711,23 @@
    "pediu_info"
   ],
   "resumo": "Perguntou \"o que seria?\"; aguarda nossa resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "[abertura]",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "O que seria?",
+    "em": "2026-11-07"
+   }
+  ],
+  "o_que_falta": "explicar e convidar para call",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "É uma ferramenta que estamos desenvolvendo para funcionar junto com o WebDiet: na hora de prescrever, ela mostra ao lado do perfil da paciente o histórico e o que ela já te contou. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutrileonice_fernandes",
@@ -13036,7 +13912,23 @@
    "interessada"
   ],
   "resumo": "Respondeu \"Sim\"; aguarda nossa resposta",
-  "lido_em": "2026-11-07T16:26:52Z"
+  "lido_em": "2026-11-07T16:26:52Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "[abertura]",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": "2026-11-07"
+   }
+  ],
+  "o_que_falta": "apresentar e propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "leilanutricionista_",
@@ -13102,7 +13994,23 @@
    "interessada"
   ],
   "resumo": "\"Sim, quero ver\"; aguarda nossa resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "[abertura]",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Sim, quero ver",
+    "em": "2026-11-07"
+   }
+  ],
+  "o_que_falta": "propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "Ótimo. Te mostro em 15 minutos por vídeo como funciona junto com o WebDiet, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutri.renatabottino",
@@ -13151,7 +14059,23 @@
    "interessada"
   ],
   "resumo": "Confirmou que usa WebDiet; aguarda nossa resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "[abertura]",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Sim uso webdiet",
+    "em": "2026-11-07"
+   }
+  ],
+  "o_que_falta": "apresentar e propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutriariadnemmachado",
@@ -13557,7 +14481,23 @@
    "pediu_info"
   ],
   "resumo": "Usa WebDiet, perguntou qual seria o app; aguarda nossa resposta",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "lido_em": "2026-11-07T15:59:38Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "[abertura]",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Qual seria o app?",
+    "em": "2026-11-07"
+   }
+  ],
+  "o_que_falta": "explicar e convidar para call de 15 min",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "É uma ferramenta que estamos desenvolvendo para funcionar junto com o WebDiet: enquanto você prescreve, ela mostra ao lado do perfil da paciente o que importa do histórico dela. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "nutriliz.rocha",
@@ -13674,7 +14614,23 @@
    "interessada"
   ],
   "resumo": "\"Oiii tudo bem? Quero conhecer sim\"; aguarda nossa resposta",
-  "lido_em": "2026-11-07T16:26:52Z"
+  "lido_em": "2026-11-07T16:26:52Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "[abertura]",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Quero conhecer sim",
+    "em": "2026-11-07"
+   }
+  ],
+  "o_que_falta": "apresentar e propor horário",
+  "contexto_em": "2026-11-07T17:22:07Z",
+  "nossas_seguidas": 0,
+  "rascunho_fu": "Tudo bem, e você? Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
  },
  {
   "h": "anapaulalima.nutri",

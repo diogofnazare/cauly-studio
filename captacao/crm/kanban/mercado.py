@@ -16,19 +16,19 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 CAPT = os.path.dirname(os.path.dirname(AQUI))
 
 TEMAS = [
-    ("geral", "Satisfação geral", r"(?!)"),   # recebe falas com tom claro e sem tema
+    ("geral", "Satisfação geral", r"confian|capta[cç][aã]o de pacientes|poucos pacientes|alcance"),   # recebe falas com tom claro e sem tema
     ("suporte", "Suporte", r"suporte|atendimento ao cliente|n[aã]o consigo contato|sem resposta|me respond"),
     ("estabilidade", "Estabilidade", r"instab|fora do ar|\bca(iu|i)\b|lent|parou|n[aã]o carrega|trav|imposs[ií]vel trabalhar|d[aá] problema|problemas? na plataforma|login|fica fora|n[aã]o (est[aá]|t[aá]) (dando|funcionando|incluindo)|bug|erro"),
     ("preco", "Preço e cobrança", r"cobr|\bpag|car[oa]\b|valor|pre[cç]o|renova|estorno|desconto|black ?friday|promo|custo|cr[eé]dito|debitar|mensalidade|assinatura de \d|plano anual"),
     ("dados", "Dados e migração", r"dados|migr|transferir|exportar|baixar (plano|anamnese|os)|extens[aã]o|bloque|cadastros|trocar de (sistema|plataforma)"),
     ("app_paciente", "App do paciente", r"app(licativo)? (do|dos|para|pro) pacientes?|diário alimentar|di[aá]rio|check-?in|chat com o paciente|acesso (para|aos) pacientes|gamifica|como o paciente|meta de [aá]gua|glicemia no aplicativo|app.{0,20}paciente|\bapp\b|aplicativo"),
     ("app_nutri", "App da nutri", r"app (da|para) nutri|app para nutris|o app da nutri"),
-    ("plano", "Plano e prescrição", r"plano alimentar|prescri|equivalent|substitu|card[aá]pio|macro|\bvet\b|manipulad|personaliza|montagem|receita|alimentos"),
+    ("plano", "Plano e prescrição", r"c[aá]lcul|prescri[cç][aã]o personalizada|variedade de alimentos|plano alimentar|prescri|equivalent|substitu|card[aá]pio|macro|\bvet\b|manipulad|personaliza|montagem|receita|alimentos"),
     ("anamnese", "Anamnese e avaliação", r"anamnese|avalia|antropometr|bioimped|gesta|infantil|materno"),
     ("documentos", "PDF, layout e documentos", r"pdf|timbrado|layout|formata|folha|qr ?code|contrato|assinatura digital|atestado|\blogo\b|template"),
     ("ia", "IA e gravação", r"\bia\b|intelig[eê]ncia|grava[cç][aã]o|[aá]udio|transcri"),
-    ("contexto", "Contexto clínico e histórico", r"hist[oó]rico|contexto|exame|evolu[cç]|anota[cç]|\bnotas\b|o que (ela|o paciente) (contou|falou)|lembrar d|esque[cç]"),
-    ("tempo", "Tempo para prescrever", r"tempo|demor|r[aá]pid|agilid|praticidade|pr[aá]tico|facilita|otimiz"),
+    ("contexto", "Contexto clínico e histórico", r"escrever sempre|organiza[cç][aã]o de notas|hist[oó]rico|contexto|exame|evolu[cç]|anota[cç]|\bnotas\b|o que (ela|o paciente) (contou|falou)|lembrar d|esque[cç]"),
+    ("tempo", "Tempo para prescrever", r"demorad|tempo|demor|r[aá]pid|agilid|praticidade|pr[aá]tico|facilita|otimiz"),
     ("agenda", "Agenda e notificações", r"agend|notifica|aviso|lembrete|whats"),
     ("conteudo", "Cursos e conteúdo", r"curso|aula|mentoria|encontro|evento"),
 ]
@@ -92,6 +92,23 @@ def fontes():
                 plat = citadas[0] if citadas else (plat_contato if plat_contato and plat_contato != "não disse qual" else "WebDiet" if h in cs and cs[h].get("etapa") != "outra_plataforma" else "")
                 if plat:
                     out.append({"plataforma": plat, "texto": t, "origem": "conversa no direct", "h": h})
+    # resumo por contato das conversas do direct (aprovado por Diego em 07/11): @|plataforma|gosta|nao_gosta|dores|citacao
+    for f in sorted(glob.glob(os.path.join(AQUI, "caixa", "*mercado*.txt"))):
+        for linha in open(f, encoding="utf-8"):
+            if linha.startswith("#"):
+                continue
+            p = [x.strip() for x in linha.rstrip("\n").split("|")]
+            if len(p) < 6:
+                continue
+            h, plat, cit = p[0].lstrip("@"), p[1], p[5].strip('"')
+            plat = "Não disse qual" if plat in ("?", "", "-") else plat
+            for col, tom in ((2, "pos"), (3, "neg"), (4, "neg")):
+                for parte in re.split(r";", p[col]):
+                    parte = parte.strip()
+                    if not parte or parte == "-":
+                        continue
+                    out.append({"plataforma": plat, "texto": f"{parte}: {cit}" if cit and cit != "-" else parte, "classif": parte,
+                                "tom": tom, "origem": "conversa no direct", "h": h})
     return out
 
 
@@ -100,7 +117,11 @@ def gerar():
     contagem = defaultdict(int)
     usadas = 0
     for x in fontes():
-        temas, tom = classificar(x["texto"])
+        if x.get("tom"):
+            temas, tom = classificar(x["classif"])[0] or ["geral"], x["tom"]
+            temas = [t for t in temas if t != "geral"] or ["geral"]
+        else:
+            temas, tom = classificar(x["texto"])
         if not temas or not tom:
             continue
         usadas += 1

@@ -391,6 +391,43 @@ def reunioes(rel):
     return cs
 
 
+def contexto(rel):
+    """@|data_ultima|ultima_de|nossas_seguidas|ultima_nossa|ultima_dela|o_que_falta|rascunho"""
+    cs = carregar()
+    n, sem = 0, []
+    for l in open(rel, encoding="utf-8"):
+        if l.startswith("#"):
+            continue
+        p = [x.strip() for x in l.rstrip("\n").split("|")]
+        if len(p) < 7:
+            continue
+        h = achar(cs, p[0])
+        if not h:
+            sem.append(p[0]); continue
+        c = cs[h]
+        de = "ela" if p[2].lower().startswith("e") else "nos"
+        nossa = {"de": "nos", "t": p[4], "em": ""}
+        dela = {"de": "ela", "t": p[5], "em": ""}
+        trecho = [m for m in ([nossa, dela] if de == "ela" else [dela, nossa]) if m["t"] not in ("", "-")]
+        trecho[-1]["em"] = p[1]
+        c.update({"ultima_de": de, "trecho": trecho, "o_que_falta": p[6], "contexto_em": AGORA()})
+        if re.match(r"\d{4}-\d{2}-\d{2}$", p[1]) and p[1] >= (c.get("ultima_em") or ""):
+            c["ultima_em"] = p[1]
+        if p[3].isdigit():
+            c["nossas_seguidas"] = int(p[3]) if de == "nos" else 0
+        rasc = p[7] if len(p) > 7 else ""
+        if rasc:
+            c["rascunho_fu"] = rasc
+        else:
+            c.pop("rascunho_fu", None)
+        if c.get("etapa") == "enviada":
+            mover(c, "respondeu", motivo="leitura do contexto")
+        n += 1
+    salvar(cs)
+    print(n, "contextos aplicados; sem card:", sem)
+    return cs
+
+
 def funil(cs):
     """Dois jeitos de contar:
     - por_etapa: onde cada card ESTÁ agora (o número no topo de cada coluna).
@@ -452,6 +489,8 @@ if __name__ == "__main__":
         cs = datas(sys.argv[2])
     elif cmd == "reunioes":
         cs = reunioes(sys.argv[2])
+    elif cmd == "contexto":
+        cs = contexto(sys.argv[2])
     elif cmd == "exportar":
         exportar(sys.argv[2] if len(sys.argv) > 2 else os.path.join(AQUI, "contatos-notion.csv"))
         sys.exit(0)

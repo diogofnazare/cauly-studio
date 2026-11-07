@@ -1,16 +1,43 @@
 Plataforma,Tema,Elogios,Críticas,Pedidos,Exemplo
-WebDiet,Satisfação geral,73,32,17,amei a atualização
+WebDiet,Satisfação geral,77,32,17,amei a atualização
 WebDiet,Suporte,0,7,9,tentando suporte no WhatsApp pelo valor
-WebDiet,Estabilidade,1,24,5,vocês vivem com problemas na plataforma
-WebDiet,Preço e cobrança,1,30,25,cancelei a assinatura e não recebi o estorno
-WebDiet,Dados e migração,0,6,8,"bloqueada, assinante há mais de 3 anos"
+WebDiet,Estabilidade,1,29,5,vocês vivem com problemas na plataforma
+WebDiet,Preço e cobrança,1,33,25,cancelei a assinatura e não recebi o estorno
+WebDiet,Dados e migração,0,7,8,"bloqueada, assinante há mais de 3 anos"
 WebDiet,App do paciente,5,6,50,o app para nutris não tem...
 WebDiet,App da nutri,0,2,1,o app para nutris não tem...
-WebDiet,Plano e prescrição,5,8,26,quando vai ter atualização dos alimentos?
-WebDiet,Anamnese e avaliação,0,3,15,que a anamnese por áudio venha
+WebDiet,Plano e prescrição,5,11,26,quando vai ter atualização dos alimentos?
+WebDiet,Anamnese e avaliação,1,3,15,que a anamnese por áudio venha
 WebDiet,"PDF, layout e documentos",2,0,17,assinatura digital nos atestados
-WebDiet,IA e gravação,1,1,11,amei a gravação da consulta
+WebDiet,IA e gravação,2,2,11,amei a gravação da consulta
 WebDiet,Contexto clínico e histórico,0,0,4,evolução de fotos
-WebDiet,Tempo para prescrever,22,0,12,sou assinante há algum tempo e sinto falta
+WebDiet,Tempo para prescrever,22,4,12,sou assinante há algum tempo e sinto falta
 WebDiet,Agenda e notificações,1,2,7,tentando suporte no WhatsApp pelo valor
-WebDiet,Cursos e conteúdo,2,0,5,aulas maravilhosas
+WebDiet,Cursos e conteúdo,3,0,5,aulas maravilhosas
+Não disse qual,Satisfação geral,0,1,0,confiança: Vocês são novos no mercado?
+Não disse qual,Preço e cobrança,0,2,0,preço: Valor da assinatura?
+Não disse qual,Dados e migração,0,1,0,migração de dados: Gostaria de saber como é feita a migração?
+Não disse qual,App do paciente,0,1,0,app do paciente: E tem alimentos e receitas ja no app ? / Meu paciente tem acesso ao app ?
+Não disse qual,Plano e prescrição,0,3,0,"dieta sem cálculo: Sem cálculos, a dieta é igual a IA faz, nesse caso não é interessante"
+Não disse qual,Tempo para prescrever,0,1,0,"falta de tempo: Sem cálculos, a dieta é igual a IA faz, nesse caso não é interessante"
+Nutrium,Satisfação geral,1,0,0,tem atendido bem: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre
+Nutrium,Plano e prescrição,0,3,0,pouca variedade de alimentos: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre
+Nutrium,Contexto clínico e histórico,0,1,0,organização de notas: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre
+Nutrium,Tempo para prescrever,0,1,0,prescrição demorada: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre
+Nutrio,Satisfação geral,2,1,0,entrega o que promete: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom
+Nutrio,Suporte,1,0,0,suporte muito bom: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom
+Nutrio,Preço e cobrança,1,0,0,custo-benefício: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom
+Canva,Preço e cobrança,0,1,0,preço: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software
+Canva,Plano e prescrição,0,2,0,prescrição de software não serve ao público dela: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software
+Canva,Anamnese e avaliação,1,0,0,"software traz anamnese, contratos, financeiro: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software"
+Canva,"PDF, layout e documentos",1,0,0,"software traz anamnese, contratos, financeiro: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software"
+Canva,Tempo para prescrever,0,1,0,prescrição demorada: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software
+Dietitian,Satisfação geral,1,0,0,"plataforma que gosta muito: Dietitian só não tem avaliação por foto ainda, mas acredito que em breve. É uma plataforma que gosto muito"
+Dietitian,Anamnese e avaliação,0,2,0,"não tem avaliação por foto: Dietitian só não tem avaliação por foto ainda, mas acredito que em breve. É uma plataforma que gosto muito"
+Dietbox,Satisfação geral,1,0,0,achou perfeito: Estou testando o Webdiet e o Dietbox / Achei perfeito os dois / Nada a reclamar
+Dietbox,Preço e cobrança,0,1,0,preço: Estou testando o Webdiet e o Dietbox / Achei perfeito os dois / Nada a reclamar
+Nutridiet,Satisfação geral,0,1,0,usa duas ferramentas: O nutridiet uso para fazer a dieta / Uso outro software para fazer a avaliação
+Nutridiet,Tempo para prescrever,0,1,0,falta de tempo: O nutridiet uso para fazer a dieta / Uso outro software para fazer a avaliação
+Nenhum,IA e gravação,0,2,0,IA que precisa ser corrigida sempre: Não uso ainda não encontrei uma que me atenda preciso corrigir sempre ela
+Gaia,Dados e migração,0,1,0,"migração de dados: tem menos de 1 mês que migrei, ainda estou em fase de adaptação"
+Word,Satisfação geral,0,1,0,poucos pacientes: Faço em word / Vou montando. Ainda tenho poucos pacientes
