@@ -276,25 +276,23 @@ async function renderMercado() {
   if (!MERC) MERC = await (await fetch("/api/mercado", {cache: "no-store"})).json();
   const M = MERC;
   if (!M.plataformas.length) { $("mercado").innerHTML = '<div class="box"><p class="vazio">Rode python mercado.py para gerar o mapa.</p></div>'; return; }
-  const temas = M.temas.filter(t => M.plataformas.some(p => M.mapa[p]?.[t.id]));
-  const maxN = Math.max(1, ...M.plataformas.flatMap(p => temas.map(t => { const c = M.mapa[p]?.[t.id]; return c ? c.pos + c.neg + c.pedido : 0; })));
-  const cor = c => {
-    if (!c) return "background: var(--ui-surface); color: var(--muted)";
-    const n = c.pos + c.neg + c.pedido, alfa = 0.15 + 0.85 * Math.sqrt(n / maxN);
-    const base = c.neg >= c.pos && c.neg >= c.pedido ? "var(--ui-record)" : c.pos >= c.pedido ? "var(--moss)" : "var(--muted)";
-    return `background: color-mix(in srgb, ${base} ${Math.round(alfa * 100)}%, var(--paper)); color: ${alfa > .55 ? "var(--paper)" : "var(--ink-2)"}`;
+  const nomeT = id => M.temas.find(x => x.id === id)?.nome || id;
+  const lista = (p, tom, rot) => {
+    const itens = Object.entries(M.mapa[p] || {}).filter(([, c]) => c[tom] > 0).sort((x, y) => y[1][tom] - x[1][tom]);
+    if (!itens.length) return "";
+    return `<div style="margin-top:10px"><b style="font-size:13px">${rot}</b><ul style="margin:4px 0 0 18px; padding:0">${itens.slice(0, 5).map(([t, c]) => {
+      const q = c.citacoes.find(x => x.tom === tom);
+      return `<li style="margin:3px 0"><a href="#" data-cel="${esc(p)}|${t}">${esc(nomeT(t))}</a> <span class="legenda">${c[tom]}</span>${q ? `<div class="legenda">"${esc(q.t.slice(0, 140))}"</div>` : ""}</li>`; }).join("")}</ul></div>`;
   };
-  const linhas = M.plataformas.map(p => `<tr><td class="nome">${esc(p)} <span class="legenda">${M.falas[p]} falas</span></td>${temas.map(t => {
-    const c = M.mapa[p]?.[t.id];
-    return `<td style="${cor(c)}" data-cel="${esc(p)}|${t.id}" title="${c ? `${c.pos} elogios, ${c.neg} críticas, ${c.pedido} pedidos` : ""}">${c ? `${c.neg ? "−" + c.neg : ""}${c.pos ? " +" + c.pos : ""}${c.pedido ? " ?" + c.pedido : ""}` : ""}</td>`; }).join("")}</tr>`).join("");
+  const cards = M.plataformas.map(p => `<div class="box"><h3>${esc(p)} <span class="legenda">${M.falas[p]} falas</span></h3>
+    ${lista(p, "pos", "O que elogiam")}${lista(p, "neg", "O que criticam ou dói")}${lista(p, "pedido", "O que pedem")}</div>`).join("");
   let det = "";
   if (mercSel) {
     const [p, t] = mercSel.split("|"); const c = M.mapa[p]?.[t];
-    if (c) det = `<div class="box largo"><h3>${esc(p)} · ${esc(M.temas.find(x => x.id === t)?.nome)}</h3><table>${c.citacoes.map(q => `<tr><td><span class="tag${q.tom === "neg" ? " alerta" : q.tom === "pos" ? " ok" : ""}">${q.tom === "neg" ? "crítica" : q.tom === "pos" ? "elogio" : "pedido"}</span></td><td>${esc(q.t)}</td><td class="legenda">${esc(q.origem)}${q.h ? " · @" + esc(q.h) : ""}</td></tr>`).join("")}</table></div>`;
+    if (c) det = `<div class="box largo" style="grid-column: 1 / -1"><h3>${esc(p)} · ${esc(nomeT(t))}</h3><table>${c.citacoes.map(q => `<tr><td><span class="tag${q.tom === "neg" ? " alerta" : q.tom === "pos" ? " ok" : ""}">${q.tom === "neg" ? "crítica" : q.tom === "pos" ? "elogio" : "pedido"}</span></td><td>${esc(q.t)}</td><td class="legenda">${esc(q.origem)}${q.h ? " · @" + esc(q.h) : ""}</td></tr>`).join("")}</table></div>`;
   }
-  $("mercado").innerHTML = `<div class="box largo" style="grid-column: 1 / -1; overflow-x: auto"><h3>Mapa de calor: o que as nutris falam de cada plataforma</h3>
-    <p class="legenda">Cor pela maioria: vermelho é crítica, verde é elogio, cinza é pedido de recurso. Quanto mais forte, mais falas. −críticas +elogios ?pedidos. Clique numa célula para ver as falas. ${M.usadas} falas classificadas, de comentários no perfil da WebDiet e das conversas no direct.</p>
-    <table class="heat"><tr><th></th>${temas.map(t => `<th>${esc(t.nome)}</th>`).join("")}</tr>${linhas}</table></div>${det}`;
+  $("mercado").innerHTML = `<div class="box largo" style="grid-column: 1 / -1"><h3>O que as nutris falam de cada ferramenta</h3>
+    <p class="legenda">Resumo por ferramenta, com o número de falas por tema. Clique num tema para ver todas as falas. Fontes: comentários no perfil da WebDiet e conversas no direct. Fora do WebDiet, poucas pessoas por ferramenta.</p></div>${det}${cards}`;
 }
 
 function abrir(h) {
@@ -356,7 +354,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("[data-abrir]"); if (a) { e.preventDefault(); abrir(a.dataset.abrir); return; }
   const cp = e.target.closest("[data-copiar]");
   if (cp) { const c = D.contatos.find(x => x.h === cp.dataset.copiar); const t = c && sugestao(c).texto; if (t) navigator.clipboard?.writeText(t).then(() => toast("Texto copiado"), () => toast("Não deu para copiar")); return; }
-  const cel = e.target.closest("[data-cel]"); if (cel) { mercSel = cel.dataset.cel; renderMercado(); return; }
+  const cel = e.target.closest("[data-cel]"); if (cel) { e.preventDefault(); mercSel = cel.dataset.cel; renderMercado(); return; }
   const c = e.target.closest(".card"); if (c) abrir(c.dataset.h);
 });
 let arrastando = null;
