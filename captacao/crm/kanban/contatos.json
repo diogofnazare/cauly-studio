@@ -2547,6 +2547,32 @@
   "primeiro_em": "2026-10-21"
  },
  {
+  "h": "sem-arroba-maria-cleide-sousa",
+  "nome": "Maria Cleide Sousa",
+  "rodada": "caixa",
+  "texto": "anterior",
+  "enviado_em": "",
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-07",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "Respondeu \"Sim\" à abertura; aguarda nossa resposta",
+  "lido_em": "2026-11-07T21:40:28Z",
+  "etapa": "respondeu",
+  "historico": [
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-07T21:40:28Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
+   }
+  ],
+  "primeiro_em": "2026-11-07"
+ },
+ {
   "h": "sem-arroba-usuario-2026-11-04",
   "nome": "-",
   "rodada": "caixa",
