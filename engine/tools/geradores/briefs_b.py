@@ -584,7 +584,7 @@ def r6():
                    "a conferência item por item, o frango e o sem lactose saindo da página, a mensagem da paciente perguntando se o plano saiu "
                    "e um plano novo se escrevendo linha a linha; termina no direct do Instagram.")}
     b.salvar("2026-11-07-outra-paciente-no-plano-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
-             voz="ElevenLabs · voz feminina (a nutri) e Will (narrador)")
+             voz="ElevenLabs · Keren (a nutri) e Will (narrador)")
 
 LEG = json.load(open(Path(__file__).parent / "legendas_t.json"))
 
