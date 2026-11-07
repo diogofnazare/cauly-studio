@@ -41,6 +41,11 @@ Vale igual para carrossel: a última frase de um slide puxa a primeira do próxi
 Com mais de um personagem, a tabela ganha a coluna "Quem" e a passagem entre eles é marcada em voz, som e tela
 (guia, seção 4b).
 
+## Narrador e personagens (Diego, 07/11 20:08)
+Todo Reels é narrado por uma voz só (Will, ElevenLabs CstacWqMhJQlnfLPxRG4; não existe Mike em pt-BR, Diego escolheu o Will em 07/11 20:12), em 3ª pessoa: um narrador que vê a dor de fora, com empatia,
+nunca a nutricionista contando a própria dor ("copiei", "perdi a tarde"). Sem nomes de pacientes: "a paciente", "a paciente
+nova", "a outra"; nome não gera curiosidade. Com duas pacientes, rótulos fixos do começo ao fim.
+
 ## Revisão obrigatória (Diego, 07/11)
 Antes de mostrar ao Diego ou gerar voz, o roteiro passa pelo agente `revisor-de-roteiro` (skill `revisao-de-roteiro`),
 em conversa separada. Só segue com APROVADO. Regra que nasceu ali: **tudo que o gancho abre, o roteiro paga** (se o

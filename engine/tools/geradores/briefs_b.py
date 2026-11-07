@@ -532,7 +532,7 @@ def r6():
     for x in b1["linhas"][0]["p"]: x[1] = -1
     b.cena(de=0, fundo="escuro", obj={**PLANO_ALMOCO(NOME, SUB, [arroz, feijao, {**frango, "tag": {"txt": "da outra", "at": t_out}, "grifa": t_out}, sal], obs_c,
                obsGrifa=t_out + .15, obsTag={"txt": "da outra", "at": t_out + .15}), "rot": -1},
-           texto={**tp(b1, b.bloco("setup:pra ganhar tempo, | titulo:copiei o de uma **parecida.**")), "top": 240, "altura": 360})
+           texto={**tp(b1, b.bloco("setup:pra ganhar tempo, a nutricionista | titulo:começou pelo plano | titulo:de uma **parecida.**")), "top": 240, "altura": 360})
     b.sfx += [{"at": 0.02, "type": "thump", "g": .5}, {"at": t_out, "type": "pop", "g": .45, "st": 0}, {"at": t_out + .15, "type": "pop", "g": .45, "st": 2}]
     # 2. conferi item por item: a faixa desce, check à mão; para no frango (etiqueta, e ele sai voando); depois o "sem lactose" grifado e fora
     d = b.t() - .08; c0 = W(b.k); i_fr = F("frango", b.k); i_veg = F("vegetariana", b.k); i_sem = F("sem", i_veg); i_tb = F("também", i_sem)
@@ -540,8 +540,8 @@ def r6():
     b.cena(de=d, entra="mergulho", fundo="escuro", obj={**PLANO_ALMOCO(NOME, SUB, [{**arroz, "checa": c0 + .1}, {**feijao, "checa": c0 + .5},
                {**frango, "checa": t_fr - .1, "para": True, "tag": {"txt": "da outra", "at": W(i_fr + 3)}, "sai": sai_fr}, {**sal, "checa": sai_fr + .7}], obs_c,
                obsGrifa=W(i_sem), obsTag={"txt": "da outra", "at": W(i_tb + 1)}), "confere": {"de": c0, "ate": sai_fr + 1.1}},
-           texto={**tp(b.bloco("setup:conferi | titulo:item por **item.**"), b.bloco("setup:o frango | titulo:era da **outra:**"), b.bloco("setup:a nova é | titulo:**vegetariana.**"),
-                       b.bloco("setup:e quando achei que tinha acabado, | titulo:sobrou um | destaque:**sem lactose.**"), b.bloco("titulo:também da **__outra.__**")), "top": 240, "altura": 380})
+           texto={**tp(b.bloco("setup:e conferiu | titulo:item por **item.**"), b.bloco("setup:o frango | titulo:era da **outra:**"), b.bloco("setup:a nova é | titulo:**vegetariana.**"),
+                       b.bloco("setup:e quando parecia pronto, | titulo:ainda tinha um leite | destaque:**sem lactose.**"), b.bloco("titulo:também da **__outra.__**")), "top": 240, "altura": 380})
     obs_sai = {**b.cenas[-1]["obj"]}; obs_sai["refeicoes"][0]["obsSai"] = sai_ob
     b.cenas[-1]["obj"] = obs_sai
     b.sfx += [{"at": c0 + .1 + .1, "type": "caneta", "g": .22, "d": .2}, {"at": c0 + .6, "type": "caneta", "g": .22, "d": .2},
@@ -555,7 +555,7 @@ def r6():
     b.sfx += [{"at": tm, "type": "notif", "g": .45}]
     # 4. virada: tela limpa, a frase do tempo perdido
     d = b.t() - .1
-    b.cena(de=d, entra="flash", fundo="claro", texto=ct(b.bloco("setup:era pra | titulo:ganhar **tempo.**"), b.bloco("setup:perdi a tarde | titulo:tirando a **outra** | titulo:de **__dentro.__**")))
+    b.cena(de=d, entra="flash", fundo="claro", texto=ct(b.bloco("setup:era pra | titulo:ganhar **tempo.**"), b.bloco("setup:a nutricionista passou a tarde | titulo:tirando a **outra** | titulo:de **__dentro.__**")))
     # 5. desejo: um plano que nasce da própria paciente, linha a linha
     d = b.t() - .15
     b.sfx.append({"at": round(d - 1.2, 3), "type": "riser", "g": .25, "d": 1.2})
@@ -575,8 +575,8 @@ def r6():
     b.cena(de=d, entra="flash", fundo="musgo", obj={"tipo": "direct", "texto": "Quero testar", "digita": [td, td + .75], "envia": te, "at": d, "sai": sai, "top": 230, "w": 560})
     b.sfx += [{"at": td + i * .07, "type": "tick", "g": .18} for i in range(11)] + [{"at": te, "type": "notif", "g": .45}, {"at": sai, "type": "whoosh", "g": .3, "d": .4}]
     leg = {"densidade": "explicativa",
-           "instagram": ("Pra ganhar tempo, copiei o plano de uma paciente parecida. Conferi item por item: o frango era da outra, "
-                         "e ainda sobrou um sem lactose que também era dela. Era pra ganhar tempo, e a tarde foi embora.\n\n"
+           "instagram": ("Pra ganhar tempo, a nutricionista começou pelo plano de uma paciente parecida. Conferiu item por item: o frango era "
+                         "da outra, e ainda tinha um leite sem lactose que também era dela. Era pra ganhar tempo, e a tarde foi embora.\n\n"
                          "Você também tem esse problema? A gente quer resolver isso. Estamos chamando poucas nutricionistas para testar: "
                          "chama a gente no direct."),
            "hashtags": ["#nutricionista", "#prescricaonutricional", "#planoalimentar", "#consultorionutricional", "#vidadenutricionista"],
@@ -584,7 +584,7 @@ def r6():
                    "a conferência item por item, o frango e o sem lactose saindo da página, a mensagem da paciente perguntando se o plano saiu "
                    "e um plano novo se escrevendo linha a linha; termina no direct do Instagram.")}
     b.salvar("2026-11-07-outra-paciente-no-plano-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
-             voz="ElevenLabs · Keren (a nutri) e Will (narrador)")
+             voz="ElevenLabs · Will (narrador)")
 
 LEG = json.load(open(Path(__file__).parent / "legendas_t.json"))
 

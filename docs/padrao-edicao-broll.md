@@ -79,8 +79,9 @@ conferir se não há voz ao fundo antes de usar.
 ## Reels de 20 a 30 s, duas vozes e sons por destaque (07/11, 14:38)
 - Estrutura em 4 tempos (gancho 0-3 s, história 3-15, ferroada 15-19, fecho 19-28), 65 a 80 palavras. Doc:
   https://claude.ai/artifact/49G5jxzNHN5W74PfQNXhDw
-- Vozes padrão (Diego): **Will** (ElevenLabs CstacWqMhJQlnfLPxRG4) narra a história e a dor; **Roberta**
-  (RGymW84CSmfVugnA5tvA) é o pensamento da nutri, quando o vídeo está no lugar dela.
+- Voz e ponto de vista (Diego, 07/11 20:08, substitui Will + Roberta/Keren): **uma voz só, Will** (ElevenLabs CstacWqMhJQlnfLPxRG4), sempre
+  **narrador que observa a dor de fora**, em 3ª pessoa ("a nutricionista", "a paciente nova", "a outra"). Nunca a nutri
+  falando da própria dor em 1ª pessoa. Sem nomes de pacientes. Pronome sempre com dono claro (o revisor confere).
 - Som da legenda por tipo (briefs_b.py → sfx.py): palavra comum seca; primeira linha grande do bloco `linha`
   (sopro baixo); palavra em musgo `texto` (pop-minimal); musgo terminando em "?" `pergunta` (pop duplo); traço
   `marca` + `conclui` (pop tonal no fim); itens em sequência com `st` (meio tom acima a cada item). Um som de legenda
