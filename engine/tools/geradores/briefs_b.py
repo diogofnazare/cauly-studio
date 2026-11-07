@@ -216,19 +216,22 @@ def r2():
                {"src": FP + f + ".jpg", "at": t, "x": x, "y": y, "rot": r} for f, t, (x, y, r) in zip(fotos, t4, pos)]},
            texto=tp(b.bloco("setup:depois dela, | titulo:vieram mais **quatro.**")))
     b.sfx += [{"at": t + .3, "type": "pop", "g": .4, "st": i} for i, t in enumerate(t4)]
-    # 5. na hora do plano: a folha de anotação, "leite" escrito no canto e circulado
+    # 5. na hora do plano: a ficha de anotação da consulta (impressa, preenchida à mão), quase vazia; "leite" no canto, circulado
     d = b.t() - .08; tl = W(39) - .05
-    b.cena(de=d, entra="mergulho", fundo="escuro", obj={"tipo": "nota", "linhas": [{"txt": "Júlia", "at": d + .3, "d": .3}, {"txt": "3ª do dia", "at": d + .6, "d": .4},
-                                                                                     {"txt": "trabalha fora", "at": d + 1.0, "d": .45}],
-                                                     "canto": {"txt": "leite", "at": tl - .1, "d": .3}, "anel": tl + .15},
-           texto=tp(b.bloco("setup:na hora do plano, | titulo:só sobrou | titulo:uma **palavra.** -no -canto -da -folha"),
-                    b.bloco("destaque:**__leite.__**")))
-    b.sfx.append({"at": tl, "type": "caneta", "g": .35, "d": .35})
-    # 6. a dúvida (Roberta, pensamento da nutri): duas pílulas no musgo
-    d = b.t() - .1; ta, tb = W(40), W(43)
-    b.cena(de=d, fundo="musgo", obj={"tipo": "pilulas", "itens": [{"txt": "intolerância", "at": ta + .05, "y": 860, "x": -70, "rot": -3},
-                                                                 {"txt": "só não gosta", "at": tb, "y": 1040, "x": 60, "rot": 2, "clara": True}]},
-           texto=tp(b.bloco("titulo:**intolerância?**"), b.bloco("setup:ou ela | titulo:só não **gosta?**")))
+    b.cena(de=d, entra="mergulho", fundo="escuro", obj={"tipo": "ficha", "rotulo": "consulta de hoje", "campos": [
+               {"rot": "Paciente", "val": "Júlia", "at": d + .25, "d": .3}, {"rot": "Ordem", "val": "3ª do dia", "at": d + .55, "d": .35},
+               {"rot": "Queixa"}, {"rot": "Rotina"}, {"rot": "Restrições"}],
+               "canto": {"txt": "leite", "at": tl - .1, "d": .3}, "anel": tl + .15},
+           texto={**tp(b.bloco("setup:na hora do plano, | titulo:só sobrou | titulo:uma **palavra.** -no -canto -da -folha"),
+                       b.bloco("destaque:**__leite.__**")), "top": 240, "altura": 360})
+    b.sfx += [{"at": d + .25, "type": "caneta", "g": .25, "d": .3}, {"at": d + .55, "type": "caneta", "g": .25, "d": .35}, {"at": tl - .1, "type": "caneta", "g": .35, "d": .3}]
+    # 6. a dúvida (Roberta, pensamento da nutri): cartão com as duas opções alinhadas; o foco alterna entre elas e nenhuma fica marcada
+    d = b.t() - .1; ta, tb = W(40), W(43); fl = [tb + .38 + i * .17 for i in range(4)]
+    b.cena(de=d, fundo="musgo", obj={"tipo": "duvida", "rotulo": "Leite · na hora de prescrever", "opcoes": [
+               {"txt": "Intolerância", "sub": "tira o leite e troca por sem lactose", "at": ta + .05},
+               {"txt": "Só não gosta", "sub": "troca por outro lácteo que ela aceite", "at": tb}], "alt": fl, "solta": fl[-1] + .17, "q": W(45)},
+           texto={**tp(b.bloco("titulo:**intolerância?**"), b.bloco("setup:ou ela | titulo:só não **gosta?**")), "top": 240, "altura": 400})
+    b.sfx += [{"at": ta + .05, "type": "pop", "g": .4, "st": 0}, {"at": tb, "type": "pop", "g": .4, "st": 2}] + [{"at": x, "type": "tick", "g": .22} for x in fl]
     # 7. ferroada: riser antes, mergulho no escuro, texto no centro
     d = b.t() - .1
     b.sfx.append({"at": round(d - 1.4, 3), "type": "riser", "g": .3, "d": 1.4})

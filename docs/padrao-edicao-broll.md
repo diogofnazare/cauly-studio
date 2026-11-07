@@ -92,3 +92,11 @@ conferir se não há voz ao fundo antes de usar.
   ícone desenhado por item (ovo, pao, copo, fruta, xicara), quantidade com gramas/ml e linha pontilhada, observação de troca.
   O item da história ganha marca-texto musgo (`grifa: t`), com o card girando da foto do alimento preso no canto.
   Exemplo pronto: `PLANO_JULIA()` em `briefs_b.py`.
+
+### Objetos `ficha` e `duvida` (Diego, 07/11: referência junto com o `plano`)
+- **ficha**: anotações da consulta em papel, campos alinhados (rótulo pequeno em caixa alta à esquerda, valor escrito à
+  mão que aparece no `at` de cada campo). Campos sem `val` ficam vazios de propósito: é o contexto que faltou. `canto`
+  escreve uma palavra solta no pé da folha e o `anel` a circula. Uso: mostrar o contexto clínico que a nutri tinha (ou não).
+- **duvida**: cartão de decisão na hora de prescrever. Cabeçalho (`rotulo`) com o círculo "?" (`q`), opções empilhadas com
+  caixa de seleção, título em serifa e consequência em uma linha (`sub`). Cada opção entra no seu `at`; o foco alterna
+  pelos tempos de `alt` (tick em cada troca) e é solto em `solta`. Nada jogado solto na tela: a dúvida é sempre esse cartão.

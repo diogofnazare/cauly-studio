@@ -141,10 +141,22 @@
    "g": 0.55
   },
   {
-   "at": 13.069999999999999,
+   "at": 9.61,
+   "type": "caneta",
+   "g": 0.25,
+   "d": 0.3
+  },
+  {
+   "at": 9.91,
+   "type": "caneta",
+   "g": 0.25,
+   "d": 0.35
+  },
+  {
+   "at": 12.969999999999999,
    "type": "caneta",
    "g": 0.35,
-   "d": 0.35
+   "d": 0.3
   },
   {
    "at": 13.82,
@@ -154,14 +166,34 @@
   {
    "at": 13.97,
    "type": "pop",
-   "g": 0.5,
+   "g": 0.4,
    "st": 0
   },
   {
    "at": 15.68,
    "type": "pop",
-   "g": 0.5,
-   "st": 1
+   "g": 0.4,
+   "st": 2
+  },
+  {
+   "at": 16.06,
+   "type": "tick",
+   "g": 0.22
+  },
+  {
+   "at": 16.23,
+   "type": "tick",
+   "g": 0.22
+  },
+  {
+   "at": 16.4,
+   "type": "tick",
+   "g": 0.22
+  },
+  {
+   "at": 16.57,
+   "type": "tick",
+   "g": 0.22
   },
   {
    "at": 15.3,
@@ -638,22 +670,29 @@
    "entra": "mergulho",
    "fundo": "escuro",
    "obj": {
-    "tipo": "nota",
-    "linhas": [
+    "tipo": "ficha",
+    "rotulo": "consulta de hoje",
+    "campos": [
      {
-      "txt": "Júlia",
-      "at": 9.66,
+      "rot": "Paciente",
+      "val": "Júlia",
+      "at": 9.61,
       "d": 0.3
      },
      {
-      "txt": "3ª do dia",
-      "at": 9.959999999999999,
-      "d": 0.4
+      "rot": "Ordem",
+      "val": "3ª do dia",
+      "at": 9.91,
+      "d": 0.35
      },
      {
-      "txt": "trabalha fora",
-      "at": 10.36,
-      "d": 0.45
+      "rot": "Queixa"
+     },
+     {
+      "rot": "Rotina"
+     },
+     {
+      "rot": "Restrições"
      }
     ],
     "canto": {
@@ -732,7 +771,9 @@
        }
       ]
      }
-    ]
+    ],
+    "top": 240,
+    "altura": 360
    },
    "ate": 13.82
   },
@@ -740,24 +781,28 @@
    "de": 13.82,
    "fundo": "musgo",
    "obj": {
-    "tipo": "pilulas",
-    "itens": [
+    "tipo": "duvida",
+    "rotulo": "Leite · na hora de prescrever",
+    "opcoes": [
      {
-      "txt": "intolerância",
-      "at": 13.97,
-      "y": 860,
-      "x": -70,
-      "rot": -3
+      "txt": "Intolerância",
+      "sub": "tira o leite e troca por sem lactose",
+      "at": 13.97
      },
      {
-      "txt": "só não gosta",
-      "at": 15.68,
-      "y": 1040,
-      "x": 60,
-      "rot": 2,
-      "clara": true
+      "txt": "Só não gosta",
+      "sub": "troca por outro lácteo que ela aceite",
+      "at": 15.68
      }
-    ]
+    ],
+    "alt": [
+     16.06,
+     16.23,
+     16.4,
+     16.57
+    ],
+    "solta": 16.740000000000002,
+    "q": 16.08
    },
    "texto": {
     "pos": "topo",
@@ -811,7 +856,9 @@
        }
       ]
      }
-    ]
+    ],
+    "top": 240,
+    "altura": 400
    },
    "ate": 16.7
   },

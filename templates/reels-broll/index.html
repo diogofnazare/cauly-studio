@@ -99,6 +99,35 @@ html, body { margin: 0; }
   background: color-mix(in srgb, var(--moss) 55%, transparent); mix-blend-mode: multiply; transform: skewX(-6deg); }
 .plano .ob { font: 500 21px/1.35 var(--sans); color: var(--muted); margin-top: 16px; }
 .plano .ob b { color: var(--ink-2); font-weight: 600; }
+/* ficha de anotação da consulta (Diego, 07/11 15:17): formulário impresso no mesmo padrão do plano, preenchido à mão */
+.ficha { left: 150px; width: 780px; top: 660px; height: 740px; box-sizing: border-box; padding: 50px 58px 0; background: var(--paper);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 14%, transparent), 0 16px 28px color-mix(in srgb, var(--ink) 16%, transparent),
+    0 54px 80px -20px color-mix(in srgb, var(--ink) 36%, transparent); color: var(--ink); }
+.ficha::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 55%, color-mix(in srgb, var(--paper) 55%, transparent) 72%, transparent 88%); pointer-events: none; }
+.ficha .pt { display: flex; justify-content: space-between; margin-bottom: 8px; font: 700 21px/1 var(--sans); letter-spacing: .2em; color: var(--moss); text-transform: uppercase; }
+.ficha .pt .lg { font: 500 18px/1 var(--sans); letter-spacing: .04em; color: var(--muted); text-transform: none; }
+.ficha .cp { position: relative; display: flex; align-items: flex-end; height: 104px; border-bottom: 2px solid var(--border); }
+.ficha .cp .rt { width: 220px; flex: none; font: 600 21px/1 var(--sans); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; padding-bottom: 16px; }
+.ficha .cp .vl { font: 500 62px/1 var(--hand); color: var(--pen); padding-bottom: 10px; white-space: nowrap; }
+.ficha .cp .vl span { display: inline-block; }
+.ficha .h.canto { position: absolute; right: 80px; bottom: 50px; font: 500 96px/1 var(--hand); color: var(--pen); }
+.ficha .h.canto span { display: inline-block; }
+.ficha svg { position: absolute; overflow: visible; }
+/* dúvida: cartão com duas opções alinhadas, uma embaixo da outra; o foco alterna entre elas ("tu tu tu") */
+.duvida { left: 150px; width: 780px; top: 690px; box-sizing: border-box; padding: 46px 52px 50px; background: var(--paper); border-radius: 6px;
+  box-shadow: 0 16px 28px color-mix(in srgb, var(--ink) 18%, transparent), 0 54px 80px -20px color-mix(in srgb, var(--ink) 40%, transparent); color: var(--ink); }
+.duvida .pt { font: 700 21px/56px var(--sans); letter-spacing: .2em; color: var(--moss); text-transform: uppercase; margin-bottom: 10px; }
+.duvida .op { position: relative; display: flex; align-items: center; gap: 30px; padding: 28px 30px; border-radius: 14px; margin-top: 16px;
+  border: 2px solid var(--border); background: var(--paper); will-change: transform, opacity; }
+.duvida .op .cx { width: 60px; height: 60px; flex: none; border-radius: 12px; border: 3px solid var(--ink-2); box-sizing: border-box; position: relative; }
+.duvida .op .cx::after { content: ""; position: absolute; left: 14px; top: 5px; width: 14px; height: 26px; border: solid var(--paper); border-width: 0 6px 6px 0;
+  transform: rotate(45deg); opacity: var(--ck, 0); }
+.duvida .op .tx b { display: block; font: 400 62px/1.05 var(--serif); letter-spacing: -.01em; }
+.duvida .op .tx small { display: block; font: 500 27px/1.3 var(--sans); color: var(--muted); margin-top: 6px; }
+.duvida .op.on { border-color: var(--moss); background: color-mix(in srgb, var(--moss) 8%, var(--paper)); }
+.duvida .op.on .cx { background: var(--moss); border-color: var(--moss); --ck: 1; }
+.duvida .q { position: absolute; right: 52px; top: 46px; width: 56px; height: 56px; border-radius: 50%; background: var(--moss); color: var(--paper);
+  font: 400 42px/58px var(--serif); text-align: center; }
 .nota { left: 190px; width: 700px; top: 770px; height: 610px; box-sizing: border-box; padding: 64px 50px 0 120px;
   background:
     repeating-linear-gradient(0deg, transparent 0 70px, color-mix(in srgb, var(--border) 85%, transparent) 70px 72px) 0 52px / 100% 100% no-repeat,
@@ -170,6 +199,18 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
             row.insertAdjacentHTML("beforeend", `<div class="ic">${svgI(it.ic)}</div><div class="nm">${it.txt}</div><div class="ld"></div><div class="qt">${it.qtd || ""}</div>`);
             rf.appendChild(row); if (it.grifa != null) x.marcas.push({ mt, at: it.grifa }); });
           if (r.obs) rf.insertAdjacentHTML("beforeend", `<div class="ob">${r.obs}</div>`); oe.appendChild(rf); });
+      }
+      if (o.tipo === "ficha") {
+        oe = el("div", "obj ficha"); x.esc = [];
+        oe.innerHTML = `<div class="pt"><span>${o.titulo || "Anotações da consulta"}</span><span class="lg">${o.rotulo || ""}</span></div>`;
+        (o.campos || []).forEach((c2) => { const cp = el("div", "cp"); cp.innerHTML = `<div class="rt">${c2.rot}</div><div class="vl"><span>${c2.val || ""}</span></div>`; oe.appendChild(cp);
+          if (c2.val) x.esc.push({ sp: cp.querySelector(".vl span"), at: c2.at ?? -1, d: c2.d ?? .4 }); });
+        if (o.canto) { const h = el("div", "h canto"), sp = el("span", "", o.canto.txt); h.appendChild(sp); oe.appendChild(h); x.canto = h; x.esc.push({ sp, at: o.canto.at ?? 0, d: o.canto.d ?? .4 }); }
+      }
+      if (o.tipo === "duvida") {
+        oe = el("div", "obj duvida"); oe.innerHTML = `<div class="pt">${o.rotulo || ""}</div>`;
+        x.ops = (o.opcoes || []).map((op) => { const e2 = el("div", "op"); e2.innerHTML = `<div class="cx"></div><div class="tx"><b>${op.txt}</b><small>${op.sub || ""}</small></div>`; oe.appendChild(e2); return { op, e2 }; });
+        x.q = el("div", "q", "?"); oe.appendChild(x.q);
       }
       if (o.tipo === "nota") {
         oe = el("div", "obj nota"); x.esc = [];
@@ -244,6 +285,17 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
         if (o.tipo === "plano") { const p = ease.out(prog(ot, 0, .45)), d = clamp(ot / Math.max(1, len), 0, 1);
           oe.style.opacity = ot < 0 ? 0 : p; oe.style.transform = `translateY(${(1 - p) * 140}px) rotate(${lerp(-4, o.rot ?? -1.5, p)}deg) scale(${1 + .04 * d})`;
           x.marcas.forEach(({ mt, at }) => mt.style.setProperty("--g", ease.inOut(prog(t, at, at + .4)).toFixed(3))); }
+        if (o.tipo === "ficha") { const p = ease.out(prog(ot, 0, .45)), d = clamp(ot / Math.max(1, len), 0, 1);
+          oe.style.opacity = ot < 0 ? 0 : p; oe.style.transform = `translateY(${(1 - p) * 140}px) rotate(${lerp(3, o.rot ?? 1.2, p)}deg) scale(${1 + .04 * d})`;
+          x.esc.forEach(({ sp, at, d: du }) => { const w = prog(t, at, at + du); sp.style.clipPath = `inset(-20% ${((1 - w) * 100).toFixed(1)}% -20% -4%)`; });
+          if (x.anel) { const q = ease.inOut(prog(t, o.anel ?? 1e9, (o.anel ?? 1e9) + .45)); x.anel.p.style.strokeDashoffset = (x.anel.L * (1 - q)).toFixed(1); x.anel.p.style.opacity = q > 0 ? 1 : 0; } }
+        if (o.tipo === "duvida") { const p = ease.out(prog(ot, 0, .4)); oe.style.opacity = ot < 0 ? 0 : p; oe.style.transform = `translateY(${(1 - p) * 120}px)`;
+          // cada opção entra no tempo da fala; depois o foco alterna (alt: [t...], índice da opção acesa em cada instante)
+          let foco = -1; (o.alt || []).forEach((ta, i) => { if (t >= ta) foco = i % x.ops.length; }); if (o.solta != null && t >= o.solta) foco = -1;
+          x.ops.forEach(({ op, e2 }, i) => { const a = t - op.at, q = a < 0 ? 0 : ease.out(prog(a, 0, .3));
+            e2.style.opacity = q.toFixed(3); e2.style.transform = `translateX(${(1 - q) * 60}px)`; e2.classList.toggle("on", foco === i); });
+          const qa = o.q ?? 1e9, qq = t < qa ? 0 : t - qa < .18 ? lerp(0, 1.15, ease.out((t - qa) / .18)) : lerp(1.15, 1, ease.inOut(prog(t - qa, .18, .3)));
+          x.q.style.transform = `scale(${qq})`; }
         if (o.tipo === "nota") { const p = ease.out(prog(ot, 0, .45)), d = clamp(ot / Math.max(1, len), 0, 1);
           oe.style.opacity = p; oe.style.transform = `translateY(${(1 - p) * 120}px) rotate(${lerp(-5, -2, p)}deg) scale(${1 + .035 * d})`;
           x.esc.forEach(({ sp, at, d: du }) => { const w = prog(t, at, at + du); sp.style.clipPath = `inset(-20% ${((1 - w) * 100).toFixed(1)}% -20% -4%)`; });
