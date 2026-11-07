@@ -187,6 +187,8 @@ def regras_de_leitura(c):
 
 
 def visiveis(cs):
+    global AGS
+    AGS = carregar_agentes()
     out = {}
     for h, c in cs.items():
         if primeiro(c) < DATA_INICIO:
@@ -197,6 +199,8 @@ def visiveis(cs):
             c["etapa"], c["motivo_perda"] = "sem_interesse", "sumiu após 2 follow-ups"
             a = proxima_acao(c)
         c["proxima"] = a
+        c["agente"] = agente_de(c, AGS)
+        c["texto_fu"] = texto_fu(c, AGS)
         c["flags"] = flags(c)
         out[h] = c
     return out
@@ -213,7 +217,54 @@ ORDEM_FLAG = {
     "Follow-up": ["Vence hoje", "Nenhum enviado", "FU1 enviado", "FU2 enviado"],
     "Tempo parado": ["0-1 d", "2-4 d", "5-9 d", "10+ d"],
 }
-GRUPOS_FLAG = ["Bola com", "Tempo parado", "Interesse", "O que ela pediu", "Objeção", "Reunião", "Follow-up", "Ferramenta", "Abordagem"]
+# Definição de cada filtro: o que o grupo mede e a regra de cada valor (aparece no painel de filtros e no README)
+DEF_FLAG = {
+    "Bola com": {"desc": "Quem deve a próxima mensagem.", "valores": {
+        "Com a gente": "Ela escreveu por último e pediu algo, ou há reunião para confirmar ou remarcar. Ação nossa hoje.",
+        "Com ela": "Nós escrevemos por último, ou a última fala dela só fecha o assunto (\"perfeito\", \"vou analisar\"). Esperamos ou fazemos follow-up.",
+        "Reunião marcada": "Há reunião marcada ou que já passou. A conversa segue pela reunião.",
+        "Sem resposta à 1ª": "Recebeu só a 1ª mensagem e não respondeu.",
+        "Encerrado": "Está em Sem interesse, Não usa WebDiet ou Não entregue."}},
+    "Interesse": {"desc": "Temperatura do contato, pelo que ela fez ou disse.", "valores": {
+        "Quente": "Tem reunião, pediu para testar, perguntou o preço ou deu dia e horário.",
+        "Morno": "Respondeu com interesse (\"sim\", \"quero ver\", \"pode\"), sem pedido concreto.",
+        "Frio": "A bola está com ela há 10 dias ou mais.",
+        "Não": "Está numa etapa encerrada."}},
+    "O que ela pediu": {"desc": "O que aparece nas falas dela. Um contato pode ter vários.", "valores": {
+        "Ver em call": "\"quero ver\", \"pode mostrar\", \"topou\", \"aceitou\", \"seria uma call?\".",
+        "Testar sozinha": "Pediu link, teste, cadastro ou \"por aqui mesmo\".",
+        "Entender o que é": "\"o que seria?\", \"como funciona?\", \"com quem falo?\".",
+        "Preço": "Perguntou valor, custo, se é gratuito ou quanto custa.",
+        "Se funciona com o WebDiet": "Perguntou se é dentro do WebDiet, se há parceria ou a diferença para ele.",
+        "Dúvida de produto": "Cálculo, app do paciente, alimentos, receitas, anotações ou se é uma IA.",
+        "Deu horário ou data": "Citou dia da semana, amanhã, um horário ou \"semana que vem\"."}},
+    "Objeção": {"desc": "Motivo que trava o sim.", "valores": {
+        "Preço": "Comparou com o que já paga ou disse que é caro.",
+        "Sem tempo": "Agenda cheia, correria, bebê, trabalha o dia todo.",
+        "Acabou de trocar": "Acabou de assinar ou migrar para outra ferramenta.",
+        "Usa outra ferramenta": "Está em Não usa WebDiet.",
+        "Estudante": "Citou faculdade, formação ou plano de estudante.",
+        "Tem software próprio": "Disse que tem o próprio sistema."}},
+    "Reunião": {"desc": "Situação da reunião.", "valores": {
+        "Horário em negociação": "Em Conversando, com horário proposto ou disponibilidade em aberto.",
+        "Marcada": "Reunião com dia e hora aceitos pelos dois lados.",
+        "Remarcar": "Ela não compareceu.",
+        "Confirmar se aconteceu": "O horário passou e ninguém registrou o resultado.",
+        "Feita": "Registrada como feita."}},
+    "Follow-up": {"desc": "Cadência: em Sem resposta à 2ª a cada 5 dias, em Conversando após 2 dias parada, no máximo 2.", "valores": {
+        "Vence hoje": "O próximo follow-up sai hoje às 18h37, automático.",
+        "Nenhum enviado": "Ainda não recebeu follow-up.",
+        "FU1 enviado": "Recebeu o 1º follow-up.",
+        "FU2 enviado": "Recebeu o 2º; sem resposta em mais 5 dias, vai para Sem interesse."}},
+    "Tempo parado": {"desc": "Dias desde a última mensagem, só para quem já respondeu.", "valores": {
+        "0-1 d": "Até 1 dia.", "2-4 d": "De 2 a 4 dias.", "5-9 d": "De 5 a 9 dias.", "10+ d": "10 dias ou mais."}},
+    "Agente de FU": {"desc": "Qual agente escreve os follow-ups dessa pessoa. A divisão é por sorteio fixo pelo @.", "valores": {}},
+    "Ferramenta": {"desc": "Ferramenta que ela usa. WebDiet quando veio das listas de quem usa WebDiet e não disse outra.", "valores": {}},
+    "Abordagem": {"desc": "Texto da 1ª mensagem que ela recebeu.", "valores": {}},
+}
+
+GRUPOS_FLAG = ["Bola com", "Interesse", "O que ela pediu", "Objeção", "Reunião", "Follow-up", "Agente de FU", "Tempo parado", "Ferramenta", "Abordagem"]
+AGS = None
 _PEDIU = [
     ("Entender o que é", r"o que seria|como funciona|o que [eé]\b|qual seria o app|seria tipo|com quem fal|o que seria a cauly"),
     ("Preço", r"valor|pre[cç]o|custo|gr[aá]tis|gratuito|quanto"),
@@ -289,11 +340,92 @@ def flags(c):
         if a.get("acao", "").startswith("fu") and a.get("vence_em") == 0:
             v.append("Vence hoje")
         f["Follow-up"] = v
+    if e in ("followup", "conversando") or c.get("fus"):
+        nomes = {a["id"]: a["nome"] for a in (AGS or {"agentes": []})["agentes"]}
+        f["Agente de FU"] = [nomes.get(c.get("agente"), c.get("agente") or "")]
     plat = c.get("plataforma")
     f["Ferramenta"] = [plat if plat and plat != "não disse qual" else ("Não disse" if e == "outra_plataforma" else "WebDiet")]
     if c.get("texto"):
         f["Abordagem"] = [NOME_ABORDAGEM.get(c["texto"], c["texto"])]
     return f
+
+
+AGENTES_ARQ = os.path.join(AQUI, "agentes.json")
+
+
+def carregar_agentes():
+    try:
+        return json.load(open(AGENTES_ARQ, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"agentes": []}
+
+
+def agente_de(c, ags=None):
+    """Agente que escreve os follow-ups. Fica fixo depois do 1º follow-up enviado; antes disso, sorteio fixo pelo @
+    entre os agentes aprovados (assim cada agente recebe uma amostra parecida)."""
+    fus = c.get("fus") or []
+    if fus:
+        return fus[0]["agente"]
+    ativos = [a["id"] for a in (ags or carregar_agentes())["agentes"] if a.get("aprovado")] or ["padrao"]
+    import hashlib
+    return ativos[int(hashlib.md5(c["h"].encode()).hexdigest(), 16) % len(ativos)]
+
+
+def texto_fu(c, ags=None):
+    """Texto do próximo follow-up conforme o agente do contato."""
+    ags = ags or carregar_agentes()
+    a = (c.get("proxima") or {}).get("acao", "")
+    if not a.startswith("fu"):
+        return ""
+    ag = next((x for x in ags["agentes"] if x["id"] == c.get("agente")), None) or ags["agentes"][0]
+    if ag["id"] == "padrao" and c.get("rascunho_fu"):
+        return c["rascunho_fu"]
+    nome = ((c.get("nome") or "").split(" ") or [""])[0]
+    nome = "" if nome.rstrip(".").lower() in ("dra", "dr", "-") else nome
+    t = ag.get(a, ag.get("fu1", ""))
+    return t.replace("Oi, {nome}, tudo bem?", "Oi, tudo bem?") .replace("Oi, {nome}.", "Oi.") if not nome else t.replace("{nome}", nome)
+
+
+def resultados_agentes(cs):
+    """Por agente: pessoas que receberam follow-up, quantas responderam depois do 1º follow-up e quantas marcaram reunião."""
+    ags = carregar_agentes()
+    out = {a["id"]: {"id": a["id"], "nome": a["nome"], "aprovado": a.get("aprovado", False), "pessoas": 0, "mensagens": 0,
+                     "responderam": 0, "reunioes": 0} for a in ags["agentes"]}
+    for c in cs.values():
+        fus = c.get("fus") or []
+        if not fus:
+            continue
+        r = out.setdefault(fus[0]["agente"], {"id": fus[0]["agente"], "nome": fus[0]["agente"], "aprovado": False,
+                                              "pessoas": 0, "mensagens": 0, "responderam": 0, "reunioes": 0})
+        r["pessoas"] += 1
+        r["mensagens"] += len(fus)
+        if (c.get("ultima_de") == "ela" and (c.get("ultima_em") or "") >= fus[0]["em"]) or c.get("respondeu_fu"):
+            r["responderam"] += 1
+        if c.get("etapa") in ("reuniao", "reuniao_feita"):
+            r["reunioes"] += 1
+    return list(out.values())
+
+
+def registrar_fus(rel):
+    """Linhas @|agente|fu1 ou fu2|AAAA-MM-DD: follow-ups enviados pela rotina."""
+    cs = carregar()
+    n = 0
+    for l in open(rel, encoding="utf-8"):
+        p = [x.strip() for x in l.split("|")]
+        if len(p) < 4 or l.startswith("#"):
+            continue
+        h = achar(cs, p[0])
+        if not h:
+            continue
+        c = cs[h]
+        if c.get("ultima_de") == "ela" and c.get("fus"):
+            c["respondeu_fu"] = True
+        c.setdefault("fus", []).append({"agente": p[1], "n": p[2], "em": p[3]})
+        c.update({"ultima_de": "nos", "ultima_em": p[3], "nossas_seguidas": (c.get("nossas_seguidas") or 1) + 1})
+        n += 1
+    salvar(cs)
+    print(n, "follow-ups registrados")
+    return cs
 
 
 def com_ajustes():
@@ -604,6 +736,8 @@ if __name__ == "__main__":
         cs = reunioes(sys.argv[2])
     elif cmd == "contexto":
         cs = contexto(sys.argv[2])
+    elif cmd == "fus":
+        cs = registrar_fus(sys.argv[2])
     elif cmd == "exportar":
         exportar(sys.argv[2] if len(sys.argv) > 2 else os.path.join(AQUI, "contatos-notion.csv"))
         sys.exit(0)

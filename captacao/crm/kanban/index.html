@@ -61,10 +61,24 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .heat td { text-align: center; border-radius: 6px; font-size: 12px; font-variant-numeric: tabular-nums; padding: 8px 4px; cursor: pointer; border: 0; }
 .heat td.nome { text-align: left; cursor: default; font-weight: 600; }
 .legenda { font-size: 12px; color: var(--muted); }
-.filtros { max-height: 46vh; overflow-y: auto; margin: 8px 16px 0; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; display: grid; gap: 6px; }
+.filtros { position: relative; max-height: 46vh; overflow-y: auto; margin: 8px 16px 0; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; display: grid; gap: 6px; }
 .filtros .g { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .filtros .g > span { font-size: 12px; font-weight: 700; color: var(--muted); width: 118px; flex: 0 0 118px; }
 .fl { border: 1px solid var(--ui-border); background: var(--paper); border-radius: 999px; padding: 2px 9px; font: 12px var(--sans); cursor: pointer; color: var(--ink-2); }
+.fecharF { position: sticky; top: 0; float: right; z-index: 2; }
+.regras { font-size: 13px; display: grid; gap: 8px; padding: 6px 0 4px; }
+.regras ul { margin: 4px 0 0 18px; padding: 0; }
+.regras li { margin: 2px 0; }
+.chat { background: var(--paper); border: 1px solid var(--ui-border); border-radius: 14px; padding: 10px; display: grid; gap: 3px; max-height: 420px; overflow-y: auto; }
+.chat .cab { display: flex; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--ui-border); margin-bottom: 6px; }
+.chat .av { width: 30px; height: 30px; border-radius: 50%; background: var(--ui-pill); display: grid; place-items: center; font-weight: 700; color: var(--ink-2); }
+.chat .dia { text-align: center; font-size: 11px; color: var(--muted); margin: 8px 0 4px; }
+.bolha { max-width: 78%; padding: 7px 11px; border-radius: 18px; font-size: 13px; line-height: 1.35; white-space: pre-wrap; word-wrap: break-word; }
+.bolha.ela { justify-self: start; background: var(--ui-pill); color: var(--ink); border-bottom-left-radius: 6px; }
+.bolha.nos { justify-self: end; background: var(--ink); color: var(--paper); border-bottom-right-radius: 6px; }
+.bolha.reac { background: transparent; padding: 0 4px; font-size: 12px; color: var(--muted); }
+.chat .hora { font-size: 10px; color: var(--muted); margin: 0 6px 4px; }
+.chat .hora.nos { justify-self: end; }
 .fl i { font-style: normal; color: var(--muted); margin-left: 4px; font-variant-numeric: tabular-nums; }
 .fl[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .fl[aria-pressed="true"] i { color: var(--paper); }
@@ -114,6 +128,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   <h1>CRM Instagram</h1>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="kanban" aria-selected="true">Kanban</button>
+    <button class="tab" role="tab" data-v="agentes" aria-selected="false">Agentes de FU</button>
     <button class="tab" role="tab" data-v="mercado" aria-selected="false">Persona</button>
   </div>
   <div class="grow"></div>
@@ -127,6 +142,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 <section class="filtros" id="filtros" hidden></section>
 <div class="numeros" id="ativos" hidden></div>
 <main id="kanban" class="board"></main>
+<main id="agentes" class="painel" hidden></main>
 <main id="mercado" class="painel" hidden></main>
 <aside class="gaveta" id="gaveta" hidden></aside>
 <div class="toast" id="toast" hidden></div>
@@ -145,7 +161,10 @@ function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false
 
 async function carregar() {
   const r = await fetch("/api/contatos", {cache: "no-store"});
-  D = await r.json();
+  const bruto = await r.text();
+  if (bruto === carregar.ultimo) return;
+  carregar.ultimo = bruto;
+  D = JSON.parse(bruto);
   const ts = [...new Set(D.contatos.map(c => c.texto).filter(Boolean))].sort();
   $("fTexto").innerHTML = '<option value="">Todos os textos</option>' + ts.map(t => `<option value="${esc(t)}"${t === fTexto ? " selected" : ""}>${esc(NOME_TEXTO[t] || t)}</option>`).join("");
   render();
@@ -158,7 +177,8 @@ async function post(rota, corpo) {
   D.contatos[i] = j.contato; D.funil = j.funil;
   return j.contato;
 }
-const GRUPOS_F = ["Bola com", "Interesse", "O que ela pediu", "Objeção", "Reunião", "Follow-up", "Tempo parado", "Ferramenta", "Abordagem"];
+const GRUPOS_F = ["Bola com", "Interesse", "O que ela pediu", "Objeção", "Reunião", "Follow-up", "Agente de FU", "Tempo parado", "Ferramenta", "Abordagem"];
+let verRegras = false;
 let sel = {};   // grupo -> Set de valores
 const passaFlags = (c, ignorar) => Object.entries(sel).every(([g, vs]) => g === ignorar || !vs.size || (c.flags?.[g] || []).some(v => vs.has(v)));
 const filtrados = () => D.contatos.filter(c => passaFlags(c) &&
@@ -257,7 +277,8 @@ function sugestao(c) {
   const a = c.proxima || {}, M = D.modelos || {};
   const nome = primeiroNome(c);
   const f = t => (t || "").replace("{nome}", nome).replace("Oi, tudo bem, tudo bem?", "Oi, tudo bem?").replace("{quando}", c.reuniao_em ? (DIA(c.reuniao_em) + " às " + c.reuniao_em.slice(11, 16)) : "");
-  if (c.rascunho_fu && (a.acao.startsWith("fu") || a.acao === "responder")) return {texto: c.rascunho_fu, origem: "rascunho pelo contexto da conversa"};
+  if ((a.acao || "").startsWith("fu") && c.texto_fu) return {texto: c.texto_fu, origem: "agente " + ((D.agentes?.agentes || []).find(x => x.id === c.agente)?.nome || c.agente)};
+  if (c.rascunho_fu && a.acao === "responder") return {texto: c.rascunho_fu, origem: "rascunho pelo contexto da conversa"};
   if (c.etapa === "followup" && (a.acao === "fu1" || a.acao === "fu2")) return {texto: f(M[a.acao]), origem: "modelo " + a.acao.toUpperCase()};
   if (a.acao === "lembrete") return {texto: f(M.lembrete), origem: "modelo de lembrete"};
   if (a.acao === "remarcar") return {texto: f(M.remarcar), origem: "modelo para remarcar"};
@@ -302,6 +323,30 @@ async function renderMercado() {
 }
 
 
+const ABERTURA = {"webdiet-curto": "Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo algo que funciona junto com ele e mostra o contexto clínico da paciente ao lado do perfil dela. Quer ver?"};
+function chatHTML(c, msgs, completa) {
+  const nome = c.h.startsWith("sem-arroba") ? (c.nome || "Usuário do Instagram") : c.h;
+  let dia = "", out = `<div class="cab"><div class="av">${esc((c.nome || c.h)[0].toUpperCase())}</div><div><b>${esc(c.nome || nome)}</b><div class="legenda">${c.h.startsWith("sem-arroba") ? "sem @" : "@" + esc(c.h)}</div></div></div>`;
+  for (const m of msgs) {
+    const d = (m.em || "").slice(0, 10);
+    if (d && d !== dia) { dia = d; out += `<div class="dia">${SEMANA(d)}, ${DIA(d)}</div>`; }
+    const reac = m.tipo === "reação" || /^\[rea/.test(m.t || "");
+    out += `<div class="bolha ${m.de === "nos" ? "nos" : "ela"}${reac ? " reac" : ""}">${esc(reac ? (m.de === "nos" ? "Você reagiu" : "Reagiu à mensagem") : m.t)}</div>`;
+    if ((m.em || "").length > 10) out += `<div class="hora ${m.de === "nos" ? "nos" : ""}">${esc(m.em.slice(11, 16))}</div>`;
+  }
+  if (!completa) out += `<div class="dia">Conversa resumida: aparecem a 1ª mensagem e a última de cada lado. A conversa completa entra quando o texto das DMs for guardado.</div>`;
+  return `<div class="chat">${out}</div>`;
+}
+async function carregarChat(c) {
+  let msgs = [], completa = false;
+  try { const r = await (await fetch("/api/conversa?h=" + encodeURIComponent(c.h), {cache: "no-store"})).json(); if (r.msgs?.length) { msgs = r.msgs; completa = true; } } catch (e) {}
+  if (!completa) {
+    if (ABERTURA[c.texto]) msgs.push({de: "nos", t: ABERTURA[c.texto], em: (c.enviado_em || c.primeiro_em || "").replace("T", " ").slice(0, 16)});
+    for (const m of c.trecho || []) if (m.t && m.t !== "[abertura]") msgs.push(m);
+    for (const f of c.fus || []) msgs.push({de: "nos", t: "(follow-up " + f.n.toUpperCase() + " do agente " + f.agente + ")", em: f.em});
+  }
+  if (aberto === c.h && $("chat")) $("chat").innerHTML = msgs.length ? chatHTML(c, msgs, completa) : '<div class="vazio">Sem mensagens registradas.</div>';
+}
 function abrir(h) {
   const c = D.contatos.find(x => x.h === h); if (!c) return;
   aberto = h;
@@ -315,7 +360,7 @@ function abrir(h) {
     <label>Resumo da conversa</label><div>${esc(c.resumo || "Sem resposta registrada")}</div>
     ${c.proxima && c.proxima.acao ? `<label>Próxima ação</label><div class="tags">${chipAcao(c)}</div>${(() => { const sg = sugestao(c); return sg.texto ? `<div class="acao"><div class="msg">${esc(sg.texto)}</div><div class="legenda">${esc(sg.origem)}</div><div class="linha"><button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button></div></div>` : ""; })()}` : ""}
     ${c.o_que_falta ? `<label>O que falta</label><div>${esc(c.o_que_falta)}</div>` : ""}
-    ${(c.trecho || []).length ? `<label>Últimas mensagens</label>${c.trecho.map(m => `<div class="msg" style="margin:4px 0; ${m.de === "nos" ? "margin-left:24px" : "margin-right:24px; background: var(--green-soft)"}">${esc(m.t)}<div class="legenda">${m.de === "nos" ? "nós" : "ela"} · ${esc(m.em || "")}</div></div>`).join("")}` : ""}
+    <label>Conversa no direct</label><div id="chat"></div>
     <label>Mensagens</label><div>${c.n_nossas ?? 1} nossas, ${c.n_dela ?? 0} dela${c.ultima_em ? ", última em " + esc(c.ultima_em) + (c.ultima_de ? (c.ultima_de === "nos" ? " (nossa)" : " (dela)") : "") : ""}</div>
     <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>
     <label>Data e hora da reunião</label><input type="datetime-local" id="gReu" value="${esc((c.reuniao_em || "").replace(" ", "T"))}">
@@ -332,6 +377,21 @@ function abrir(h) {
   const reu = async () => { if (await post("/api/reuniao", {h, reuniao_em: $("gReu").value, reuniao_status: $("gReuSt").value || ($("gReu").value ? "marcada" : "")})) { toast("Reunião salva"); render(); abrir(h); } };
   $("gReu").onchange = reu; $("gReuSt").onchange = reu;
   $("gProx").onchange = prox; $("gProxEm").onchange = prox;
+  carregarChat(c);
+}
+function renderAgentes() {
+  const A = D.agentes?.agentes || [], R = Object.fromEntries((D.resultados_agentes || []).map(r => [r.id, r]));
+  const fila = id => D.contatos.filter(c => c.agente === id && ["followup", "conversando"].includes(c.etapa)).length;
+  const linhas = A.map(a => { const r = R[a.id] || {};
+    return `<tr><td><b>${esc(a.nome)}</b> ${a.aprovado ? '<span class="tag ok">em uso</span>' : '<span class="tag">aguardando aprovação</span>'}</td><td class="num">${fila(a.id)}</td><td class="num">${r.pessoas || 0}</td><td class="num">${r.mensagens || 0}</td><td class="num">${r.responderam || 0}</td><td class="num">${pct(r.responderam || 0, r.pessoas || 0) || "-"}</td><td class="num">${r.reunioes || 0}</td><td class="num">${pct(r.reunioes || 0, r.pessoas || 0) || "-"}</td></tr>`; }).join("");
+  const cards = A.map(a => `<div class="box"><h3>${esc(a.nome)} ${a.aprovado ? '<span class="tag ok">em uso</span>' : '<span class="tag">aguardando aprovação</span>'}</h3>
+    <p><b>Estilo.</b> ${esc(a.estilo)}</p><p class="legenda"><b>Funciona melhor com:</b> ${esc(a.quando_brilha)}</p>
+    <label class="legenda">FU1</label><div class="acao"><div class="msg">${esc(a.fu1)}</div></div>
+    <label class="legenda">FU2</label><div class="acao"><div class="msg">${esc(a.fu2)}</div></div></div>`).join("");
+  $("agentes").innerHTML = `<div class="box largo" style="grid-column: 1 / -1"><h3>Quem traz mais resultado</h3>
+    <p class="legenda">Cada pessoa em follow-up recebe um agente por sorteio fixo pelo @, entre os agentes em uso, e fica com ele até o fim. Respondeu = escreveu depois do 1º follow-up. Reunião = chegou a Reunião marcada ou feita. Com poucas pessoas por agente, espere pelo menos 20 antes de comparar.</p>
+    <table><tr><th>Agente</th><th class="num">Na fila agora</th><th class="num">Pessoas com FU</th><th class="num">Mensagens</th><th class="num">Responderam</th><th class="num">Taxa</th><th class="num">Reuniões</th><th class="num">Taxa</th></tr>${linhas}</table>
+    <p class="legenda">${esc(D.agentes?.regras_comuns || "")}</p></div>${cards}`;
 }
 function renderFiltros() {
   const n = Object.values(sel).reduce((s, v) => s + v.size, 0);
@@ -340,27 +400,32 @@ function renderFiltros() {
   $("ativos").hidden = !n;
   if ($("filtros").hidden) return;
   const base = D.contatos.filter(c => (!fTexto || c.texto === fTexto) && (!busca || (c.h + " " + (c.nome || "")).toLowerCase().includes(busca)) && (!foco || grupoDe(c) === foco));
-  $("filtros").innerHTML = GRUPOS_F.map(g => {
+  const topoF = `<div class="g"><span>Filtros</span><button class="btn" id="fecharFiltros">Fechar</button><button class="btn" data-regras>${verRegras ? "Voltar aos filtros" : "Como funciona cada filtro"}</button>${n ? '<button class="btn" data-limpar>Limpar filtros</button>' : ""}</div>`;
+  const regras = `<div class="regras">${(D.grupos_flags || GRUPOS_F).map(g => { const df = (D.def_flags || {})[g] || {}; const vs = Object.entries(df.valores || {});
+      return `<div><b>${esc(g)}</b>: ${esc(df.desc || "")}${vs.length ? `<ul>${vs.map(([v, d]) => `<li><b>${esc(v)}</b>: ${esc(d)}</li>`).join("")}</ul>` : ""}</div>`; }).join("")}</div>`;
+  $("filtros").innerHTML = topoF + (verRegras ? regras : GRUPOS_F.map(g => {
     const cont = {};
     for (const c of base) if (passaFlags(c, g)) for (const v of (c.flags?.[g] || [])) cont[v] = (cont[v] || 0) + 1;
     const ordem = (D.ordem_flags || {})[g] || [];
     const pos = v => { const i = ordem.indexOf(v); return i < 0 ? 999 : i; };
     const todos = [...new Set(D.contatos.flatMap(c => c.flags?.[g] || []))].sort((a, b) => (pos(a) - pos(b)) || a.localeCompare(b, "pt"));
     if (!todos.length) return "";
-    return `<div class="g"><span>${esc(g)}</span>${todos.map(v => `<button class="fl" data-fl="${esc(g)}|${esc(v)}" aria-pressed="${!!sel[g]?.has(v)}"${!cont[v] && !sel[g]?.has(v) ? " disabled" : ""}>${esc(v)}<i>${cont[v] || 0}</i></button>`).join("")}</div>`;
-  }).join("") + `<div class="g"><span></span>${n ? '<button class="btn" data-limpar>Limpar filtros</button>' : ""}<button class="btn" id="fecharFiltros">Fechar</button></div>`;
+    const df = (D.def_flags || {})[g] || {}, dv = df.valores || {};
+    return `<div class="g"><span title="${esc(df.desc || "")}">${esc(g)}</span>${todos.map(v => `<button class="fl" title="${esc(dv[v] || "")}" data-fl="${esc(g)}|${esc(v)}" aria-pressed="${!!sel[g]?.has(v)}"${!cont[v] && !sel[g]?.has(v) ? " disabled" : ""}>${esc(v)}<i>${cont[v] || 0}</i></button>`).join("")}</div>`;
+  }).join(""));
 }
 function render() {
   renderFiltros();
   renderFunil();
   if (!$("kanban").hidden) renderKanban();
+  else if (!$("agentes").hidden) renderAgentes();
   else renderMercado();
 }
 
 // eventos
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
-  for (const v of ["kanban", "mercado"]) $(v).hidden = t.dataset.v !== v;
+  for (const v of ["kanban", "agentes", "mercado"]) $(v).hidden = t.dataset.v !== v;
   try { localStorage.setItem("crm-aba", t.dataset.v); } catch (e) {}
   render();
 });
@@ -374,6 +439,7 @@ $("recarregar").onclick = async () => {
 };
 document.addEventListener("click", async e => {
   const fl = e.target.closest("[data-fl]"); if (fl) { const [g, v] = fl.dataset.fl.split("|"); const s = sel[g] ||= new Set(); s.has(v) ? s.delete(v) : s.add(v); render(); return; }
+  if (e.target.closest("[data-regras]")) { verRegras = !verRegras; renderFiltros(); return; }
   if (e.target.closest("[data-limpar]")) { sel = {}; render(); return; }
   if (e.target.closest("#fecharFiltros")) { $("filtros").hidden = true; render(); return; }
   if (e.target.closest("#bFiltros")) { $("filtros").hidden = !$("filtros").hidden; render(); return; }

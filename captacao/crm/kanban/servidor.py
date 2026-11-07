@@ -38,7 +38,18 @@ class H(SimpleHTTPRequestHandler):
             cs = C.com_ajustes()
             return self._json({"etapas": [{"id": e, "nome": n, "rank": r} for e, n, r in C.ETAPAS],
                                "contatos": list(cs.values()), "funil": C.funil(cs), "modelos": C.MODELOS,
-                               "cadencia": C.CADENCIA, "ordem_flags": C.ORDEM_FLAG, "inicio": C.DATA_INICIO})
+                               "cadencia": C.CADENCIA, "ordem_flags": C.ORDEM_FLAG, "def_flags": C.DEF_FLAG, "grupos_flags": C.GRUPOS_FLAG, "agentes": C.carregar_agentes(), "resultados_agentes": C.resultados_agentes(cs), "inicio": C.DATA_INICIO})
+        if self.path.startswith("/api/conversa"):
+            from urllib.parse import urlparse, parse_qs
+            h = (parse_qs(urlparse(self.path).query).get("h") or [""])[0]
+            for nome in ("conversas-local.json", "conversas.json"):
+                try:
+                    todas = json.load(open(os.path.join(AQUI, nome), encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                if h in todas:
+                    return self._json({"fonte": nome, "msgs": todas[h]})
+            return self._json({"fonte": "", "msgs": []})
         if self.path.startswith("/api/persona"):
             try:
                 return self._json(json.load(open(os.path.join(AQUI, "persona.json"), encoding="utf-8")))

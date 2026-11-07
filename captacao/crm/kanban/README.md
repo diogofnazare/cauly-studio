@@ -80,3 +80,62 @@ composição de cada passo.
 - `python mercado.py` gera `mercado.json` (aba Mercado) e `mercado.csv` (Notion).
 - `python contatos.py exportar` gera `contatos-notion.csv`, uma linha por contato com etapa, dias sem resposta,
   follow-ups e próxima ação, pronta para importar como base no Notion.
+
+## Filtros (etiquetas)
+
+Cada contato recebe etiquetas fixas, calculadas na leitura (`flags()` em `contatos.py`). Entre grupos o filtro é E; dentro de um grupo é OU.
+
+- **Bola com**: Quem deve a próxima mensagem.
+    - **Com a gente**: Ela escreveu por último e pediu algo, ou há reunião para confirmar ou remarcar. Ação nossa hoje.
+    - **Com ela**: Nós escrevemos por último, ou a última fala dela só fecha o assunto ("perfeito", "vou analisar"). Esperamos ou fazemos follow-up.
+    - **Reunião marcada**: Há reunião marcada ou que já passou. A conversa segue pela reunião.
+    - **Sem resposta à 1ª**: Recebeu só a 1ª mensagem e não respondeu.
+    - **Encerrado**: Está em Sem interesse, Não usa WebDiet ou Não entregue.
+- **Interesse**: Temperatura do contato, pelo que ela fez ou disse.
+    - **Quente**: Tem reunião, pediu para testar, perguntou o preço ou deu dia e horário.
+    - **Morno**: Respondeu com interesse ("sim", "quero ver", "pode"), sem pedido concreto.
+    - **Frio**: A bola está com ela há 10 dias ou mais.
+    - **Não**: Está numa etapa encerrada.
+- **O que ela pediu**: O que aparece nas falas dela. Um contato pode ter vários.
+    - **Ver em call**: "quero ver", "pode mostrar", "topou", "aceitou", "seria uma call?".
+    - **Testar sozinha**: Pediu link, teste, cadastro ou "por aqui mesmo".
+    - **Entender o que é**: "o que seria?", "como funciona?", "com quem falo?".
+    - **Preço**: Perguntou valor, custo, se é gratuito ou quanto custa.
+    - **Se funciona com o WebDiet**: Perguntou se é dentro do WebDiet, se há parceria ou a diferença para ele.
+    - **Dúvida de produto**: Cálculo, app do paciente, alimentos, receitas, anotações ou se é uma IA.
+    - **Deu horário ou data**: Citou dia da semana, amanhã, um horário ou "semana que vem".
+- **Objeção**: Motivo que trava o sim.
+    - **Preço**: Comparou com o que já paga ou disse que é caro.
+    - **Sem tempo**: Agenda cheia, correria, bebê, trabalha o dia todo.
+    - **Acabou de trocar**: Acabou de assinar ou migrar para outra ferramenta.
+    - **Usa outra ferramenta**: Está em Não usa WebDiet.
+    - **Estudante**: Citou faculdade, formação ou plano de estudante.
+    - **Tem software próprio**: Disse que tem o próprio sistema.
+- **Reunião**: Situação da reunião.
+    - **Horário em negociação**: Em Conversando, com horário proposto ou disponibilidade em aberto.
+    - **Marcada**: Reunião com dia e hora aceitos pelos dois lados.
+    - **Remarcar**: Ela não compareceu.
+    - **Confirmar se aconteceu**: O horário passou e ninguém registrou o resultado.
+    - **Feita**: Registrada como feita.
+- **Follow-up**: Cadência: em Sem resposta à 2ª a cada 5 dias, em Conversando após 2 dias parada, no máximo 2.
+    - **Vence hoje**: O próximo follow-up sai hoje às 18h37, automático.
+    - **Nenhum enviado**: Ainda não recebeu follow-up.
+    - **FU1 enviado**: Recebeu o 1º follow-up.
+    - **FU2 enviado**: Recebeu o 2º; sem resposta em mais 5 dias, vai para Sem interesse.
+- **Agente de FU**: Qual agente escreve os follow-ups dessa pessoa. A divisão é por sorteio fixo pelo @.
+- **Tempo parado**: Dias desde a última mensagem, só para quem já respondeu.
+    - **0-1 d**: Até 1 dia.
+    - **2-4 d**: De 2 a 4 dias.
+    - **5-9 d**: De 5 a 9 dias.
+    - **10+ d**: 10 dias ou mais.
+- **Ferramenta**: Ferramenta que ela usa. WebDiet quando veio das listas de quem usa WebDiet e não disse outra.
+- **Abordagem**: Texto da 1ª mensagem que ela recebeu.
+
+## Agentes de follow-up
+
+Definidos em `agentes.json` (estilo, quando funciona melhor, textos FU1 e FU2). Cada pessoa em follow-up recebe um agente por sorteio fixo pelo @ entre os agentes aprovados e fica com ele depois do 1º follow-up. A rotina registra cada envio com `python contatos.py fus arquivo.txt` (linhas `@|agente|fu1|AAAA-MM-DD`). A aba Agentes de FU compara: pessoas com FU, quantas responderam depois do 1º FU e quantas chegaram a reunião.
+
+- **Padrão** (em uso): Os textos aprovados em 07/11. Em Conversando, retoma o ponto exato em que a conversa parou (rascunho escrito para cada contato).
+- **Direta** (aguardando aprovação): Curta e objetiva: pula a explicação e pede dia e horário.
+- **Dor** (aguardando aprovação): Abre pela cena da dor (lembrar o que a paciente contou na hora de prescrever) e só depois convida.
+- **Leve** (aguardando aprovação): Sem pressão: oferece um vídeo curto para ver quando puder, em vez de call.
