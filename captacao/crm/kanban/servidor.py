@@ -81,6 +81,18 @@ class H(SimpleHTTPRequestHandler):
             elif self.path == "/api/reuniao":
                 a["reuniao_em"] = str(d.get("reuniao_em", ""))[:16].replace("T", " ")
                 a["reuniao_status"] = str(d.get("reuniao_status", ""))[:20]
+            elif self.path == "/api/feito":
+                # registra que a mensagem sugerida foi enviada hoje
+                c = cs[h]
+                acao = (c.get("proxima") or {}).get("acao", "")
+                hoje = C.hoje_iso()[:10]
+                if acao == "lembrete":
+                    a["lembrete_em"] = hoje
+                else:
+                    seg = (c.get("nossas_seguidas") or (1 if c.get("ultima_de") == "nos" else 0)) if c.get("ultima_de") == "nos" else 0
+                    a["feito"] = {"em": hoje, "nossas_seguidas": seg + 1, "acao": acao, "usou_rascunho": bool(c.get("rascunho_fu"))}
+                    if c.get("etapa") == "respondeu":
+                        a["etapa"], a["em"] = "followup", C.AGORA()
             elif self.path == "/api/proximo":
                 a["proximo_passo"] = str(d.get("proximo_passo", ""))[:300]
                 a["proximo_em"] = str(d.get("proximo_em", ""))[:10]

@@ -122,6 +122,8 @@ def proxima_acao(c):
         r = c.get("reuniao_em", "")
         if c.get("reuniao_status") == "nao_compareceu":
             out.update(acao="remarcar", rotulo="Remarcar reunião", vence_em=0)
+        elif r and c.get("lembrete_em"):
+            pass
         elif r:
             dd = -(_dias(r) or 0)
             out.update(acao="lembrete", rotulo="Lembrete da reunião", vence_em=max(0, dd - 1) if dd >= 1 else 0)
@@ -197,9 +199,14 @@ def com_ajustes():
         if not c:
             continue
         c = cs[h] = dict(c)
-        for k in ("notas", "proximo_passo", "proximo_em", "reuniao_em", "reuniao_status"):
+        for k in ("notas", "proximo_passo", "proximo_em", "reuniao_em", "reuniao_status", "lembrete_em"):
             if a.get(k) is not None:
                 c[k] = a[k]
+        f = a.get("feito")
+        if f and f.get("em", "") >= (c.get("ultima_em") or "")[:10]:
+            # mensagem que a gente mandou pelo botão "Feito"; a leitura da caixa com data mais nova vence
+            c.update({"ultima_de": "nos", "ultima_em": f["em"], "nossas_seguidas": f["nossas_seguidas"]})
+            c.pop("rascunho_fu", None) if f.get("usou_rascunho") else None
         if a.get("etapa"):
             ult_auto = max((x["em"] for x in c.get("historico", []) if x.get("por") == "auto"), default="")
             ra, rm = RANK.get(c.get("etapa")), RANK.get(a["etapa"])
