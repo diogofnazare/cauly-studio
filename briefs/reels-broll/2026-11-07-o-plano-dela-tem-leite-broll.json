@@ -6,6 +6,12 @@
  "segments": [],
  "sfx": [
   {
+   "at": 1.23,
+   "type": "pop",
+   "g": 0.35,
+   "st": 3
+  },
+  {
    "at": 0.02,
    "type": "thump",
    "g": 0.5
@@ -304,31 +310,50 @@
    "de": 0,
    "fundo": "escuro",
    "obj": {
-    "tipo": "nota",
+    "tipo": "plano",
     "at": -1,
-    "linhas": [
+    "nome": "Júlia",
+    "rotulo": "semana 1",
+    "sub": "Plano individual · revisão em 30 dias",
+    "refeicoes": [
      {
-      "txt": "Júlia · plano",
-      "at": -1,
-      "d": 0.1
-     },
-     {
-      "txt": "café da manhã:",
-      "at": -1,
-      "d": 0.1
-     },
-     {
-      "txt": "pão com ovo",
-      "at": -1,
-      "d": 0.1
+      "titulo": "Café da manhã",
+      "nota": "refeição 1",
+      "itens": [
+       {
+        "txt": "Ovo mexido",
+        "qtd": "2 unidades <em>· 100 g</em>",
+        "ic": "ovo"
+       },
+       {
+        "txt": "Pão integral",
+        "qtd": "2 fatias <em>· 50 g</em>",
+        "ic": "pao"
+       },
+       {
+        "txt": "Leite integral",
+        "qtd": "1 copo <em>· 200 ml</em>",
+        "ic": "copo",
+        "grifa": 1.23
+       },
+       {
+        "txt": "Mamão",
+        "qtd": "1 fatia <em>· 150 g</em>",
+        "ic": "fruta"
+       }
+      ],
+      "obs": "<b>Pode trocar:</b> pão integral por tapioca (40 g)."
      }
-    ],
-    "canto": {
-     "txt": "1 copo de leite",
-     "at": -1,
-     "d": 0.1
-    },
-    "anel": 1.23
+    ]
+   },
+   "giro": {
+    "src": "assets/acervo/foto/pexels/leite-copo-garrafa-mesa-5946733.jpg",
+    "at": 1.23,
+    "x": 780,
+    "y": 575,
+    "w": 175,
+    "rot": 8,
+    "pos": "30% 60%"
    },
    "texto": {
     "pos": "topo",
@@ -369,7 +394,9 @@
       ],
       "at": 0
      }
-    ]
+    ],
+    "top": 240,
+    "altura": 330
    },
    "ate": 1.76
   },

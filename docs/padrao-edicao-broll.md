@@ -87,3 +87,8 @@ conferir se não há voz ao fundo antes de usar.
   a cada 0,35 s no máximo, e nenhum a menos de 0,45 s de uma troca de cena.
 - Card girando (`giro` na cena: `{src, at, x, y, w, rot, vel, sai}`): quadrado com foto, entra com pop e gira devagar.
   Padrão no canto de baixo do vídeo encaixado (x 820, y 1210, 180 px), dentro da área útil.
+- **Plano alimentar entregável (Diego, 07/11 15:03, referência para os próximos):** objeto `plano` do reels-broll. É a página
+  impressa que a paciente recebe, nunca tela de sistema: rótulo "Plano alimentar", nome em serifa, refeição com itens,
+  ícone desenhado por item (ovo, pao, copo, fruta, xicara), quantidade com gramas/ml e linha pontilhada, observação de troca.
+  O item da história ganha marca-texto musgo (`grifa: t`), com o card girando da foto do alimento preso no canto.
+  Exemplo pronto: `PLANO_JULIA()` em `briefs_b.py`.

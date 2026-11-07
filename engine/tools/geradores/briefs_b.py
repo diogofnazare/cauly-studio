@@ -172,6 +172,16 @@ def r1():
     b.salvar("2026-11-07-antes-ou-depois-do-cafe-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6)
 
 FP = "assets/acervo/foto/pexels/"; VP = "assets/acervo/video/pexels/"
+
+def PLANO_JULIA(grifa, at=-1):
+    """Plano alimentar entregável (objeto `plano`, Diego 07/11 15:03): referência para os próximos planos em cena."""
+    return {"tipo": "plano", "at": at, "nome": "Júlia", "rotulo": "semana 1", "sub": "Plano individual · revisão em 30 dias",
+            "refeicoes": [{"titulo": "Café da manhã", "nota": "refeição 1", "itens": [
+                              {"txt": "Ovo mexido", "qtd": "2 unidades <em>· 100 g</em>", "ic": "ovo"},
+                              {"txt": "Pão integral", "qtd": "2 fatias <em>· 50 g</em>", "ic": "pao"},
+                              {"txt": "Leite integral", "qtd": "1 copo <em>· 200 ml</em>", "ic": "copo", "grifa": grifa},
+                              {"txt": "Mamão", "qtd": "1 fatia <em>· 150 g</em>", "ic": "fruta"}],
+                           "obs": "<b>Pode trocar:</b> pão integral por tapioca (40 g)."}]}
 def r2():
     """"O plano dela tem leite" (07/11 14:40): 25-30 s, gancho de uma frase com corte seco, Will narra e Roberta é a nutri."""
     b = B("r2")
@@ -181,10 +191,8 @@ def r2():
     # 1. gancho (Will): a folha do plano já no quadro 1, "1 copo de leite" circulado quando ele diz "leite"; impacto no quadro 1
     b1 = b.bloco("titulo:O plano dela | destaque:tem **leite.**", at=0)
     for x in b1["linhas"][0]["p"]: x[1] = -1   # a primeira linha já está escrita no quadro 1
-    b.cena(de=0, fundo="escuro", obj={"tipo": "nota", "at": -1, "linhas": [{"txt": "Júlia · plano", "at": -1, "d": .1}, {"txt": "café da manhã:", "at": -1, "d": .1},
-                                                                           {"txt": "pão com ovo", "at": -1, "d": .1}],
-                                     "canto": {"txt": "1 copo de leite", "at": -1, "d": .1}, "anel": W(4) - .05},
-           texto=tp(b1))
+    b.cena(de=0, fundo="escuro", obj=PLANO_JULIA(grifa=W(4) - .05),
+           giro={"src": FP + "leite-copo-garrafa-mesa-5946733.jpg", "at": W(4) - .05, "x": 780, "y": 575, "w": 175, "rot": 8, "pos": "30% 60%"}, texto={**tp(b1), "top": 240, "altura": 330})
     b.sfx += [{"at": 0.02, "type": "thump", "g": .5}]
     # 2. corte seco (flash) para a Júlia falando na consulta; o copo de leite gira no canto
     d = b.t() - .08

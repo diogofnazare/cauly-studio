@@ -73,6 +73,32 @@ html, body { margin: 0; }
   box-shadow: 0 30px 50px color-mix(in srgb, var(--ink) 26%, transparent); }
 .pola .ft { width: 100%; height: 512px; background-size: cover; background-position: center; }
 .pola .cap { font: 600 34px/1 var(--sans); color: var(--ink-2); text-align: center; padding: 30px 0 34px; }
+/* plano alimentar entregável (Diego, 07/11 15:03): página impressa que a paciente recebe, não tela de sistema.
+   Cabeçalho, refeição com itens e quantidades, ícone desenhado por item e marca-texto musgo que grifa o item da história. */
+.plano { left: 150px; width: 780px; top: 660px; height: 750px; box-sizing: border-box; padding: 54px 58px 0; background: var(--paper);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 14%, transparent), 0 16px 28px color-mix(in srgb, var(--ink) 16%, transparent),
+    0 54px 80px -20px color-mix(in srgb, var(--ink) 36%, transparent); color: var(--ink); overflow: hidden; }
+.plano::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, var(--paper) 0, transparent 150px), linear-gradient(110deg, transparent 55%, color-mix(in srgb, var(--paper) 55%, transparent) 72%, transparent 88%); pointer-events: none; }
+.plano .pt { display: flex; justify-content: space-between; align-items: center; font: 700 19px/1 var(--sans); letter-spacing: .2em; color: var(--moss); text-transform: uppercase; }
+.plano .pt .lg { font: 500 18px/1 var(--sans); letter-spacing: .04em; color: var(--muted); text-transform: none; }
+.plano .pn { font: 400 64px/1.05 var(--serif); margin: 22px 0 6px; letter-spacing: -.01em; }
+.plano .ps { font: 500 22px/1.3 var(--sans); color: var(--muted); padding-bottom: 26px; border-bottom: 2px solid var(--border); }
+.plano .rf { margin-top: 34px; }
+.plano .rf.fraca { opacity: .35; }
+.plano .rh { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.plano .rh b { font: 400 40px/1 var(--serif); }
+.plano .rh small { font: 600 17px/1 var(--sans); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.plano .it { position: relative; display: flex; align-items: center; height: 84px; border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent); }
+.plano .it .ic { width: 58px; height: 58px; flex: none; margin-right: 22px; border-radius: 50%; background: color-mix(in srgb, var(--moss) 9%, var(--paper));
+  display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+.plano .it .nm { font: 600 31px/1 var(--sans); position: relative; z-index: 1; }
+.plano .it .ld { flex: 1; margin: 0 16px; border-bottom: 2px dotted color-mix(in srgb, var(--muted) 45%, transparent); transform: translateY(8px); position: relative; z-index: 1; }
+.plano .it .qt { font: 500 27px/1 var(--sans); color: var(--ink-2); position: relative; z-index: 1; white-space: nowrap; }
+.plano .it .qt em { font-style: normal; color: var(--muted); }
+.plano .it .mt { position: absolute; left: 66px; top: 18px; bottom: 18px; width: calc(var(--g, 0) * (100% - 58px)); border-radius: 6px 10px 8px 12px;
+  background: color-mix(in srgb, var(--moss) 55%, transparent); mix-blend-mode: multiply; transform: skewX(-6deg); }
+.plano .ob { font: 500 21px/1.35 var(--sans); color: var(--muted); margin-top: 16px; }
+.plano .ob b { color: var(--ink-2); font-weight: 600; }
 .nota { left: 190px; width: 700px; top: 770px; height: 610px; box-sizing: border-box; padding: 64px 50px 0 120px;
   background:
     repeating-linear-gradient(0deg, transparent 0 70px, color-mix(in srgb, var(--border) 85%, transparent) 70px 72px) 0 52px / 100% 100% no-repeat,
@@ -131,6 +157,20 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
         if (o.tag) cx.appendChild(el("div", "tag", o.tag));
       }
       if (o.tipo === "polaroide") { oe = el("div", "obj pola"); const ft = el("div", "ft"); ft.style.backgroundImage = `url("${base + o.src}")`; oe.appendChild(ft); oe.appendChild(el("div", "cap", o.legenda || "")); }
+      if (o.tipo === "plano") {
+        oe = el("div", "obj plano"); x.marcas = [];
+        const IC = { ovo: '<ellipse cx="20" cy="22" rx="11" ry="14"/>', pao: '<path d="M8 30V17a8 8 0 0 1 4-14h16a8 8 0 0 1 4 14v13z"/>',
+          copo: '<path d="M11 6h18l-2.5 28h-13z"/><path d="M12.4 15h15.2l-1.7 19h-11.8z" fill="currentColor" fill-opacity=".18"/>',
+          fruta: '<path d="M20 9c-9 0-13 7-13 14s6 12 13 12 13-5 13-12-4-14-13-14z"/><path d="M20 9c0-3 2-5 5-6"/>',
+          xicara: '<path d="M7 13h20v9a10 10 0 0 1-20 0z"/><path d="M27 15h3a4 4 0 0 1 0 8h-3"/>' };
+        const svgI = (k) => `<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--moss)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" style="color:var(--moss)">${IC[k] || '<circle cx="20" cy="20" r="6"/>'}</svg>`;
+        oe.innerHTML = `<div class="pt"><span>Plano alimentar</span><span class="lg">${o.rotulo || ""}</span></div><div class="pn">${o.nome || ""}</div><div class="ps">${o.sub || ""}</div>`;
+        (o.refeicoes || []).forEach((r) => { const rf = el("div", "rf" + (r.fraca ? " fraca" : "")); rf.innerHTML = `<div class="rh"><b>${r.titulo}</b><small>${r.nota || ""}</small></div>`;
+          (r.itens || []).forEach((it) => { const row = el("div", "it"); const mt = el("div", "mt"); row.appendChild(mt);
+            row.insertAdjacentHTML("beforeend", `<div class="ic">${svgI(it.ic)}</div><div class="nm">${it.txt}</div><div class="ld"></div><div class="qt">${it.qtd || ""}</div>`);
+            rf.appendChild(row); if (it.grifa != null) x.marcas.push({ mt, at: it.grifa }); });
+          if (r.obs) rf.insertAdjacentHTML("beforeend", `<div class="ob">${r.obs}</div>`); oe.appendChild(rf); });
+      }
       if (o.tipo === "nota") {
         oe = el("div", "obj nota"); x.esc = [];
         (o.linhas || []).forEach((l, q) => { const h = el("div", "h" + (q === 0 ? " t1" : "")), sp = el("span", "", l.txt ?? l); h.appendChild(sp); oe.appendChild(h); x.esc.push({ sp, at: l.at ?? 0, d: l.d ?? .5 }); });
@@ -201,6 +241,9 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
         if (o.tipo === "encaixe") { const p = ease.out(prog(ot, 0, .3)); oe.style.opacity = p; oe.style.transform = `scale(${lerp(1.03, 1, p) * lerp(1, 1.03, clamp(ot / Math.max(1, len), 0, 1))}) rotate(${o.rot || 0}deg)`; }
         if (o.tipo === "polaroide") { const p = ease.out(prog(ot, 0, .4)); oe.style.opacity = ot < 0 ? 0 : 1;
           oe.style.transform = `translateY(${(1 - p) * -1150}px) rotate(${lerp((o.rot ?? -3) - 7, o.rot ?? -3, p)}deg)`; }
+        if (o.tipo === "plano") { const p = ease.out(prog(ot, 0, .45)), d = clamp(ot / Math.max(1, len), 0, 1);
+          oe.style.opacity = ot < 0 ? 0 : p; oe.style.transform = `translateY(${(1 - p) * 140}px) rotate(${lerp(-4, o.rot ?? -1.5, p)}deg) scale(${1 + .04 * d})`;
+          x.marcas.forEach(({ mt, at }) => mt.style.setProperty("--g", ease.inOut(prog(t, at, at + .4)).toFixed(3))); }
         if (o.tipo === "nota") { const p = ease.out(prog(ot, 0, .45)), d = clamp(ot / Math.max(1, len), 0, 1);
           oe.style.opacity = p; oe.style.transform = `translateY(${(1 - p) * 120}px) rotate(${lerp(-5, -2, p)}deg) scale(${1 + .035 * d})`;
           x.esc.forEach(({ sp, at, d: du }) => { const w = prog(t, at, at + du); sp.style.clipPath = `inset(-20% ${((1 - w) * 100).toFixed(1)}% -20% -4%)`; });
