@@ -501,6 +501,8 @@ def montar(db_dir=None):
             c.setdefault("ordem", int(r["ordem"]) if r["ordem"].isdigit() else None)
             c.setdefault("texto", r.get("segmento") or "webdiet-curto")
             c.setdefault("enviado_em", dia + "T12:00:00Z")
+            if r.get("enviado_em"):  # data real do envio quando difere do dia da fila
+                c["enviado_em"] = r["enviado_em"]
             if not c.get("etapa"):
                 mover(c, {"enviado": "enviada"}.get(s, s), motivo="fila de envio")
     # banco antigo do CRM (dump do ArtifactData): datas, variante e respostas já registradas
