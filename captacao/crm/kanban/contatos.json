@@ -13467,6 +13467,23 @@
   ]
  },
  {
+  "h": "brandao.nutri.personal",
+  "nome": "",
+  "rodada": "701-900",
+  "ordem": 801,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-07T12:00:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-08T18:21:31Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
   "h": "julianarossy.nutri",
   "nome": "",
   "rodada": "701-900",
