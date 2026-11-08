@@ -132,7 +132,11 @@ def proxima_acao(c):
     if e == "reuniao":
         r = c.get("reuniao_em", "")
         if c.get("reuniao_status") == "nao_compareceu":
-            out.update(acao="remarcar", rotulo="Remarcar reunião", vence_em=0)
+            ja = [f for f in c.get("fus") or [] if f.get("n") == "remarcar"]
+            if ja and c.get("ultima_de") == "nos":
+                out.update(rotulo="Pedimos para remarcar em " + ja[-1]["em"][8:10] + "/" + ja[-1]["em"][5:7] + ", aguardando")
+            else:
+                out.update(acao="remarcar", rotulo="Remarcar reunião", vence_em=0)
         elif r and c.get("lembrete_em"):
             pass
         elif r:
