@@ -73,7 +73,14 @@ def open_page(pw, port, template, data, scale=1.0, query=""):
         url += "&" + query
     if data:
         url += "&data=" + rel(data)
-    browser = pw.chromium.launch(args=["--disable-web-security", "--autoplay-policy=no-user-gesture-required"])
+    kw = {}
+    if not os.path.exists(pw.chromium.executable_path):
+        # nuvem: Chromium pré-instalado pode ser de outra versão que a do pacote Python
+        for c in ("/opt/pw-browsers/chromium", "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"):
+            if os.path.exists(c):
+                kw["executable_path"] = c
+                break
+    browser = pw.chromium.launch(args=["--disable-web-security", "--autoplay-policy=no-user-gesture-required"], **kw)
     # tamanho real vem do template; abrimos grande e ajustamos
     page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=scale)
     errors = []

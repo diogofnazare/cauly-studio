@@ -39,7 +39,7 @@ html, body { margin: 0; }
 .bg.video .sombra { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 65% at 50% 45%, color-mix(in srgb, var(--night) 10%, transparent) 0%, color-mix(in srgb, var(--night) 60%, transparent) 100%); }
 
 /* texto: bloco no terço de cima (topo) ou no meio (centro) */
-.txt { position: absolute; left: 96px; right: 96px; display: flex; flex-direction: column; color: var(--ink); }
+.txt { position: absolute; z-index: 5; left: 96px; right: 96px; display: flex; flex-direction: column; color: var(--ink); }
 .txt.topo { top: 240px; height: 480px; justify-content: flex-end; align-items: flex-start; text-align: left; }
 .txt.centro { top: 420px; height: 900px; justify-content: center; align-items: center; text-align: center; }
 .esc .txt { color: var(--paper); }
@@ -109,6 +109,20 @@ html, body { margin: 0; }
 .gemeas .gm div.df { color: var(--moss); opacity: 0; }
 .fala small { display: block; font: 700 19px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--moss); margin-bottom: 12px; }
 .obj { position: absolute; will-change: transform, opacity; }
+/* falas soltas (08/11, Reels "Três linhas"): o que a paciente contou, em balões pequenos que pipocam e depois caem */
+.fls { position: absolute; z-index: 3; box-sizing: border-box; padding: 20px 28px 22px; background: var(--paper); border-radius: 22px 22px 22px 6px; color: var(--ink);
+  font: 400 46px/1.15 var(--serif); white-space: nowrap; box-shadow: 0 18px 36px -10px color-mix(in srgb, var(--ink) 45%, transparent); will-change: transform, opacity, filter; }
+.fls.k { background: var(--moss); color: var(--paper); }
+.fls small { display: block; font: 700 16px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--moss); margin-bottom: 10px; }
+.fls.k small { color: color-mix(in srgb, var(--paper) 75%, transparent); }
+/* luz de janela que atravessa a cena devagar: a tarde passando sem relógio */
+.luz { position: absolute; inset: -200px; z-index: 2; pointer-events: none; mix-blend-mode: multiply; }
+.luz i { position: absolute; top: -10%; height: 130%; width: 150px; background: color-mix(in srgb, var(--ink) 16%, transparent); filter: blur(14px); }
+.luz b { position: absolute; inset: 0; background: color-mix(in srgb, var(--ink) 100%, transparent); }
+/* nota: linha que falta (moldura tracejada) */
+.nota .vz { position: absolute; left: 112px; right: 40px; height: 64px; border: 3px dashed var(--moss); border-radius: 10px; opacity: 0; }
+.nota .h.k { color: var(--moss); }
+.nota.iguais .h { font-size: 74px; line-height: 72px; }
 /* card girando (07/11 14:33, como na referência): quadrado com foto que entra com pop e gira devagar enquanto a legenda corre */
 .giro { position: absolute; z-index: 3; perspective: 900px; will-change: transform, opacity; }
 .giro .gc { width: 100%; height: 100%; background: var(--paper); padding: 8px; box-sizing: border-box;
@@ -273,6 +287,7 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
           if (c2.falta != null) { const f = el("div", "fz"); cp.appendChild(f); x.fz.push({ f, at: c2.falta }); }
           if (c2.grifa != null) { const m = el("div", "mt"); cp.insertBefore(m, cp.firstChild); x.mts.push({ m, at: c2.grifa }); }
           if (c2.val) x.esc.push({ sp: cp.querySelector(".vl span"), at: c2.at ?? -1, d: c2.d ?? .4 }); });
+        if (o.vazia) { x.vz = el("div", "vz"); x.vz.style.top = (64 + 72 * (o.vazia.linha ?? (o.linhas || []).length) + 4) + "px"; oe.appendChild(x.vz); }
         if (o.canto) { const h = el("div", "h canto"), sp = el("span", "", o.canto.txt); h.appendChild(sp); oe.appendChild(h); x.canto = h; x.esc.push({ sp, at: o.canto.at ?? 0, d: o.canto.d ?? .4 }); }
       }
       if (o.tipo === "duvida") {
@@ -302,8 +317,8 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
           pd.style.top = it.y + "px"; if (it.x != null) pd.style.left = it.x + "px"; pd.style.zIndex = k; oe.appendChild(pd); return { it, pd }; });
       }
       if (o.tipo === "nota") {
-        oe = el("div", "obj nota"); x.esc = [];
-        (o.linhas || []).forEach((l, q) => { const h = el("div", "h" + (q === 0 ? " t1" : "")), sp = el("span", "", l.txt ?? l); h.appendChild(sp); oe.appendChild(h); x.esc.push({ sp, at: l.at ?? 0, d: l.d ?? .5 }); });
+        oe = el("div", "obj nota" + (o.iguais ? " iguais" : "")); x.esc = [];
+        (o.linhas || []).forEach((l, q) => { const h = el("div", "h" + (q === 0 && !o.iguais ? " t1" : "") + (l.k ? " k" : "")), sp = el("span", "", l.txt ?? l); h.appendChild(sp); oe.appendChild(h); x.esc.push({ sp, at: l.at ?? 0, d: l.d ?? .5 }); });
         if (o.canto) { const h = el("div", "h canto"), sp = el("span", "", o.canto.txt ?? o.canto); h.appendChild(sp); oe.appendChild(h); x.canto = h; x.esc.push({ sp, at: o.canto.at ?? 0, d: o.canto.d ?? .45 }); }
       }
       if (o.tipo === "polaroides") { oe = el("div", "obj polas"); x.polas = o.itens.map((p) => { const pe = el("div", "pola"), ft = el("div", "ft"); ft.style.backgroundImage = `url("${base + p.src}")`;
@@ -318,6 +333,9 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
       ft.style.backgroundImage = `url("${base + g.src}")`; if (g.pos) ft.style.backgroundPosition = g.pos; gc.appendChild(ft); ge.appendChild(gc);
       const w = g.w || 180; Object.assign(ge.style, { left: (g.x ?? 820) + "px", top: (g.y ?? 1210) + "px", width: w + "px", height: w + "px" }); e.appendChild(ge); return { g, ge, gc }; });
     if (c.fala) { const f = el("div", "fala"); f.innerHTML = (c.fala.de ? `<small>${c.fala.de}</small>` : "") + `<span class="tx">${c.fala.txt}</span>` + (c.fala.digita != null ? '<span class="dg"><i></i><i></i><i></i></span>' : ""); Object.assign(f.style, { left: (c.fala.x ?? 140) + "px", top: (c.fala.y ?? 1150) + "px", width: (c.fala.w ?? 640) + "px" }); e.appendChild(f); x.fala = f; }
+    x.fls = (c.falas || []).map((f) => { const fe = el("div", "fls" + (f.k ? " k" : "")); fe.innerHTML = (f.de ? `<small>${f.de}</small>` : "") + f.txt;
+      Object.assign(fe.style, { left: f.x + "px", top: f.y + "px" }); if (f.fs) fe.style.fontSize = f.fs + "px"; e.appendChild(fe); return { f, fe }; });
+    if (c.luz) { const lz = el("div", "luz"); [0, 1, 2, 3].forEach(() => lz.appendChild(el("i"))); lz.appendChild(el("b")); e.appendChild(lz); x.luz = lz; }
     if (c.texto) {
       const tx = el("div", "txt " + (c.texto.pos || "topo")); e.appendChild(tx);
       if (c.texto.top != null) tx.style.top = c.texto.top + "px"; if (c.texto.altura != null) tx.style.height = c.texto.altura + "px";
@@ -434,6 +452,8 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
           pd.style.filter = c2 > 0 ? `blur(${(c2 * 6).toFixed(1)}px)` : ""; });
         if (o.tipo === "nota") { const p = ease.out(prog(ot, 0, .45)), d = clamp(ot / Math.max(1, len), 0, 1);
           oe.style.opacity = p; oe.style.transform = `translateY(${(1 - p) * 120}px) rotate(${lerp(-5, -2, p)}deg) scale(${1 + .035 * d})`;
+          if (x.vz) { const a = prog(t, o.vazia.at, o.vazia.at + .35), z = o.vazia.sai != null ? 1 - prog(t, o.vazia.sai, o.vazia.sai + .25) : 1;
+            x.vz.style.opacity = (a * z * (.55 + .45 * Math.abs(Math.sin((t - o.vazia.at) * 3.2)))).toFixed(3); }
           x.esc.forEach(({ sp, at, d: du }) => { const w = prog(t, at, at + du); sp.style.clipPath = `inset(-20% ${((1 - w) * 100).toFixed(1)}% -20% -4%)`; });
           if (x.anel) { const q = ease.inOut(prog(t, o.anel ?? 1e9, (o.anel ?? 1e9) + .45)); x.anel.p.style.strokeDashoffset = (x.anel.L * (1 - q)).toFixed(1); x.anel.p.style.opacity = q > 0 ? 1 : 0; } }
         if (o.tipo === "polaroides") x.polas.forEach(({ p, pe }) => { const a = t - p.at, q = ease.out(prog(a, 0, .4)); pe.style.opacity = a < 0 ? 0 : 1;
@@ -448,6 +468,14 @@ const DEFAULTS = { duration: 3, fps: 30, cenas: [ { de: 0, ate: 3, fundo: "claro
         const sa = g.sai != null ? 1 - ease.inOut(prog(t, g.sai, g.sai + .2)) : 1;
         ge.style.opacity = a < 0 ? 0 : sa.toFixed(3); ge.style.transform = `scale(${(sc * (0.9 + .1 * sa)).toFixed(3)})`;
         gc.style.transform = `rotateY(${(18 * Math.sin(a * 1.6)).toFixed(2)}deg) rotate(${((g.rot ?? -6) + (g.vel ?? 40) * Math.max(0, a)).toFixed(2)}deg)`; });
+      x.fls.forEach(({ f, fe }) => { const a = t - f.at, sc = a < 0 ? 0 : a < .16 ? lerp(.2, 1.08, ease.out(a / .16)) : lerp(1.08, 1, ease.inOut(prog(a, .16, .26)));
+        const c2 = f.cai != null ? ease.in(prog(t, f.cai, f.cai + .6)) : 0;
+        fe.style.opacity = (a < 0 ? 0 : 1 - c2).toFixed(3); fe.style.filter = c2 > 0 ? `blur(${(c2 * 7).toFixed(1)}px)` : "";
+        fe.style.transformOrigin = "0% 100%";
+        fe.style.transform = `translate(${(c2 * (f.dx ?? 0)).toFixed(1)}px, ${(c2 * 520).toFixed(1)}px) rotate(${((f.rot ?? 0) + c2 * (f.gira ?? 12)).toFixed(2)}deg) scale(${sc.toFixed(3)})`; });
+      if (x.luz) { const L = c.luz, q = clamp((t - (L.de ?? c.de)) / Math.max(.1, (L.ate ?? x.ate) - (L.de ?? c.de)), 0, 1);
+        [...x.luz.querySelectorAll("i")].forEach((b, k) => { b.style.left = (lerp(-400, 1500, q) + k * 230) + "px"; b.style.transform = `skewX(${lerp(-28, 22, q).toFixed(1)}deg)`; b.style.opacity = (Math.sin(Math.PI * q) * .9).toFixed(3); });
+        x.luz.querySelector("b").style.opacity = (lerp(0, L.escurece ?? .22, ease.inOut(q))).toFixed(3); }
       if (x.fala) { const a0 = c.fala.digita ?? c.fala.at, a = t - a0, q = a < 0 ? 0 : ease.out(prog(a, 0, .35)); x.fala.style.opacity = q.toFixed(3);
         if (c.fala.digita != null) { const on = t < c.fala.at; x.fala.querySelector(".tx").style.display = on ? "none" : ""; const dg = x.fala.querySelector(".dg"); dg.style.display = on ? "" : "none";
           [...dg.children].forEach((d2, i) => d2.style.transform = `translateY(${(-Math.max(0, Math.sin((t - a0) * 9 - i * .9)) * 8).toFixed(1)}px)`); }

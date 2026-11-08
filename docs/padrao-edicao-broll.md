@@ -107,3 +107,11 @@ conferir se não há voz ao fundo antes de usar.
   entram quando a voz nomeia o lugar; a lupa musgo (`lupa`: [{at, i}]) salta de um cartão para o outro e acende o cartão em que está.
 - **perde**: anotações de anos diferentes (`itens`: ano, txt, at, y, x, rot, cai, dx, gira) empilham e, no `cai`, escorregam,
   desfocam e somem: a história da paciente se perdendo no tempo. Par com a `ficha`: vazia na dor, completa no desejo.
+
+### Balões, luz de janela e linha que falta (Reels "Três linhas", 08/11)
+- **falas** (na cena): balões pequenos em serifa com o que a paciente contou (`{txt, x, y, rot, at, cai, dx, gira, k}`): pipocam
+  com pop e, no `cai`, escorregam, desfocam e somem. Bom para "ela contou tudo" contra o pouco que ficou no papel.
+- **luz** (na cena): `{de, ate, escurece}` sombra de janela que atravessa a cena devagar e escurece um pouco: o tempo passando
+  sem relógio nem hora.
+- **nota**: `iguais` (todas as linhas no mesmo tamanho), `vazia: {at, sai, linha}` (linha tracejada musgo pulsando onde falta
+  algo) e linha com `k: 1` escrita em musgo (a que faltava).

@@ -586,6 +586,88 @@ def r6():
     b.salvar("2026-11-07-outra-paciente-no-plano-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
              voz="ElevenLabs · Will (narrador)")
 
+def r7():
+    """"Três linhas" (08/11, dor A causando a dor B, objetivo compartilhar; roteiro revisado em 3 rodadas): a paciente contou
+    a vida inteira, no papel ficou o essencial em três linhas; a quarta (almoça no carro) veio na porta, com o papel guardado,
+    e o plano inteiro foi refeito. Will narra. Roteiro em /mnt/project-files/reels/2026-11-08-tres-linhas/roteiro.md."""
+    b = B("r7", juntar=())
+    tp = lambda *bl: {"pos": "topo", "blocos": list(bl)}
+    ct = lambda *bl: {"pos": "centro", "blocos": list(bl)}
+    W = lambda i: b.w[i][1]
+    lim = lambda w: w.lower().strip(".,:;?!\"")
+    def F(txt, de=0): return next(i for i in range(de, len(b.w)) if lim(b.w[i][0]) == txt)
+    VT = "assets/acervo/entrada/2026-11-08-tres-linhas/video/"
+    LIN = ["intestino preso", "sem peixe", "filho pequeno"]
+    # 1. gancho: folha em branco no escuro e o que a paciente contou pipocando por cima; em "três linhas" tudo cai e a folha se escreve
+    i_tres = F("três"); t_cai = W(i_tres) - .05
+    i_int = F("intestino"); i_sem = F("sem", i_int); i_fil = F("filho", i_sem); i_com = F("com", i_fil)
+    ditos = [("trabalho o dia todo na rua", 96, 690, -3), ("durmo mal", 700, 760, 4), ("tomo café sem açúcar", 300, 850, 2),
+             ("o intestino trava", 96, 960, -4), ("odeio peixe", 640, 1010, 5), ("como muito rápido", 250, 1100, -2),
+             ("à noite me dá fome", 500, 1190, 3), ("faço caminhada", 110, 1250, -5), ("meu filho tem dois anos", 380, 1320, 2)]
+    falas = [{"txt": t, "x": x, "y": y, "rot": r, "at": (-1 if k < 2 else .1 + (k - 2) * .19), "cai": t_cai + k * .035, "dx": (-1) ** k * 70, "gira": (-1) ** k * 10}
+             for k, (t, x, y, r) in enumerate(ditos)]
+    b1 = b.bloco("setup:a paciente contou | titulo:a vida **inteira.**", at=0)
+    for x in b1["linhas"][0]["p"]: x[1] = -1
+    b2 = b.bloco("setup:no papel, ficou o essencial: | titulo:**__três__** **__linhas.__**"); b2["ate"] = round(W(i_int) - .1, 3)
+    b.pula(i_com - b.k)   # as três linhas são lidas sem legenda: a folha se escreve
+    b.cena(de=0, fundo="escuro", falas=falas,
+           obj={"tipo": "nota", "iguais": True, "at": t_cai + .25, "linhas": [{"txt": LIN[0], "at": W(i_int) - .05, "d": .55}, {"txt": LIN[1], "at": W(i_sem) - .05, "d": .45},
+                {"txt": LIN[2], "at": W(i_fil) - .05, "d": .55}]},
+           texto={**tp(b1, b2), "top": 240, "altura": 380})
+    b.sfx += [{"at": 0.02, "type": "thump", "g": .5}] + [{"at": f["at"], "type": "pop", "g": .32, "st": k % 5} for k, f in enumerate(falas) if f["at"] > 0] + \
+             [{"at": t_cai, "type": "whoosh", "g": .4, "d": .6}, {"at": t_cai + .3, "type": "thump", "g": .4}] + [{"at": W(i) - .05, "type": "caneta", "g": .3, "d": .45} for i in (i_int, i_sem, i_fil)]
+    # 2. a tarde no plano: o plano se escreve linha a linha com a folha de três linhas ao lado; sombra de janela atravessa a cena
+    d = b.t() - .08; i_qua = F("quarta", b.k)
+    almoco = [{"ic": "xicara", "txt": "Arroz integral", "qtd": "4 colheres <em>·</em> 100 g"}, {"ic": "graos", "txt": "Feijão carioca", "qtd": "1 concha <em>·</em> 80 g"},
+              {"ic": "frango", "txt": "Frango grelhado", "qtd": "1 filé <em>·</em> 120 g"}]
+    PL = lambda at=-1, **k: {**PLANO_ALMOCO("Paciente", "Plano individual · intestino preso, sem peixe", almoco, "<b>Almoço:</b> prato montado, em casa, com calma", at=at), "top": 740, **k}
+    b.cena(de=d, entra="flash", fundo="claro", luz={"de": d, "ate": W(i_qua) - .1, "escurece": .14}, obj=PL(at=d + .05, nasce=d + .4),
+           texto={**tp(b.bloco("setup:com essas três, a nutricionista | titulo:levou a **tarde** | titulo:montando o plano.")), "top": 240, "altura": 380})
+    b.sfx += [{"at": d + .4 + i * .28, "type": "caneta", "g": .16, "d": .25} for i in range(5)]
+    # 3. a quarta linha veio na porta: mão na maçaneta, a porta fecha
+    d = b.t() - .1; i_ent = F("entre", b.k)
+    b.cena(de=d, entra="mergulho", fundo="escuro", obj={"tipo": "encaixe", "src": VT + "porta-saida-a.mp4", "tag": "na porta", "from": 0, "pos": "30% 50%"},
+           texto={**tp(b.bloco("setup:só que a quarta linha | titulo:veio na **porta,**"), b.bloco("setup:com o papel | titulo:**guardado:**")), "top": 240, "altura": 380})
+    # 4. entre a escola do filho e o trabalho, ela almoça no carro
+    d = b.t() - .08; i_car = F("carro", b.k)
+    b.cena(de=d, entra="fusao", fundo="claro", obj={"tipo": "encaixe", "src": VT + "carro-almoco-a.mp4", "tag": "no carro", "from": .3, "pos": "50% 42%"},
+           texto={**tp(b.bloco("setup:entre a escola do filho e o trabalho, | titulo:a paciente almoça | titulo:no **__carro.__**")), "top": 240, "altura": 380})
+    # 5. sem mesa, sem micro-ondas: a quarta linha se escreve em musgo na folha, onde estava a linha tracejada
+    d = b.t() - .08; i_pla = F("plano", b.k)
+    b.cena(de=d, entra="flash", fundo="escuro", obj={"tipo": "nota", "iguais": True, "at": d - .2, "vazia": {"at": d, "sai": d + .55},
+               "linhas": [{"txt": l, "at": -1} for l in LIN] + [{"txt": "almoça no carro", "at": d + .5, "d": .6, "k": 1}]},
+           texto={**tp(b.bloco("setup:sem mesa, | titulo:sem **micro-ondas.**")), "top": 240, "altura": 380})
+    b.sfx += [{"at": d + .5, "type": "caneta", "g": .32, "d": .6}]
+    # 6. o plano inteiro, refeito: cada item do almoço é riscado e a observação também
+    d = b.t() - .08; i_ref = F("refeito", b.k); tr = W(i_ref)
+    pr = PL(); pr["refeicoes"][0]["itens"] = [{**it, "risca": d + .25 + k * .14} for k, it in enumerate(almoco)]
+    b.cena(de=d, entra="flash", fundo="claro", obj=pr,
+           texto={**tp(b.bloco("setup:o plano | titulo:**__inteiro__**, refeito.")), "top": 240, "altura": 380})
+    b.sfx += [{"at": d + .25 + k * .14, "type": "caneta", "g": .22, "d": .2} for k in range(3)]
+    # 7. pergunta e intenção
+    d = b.t() - .08
+    b.cena(de=d, entra="mergulho", fundo="escuro",
+           texto=ct(b.bloco("titulo:Você também | titulo:tem esse | destaque:**problema?**"), b.bloco("setup:a gente quer | titulo:resolver **isso.**")))
+    # 8. convite
+    d = b.t() - .08
+    b.cena(de=d, entra="flash", fundo="claro", texto=ct(b.bloco("setup:e está chamando | titulo:**poucas** | titulo:nutricionistas | titulo:pra **testar.**")))
+    # 9. direct
+    d = b.t() - .08; td = d + .45; te = td + 1.05; b.pula(5); sai = te + .7; lg = sai + .25
+    b.cena(de=d, entra="flash", fundo="musgo", obj={"tipo": "direct", "texto": "Quero testar", "digita": [td, td + .75], "envia": te, "at": d, "sai": sai, "top": 230, "w": 560})
+    b.sfx += [{"at": td + i * .07, "type": "tick", "g": .18} for i in range(11)] + [{"at": te, "type": "notif", "g": .45}, {"at": sai, "type": "whoosh", "g": .3, "d": .4}]
+    leg = {"densidade": "explicativa",
+           "instagram": ("A quarta linha veio na porta.\n\nA paciente contou a vida inteira, e no papel ficou o essencial: intestino preso, "
+                         "sem peixe, filho pequeno. Já saindo, ela contou que almoça no carro. O plano inteiro, refeito.\n\n"
+                         "Você também tem esse problema? A gente quer resolver isso. Estamos chamando poucas nutricionistas para testar: "
+                         "chama a gente no direct."),
+           "hashtags": ["#nutricionista", "#prescricaonutricional", "#planoalimentar", "#consultorionutricional", "#vidadenutricionista"],
+           "alt": ("Vídeo com fundo escuro e papel: balões com o que uma paciente contou na consulta caem e sobra uma folha de caderno com três "
+                   "linhas escritas à mão; um plano alimentar se escreve enquanto a sombra de uma janela atravessa a mesa; uma mão fecha a porta; "
+                   "uma mulher come dentro do carro; a quarta linha, almoça no carro, é escrita em verde e o almoço do plano é riscado; "
+                   "termina no direct do Instagram.")}
+    b.salvar("2026-11-08-tres-linhas-broll", leg, lg, extra={"logo": {"at": round(lg, 3), "y": 880, "fs": 104}}, fim=lg + 1.6,
+             voz="ElevenLabs · Will (narrador)")
+
 LEG = json.load(open(Path(__file__).parent / "legendas_t.json"))
 
 if __name__ == "__main__":
