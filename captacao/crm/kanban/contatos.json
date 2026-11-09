@@ -16597,6 +16597,23 @@
   ]
  },
  {
+  "h": "ligiacattoni.nutri",
+  "nome": "",
+  "rodada": "901-1001",
+  "ordem": 901,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-09T16:59:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-09T16:59:25Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
   "h": "lizandra.nutri",
   "nome": "",
   "rodada": "701-900",
@@ -16795,6 +16812,23 @@
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:59:23Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "onofrenutricao",
+  "nome": "",
+  "rodada": "901-1001",
+  "ordem": 902,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-09T16:59:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-09T16:59:25Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
