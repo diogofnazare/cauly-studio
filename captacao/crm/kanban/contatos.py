@@ -505,6 +505,8 @@ def montar(db_dir=None):
                 c["enviado_em"] = r["enviado_em"]
             if not c.get("etapa"):
                 mover(c, {"enviado": "enviada"}.get(s, s), motivo="fila de envio")
+            elif s == "nao_entregue" and c.get("etapa") == "enviada":
+                mover(c, "nao_entregue", motivo="fila de envio")
     # banco antigo do CRM (dump do ArtifactData): datas, variante e respostas já registradas
     if db_dir:
         mapa = {"enviado": "enviada", "respondeu": "respondeu", "interessada": "conversando", "reuniao": "reuniao",

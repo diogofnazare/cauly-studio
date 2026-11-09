@@ -1,0 +1,17 @@
+dudaandradenutri|Duda Andrade|1|2|ela|2026-11-09|interessada|"Quero sim"; aguarda nossa resposta
+nutri_tacianetaveira|Taciane Taveira|1|1|ela|2026-11-09|interessada|Respondeu "Sim"; aguarda nossa resposta
+lizandra.nutri|Lizandra Marques|1|1|ela|2026-11-09|outra_plataforma:DietSystem|Usa DietSystem
+nutri.ericavicente|Érica Vicente|1|1|ela|2026-11-09|interessada|Respondeu "Sim"; aguarda nossa resposta
+gliziaaparecidanutri|Glizia Aparecida|1|1|ela|2026-11-09|interessada|Respondeu "Sim"; aguarda nossa resposta
+mariagabriela.nutri|Maria Gabriela Luz|1|2|ela|2026-11-09|pediu_info|Perguntou como funciona; aguarda nossa resposta
+cris_cpnutri|Cris Pereira|1|1|ela|2026-11-09|interessada|Respondeu "Sim"; aguarda nossa resposta
+nutridani.fava|Daniela Fava|5|3|ela|2026-11-09|interessada|Pediu para agendar pelo WhatsApp (número no direct)
+mairaperdigaonutri|Maíra Perdigão|1|2|ela|2026-11-09|outra_plataforma:Numax|Não usa WebDiet, usa Numax
+descomplica.nutri_bastos|Regina Bastos|1|1|ela|2026-11-09|interessada|Respondeu "Sim"; aguarda nossa resposta
+nutriatsonbarbosa|Atson Barbosa|1|4|ela|2026-11-09|interessada|Respondeu "Sim"; aguarda nossa resposta
+flavisnutri|Flaviane Santana|1|2|ela|2026-11-09|sem_interesse|Disse que no momento não tem interesse
+nutricionistalucianacastanha|Luciana Castanha|1|1|nos|2026-11-09|auto_resposta|Só resposta automática
+nutridudaornellasb_|Maria Eduarda|1|3|ela|2026-11-09|outra_plataforma:Nutrium|Não usa WebDiet, usa Nutrium
+douglasampaionutri|Douglas Sampaio|1|1|ela|2026-11-09|interessada|"Gostaria sim"; aguarda nossa resposta
+nutri_deboralinhares|Débora Linhares|1|2|nos|2026-11-09|auto_resposta|Só resposta automática
+marisocoloskinutri|Mariane Socoloski|1|1|ela|2026-11-09|pediu_info|Perguntou como funciona; aguarda nossa resposta

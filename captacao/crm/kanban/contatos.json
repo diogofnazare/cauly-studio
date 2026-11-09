@@ -3395,10 +3395,10 @@
   "ultima_de": "ela",
   "ultima_em": "2026-11-09",
   "sinais": [
-   "-"
+   "interessada"
   ],
-  "resumo": "Duas mensagens novas, não lidas",
-  "lido_em": "2026-11-09T17:37:40Z",
+  "resumo": "Pediu para agendar pelo WhatsApp (número no direct)",
+  "lido_em": "2026-11-09T20:42:41Z",
   "trecho": [
    {
     "de": "ela",
@@ -14961,20 +14961,35 @@
  },
  {
   "h": "cris_cpnutri",
-  "nome": "",
+  "nome": "Cris Pereira",
   "rodada": "701-900",
   "ordem": 786,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-07T16:00:00Z",
-  "etapa": "enviada",
+  "etapa": "respondeu",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-07T15:04:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-09T20:42:41Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-09",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "Respondeu \"Sim\"; aguarda nossa resposta",
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "daniellanutricionista",
@@ -15390,11 +15405,17 @@
   "ordem": 847,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:43:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:43:34Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-09T20:42:41Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -15487,20 +15508,35 @@
  },
  {
   "h": "mariagabriela.nutri",
-  "nome": "",
+  "nome": "Maria Gabriela Luz",
   "rodada": "701-900",
   "ordem": 849,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:43:00Z",
-  "etapa": "enviada",
+  "etapa": "respondeu",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:43:34Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-09T20:42:41Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 2,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-09",
+  "sinais": [
+   "pediu_info"
+  ],
+  "resumo": "Perguntou como funciona; aguarda nossa resposta",
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "marisocoloskinutri",
@@ -15532,7 +15568,7 @@
    "pediu_info"
   ],
   "resumo": "Perguntou como funciona; aguarda nossa resposta",
-  "lido_em": "2026-11-09T17:37:40Z"
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "meridiananutricionista",
@@ -15570,20 +15606,35 @@
  },
  {
   "h": "nutri.ericavicente",
-  "nome": "",
+  "nome": "Érica Vicente",
   "rodada": "701-900",
   "ordem": 837,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:43:00Z",
-  "etapa": "enviada",
+  "etapa": "respondeu",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:43:34Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-09T20:42:41Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-09",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "Respondeu \"Sim\"; aguarda nossa resposta",
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "nutri.ingridfer",
@@ -15693,14 +15744,14 @@
    }
   ],
   "n_nossas": 1,
-  "n_dela": 3,
+  "n_dela": 4,
   "ultima_de": "ela",
   "ultima_em": "2026-11-09",
   "sinais": [
-   "-"
+   "interessada"
   ],
-  "resumo": "Três mensagens novas, não lidas",
-  "lido_em": "2026-11-09T17:37:40Z"
+  "resumo": "Respondeu \"Sim\"; aguarda nossa resposta",
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "nutriceicamelo",
@@ -15862,11 +15913,17 @@
   "ordem": 805,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:45:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:34:23Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-09T20:42:41Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -15936,7 +15993,7 @@
    "interessada"
   ],
   "resumo": "\"Gostaria sim\"; aguarda nossa resposta",
-  "lido_em": "2026-11-09T17:37:40Z"
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "draednarochanutri",
@@ -16081,11 +16138,17 @@
   "ordem": 818,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:45:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:34:23Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-09T20:42:41Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -16404,13 +16467,13 @@
   ],
   "n_nossas": 1,
   "n_dela": 2,
-  "ultima_de": "ela",
+  "ultima_de": "nos",
   "ultima_em": "2026-11-09",
   "sinais": [
-   "-"
+   "auto_resposta"
   ],
-  "resumo": "Duas mensagens novas, não lidas",
-  "lido_em": "2026-11-09T17:37:40Z"
+  "resumo": "Só resposta automática",
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "nutricionistacindy",
@@ -16436,7 +16499,7 @@
   "ordem": 872,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:51:00Z",
-  "etapa": "respondeu",
+  "etapa": "outra_plataforma",
   "historico": [
    {
     "etapa": "enviada",
@@ -16449,6 +16512,12 @@
     "em": "2026-11-09T17:37:40Z",
     "por": "auto",
     "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "outra_plataforma",
+    "em": "2026-11-09T20:42:41Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "n_nossas": 1,
@@ -16456,10 +16525,11 @@
   "ultima_de": "ela",
   "ultima_em": "2026-11-09",
   "sinais": [
-   "-"
+   "outra_plataforma:Nutrium"
   ],
-  "resumo": "Três mensagens novas, não lidas",
-  "lido_em": "2026-11-09T17:37:40Z"
+  "resumo": "Não usa WebDiet, usa Nutrium",
+  "lido_em": "2026-11-09T20:42:41Z",
+  "plataforma": "Nutrium"
  },
  {
   "h": "nutriilaryssabraga",
@@ -16701,20 +16771,36 @@
  },
  {
   "h": "lizandra.nutri",
-  "nome": "",
+  "nome": "Lizandra Marques",
   "rodada": "701-900",
   "ordem": 893,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:59:00Z",
-  "etapa": "enviada",
+  "etapa": "outra_plataforma",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:59:23Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "outra_plataforma",
+    "em": "2026-11-09T20:42:41Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-09",
+  "sinais": [
+   "outra_plataforma:DietSystem"
+  ],
+  "resumo": "Usa DietSystem",
+  "lido_em": "2026-11-09T20:42:41Z",
+  "plataforma": "DietSystem"
  },
  {
   "h": "luciliafavoretonutri",
@@ -16803,20 +16889,35 @@
  },
  {
   "h": "nutri_tacianetaveira",
-  "nome": "",
+  "nome": "Taciane Taveira",
   "rodada": "701-900",
   "ordem": 887,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:59:00Z",
-  "etapa": "enviada",
+  "etapa": "respondeu",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:59:23Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-09T20:42:41Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-09",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "Respondeu \"Sim\"; aguarda nossa resposta",
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "nutriandressareeduca",
@@ -16859,13 +16960,13 @@
   ],
   "n_nossas": 1,
   "n_dela": 1,
-  "ultima_de": "ela",
+  "ultima_de": "nos",
   "ultima_em": "2026-11-09",
   "sinais": [
-   "pediu_info"
+   "auto_resposta"
   ],
-  "resumo": "Pediu mais informações; aguarda nossa resposta",
-  "lido_em": "2026-11-09T17:37:40Z"
+  "resumo": "Só resposta automática",
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "nutrikatiacristina",
@@ -16976,11 +17077,17 @@
   "ordem": 907,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T17:07:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T17:07:01Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-09T20:42:41Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -17073,26 +17180,9 @@
  },
  {
   "h": "dudaandradenutri",
-  "nome": "",
+  "nome": "Duda Andrade",
   "rodada": "901-1001",
   "ordem": 908,
-  "texto": "webdiet-curto",
-  "enviado_em": "2026-11-09T17:07:00Z",
-  "etapa": "enviada",
-  "historico": [
-   {
-    "etapa": "enviada",
-    "em": "2026-11-09T17:07:01Z",
-    "por": "auto",
-    "motivo": "fila de envio"
-   }
-  ]
- },
- {
-  "h": "flavisnutri",
-  "nome": "Flaviane Santana",
-  "rodada": "901-1001",
-  "ordem": 906,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T17:07:00Z",
   "etapa": "respondeu",
@@ -17105,7 +17195,7 @@
    },
    {
     "etapa": "respondeu",
-    "em": "2026-11-09T17:37:40Z",
+    "em": "2026-11-09T20:42:41Z",
     "por": "auto",
     "motivo": "leitura da caixa"
    }
@@ -17115,27 +17205,80 @@
   "ultima_de": "ela",
   "ultima_em": "2026-11-09",
   "sinais": [
-   "-"
+   "interessada"
   ],
-  "resumo": "Duas mensagens novas, não lidas",
-  "lido_em": "2026-11-09T17:37:40Z"
+  "resumo": "\"Quero sim\"; aguarda nossa resposta",
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
-  "h": "gliziaaparecidanutri",
-  "nome": "",
+  "h": "flavisnutri",
+  "nome": "Flaviane Santana",
   "rodada": "901-1001",
-  "ordem": 916,
+  "ordem": 906,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T17:07:00Z",
-  "etapa": "enviada",
+  "etapa": "sem_interesse",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T17:07:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-09T17:37:40Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "sem_interesse",
+    "em": "2026-11-09T20:42:41Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 2,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-09",
+  "sinais": [
+   "sem_interesse"
+  ],
+  "resumo": "Disse que no momento não tem interesse",
+  "lido_em": "2026-11-09T20:42:41Z"
+ },
+ {
+  "h": "gliziaaparecidanutri",
+  "nome": "Glizia Aparecida",
+  "rodada": "901-1001",
+  "ordem": 916,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-09T17:07:00Z",
+  "etapa": "respondeu",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-09T17:07:01Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-09T20:42:41Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
+   }
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-09",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "Respondeu \"Sim\"; aguarda nossa resposta",
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "kellymenezesnutri",
@@ -17263,11 +17406,17 @@
   "ordem": 904,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T17:07:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T17:07:01Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-09T20:42:41Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -17518,11 +17667,17 @@
   "ordem": 941,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T17:16:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T17:16:07Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-09T20:42:41Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -17813,7 +17968,7 @@
    "interessada"
   ],
   "resumo": "Respondeu \"Sim\"; aguarda nossa resposta",
-  "lido_em": "2026-11-09T17:37:40Z"
+  "lido_em": "2026-11-09T20:42:41Z"
  },
  {
   "h": "iedapereiranutri",
@@ -18145,11 +18300,17 @@
   "ordem": 980,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T17:33:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T17:33:03Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-09T20:42:41Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -18230,7 +18391,7 @@
   "ordem": 988,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T17:33:00Z",
-  "etapa": "respondeu",
+  "etapa": "outra_plataforma",
   "historico": [
    {
     "etapa": "enviada",
@@ -18243,6 +18404,12 @@
     "em": "2026-11-09T17:37:40Z",
     "por": "auto",
     "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "outra_plataforma",
+    "em": "2026-11-09T20:42:41Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "n_nossas": 1,
@@ -18250,10 +18417,11 @@
   "ultima_de": "ela",
   "ultima_em": "2026-11-09",
   "sinais": [
-   "-"
+   "outra_plataforma:Numax"
   ],
-  "resumo": "Duas mensagens novas, não lidas",
-  "lido_em": "2026-11-09T17:37:40Z"
+  "resumo": "Não usa WebDiet, usa Numax",
+  "lido_em": "2026-11-09T20:42:41Z",
+  "plataforma": "Numax"
  },
  {
   "h": "micheletrindadenutri",
