@@ -193,6 +193,9 @@ def regras_de_leitura(c):
 def visiveis(cs):
     global AGS
     AGS = carregar_agentes()
+    import respostas as RESP
+    pb = RESP.carregar_playbook()
+    livres = RESP.horarios_livres(cs, pb=pb)
     out = {}
     for h, c in cs.items():
         if primeiro(c) < DATA_INICIO:
@@ -205,6 +208,7 @@ def visiveis(cs):
         c["proxima"] = a
         c["agente"] = agente_de(c, AGS)
         c["texto_fu"] = texto_fu(c, AGS)
+        c["rascunho_resp"] = RESP.rascunho(c, cs, pb=pb, livres=livres) if a["acao"] == "responder" else None
         c["flags"] = flags(c)
         out[h] = c
     return out

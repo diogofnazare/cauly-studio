@@ -139,3 +139,17 @@ Definidos em `agentes.json` (estilo, quando funciona melhor, textos FU1 e FU2). 
 - **Direta** (aguardando aprovação): Curta e objetiva: pula a explicação e pede dia e horário.
 - **Dor** (em uso desde 07/11): Abre pela cena da dor (lembrar o que a paciente contou na hora de prescrever) e só depois convida.
 - **Leve** (aguardando aprovação): Sem pressão: oferece um vídeo curto para ver quando puder, em vez de call.
+
+## Ritmo de 160 por dia (desde 10/11)
+- **Fila do dia:** `python ../../fila_do_dia.py AAAA-MM-DD` grava `captacao/AAAA-MM-DD-fila-INICIO-FIM.csv` com 200 perfis
+  do grupo B (meta de 160 enviados; ~20% são pulados ou não entregues), divididos em bloco `manha` e `tarde`.
+  Não monta fila no sábado nem no domingo. Quando as candidatas acabarem, ele avisa: é hora de nova coleta.
+- **Envio:** o PC envia um bloco de cada vez, só com o ok escrito do Diego na conversa ("pode enviar o bloco da manhã").
+- **Respostas (agente de respostas):** `respostas.py` + `respostas.json` (playbook). Para quem está em "Responder agora",
+  o card mostra um rascunho escolhido pela última mensagem dela (sim curto, o que é, dentro do WebDiet, quem são,
+  sem tempo, propôs horário, WhatsApp, preço, outra plataforma, estudante, sem interesse) com **2 horários livres**:
+  seg-sex 9h-18h, fora de 11h30-13h30, pelo menos 2 h à frente, sem conflito com `agenda.json` e com as reuniões do CRM.
+  O rascunho escrito pela leitura da conversa (`rascunho_fu`) vale mais que o do playbook. Preço e WhatsApp ficam com o Diego.
+- **Aprendizado:** resposta enviada é registrada com `contatos.py fus` usando `n = resp:<jogada>`; `resultados_jogadas`
+  mostra por jogada quantas responderam e quantas marcaram.
+- `python respostas.py horarios` lista os horários livres; `python respostas.py teste "texto dela"` mostra a jogada e o rascunho.

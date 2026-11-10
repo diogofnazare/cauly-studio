@@ -280,6 +280,8 @@ function sugestao(c) {
   const f = t => (t || "").replace("{nome}", nome).replace("Oi, tudo bem, tudo bem?", "Oi, tudo bem?").replace("{quando}", c.reuniao_em ? (DIA(c.reuniao_em) + " às " + c.reuniao_em.slice(11, 16)) : "");
   if ((a.acao || "").startsWith("fu") && c.texto_fu) return {texto: c.texto_fu, origem: "agente " + ((D.agentes?.agentes || []).find(x => x.id === c.agente)?.nome || c.agente)};
   if (c.rascunho_fu && a.acao === "responder") return {texto: c.rascunho_fu, origem: "rascunho pelo contexto da conversa"};
+  if (a.acao === "responder" && c.rascunho_resp) { const r = c.rascunho_resp, J = (D.playbook?.jogadas || []).find(x => x.id === r.jogada);
+    return {texto: r.texto, origem: "playbook: " + (J ? J.nome : r.jogada) + (r.passa_para_diego ? " · fica com você" + (r.motivo ? " (" + r.motivo + ")" : "") : "")}; }
   if (c.etapa === "followup" && (a.acao === "fu1" || a.acao === "fu2")) return {texto: f(M[a.acao]), origem: "modelo " + a.acao.toUpperCase()};
   if (a.acao === "lembrete") return {texto: f(M.lembrete), origem: "modelo de lembrete"};
   if (a.acao === "remarcar") return {texto: f(M.remarcar), origem: "modelo para remarcar"};

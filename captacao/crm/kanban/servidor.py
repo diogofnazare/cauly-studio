@@ -38,7 +38,7 @@ class H(SimpleHTTPRequestHandler):
             cs = C.com_ajustes()
             return self._json({"etapas": [{"id": e, "nome": n, "rank": r} for e, n, r in C.ETAPAS],
                                "contatos": list(cs.values()), "funil": C.funil(cs), "modelos": C.MODELOS,
-                               "cadencia": C.CADENCIA, "ordem_flags": C.ORDEM_FLAG, "def_flags": C.DEF_FLAG, "grupos_flags": C.GRUPOS_FLAG, "agentes": C.carregar_agentes(), "resultados_agentes": C.resultados_agentes(cs), "inicio": C.DATA_INICIO})
+                               "cadencia": C.CADENCIA, "ordem_flags": C.ORDEM_FLAG, "def_flags": C.DEF_FLAG, "grupos_flags": C.GRUPOS_FLAG, "agentes": C.carregar_agentes(), "resultados_agentes": C.resultados_agentes(cs), "resultados_jogadas": __import__("respostas").resultados_jogadas(cs), "playbook": __import__("respostas").carregar_playbook(), "inicio": C.DATA_INICIO})
         if self.path.startswith("/api/conversa"):
             from urllib.parse import urlparse, parse_qs
             h = (parse_qs(urlparse(self.path).query).get("h") or [""])[0]
