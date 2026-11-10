@@ -39,6 +39,25 @@ Pedido do Diego em 09/11/2026: interagir com Reels, posts e carrosséis de nutri
 - Qualquer aviso do Instagram ("tente mais tarde", "ação bloqueada", limite): parar os comentários no dia e avisar.
   As aberturas por direct têm prioridade sobre os comentários quando os dois disputarem o PC.
 
+## Filtro de relevância (Diego, 10/11/2026, obrigatório)
+Comentar só onde muita gente vai ver. Antes de interagir, conferir os números do post:
+- **Reels:** 10 mil visualizações ou mais (ou 300+ curtidas quando a contagem de views não aparece).
+- **Carrossel e post:** 300 curtidas ou mais, **ou** 30 comentários ou mais.
+- **Conversa viva:** pelo menos 15 comentários de outras pessoas. Nunca comentar onde só a gente comentaria.
+- **Recente:** até 7 dias (até 14 só se ainda estiver recebendo comentários). Post de horas atrás é o melhor lugar:
+  o comentário sobe para o topo enquanto o post ainda está sendo distribuído.
+- Abaixo disso: pular, mesmo que seja da persona.
+
+**Como juntar alcance e persona:**
+- Perfis grandes de nutrição clínica, gestão de consultório, educação para nutris, cursos e pós (onde nutris comentam):
+  comentar no post **e** responder comentários de nutris lá dentro. Uma resposta a uma nutri num post grande vale mais
+  que um comentário num post pequeno dela.
+- Nutris da persona com bom alcance (posts acima do filtro) continuam prioridade 1.
+- Preferir os primeiros comentários de posts recém-publicados e responder os comentários mais curtidos.
+- Antes de comentar, olhar os comentários do topo: se o nosso não somar algo específico, pular.
+
+**Registro:** acrescentar no fim de cada linha `|views ou curtidas|comentários` do post, para medirmos o alcance.
+
 ## Plano de GTM (desde 10/11/2026, vale para toda interação)
 Base: `docs/gtm/README.md`. A interação existe para a persona nos ver e puxar conversa no direct
 (meta do plano: 30 DMs iniciadas por nutricionistas por mês), alimentando os 200 contatos/dia e as ~39 calls/semana.
@@ -65,7 +84,7 @@ Nunca falar de preço, plano, limite de pacientes ou concorrente em comentário.
 - Mistura: ~130 comentários em posts/Reels/carrosséis e ~70 respostas a comentários de nutris.
 - Meta de qualidade: pelo menos 70% das interações em perfis da persona (prioridades 1 a 3).
 - Janela própria do Chrome; o direct (outra thread) tem prioridade e nunca é tocado.
-- Registro com coluna extra de persona: `n|link|@autor|formato|tipo|texto|dor (sim/nao)|persona (1-4)`.
+- Registro com coluna extra de persona: `n|link|@autor|formato|tipo|texto|dor (sim/nao)|persona (1-4)|views ou curtidas|comentários`.
 
 ## Registro
 Uma linha por interação em `comentarios/AAAA-MM-DD.txt`:
