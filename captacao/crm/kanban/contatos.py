@@ -10,7 +10,7 @@ Regra de mesclagem: a etapa automática só substitui a atual se o card não foi
 ou se a nova etapa está mais à frente no funil. Movimento manual sempre vale.
 """
 import csv, glob, json, os, re, sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CAPT = os.path.dirname(os.path.dirname(AQUI))
@@ -98,6 +98,44 @@ MODELOS = {
 }
 
 
+FOLLOWUPS_ARQ = os.path.join(AQUI, "followups.json")
+
+
+def carregar_followups():
+    try:
+        return json.load(open(FOLLOWUPS_ARQ, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"fluxos": {}, "limite_dia": 40, "prioridade": []}
+
+
+FU = carregar_followups()
+# passos antigos que contam como passos do fluxo "parou" (FU1/FU2 enviados antes de 10/11)
+EQUIV = {"fu1": "p1", "fu2": "p2", "remarcar": "n1"}
+
+
+def _passo_fluxo(c, fluxo, base, ja):
+    """Próximo passo de um fluxo. base = data do evento (última mensagem nossa ou a reunião);
+    ja = quantos passos já saíram. Devolve dict de proxima_acao ou None."""
+    fl = FU["fluxos"].get(fluxo)
+    if not fl:
+        return None
+    passos = fl["passos"]
+    ult = [f for f in c.get("fus") or [] if EQUIV.get(f.get("n"), f.get("n", ""))[:1] == passos[0]["id"][:1]]
+    ref = ult[-1]["em"] if ult and ja else base
+    dias = _dias(ref)
+    if dias is None:
+        return None
+    if ja >= len(passos):
+        falta = 5 - dias if fluxo != "sem_resposta" else 7 - dias
+        return {"acao": "encerrar" if falta <= 0 else "aguardar", "fluxo": fluxo,
+                "rotulo": (fl["nome"] + ": fim dos follow-ups") if falta <= 0 else f"Aguardando após {passos[-1]['id'].upper()}",
+                "vence_em": max(0, falta), "fu_enviados": ja}
+    p = passos[ja]
+    falta = p["dias"] - dias
+    return {"acao": p["id"], "fluxo": fluxo, "rotulo": f"{fl['nome']}: follow-up {ja + 1} de {len(passos)}",
+            "vence_em": max(0, falta), "fu_enviados": ja}
+
+
 def _dias(desde):
     if not desde:
         return None
@@ -113,7 +151,7 @@ FECHO = re.compile(r"^\W*(ok|okay|perfeito|obrigad|show|combinado|beleza|top|cer
 
 def ela_encerrou(c):
     """A última fala dela fecha o assunto (\"perfeito\", \"obrigada, vou analisar\") ou a reunião já está marcada: nada a responder."""
-    if c.get("etapa") == "reuniao" and c.get("reuniao_em") and (_dias(c["reuniao_em"]) or 0) <= 0 and c.get("reuniao_status") != "nao_compareceu":
+    if c.get("etapa") == "reuniao" and c.get("reuniao_em") and (_dias(c["reuniao_em"]) or 0) <= 0 and c.get("reuniao_status") not in ("nao_compareceu", "desmarcou"):
         return True
     dela = [m for m in c.get("trecho") or [] if m.get("de") == "ela"]
     return bool(dela) and bool(FECHO.match(dela[-1].get("t", "")))
@@ -131,12 +169,14 @@ def proxima_acao(c):
         return out
     if e == "reuniao":
         r = c.get("reuniao_em", "")
-        if c.get("reuniao_status") == "nao_compareceu":
-            ja = [f for f in c.get("fus") or [] if f.get("n") == "remarcar"]
-            if ja and c.get("ultima_de") == "nos":
-                out.update(rotulo="Pedimos para remarcar em " + ja[-1]["em"][8:10] + "/" + ja[-1]["em"][5:7] + ", aguardando")
-            else:
-                out.update(acao="remarcar", rotulo="Remarcar reunião", vence_em=0)
+        st = c.get("reuniao_status")
+        if st in ("nao_compareceu", "desmarcou"):
+            pre = "n" if st == "nao_compareceu" else "d"
+            ja = len([f for f in c.get("fus") or [] if EQUIV.get(f.get("n"), f.get("n", ""))[:1] == pre])
+            base = c.get("desmarcou_em") or r or c.get("ultima_em")
+            p = _passo_fluxo(c, st, base, ja)
+            if p:
+                out.update(p)
         elif r and c.get("lembrete_em"):
             pass
         elif r:
@@ -146,6 +186,30 @@ def proxima_acao(c):
     if e == "reuniao_feita":
         if c.get("reuniao_status") != "feita":
             out.update(acao="confirmar", rotulo="Confirmar se a reunião aconteceu", vence_em=0)
+        return out
+    if e == "enviada":
+        if (c.get("n_dela") or 0) or c.get("auto_resposta"):
+            return out
+        ja = len([f for f in c.get("fus") or [] if f.get("n", "").startswith("a")])
+        if ja >= 2 and (_dias((c.get("fus") or [{}])[-1].get("em")) or 0) >= 7:
+            rec = (datetime.strptime(c["fus"][-1]["em"][:10], "%Y-%m-%d").date() + timedelta(days=FU.get("recontato_dias", 180))).isoformat()
+            out.update(rotulo="Recontato em " + rec[8:10] + "/" + rec[5:7] + "/" + rec[:4], recontato_em=rec, fu_enviados=ja)
+            return out
+        p = _passo_fluxo(c, "sem_resposta", c.get("ultima_em") or c.get("enviado_em"), ja)
+        if p:
+            if p["acao"] == "encerrar":
+                p.update(acao="", rotulo="Aguardando recontato")
+            out.update(p)
+        return out
+    if e in ("followup", "conversando", "respondeu") and "parou" in FU["fluxos"]:
+        if (c.get("ultima_de") != "nos" and not ela_encerrou(c)) or dias is None:
+            return out
+        seguidas = c.get("nossas_seguidas")
+        if seguidas is None:
+            seguidas = 1 if e in ("conversando", "respondeu") else max(1, (c.get("n_nossas") or 2) - 1)
+        p = _passo_fluxo(c, "parou", c.get("ultima_em"), max(0, seguidas - 1))
+        if p:
+            out.update(p)
         return out
     cad = CADENCIA.get(e)
     if not cad or (c.get("ultima_de") != "nos" and not ela_encerrou(c)) or dias is None:
@@ -179,13 +243,13 @@ def regras_de_leitura(c):
     if not r or c.get("etapa") in ("sem_interesse", "outra_plataforma", "nao_entregue"):
         return c
     passou = r[:16] <= hoje_iso()
-    if c.get("reuniao_status") == "nao_compareceu":
+    if c.get("reuniao_status") in ("nao_compareceu", "desmarcou"):
         alvo = "reuniao"
     elif passou or c.get("reuniao_status") == "feita":
         alvo = "reuniao_feita"
     else:
         alvo = "reuniao"
-    if (RANK.get(c.get("etapa")) or 0) < RANK[alvo] or (c.get("etapa") == "reuniao_feita" and alvo == "reuniao" and c.get("reuniao_status") == "nao_compareceu"):
+    if (RANK.get(c.get("etapa")) or 0) < RANK[alvo] or (c.get("etapa") == "reuniao_feita" and alvo == "reuniao" and c.get("reuniao_status") in ("nao_compareceu", "desmarcou")):
         c["etapa"] = alvo
     return c
 
@@ -203,11 +267,12 @@ def visiveis(cs):
         c = regras_de_leitura(c)
         a = proxima_acao(c)
         if a["acao"] == "encerrar" and not c.get("manual"):
-            c["etapa"], c["motivo_perda"] = "sem_interesse", "sumiu após 2 follow-ups"
+            c["etapa"], c["motivo_perda"] = "sem_interesse", {"nao_compareceu": "não compareceu e não remarcou",
+                                                              "desmarcou": "desmarcou e não remarcou"}.get(a.get("fluxo"), "sumiu após os follow-ups")
             a = proxima_acao(c)
         c["proxima"] = a
         c["agente"] = agente_de(c, AGS)
-        c["texto_fu"] = texto_fu(c, AGS)
+        c["texto_fu"] = texto_fu(c, AGS, livres)
         c["rascunho_resp"] = RESP.rascunho(c, cs, pb=pb, livres=livres) if a["acao"] == "responder" else None
         c["flags"] = flags(c)
         out[h] = c
@@ -308,7 +373,7 @@ def flags(c):
         f["Bola com"] = ["Encerrado"]
     elif e == "enviada" and not (c.get("n_dela") or 0):
         f["Bola com"] = ["Sem resposta à 1ª"]
-    elif a.get("acao") in ("responder", "confirmar", "remarcar"):
+    elif a.get("acao") in ("responder", "confirmar", "remarcar") or a.get("fluxo") in ("nao_compareceu", "desmarcou"):
         f["Bola com"] = ["Com a gente"]
     elif e in ("reuniao", "reuniao_feita"):
         f["Bola com"] = ["Reunião marcada"]
@@ -337,7 +402,7 @@ def flags(c):
         f["Interesse"] = ["Frio"] if f["Bola com"] == ["Com ela"] and (_dias(c.get("ultima_em")) or 0) >= 10 else ["Morno"]
     st = c.get("reuniao_status")
     if e == "reuniao":
-        f["Reunião"] = ["Remarcar"] if st == "nao_compareceu" else ["Marcada"]
+        f["Reunião"] = ["Remarcar"] if st in ("nao_compareceu", "desmarcou") else ["Marcada"]
     elif e == "reuniao_feita":
         f["Reunião"] = ["Feita"] if st == "feita" else ["Confirmar se aconteceu"]
     elif e == "conversando" and re.search(r"hor[aá]rio|propusemos|disponibilidade|marcar", (c.get("resumo") or "") + (c.get("o_que_falta") or ""), re.I):
@@ -345,7 +410,7 @@ def flags(c):
     if e in ("followup", "conversando"):
         fu = a.get("fu_enviados") or 0
         v = ["Nenhum enviado"] if not fu else [f"FU{fu} enviado"]
-        if a.get("acao", "").startswith("fu") and a.get("vence_em") == 0:
+        if (a.get("acao", "").startswith("fu") or a.get("fluxo")) and a.get("acao") not in ("", "encerrar", "aguardar") and a.get("vence_em") == 0:
             v.append("Vence hoje")
         f["Follow-up"] = v
     if e in ("followup", "conversando") or c.get("fus"):
@@ -382,10 +447,34 @@ def agente_de(c, ags=None):
     return ativos[int(hashlib.md5(c["h"].encode()).hexdigest(), 16) % len(ativos)]
 
 
-def texto_fu(c, ags=None):
-    """Texto do próximo follow-up conforme o agente do contato."""
+def _nome(c):
+    nome = ((c.get("nome") or "").split(" ") or [""])[0]
+    return "" if nome.rstrip(".").lower() in ("dra", "dr", "-") else nome
+
+
+def _preenche(t, nome, opcoes=""):
+    if not nome:
+        t = t.replace("Oi, {nome}, tudo bem?", "Oi, tudo bem?").replace("Oi, {nome}.", "Oi.").replace(", {nome}", "").replace("{nome}, ", "")
+    return t.replace("{nome}", nome).replace("{opcoes}", opcoes)
+
+
+def texto_fu(c, ags=None, livres=None):
+    """Texto do próximo follow-up: passo do fluxo (followups.json) na variante do agente do contato."""
     ags = ags or carregar_agentes()
-    a = (c.get("proxima") or {}).get("acao", "")
+    prox = c.get("proxima") or {}
+    a = prox.get("acao", "")
+    if prox.get("fluxo") and a and a not in ("encerrar", "aguardar"):
+        passo = next(p for p in FU["fluxos"][prox["fluxo"]]["passos"] if p["id"] == a)
+        if passo.get("usa_rascunho") and c.get("rascunho_fu"):
+            return c["rascunho_fu"]
+        v = passo["textos"][1 if c.get("agente") == "dor" and len(passo["textos"]) > 1 else 0]
+        op = ""
+        if "{opcoes}" in v:
+            import respostas as RESP
+            if livres is None:
+                livres = RESP.horarios_livres()
+            op = RESP.texto_opcoes(RESP.duas_opcoes(c["h"], livres)) or "nesta semana"
+        return _preenche(v, _nome(c), op)
     if not a.startswith("fu"):
         return ""
     ag = next((x for x in ags["agentes"] if x["id"] == c.get("agente")), None) or ags["agentes"][0]
@@ -629,7 +718,7 @@ def achar(cs, chave):
 
 
 def reunioes(rel):
-    """@ ou nome|AAAA-MM-DD HH:MM|marcada/feita/nao_compareceu/remarcar|fonte|obs"""
+    """@ ou nome|AAAA-MM-DD HH:MM|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs"""
     cs = carregar()
     sem = []
     for l in open(rel, encoding="utf-8"):
@@ -642,6 +731,8 @@ def reunioes(rel):
             continue
         c = cs[h]
         c["reuniao_em"] = p[1][:16]
+        if p[2] == "desmarcou" and c.get("reuniao_status") != "desmarcou":
+            c["desmarcou_em"] = hoje_iso()[:10]
         c["reuniao_status"] = p[2]
         if len(p) > 4 and p[4]:
             c["reuniao_obs"] = p[4]
@@ -738,7 +829,25 @@ def exportar(destino):
                         "https://instagram.com/" + c["h"]] + [", ".join(c.get("flags", {}).get(g, [])) for g in GRUPOS_FLAG])
 
 
+def fila_fu(cs=None, limite=None):
+    """Follow-ups que vencem hoje, na ordem de prioridade do plano, até o limite do dia.
+    Saída para o PC: @|acao|fluxo|texto."""
+    vs = visiveis(cs or com_ajustes())
+    ordem = {f: i for i, f in enumerate(FU.get("prioridade", []))}
+    due = [c for c in vs.values() if (c.get("proxima") or {}).get("fluxo") and c["proxima"].get("acao") not in ("", "encerrar", "aguardar")
+           and c["proxima"].get("vence_em") == 0 and c.get("texto_fu")]
+    due.sort(key=lambda c: (ordem.get(c["proxima"]["fluxo"], 9), -(int((c.get("ultima_em") or c.get("enviado_em") or "0")[:10].replace("-", "") or 0))))
+    return due[: limite or FU.get("limite_dia", 100)], len(due)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "fila_fu":
+        lim = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else None
+        fila, total = fila_fu(limite=lim)
+        for c in fila:
+            print(f"@{c['h']}|{c['proxima']['acao']}|{c['proxima']['fluxo']}|{c['texto_fu']}")
+        print(f"# {len(fila)} de {total} follow-ups vencidos hoje", file=sys.stderr)
+        sys.exit(0)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "resumo"
     if cmd == "montar":
         db = sys.argv[sys.argv.index("--db") + 1] if "--db" in sys.argv else None

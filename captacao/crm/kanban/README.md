@@ -153,3 +153,6 @@ Definidos em `agentes.json` (estilo, quando funciona melhor, textos FU1 e FU2). 
 - **Aprendizado:** resposta enviada é registrada com `contatos.py fus` usando `n = resp:<jogada>`; `resultados_jogadas`
   mostra por jogada quantas responderam e quantas marcaram.
 - `python respostas.py horarios` lista os horários livres; `python respostas.py teste "texto dela"` mostra a jogada e o rascunho.
+
+## Fluxo de follow-up do plano de GTM (10/11)
+Quatro fluxos em `followups.json`: sem resposta à abertura (A1 +3 d, A2 +4 d, recontato em 180 d), parou depois da 1ª resposta (P1 +2 d com 2 horários, P2 +3 d, P3 +5 d), não compareceu (N1 no dia, N2 +2 d, N3 +4 d) e desmarcou (D1 no dia, D2 +3 d, D3 +4 d). `python3 contatos.py fila_fu` lista os que vencem hoje, na prioridade do plano e até `limite_dia`. Textos e decisões em `captacao/follow-up-gtm.md`.
