@@ -49,7 +49,7 @@ def montar(dia, n=200, bloco=100):
         sys.exit("Acabaram as candidatas do grupo B: é preciso uma nova coleta de perfis.")
     ini = ultima + 1
     nome = os.path.join(AQUI, f"{dia.isoformat()}-fila-{ini}-{ini + len(pega) - 1}.csv")
-    if glob.glob(os.path.join(AQUI, f"{dia.isoformat()}-fila-*.csv")):
+    if glob.glob(os.path.join(AQUI, f"{dia.isoformat()}-fila-*.csv")) and "--extra" not in sys.argv:
         sys.exit(f"Já existe fila para {dia}.")
     with open(nome, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
