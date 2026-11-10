@@ -9,6 +9,14 @@ Pedido do Diego em 09/11/2026: interagir com Reels, posts e carrosséis de nutri
 - Pular: polêmica, política, luto, saúde de criança em risco, venda agressiva, perfil de empresa de software
   (nunca comentar em perfil de concorrente), estudante e quem não é nutri.
 
+## Onde achar posts (aprendido no teste de 09/11)
+- As hashtags trazem posts antigos. A melhor fonte de posts recentes são os perfis de nutris que já estão nas nossas listas
+  (`captacao/2026-11-04-candidatas-webdiet.csv`) e quem comenta nesses posts.
+- Dor do tipo da Cauly é rara (1 em 30): as nutris postam para pacientes. Para falar da Cauly, procurar posts de
+  bastidores e rotina de nutri ("rotina de nutricionista", "bastidores do consultório", "vida de nutri") e comentários
+  de nutris reclamando da rotina.
+- Se a resposta não publica (Enter e Postar sem efeito), apagar o texto e seguir: é restrição do lado de quem comentou.
+
 ## Como
 - Sempre em letras minúsculas, curto (1 frase, no máximo 2), com 1 ou 2 emojis. Tom de quem assistiu de verdade.
 - Reage ao que foi dito: concorda, ri junto, dá um feedback simples e específico. Nunca genérico ("ótimo post").
