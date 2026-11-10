@@ -21,6 +21,8 @@ def ja_usados():
     usados, ultima = set(), 0
     for f in glob.glob(os.path.join(AQUI, "*fila*.csv")):
         for r in csv.DictReader(open(f, encoding="utf-8")):
+            if r.get("status", "") in ("", "aguardando_aprovacao"):
+                continue   # sobrou de outro dia sem uso: volta para as candidatas
             usados.add(norm(r.get("instagram", "")))
             try:
                 ultima = max(ultima, int(r.get("ordem") or 0))
