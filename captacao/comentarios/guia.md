@@ -39,6 +39,34 @@ Pedido do Diego em 09/11/2026: interagir com Reels, posts e carrosséis de nutri
 - Qualquer aviso do Instagram ("tente mais tarde", "ação bloqueada", limite): parar os comentários no dia e avisar.
   As aberturas por direct têm prioridade sobre os comentários quando os dois disputarem o PC.
 
+## Plano de GTM (desde 10/11/2026, vale para toda interação)
+Base: `docs/gtm/README.md`. A interação existe para a persona nos ver e puxar conversa no direct
+(meta do plano: 30 DMs iniciadas por nutricionistas por mês), alimentando os 200 contatos/dia e as ~39 calls/semana.
+
+**Quem priorizar (nesta ordem):**
+1. Nutricionistas clínicas autônomas que usam o WebDiet: perfis das nossas listas (`captacao/2026-11-04-candidatas-webdiet.csv`),
+   de preferência quem ainda não recebeu direct ou recebeu e não respondeu (aquece antes do follow-up).
+2. Nutris clínicas com consultório/online e retornos (8+ consultas por semana dá para perceber pela agenda, depoimentos, "vagas abertas").
+3. Comentários de nutris em posts de quem ensina gestão de consultório, precificação, anamnese, exames e retenção de pacientes:
+   responder esses comentários é falar direto com a persona.
+4. Por último, saúde e bem-estar em geral (médicos, educadores físicos) só para volume.
+Fora: estudantes, atuação só hospitalar ou coletiva, perfis de empresas e concorrentes.
+
+**Temas que pedem comentário com mais atenção (gatilhos do plano):** agenda que cresceu e WhatsApp fora do controle,
+paciente que sumiu ou abandonou, preparar retorno de memória ou no fim de semana, anamnese e exames, uso de ChatGPT ou
+transcrição na consulta. Nesses, a regra de "dor à vista" vale: uma frase de colega + "estamos desenvolvendo algo pra
+trazer esse contexto pra tela" + direct à disposição.
+
+**Voz do plano:** cena específica no lugar de adjetivo; colega, nunca coach; sóbria, sem urgência e sem promessa clínica.
+Nunca falar de preço, plano, limite de pacientes ou concorrente em comentário.
+
+## Rodada de 200 interações (plano de 10/11)
+- 4 blocos de 50, cerca de 1 interação a cada 2-3 minutos: 9h-11h, 13h30-15h30, 16h-18h, 19h-21h (BRT).
+- Mistura: ~130 comentários em posts/Reels/carrosséis e ~70 respostas a comentários de nutris.
+- Meta de qualidade: pelo menos 70% das interações em perfis da persona (prioridades 1 a 3).
+- Janela própria do Chrome; o direct (outra thread) tem prioridade e nunca é tocado.
+- Registro com coluna extra de persona: `n|link|@autor|formato|tipo|texto|dor (sim/nao)|persona (1-4)`.
+
 ## Registro
 Uma linha por interação em `comentarios/AAAA-MM-DD.txt`:
 `n|link|@autor|formato (reels/post/carrossel)|tipo (comentario/resposta a @x)|texto|dor (sim/nao)`
