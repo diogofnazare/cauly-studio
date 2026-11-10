@@ -22,8 +22,14 @@ Pedido do Diego em 09/11/2026: interagir com Reels, posts e carrosséis de nutri
 - Curte o post onde comentar.
 
 ## Ritmo
-- 1 interação a cada 1-2 minutos; parar na hora se o Instagram mostrar aviso ou limite.
 - Teste de 09/11: 30 interações (cerca de 20 comentários em posts e 10 respostas a comentários).
+- Desde 10/11 (escolha do Diego, ciente do risco de bloqueio): **500 interações por dia**, todos os dias, em 4 blocos de 125:
+  9h-11h30, 13h30-16h, 16h-18h30 e 19h-21h30, cerca de 1 interação por minuto.
+- Ramo: saúde e nutrição (nutris, médicos, educadores físicos, perfis de bem-estar). Prioridade para posts com muitos
+  comentários: neles, responder vários comentários sobre o tema.
+- Nunca repetir o mesmo texto no dia; nunca mais de 5 interações no mesmo post.
+- Qualquer aviso do Instagram ("tente mais tarde", "ação bloqueada", limite): parar os comentários no dia e avisar.
+  As aberturas por direct têm prioridade sobre os comentários quando os dois disputarem o PC.
 
 ## Registro
 Uma linha por interação em `comentarios/AAAA-MM-DD.txt`:
