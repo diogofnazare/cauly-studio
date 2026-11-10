@@ -27,7 +27,7 @@ Pedido do Diego em 09/11/2026: interagir com Reels, posts e carrosséis de nutri
   9h-11h30, 13h30-16h, 16h-18h30 e 19h-21h30, cerca de 1 interação por minuto.
 - Ramo: saúde e nutrição (nutris, médicos, educadores físicos, perfis de bem-estar). Prioridade para posts com muitos
   comentários: neles, responder vários comentários sobre o tema.
-- Nunca repetir o mesmo texto no dia; nunca mais de 5 interações no mesmo post.
+- Nunca repetir o mesmo texto no dia; nunca mais de 5 interações no mesmo post e no máximo 3 no mesmo perfil por dia (no teste, 5 caíram na @anainutri: parece perseguição).
 - Qualquer aviso do Instagram ("tente mais tarde", "ação bloqueada", limite): parar os comentários no dia e avisar.
   As aberturas por direct têm prioridade sobre os comentários quando os dois disputarem o PC.
 
