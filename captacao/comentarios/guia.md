@@ -27,7 +27,8 @@ Pedido do Diego em 09/11/2026: interagir com Reels, posts e carrosséis de nutri
   Ex.: "lembrar tudo o que a paciente contou na hora de prescrever é o que mais pesa 😅 estamos desenvolvendo algo
   pra trazer esse contexto pra tela, se quiser trocar uma ideia chama no direct 🤍"
 - Copy da Cauly de sempre: "estamos desenvolvendo"; nunca "dentro do WebDiet", "criamos", "temos", nome do fundador.
-- Curte o post onde comentar.
+- Não precisa curtir (Diego, 10/11): o foco é o comentário que agrega, para as pessoas verem a @caulyapp e entrarem no perfil.
+- O comentário destaca algo que foi dito, completa uma ideia ou ajuda na discussão. Nunca polêmica, picuinha ou confusão.
 
 ## Ritmo
 - Teste de 09/11: 30 interações (cerca de 20 comentários em posts e 10 respostas a comentários).
