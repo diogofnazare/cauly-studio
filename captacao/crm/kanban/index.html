@@ -370,7 +370,8 @@ function abrir(h) {
     <label>Mensagens</label><div>${c.n_nossas ?? 1} nossas, ${c.n_dela ?? 0} dela${c.ultima_em ? ", última em " + esc(c.ultima_em) + (c.ultima_de ? (c.ultima_de === "nos" ? " (nossa)" : " (dela)") : "") : ""}</div>
     <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>
     <label>Data e hora da reunião</label><input type="datetime-local" id="gReu" value="${esc((c.reuniao_em || "").replace(" ", "T"))}">
-    <label>Situação da reunião</label><select id="gReuSt">${[["","Sem reunião"],["marcada","Marcada"],["feita","Feita"],["nao_compareceu","Não compareceu"],["remarcar","Remarcar"]].map(([v,n]) => `<option value="${v}"${(c.reuniao_status || "") === v ? " selected" : ""}>${n}</option>`).join("")}</select>
+    <label>Situação da reunião</label><select id="gReuSt">${[["","Sem reunião"],["marcada","Marcada"],["feita","Feita"],["nao_compareceu","Não compareceu"],["desmarcou","Desmarcou"],["remarcar","Remarcar"]].map(([v,n]) => `<option value="${v}"${(c.reuniao_status || "") === v ? " selected" : ""}>${n}</option>`).join("")}</select>
+    <label>E-mail do convite</label><label style="font-weight:normal"><input type="checkbox" id="gEmail"${c.email_confirmado ? " checked" : ""}> Ela confirmou o e-mail do convite (só assim conta como agendada)</label>
     <label>Próximo passo</label><input type="text" id="gProx" value="${esc(c.proximo_passo || "")}" placeholder="Ex.: mandar link da agenda">
     <label>Data do próximo passo</label><input type="date" id="gProxEm" value="${esc(c.proximo_em || "")}">
     <label>Notas</label><textarea id="gNotas">${esc(c.notas || "")}</textarea>
@@ -380,8 +381,8 @@ function abrir(h) {
   $("gEtapa").onchange = async e => { if (await post("/api/mover", {h, etapa: e.target.value})) { toast("Etapa salva"); render(); abrir(h); } };
   $("gNotas").onchange = async e => { if (await post("/api/nota", {h, notas: e.target.value})) toast("Notas salvas"); };
   const prox = async () => { if (await post("/api/proximo", {h, proximo_passo: $("gProx").value, proximo_em: $("gProxEm").value})) { toast("Próximo passo salvo"); render(); } };
-  const reu = async () => { if (await post("/api/reuniao", {h, reuniao_em: $("gReu").value, reuniao_status: $("gReuSt").value || ($("gReu").value ? "marcada" : "")})) { toast("Reunião salva"); render(); abrir(h); } };
-  $("gReu").onchange = reu; $("gReuSt").onchange = reu;
+  const reu = async () => { if (await post("/api/reuniao", {h, reuniao_em: $("gReu").value, reuniao_status: $("gReuSt").value || ($("gReu").value ? "marcada" : ""), email_confirmado: $("gEmail").checked})) { toast("Reunião salva"); render(); abrir(h); } };
+  $("gReu").onchange = reu; $("gReuSt").onchange = reu; $("gEmail").onchange = reu;
   $("gProx").onchange = prox; $("gProxEm").onchange = prox;
   carregarChat(c);
 }

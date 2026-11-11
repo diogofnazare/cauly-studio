@@ -92,6 +92,9 @@ class H(SimpleHTTPRequestHandler):
             elif self.path == "/api/reuniao":
                 a["reuniao_em"] = str(d.get("reuniao_em", ""))[:16].replace("T", " ")
                 a["reuniao_status"] = str(d.get("reuniao_status", ""))[:20]
+                if "email_confirmado" in d:
+                    a["email_confirmado"] = bool(d["email_confirmado"])
+                    a["email_confirmado_em"] = C.hoje_iso()[:10] if d["email_confirmado"] else ""
             elif self.path == "/api/feito":
                 # registra que a mensagem sugerida foi enviada hoje
                 c = cs[h]

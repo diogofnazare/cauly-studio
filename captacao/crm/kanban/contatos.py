@@ -23,6 +23,7 @@ ETAPAS = [
     ("respondeu", "Respondeu a 1ª", 1),
     ("followup", "Sem resposta à 2ª", 2),
     ("conversando", "Conversando", 3),
+    ("horario_aceito", "Horário aceito, falta e-mail", 3.5),   # só vira reunião quando ela confirma o e-mail do convite
     ("reuniao", "Reunião marcada", 4),
     ("reuniao_feita", "Reunião feita", 5),
     ("sem_interesse", "Sem interesse", None),
@@ -94,6 +95,9 @@ MODELOS = {
     "fu1": "Oi, {nome}, tudo bem? Passando para saber se ainda faz sentido te mostrar o que estamos desenvolvendo. Funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela. Te mostro em 15 minutos, qual dia fica bom para você?",
     "fu2": "Oi, {nome}. Última mensagem por aqui para não te incomodar. Se em algum momento quiser ver o contexto clínico da paciente ao lado do perfil dela, junto com o WebDiet, é só responder esta mensagem.",
     "lembrete": "Oi, {nome}, tudo certo para a nossa conversa {quando}? Te mando o link 10 minutos antes.",
+    "pedir_email": "Oi, {nome}, para eu te mandar o convite da nossa conversa {quando}, qual é o seu e-mail?",
+    "confirmar_email": "Oi, {nome}, te mandei o convite para {quando} no seu e-mail. Consegue aceitar por lá para ficar confirmado?",
+    "email_passou": "Oi, {nome}, acabamos não fechando o convite da nossa conversa. Podemos marcar 20 minutos {opcoes}? Se puder, me passa seu e-mail para eu mandar o convite.",
     "remarcar": "Oi, {nome}, não conseguimos nos falar no horário combinado. Quer remarcar? Qual dia e horário ficam melhores para você esta semana?",
 }
 
@@ -164,8 +168,23 @@ def proxima_acao(c):
     out = {"acao": "", "rotulo": "", "dias": dias, "fu_enviados": 0, "vence_em": None}
     if e in TERMINAIS or e is None:
         return out
-    if c.get("ultima_de") == "ela" and e in ("respondeu", "conversando", "reuniao", "followup") and not ela_encerrou(c):
+    if c.get("ultima_de") == "ela" and e in ("respondeu", "conversando", "reuniao", "followup", "horario_aceito") and not ela_encerrou(c):
         out.update(acao="responder", rotulo="Responder", vence_em=0)
+        return out
+    if e == "horario_aceito":
+        r = c.get("reuniao_em") or ""
+        ja = [f for f in c.get("fus") or [] if f.get("n") in ("pedir_email", "confirmar_email", "email_passou")]
+        if r and r[:16] <= hoje_iso():
+            a = "email_passou"
+        else:
+            a = "confirmar_email" if c.get("email") or c.get("convite_enviado") else "pedir_email"
+        if ja and ja[-1]["n"] == a and (_dias(ja[-1]["em"]) or 0) < 2:
+            out.update(rotulo="Aguardando o e-mail dela")
+        elif len(ja) >= 3:
+            out.update(rotulo="Sem confirmação do e-mail após 3 pedidos")
+        else:
+            out.update(acao=a, rotulo={"pedir_email": "Pedir o e-mail do convite", "confirmar_email": "Pedir para aceitar o convite",
+                                       "email_passou": "Horário passou sem e-mail: marcar de novo"}[a], vence_em=0)
         return out
     if e == "reuniao":
         r = c.get("reuniao_em", "")
@@ -234,6 +253,11 @@ def primeiro(c):
     return (c.get("primeiro_em") or c.get("enviado_em") or "")[:10]
 
 
+def agendada(c):
+    """Call agendada de verdade: horário marcado e e-mail do convite confirmado por ela (ou a call já aconteceu)."""
+    return bool(c.get("reuniao_em")) and (bool(c.get("email_confirmado")) or c.get("reuniao_status") == "feita")
+
+
 def regras_de_leitura(c):
     """Regras aplicadas sempre que o quadro é lido (não precisam de ninguém):
     1. Tem data de reunião e ainda não chegou -> Reunião marcada.
@@ -243,6 +267,11 @@ def regras_de_leitura(c):
     if not r or c.get("etapa") in ("sem_interesse", "outra_plataforma", "nao_entregue"):
         return c
     passou = r[:16] <= hoje_iso()
+    if not agendada(c):
+        # Regra do Diego (11/11): só é agendada com horário marcado E e-mail do convite confirmado.
+        if c.get("etapa") in ("reuniao", "reuniao_feita", "conversando", "respondeu", "followup", "enviada", "horario_aceito", None):
+            c["etapa"] = "horario_aceito"
+        return c
     if c.get("reuniao_status") in ("nao_compareceu", "desmarcou"):
         alvo = "reuniao"
     elif passou or c.get("reuniao_status") == "feita":
@@ -286,7 +315,7 @@ ORDEM_FLAG = {
     "Interesse": ["Quente", "Morno", "Frio", "Não"],
     "O que ela pediu": ["Ver em call", "Testar sozinha", "Entender o que é", "Preço", "Se funciona com o WebDiet", "Dúvida de produto", "Deu horário ou data"],
     "Objeção": ["Preço", "Sem tempo", "Acabou de trocar", "Usa outra ferramenta", "Estudante", "Tem software próprio"],
-    "Reunião": ["Horário em negociação", "Marcada", "Remarcar", "Confirmar se aconteceu", "Feita"],
+    "Reunião": ["Horário em negociação", "Falta confirmar e-mail", "Marcada", "Remarcar", "Confirmar se aconteceu", "Feita"],
     "Follow-up": ["Vence hoje", "Nenhum enviado", "FU1 enviado", "FU2 enviado"],
     "Tempo parado": ["0-1 d", "2-4 d", "5-9 d", "10+ d"],
 }
@@ -320,7 +349,8 @@ DEF_FLAG = {
         "Tem software próprio": "Disse que tem o próprio sistema."}},
     "Reunião": {"desc": "Situação da reunião.", "valores": {
         "Horário em negociação": "Em Conversando, com horário proposto ou disponibilidade em aberto.",
-        "Marcada": "Reunião com dia e hora aceitos pelos dois lados.",
+        "Falta confirmar e-mail": "Dia e hora aceitos, mas ela ainda não confirmou o e-mail do convite. Ainda não conta como agendada.",
+        "Marcada": "Reunião com dia e hora aceitos e e-mail do convite confirmado por ela.",
         "Remarcar": "Ela não compareceu.",
         "Confirmar se aconteceu": "O horário passou e ninguém registrou o resultado.",
         "Feita": "Registrada como feita."}},
@@ -401,7 +431,9 @@ def flags(c):
     elif (c.get("n_dela") or 0) or e != "enviada":
         f["Interesse"] = ["Frio"] if f["Bola com"] == ["Com ela"] and (_dias(c.get("ultima_em")) or 0) >= 10 else ["Morno"]
     st = c.get("reuniao_status")
-    if e == "reuniao":
+    if e == "horario_aceito":
+        f["Reunião"] = ["Falta confirmar e-mail"]
+    elif e == "reuniao":
         f["Reunião"] = ["Remarcar"] if st in ("nao_compareceu", "desmarcou") else ["Marcada"]
     elif e == "reuniao_feita":
         f["Reunião"] = ["Feita"] if st == "feita" else ["Confirmar se aconteceu"]
@@ -475,6 +507,20 @@ def texto_fu(c, ags=None, livres=None):
                 livres = RESP.horarios_livres()
             op = RESP.texto_opcoes(RESP.duas_opcoes(c["h"], livres)) or "nesta semana"
         return _preenche(v, _nome(c), op)
+    if a in ("pedir_email", "confirmar_email", "email_passou"):
+        import respostas as RESP
+        op = ""
+        if a == "email_passou":
+            if livres is None:
+                livres = RESP.horarios_livres()
+            op = RESP.texto_opcoes(RESP.duas_opcoes(c["h"], livres)) or "nesta semana"
+        quando = ""
+        if c.get("reuniao_em"):
+            try:
+                quando = RESP.falar(datetime.strptime(c["reuniao_em"][:16], "%Y-%m-%d %H:%M"))
+            except ValueError:
+                pass
+        return _preenche(MODELOS[a], _nome(c), op).replace("{quando}", quando).replace("  ", " ").replace(" .", ".")
     if not a.startswith("fu"):
         return ""
     ag = next((x for x in ags["agentes"] if x["id"] == c.get("agente")), None) or ags["agentes"][0]
@@ -537,7 +583,7 @@ def com_ajustes():
         if not c:
             continue
         c = cs[h] = dict(c)
-        for k in ("notas", "proximo_passo", "proximo_em", "reuniao_em", "reuniao_status", "lembrete_em"):
+        for k in ("notas", "proximo_passo", "proximo_em", "reuniao_em", "reuniao_status", "lembrete_em", "email_confirmado", "email_confirmado_em"):
             if a.get(k) is not None:
                 c[k] = a[k]
         f = a.get("feito")
@@ -640,7 +686,7 @@ def classificar(n_nossas, n_dela, ultima, sinais):
     if "reuniao_feita" in s:
         return "reuniao_feita"
     if "reuniao_marcada" in s:
-        return "reuniao"
+        return "horario_aceito"   # vira reunião só com o e-mail do convite confirmado (regra de 11/11)
     if any(x.startswith("outra_plataforma") for x in s):
         return "outra_plataforma"
     if "sem_interesse" in s or "nao_nutri" in s:
@@ -721,8 +767,9 @@ def achar(cs, chave):
 
 
 def reunioes(rel):
-    """@ ou nome|AAAA-MM-DD HH:MM|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs|marcada_em
-    marcada_em (opcional, AAAA-MM-DD): dia em que ela aceitou dia e hora. Sem ela, vale o dia da leitura.
+    """@ ou nome|AAAA-MM-DD HH:MM|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs|marcada_em|email
+    marcada_em (opcional, AAAA-MM-DD): dia em que ela confirmou o e-mail do convite (é quando a call conta como agendada).
+    email (opcional): confirmado | enviado | pediu | falta. Só "confirmado" (ou status feita) torna a call agendada.
     Remarcação mantém a data original de agendamento e só troca reuniao_em."""
     cs = carregar()
     sem = []
@@ -741,9 +788,21 @@ def reunioes(rel):
         c["reuniao_status"] = p[2]
         if len(p) > 4 and p[4]:
             c["reuniao_obs"] = p[4]
-        mover(c, "reuniao_feita" if p[2] == "feita" else "reuniao", motivo="reunião encontrada (" + (p[3] if len(p) > 3 else "") + ")")
-        if len(p) > 5 and re.match(r"\d{4}-\d{2}-\d{2}$", p[5]):
-            c["reuniao_marcada_em"] = p[5]
+        em = p[6].lower() if len(p) > 6 else ""
+        if em == "confirmado" and not c.get("email_confirmado"):
+            c["email_confirmado"] = True
+            c["email_confirmado_em"] = p[5] if len(p) > 5 and re.match(r"\d{4}-\d{2}-\d{2}$", p[5]) else hoje_iso()[:10]
+        elif em == "enviado":
+            c["convite_enviado"] = True
+        if agendada(c):
+            mover(c, "reuniao_feita" if p[2] == "feita" else "reuniao", motivo="reunião encontrada (" + (p[3] if len(p) > 3 else "") + ")")
+            if c.get("email_confirmado_em"):
+                c["reuniao_marcada_em"] = c["email_confirmado_em"]
+            elif len(p) > 5 and re.match(r"\d{4}-\d{2}-\d{2}$", p[5]):
+                c["reuniao_marcada_em"] = p[5]
+        else:
+            mover(c, "horario_aceito", motivo="horário aceito, falta confirmar o e-mail (" + (p[3] if len(p) > 3 else "") + ")")
+            c.pop("reuniao_marcada_em", None)
     salvar(cs)
     print("reuniões sem contato no quadro:", sem)
     return cs
@@ -840,9 +899,12 @@ def fila_fu(cs=None, limite=None):
     """Follow-ups que vencem hoje, na ordem de prioridade do plano, até o limite do dia.
     Saída para o PC: @|acao|fluxo|texto."""
     vs = visiveis(cs or com_ajustes())
-    ordem = {f: i for i, f in enumerate(FU.get("prioridade", []))}
-    due = [c for c in vs.values() if (c.get("proxima") or {}).get("fluxo") and c["proxima"].get("acao") not in ("", "encerrar", "aguardar")
-           and c["proxima"].get("vence_em") == 0 and c.get("texto_fu")]
+    ordem = {f: i + 1 for i, f in enumerate(FU.get("prioridade", []))}
+    ordem["email"] = 0
+    due = [c for c in vs.values() if ((c.get("proxima") or {}).get("fluxo") or (c.get("proxima") or {}).get("acao") in ("pedir_email", "confirmar_email", "email_passou"))
+           and c["proxima"].get("acao") not in ("", "encerrar", "aguardar") and c["proxima"].get("vence_em") == 0 and c.get("texto_fu")]
+    for c in due:
+        c["proxima"].setdefault("fluxo", "email")
     due.sort(key=lambda c: (ordem.get(c["proxima"]["fluxo"], 9), -(int((c.get("ultima_em") or c.get("enviado_em") or "0")[:10].replace("-", "") or 0))))
     return due[: limite or FU.get("limite_dia", 100)], len(due)
 
