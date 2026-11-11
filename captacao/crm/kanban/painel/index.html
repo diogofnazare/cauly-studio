@@ -131,7 +131,7 @@
         </dl>
         <div class="meter"><span data-draw="m-agendadas"></span></div>
         <p class="diff" data-draw="x-calls">—</p>
-        <p class="hint">Contadas no dia em que a call foi agendada (o dia em que ela aceitou dia e hora), não no dia da call.</p>
+        <p class="hint">Só conta call com horário aceito e e-mail do convite confirmado, no dia em que isso aconteceu (não no dia da call). <span data-draw="sem-email">—</span></p>
       </div>
     </div>
   </section>
@@ -142,10 +142,12 @@
     <div class="dois">
       <div class="card" id="graf-conversas">
         <h3>Conversas iniciadas</h3>
+        <p class="hint" data-draw="meta-g-conv">—</p>
         <div class="chart" data-draw="g-conversas" data-source="dias"></div>
       </div>
       <div class="card" id="graf-calls">
         <h3>Calls agendadas</h3>
+        <p class="hint" data-draw="meta-g-calls">—</p>
         <div class="chart" data-draw="g-calls" data-source="dias"></div>
       </div>
     </div>
@@ -174,7 +176,7 @@
       <li>Responderam à 1ª: ela escreveu depois da nossa primeira mensagem (resposta automática não conta).</li>
       <li>Receberam a 2ª: depois da resposta dela, mandamos a nossa segunda mensagem.</li>
       <li>Responderam à 2ª: ela escreveu de novo depois da nossa segunda mensagem.</li>
-      <li>Marcaram call: aceitou dia e hora.</li>
+      <li>Agendaram call: aceitou dia e hora e confirmou o e-mail para o convite.</li>
       <li>Segue as conversas iniciadas no período, mesmo que a resposta tenha vindo depois; as conversas dos últimos dias ainda podem responder. A porcentagem compara com a etapa anterior.</li>
     </ul>
   </section>
@@ -189,10 +191,11 @@
           <th class="n">Meta</th>
           <th class="n" data-field="calls_agendadas">Calls agendadas</th>
           <th class="n">Meta</th>
+          <th class="n" data-field="sem_email">Horário sem e-mail</th>
           <th class="n" data-field="respostas_coorte">Responderam à 1ª</th>
           <th class="n" data-field="segunda_coorte">Receberam a 2ª</th>
           <th class="n" data-field="respostas2_coorte">Responderam à 2ª</th>
-          <th class="n" data-field="calls_coorte">Marcaram call</th>
+          <th class="n" data-field="calls_coorte">Agendaram call</th>
         </tr></thead>
         <tbody data-draw="tabela-dias"></tbody>
       </table>
@@ -203,7 +206,7 @@
     <summary>Como cada número é contado</summary>
     <ul>
       <li>Conversa iniciada: nossa primeira mensagem entregue no direct, no dia do envio. Perfis que não aceitam mensagem não contam.</li>
-      <li>Call agendada: conta no dia em que foi agendada, seja qual for a data da call. Remarcação não conta de novo. As calls anteriores a 11/11 têm essa data estimada.</li>
+      <li>Call agendada: horário aceito e e-mail do convite confirmado. Conta no dia em que as duas coisas aconteceram, seja qual for a data da call. Com horário e sem e-mail, aparece em "horário sem e-mail" e não conta. Remarcação não conta de novo. As calls anteriores a 11/11 têm a data estimada.</li>
       <li>Metas: 200 conversas e 7,8 calls por dia útil (segunda a sexta) do período, até hoje. O que for feito no fim de semana conta para o resultado.</li>
       <li>As datas de envio de 03/11 a 08/11 vêm das filas do dia e algumas são aproximadas; as respostas vêm da leitura da caixa de entrada pelo PC. Os dados estão em conferência com o Instagram.</li>
       <li>Os dados vêm do CRM da captação e são atualizados a cada rodada de envio e a cada leitura da caixa de entrada.</li>
@@ -221,8 +224,8 @@
     fmt: (n) => d3.format(',')(Math.round(n)).replace(/,/g, '.'),
     dec: (x) => (Math.round(x * 10) / 10).toString().replace('.', ','),
     pct: (x) => x == null || !isFinite(x) ? '—' : d3.format('.1f')(x * 100).replace('.', ',') + '%',
-    DESENHOS: ['resumo', 'periodo-txt', 'd-conv', 'f-conv', 'm-conversas', 'x-conv', 'd-calls', 'f-calls', 'm-agendadas', 'x-calls',
-      'diario-titulo', 'g-conversas', 'g-calls', 'a-conversas', 'a-calls', 'funil-txt', 'funil', 'tabela-titulo', 'tabela-dias'],
+    DESENHOS: ['resumo', 'periodo-txt', 'd-conv', 'f-conv', 'm-conversas', 'x-conv', 'd-calls', 'f-calls', 'sem-email', 'm-agendadas', 'x-calls',
+      'diario-titulo', 'meta-g-conv', 'meta-g-calls', 'g-conversas', 'g-calls', 'a-conversas', 'a-calls', 'funil-txt', 'funil', 'tabela-titulo', 'tabela-dias'],
   };
 
   dash.loader('dias', {
@@ -267,7 +270,7 @@
       const linhas = ds.filter((r) => r.data >= fx.de && r.data <= fx.ate && !N(r.futuro));
       const soma = (k) => linhas.reduce((a, r) => a + N(r[k]), 0);
       const uteis = linhas.filter((r) => N(r.util)).length;
-      const o = { fx, linhas, uteis, conv: soma('conversas'), ag: soma('calls_agendadas'),
+      const o = { fx, linhas, uteis, conv: soma('conversas'), ag: soma('calls_agendadas'), semEmail: soma('sem_email'),
         r1: soma('respostas_coorte'), s2: soma('segunda_coorte'), r2: soma('respostas2_coorte'), virou: soma('calls_coorte') };
       o.metaConv = uteis * M.META_DIA;
       o.metaCalls = uteis * M.META_CALLS_DIA;
@@ -276,7 +279,7 @@
         { nome: 'Responderam à 1ª', n: o.r1, tx: o.conv ? o.r1 / o.conv : null },
         { nome: 'Receberam a 2ª', n: o.s2, tx: o.r1 ? o.s2 / o.r1 : null },
         { nome: 'Responderam à 2ª', n: o.r2, tx: o.s2 ? o.r2 / o.s2 : null },
-        { nome: 'Marcaram call', n: o.virou, tx: o.r2 ? o.virou / o.r2 : null },
+        { nome: 'Agendaram call', n: o.virou, tx: o.r2 ? o.virou / o.r2 : null },
       ];
       const comTaxa = o.passos.filter((p) => p.tx != null);
       o.pior = comTaxa.length ? comTaxa.reduce((a, b) => (b.tx < a.tx ? b : a)) : null;
@@ -339,12 +342,13 @@
     dash.draw('x-conv', (el) => { const r = R(); if (r) diff(el, r.conv, r.metaConv, false); else el.textContent = '—'; });
     txt('d-calls', (r) => M.dec(r.metaCalls));
     txt('f-calls', (r) => String(r.ag));
+    txt('sem-email', (r) => r.semEmail ? 'Mais ' + r.semEmail + (r.semEmail === 1 ? ' call com horário combinado e sem e-mail confirmado, que ainda não conta.' : ' calls com horário combinado e sem e-mail confirmado, que ainda não contam.') : '');
     dash.draw('m-agendadas', (el) => { const r = R(); if (r) meter(el, r.ag, r.metaCalls); else el.style.width = '0'; });
     dash.draw('x-calls', (el) => { const r = R(); if (r) diff(el, r.ag, r.metaCalls, true); else el.textContent = '—'; });
 
     txt('funil-txt', (r) => {
       if (!r.conv) return 'Nenhuma conversa iniciada neste período.';
-      return 'Das ' + M.fmt(r.conv) + ' conversas iniciadas, ' + r.virou + ' marcaram call (' + M.pct(r.txFinal) + '; o plano pede 2,8%).' +
+      return 'Das ' + M.fmt(r.conv) + ' conversas iniciadas, ' + r.virou + ' agendaram call (' + M.pct(r.txFinal) + '; o plano pede 2,8%).' +
         (r.pior ? ' A etapa que mais perde é "' + r.pior.nome.toLowerCase() + '": passam ' + M.pct(r.pior.tx) + ' da etapa anterior.' : '');
     });
 
@@ -383,7 +387,7 @@
       if (M.f.agrupar !== 'semana') return r.linhas.map((x) => mk(x.data, x.dia_semana + ' ' + M.dm(x.data), [x], x));
       const m = new Map();
       r.linhas.forEach((x) => { if (!m.has(x.semana)) m.set(x.semana, []); m.get(x.semana).push(x); });
-      return [...m.entries()].map(([s, rows]) => mk('sem-' + s, 'semana de ' + M.dm(s), rows, null));
+      return [...m.entries()].map(([s, rows]) => mk('sem-' + s, 'semana de ' + M.dm(s), rows, null)).filter((g) => g.util || g.conversas || g.calls_agendadas);
     };
     dash.draw('diario-titulo', (el) => { el.textContent = M.f.agrupar === 'semana' ? 'Semana a semana contra a meta' : 'Dia a dia contra a meta'; });
 
@@ -407,7 +411,7 @@
       g.append('g').attr('transform', `translate(${m.l},0)`)
         .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(fmtY))
         .call((a) => { a.select('.domain').remove(); a.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
-      const passo = Math.ceil(pts.length / Math.max(1, Math.floor((W - m.l) / 46)));
+      const passo = Math.ceil(pts.length / Math.max(1, Math.floor((W - m.l) / 38)));
       g.append('g').attr('transform', `translate(0,${H - m.b})`)
         .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat((k, i) => (pts.length - 1 - i) % passo === 0 ? M.dm(k.startsWith('sem-') ? k.slice(4) : k) : ''))
         .call((a) => a.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
@@ -426,40 +430,45 @@
       made.tip.style.top = Math.max(0, py - 36) + 'px';
     };
 
-    // barras do dia (ou da semana), cada uma com o valor escrito e um traço com a meta daquele dia
+    // barras do dia (ou da semana) com o valor logo acima de cada uma; uma única linha de meta
     const barras = (campo, casas, rotulo) => ({
-      mount: montar(rotulo + ' por dia, com a meta de cada dia'),
+      mount: montar(rotulo + ' por dia, contra a meta diária'),
       update: (el, made) => {
         const r = R();
         const { svg, W } = base(el, made, 250);
         if (!r) { if (dash.data('dias').status === 'error') svg.append('text').attr('y', 20).text('Falha ao carregar.'); return; }
         const H = 250, m = { t: 20, r: 6, b: 30, l: 10 };
         const pts = grupos(r);
+        const semana = M.f.agrupar === 'semana';
+        const metaLinha = (semana ? 5 : 1) * (campo === 'conversas' ? M.META_DIA : M.META_CALLS_DIA);
         const fmtY = (v) => M.fmt(v);
-        const y = d3.scaleLinear().domain([0, Math.max(1, d3.max(pts, (p) => Math.max(p[campo], p['meta_' + campo])) || 1)]).nice().range([H - m.b, m.t]);
+        const fv = (v) => casas ? M.dec(v) : M.fmt(v);
+        const y = d3.scaleLinear().domain([0, Math.max(1, metaLinha * 1.1, d3.max(pts, (p) => p[campo]) || 0)]).nice().range([H - m.b, m.t]);
         m.l = margemEsq(svg, y, fmtY);
+        m.r = 6;
         const x = d3.scaleBand().domain(pts.map((p) => p.chave)).range([m.l, W - m.r]).padding(0.2);
         const g = svg.append('g');
         eixos(g, x, y, W, H, m, pts, fmtY);
         const cor = (p) => !p.util ? 'var(--cds-chart-muted)' : p[campo] >= p['meta_' + campo] ? 'var(--color-ok)' : 'var(--color-bad)';
+        g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(metaLinha)).attr('y2', y(metaLinha))
+          .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5).style('stroke-dasharray', '6 4');
         g.selectAll('rect.b').data(pts).join('rect').attr('class', 'b')
           .attr('x', (p) => x(p.chave)).attr('width', x.bandwidth())
           .attr('y', (p) => y(p[campo])).attr('height', (p) => y(0) - y(p[campo])).attr('rx', 2)
-          .style('fill', cor).style('opacity', (p) => p.util ? 0.85 : 0.7)
-          .on('pointermove', (ev, p) => dica(el, made, ev, p.rot + ': ' + M.fmt(p[campo]) + (p.util ? ' de ' + (casas ? M.dec(p['meta_' + campo]) : M.fmt(p['meta_' + campo])) + ' (meta)' : ' (sem meta)')))
+          .style('fill', cor)
+          .on('pointermove', (ev, p) => dica(el, made, ev, p.rot + ': ' + M.fmt(p[campo]) + (p.util ? ' de ' + fv(p['meta_' + campo]) + ' (meta)' : ' (fim de semana, sem meta)')))
           .on('pointerleave', () => { made.tip.hidden = true; });
-        g.selectAll('line.meta').data(pts.filter((p) => p.util)).join('line').attr('class', 'meta')
-          .attr('x1', (p) => x(p.chave) - 2).attr('x2', (p) => x(p.chave) + x.bandwidth() + 2)
-          .attr('y1', (p) => y(p['meta_' + campo])).attr('y2', (p) => y(p['meta_' + campo]))
-          .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2).style('stroke-dasharray', '4 2');
-        const fs = x.bandwidth() < 18 ? '9px' : null;
+        const fs = x.bandwidth() < 16 ? '9px' : null;
         g.selectAll('text.v').data(pts).join('text').attr('class', 'v')
           .attr('x', (p) => x(p.chave) + x.bandwidth() / 2)
-          .attr('y', (p) => Math.min(y(p[campo]), p.util ? y(p['meta_' + campo]) : H) - 5)
+          .attr('y', (p) => y(p[campo]) - 5)
           .attr('text-anchor', 'middle').style('font-size', fs).style('font-weight', 600).style('fill', 'var(--color-fg)')
+          .style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').style('stroke-width', 3)
           .text((p) => M.fmt(p[campo]));
       },
     });
+    dash.draw('meta-g-conv', (el) => { el.textContent = M.f.agrupar === 'semana' ? 'Linha tracejada: meta de 1.000 por semana (200 por dia útil).' : 'Linha tracejada: meta de 200 por dia útil.'; });
+    dash.draw('meta-g-calls', (el) => { el.textContent = M.f.agrupar === 'semana' ? 'Linha tracejada: meta de 39 por semana (7,8 por dia útil).' : 'Linha tracejada: meta de 7,8 por dia útil (39 por semana).'; });
     dash.draw('g-conversas', barras('conversas', false, 'Conversas iniciadas'));
     dash.draw('g-calls', barras('calls_agendadas', true, 'Calls agendadas'));
 
@@ -491,11 +500,13 @@
         const passo = Math.ceil(pts.length / cabe);
         const mostra = pts.filter((p, i) => (pts.length - 1 - i) % passo === 0);
         g.selectAll('text.acc').data(mostra).join('text').attr('class', 'acc')
-          .attr('x', cx).attr('y', (p) => y(p.acc) + (p.acc >= p.dev ? -8 : 14)).attr('text-anchor', 'middle')
-          .style('font-weight', 600).style('fill', 'var(--color-fg)').text((p) => M.fmt(p.acc));
+          .attr('x', cx).attr('y', (p) => y(p.acc) - 9).attr('text-anchor', 'middle')
+          .style('font-weight', 600).style('fill', 'var(--color-fg)').style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').style('stroke-width', 3)
+          .text((p) => p.acc ? M.fmt(p.acc) : '');
         g.selectAll('text.dev').data(mostra).join('text').attr('class', 'dev')
-          .attr('x', cx).attr('y', (p) => y(p.dev) + (p.acc >= p.dev ? 14 : -8)).attr('text-anchor', 'middle')
-          .text((p) => fv(p.dev));
+          .attr('x', cx).attr('y', (p) => y(p.dev) - 9).attr('text-anchor', 'middle')
+          .style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').style('stroke-width', 3)
+          .text((p) => p.dev && Math.abs(y(p.dev) - y(p.acc)) > 14 ? fv(p.dev) : '');
         g.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H - m.b).style('fill', 'transparent')
           .on('pointermove', (ev) => {
             const [sx] = d3.pointer(ev, made.svg);
@@ -526,6 +537,7 @@
         td(g.util ? M.fmt(mc) : '');
         td(String(ag), g.util ? (ag >= ma ? 'ok' : 'bad') : '');
         td(g.util ? M.dec(ma) : '');
+        td(String(soma('sem_email')));
         ['respostas_coorte', 'segunda_coorte', 'respostas2_coorte', 'calls_coorte'].forEach((k) => td(String(soma(k))));
         tb.appendChild(tr);
       };

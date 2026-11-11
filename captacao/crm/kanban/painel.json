@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-10 21:37",
+ "gerado_em": "2026-11-10 21:39",
  "hoje": "2026-11-10",
  "metas": {
   "conversas_dia": 200,
@@ -20,6 +20,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -41,6 +42,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -62,6 +64,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -81,8 +84,9 @@
    "respostas_coorte": 41,
    "segunda_coorte": 39,
    "respostas2_coorte": 26,
-   "calls_coorte": 8,
+   "calls_coorte": 3,
    "calls_agendadas": 2,
+   "sem_email": 0,
    "calls_no_dia": 2,
    "feitas": 0,
    "faltou": 0,
@@ -104,6 +108,7 @@
    "respostas2_coorte": 1,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -124,7 +129,8 @@
    "segunda_coorte": 4,
    "respostas2_coorte": 1,
    "calls_coorte": 0,
-   "calls_agendadas": 1,
+   "calls_agendadas": 0,
+   "sem_email": 1,
    "calls_no_dia": 1,
    "feitas": 0,
    "faltou": 1,
@@ -144,8 +150,9 @@
    "respostas_coorte": 11,
    "segunda_coorte": 9,
    "respostas2_coorte": 5,
-   "calls_coorte": 1,
-   "calls_agendadas": 2,
+   "calls_coorte": 0,
+   "calls_agendadas": 0,
+   "sem_email": 2,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -167,6 +174,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -188,6 +196,7 @@
    "respostas2_coorte": 6,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 1,
    "feitas": 0,
    "faltou": 0,
@@ -208,7 +217,8 @@
    "segunda_coorte": 10,
    "respostas2_coorte": 4,
    "calls_coorte": 1,
-   "calls_agendadas": 5,
+   "calls_agendadas": 2,
+   "sem_email": 3,
    "calls_no_dia": 3,
    "feitas": 0,
    "faltou": 0,
@@ -230,6 +240,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 3,
    "feitas": 0,
    "faltou": 0,
@@ -251,6 +262,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -272,6 +284,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -293,6 +306,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -314,6 +328,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -335,6 +350,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -356,6 +372,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
+   "sem_email": 0,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -377,7 +394,7 @@
    "semana": "2026-11-02",
    "fim": "2026-11-08",
    "conversas": 589,
-   "calls_agendadas": 5,
+   "calls_agendadas": 2,
    "calls_realizadas": 0,
    "dias_uteis": 5
   },
@@ -385,7 +402,7 @@
    "semana": "2026-11-09",
    "fim": "2026-11-15",
    "conversas": 372,
-   "calls_agendadas": 5,
+   "calls_agendadas": 2,
    "calls_realizadas": 0,
    "dias_uteis": 2
   }
@@ -399,6 +416,7 @@
    "status": "a_confirmar",
    "marcada_em": "2026-10-26",
    "estimado": 1,
+   "email": "?",
    "obs": "Pediu para falar na hora pelo WhatsApp; resultado está no WhatsApp"
   },
   {
@@ -408,7 +426,8 @@
    "dia": "2026-11-04",
    "status": "a_confirmar",
    "marcada_em": "2026-11-04",
-   "estimado": 1,
+   "estimado": 0,
+   "email": "sim",
    "obs": "Aceitou conversa às 16h e mandou e-mail para o convite"
   },
   {
@@ -418,7 +437,8 @@
    "dia": "2026-11-04",
    "status": "a_confirmar",
    "marcada_em": "2026-11-04",
-   "estimado": 1,
+   "estimado": 0,
+   "email": "sim",
    "obs": "Convite enviado; não dá para ver no direct se a call aconteceu"
   },
   {
@@ -429,6 +449,7 @@
    "status": "nao_compareceu",
    "marcada_em": "2026-11-06",
    "estimado": 1,
+   "email": "?",
    "obs": "Combinou 15h e não entrou no Meet; mandamos \"Estou esperando aqui\" sem resposta"
   },
   {
@@ -439,6 +460,7 @@
    "status": "a_confirmar",
    "marcada_em": "2026-11-07",
    "estimado": 1,
+   "email": "?",
    "obs": "link enviado, sem resposta dela; confirmar"
   },
   {
@@ -449,6 +471,7 @@
    "status": "a_confirmar",
    "marcada_em": "2026-11-07",
    "estimado": 1,
+   "email": "?",
    "obs": "pediu o link às 8h01; confirmar se aconteceu"
   },
   {
@@ -459,6 +482,7 @@
    "status": "a_confirmar",
    "marcada_em": "2026-11-10",
    "estimado": 1,
+   "email": "?",
    "obs": "perguntou se seria pelo WhatsApp; confirmar se aconteceu"
   },
   {
@@ -469,6 +493,7 @@
    "status": "remarcar",
    "marcada_em": "2026-11-10",
    "estimado": 1,
+   "email": "?",
    "obs": "ela pediu remarcação; nova data não está no direct"
   },
   {
@@ -478,7 +503,8 @@
    "dia": "2026-11-11",
    "status": "marcada",
    "marcada_em": "2026-11-10",
-   "estimado": 1,
+   "estimado": 0,
+   "email": "sim",
    "obs": "convite enviado, ela confirmou"
   },
   {
@@ -488,7 +514,8 @@
    "dia": "2026-11-11",
    "status": "marcada",
    "marcada_em": "2026-11-10",
-   "estimado": 1,
+   "estimado": 0,
+   "email": "sim",
    "obs": "ela pediu para seguir pelo WhatsApp; confirmar lá"
   },
   {
@@ -499,6 +526,7 @@
    "status": "marcada",
    "marcada_em": "2026-11-10",
    "estimado": 1,
+   "email": "nao",
    "obs": "falta o e-mail para o convite"
   }
  ],
