@@ -1,0 +1,140 @@
+"""Painel de metas da captação (plano de GTM: 200 conversas por dia, 39 calls agendadas por semana).
+
+  python painel.py            gera painel.json nesta pasta, a partir do contatos.json
+  python painel.py --resumo   também imprime o dia e a semana
+
+Como cada número é contado (combinado com a thread de captação em 11/11/2026):
+- Conversa iniciada no dia: contato com enviado_em naquele dia (ou primeiro_em, para conversas vindas da caixa),
+  sem contar quem está em nao_entregue. Um nao_entregue lido no dia seguinte pode baixar o número de ontem.
+- Call agendada no dia: reuniao_marcada_em, o dia em que ela aceitou dia e hora. Reuniões anteriores ao campo
+  ganham uma data estimada (a menor entre a 1ª leitura que achou a reunião e o dia da call) e saem com estimado=1.
+  Remarcação não conta como novo agendamento.
+- Call no dia: reuniao_em. Status: marcada, feita, nao_compareceu, desmarcou, remarcar; "a confirmar" quando a
+  hora passou e ninguém registrou o resultado.
+- Semana: segunda a domingo, horário de Brasília.
+"""
+import json, os, sys
+from datetime import date, datetime, timedelta, timezone
+
+import contatos as C
+
+META_DIA = 200
+META_SEMANA = 39
+BRT = timezone(timedelta(hours=-3))
+SAIDA = os.path.join(C.AQUI, "painel.json")
+DIAS_PT = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
+
+
+def _d(s):
+    return date.fromisoformat(s[:10]) if s and len(s) >= 10 else None
+
+
+def _brt(iso_utc):
+    try:
+        return datetime.strptime(iso_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(BRT).date()
+    except (TypeError, ValueError):
+        return None
+
+
+def marcada_em(c):
+    """(data, estimado) do agendamento da call."""
+    if c.get("reuniao_marcada_em"):
+        return _d(c["reuniao_marcada_em"]), 0
+    cands = [_brt(h.get("em")) for h in c.get("historico", []) if h.get("etapa") in ("reuniao", "reuniao_feita")]
+    cands = [x for x in cands if x]
+    call = _d(c.get("reuniao_em"))
+    if call:
+        cands.append(call)
+    return (min(cands), 1) if cands else (None, 0)
+
+
+def status_call(c, agora):
+    st = c.get("reuniao_status") or "marcada"
+    if st == "marcada" and (c.get("reuniao_em") or "")[:16] <= agora:
+        return "a_confirmar"
+    return st
+
+
+def semana(d):
+    return d - timedelta(days=d.weekday())
+
+
+def montar():
+    cs = C.carregar()
+    agora = C.hoje_iso()
+    hoje = _d(agora)
+    conversas, nao_ent, agendadas, calls = {}, {}, {}, []
+    for c in cs.values():
+        if C.primeiro(c) < C.DATA_INICIO:
+            continue
+        d = _d(c.get("enviado_em") or c.get("primeiro_em"))
+        if d:
+            alvo = nao_ent if c.get("etapa") == "nao_entregue" else conversas
+            alvo[d] = alvo.get(d, 0) + 1
+        if c.get("reuniao_em") or c.get("etapa") in ("reuniao", "reuniao_feita"):
+            m, est = marcada_em(c)
+            if m:
+                agendadas[m] = agendadas.get(m, 0) + 1
+            calls.append({"contato": "@" + c["h"], "nome": c.get("nome", ""), "call_em": (c.get("reuniao_em") or "")[:16],
+                          "dia": (c.get("reuniao_em") or "")[:10], "status": status_call(c, agora) if c.get("reuniao_em") else "sem_data",
+                          "marcada_em": m.isoformat() if m else "", "estimado": est, "obs": c.get("reuniao_obs", "")})
+    calls.sort(key=lambda r: r["call_em"] or "9999")
+
+    # dias: do 1º envio até 7 dias à frente (para ver as calls que vêm)
+    inicio = min(list(conversas) + list(agendadas) + [hoje])
+    fim = max([hoje + timedelta(days=7)] + [_d(r["dia"]) for r in calls if r["dia"]])
+    dias = []
+    d = inicio
+    while d <= fim:
+        do_dia = [r for r in calls if r["dia"] == d.isoformat()]
+        conta = lambda st: sum(1 for r in do_dia if r["status"] == st)
+        dias.append({"data": d.isoformat(), "dia_semana": DIAS_PT[d.weekday()], "util": int(d.weekday() < 5),
+                     "futuro": int(d > hoje), "hoje": int(d == hoje),
+                     "conversas": conversas.get(d, 0), "nao_entregues": nao_ent.get(d, 0),
+                     "calls_agendadas": agendadas.get(d, 0),
+                     "calls_no_dia": sum(1 for r in do_dia if r["status"] != "desmarcou"),
+                     "feitas": conta("feita"), "faltou": conta("nao_compareceu"), "desmarcou": conta("desmarcou"),
+                     "a_confirmar": conta("a_confirmar"), "marcadas": conta("marcada") + conta("remarcar")})
+        d += timedelta(days=1)
+
+    semanas = {}
+    for r in dias:
+        if r["futuro"]:
+            continue
+        s = semana(_d(r["data"])).isoformat()
+        w = semanas.setdefault(s, {"semana": s, "fim": (semana(_d(r["data"])) + timedelta(days=6)).isoformat(),
+                                   "conversas": 0, "calls_agendadas": 0, "calls_realizadas": 0, "dias_uteis": 0})
+        w["conversas"] += r["conversas"]
+        w["calls_agendadas"] += r["calls_agendadas"]
+        w["calls_realizadas"] += r["feitas"]
+        w["dias_uteis"] += r["util"]
+    semanas = sorted(semanas.values(), key=lambda w: w["semana"])
+
+    f = C.funil(C.visiveis(C.carregar()))
+    st = [r["status"] for r in calls]
+    funil = [
+        {"ordem": 1, "etapa": "Abertura", "n": f["entregues"], "nota": "conversas iniciadas e entregues"},
+        {"ordem": 2, "etapa": "Resposta", "n": f["responderam_1a"], "nota": "responderam à 1ª mensagem"},
+        {"ordem": 3, "etapa": "Agendada", "n": len(calls), "nota": "call com dia e hora aceitos"},
+        {"ordem": 4, "etapa": "Realizada", "n": st.count("feita"), "nota": "call confirmada como feita"},
+        {"ordem": 5, "etapa": "Faltou", "n": st.count("nao_compareceu"), "nota": "não entrou na call"},
+        {"ordem": 6, "etapa": "Desmarcou", "n": st.count("desmarcou"), "nota": "desmarcou a call"},
+        {"ordem": 7, "etapa": "A confirmar", "n": st.count("a_confirmar"), "nota": "hora passou e o resultado não foi registrado"},
+    ]
+    out = {"gerado_em": agora, "hoje": hoje.isoformat(), "metas": {"conversas_dia": META_DIA, "calls_semana": META_SEMANA},
+           "dias": dias, "semanas": semanas, "calls": calls, "funil": funil}
+    with open(SAIDA, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+    return out
+
+
+if __name__ == "__main__":
+    o = montar()
+    print("painel.json gerado em", o["gerado_em"], "BRT")
+    if "--resumo" in sys.argv:
+        h = next(r for r in o["dias"] if r["hoje"])
+        w = o["semanas"][-1]
+        print(f"hoje {h['data']}: {h['conversas']}/{META_DIA} conversas, {h['calls_agendadas']} calls agendadas, {h['calls_no_dia']} calls no dia")
+        print(f"semana {w['semana']}: {w['calls_agendadas']}/{META_SEMANA} calls agendadas, {w['conversas']} conversas")
+        for x in o["funil"]:
+            print(f"  {x['etapa']}: {x['n']}")

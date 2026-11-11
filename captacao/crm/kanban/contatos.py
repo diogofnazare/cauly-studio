@@ -565,6 +565,9 @@ def mover(c, etapa, origem="auto", motivo=""):
         if not (ra is not None and rn is not None and rn > ra):
             return False
     c["etapa"] = etapa
+    if etapa in ("reuniao", "reuniao_feita") and not c.get("reuniao_marcada_em"):
+        # dia em que a call foi agendada (horário de Brasília); o painel de metas conta por esta data
+        c["reuniao_marcada_em"] = hoje_iso()[:10]
     if origem == "manual":
         c["manual"] = True
     c.setdefault("historico", []).append({"etapa": etapa, "em": AGORA(), "por": origem, **({"motivo": motivo} if motivo else {})})
@@ -718,7 +721,9 @@ def achar(cs, chave):
 
 
 def reunioes(rel):
-    """@ ou nome|AAAA-MM-DD HH:MM|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs"""
+    """@ ou nome|AAAA-MM-DD HH:MM|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs|marcada_em
+    marcada_em (opcional, AAAA-MM-DD): dia em que ela aceitou dia e hora. Sem ela, vale o dia da leitura.
+    Remarcação mantém a data original de agendamento e só troca reuniao_em."""
     cs = carregar()
     sem = []
     for l in open(rel, encoding="utf-8"):
@@ -737,6 +742,8 @@ def reunioes(rel):
         if len(p) > 4 and p[4]:
             c["reuniao_obs"] = p[4]
         mover(c, "reuniao_feita" if p[2] == "feita" else "reuniao", motivo="reunião encontrada (" + (p[3] if len(p) > 3 else "") + ")")
+        if len(p) > 5 and re.match(r"\d{4}-\d{2}-\d{2}$", p[5]):
+            c["reuniao_marcada_em"] = p[5]
     salvar(cs)
     print("reuniões sem contato no quadro:", sem)
     return cs
