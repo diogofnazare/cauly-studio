@@ -38,15 +38,35 @@ def ja_usados():
     return usados, ultima
 
 
+def candidatas(usados):
+    """Lista de 04/11 (só grupo B) e depois as listas novas (*candidatas-webdiet-v*.csv, da thread de leads):
+    grupo A primeiro, depois os B; grupo C fica de fora; privados ("a verificar (privado)") vão para o fim."""
+    vistos, abertos, privados = set(usados), [], []
+    arqs = [CAND] + sorted(glob.glob(os.path.join(AQUI, "*candidatas-webdiet-v*.csv")))
+    for i, f in enumerate(arqs):
+        rows = list(csv.DictReader(open(f, encoding="utf-8")))
+        if i == 0:
+            rows = [r for r in rows if r["grupo"].startswith("B")]
+        else:
+            rows = [r for r in rows if r["grupo"][:1] in "AB"]
+            rows.sort(key=lambda r: r["grupo"][:1])   # estável: A antes de B, mantendo a ordem da coleta
+        for r in rows:
+            h = norm(r["instagram"])
+            if not h or h in vistos:
+                continue
+            vistos.add(h)
+            (privados if "privado" in r.get("verificacao", "").lower() else abertos).append(r)
+    return abertos + privados
+
+
 def montar(dia, n=200, bloco=100):
     if dia.weekday() >= 5:
         sys.exit(f"{dia} é fim de semana: sem fila (o Diego não quer disparo no sábado ou domingo).")
     usados, ultima = ja_usados()
-    cand = [r for r in csv.DictReader(open(CAND, encoding="utf-8"))
-            if r["grupo"].startswith("B") and norm(r["instagram"]) not in usados]
+    cand = candidatas(usados)
     pega = cand[:n]
     if not pega:
-        sys.exit("Acabaram as candidatas do grupo B: é preciso uma nova coleta de perfis.")
+        sys.exit("Acabaram as candidatas: é preciso uma nova coleta de perfis (thread Ampliar lista de leads WebDiet).")
     ini = ultima + 1
     nome = os.path.join(AQUI, f"{dia.isoformat()}-fila-{ini}-{ini + len(pega) - 1}.csv")
     if glob.glob(os.path.join(AQUI, f"{dia.isoformat()}-fila-*.csv")) and "--extra" not in sys.argv:
