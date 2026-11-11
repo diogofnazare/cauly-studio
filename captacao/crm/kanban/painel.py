@@ -95,7 +95,7 @@ def montar():
             # REGRA (Diego, 10/11): agendada = horário aceito + e-mail do convite confirmado; conta no dia em que as duas coisas existem
             if C.agendada(c):
                 # dia da call agendada = dia da nossa confirmação (agendado_em); sem ela, o dia do e-mail (ver painel/coleta-calls.md)
-                dia_ag = _d(c.get("agendado_em")) or _d(c.get("email_confirmado_em")) or m
+                dia_ag = _d(c.get("agendado_em")) or _d(c.get("reuniao_marcada_em")) or _d(c.get("email_confirmado_em")) or m
                 if dia_ag:
                     agendadas[dia_ag] = agendadas.get(dia_ag, 0) + 1
             elif m:
