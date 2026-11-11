@@ -6,7 +6,9 @@
 Como cada número é contado (combinado com a thread de captação em 11/11/2026):
 - Conversa iniciada no dia: contato com enviado_em naquele dia (ou primeiro_em, para conversas vindas da caixa),
   sem contar quem está em nao_entregue. Um nao_entregue lido no dia seguinte pode baixar o número de ontem.
-- Call agendada no dia: reuniao_marcada_em, o dia em que ela aceitou dia e hora. Reuniões anteriores ao campo
+- Call agendada no dia (REGRA do Diego, 10/11: horário aceito + e-mail do convite confirmado): o dia em que as duas
+  coisas passaram a existir, email_confirmado_em (contatos.agendada). Sem e-mail confirmado não conta (sem_email).
+  reuniao_marcada_em é o dia em que ela aceitou dia e hora. Reuniões anteriores ao campo
   ganham uma data estimada (a menor entre a 1ª leitura que achou a reunião e o dia da call) e saem com estimado=1.
   Remarcação não conta como novo agendamento.
 - Call no dia: reuniao_em. Status: marcada, feita, nao_compareceu, desmarcou, remarcar; "a confirmar" quando a
@@ -65,7 +67,7 @@ def montar():
     agora = C.hoje_iso()
     hoje = _d(agora)
     conversas, nao_ent, agendadas, calls = {}, {}, {}, []
-    resp_coorte, seg_coorte, resp2_coorte, ag_coorte = {}, {}, {}, {}
+    resp_coorte, seg_coorte, resp2_coorte, ag_coorte, sem_email = {}, {}, {}, {}, {}
     reu = ("reuniao", "reuniao_feita")
     for c in cs.values():
         if C.primeiro(c) < C.DATA_INICIO:
@@ -86,15 +88,21 @@ def montar():
                     seg_coorte[d] = seg_coorte.get(d, 0) + 1
                 if s2 and ((c.get("n_dela") or 0) >= 2 or c.get("etapa") in ("conversando",) + reu):
                     resp2_coorte[d] = resp2_coorte.get(d, 0) + 1
-                if c.get("reuniao_em") or c.get("etapa") in reu:
+                if C.agendada(c):
                     ag_coorte[d] = ag_coorte.get(d, 0) + 1
         if c.get("reuniao_em") or c.get("etapa") in ("reuniao", "reuniao_feita"):
             m, est = marcada_em(c)
-            if m:
-                agendadas[m] = agendadas.get(m, 0) + 1
+            # REGRA (Diego, 10/11): agendada = horário aceito + e-mail do convite confirmado; conta no dia em que as duas coisas existem
+            if C.agendada(c):
+                dia_ag = _d(c.get("email_confirmado_em")) or m
+                if dia_ag:
+                    agendadas[dia_ag] = agendadas.get(dia_ag, 0) + 1
+            elif m:
+                sem_email[m] = sem_email.get(m, 0) + 1
             calls.append({"contato": "@" + c["h"], "nome": c.get("nome", ""), "call_em": (c.get("reuniao_em") or "")[:16],
                           "dia": (c.get("reuniao_em") or "")[:10], "status": status_call(c, agora) if c.get("reuniao_em") else "sem_data",
-                          "marcada_em": m.isoformat() if m else "", "estimado": est, "obs": c.get("reuniao_obs", "")})
+                          "marcada_em": m.isoformat() if m else "", "estimado": est,
+                          "email": "confirmado" if C.agendada(c) else (c.get("email") or "falta"), "obs": c.get("reuniao_obs", "")})
     calls.sort(key=lambda r: r["call_em"] or "9999")
 
     # dias: do 1º envio até 7 dias à frente (para ver as calls que vêm)
@@ -110,7 +118,7 @@ def montar():
                      "semana": semana(d).isoformat(),
                      "conversas": conversas.get(d, 0), "nao_entregues": nao_ent.get(d, 0),
                      "respostas_coorte": resp_coorte.get(d, 0), "segunda_coorte": seg_coorte.get(d, 0), "respostas2_coorte": resp2_coorte.get(d, 0), "calls_coorte": ag_coorte.get(d, 0),
-                     "calls_agendadas": agendadas.get(d, 0),
+                     "calls_agendadas": agendadas.get(d, 0), "sem_email": sem_email.get(d, 0),
                      "calls_no_dia": sum(1 for r in do_dia if r["status"] != "desmarcou"),
                      "feitas": conta("feita"), "faltou": conta("nao_compareceu"), "desmarcou": conta("desmarcou"),
                      "a_confirmar": conta("a_confirmar"), "marcadas": conta("marcada") + conta("remarcar")})
