@@ -65,7 +65,7 @@ def montar():
     agora = C.hoje_iso()
     hoje = _d(agora)
     conversas, nao_ent, agendadas, calls = {}, {}, {}, []
-    resp_coorte, resp2_coorte, ag_coorte = {}, {}, {}
+    resp_coorte, seg_coorte, resp2_coorte, ag_coorte = {}, {}, {}, {}
     reu = ("reuniao", "reuniao_feita")
     for c in cs.values():
         if C.primeiro(c) < C.DATA_INICIO:
@@ -79,9 +79,12 @@ def montar():
                 r1 = ((c.get("n_dela") or 0) >= 1 and c.get("etapa") != "enviada") or c.get("etapa") in reu
                 if r1:
                     resp_coorte[d] = resp_coorte.get(d, 0) + 1
-                # respondeu à 2ª: mesma regra de "Responderam a 2ª" no funil do CRM
-                if r1 and ((c.get("n_dela") or 0) >= 2 and ((c.get("n_nossas") or 0) >= 2 or (C.RANK.get(c.get("etapa") or "") or -1) >= 2)) \
-                        or c.get("etapa") in ("conversando",) + reu:
+                # 2ª mensagem = a nossa mensagem depois que ela respondeu à 1ª; respondeu à 2ª = escreveu depois dela
+                # (mesmas regras de "Receberam a 2ª" e "Responderam a 2ª" do funil do CRM; contagens, não a ordem exata)
+                s2 = r1 and ((c.get("n_nossas") or 0) >= 2 or (C.RANK.get(c.get("etapa") or "") or -1) >= 2 or c.get("etapa") in reu)
+                if s2:
+                    seg_coorte[d] = seg_coorte.get(d, 0) + 1
+                if s2 and ((c.get("n_dela") or 0) >= 2 or c.get("etapa") in ("conversando",) + reu):
                     resp2_coorte[d] = resp2_coorte.get(d, 0) + 1
                 if c.get("reuniao_em") or c.get("etapa") in reu:
                     ag_coorte[d] = ag_coorte.get(d, 0) + 1
@@ -106,7 +109,7 @@ def montar():
                      "futuro": int(d > hoje), "hoje": int(d == hoje),
                      "semana": semana(d).isoformat(),
                      "conversas": conversas.get(d, 0), "nao_entregues": nao_ent.get(d, 0),
-                     "respostas_coorte": resp_coorte.get(d, 0), "respostas2_coorte": resp2_coorte.get(d, 0), "calls_coorte": ag_coorte.get(d, 0),
+                     "respostas_coorte": resp_coorte.get(d, 0), "segunda_coorte": seg_coorte.get(d, 0), "respostas2_coorte": resp2_coorte.get(d, 0), "calls_coorte": ag_coorte.get(d, 0),
                      "calls_agendadas": agendadas.get(d, 0),
                      "calls_no_dia": sum(1 for r in do_dia if r["status"] != "desmarcou"),
                      "feitas": conta("feita"), "faltou": conta("nao_compareceu"), "desmarcou": conta("desmarcou"),

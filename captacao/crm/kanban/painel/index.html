@@ -64,13 +64,20 @@
   .mc details summary { cursor: pointer; color: var(--color-fg-muted); }
   .mc details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-xs); max-width: 75ch; }
   .mc [data-dash-source-state=refreshing] { opacity: .5; }
+  .mc .legenda i.ok { height: 10px; width: 10px; border: 0; background: var(--color-ok); }
+  .mc .legenda i.bad { height: 10px; width: 10px; border: 0; background: var(--color-bad); }
+  .mc .cmp { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--cds-gap-md); align-items: baseline; font-variant-numeric: tabular-nums; }
+  .mc .cmp dt { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .04em; }
+  .mc .cmp dd { margin: 0; font-family: var(--font-anthropic-serif); font-size: 1.7rem; line-height: 1.15; }
+  .mc .diff { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .mc .def { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); grid-column: 1 / -1; margin-top: -4px; }
 </style>
 
 <div class="mc">
   <header id="topo">
     <h1>Metas da captação</h1>
     <p class="lead" data-draw="resumo">—</p>
-    <p class="sub">Plano de GTM: 200 conversas iniciadas por dia útil e 39 calls agendadas por semana (7,8 por dia útil). <span data-draw="gerado">—</span></p>
+    <p class="sub">Meta diária, de segunda a sexta: 200 conversas iniciadas e 7,8 calls agendadas (39 por semana, ou seja, 8 em quatro dias e 7 em um). Sábado e domingo contam, mas não têm meta. <span data-draw="gerado">—</span></p>
   </header>
 
   <div class="filtros" id="filtros" role="group" aria-label="Filtro de período">
@@ -103,27 +110,35 @@
     </div>
   </div>
 
-  <section id="metas">
-    <h2>Metas no período <span data-draw="periodo-txt">—</span></h2>
+  <section id="sonho">
+    <h2>O que deveríamos ter feito e o que fizemos <span data-draw="periodo-txt">—</span></h2>
     <div class="tiles">
-      <div class="card" id="tile-conversas">
+      <div class="card" id="sonho-conversas">
         <span class="label">Conversas iniciadas</span>
-        <span class="big"><span data-draw="t-conversas" data-source="dias">—</span> <small>de <span data-draw="t-meta-conv">—</span></small></span>
+        <dl class="cmp">
+          <dt>Deveríamos</dt><dd data-draw="d-conv">—</dd>
+          <dt>Fizemos</dt><dd data-draw="f-conv" data-source="dias">—</dd>
+        </dl>
         <div class="meter"><span data-draw="m-conversas"></span></div>
-        <p class="hint">Primeira mensagem entregue no direct. Meta de 200 por dia útil que já passou. <span data-draw="t-media-conv">—</span></p>
+        <p class="diff" data-draw="x-conv">—</p>
+        <p class="hint">Primeira mensagem nossa entregue no direct, contada no dia do envio.</p>
       </div>
-      <div class="card" id="tile-agendadas">
+      <div class="card" id="sonho-calls">
         <span class="label">Calls agendadas</span>
-        <span class="big"><span data-draw="t-agendadas" data-source="dias">—</span> <small>de <span data-draw="t-meta-calls">—</span></small></span>
+        <dl class="cmp">
+          <dt>Deveríamos</dt><dd data-draw="d-calls">—</dd>
+          <dt>Fizemos</dt><dd data-draw="f-calls" data-source="dias">—</dd>
+        </dl>
         <div class="meter"><span data-draw="m-agendadas"></span></div>
-        <p class="hint">Contadas no dia em que ela aceitou dia e hora. Meta de 39 por semana, 7,8 por dia útil. <span data-draw="t-media-calls">—</span></p>
+        <p class="diff" data-draw="x-calls">—</p>
+        <p class="hint">Contadas no dia em que a call foi agendada (o dia em que ela aceitou dia e hora), não no dia da call.</p>
       </div>
     </div>
   </section>
 
-  <section id="acumulado">
-    <h2>Somando dia a dia contra a meta</h2>
-    <div class="legenda" aria-hidden="true"><span><i class="barra"></i>no dia</span><span><i class="real"></i>acumulado</span><span><i class="meta"></i>meta acumulada</span></div>
+  <section id="diario">
+    <h2 data-draw="diario-titulo">Dia a dia contra a meta</h2>
+    <div class="legenda" aria-hidden="true"><span><i class="ok"></i>bateu a meta</span><span><i class="bad"></i>abaixo da meta</span><span><i class="barra"></i>fim de semana, sem meta</span><span><i class="meta"></i>meta</span></div>
     <div class="dois">
       <div class="card" id="graf-conversas">
         <h3>Conversas iniciadas</h3>
@@ -136,23 +151,46 @@
     </div>
   </section>
 
+  <section id="acumulado">
+    <h2>Somando no período: deveríamos e fizemos</h2>
+    <div class="legenda" aria-hidden="true"><span><i class="real"></i>fizemos</span><span><i class="meta"></i>deveríamos</span></div>
+    <div class="dois">
+      <div class="card" id="acc-conversas">
+        <h3>Conversas iniciadas, acumulado</h3>
+        <div class="chart" data-draw="a-conversas" data-source="dias"></div>
+      </div>
+      <div class="card" id="acc-calls">
+        <h3>Calls agendadas, acumulado</h3>
+        <div class="chart" data-draw="a-calls" data-source="dias"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="funil">
     <h2>Funil até a call</h2>
     <p class="lead" data-draw="funil-txt">—</p>
-    <p class="hint">Segue as conversas iniciadas no período, mesmo que a resposta ou a call tenha vindo depois. A porcentagem compara com a etapa anterior. As conversas dos últimos dias ainda podem responder, então as taxas recentes tendem a subir.</p>
     <div class="funil" data-draw="funil" data-source="dias"></div>
+    <ul class="hint">
+      <li>Responderam à 1ª: ela escreveu depois da nossa primeira mensagem (resposta automática não conta).</li>
+      <li>Receberam a 2ª: depois da resposta dela, mandamos a nossa segunda mensagem.</li>
+      <li>Responderam à 2ª: ela escreveu de novo depois da nossa segunda mensagem.</li>
+      <li>Marcaram call: aceitou dia e hora.</li>
+      <li>Segue as conversas iniciadas no período, mesmo que a resposta tenha vindo depois; as conversas dos últimos dias ainda podem responder. A porcentagem compara com a etapa anterior.</li>
+    </ul>
   </section>
 
   <section id="tabela">
     <h2 data-draw="tabela-titulo">Dia a dia</h2>
-    <p class="hint">Conversas iniciadas e calls agendadas em cada dia, e o que aconteceu depois com as conversas daquele dia. Fins de semana e dias por vir em tom mais claro.</p>
     <div class="scroll">
       <table data-source="dias" data-row-key="data">
         <thead><tr>
           <th data-field="data">Período</th>
           <th class="n" data-field="conversas">Conversas iniciadas</th>
+          <th class="n">Meta</th>
           <th class="n" data-field="calls_agendadas">Calls agendadas</th>
+          <th class="n">Meta</th>
           <th class="n" data-field="respostas_coorte">Responderam à 1ª</th>
+          <th class="n" data-field="segunda_coorte">Receberam a 2ª</th>
           <th class="n" data-field="respostas2_coorte">Responderam à 2ª</th>
           <th class="n" data-field="calls_coorte">Marcaram call</th>
         </tr></thead>
@@ -164,10 +202,10 @@
   <details id="como-contamos">
     <summary>Como cada número é contado</summary>
     <ul>
-      <li>Conversa iniciada: primeira mensagem entregue no direct naquele dia. Perfis que não aceitam mensagem não contam, e um "não entregue" visto na leitura do dia seguinte pode baixar o número de ontem.</li>
-      <li>Call agendada: conta no dia em que a nutricionista aceitou dia e hora, seja qual for a data da call. Remarcação não conta de novo. As calls anteriores a 11/11 têm essa data estimada.</li>
-      <li>Metas do período: 200 conversas e 7,8 calls agendadas por dia útil já passado. Fins de semana não somam meta, mas o que for feito neles conta.</li>
-      <li>Funil: das conversas iniciadas no período, quantas responderam à 1ª mensagem, quantas responderam à 2ª e quantas marcaram call. Por isso "marcaram call" pode diferir de "calls agendadas", que conta pelo dia do agendamento.</li>
+      <li>Conversa iniciada: nossa primeira mensagem entregue no direct, no dia do envio. Perfis que não aceitam mensagem não contam.</li>
+      <li>Call agendada: conta no dia em que foi agendada, seja qual for a data da call. Remarcação não conta de novo. As calls anteriores a 11/11 têm essa data estimada.</li>
+      <li>Metas: 200 conversas e 7,8 calls por dia útil (segunda a sexta) do período, até hoje. O que for feito no fim de semana conta para o resultado.</li>
+      <li>As datas de envio de 03/11 a 08/11 vêm das filas do dia e algumas são aproximadas; as respostas vêm da leitura da caixa de entrada pelo PC. Os dados estão em conferência com o Instagram.</li>
       <li>Os dados vêm do CRM da captação e são atualizados a cada rodada de envio e a cada leitura da caixa de entrada.</li>
     </ul>
   </details>
@@ -176,15 +214,15 @@
 <script>
   window.MC = {
     META_DIA: 200,
-    META_SEMANA: 39,
-    META_CALL: 0.028,
+    META_CALLS_DIA: 39 / 5,
     INICIO: '2026-11-01',
     f: { periodo: 'tudo', de: '', ate: '', agrupar: 'dia' },
     dm: (s) => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '',
     fmt: (n) => d3.format(',')(Math.round(n)).replace(/,/g, '.'),
+    dec: (x) => (Math.round(x * 10) / 10).toString().replace('.', ','),
     pct: (x) => x == null || !isFinite(x) ? '—' : d3.format('.1f')(x * 100).replace('.', ',') + '%',
-    DESENHOS: ['resumo', 'periodo-txt', 't-conversas', 't-meta-conv', 'm-conversas', 't-media-conv', 't-agendadas', 't-meta-calls', 'm-agendadas',
-      't-media-calls', 'g-conversas', 'g-calls', 'funil-txt', 'funil', 'tabela-titulo', 'tabela-dias'],
+    DESENHOS: ['resumo', 'periodo-txt', 'd-conv', 'f-conv', 'm-conversas', 'x-conv', 'd-calls', 'f-calls', 'm-agendadas', 'x-calls',
+      'diario-titulo', 'g-conversas', 'g-calls', 'a-conversas', 'a-calls', 'funil-txt', 'funil', 'tabela-titulo', 'tabela-dias'],
   };
 
   dash.loader('dias', {
@@ -229,14 +267,15 @@
       const linhas = ds.filter((r) => r.data >= fx.de && r.data <= fx.ate && !N(r.futuro));
       const soma = (k) => linhas.reduce((a, r) => a + N(r[k]), 0);
       const uteis = linhas.filter((r) => N(r.util)).length;
-      const o = { fx, linhas, uteis, conv: soma('conversas'), ag: soma('calls_agendadas'), naoent: soma('nao_entregues'),
-        r1: soma('respostas_coorte'), r2: soma('respostas2_coorte'), virou: soma('calls_coorte') };
+      const o = { fx, linhas, uteis, conv: soma('conversas'), ag: soma('calls_agendadas'),
+        r1: soma('respostas_coorte'), s2: soma('segunda_coorte'), r2: soma('respostas2_coorte'), virou: soma('calls_coorte') };
       o.metaConv = uteis * M.META_DIA;
-      o.metaCalls = uteis * M.META_SEMANA / 5;
+      o.metaCalls = uteis * M.META_CALLS_DIA;
       o.passos = [
         { nome: 'Conversas iniciadas', n: o.conv, tx: null },
-        { nome: 'Responderam à 1ª mensagem', n: o.r1, tx: o.conv ? o.r1 / o.conv : null },
-        { nome: 'Responderam à 2ª mensagem', n: o.r2, tx: o.r1 ? o.r2 / o.r1 : null },
+        { nome: 'Responderam à 1ª', n: o.r1, tx: o.conv ? o.r1 / o.conv : null },
+        { nome: 'Receberam a 2ª', n: o.s2, tx: o.r1 ? o.s2 / o.r1 : null },
+        { nome: 'Responderam à 2ª', n: o.r2, tx: o.s2 ? o.r2 / o.s2 : null },
         { nome: 'Marcaram call', n: o.virou, tx: o.r2 ? o.virou / o.r2 : null },
       ];
       const comTaxa = o.passos.filter((p) => p.tx != null);
@@ -272,7 +311,6 @@
     const R = () => window.MC.resumo();
     const txt = (name, fn) => dash.draw(name, (el) => { const r = R(); el.textContent = r ? fn(r) : '—'; });
     const nomePeriodo = (r) => r.fx.de === r.fx.ate ? M.dm(r.fx.de) : M.dm(r.fx.de) + ' a ' + M.dm(r.fx.ate);
-    const dec = (x) => d3.format('.1f')(x).replace('.', ',');
 
     dash.draw('gerado', (el) => {
       const d = dash.data('dias');
@@ -280,29 +318,34 @@
       el.textContent = g ? 'Dados do CRM de ' + M.dm(g) + ' às ' + String(g).slice(11, 16) + '.' : '';
     });
 
-    txt('periodo-txt', (r) => '(' + nomePeriodo(r) + ')');
-    txt('resumo', (r) => 'De ' + nomePeriodo(r) + ': ' + M.fmt(r.conv) + ' conversas iniciadas de ' + M.fmt(r.metaConv) +
-      ' e ' + r.ag + ' calls agendadas de ' + d3.format('.0f')(r.metaCalls) + '.' +
-      (r.pior && r.conv >= 20 ? ' A maior perda do funil está em "' + r.pior.nome.toLowerCase() + '", onde passam ' + M.pct(r.pior.tx) + '.' : ''));
+    txt('periodo-txt', (r) => '(' + nomePeriodo(r) + ', ' + r.uteis + (r.uteis === 1 ? ' dia útil)' : ' dias úteis)'));
+    txt('resumo', (r) => 'De ' + nomePeriodo(r) + ' deveríamos ter iniciado ' + M.fmt(r.metaConv) + ' conversas e iniciamos ' + M.fmt(r.conv) +
+      '; deveríamos ter agendado ' + M.dec(r.metaCalls) + ' calls e agendamos ' + r.ag + '.');
 
     const meter = (el, v, meta) => {
       const x = meta ? Math.min(1, v / meta) : 0;
       el.style.width = (x * 100) + '%';
       el.className = x >= 1 ? 'ok' : x >= .6 ? 'warn' : 'bad';
     };
-    txt('t-conversas', (r) => M.fmt(r.conv));
-    txt('t-meta-conv', (r) => M.fmt(r.metaConv));
+    const diff = (el, fez, dev, casas) => {
+      if (!dev) { el.textContent = 'Sem dia útil no período, então sem meta.'; el.className = 'diff'; return; }
+      const d = fez - dev;
+      el.textContent = (d >= 0 ? 'Acima da meta em ' : 'Faltaram ') + (casas ? M.dec(Math.abs(d)) : M.fmt(Math.abs(d))) + ' (' + d3.format('.0f')(fez / dev * 100) + '% da meta).';
+      el.className = 'diff ' + (d >= 0 ? 'ok' : 'bad');
+    };
+    txt('d-conv', (r) => M.fmt(r.metaConv));
+    txt('f-conv', (r) => M.fmt(r.conv));
     dash.draw('m-conversas', (el) => { const r = R(); if (r) meter(el, r.conv, r.metaConv); else el.style.width = '0'; });
-    txt('t-media-conv', (r) => r.uteis ? 'Média de ' + M.fmt(r.conv / r.uteis) + ' por dia útil.' : '');
-    txt('t-agendadas', (r) => String(r.ag));
-    txt('t-meta-calls', (r) => d3.format('.0f')(r.metaCalls));
+    dash.draw('x-conv', (el) => { const r = R(); if (r) diff(el, r.conv, r.metaConv, false); else el.textContent = '—'; });
+    txt('d-calls', (r) => M.dec(r.metaCalls));
+    txt('f-calls', (r) => String(r.ag));
     dash.draw('m-agendadas', (el) => { const r = R(); if (r) meter(el, r.ag, r.metaCalls); else el.style.width = '0'; });
-    txt('t-media-calls', (r) => r.uteis ? 'Média de ' + dec(r.ag / r.uteis) + ' por dia útil.' : '');
+    dash.draw('x-calls', (el) => { const r = R(); if (r) diff(el, r.ag, r.metaCalls, true); else el.textContent = '—'; });
 
     txt('funil-txt', (r) => {
       if (!r.conv) return 'Nenhuma conversa iniciada neste período.';
-      return 'Das ' + M.fmt(r.conv) + ' conversas iniciadas, ' + r.virou + ' marcaram call: ' + M.pct(r.txFinal) + ', contra 2,8% do plano.' +
-        (r.pior ? ' A etapa que mais perde é "' + r.pior.nome.toLowerCase() + '" (' + M.pct(r.pior.tx) + ' da etapa anterior).' : '');
+      return 'Das ' + M.fmt(r.conv) + ' conversas iniciadas, ' + r.virou + ' marcaram call (' + M.pct(r.txFinal) + '; o plano pede 2,8%).' +
+        (r.pior ? ' A etapa que mais perde é "' + r.pior.nome.toLowerCase() + '": passam ' + M.pct(r.pior.tx) + ' da etapa anterior.' : '');
     });
 
     dash.draw('funil', (el) => {
@@ -333,117 +376,165 @@
     });
 
     const grupos = (r) => {
-      if (M.f.agrupar !== 'semana') return r.linhas.map((x) => ({ chave: x.data, rot: x.dia_semana + ' ' + M.dm(x.data), rows: [x], dia: x }));
+      const meta = (rows, k) => rows.filter((x) => N(x.util)).length * k;
+      const mk = (chave, rot, rows, dia) => ({ chave, rot, rows, dia, util: rows.filter((x) => N(x.util)).length,
+        conversas: rows.reduce((a, x) => a + N(x.conversas), 0), calls_agendadas: rows.reduce((a, x) => a + N(x.calls_agendadas), 0),
+        meta_conversas: meta(rows, M.META_DIA), meta_calls_agendadas: meta(rows, M.META_CALLS_DIA) });
+      if (M.f.agrupar !== 'semana') return r.linhas.map((x) => mk(x.data, x.dia_semana + ' ' + M.dm(x.data), [x], x));
       const m = new Map();
       r.linhas.forEach((x) => { if (!m.has(x.semana)) m.set(x.semana, []); m.get(x.semana).push(x); });
-      return [...m.entries()].map(([s, rows]) => ({ chave: 'sem-' + s, rot: 'semana de ' + M.dm(s), rows }));
+      return [...m.entries()].map(([s, rows]) => mk('sem-' + s, 'semana de ' + M.dm(s), rows, null));
+    };
+    dash.draw('diario-titulo', (el) => { el.textContent = M.f.agrupar === 'semana' ? 'Semana a semana contra a meta' : 'Dia a dia contra a meta'; });
+
+    const base = (el, made, H) => {
+      const svg = d3.select(made.svg);
+      svg.selectAll('*').remove();
+      made.tip.hidden = true;
+      const W = Math.max(260, el.clientWidth);
+      svg.attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%');
+      return { svg, W };
+    };
+    const montar = (rotulo) => (el) => {
+      const tip = document.createElement('div');
+      tip.className = 'tip';
+      tip.hidden = true;
+      const svg = d3.create('svg').attr('role', 'img').attr('aria-label', rotulo).node();
+      el.append(svg, tip);
+      return { svg, tip };
+    };
+    const eixos = (g, x, y, W, H, m, pts, fmtY) => {
+      g.append('g').attr('transform', `translate(${m.l},0)`)
+        .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(fmtY))
+        .call((a) => { a.select('.domain').remove(); a.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+      const passo = Math.ceil(pts.length / Math.max(1, Math.floor((W - m.l) / 46)));
+      g.append('g').attr('transform', `translate(0,${H - m.b})`)
+        .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat((k, i) => (pts.length - 1 - i) % passo === 0 ? M.dm(k.startsWith('sem-') ? k.slice(4) : k) : ''))
+        .call((a) => a.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    };
+    const margemEsq = (svg, y, fmtY) => {
+      const probe = svg.append('text').text(fmtY(y.ticks(4).slice(-1)[0]));
+      const w = probe.node().getComputedTextLength() || 30;
+      probe.remove();
+      return Math.ceil(w + 10);
+    };
+    const dica = (el, made, ev, texto) => {
+      const [px, py] = d3.pointer(ev, el);
+      made.tip.hidden = false;
+      made.tip.textContent = texto;
+      made.tip.style.left = Math.max(0, Math.min(px + 10, el.clientWidth - made.tip.offsetWidth - 4)) + 'px';
+      made.tip.style.top = Math.max(0, py - 36) + 'px';
     };
 
-    const grafico = (campo, metaDia, rotulo, casas) => ({
-      mount: (el) => {
-        const tip = document.createElement('div');
-        tip.className = 'tip';
-        tip.hidden = true;
-        const svg = d3.create('svg').attr('role', 'img').attr('aria-label', rotulo + ' por período e acumulado, contra a meta acumulada').node();
-        el.append(svg, tip);
-        return { svg, tip };
-      },
+    // barras do dia (ou da semana), cada uma com o valor escrito e um traço com a meta daquele dia
+    const barras = (campo, casas, rotulo) => ({
+      mount: montar(rotulo + ' por dia, com a meta de cada dia'),
       update: (el, made) => {
         const r = R();
-        const svg = d3.select(made.svg);
-        svg.selectAll('*').remove();
-        made.tip.hidden = true;
-        if (!r) { if (dash.data('dias').status === 'error') svg.attr('viewBox', '0 0 300 40').append('text').attr('y', 20).text('Falha ao carregar.'); return; }
-        const fm = (v) => casas ? dec(v) : M.fmt(v);
-        let acc = 0, accMeta = 0;
-        const pts = grupos(r).map((g) => {
-          const v = g.rows.reduce((a, x) => a + N(x[campo]), 0);
-          acc += v; accMeta += g.rows.filter((x) => N(x.util)).length * metaDia;
-          return { chave: g.chave, rot: g.rot, v, acc, meta: accMeta };
-        });
-        const W = Math.max(260, el.clientWidth), H = 230, m = { t: 22, r: 10, b: 30, l: 10 };
-        const ymax = Math.max(1, d3.max(pts, (p) => Math.max(p.acc, p.meta)) || 1);
-        const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
-        svg.attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%');
-        const probe = svg.append('text').text(M.fmt(y.ticks(4).slice(-1)[0]));
-        m.l = Math.ceil((probe.node().getComputedTextLength() || 30) + 10);
-        probe.remove();
-        const x = d3.scaleBand().domain(pts.map((p) => p.chave)).range([m.l, W - m.r]).padding(0.25);
+        const { svg, W } = base(el, made, 250);
+        if (!r) { if (dash.data('dias').status === 'error') svg.append('text').attr('y', 20).text('Falha ao carregar.'); return; }
+        const H = 250, m = { t: 20, r: 6, b: 30, l: 10 };
+        const pts = grupos(r);
+        const fmtY = (v) => M.fmt(v);
+        const y = d3.scaleLinear().domain([0, Math.max(1, d3.max(pts, (p) => Math.max(p[campo], p['meta_' + campo])) || 1)]).nice().range([H - m.b, m.t]);
+        m.l = margemEsq(svg, y, fmtY);
+        const x = d3.scaleBand().domain(pts.map((p) => p.chave)).range([m.l, W - m.r]).padding(0.2);
         const g = svg.append('g');
-        g.append('g').attr('transform', `translate(${m.l},0)`)
-          .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat((v) => M.fmt(v)))
-          .call((a) => { a.select('.domain').remove(); a.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
-        const passo = Math.ceil(pts.length / Math.max(1, Math.floor((W - m.l) / 52)));
-        g.append('g').attr('transform', `translate(0,${H - m.b})`)
-          .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat((k, i) => (pts.length - 1 - i) % passo === 0 ? M.dm(k.startsWith('sem-') ? k.slice(4) : k) : ''))
-          .call((a) => a.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
-        g.selectAll('rect').data(pts).join('rect')
+        eixos(g, x, y, W, H, m, pts, fmtY);
+        const cor = (p) => !p.util ? 'var(--cds-chart-muted)' : p[campo] >= p['meta_' + campo] ? 'var(--color-ok)' : 'var(--color-bad)';
+        g.selectAll('rect.b').data(pts).join('rect').attr('class', 'b')
           .attr('x', (p) => x(p.chave)).attr('width', x.bandwidth())
-          .attr('y', (p) => y(p.v)).attr('height', (p) => y(0) - y(p.v)).attr('rx', 2)
-          .style('fill', 'var(--cds-chart-muted)');
+          .attr('y', (p) => y(p[campo])).attr('height', (p) => y(0) - y(p[campo])).attr('rx', 2)
+          .style('fill', cor).style('opacity', (p) => p.util ? 0.85 : 0.7)
+          .on('pointermove', (ev, p) => dica(el, made, ev, p.rot + ': ' + M.fmt(p[campo]) + (p.util ? ' de ' + (casas ? M.dec(p['meta_' + campo]) : M.fmt(p['meta_' + campo])) + ' (meta)' : ' (sem meta)')))
+          .on('pointerleave', () => { made.tip.hidden = true; });
+        g.selectAll('line.meta').data(pts.filter((p) => p.util)).join('line').attr('class', 'meta')
+          .attr('x1', (p) => x(p.chave) - 2).attr('x2', (p) => x(p.chave) + x.bandwidth() + 2)
+          .attr('y1', (p) => y(p['meta_' + campo])).attr('y2', (p) => y(p['meta_' + campo]))
+          .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2).style('stroke-dasharray', '4 2');
+        const fs = x.bandwidth() < 18 ? '9px' : null;
+        g.selectAll('text.v').data(pts).join('text').attr('class', 'v')
+          .attr('x', (p) => x(p.chave) + x.bandwidth() / 2)
+          .attr('y', (p) => Math.min(y(p[campo]), p.util ? y(p['meta_' + campo]) : H) - 5)
+          .attr('text-anchor', 'middle').style('font-size', fs).style('font-weight', 600).style('fill', 'var(--color-fg)')
+          .text((p) => M.fmt(p[campo]));
+      },
+    });
+    dash.draw('g-conversas', barras('conversas', false, 'Conversas iniciadas'));
+    dash.draw('g-calls', barras('calls_agendadas', true, 'Calls agendadas'));
+
+    // acumulado: linha do que fizemos e linha do que deveríamos, com o valor em cada ponto
+    const acumulado = (campo, casas, rotulo) => ({
+      mount: montar(rotulo + ' somadas no período, contra o que deveríamos ter feito'),
+      update: (el, made) => {
+        const r = R();
+        const { svg, W } = base(el, made, 250);
+        if (!r) { if (dash.data('dias').status === 'error') svg.append('text').attr('y', 20).text('Falha ao carregar.'); return; }
+        const H = 250, m = { t: 22, r: 18, b: 30, l: 10 };
+        let acc = 0, dev = 0;
+        const pts = grupos(r).map((p) => { acc += p[campo]; dev += p['meta_' + campo]; return { chave: p.chave, rot: p.rot, acc, dev }; });
+        const fmtY = (v) => M.fmt(v);
+        const fv = (v) => casas ? M.dec(v) : M.fmt(v);
+        const y = d3.scaleLinear().domain([0, Math.max(1, d3.max(pts, (p) => Math.max(p.acc, p.dev)) || 1)]).nice().range([H - m.b, m.t]);
+        m.l = margemEsq(svg, y, fmtY);
+        const x = d3.scaleBand().domain(pts.map((p) => p.chave)).range([m.l, W - m.r]).padding(0.2);
+        const g = svg.append('g');
+        eixos(g, x, y, W, H, m, pts, fmtY);
         const cx = (p) => x(p.chave) + x.bandwidth() / 2;
-        g.append('path').datum(pts).attr('d', d3.line().x(cx).y((p) => y(p.meta)))
+        g.append('path').datum(pts).attr('d', d3.line().x(cx).y((p) => y(p.dev)))
           .style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5).style('stroke-dasharray', '5 4');
         g.append('path').datum(pts).attr('d', d3.line().x(cx).y((p) => y(p.acc)))
           .style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2.5);
-        g.selectAll('circle').data(pts).join('circle').attr('cx', cx).attr('cy', (p) => y(p.acc)).attr('r', pts.length > 20 ? 2 : 3.5)
-          .style('fill', dash.colors[0]);
-        const ult = pts[pts.length - 1];
-        if (ult) {
-          g.append('text').attr('x', W - m.r).attr('y', 12).attr('text-anchor', 'end')
-            .text(M.fmt(ult.acc) + ' de ' + fm(ult.meta)).style('fill', ult.acc >= ult.meta ? 'var(--color-ok)' : 'var(--color-bad)').style('font-weight', 600);
-        }
+        g.selectAll('circle').data(pts).join('circle').attr('cx', cx).attr('cy', (p) => y(p.acc)).attr('r', 3.5).style('fill', dash.colors[0]);
+        // valor em cada ponto; quando não cabe, em pontos alternados (o último sempre)
+        const cabe = Math.max(1, Math.floor((W - m.l) / 34));
+        const passo = Math.ceil(pts.length / cabe);
+        const mostra = pts.filter((p, i) => (pts.length - 1 - i) % passo === 0);
+        g.selectAll('text.acc').data(mostra).join('text').attr('class', 'acc')
+          .attr('x', cx).attr('y', (p) => y(p.acc) + (p.acc >= p.dev ? -8 : 14)).attr('text-anchor', 'middle')
+          .style('font-weight', 600).style('fill', 'var(--color-fg)').text((p) => M.fmt(p.acc));
+        g.selectAll('text.dev').data(mostra).join('text').attr('class', 'dev')
+          .attr('x', cx).attr('y', (p) => y(p.dev) + (p.acc >= p.dev ? 14 : -8)).attr('text-anchor', 'middle')
+          .text((p) => fv(p.dev));
         g.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H - m.b).style('fill', 'transparent')
           .on('pointermove', (ev) => {
-            const [px, py] = d3.pointer(ev, el);
             const [sx] = d3.pointer(ev, made.svg);
             const p = pts[Math.max(0, Math.min(pts.length - 1, Math.floor((sx - m.l) / (x.step() || 1))))];
-            if (!p) return;
-            made.tip.hidden = false;
-            made.tip.textContent = p.rot + ': ' + M.fmt(p.v) + ' · acumulado ' + M.fmt(p.acc) + ' · meta ' + fm(p.meta);
-            made.tip.style.left = Math.max(0, Math.min(px + 10, el.clientWidth - made.tip.offsetWidth - 4)) + 'px';
-            made.tip.style.top = Math.max(0, py - 36) + 'px';
+            if (p) dica(el, made, ev, 'Até ' + p.rot + ': fizemos ' + M.fmt(p.acc) + ', deveríamos ' + fv(p.dev));
           })
           .on('pointerleave', () => { made.tip.hidden = true; });
       },
     });
-    dash.draw('g-conversas', grafico('conversas', M.META_DIA, 'Conversas iniciadas', false));
-    dash.draw('g-calls', grafico('calls_agendadas', M.META_SEMANA / 5, 'Calls agendadas', true));
+    dash.draw('a-conversas', acumulado('conversas', false, 'Conversas iniciadas'));
+    dash.draw('a-calls', acumulado('calls_agendadas', true, 'Calls agendadas'));
 
     dash.draw('tabela-titulo', (el) => { el.textContent = M.f.agrupar === 'semana' ? 'Semana a semana' : 'Dia a dia'; });
     dash.draw('tabela-dias', (tb) => {
       const r = R();
       tb.replaceChildren();
       if (!r) return;
-      const cols = ['conversas', 'calls_agendadas', 'respostas_coorte', 'respostas2_coorte', 'calls_coorte'];
-      const linha = (rot, vals, cls, key, util) => {
+      const linha = (rot, g, cls, key) => {
         const tr = document.createElement('tr');
         if (key) tr.dataset.key = key;
         if (cls) tr.className = cls;
+        const td = (t, c) => { const e = document.createElement('td'); e.textContent = t; e.className = 'n' + (c ? ' ' + c : ''); tr.appendChild(e); };
         const a = document.createElement('td'); a.textContent = rot; tr.appendChild(a);
-        cols.forEach((k) => {
-          const td = document.createElement('td');
-          td.className = 'n';
-          td.textContent = String(vals[k]);
-          if (util && k === 'conversas') td.classList.add(vals[k] >= util * M.META_DIA ? 'ok' : 'bad');
-          if (util && k === 'calls_agendadas') td.classList.add(vals[k] >= util * M.META_SEMANA / 5 ? 'ok' : 'bad');
-          tr.appendChild(td);
-        });
+        const soma = (k) => g.rows.reduce((s, x) => s + N(x[k]), 0);
+        const conv = soma('conversas'), ag = soma('calls_agendadas');
+        const mc = g.util * M.META_DIA, ma = g.util * M.META_CALLS_DIA;
+        td(String(conv), g.util ? (conv >= mc ? 'ok' : 'bad') : '');
+        td(g.util ? M.fmt(mc) : '');
+        td(String(ag), g.util ? (ag >= ma ? 'ok' : 'bad') : '');
+        td(g.util ? M.dec(ma) : '');
+        ['respostas_coorte', 'segunda_coorte', 'respostas2_coorte', 'calls_coorte'].forEach((k) => td(String(soma(k))));
         tb.appendChild(tr);
       };
-      const gs = grupos(r).slice().reverse();
-      gs.forEach((g) => {
-        const vals = {};
-        cols.forEach((k) => { vals[k] = g.rows.reduce((a, x) => a + N(x[k]), 0); });
-        const util = g.rows.filter((x) => N(x.util)).length;
+      const gs = grupos(r);
+      gs.slice().reverse().forEach((g) => {
         const cls = g.dia ? (N(g.dia.hoje) ? 'hoje' : !N(g.dia.util) ? 'fds' : '') : '';
-        linha(g.rot + (g.dia && N(g.dia.hoje) ? ' (hoje)' : ''), vals, cls, g.dia ? g.dia.data : null, util);
+        linha(g.rot + (g.dia && N(g.dia.hoje) ? ' (hoje)' : ''), g, cls, g.dia ? g.dia.data : null);
       });
-      if (gs.length > 1) {
-        const vals = {};
-        cols.forEach((k) => { vals[k] = r.linhas.reduce((a, x) => a + N(x[k]), 0); });
-        linha('Total do período', vals, 'total', null, 0);
-      }
+      if (gs.length > 1) linha('Total do período', { rows: r.linhas, util: r.uteis }, 'total', null);
     });
   })();
 </script>
