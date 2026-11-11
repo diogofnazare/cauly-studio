@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-10 21:52",
+ "gerado_em": "2026-11-10 21:53",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -118,11 +118,11 @@
    "calls_coorte": 0,
    "calls_agendadas": 2,
    "sem_email": 0,
-   "calls_no_dia": 0,
+   "calls_no_dia": 1,
    "feitas": 0,
    "faltou": 0,
    "desmarcou": 0,
-   "a_confirmar": 0,
+   "a_confirmar": 1,
    "marcadas": 0
   },
   {
@@ -451,6 +451,17 @@
    "obs": "propôs hoje 18h, mandou e-mail, confirmou 10 min antes; resultado não aparece"
   },
   {
+   "contato": "@denise_calnak_nutri",
+   "nome": "Denise Calvoso",
+   "call_em": "2026-11-05 17:30",
+   "dia": "2026-11-05",
+   "status": "a_confirmar",
+   "marcada_em": "2026-11-05",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "achada na exportação; e-mail 10h15, convite enviado 10h26"
+  },
+  {
    "contato": "@gionalinutri",
    "nome": "Giovana Nali",
    "call_em": "2026-11-06 15:00",
@@ -537,17 +548,6 @@
    "estimado": 1,
    "email": "falta",
    "obs": "propôs 16h, pedimos o e-mail, sem resposta"
-  },
-  {
-   "contato": "Denise Calvoso",
-   "nome": "Denise Calvoso",
-   "call_em": "",
-   "dia": "",
-   "status": "sem_data",
-   "marcada_em": "2026-11-05",
-   "estimado": 0,
-   "email": "confirmado",
-   "obs": "só no direct (exportação); falta no CRM"
   }
  ],
  "funil": [
@@ -560,7 +560,7 @@
   {
    "ordem": 2,
    "etapa": "Resposta",
-   "n": 108,
+   "n": 109,
    "nota": "responderam à 1ª mensagem"
   },
   {
@@ -590,7 +590,7 @@
   {
    "ordem": 7,
    "etapa": "A confirmar",
-   "n": 6,
+   "n": 7,
    "nota": "hora passou e o resultado não foi registrado"
   }
  ]
