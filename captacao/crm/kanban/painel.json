@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-10 22:18",
+ "gerado_em": "2026-11-11 14:25",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -9,7 +9,7 @@
    }
   ]
  },
- "hoje": "2026-11-10",
+ "hoje": "2026-11-11",
  "metas": {
   "conversas_dia": 200,
   "calls_semana": 39
@@ -218,7 +218,7 @@
    "dia_semana": "ter",
    "util": 1,
    "futuro": 0,
-   "hoje": 1,
+   "hoje": 0,
    "semana": "2026-11-09",
    "conversas": 200,
    "nao_entregues": 10,
@@ -227,7 +227,7 @@
    "respostas2_coorte": 6,
    "calls_coorte": 1,
    "calls_agendadas": 2,
-   "sem_email": 1,
+   "sem_email": 0,
    "calls_no_dia": 2,
    "feitas": 0,
    "faltou": 0,
@@ -239,8 +239,8 @@
    "data": "2026-11-11",
    "dia_semana": "qua",
    "util": 1,
-   "futuro": 1,
-   "hoje": 0,
+   "futuro": 0,
+   "hoje": 1,
    "semana": "2026-11-09",
    "conversas": 0,
    "nao_entregues": 0,
@@ -248,14 +248,14 @@
    "segunda_coorte": 0,
    "respostas2_coorte": 0,
    "calls_coorte": 0,
-   "calls_agendadas": 0,
+   "calls_agendadas": 1,
    "sem_email": 0,
    "calls_no_dia": 3,
    "feitas": 0,
    "faltou": 0,
    "desmarcou": 0,
-   "a_confirmar": 0,
-   "marcadas": 3
+   "a_confirmar": 2,
+   "marcadas": 1
   },
   {
    "data": "2026-11-12",
@@ -388,6 +388,28 @@
    "desmarcou": 0,
    "a_confirmar": 0,
    "marcadas": 0
+  },
+  {
+   "data": "2026-11-18",
+   "dia_semana": "qua",
+   "util": 1,
+   "futuro": 1,
+   "hoje": 0,
+   "semana": "2026-11-16",
+   "conversas": 0,
+   "nao_entregues": 0,
+   "respostas_coorte": 0,
+   "segunda_coorte": 0,
+   "respostas2_coorte": 0,
+   "calls_coorte": 0,
+   "calls_agendadas": 0,
+   "sem_email": 0,
+   "calls_no_dia": 0,
+   "feitas": 0,
+   "faltou": 0,
+   "desmarcou": 0,
+   "a_confirmar": 0,
+   "marcadas": 0
   }
  ],
  "semanas": [
@@ -411,9 +433,9 @@
    "semana": "2026-11-09",
    "fim": "2026-11-15",
    "conversas": 372,
-   "calls_agendadas": 2,
+   "calls_agendadas": 3,
    "calls_realizadas": 0,
-   "dias_uteis": 2
+   "dias_uteis": 3
   }
  ],
  "calls": [
@@ -521,7 +543,7 @@
    "nome": "Catia Souza",
    "call_em": "2026-11-11 10:30",
    "dia": "2026-11-11",
-   "status": "marcada",
+   "status": "a_confirmar",
    "marcada_em": "2026-11-10",
    "estimado": 0,
    "email": "confirmado",
@@ -532,7 +554,7 @@
    "nome": "Letícia",
    "call_em": "2026-11-11 13:00",
    "dia": "2026-11-11",
-   "status": "marcada",
+   "status": "a_confirmar",
    "marcada_em": "2026-11-10",
    "estimado": 0,
    "email": "confirmado",
@@ -544,10 +566,10 @@
    "call_em": "2026-11-11 16:00",
    "dia": "2026-11-11",
    "status": "marcada",
-   "marcada_em": "2026-11-10",
-   "estimado": 1,
-   "email": "falta",
-   "obs": "propôs 16h, pedimos o e-mail, sem resposta"
+   "marcada_em": "2026-11-11",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "mandou e-mail 11/11 06h19; nós \"Marcado aqui\" 08h47"
   }
  ],
  "funil": [
@@ -590,7 +612,7 @@
   {
    "ordem": 7,
    "etapa": "A confirmar",
-   "n": 6,
+   "n": 8,
    "nota": "hora passou e o resultado não foi registrado"
   }
  ]

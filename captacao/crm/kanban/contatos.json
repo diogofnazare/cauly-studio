@@ -4188,7 +4188,7 @@
   "ordem": 192,
   "texto": "recursos",
   "enviado_em": "2026-11-04T03:00:00Z",
-  "etapa": "horario_aceito",
+  "etapa": "reuniao",
   "historico": [
    {
     "etapa": "enviada",
@@ -4213,6 +4213,12 @@
     "em": "2026-11-11T00:37:43Z",
     "por": "auto",
     "motivo": "regra de 11/11: sem e-mail do convite confirmado não é agendada"
+   },
+   {
+    "etapa": "reuniao",
+    "em": "2026-11-11T17:25:41Z",
+    "por": "auto",
+    "motivo": "reunião encontrada (direct)"
    }
   ],
   "n_nossas": 7,
@@ -4249,9 +4255,12 @@
   ],
   "reuniao_em": "2026-11-11 16:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "propôs 16h, pedimos o e-mail, sem resposta",
-  "email_confirmado": false,
-  "proposta_em": "2026-11-04"
+  "reuniao_obs": "mandou e-mail 11/11 06h19; nós \"Marcado aqui\" 08h47",
+  "email_confirmado": true,
+  "proposta_em": "2026-11-04",
+  "email_confirmado_em": "2026-11-11",
+  "agendado_em": "2026-11-11",
+  "reuniao_marcada_em": "2026-11-11"
  },
  {
   "h": "nutri.claudiacampos",
