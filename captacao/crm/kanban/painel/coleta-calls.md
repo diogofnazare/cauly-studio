@@ -1,12 +1,12 @@
 # Como achamos o dia em que cada call foi agendada
 
-Regra do Diego (10/11/2026). A call está **agendada** quando três coisas aconteceram na conversa:
+Regra do Diego (10/11/2026). A conversa sempre termina com o e-mail dela e a nossa resposta de "marcado". A call está **agendada** quando três coisas aconteceram:
 
 | Passo | O que acontece no direct | Campo no CRM |
 |---|---|---|
-| 1. Proposta | Nós propomos um horário e pedimos o e-mail dela | `proposta_em` |
-| 2. Aceite com e-mail | Ela aceita o horário e manda o e-mail | `email_confirmado_em` |
-| 3. Confirmação | Nós respondemos que está agendado ("agendado", "convite enviado", "quem vai falar com você é a Monize") | `agendado_em` |
+| 1. Horário | O horário é combinado: nós sugerimos, ela sugere e aceitamos, ou negociamos. Quem sugere não importa | `proposta_em` (primeira menção a horário, de qualquer lado; só informativo) |
+| 2. E-mail | Ela manda o e-mail para o convite | `email_confirmado_em` |
+| 3. Confirmação | Recebido o e-mail, respondemos que está marcado ("marcado", "feito", "agendado", "convite enviado", "quem vai falar com você é a Monize") | `agendado_em` |
 
 **O dia da call agendada é o dia do passo 3** (`agendado_em`). Se a confirmação ainda não saiu, a call fica em "horário sem e-mail"
 ou "aguardando nossa confirmação" e não conta para a meta.
