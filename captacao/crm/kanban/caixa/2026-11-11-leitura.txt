@@ -1,0 +1,25 @@
+tamyressantosnutri|Tamyres Santos|5|5|ela|2026-11-11|interessada,horario_aceito|Aceitou 14h30 (provável 12/11) e mandou e-mail 18h34; falta nosso "marcado/convite enviado"
+nutrisousajessi|Jéssica Sousa|1|1|ela|2026-11-11|interessada|"olá quero"; sem resposta nossa
+nutripalomaquintao|Paloma Quintão|7|7|ela|2026-11-11|reuniao_marcada|12/11 14h30 (provável); e-mail dado; invite enviado
+nutrimichellefried|Michelle Fried|9|6|ela|2026-11-11|reuniao_marcada|Sexta 13/11 14h; e-mail dado; "enviado, até sexta"
+dianaanutri|Diana Villanova|8|4|nos|2026-11-11|reuniao_marcada|Segunda 16/11 10h; e-mail dado; "enviado, até segunda"
+adailtonjustino.nutri|Adailton Justino|2|1|nos|2026-11-11|sem_interesse|"não tenho interesse"; agradecemos
+natan.nutri|Natan Gomes|3|1|nos|2026-11-11|interessada|"sim"; mandamos contexto
+fredlucena_nutri|Fred Lucena|6|5|ela|2026-11-11|reuniao_marcada|Sexta 13/11 11h; e-mail dado; convite enviado; "recebi aqui"
+brunamottanutri|Bruna Motta|4|1|nos|2026-11-11|interessada|"quero sim"; contexto e proposta de 15 min amanhã
+laurasoares.nutri|Laura Soares|4|1|nos|2026-11-11|interessada|"sim"; contexto e proposta de 15 min amanhã
+nutriveronicam|Verônica Machado|8|10|nos|2026-11-11|reuniao_marcada|12/11 13h30; e-mail dado; convite enviado
+ferlama.nutri|Maiara Ferla|3|1|nos|2026-11-11|pediu_info|"como funciona?"; contexto e proposta
+robs.rednutri|Robson|3|2|nos|2026-11-11|pediu_info|"não entendi o final"; perguntamos o que exatamente
+nutriandressash|Andressa Shaine|4|2|nos|2026-11-11|interessada|"sim"; contexto e proposta
+jezamboni.nutri|Jé Zamboni|3|1|nos|2026-11-11|interessada|"quero"; contexto e proposta
+julianamurcia.nutri|Juliana Múrcia|3|1|nos|2026-11-11|interessada|"sim"; contexto
+isabellagomez.nutri|Isabella Oliveira|12|7|nos|2026-11-11|reuniao_marcada|Confirmou 15h44 a call das 16h; link enviado; resultado não aparece no direct
+catiasouza.nutri|Catia Souza|17|8|nos|2026-11-11|nao_compareceu|Não entrou 10h30; remarcou 15h30 e não deu; "fica pra uma próxima"
+sula.nutri|Sula Floret|0|1|ela|2026-11-11|interessada|"boa tarde, tenho interesse"; sem resposta nossa
+claudiaarrudanutri|Cláudia Arruda|1|1|ela|2026-11-11|automatica|Boas-vindas automática
+nutricionistavanessabraga|Vanessa Braga|1|2|ela|2026-11-11|interessada|"quero sim"; sem resposta nossa
+gra.personalnutri|Graciela Leonardo|3|3|ela|2026-11-11|interessada|Pediu "sexta à tarde?"; sem resposta nossa
+andrearochanutricao|Andrea Rocha|16|9|nos|2026-11-11|sem_interesse|Perguntou preço; não vai pagar nem testar
+nutri.leticiafs|Leticia|12|6|nos|2026-11-11|reuniao_marcada|Confirmamos 12h33 a call das 13h; segue pelo WhatsApp
+igordutra.nutri|Igor Dutra|5|2|ela|2026-11-11|outra_plataforma|Migrou para Amplinutri pelas funcionalidades do dia a dia
