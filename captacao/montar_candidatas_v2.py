@@ -13,6 +13,7 @@ Grupos (mesmos rótulos da lista de 04/11, para o fila_do_dia.py):
   A  comentário cita o próprio uso (webdiet, app, plano, paciente, assinatura...)
   B  nutri/CRN no @ ou no nome e comentou ou foi marcada/curtiu post da WebDiet
   C  sem nutri no @ nem no nome, comentário genérico (conferir no perfil)
+  D  saiu ou está saindo do WebDiet: fica fora da fila de aberturas (o fila_do_dia.py só pega A e B)
 Dentro de B, quem comentou vem antes de quem só curtiu.
 """
 import csv, glob, json, os, re, unicodedata
@@ -20,11 +21,17 @@ import csv, glob, json, os, re, unicodedata
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(AQUI, "2026-11-12-candidatas-webdiet-v2.csv")
 GRUPOS = {"a": "A: falou do uso do software (forte)", "b": "B: nutri no @, comentou na WebDiet (média)",
-          "bl": "B: nutri no @ ou nome, curtiu post da WebDiet (média-fraca)", "c": "C: sem nutri no @, verificar (fraca)"}
-FORA = {"webdiet.com.br", "caulyapp"}
+          "bl": "B: nutri no @ ou nome, curtiu post da WebDiet (média-fraca)", "c": "C: sem nutri no @, verificar (fraca)",
+          "d": "D: saiu ou está saindo do WebDiet (só perguntas, sem abertura padrão)"}
+FORA = {"webdiet.com.br", "caulyapp",
+        # parceiros/embaixadores da WebDiet (lista de 03/11) e perfis sem cara de nutri
+        "lunanutri", "igorcalebnutri", "thiagomonteiro", "ursulamaas_", "luanlicionutri", "barosendo", "pedroperim",
+        "taymaranutri", "barbara.oliveiranutri", "daurmarina", "annavvitoria", "anarocino", "laisgmota", "radha.nutri"}
+# saiu ou está saindo do WebDiet: não recebe a abertura "vi que você usa o WebDiet" (regra do Diego: só perguntas)
+SAIU = re.compile(r"migrei|mudei|sai do|saindo|troquei|deixei de usar|transicao|tchau|nao me adaptei|detestei|usava|agora estou em outro|ja era|vou migrar|mudando do|pretendo mudar|ja usei|^usei|comecei no webdiet mas")
 NUTRI = re.compile(r"nutri|crn|dietist")
 USO = re.compile(r"web ?diet|\bapp\b|aplicativo|software|plataforma|sistema|plano|paciente|consult|assin|uso|utilizo|atendimento")
-LOJA = re.compile(r"oficial|store|loja|shop|suplement|marmita|fit_?food")
+LOJA = re.compile(r"store|loja|shop|suplement|marmita|fit_?food")
 norm = lambda x: x.strip().lstrip("@").lower()
 
 
@@ -75,7 +82,9 @@ def main():
     for u, e in pessoas.items():
         nutri = bool(NUTRI.search(u) or NUTRI.search(sem_acento(e["nome"])))
         comentou = "coment" in e["fontes"]
-        if comentou and USO.search(sem_acento(e["trecho"])):
+        if SAIU.search(sem_acento(e["trecho"])):
+            g, ordem = "d", 4
+        elif (comentou or "tag" in e["fontes"]) and USO.search(sem_acento(e["trecho"])):
             g, ordem = "a", 0
         elif nutri and (comentou or "tag" in e["fontes"]):
             g, ordem = "b", 1
