@@ -681,6 +681,8 @@ def caixa(rel):
             c["nome"] = p[1]
         c.update({"n_nossas": nn, "n_dela": nd, "ultima_de": ultima, "ultima_em": p[5] if re.match(r"\d{4}-\d{2}-\d{2}$", p[5]) else c.get("ultima_em", ""), "sinais": sinais,
                   "resumo": p[7] if len(p) > 7 and p[7] else c.get("resumo", ""), "lido_em": AGORA()})
+        if "email_confirmado" in sinais and not c.get("email_confirmado"):
+            marcar_email(c, p[5] if re.match(r"\d{4}-\d{2}-\d{2}$", p[5]) else "sim")
         if "automatica" in sinais:
             c["auto_resposta"] = True
         plat = [x.split(":", 1)[1] for x in sinais if x.startswith("outra_plataforma:")]
@@ -720,8 +722,21 @@ def achar(cs, chave):
     return None
 
 
+def marcar_email(c, v):
+    """Registra se ela confirmou o e-mail do convite (sim, nao ou AAAA-MM-DD)."""
+    v = v.strip().lower()
+    if v in ("nao", "não", "n"):
+        c["email_confirmado"] = False
+        c.pop("email_confirmado_em", None)
+    elif re.match(r"\d{4}-\d{2}-\d{2}$", v) or v in ("sim", "s"):
+        c["email_confirmado"] = True
+        c["email_confirmado_em"] = v if v[:1].isdigit() else (c.get("email_confirmado_em") or hoje_iso()[:10])
+
+
 def reunioes(rel):
-    """@ ou nome|AAAA-MM-DD HH:MM|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs|marcada_em
+    """@ ou nome|AAAA-MM-DD HH:MM|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs|marcada_em|email
+    email (opcional): AAAA-MM-DD (dia em que ela mandou/confirmou o e-mail do convite), "sim" (hoje) ou "nao".
+    REGRA (Diego, 10/11): call só conta como AGENDADA com horário aceito E e-mail do convite confirmado.
     marcada_em (opcional, AAAA-MM-DD): dia em que ela aceitou dia e hora. Sem ela, vale o dia da leitura.
     Remarcação mantém a data original de agendamento e só troca reuniao_em."""
     cs = carregar()
@@ -744,6 +759,8 @@ def reunioes(rel):
         mover(c, "reuniao_feita" if p[2] == "feita" else "reuniao", motivo="reunião encontrada (" + (p[3] if len(p) > 3 else "") + ")")
         if len(p) > 5 and re.match(r"\d{4}-\d{2}-\d{2}$", p[5]):
             c["reuniao_marcada_em"] = p[5]
+        if len(p) > 6 and p[6]:
+            marcar_email(c, p[6])
     salvar(cs)
     print("reuniões sem contato no quadro:", sem)
     return cs

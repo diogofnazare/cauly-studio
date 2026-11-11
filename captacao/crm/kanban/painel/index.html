@@ -131,7 +131,7 @@
         </dl>
         <div class="meter"><span data-draw="m-agendadas"></span></div>
         <p class="diff" data-draw="x-calls">—</p>
-        <p class="hint">Contadas no dia em que a call foi agendada (o dia em que ela aceitou dia e hora), não no dia da call.</p>
+        <p class="hint">Só conta call com horário aceito e e-mail do convite confirmado, no dia em que isso aconteceu (não no dia da call). <span data-draw="sem-email">—</span></p>
       </div>
     </div>
   </section>
@@ -176,7 +176,7 @@
       <li>Responderam à 1ª: ela escreveu depois da nossa primeira mensagem (resposta automática não conta).</li>
       <li>Receberam a 2ª: depois da resposta dela, mandamos a nossa segunda mensagem.</li>
       <li>Responderam à 2ª: ela escreveu de novo depois da nossa segunda mensagem.</li>
-      <li>Marcaram call: aceitou dia e hora.</li>
+      <li>Agendaram call: aceitou dia e hora e confirmou o e-mail para o convite.</li>
       <li>Segue as conversas iniciadas no período, mesmo que a resposta tenha vindo depois; as conversas dos últimos dias ainda podem responder. A porcentagem compara com a etapa anterior.</li>
     </ul>
   </section>
@@ -191,10 +191,11 @@
           <th class="n">Meta</th>
           <th class="n" data-field="calls_agendadas">Calls agendadas</th>
           <th class="n">Meta</th>
+          <th class="n" data-field="sem_email">Horário sem e-mail</th>
           <th class="n" data-field="respostas_coorte">Responderam à 1ª</th>
           <th class="n" data-field="segunda_coorte">Receberam a 2ª</th>
           <th class="n" data-field="respostas2_coorte">Responderam à 2ª</th>
-          <th class="n" data-field="calls_coorte">Marcaram call</th>
+          <th class="n" data-field="calls_coorte">Agendaram call</th>
         </tr></thead>
         <tbody data-draw="tabela-dias"></tbody>
       </table>
@@ -205,7 +206,7 @@
     <summary>Como cada número é contado</summary>
     <ul>
       <li>Conversa iniciada: nossa primeira mensagem entregue no direct, no dia do envio. Perfis que não aceitam mensagem não contam.</li>
-      <li>Call agendada: conta no dia em que foi agendada, seja qual for a data da call. Remarcação não conta de novo. As calls anteriores a 11/11 têm essa data estimada.</li>
+      <li>Call agendada: horário aceito e e-mail do convite confirmado. Conta no dia em que as duas coisas aconteceram, seja qual for a data da call. Com horário e sem e-mail, aparece em "horário sem e-mail" e não conta. Remarcação não conta de novo. As calls anteriores a 11/11 têm a data estimada.</li>
       <li>Metas: 200 conversas e 7,8 calls por dia útil (segunda a sexta) do período, até hoje. O que for feito no fim de semana conta para o resultado.</li>
       <li>As datas de envio de 03/11 a 08/11 vêm das filas do dia e algumas são aproximadas; as respostas vêm da leitura da caixa de entrada pelo PC. Os dados estão em conferência com o Instagram.</li>
       <li>Os dados vêm do CRM da captação e são atualizados a cada rodada de envio e a cada leitura da caixa de entrada.</li>
@@ -223,7 +224,7 @@
     fmt: (n) => d3.format(',')(Math.round(n)).replace(/,/g, '.'),
     dec: (x) => (Math.round(x * 10) / 10).toString().replace('.', ','),
     pct: (x) => x == null || !isFinite(x) ? '—' : d3.format('.1f')(x * 100).replace('.', ',') + '%',
-    DESENHOS: ['resumo', 'periodo-txt', 'd-conv', 'f-conv', 'm-conversas', 'x-conv', 'd-calls', 'f-calls', 'm-agendadas', 'x-calls',
+    DESENHOS: ['resumo', 'periodo-txt', 'd-conv', 'f-conv', 'm-conversas', 'x-conv', 'd-calls', 'f-calls', 'sem-email', 'm-agendadas', 'x-calls',
       'diario-titulo', 'meta-g-conv', 'meta-g-calls', 'g-conversas', 'g-calls', 'a-conversas', 'a-calls', 'funil-txt', 'funil', 'tabela-titulo', 'tabela-dias'],
   };
 
@@ -269,7 +270,7 @@
       const linhas = ds.filter((r) => r.data >= fx.de && r.data <= fx.ate && !N(r.futuro));
       const soma = (k) => linhas.reduce((a, r) => a + N(r[k]), 0);
       const uteis = linhas.filter((r) => N(r.util)).length;
-      const o = { fx, linhas, uteis, conv: soma('conversas'), ag: soma('calls_agendadas'),
+      const o = { fx, linhas, uteis, conv: soma('conversas'), ag: soma('calls_agendadas'), semEmail: soma('sem_email'),
         r1: soma('respostas_coorte'), s2: soma('segunda_coorte'), r2: soma('respostas2_coorte'), virou: soma('calls_coorte') };
       o.metaConv = uteis * M.META_DIA;
       o.metaCalls = uteis * M.META_CALLS_DIA;
@@ -278,7 +279,7 @@
         { nome: 'Responderam à 1ª', n: o.r1, tx: o.conv ? o.r1 / o.conv : null },
         { nome: 'Receberam a 2ª', n: o.s2, tx: o.r1 ? o.s2 / o.r1 : null },
         { nome: 'Responderam à 2ª', n: o.r2, tx: o.s2 ? o.r2 / o.s2 : null },
-        { nome: 'Marcaram call', n: o.virou, tx: o.r2 ? o.virou / o.r2 : null },
+        { nome: 'Agendaram call', n: o.virou, tx: o.r2 ? o.virou / o.r2 : null },
       ];
       const comTaxa = o.passos.filter((p) => p.tx != null);
       o.pior = comTaxa.length ? comTaxa.reduce((a, b) => (b.tx < a.tx ? b : a)) : null;
@@ -341,12 +342,13 @@
     dash.draw('x-conv', (el) => { const r = R(); if (r) diff(el, r.conv, r.metaConv, false); else el.textContent = '—'; });
     txt('d-calls', (r) => M.dec(r.metaCalls));
     txt('f-calls', (r) => String(r.ag));
+    txt('sem-email', (r) => r.semEmail ? 'Mais ' + r.semEmail + (r.semEmail === 1 ? ' call com horário combinado e sem e-mail confirmado, que ainda não conta.' : ' calls com horário combinado e sem e-mail confirmado, que ainda não contam.') : '');
     dash.draw('m-agendadas', (el) => { const r = R(); if (r) meter(el, r.ag, r.metaCalls); else el.style.width = '0'; });
     dash.draw('x-calls', (el) => { const r = R(); if (r) diff(el, r.ag, r.metaCalls, true); else el.textContent = '—'; });
 
     txt('funil-txt', (r) => {
       if (!r.conv) return 'Nenhuma conversa iniciada neste período.';
-      return 'Das ' + M.fmt(r.conv) + ' conversas iniciadas, ' + r.virou + ' marcaram call (' + M.pct(r.txFinal) + '; o plano pede 2,8%).' +
+      return 'Das ' + M.fmt(r.conv) + ' conversas iniciadas, ' + r.virou + ' agendaram call (' + M.pct(r.txFinal) + '; o plano pede 2,8%).' +
         (r.pior ? ' A etapa que mais perde é "' + r.pior.nome.toLowerCase() + '": passam ' + M.pct(r.pior.tx) + ' da etapa anterior.' : '');
     });
 
@@ -535,6 +537,7 @@
         td(g.util ? M.fmt(mc) : '');
         td(String(ag), g.util ? (ag >= ma ? 'ok' : 'bad') : '');
         td(g.util ? M.dec(ma) : '');
+        td(String(soma('sem_email')));
         ['respostas_coorte', 'segunda_coorte', 'respostas2_coorte', 'calls_coorte'].forEach((k) => td(String(soma(k))));
         tb.appendChild(tr);
       };
