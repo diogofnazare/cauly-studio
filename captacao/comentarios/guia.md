@@ -37,6 +37,7 @@ Pedido do Diego em 09/11/2026: interagir com Reels, posts e carrosséis de nutri
 - Ramo: saúde e nutrição (nutris, médicos, educadores físicos, perfis de bem-estar). Prioridade para posts com muitos
   comentários: neles, responder vários comentários sobre o tema.
 - Nunca repetir o mesmo texto no dia; nunca mais de 5 interações no mesmo post e no máximo 3 no mesmo perfil por dia (perfis com 100 mil+ seguidores: até 5, no máximo 2 comentários no próprio post e o resto respostas a outras pessoas; escolha do Diego em 11/11) (no teste, 5 caíram na @anainutri: parece perseguição).
+- Página de erro ou "429 Too Many Requests" também é aviso (10/11 às 21h58, depois de ~97 interações no dia e 10 em 6 minutos). Ritmo mínimo: 1 interação a cada 1-2 minutos e 15 minutos de pausa a cada 25.
 - Qualquer aviso do Instagram ("tente mais tarde", "ação bloqueada", limite): parar os comentários no dia e avisar.
   As aberturas por direct têm prioridade sobre os comentários quando os dois disputarem o PC.
 

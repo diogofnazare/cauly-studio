@@ -1,4 +1,4 @@
-# 10/11 noite: rodada de 200 com filtro de relevância, sem curtidas (pedido do Diego às 20h26). Fechou em 57 (20h40-00h17): 30 comentários e 27 respostas, sem aviso. 1 dor (linha 48). 2 respostas não publicaram (@jojozinnha, @analuizapicoli), fora da contagem. Ficou o limite de 3 por perfil.
+# 10/11 noite: rodada de 200 com filtro de relevância, sem curtidas (pedido do Diego às 20h26). 1-57 das 20h26 às ~21h45; 58-67 das 21h52 às 21h58 com até 5 por perfil grande. PAROU em 67: Instagram passou a responder 429 Too Many Requests à @caulyapp às 21h58. 1 dor (linha 48). Respostas que não publicaram: @jojozinnha, @analuizapicoli, @p.jsantos.
 # n|link|@autor|formato|tipo|texto|dor|persona|views ou curtidas|comentários
 1|https://www.instagram.com/p/DffmgphDw4n/|@marcioatalla|reels|comentario|com as canetas cada vez mais comuns, falar de preservar massa muscular virou urgente 💪 conversa muito necessária|nao|4|1,6 mil curtidas|16
 2|https://www.instagram.com/p/DffmgphDw4n/|@marcioatalla|reels|resposta a @drhenriquealvesg|@drhenriquealvesg acompanhar força e composição também ajuda a ajustar proteína e treino no meio do caminho 👏|nao|4|1,6 mil curtidas|16
@@ -57,4 +57,14 @@
 55|https://www.instagram.com/p/DfWmQCEs3am/|@dra_karina_nutrologa|reels|comentario|o intestino conversando com o cérebro o dia inteiro, que jeito bonito de explicar esse eixo 🌿|nao|4|14,1 mil views|15
 56|https://www.instagram.com/p/DfPCzYwM7H7/|@dra_karina_nutrologa|reels|comentario|um não também pode ser autocuidado, lembrete que muita gente precisava ouvir hoje 🤍|nao|4|30,7 mil views|39
 57|https://www.instagram.com/p/DfRqH-tDWwN/|@giselasavioli|reels|comentario|virar a embalagem e ler a lista de ingredientes é o hábito que mais muda as escolhas no mercado 🏷️|nao|2|34,5 mil views|60
-# fim: 57 de 200. Gargalo: poucos posts passam do filtro (1 em 5-6), perfis que limitam comentários (Paulo Muzy, Bella Falconi), muitos posts de venda, limite de 3 por perfil.
+58|https://www.instagram.com/p/DffnCzhJ_Ci/|@caioasena|reels|resposta a @marcia_olliee|@marcia_olliee o músculo que não tira folga merece mesmo toda essa atenção ❤️|nao|4|778 mil views|195
+59|https://www.instagram.com/p/DfX_11NKYl0/|@leandrotwin|reels|resposta a @raphabarrosss|@raphabarrosss esse detalhe da clínica é daqueles que quem treina muito rosca nem imagina 👏|nao|4|39,7 mil views|37
+60|https://www.instagram.com/p/DfkLcBhxVxh/|@caioasena|reels|resposta a @eubiancaalvess|@eubiancaalvess avaliação individual muda o treino inteiro, assino embaixo 💪|nao|4|693 mil views|65
+61|https://www.instagram.com/p/Dfk6OVStwXZ/|@nutribrunanogs|reels|resposta a @guaranaguarani|@guaranaguarani trocar a obsessão pelo número pela vontade de ser fortona é uma virada e tanto 💪🤍|nao|2|35,3 mil views|52
+62|https://www.instagram.com/p/DfkM0m9Au0b/|@drsavioli|post|resposta a @paulaguimaraescn|@paulaguimaraescn que bonito ver paciente falando assim do cuidado que recebeu 🤍|nao|4|2,6 mil curtidas|266
+63|https://www.instagram.com/p/DfYUbq8xv8W/|@nutricionista_carolfaria|reels|resposta a @leilapaula_1|@leilapaula_1 confiança e prato bem montado andando juntos 🙌|nao|2|106 mil views|34
+64|https://www.instagram.com/p/DffF2hhx6wd/|@leandrotwin|reels|resposta a @ricardoscastilho_treinador|@ricardoscastilho_treinador solução simples de quem vive a rotina de academia 👏|nao|4|554 mil views|388
+65|https://www.instagram.com/p/DffmgphDw4n/|@marcioatalla|reels|resposta a @rosanadossantosboos|@rosanadossantosboos e quanto antes a musculação entra no tratamento, melhor 💪|nao|4|1,6 mil curtidas|17
+66|https://www.instagram.com/p/DfeZ__NCVKE/|@nutrigabizamarchi|reels|resposta a @__ingridg_|@__ingridg_ falta pouco, o sábado às 14h vem com sabor de vitória 😂|nao|2|808 mil views|35
+67|https://www.instagram.com/p/DfeZ__NCVKE/|@nutrigabizamarchi|reels|resposta a @daniluzdejesus|@daniluzdejesus sexta 13 com cara de pijama e série 💅😂|nao|2|808 mil views|35
+# fim: 67 de 200 + 30 da tarde = 97 interações em 10/11. Parou por 429 do Instagram (limite de volume). Lição: 10 respostas em 6 minutos foi rápido demais; manter 1 a cada 1-2 min e pausas entre blocos.
