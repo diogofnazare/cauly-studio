@@ -70,6 +70,21 @@
   .mc .cmp dt { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .04em; }
   .mc .cmp dd { margin: 0; font-family: var(--font-anthropic-serif); font-size: 1.7rem; line-height: 1.15; }
   .mc .diff { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .mc .chart rect.b, .mc .frow { cursor: pointer; }
+  .mc .frow:hover > span:first-child, .mc .frow.sel > span:first-child { text-decoration: underline; }
+  .mc .det-lista { display: grid; gap: var(--cds-gap-xs); }
+  .mc .pessoa { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); padding: var(--cds-pad-sm) var(--cds-pad-md); }
+  .mc .pessoa > summary { color: var(--color-fg); display: flex; flex-wrap: wrap; gap: 4px var(--cds-gap-md); align-items: baseline; }
+  .mc .pessoa > summary b { font-weight: var(--cds-font-weight-medium); }
+  .mc .pessoa > summary small { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .mc .msgs { list-style: none; margin: var(--cds-gap-sm) 0 0; padding: 0; display: grid; gap: 6px; max-width: 80ch; }
+  .mc .msgs li { display: grid; gap: 2px; padding: 6px 10px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .mc .msgs li.nos { margin-left: 2.5em; background: var(--color-bg); }
+  .mc .msgs li.ela { margin-right: 2.5em; }
+  .mc .msgs li.marca { border-color: var(--color-fg); border-width: 2px; }
+  .mc .msgs .quem { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: normal; }
+  .mc .msgs .quem .chip { margin-left: 6px; color: var(--color-fg); border-color: var(--color-fg); }
+  .mc .mais { justify-self: start; font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 5px 12px; cursor: pointer; }
   .mc .def { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); grid-column: 1 / -1; margin-top: -4px; }
 </style>
 
@@ -137,7 +152,7 @@
   </section>
 
   <section id="diario">
-    <h2 data-draw="diario-titulo">Dia a dia contra a meta</h2>
+    <h2 data-draw="diario-titulo">—</h2>
     <div class="legenda" aria-hidden="true"><span><i class="ok"></i>bateu a meta</span><span><i class="bad"></i>abaixo da meta</span><span><i class="barra"></i>fim de semana, sem meta</span><span><i class="meta"></i>meta</span></div>
     <div class="dois">
       <div class="card" id="graf-conversas">
@@ -181,8 +196,15 @@
     </ul>
   </section>
 
+  <section id="detalhe">
+    <h2 data-draw="det-titulo">—</h2>
+    <p class="hint">Clique numa barra dos gráficos do dia a dia ou numa etapa do funil para ver os contatos daquele número. Abra um contato para ver a sequência de mensagens; as que definem cada etapa ficam com borda e com o nome da etapa. Os e-mails aparecem como [e-mail].</p>
+    <p class="hint" data-draw="det-fonte">—</p>
+    <div class="det-lista" data-draw="det-lista" data-source="contatos"></div>
+  </section>
+
   <section id="tabela">
-    <h2 data-draw="tabela-titulo">Dia a dia</h2>
+    <h2 data-draw="tabela-titulo">—</h2>
     <div class="scroll">
       <table data-source="dias" data-row-key="data">
         <thead><tr>
@@ -206,10 +228,10 @@
     <summary>Como cada número é contado</summary>
     <ul>
       <li>Conversa iniciada: nossa primeira mensagem entregue no direct, no dia do envio. Perfis que não aceitam mensagem não contam.</li>
-      <li>Call agendada: horário aceito e e-mail do convite confirmado. Conta no dia em que as duas coisas aconteceram, seja qual for a data da call. Com horário e sem e-mail, aparece em "horário sem e-mail" e não conta. Remarcação não conta de novo. As calls anteriores a 11/11 têm a data estimada.</li>
+      <li>Call agendada: horário aceito e e-mail do convite confirmado. Conta no dia em que as duas coisas aconteceram, seja qual for a data da call. Com horário e sem e-mail, aparece em "horário sem e-mail" e não conta. Remarcação não conta de novo.</li>
       <li>Metas: 200 conversas e 7,8 calls por dia útil (segunda a sexta) do período, até hoje. O que for feito no fim de semana conta para o resultado.</li>
-      <li>As datas de envio de 03/11 a 08/11 vêm das filas do dia e algumas são aproximadas; as respostas vêm da leitura da caixa de entrada pelo PC. Os dados estão em conferência com o Instagram.</li>
-      <li>Os dados vêm do CRM da captação e são atualizados a cada rodada de envio e a cada leitura da caixa de entrada.</li>
+      <li>Até o fim da exportação de mensagens do Instagram (10/11, 21h29), conversas, respostas e calls vêm do próprio direct, com data e hora de cada mensagem. Depois disso, vêm do CRM da captação, atualizado a cada rodada de envio e a cada leitura da caixa de entrada pelo PC.</li>
+      <li>Call agendada: ela mandou o e-mail e depois respondemos que está marcado ("marcado", "agendado", "enviei o convite"). Conta no dia dessa nossa resposta.</li>
     </ul>
   </details>
 </div>
@@ -225,7 +247,9 @@
     dec: (x) => (Math.round(x * 10) / 10).toString().replace('.', ','),
     pct: (x) => x == null || !isFinite(x) ? '—' : d3.format('.1f')(x * 100).replace('.', ',') + '%',
     DESENHOS: ['resumo', 'periodo-txt', 'd-conv', 'f-conv', 'm-conversas', 'x-conv', 'd-calls', 'f-calls', 'sem-email', 'm-agendadas', 'x-calls',
-      'diario-titulo', 'meta-g-conv', 'meta-g-calls', 'g-conversas', 'g-calls', 'a-conversas', 'a-calls', 'funil-txt', 'funil', 'tabela-titulo', 'tabela-dias'],
+      'diario-titulo', 'meta-g-conv', 'meta-g-calls', 'g-conversas', 'g-calls', 'a-conversas', 'a-calls', 'funil-txt', 'funil', 'tabela-titulo', 'tabela-dias', 'det-titulo', 'det-fonte', 'det-lista'],
+    sel: null,
+    lim: 150,
   };
 
   dash.loader('dias', {
@@ -236,6 +260,14 @@
       const meta = [{ label: 'Gerado em (horário de Brasília)', value: String(o.gerado_em || '') }];
       if (o.fonte && o.fonte.direct_ate) meta.push({ label: 'Conferido no direct do Instagram até', value: String(o.fonte.direct_ate) });
       return { data: o.dias, meta };
+    },
+  });
+  dash.loader('contatos', {
+    description: 'Lê a lista "contatos" do detalhe.json: um contato por linha, com as etapas e as mensagens.',
+    fn: ({ answer }) => {
+      const o = typeof answer === 'string' ? JSON.parse(answer) : answer;
+      if (!o || !Array.isArray(o.contatos)) throw new Error('detalhe.json sem a lista contatos');
+      return { data: o.contatos, meta: [{ label: 'Mensagens do direct até', value: String(o.direct_ate || '') }] };
     },
   });
 </script>
@@ -289,7 +321,7 @@
       return o;
     };
 
-    const redesenhar = () => M.DESENHOS.forEach((n) => dash.draw(n));
+    const redesenhar = () => { M.sel = null; M.lim = 150; M.DESENHOS.forEach((n) => dash.draw(n)); };
     const sincronizar = () => {
       const ds = dias();
       if (!ds) return;
@@ -377,6 +409,12 @@
         v.appendChild(b);
         if (p.tx != null) { const s = document.createElement('small'); s.textContent = ' ' + M.pct(p.tx); v.appendChild(s); }
         row.append(a, bar, v);
+        const tipo = ['conversas', 'r1', 's2', 'r2', 'call'][r.passos.indexOf(p)];
+        if (M.sel && M.sel.tipo === tipo && M.sel.de === r.fx.de && M.sel.ate === r.fx.ate) row.classList.add('sel');
+        row.tabIndex = 0;
+        row.setAttribute('role', 'button');
+        row.onclick = () => M.abrir(tipo, r.fx.de, r.fx.ate);
+        row.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); M.abrir(tipo, r.fx.de, r.fx.ate); } };
         el.appendChild(row);
       });
     });
@@ -459,7 +497,8 @@
           .attr('y', (p) => y(p[campo])).attr('height', (p) => y(0) - y(p[campo])).attr('rx', 2)
           .style('fill', cor)
           .on('pointermove', (ev, p) => dica(el, made, ev, p.rot + ': ' + M.fmt(p[campo]) + (p.util ? ' de ' + fv(p['meta_' + campo]) + ' (meta)' : ' (fim de semana, sem meta)')))
-          .on('pointerleave', () => { made.tip.hidden = true; });
+          .on('pointerleave', () => { made.tip.hidden = true; })
+          .on('click', (ev, p) => M.abrir(campo === 'conversas' ? 'conversas' : 'agendada', p.rows[0].data, p.rows[p.rows.length - 1].data));
         const fs = x.bandwidth() < 16 ? '9px' : null;
         g.selectAll('text.v').data(pts).join('text').attr('class', 'v')
           .attr('x', (p) => x(p.chave) + x.bandwidth() / 2)
@@ -549,6 +588,100 @@
         linha(g.rot + (g.dia && N(g.dia.hoje) ? ' (hoje)' : ''), g, cls, g.dia ? g.dia.data : null);
       });
       if (gs.length > 1) linha('Total do período', { rows: r.linhas, util: r.uteis }, 'total', null);
+    });
+  })();
+</script>
+
+<script>
+  (() => {
+    const M = window.MC;
+    const N = (v) => Number(v) || 0;
+    const NOMES = { conversas: 'Conversas iniciadas', r1: 'Responderam à 1ª', s2: 'Receberam a 2ª', r2: 'Responderam à 2ª', call: 'Agendaram call', agendada: 'Calls agendadas' };
+    M.abrir = (tipo, de, ate) => {
+      M.sel = { tipo, de, ate };
+      M.lim = 150;
+      ['det-titulo', 'det-lista', 'funil'].forEach((n) => dash.draw(n));
+      document.querySelectorAll('#detalhe').forEach((e) => e.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    };
+    const selAtual = () => {
+      if (M.sel) return M.sel;
+      const r = M.resumo();
+      return r ? { tipo: 'agendada', de: r.fx.de, ate: r.fx.ate } : null;
+    };
+    const filtra = (rows, s) => rows.filter((x) => s.tipo === 'agendada'
+      ? x.agendada && x.agendada >= s.de && x.agendada <= s.ate
+      : x.conversa && x.conversa >= s.de && x.conversa <= s.ate && (s.tipo === 'conversas' || N(x[s.tipo])));
+    const quando = (x, s) => s.tipo === 'agendada' ? 'marcado em ' + M.dm(x.agendada) + (x.agendada_em.length > 10 ? ' ' + x.agendada_em.slice(11) : '')
+      : 'iniciada em ' + M.dm(x.inicio.slice(0, 10)) + (x.inicio.length > 10 ? ' ' + x.inicio.slice(11, 16) : '');
+
+    dash.draw('det-titulo', (el) => {
+      const s = selAtual();
+      const d = dash.data('contatos');
+      if (!s || d.status !== 'ok') { el.textContent = 'Quem está em cada número'; return; }
+      const n = filtra(d.data, s).length;
+      const per = s.de === s.ate ? M.dm(s.de) : M.dm(s.de) + ' a ' + M.dm(s.ate);
+      el.textContent = NOMES[s.tipo] + ', ' + per + ': ' + n + (n === 1 ? ' contato' : ' contatos');
+    });
+    dash.draw('det-fonte', (el) => {
+      const s = selAtual();
+      el.textContent = !s ? '—' : s.tipo === 'agendada' ? 'Contadas pelo dia do nosso "marcado" depois do e-mail dela.'
+        : s.tipo === 'conversas' ? 'Contadas pelo dia da nossa 1ª mensagem; não entregues ficam de fora.'
+        : 'Das conversas iniciadas no período, mesmo que a resposta tenha vindo depois.';
+    });
+    dash.draw('det-lista', (el) => {
+      el.replaceChildren();
+      const s = selAtual();
+      const d = dash.data('contatos');
+      if (d.status === 'error') { el.textContent = 'Falha ao carregar a lista.'; return; }
+      if (!s || d.status !== 'ok') { el.textContent = '—'; return; }
+      const rows = filtra(d.data, s).sort((a, b) => s.tipo === 'agendada' ? (a.agendada_em < b.agendada_em ? -1 : 1) : (a.inicio < b.inicio ? -1 : 1));
+      if (!rows.length) { el.textContent = 'Nenhum contato neste número.'; return; }
+      const abre = s.tipo === 'agendada' || rows.length <= 12;
+      rows.slice(0, M.lim).forEach((x) => {
+        const det = document.createElement('details');
+        det.className = 'pessoa';
+        det.open = abre;
+        const sm = document.createElement('summary');
+        const b = document.createElement('b'); b.textContent = x.nome || ('@' + x.arroba);
+        sm.appendChild(b);
+        if (x.arroba) {
+          const a = document.createElement('a');
+          a.href = 'https://www.instagram.com/' + encodeURIComponent(x.arroba) + '/';
+          a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = '@' + x.arroba;
+          sm.appendChild(a);
+        }
+        const q = document.createElement('small'); q.textContent = quando(x, s) + ' · fonte: ' + (x.fonte === 'direct' ? 'direct do Instagram' : 'CRM');
+        sm.appendChild(q);
+        det.appendChild(sm);
+        const msgs = Array.isArray(x.msgs) ? x.msgs : [];
+        if (msgs.length) {
+          const ul = document.createElement('ul'); ul.className = 'msgs';
+          msgs.forEach((m) => {
+            const li = document.createElement('li');
+            li.className = m[0] + (m[3] ? ' marca' : '');
+            const h = document.createElement('span'); h.className = 'quem';
+            h.textContent = (m[0] === 'nos' ? 'Cauly' : 'Ela') + ' · ' + M.dm(m[1].slice(0, 10)) + ' ' + m[1].slice(11, 16);
+            if (m[3]) { const c = document.createElement('span'); c.className = 'chip'; c.textContent = m[3]; h.appendChild(c); }
+            const t = document.createElement('span'); t.textContent = m[2] || '[mídia ou reação]';
+            li.append(h, t);
+            ul.appendChild(li);
+          });
+          det.appendChild(ul);
+        } else {
+          const p = document.createElement('p'); p.className = 'hint';
+          p.textContent = 'Sem as mensagens: esta etapa aconteceu depois da exportação do Instagram e veio do CRM.' + (x.resumo ? ' Resumo da leitura da caixa: ' + x.resumo : '');
+          det.appendChild(p);
+        }
+        el.appendChild(det);
+      });
+      if (rows.length > M.lim) {
+        const bt = document.createElement('button');
+        bt.className = 'mais'; bt.type = 'button';
+        bt.textContent = 'Mostrar mais ' + Math.min(150, rows.length - M.lim) + ' de ' + (rows.length - M.lim) + ' restantes';
+        bt.onclick = () => { M.lim += 150; dash.draw('det-lista'); };
+        el.appendChild(bt);
+      }
     });
   })();
 </script>

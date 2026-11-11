@@ -27,7 +27,9 @@ entram com a obs "falta no CRM".
 3. ArtifactData `get` de `datasets/dias` (o único dataset; pega a `version`) e um `update` nele com
    `source.url` = o blob novo, `updated: {at: <UTC agora>, by: "CRM da captação (painel.py)"}` e `edit: {via: "claude", at: <UTC agora>}`,
    com o `if_version`.
-4. Apague o blob antigo (Artifact `delete` com `url` e `path` = id antigo), já que nenhum dataset aponta mais para ele.
+   Faça o mesmo com `painel/detalhe.json` (fora do git, tem mensagens) no dataset `datasets/contatos`: é a lista de quem
+   está em cada número, que abre ao clicar numa barra ou etapa do funil. Ela usa /mnt/project-files/captacao/direct-conversas.json.
+4. Apague os blobs antigos (Artifact `delete` com `url` e `path` = id antigo), já que nenhum dataset aponta mais para ele.
 5. Commit de `painel.json` junto com o `contatos.json`.
 
 A página (`index.html` aqui) fica guardada no banco do dashboard (`files/index.html`); esta cópia é só referência.
