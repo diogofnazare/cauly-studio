@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-10 22:09",
+ "gerado_em": "2026-11-10 22:18",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -96,11 +96,11 @@
    "calls_coorte": 7,
    "calls_agendadas": 3,
    "sem_email": 0,
-   "calls_no_dia": 2,
+   "calls_no_dia": 1,
    "feitas": 0,
    "faltou": 0,
-   "desmarcou": 0,
-   "a_confirmar": 2,
+   "desmarcou": 1,
+   "a_confirmar": 1,
    "marcadas": 0
   },
   {
@@ -433,11 +433,11 @@
    "nome": "Fernanda Vimercati",
    "call_em": "2026-11-04 16:00",
    "dia": "2026-11-04",
-   "status": "a_confirmar",
+   "status": "desmarcou",
    "marcada_em": "2026-11-04",
    "estimado": 0,
    "email": "confirmado",
-   "obs": "leitura de 04/11: aceitou 16h e mandou e-mail; perfil não existe mais"
+   "obs": "15h38 de 04/11 avisou imprevisto e desmarcou; perfil não existe mais"
   },
   {
    "contato": "@matheusdmnutri",
@@ -584,13 +584,13 @@
   {
    "ordem": 6,
    "etapa": "Desmarcou",
-   "n": 1,
+   "n": 2,
    "nota": "desmarcou a call"
   },
   {
    "ordem": 7,
    "etapa": "A confirmar",
-   "n": 7,
+   "n": 6,
    "nota": "hora passou e o resultado não foi registrado"
   }
  ]

@@ -7722,13 +7722,14 @@
   "resumo": "Aceitou conversa às 16h e mandou e-mail para o convite",
   "n_dela": 1,
   "reuniao_em": "2026-11-04 16:00",
-  "reuniao_status": "marcada",
-  "reuniao_obs": "leitura de 04/11: aceitou 16h e mandou e-mail; perfil não existe mais",
+  "reuniao_status": "desmarcou",
+  "reuniao_obs": "15h38 de 04/11 avisou imprevisto e desmarcou; perfil não existe mais",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-04",
   "reuniao_marcada_em": "2026-11-04",
   "agendado_em": "2026-11-04",
-  "proposta_em": "2026-11-04"
+  "proposta_em": "2026-11-04",
+  "desmarcou_em": "2026-11-04"
  },
  {
   "h": "nutri.graziellenascimento",
