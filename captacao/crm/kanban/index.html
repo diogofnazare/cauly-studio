@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Instagram</title>
+<link rel="stylesheet" href="/brand/tokens.css">
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); color: var(--ink-2); font: 14px/1.45 var(--sans); }
+a { color: inherit; }
+header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+h1 { font: 22px/1.1 var(--serif); color: var(--ink); margin: 0 12px 0 0; font-weight: 400; }
+.tabs { display: flex; gap: 4px; }
+.tab { border: 1px solid var(--border); background: var(--paper); padding: 6px 12px; border-radius: 999px; cursor: pointer; font: 600 13px var(--sans); color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.grow { flex: 1; }
+input[type=search], select, input[type=date], input[type=text], textarea { font: 13px var(--sans); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; background: var(--paper); color: var(--ink-2); }
+input[type=search] { width: 220px; }
+.btn { border: 1px solid var(--border); background: var(--paper); border-radius: 8px; padding: 7px 12px; cursor: pointer; font: 600 13px var(--sans); }
+.funil { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; padding: 14px 16px 4px; }
+.kpi { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.kpi b { display: block; font: 26px/1.1 var(--serif); color: var(--ink); font-weight: 400; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.kpi em { font-style: normal; font-weight: 700; color: var(--moss); font-size: 12px; margin-left: 4px; }
+.board { display: flex; gap: 10px; padding: 10px 16px 16px; overflow-x: auto; align-items: flex-start; min-height: calc(100vh - 150px); }
+.col { flex: 1 0 222px; max-width: 330px; background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 12px; display: flex; flex-direction: column; max-height: calc(100vh - 160px); }
+.col.over { outline: 2px solid var(--moss); }
+.col h2 { font: 700 12px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); margin: 0; padding: 10px 12px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--ui-border); }
+.col h2 span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.col.fora h2 { color: var(--muted); }
+.cards { overflow-y: auto; padding: 8px; display: grid; gap: 6px; }
+.card { background: var(--paper); border: 1px solid var(--ui-border); border-radius: 9px; padding: 8px 10px; cursor: grab; }
+.card:hover { border-color: var(--muted); }
+.card .h { font-weight: 700; color: var(--ink); font-size: 13px; word-break: break-all; }
+.card .n { color: var(--muted); font-size: 12px; }
+.card .r { font-size: 12px; margin-top: 4px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--ui-pill); color: var(--ui-muted); }
+.tag.alerta { background: var(--ui-record); color: var(--paper); }
+.tag.ok { background: var(--green-soft); color: var(--moss); font-weight: 700; }
+.mais { margin: 4px 8px 10px; }
+.vazio { color: var(--muted); font-size: 12px; padding: 8px; }
+.painel { padding: 12px 16px 32px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.box { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.box.largo { grid-column: span 2; }
+@media (max-width: 760px) { .box.largo { grid-column: auto; } .box { overflow-x: auto; } }
+.box h3 { margin: 0 0 10px; font: 18px var(--serif); font-weight: 400; color: var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--ui-border); }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 4px; background: var(--moss); }
+.acao { border-top: 1px solid var(--ui-border); padding: 10px 0; display: grid; gap: 6px; }
+.acao:first-of-type { border-top: 0; }
+.acao .msg { background: var(--surface); border-radius: 8px; padding: 8px 10px; font-size: 13px; white-space: pre-wrap; }
+.acao .linha { margin-top: 0; }
+.heat { border-collapse: separate; border-spacing: 3px; width: 100%; }
+.heat th { font-size: 12px; text-align: left; }
+.heat td { text-align: center; border-radius: 6px; font-size: 12px; font-variant-numeric: tabular-nums; padding: 8px 4px; cursor: pointer; border: 0; }
+.heat td.nome { text-align: left; cursor: default; font-weight: 600; }
+.legenda { font-size: 12px; color: var(--muted); }
+.filtros { position: relative; max-height: 46vh; overflow-y: auto; margin: 8px 16px 0; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; display: grid; gap: 6px; }
+.filtros .g { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.filtros .g > span { font-size: 12px; font-weight: 700; color: var(--muted); width: 118px; flex: 0 0 118px; }
+.fl { border: 1px solid var(--ui-border); background: var(--paper); border-radius: 999px; padding: 2px 9px; font: 12px var(--sans); cursor: pointer; color: var(--ink-2); }
+.fecharF { position: sticky; top: 0; float: right; z-index: 2; }
+.regras { font-size: 13px; display: grid; gap: 8px; padding: 6px 0 4px; }
+.regras ul { margin: 4px 0 0 18px; padding: 0; }
+.regras li { margin: 2px 0; }
+.chat { background: var(--paper); border: 1px solid var(--ui-border); border-radius: 14px; padding: 10px; display: grid; gap: 3px; max-height: 420px; overflow-y: auto; }
+.chat .cab { display: flex; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--ui-border); margin-bottom: 6px; }
+.chat .av { width: 30px; height: 30px; border-radius: 50%; background: var(--ui-pill); display: grid; place-items: center; font-weight: 700; color: var(--ink-2); }
+.chat .dia { text-align: center; font-size: 11px; color: var(--muted); margin: 8px 0 4px; }
+.bolha { max-width: 78%; padding: 7px 11px; border-radius: 18px; font-size: 13px; line-height: 1.35; white-space: pre-wrap; word-wrap: break-word; }
+.bolha.ela { justify-self: start; background: var(--ui-pill); color: var(--ink); border-bottom-left-radius: 6px; }
+.bolha.nos { justify-self: end; background: var(--ink); color: var(--paper); border-bottom-right-radius: 6px; }
+.bolha.reac { background: transparent; padding: 0 4px; font-size: 12px; color: var(--muted); }
+.chat .hora { font-size: 10px; color: var(--muted); margin: 0 6px 4px; }
+.chat .hora.nos { justify-self: end; }
+.fl i { font-style: normal; color: var(--muted); margin-left: 4px; font-variant-numeric: tabular-nums; }
+.fl[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.fl[aria-pressed="true"] i { color: var(--paper); }
+.fl:disabled { opacity: .35; cursor: default; }
+.flagc { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--ui-pill); color: var(--ui-muted); }
+.flagc.gente { background: var(--ui-record); color: var(--paper); }
+.flagc.quente { background: var(--green-soft); color: var(--moss); font-weight: 700; }
+.topo { padding: 10px 16px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.foco { border: 1px solid var(--border); background: var(--paper); border-radius: 10px; padding: 8px 14px; cursor: pointer; font: 13px var(--sans); color: var(--ink-2); display: flex; gap: 8px; align-items: baseline; }
+.foco b { font: 22px/1 var(--serif); font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
+.foco.quente b { color: var(--ui-record); }
+.foco[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.foco[aria-pressed="true"] b { color: var(--paper); }
+.numeros { font-size: 12px; color: var(--muted); padding: 6px 16px 0; }
+.numeros b { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.col .sub { font-size: 11px; color: var(--muted); padding: 0 12px 8px; border-bottom: 1px solid var(--ui-border); margin-top: -4px; }
+.col h2 { border-bottom: 0; }
+.col.fechada { flex: 0 0 52px; cursor: pointer; align-items: center; padding: 10px 0; gap: 8px; }
+.col.fechada .vert { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 12px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.col.fechada b { font: 18px var(--serif); font-weight: 400; color: var(--ink-2); }
+.card { border-left: 4px solid var(--ui-border); }
+.card.agir { border-left-color: var(--ui-record); }
+.card.marcada { border-left-color: var(--moss); }
+.card.auto { border-left-color: var(--ink-2); }
+.card.auto .acao-l { color: var(--ink-2); }
+.card .lin1 { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+.card .quando { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.card .acao-l { font-size: 12px; font-weight: 700; margin-top: 4px; color: var(--muted); }
+.card.agir .acao-l { color: var(--ui-record); }
+.card.marcada .acao-l { color: var(--moss); }
+.card .botoes { display: flex; gap: 4px; margin-top: 8px; }
+.card .botoes .btn { padding: 4px 8px; font-size: 12px; text-decoration: none; }
+.gaveta { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: var(--paper); border-left: 1px solid var(--border); z-index: 10; padding: 18px; overflow-y: auto; box-shadow: -8px 0 24px rgba(0,0,0,.06); }
+.gaveta .gtopo { position: sticky; top: -18px; margin: -18px -18px 0; padding: 18px 18px 10px; background: var(--paper); border-bottom: 1px solid var(--border); z-index: 2; }
+.gaveta h3 { font: 24px var(--serif); margin: 0; color: var(--ink); font-weight: 400; word-break: break-all; }
+.gaveta label { display: block; font-size: 12px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
+.gaveta textarea { width: 100%; min-height: 110px; }
+.gaveta select, .gaveta input[type=text] { width: 100%; }
+.linha { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.hist { font-size: 12px; color: var(--muted); margin: 0; padding-left: 16px; }
+.fechar { float: right; }
+.toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 8px; font-size: 13px; z-index: 20; }
+@media (max-width: 640px) { input[type=search] { width: 100%; } .col { flex-basis: 84vw; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CRM Instagram</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-v="kanban" aria-selected="true">Kanban</button>
+    <button class="tab" role="tab" data-v="agentes" aria-selected="false">Agentes de FU</button>
+    <button class="tab" role="tab" data-v="mercado" aria-selected="false">Persona</button>
+  </div>
+  <div class="grow"></div>
+  <input type="search" id="busca" placeholder="Buscar @ ou nome">
+  <select id="fTexto"><option value="">Todos os textos</option></select>
+  <button class="btn" id="bFiltros">Filtros</button>
+  <button class="btn" id="recarregar">Recarregar</button>
+</header>
+<section class="topo" id="topo"></section>
+<div class="numeros" id="numeros-linha"></div>
+<section class="filtros" id="filtros" hidden></section>
+<div class="numeros" id="ativos" hidden></div>
+<main id="kanban" class="board"></main>
+<main id="agentes" class="painel" hidden></main>
+<main id="mercado" class="painel" hidden></main>
+<aside class="gaveta" id="gaveta" hidden></aside>
+<div class="toast" id="toast" hidden></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NOME_TEXTO = {"webdiet-curto":"Curto WebDiet","engajadas":"Engajadas","sair":"Quer sair","cobranca":"Cobrança","suporte":"Suporte","recursos":"Recursos","frias-a":"Frias A","frias-b":"Frias B","satisfeitas":"Satisfeitas","anterior":"Antes das filas"};
+const FORA = new Set(["sem_interesse","outra_plataforma","nao_entregue"]);
+const LIMITE = 40;
+let D = {etapas: [], contatos: [], funil: {}}, abertos = {}, aberto = null;
+let busca = "", fTexto = "";
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "";
+const dias = iso => iso ? Math.max(0, Math.floor((Date.now() - new Date(iso.length === 10 ? iso + "T12:00:00Z" : iso)) / 864e5)) : null;
+const ultimo = c => c.ultima_em || c.enviado_em;
+function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
+
+async function carregar() {
+  const r = await fetch("/api/contatos", {cache: "no-store"});
+  const bruto = await r.text();
+  if (bruto === carregar.ultimo) return;
+  carregar.ultimo = bruto;
+  D = JSON.parse(bruto);
+  const ts = [...new Set(D.contatos.map(c => c.texto).filter(Boolean))].sort();
+  $("fTexto").innerHTML = '<option value="">Todos os textos</option>' + ts.map(t => `<option value="${esc(t)}"${t === fTexto ? " selected" : ""}>${esc(NOME_TEXTO[t] || t)}</option>`).join("");
+  render();
+}
+async function post(rota, corpo) {
+  const r = await fetch(rota, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)});
+  const j = await r.json();
+  if (!r.ok) { toast(j.erro || "Erro ao salvar"); return null; }
+  const i = D.contatos.findIndex(c => c.h === j.contato.h);
+  D.contatos[i] = j.contato; D.funil = j.funil;
+  return j.contato;
+}
+const GRUPOS_F = ["Bola com", "Interesse", "O que ela pediu", "Objeção", "Reunião", "Follow-up", "Agente de FU", "Tempo parado", "Ferramenta", "Abordagem"];
+let verRegras = false;
+let sel = {};   // grupo -> Set de valores
+const passaFlags = (c, ignorar) => Object.entries(sel).every(([g, vs]) => g === ignorar || !vs.size || (c.flags?.[g] || []).some(v => vs.has(v)));
+const filtrados = () => D.contatos.filter(c => passaFlags(c) &&
+  (!fTexto || c.texto === fTexto) &&
+  (!busca || (c.h + " " + (c.nome || "")).toLowerCase().includes(busca)));
+
+let foco = "";
+const FOCOS = [["responder", "Responder agora"], ["reuniao", "Reuniões para cuidar"], ["fu", "Follow-ups automáticos hoje"], ["breve", "Próximos dias"]];
+function renderFunil() {
+  const cs = D.contatos;
+  const n = id => cs.filter(c => grupoDe(c) === id).length;
+  $("topo").innerHTML = FOCOS.map(([id, nome]) => { const v = n(id);
+    return `<button class="foco${v && ["responder", "reuniao"].includes(id) ? " quente" : ""}" data-foco="${id}" aria-pressed="${foco === id}"><b>${v}</b>${nome}</button>`; }).join("")
+    + (foco ? '<button class="btn" data-foco="">Ver tudo</button>' : "");
+  const f = D.funil;
+  $("numeros-linha").innerHTML = `Desde ${DIA(D.inicio || "")}: <b>${f.abordadas}</b> abordadas · <b>${f.entregues}</b> entregues · <b>${f.responderam_1a}</b> responderam a 1ª (${pct(f.responderam_1a, f.entregues)}) · <b>${f.responderam_2a}</b> responderam a 2ª · <b>${f.reunioes}</b> reuniões marcadas · <b>${f.reunioes_feitas}</b> feitas · <b>${f.nao_usam_webdiet}</b> não usam WebDiet`;
+}
+const DIA = iso => iso ? iso.slice(8,10) + "/" + iso.slice(5,7) : "";
+function chipAcao(c) {
+  const a = c.proxima || {};
+  if (!a.acao) return "";
+  if (a.acao === "responder") return '<span class="tag alerta">responder</span>';
+  if (a.acao === "confirmar") return '<span class="tag alerta">confirmar se aconteceu</span>';
+  if (a.acao === "remarcar") return '<span class="tag alerta">não compareceu, remarcar</span>';
+  if (a.acao === "lembrete") return `<span class="tag${a.vence_em === 0 ? " alerta" : " ok"}">lembrete ${a.vence_em === 0 ? "hoje" : "em " + a.vence_em + " d"}</span>`;
+  if (a.acao === "aguardar") return `<span class="tag">aguardando após FU${a.fu_enviados}</span>`;
+  if (a.acao.startsWith("fu")) return `<span class="tag${a.vence_em === 0 ? " alerta" : ""}">${esc(a.rotulo)} ${a.vence_em === 0 ? "hoje" : "em " + a.vence_em + " d"}</span>`;
+  return "";
+}
+const SUB = {enviada: "Sem ação até ela responder", respondeu: "Responder no mesmo dia", followup: "FU1 com 5 dias, FU2 5 dias depois",
+  conversando: "Follow-up de contexto com 2 dias parada", reuniao: "Lembrete na véspera", reuniao_feita: "Registrar o resultado"};
+function urg(c) {
+  const a = c.proxima || {};
+  if (["responder", "remarcar", "confirmar"].includes(a.acao) || (a.acao === "lembrete" && a.vence_em === 0)) return "agir";
+  if (a.acao && a.acao.startsWith("fu") && a.vence_em === 0) return "auto";
+  if (c.etapa === "reuniao") return "marcada";
+  return "";
+}
+function linhaAcao(c) {
+  const a = c.proxima || {};
+  if (a.acao === "responder") return `Responder${a.dias ? " · esperando há " + a.dias + " d" : " · hoje"}`;
+  if (a.acao === "confirmar") return "Confirmar se a reunião aconteceu";
+  if (a.acao === "remarcar") return "Não compareceu · remarcar";
+  if (c.reuniao_em && c.etapa === "reuniao") return `Reunião ${SEMANA(c.reuniao_em)} ${DIA(c.reuniao_em)}${c.reuniao_em.length > 10 ? " às " + c.reuniao_em.slice(11, 16) : ""}${a.acao === "lembrete" && a.vence_em === 0 ? " · mandar lembrete" : ""}`;
+  if (a.acao === "aguardar") return `Aguardando após FU${a.fu_enviados} · ${a.vence_em ? "encerra em " + a.vence_em + " d" : "encerra hoje"}`;
+  if (a.acao && a.acao.startsWith("fu")) return `${a.acao.toUpperCase()}${c.etapa === "conversando" ? " de contexto" : ""} ${a.vence_em === 0 ? "sai hoje às 18h37, automático" : "em " + a.vence_em + " d"}`;
+  if (c.motivo_perda) return c.motivo_perda;
+  return "";
+}
+function chipsFlags(c) {
+  const f = c.flags || {}, out = [];
+  const bola = (f["Bola com"] || [])[0];
+  if (bola && !["Sem resposta à 1ª", "Encerrado"].includes(bola)) out.push(`<span class="flagc${bola === "Com a gente" ? " gente" : ""}">${esc(bola)}</span>`);
+  if ((f["Interesse"] || [])[0] === "Quente") out.push('<span class="flagc quente">Quente</span>');
+  for (const v of (f["O que ela pediu"] || []).slice(0, 2)) out.push(`<span class="flagc">${esc(v)}</span>`);
+  for (const v of (f["Objeção"] || []).slice(0, 1)) out.push(`<span class="flagc">${esc(v)}</span>`);
+  if ((f["Reunião"] || [])[0] === "Horário em negociação") out.push('<span class="flagc">Horário em negociação</span>');
+  return out.join("");
+}
+function cardHTML(c) {
+  const a = c.proxima || {}, u = urg(c), sg = u === "agir" ? sugestao(c) : {texto: ""};
+  const quando = ultimo(c) ? (dias(ultimo(c)) === 0 ? "hoje" : dias(ultimo(c)) + " d") : "";
+  const info = [c.nome, c.plataforma].filter(x => x && x !== "-").map(esc).join(" · ");
+  const acao = linhaAcao(c);
+  const manual = ["responder", "lembrete", "remarcar", "confirmar"].includes(a.acao);
+  const botoes = u === "agir" && manual ? `<div class="botoes">${sg.texto ? `<button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button>` : ""}<a class="btn" target="_blank" rel="noopener" href="${c.h.startsWith("sem-arroba") ? "https://www.instagram.com/direct/inbox/" : "https://ig.me/m/" + encodeURIComponent(c.h)}">${c.h.startsWith("sem-arroba") ? "Caixa do direct" : "Direct"}</a>${["responder", "lembrete", "remarcar"].includes(a.acao) ? `<button class="btn" data-feito="${esc(c.h)}" title="Marca que a mensagem foi enviada hoje">Enviei</button>` : ""}${a.acao === "confirmar" ? `<button class="btn" data-reu="${esc(c.h)}|feita">Aconteceu</button><button class="btn" data-reu="${esc(c.h)}|nao_compareceu">Não veio</button>` : ""}</div>` : "";
+  return `<div class="card ${u}" draggable="true" data-h="${esc(c.h)}">
+    <div class="lin1"><span class="h">${c.h.startsWith("sem-arroba") ? "Usuário do Instagram (sem @)" : "@" + esc(c.h)}</span><span class="quando" title="última mensagem">${quando}</span></div>
+    ${info ? `<div class="n">${info}</div>` : ""}
+    ${acao ? `<div class="acao-l">${esc(acao)}</div>` : ""}
+    <div class="tags">${chipsFlags(c)}</div>${botoes}</div>`;
+}
+const ORDEM_U = {agir: 0, auto: 1, marcada: 2, "": 3};
+const SEMANA = iso => ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][new Date(iso.slice(0, 10) + "T12:00:00").getDay()];
+function renderKanban() {
+  let cs = filtrados();
+  if (foco) cs = cs.filter(c => grupoDe(c) === foco);
+  $("kanban").innerHTML = D.etapas.map(e => {
+    const lista = cs.filter(c => c.etapa === e.id);
+    const calma = e.id === "enviada" || FORA.has(e.id);
+    if (foco && !lista.length) return "";
+    if (calma && !abertos[e.id] && !busca) return `<section class="col fechada${FORA.has(e.id) ? " fora" : ""}" data-etapa="${e.id}" data-mais="${e.id}" title="Abrir ${esc(e.nome)}"><b>${lista.length}</b><span class="vert">${esc(e.nome)}</span></section>`;
+    if (e.id === "reuniao") lista.sort((x, y) => (x.reuniao_em || "9") < (y.reuniao_em || "9") ? -1 : 1);
+    else lista.sort((x, y) => (ORDEM_U[urg(x)] - ORDEM_U[urg(y)]) || ((x.proxima?.vence_em ?? 99) - (y.proxima?.vence_em ?? 99)) || ((ultimo(x) || "") < (ultimo(y) || "") ? -1 : 1));
+    const lim = abertos[e.id] === "tudo" ? lista.length : LIMITE;
+    return `<section class="col${FORA.has(e.id) ? " fora" : ""}" data-etapa="${e.id}">
+      <h2>${esc(e.nome)} <span>${lista.length}</span></h2>${SUB[e.id] ? `<div class="sub">${esc(SUB[e.id])}</div>` : `<div class="sub">&nbsp;</div>`}
+      <div class="cards">${lista.slice(0, lim).map(cardHTML).join("") || '<div class="vazio">Nenhum contato</div>'}</div>
+      ${lista.length > lim ? `<button class="btn mais" data-mais-tudo="${e.id}">Mostrar mais ${lista.length - lim}</button>` : ""}
+      ${calma && !busca ? `<button class="btn mais" data-fechar="${e.id}">Recolher</button>` : ""}
+    </section>`;
+  }).join("") || '<div class="vazio">Nada para fazer aqui.</div>';
+}
+const primeiroNome = c => ((c.nome || "").split(" ")[0] || "").replace(/^Dra?\.?$/, "") || "tudo bem";
+function sugestao(c) {
+  const a = c.proxima || {}, M = D.modelos || {};
+  const nome = primeiroNome(c);
+  const f = t => (t || "").replace("{nome}", nome).replace("Oi, tudo bem, tudo bem?", "Oi, tudo bem?").replace("{quando}", c.reuniao_em ? (DIA(c.reuniao_em) + " às " + c.reuniao_em.slice(11, 16)) : "");
+  if ((a.acao || "").startsWith("fu") && c.texto_fu) return {texto: c.texto_fu, origem: "agente " + ((D.agentes?.agentes || []).find(x => x.id === c.agente)?.nome || c.agente)};
+  if (c.rascunho_fu && a.acao === "responder") return {texto: c.rascunho_fu, origem: "rascunho pelo contexto da conversa"};
+  if (a.acao === "responder" && c.rascunho_resp) { const r = c.rascunho_resp, J = (D.playbook?.jogadas || []).find(x => x.id === r.jogada);
+    return {texto: r.texto, origem: "playbook: " + (J ? J.nome : r.jogada) + (r.passa_para_diego ? " · fica com você" + (r.motivo ? " (" + r.motivo + ")" : "") : "")}; }
+  if (c.etapa === "followup" && (a.acao === "fu1" || a.acao === "fu2")) return {texto: f(M[a.acao]), origem: "modelo " + a.acao.toUpperCase()};
+  if (a.acao === "lembrete") return {texto: f(M.lembrete), origem: "modelo de lembrete"};
+  if (a.acao === "remarcar") return {texto: f(M.remarcar), origem: "modelo para remarcar"};
+  if (a.acao.startsWith("fu")) return {texto: "", origem: "follow-up de contexto: o rascunho sai na leitura diária da conversa"};
+  return {texto: "", origem: ""};
+}
+const GRUPOS = [
+  ["responder", "Responder agora", "Ela escreveu por último e está esperando a gente."],
+  ["fu", "Follow-up para hoje", "Venceu o prazo da cadência sem resposta dela."],
+  ["reuniao", "Reuniões", "Lembretes, remarcações e confirmações."],
+  ["breve", "Follow-up nos próximos dias", "Ainda dentro do prazo. Nada a fazer hoje."],
+];
+function grupoDe(c) {
+  const a = c.proxima || {};
+  if (a.acao === "responder") return "responder";
+  if (["lembrete", "remarcar", "confirmar"].includes(a.acao)) return a.vence_em === 0 ? "reuniao" : "breve";
+  if (a.acao && a.acao.startsWith("fu")) return a.vence_em === 0 ? "fu" : "breve";
+  return null;
+}
+let MERC = null, mercSel = null;
+let PER = null;
+async function renderMercado() {
+  if (!PER) PER = await (await fetch("/api/persona", {cache: "no-store"})).json();
+  const P = PER;
+  if (!P.nome) { $("mercado").innerHTML = '<div class="box"><p class="vazio">persona.json não encontrado.</p></div>'; return; }
+  const li = xs => `<ul style="margin:6px 0 0 18px; padding:0">${xs.map(x => `<li style="margin:5px 0">${esc(x)}</li>`).join("")}</ul>`;
+  const caixa = (t, xs) => `<div class="box"><h3>${t}</h3>${li(xs)}</div>`;
+  const peso = p => p === "alto" ? " alerta" : p === "médio" ? "" : " ok";
+  const dores = P.dores.map(d => `<tr><td style="width:28%"><b>${esc(d.titulo)}</b><div style="margin-top:4px"><span class="tag${peso(d.peso)}">${esc(d.peso)}</span></div></td>
+    <td>${esc(d.texto)}<div class="legenda" style="margin-top:4px">${d.citacoes.map(c => `"${esc(c)}"`).join(" · ")}</div></td>
+    <td class="legenda" style="width:18%">${esc(d.n)}</td></tr>`).join("");
+  $("mercado").innerHTML = `
+    <div class="box largo" style="grid-column: 1 / -1"><h3>${esc(P.nome)}</h3>
+      <p style="font-size:17px; line-height:1.45; margin:6px 0 10px; max-width:900px">${esc(P.frase)}</p>${li(P.quem_e)}</div>
+    <div class="box largo" style="grid-column: 1 / -1"><h3>Dores, da mais forte para a mais fraca</h3>
+      <table><tr><th>Dor</th><th>O que ela vive e fala</th><th>Evidência</th></tr>${dores}</table></div>
+    ${caixa("O que ela quer", P.quer)}${caixa("O que ela valoriza", P.valoriza)}
+    ${caixa("Antes de dizer sim, ela quer saber", P.antes_do_sim)}${caixa("Por que diz não", P.objecoes)}
+    ${caixa("Rotina", P.rotina)}${caixa("Como falar com ela", P.como_falar)}
+    <div class="box"><h3>Persona secundária</h3><p><b>${esc(P.secundaria.nome)}</b></p><p>${esc(P.secundaria.texto)}</p></div>
+    <div class="box"><h3>Fontes e limites</h3><p>${esc(P.fontes)}</p><p class="legenda">${esc(P.limites)}</p><p class="legenda">Atualizado em ${esc(P.atualizado)}.</p></div>`;
+}
+
+
+const ABERTURA = {"webdiet-curto": "Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo algo que funciona junto com ele e mostra o contexto clínico da paciente ao lado do perfil dela. Quer ver?"};
+function chatHTML(c, msgs, completa) {
+  const nome = c.h.startsWith("sem-arroba") ? (c.nome || "Usuário do Instagram") : c.h;
+  // mensagem sem data herda o dia da próxima datada, para o separador vir antes dela
+  msgs = msgs.map(m => ({...m}));
+  for (let i = msgs.length - 2; i >= 0; i--) if (!(msgs[i].em || "").slice(0, 10) && msgs[i + 1].em) msgs[i].em = msgs[i + 1].em.slice(0, 10);
+  let dia = "", out = `<div class="cab"><div class="av">${esc((c.nome || c.h)[0].toUpperCase())}</div><div><b>${esc(c.nome || nome)}</b><div class="legenda">${c.h.startsWith("sem-arroba") ? "sem @" : "@" + esc(c.h)}</div></div></div>`;
+  for (const m of msgs) {
+    const d = (m.em || "").slice(0, 10);
+    if (d && d !== dia) { dia = d; out += `<div class="dia">${SEMANA(d)}, ${DIA(d)}</div>`; }
+    const reac = m.tipo === "reação" || /^\[rea/.test(m.t || "");
+    out += `<div class="bolha ${m.de === "nos" ? "nos" : "ela"}${reac ? " reac" : ""}">${esc(reac ? (m.de === "nos" ? "Você reagiu" : "Reagiu à mensagem") : m.t)}</div>`;
+    if ((m.em || "").length > 10) out += `<div class="hora ${m.de === "nos" ? "nos" : ""}">${esc(m.em.slice(11, 16))}</div>`;
+  }
+  if (!completa) out += `<div class="dia">Conversa resumida: aparecem a 1ª mensagem e a última de cada lado. A conversa completa entra quando o texto das DMs for guardado.</div>`;
+  return `<div class="chat">${out}</div>`;
+}
+async function carregarChat(c) {
+  let msgs = [], completa = false;
+  try { const r = await (await fetch("/api/conversa?h=" + encodeURIComponent(c.h), {cache: "no-store"})).json(); if (r.msgs?.length) { msgs = r.msgs; completa = true; } } catch (e) {}
+  if (!completa) {
+    if (ABERTURA[c.texto]) msgs.push({de: "nos", t: ABERTURA[c.texto], em: (c.enviado_em || c.primeiro_em || "").replace("T", " ").slice(0, 16)});
+    for (const m of c.trecho || []) if (m.t && m.t !== "[abertura]") msgs.push(m);
+    for (const f of c.fus || []) msgs.push({de: "nos", t: "(follow-up " + f.n.toUpperCase() + " do agente " + f.agente + ")", em: f.em});
+  }
+  if (aberto === c.h && $("chat")) $("chat").innerHTML = msgs.length ? chatHTML(c, msgs, completa) : '<div class="vazio">Sem mensagens registradas.</div>';
+}
+function abrir(h) {
+  const c = D.contatos.find(x => x.h === h); if (!c) return;
+  aberto = h;
+  const g = $("gaveta");
+  g.innerHTML = `<div class="gtopo"><button class="btn fechar" id="fechar">Fechar</button>
+    <h3>@${esc(c.h)}</h3><div class="n">${esc(c.nome || "")}</div></div>
+    <div class="linha"><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/${encodeURIComponent(c.h)}/">Perfil</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(c.h)}">Abrir direct</a></div>
+    <label>Etapa</label><select id="gEtapa">${D.etapas.map(e => `<option value="${e.id}"${e.id === c.etapa ? " selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
+    <label>Etiquetas</label>${Object.entries(c.flags || {}).map(([g, vs]) => `<div style="margin:3px 0"><span class="legenda" style="display:inline-block; width:110px">${esc(g)}</span>${vs.map(v => `<span class="flagc">${esc(v)}</span>`).join(" ")}</div>`).join("")}
+    <label>Resumo da conversa</label><div>${esc(c.resumo || "Sem resposta registrada")}</div>
+    ${c.proxima && c.proxima.acao ? `<label>Próxima ação</label><div class="tags">${chipAcao(c)}</div>${(() => { const sg = sugestao(c); return sg.texto ? `<div class="acao"><div class="msg">${esc(sg.texto)}</div><div class="legenda">${esc(sg.origem)}</div><div class="linha"><button class="btn" data-copiar="${esc(c.h)}">Copiar texto</button></div></div>` : ""; })()}` : ""}
+    ${c.o_que_falta ? `<label>O que falta</label><div>${esc(c.o_que_falta)}</div>` : ""}
+    <label>Conversa no direct</label><div id="chat"></div>
+    <label>Mensagens</label><div>${c.n_nossas ?? 1} nossas, ${c.n_dela ?? 0} dela${c.ultima_em ? ", última em " + esc(c.ultima_em) + (c.ultima_de ? (c.ultima_de === "nos" ? " (nossa)" : " (dela)") : "") : ""}</div>
+    <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>
+    <label>Data e hora da reunião</label><input type="datetime-local" id="gReu" value="${esc((c.reuniao_em || "").replace(" ", "T"))}">
+    <label>Situação da reunião</label><select id="gReuSt">${[["","Sem reunião"],["marcada","Marcada"],["feita","Feita"],["nao_compareceu","Não compareceu"],["remarcar","Remarcar"]].map(([v,n]) => `<option value="${v}"${(c.reuniao_status || "") === v ? " selected" : ""}>${n}</option>`).join("")}</select>
+    <label>Próximo passo</label><input type="text" id="gProx" value="${esc(c.proximo_passo || "")}" placeholder="Ex.: mandar link da agenda">
+    <label>Data do próximo passo</label><input type="date" id="gProxEm" value="${esc(c.proximo_em || "")}">
+    <label>Notas</label><textarea id="gNotas">${esc(c.notas || "")}</textarea>
+    <label>Histórico</label><ul class="hist">${(c.historico || []).slice().reverse().map(x => `<li>${esc(D.etapas.find(e => e.id === x.etapa)?.nome || x.etapa)} · ${esc(x.em.slice(0, 16).replace("T", " "))} · ${x.por === "manual" ? "à mão" : "automático"}</li>`).join("")}</ul>`;
+  g.hidden = false;
+  $("fechar").onclick = () => { g.hidden = true; aberto = null; };
+  $("gEtapa").onchange = async e => { if (await post("/api/mover", {h, etapa: e.target.value})) { toast("Etapa salva"); render(); abrir(h); } };
+  $("gNotas").onchange = async e => { if (await post("/api/nota", {h, notas: e.target.value})) toast("Notas salvas"); };
+  const prox = async () => { if (await post("/api/proximo", {h, proximo_passo: $("gProx").value, proximo_em: $("gProxEm").value})) { toast("Próximo passo salvo"); render(); } };
+  const reu = async () => { if (await post("/api/reuniao", {h, reuniao_em: $("gReu").value, reuniao_status: $("gReuSt").value || ($("gReu").value ? "marcada" : "")})) { toast("Reunião salva"); render(); abrir(h); } };
+  $("gReu").onchange = reu; $("gReuSt").onchange = reu;
+  $("gProx").onchange = prox; $("gProxEm").onchange = prox;
+  carregarChat(c);
+}
+function renderAgentes() {
+  const A = D.agentes?.agentes || [], R = Object.fromEntries((D.resultados_agentes || []).map(r => [r.id, r]));
+  const fila = id => D.contatos.filter(c => c.agente === id && ["followup", "conversando"].includes(c.etapa)).length;
+  const linhas = A.map(a => { const r = R[a.id] || {};
+    return `<tr><td><b>${esc(a.nome)}</b> ${a.aprovado ? '<span class="tag ok">em uso</span>' : '<span class="tag">aguardando aprovação</span>'}</td><td class="num">${fila(a.id)}</td><td class="num">${r.pessoas || 0}</td><td class="num">${r.mensagens || 0}</td><td class="num">${r.responderam || 0}</td><td class="num">${pct(r.responderam || 0, r.pessoas || 0) || "-"}</td><td class="num">${r.reunioes || 0}</td><td class="num">${pct(r.reunioes || 0, r.pessoas || 0) || "-"}</td></tr>`; }).join("");
+  const cards = A.map(a => `<div class="box"><h3>${esc(a.nome)} ${a.aprovado ? '<span class="tag ok">em uso</span>' : '<span class="tag">aguardando aprovação</span>'}</h3>
+    <p><b>Estilo.</b> ${esc(a.estilo)}</p><p class="legenda"><b>Funciona melhor com:</b> ${esc(a.quando_brilha)}</p>
+    <label class="legenda">FU1</label><div class="acao"><div class="msg">${esc(a.fu1)}</div></div>
+    <label class="legenda">FU2</label><div class="acao"><div class="msg">${esc(a.fu2)}</div></div></div>`).join("");
+  $("agentes").innerHTML = `<div class="box largo" style="grid-column: 1 / -1"><h3>Quem traz mais resultado</h3>
+    <p class="legenda">Cada pessoa em follow-up recebe um agente por sorteio fixo pelo @, entre os agentes em uso, e fica com ele até o fim. Respondeu = escreveu depois do 1º follow-up. Reunião = chegou a Reunião marcada ou feita. Com poucas pessoas por agente, espere pelo menos 20 antes de comparar.</p>
+    <table><tr><th>Agente</th><th class="num">Na fila agora</th><th class="num">Pessoas com FU</th><th class="num">Mensagens</th><th class="num">Responderam</th><th class="num">Taxa</th><th class="num">Reuniões</th><th class="num">Taxa</th></tr>${linhas}</table>
+    <p class="legenda">${esc(D.agentes?.regras_comuns || "")}</p></div>${cards}`;
+}
+function renderFiltros() {
+  const n = Object.values(sel).reduce((s, v) => s + v.size, 0);
+  $("bFiltros").textContent = n ? `Filtros (${n})` : "Filtros";
+  $("ativos").innerHTML = n ? "Filtrando: " + Object.entries(sel).flatMap(([g, vs]) => [...vs].map(v => `<button class="fl" aria-pressed="true" data-fl="${esc(g)}|${esc(v)}" title="Tirar">${esc(g)}: ${esc(v)} ×</button>`)).join(" ") + ' <button class="fl" data-limpar>Limpar</button>' : "";
+  $("ativos").hidden = !n;
+  if ($("filtros").hidden) return;
+  const base = D.contatos.filter(c => (!fTexto || c.texto === fTexto) && (!busca || (c.h + " " + (c.nome || "")).toLowerCase().includes(busca)) && (!foco || grupoDe(c) === foco));
+  const topoF = `<div class="g"><span>Filtros</span><button class="btn" id="fecharFiltros">Fechar</button><button class="btn" data-regras>${verRegras ? "Voltar aos filtros" : "Como funciona cada filtro"}</button>${n ? '<button class="btn" data-limpar>Limpar filtros</button>' : ""}</div>`;
+  const regras = `<div class="regras">${(D.grupos_flags || GRUPOS_F).map(g => { const df = (D.def_flags || {})[g] || {}; const vs = Object.entries(df.valores || {});
+      return `<div><b>${esc(g)}</b>: ${esc(df.desc || "")}${vs.length ? `<ul>${vs.map(([v, d]) => `<li><b>${esc(v)}</b>: ${esc(d)}</li>`).join("")}</ul>` : ""}</div>`; }).join("")}</div>`;
+  $("filtros").innerHTML = topoF + (verRegras ? regras : GRUPOS_F.map(g => {
+    const cont = {};
+    for (const c of base) if (passaFlags(c, g)) for (const v of (c.flags?.[g] || [])) cont[v] = (cont[v] || 0) + 1;
+    const ordem = (D.ordem_flags || {})[g] || [];
+    const pos = v => { const i = ordem.indexOf(v); return i < 0 ? 999 : i; };
+    const todos = [...new Set(D.contatos.flatMap(c => c.flags?.[g] || []))].sort((a, b) => (pos(a) - pos(b)) || a.localeCompare(b, "pt"));
+    if (!todos.length) return "";
+    const df = (D.def_flags || {})[g] || {}, dv = df.valores || {};
+    return `<div class="g"><span title="${esc(df.desc || "")}">${esc(g)}</span>${todos.map(v => `<button class="fl" title="${esc(dv[v] || "")}" data-fl="${esc(g)}|${esc(v)}" aria-pressed="${!!sel[g]?.has(v)}"${!cont[v] && !sel[g]?.has(v) ? " disabled" : ""}>${esc(v)}<i>${cont[v] || 0}</i></button>`).join("")}</div>`;
+  }).join(""));
+}
+function render() {
+  renderFiltros();
+  renderFunil();
+  if (!$("kanban").hidden) renderKanban();
+  else if (!$("agentes").hidden) renderAgentes();
+  else renderMercado();
+}
+
+// eventos
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
+  for (const v of ["kanban", "agentes", "mercado"]) $(v).hidden = t.dataset.v !== v;
+  $("gaveta").hidden = true; aberto = null;
+  try { localStorage.setItem("crm-aba", t.dataset.v); } catch (e) {}
+  render();
+});
+$("busca").oninput = e => { busca = e.target.value.trim().toLowerCase().replace(/^@/, ""); render(); };
+$("fTexto").onchange = e => { fTexto = e.target.value; render(); };
+$("recarregar").onclick = async () => {
+  toast("Buscando novidades...");
+  let msg = "Atualizado";
+  try { const r = await (await fetch("/api/sincronizar", {method: "POST"})).json(); if (!r.ok) msg = "Sem conexão com o GitHub, mostrando o que já está aqui"; } catch (e) {}
+  await carregar(); toast(msg);
+};
+document.addEventListener("click", async e => {
+  const fl = e.target.closest("[data-fl]"); if (fl) { const [g, v] = fl.dataset.fl.split("|"); const s = sel[g] ||= new Set(); s.has(v) ? s.delete(v) : s.add(v); render(); return; }
+  if (e.target.closest("[data-regras]")) { verRegras = !verRegras; renderFiltros(); return; }
+  if (e.target.closest("[data-limpar]")) { sel = {}; render(); return; }
+  if (e.target.closest("#fecharFiltros")) { $("filtros").hidden = true; render(); return; }
+  if (e.target.closest("#bFiltros")) { $("filtros").hidden = !$("filtros").hidden; render(); return; }
+  const fo = e.target.closest("[data-foco]"); if (fo) { foco = foco === fo.dataset.foco ? "" : fo.dataset.foco; render(); return; }
+  const m = e.target.closest("[data-mais]"); if (m) { abertos[m.dataset.mais] = true; renderKanban(); return; }
+  const mt = e.target.closest("[data-mais-tudo]"); if (mt) { abertos[mt.dataset.maisTudo] = "tudo"; renderKanban(); return; }
+  const fc = e.target.closest("[data-fechar]"); if (fc) { delete abertos[fc.dataset.fechar]; renderKanban(); return; }
+  const fe = e.target.closest("[data-feito]"); if (fe) { if (await post("/api/feito", {h: fe.dataset.feito})) { toast("Registrado como enviado hoje"); render(); } return; }
+  const ru = e.target.closest("[data-reu]"); if (ru) { const [rh, st] = ru.dataset.reu.split("|"); const c = D.contatos.find(x => x.h === rh);
+    if (await post("/api/reuniao", {h: rh, reuniao_em: c.reuniao_em || "", reuniao_status: st})) { toast(st === "feita" ? "Reunião registrada como feita" : "Marcada para remarcar"); render(); } return; }
+  if (e.target.closest("a.btn")) return;
+  const a = e.target.closest("[data-abrir]"); if (a) { e.preventDefault(); abrir(a.dataset.abrir); return; }
+  const cp = e.target.closest("[data-copiar]");
+  if (cp) { const c = D.contatos.find(x => x.h === cp.dataset.copiar); const t = c && sugestao(c).texto; if (t) navigator.clipboard?.writeText(t).then(() => toast("Texto copiado"), () => toast("Não deu para copiar")); return; }
+  const cel = e.target.closest("[data-cel]"); if (cel) { e.preventDefault(); mercSel = cel.dataset.cel; renderMercado(); return; }
+  const c = e.target.closest(".card"); if (c) abrir(c.dataset.h);
+});
+let arrastando = null;
+document.addEventListener("dragstart", e => { const c = e.target.closest(".card"); if (c) { arrastando = c.dataset.h; e.dataTransfer.effectAllowed = "move"; } });
+document.addEventListener("dragover", e => { const col = e.target.closest(".col"); if (col && arrastando) { e.preventDefault(); document.querySelectorAll(".col.over").forEach(x => x !== col && x.classList.remove("over")); col.classList.add("over"); } });
+document.addEventListener("dragleave", e => { const col = e.target.closest(".col"); if (col && !col.contains(e.relatedTarget)) col.classList.remove("over"); });
+document.addEventListener("drop", async e => {
+  const col = e.target.closest(".col"); document.querySelectorAll(".col.over").forEach(x => x.classList.remove("over"));
+  if (!col || !arrastando) return; e.preventDefault();
+  const h = arrastando; arrastando = null;
+  const c = D.contatos.find(x => x.h === h);
+  if (c && c.etapa !== col.dataset.etapa && await post("/api/mover", {h, etapa: col.dataset.etapa})) { toast("Movido para " + D.etapas.find(x => x.id === col.dataset.etapa).nome); render(); if (aberto === h) abrir(h); }
+});
+document.addEventListener("dragend", () => { arrastando = null; });
+try { const a = localStorage.getItem("crm-aba"); if (a && a !== "kanban") document.querySelector(`.tab[data-v="${a}"]`)?.click(); } catch (e) {}
+carregar();
+setInterval(() => { if (!aberto && !arrastando) carregar(); }, 60000);
+</script>
+</body>
+</html>

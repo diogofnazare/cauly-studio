@@ -1,0 +1,761 @@
+     Cauly                                                 Plano de go-to-market · nov/2026
+
+
+
+
+Plano de go-to-market
+Posicionamento, vendas e precificação da Cauly para 2027
+e 2028.
+
+
+
+
+0   Posicioname
+1   nto           02 Objeções      03 Vendas         04 Preço                  Confidencial
+Resumo
+
+
+Seis decisões sustentam o plano.
+                 Decisão
+
+Posicionamento   Cuidado contínuo para a nutricionista clínica, como camada sobre o software que ela já usa. Assistente é uma
+                 função do produto, e não a categoria.
+
+Canal            Instagram: bot com 200 contatos por dia, que leva para a call ou, desde nov/26, direto para o link de instalação.
+                 TikTok para awareness. Indicação desde dez/26.
+
+Venda            Calls conduzidas pela Monize enquanto o caminho sem call ganha escala. O objetivo é sair das calls.
+
+Preço            Grupo inicial: R$ 19,90 com 10 pacientes. Novas: R$ 29,90 com 5 pacientes. Indicar 3 colegas libera mais
+                 pacientes. Copiloto no WhatsApp: R$ 89,90 a partir de mar/27.
+
+Meta             1.000 pagantes ou mais em dez/27. A projeção chega a ~1.120, com MRR de ~R$ 58 mil (Anexo A11).
+
+Retiradas        Diego em mai/27, Diogo em jun/27 e Monize em ago/27, pagos pela receita (Anexo A12).
+
+
+
+
+ Cauly                                                Confidencial                                                          02 / 28
+1.1 · O que somos e o que não somos
+
+
+
+
+  O que somos                                                   O que não somos
+  01   O cuidado contínuo do consultório da nutricionista       01   Um assistente de IA genérico ou uma
+                                                                     secretária virtual
+  02   Uma camada sobre o software clínico que ela já usa
+                                                                02   Mais um software clínico, que exige migração
+  03   O contexto clínico completo da paciente,
+       da transcrição da consulta aos documentos                03   Uma plataforma de gestão (agenda,
+       do software                                                   financeiro, prontuário)
+
+  04   Apoio à decisão: a Cauly organiza, sinaliza e sugere     04   Quem decide a conduta clínica
+
+  05   Produto para a profissional, cobrado da profissional     05   Um app vendido para a paciente final
+
+
+
+
+  Cauly                                                 Confidencial                                                03 / 28
+1.2 · Cliente ideal
+
+
+A cliente ideal é a mesma persona da tese: a nutricionista
+clínica autônoma.
+
+  Quem é                               Gatilhos                             Fica de fora,
+  01   Nutricionista clínica           01   A agenda cresceu e o
+                                                                            por agora
+       autônoma, formada há menos           WhatsApp saiu do controle       01   Quem não usa o WebDiet
+       de 10 anos
+                                       02   Perdeu uma paciente sem
+                                                                            02   Menos de 4 consultas
+  02   Atende em consultório, online        perceber a tempo
+                                                                                 por semana
+       ou híbrido, e usa o WebDiet
+                                       03   Prepara retorno de memória,
+                                                                            03   Atuação só hospitalar
+  03   8 ou mais consultas                  muitas vezes no fim
+                                                                                 ou coletiva
+       por semana                           de semana
+
+  04   Acompanha a paciente por        04   Já tenta ChatGPT ou             04   Quem não aceita transcrição
+       meses, com retornos                  transcrição por conta própria
+
+
+
+
+  Cauly                                          Confidencial                                             04 / 28
+1.3 · Declaração de posicionamento
+
+
+Para nutricionistas clínicas autônomas que acompanham pacientes ao longo de
+meses e já usam um software clínico, a Cauly é o cuidado contínuo do consultório:
+guarda o que cada paciente contou, mostra o que mudou e avisa quando alguém
+precisa de atenção.
+ Contínuo                                    Preventivo                                  Proativo
+
+ Ela retoma de onde parou.                   Ela vê antes de virar problema.             Ela fala com a paciente antes de
+                                                                                         ela sumir.
+ Entrega                                     Entrega
+ Hoje: transcrição e contexto completo ao    Hoje: exame alterado sinalizado. Em         Entrega
+ lado da ficha.                              construção: recorrências.                   Com o Copiloto no WhatsApp.
+
+
+
+
+ Categoria         Cuidado contínuo para quem atende nutrição clínica. “Assistente” descreve uma função dentro do produto.
+
+
+
+
+  Cauly                                                  Confidencial                                                        05 / 28
+1.4 · Por que importa
+
+
+O abandono do acompanhamento nutricional é a regra.
+
+
+61%
+não voltaram depois da primeira consulta
+                                                   18%
+                                                   chegaram ao segundo retorno
+                                                                                                      5%
+                                                                                                      das que abandonaram voltaram após contato
+de nutrição                                        Ambulatório universitário em MG · Santos et        telefônico, com 93% satisfeitas
+Ambulatório em Natal · Galdino et al., 2016 · n    al., RBONE · n = 872                               Galdino et al., 2016
+= 142
+
+
+
+
+                            Satisfação com a consulta não sustenta o acompanhamento. O valor da Cauly se mede em retorno de
+   Implicação
+                            paciente; o dado próprio virá do grupo inicial, antes e depois.
+
+
+
+Estudos em serviços públicos e universitários. A taxa em consultório particular será medida com o grupo inicial.
+
+
+   Cauly                                                          Confidencial                                                          06 / 28
+2.1 · Alternativas
+
+
+A nutricionista compara a Cauly com quatro tipos de solução.
+ Tipo                     Alternativa                          Limite                                Posição da Cauly
+
+
+ Não fazer nada           Memória, WhatsApp e prints           Não escala com a agenda; nada avisa   Contexto sem depender da memória
+
+
+ Fazer sozinha            ChatGPT, Notion, Granola, planilha   Cada ferramenta vê uma parte; ela     A paciente já está contextualizada
+                                                               integra
+
+
+ Solução adjacente        Secretária, CRM de WhatsApp          Não conhece a história clínica        Agenda é da secretária; a história clínica
+                                                                                                     é da Cauly
+
+
+ Concorrente direto       Clara (WebDiet Black), Assistente    Só enxerga dentro do próprio          Continua no software dela e traz o que
+                          Dietbox, WhatsSync                   software                              está fora
+
+
+
+                     A alternativa mais frequente é não fazer nada. O argumento de venda é o custo de não agir: a paciente que
+  Leitura
+                     não volta.
+
+
+
+
+  Cauly                                                        Confidencial                                                             07 / 28
+2.2 · Objeções
+
+
+Seis objeções recorrentes e a resposta padrão.
+ Objeção                                   Resposta
+
+
+ “Já tenho a Clara no WebDiet.”            A Clara atua dentro do WebDiet e só no plano Black. A Cauly reúne o que está fora dele: consulta transcrita,
+                                           WhatsApp, exames recebidos por foto.
+
+
+ “Não tenho tempo para instalar.”          Instalação leva menos de 1 minuto, dentro da tela que ela já usa. Sem migração de dados.
+
+
+ “E se a IA errar?”                        A Cauly organiza e sinaliza, com a fonte de cada informação. A decisão clínica é sempre da nutricionista.
+
+
+ “E os dados das pacientes?”               A Cauly não tem acesso aos dados do paciente. Os dados são anonimizados ao serem enviados para a IA,
+                                           dessa forma não compartilhamos nem vemos a relação entre o histórico do paciente e seus dados cadastrais.
+
+
+ “É mais um custo.”                        Early adopters: grátis em novembro, com até 10 pacientes por mês, e R$ 19,90 a partir de dezembro. Demais:
+                                           R$ 29,90 com 5 pacientes, e indicar 3 colegas libera mais 5. O Copiloto (R$ 89,90) custa menos de 10% de
+                                           uma secretária remota.
+
+
+ “E se o WebDiet mudar?”                   O histórico fica armazenado na Cauly e não depende da tela do WebDiet.
+
+
+
+Respostas sobre dados e continuidade dependem de validação técnica e jurídica antes do uso comercial.
+
+
+   Cauly                                                        Confidencial                                                                       08 / 28
+3.1 · Canais
+
+
+O Instagram capta, o caminho sem call tira o teto das calls e a
+indicação multiplica.
+ Canal                   Papel                                 O que roda                                                                      Dono             Métrica
+
+ Instagram               Captação                              Bot de DM com 200 contatos por dia; leva para a call ou para                    Diogo            Calls e instalações
+                                                               o link
+
+ Sem call                Captação, em teste                    Link de instalação + vídeo + 5 pacientes; acompanhamento                        Diogo            Ativação em 7 dias
+                         desde nov/26                          pelo WhatsApp
+
+ Indicação               Captação, desde dez/26                A cada 3 colegas: +10 pacientes (grupo inicial) ou +5                           Monize           Indicações por
+                                                               (demais)                                                                                         usuária
+
+ TikTok                  Awareness                             Os mesmos vídeos curtos, sem DM e sem conversa                                  Diogo            Alcance
+
+
+  Próximas frentes                                                                                                                      Fora, por agora
+  Bot enviando link e vídeo pelo Instagram; Google Ads em buscas sobre o WebDiet (termos genéricos, uso da marca a validar); licenças
+                                                                                                                                        Comissão para afiliadas e anúncio pago antes
+  para cursos e pós; licenças patrocinadas por farmácias e laboratórios (checar o CFN); Chrome Web Store; CRNs e congressos.
+                                                                                                                                        de medir o custo de aquisição.
+
+
+
+
+   Cauly                                                                                Confidencial                                                                            09 / 28
+3.2 · Responsabilidades
+
+
+Dois donos, seis etapas, uma métrica por etapa.
+Etapa                        Dono          Entregável                                                       Métrica              Meta
+
+Contato pelo bot             Diogo         200 contatos por dia; 2 variações de mensagem; follow-ups        Agendamento          ≥ 2,8% dos contatos
+
+Conteúdo                     Diogo         4 posts por semana no Instagram; vídeos no TikTok                DMs iniciadas        30 por mês
+
+Caminho sem call             Diogo         Link, vídeo de instalação e sequência no WhatsApp (D0, D1, D3,   Ativação em 7 dias   ≥ 60% das instalações
+                                           D7)
+
+Call e instalação            Monize        Call de 20 min; instalação guiada na própria call                Instalação           ≥ 70% das calls
+
+Ativação e indicação         Monize        Primeira consulta com contexto; convite para indicar perto do    Indicações           3 por usuária ativa
+                                           limite
+
+Assinatura e retenção        Monize        Cobrança em jan/27; oferta do Copiloto em mar/27                 Pagantes · churn     ≥ 25% das calls · ≤ 5% ao
+                                                                                                                                 mês
+
+
+
+                        A nutricionista é do Diogo até instalar (pela call ou pelo link). Daí em diante, é da Monize. Cada uma é uma linha no
+ Passagem
+                        kanban, com dono e data do próximo passo.
+
+
+
+
+  Cauly                                                              Confidencial                                                                      10 / 28
+3.3 · Comunicação de preço e indicação
+
+
+Sete momentos, cada um com canal, dono e mensagem.
+ Momento                        Canal               Dono                Mensagem
+
+ Grupo inicial, fim de nov      WhatsApp            Monize              “Em dezembro você segue com 10 pacientes por R$ 19,90. A cada 3 colegas
+                                                                        indicadas, +10 pacientes.”
+
+ Dia 0 (novas)                  WhatsApp            Diogo               “Você tem 5 pacientes para testar. Aqui está o vídeo de 3 minutos para instalar.”
+
+ 1ª consulta com contexto       WhatsApp            Monize              Confirma que funcionou e dá uma dica para o próximo retorno.
+
+ Perto do limite (4 de 5 ou 8   Extensão e          Produto · Monize    “Falta pouco para o limite. Indique 3 colegas e libere mais pacientes.” Com o
+ de 10)                         WhatsApp                                link pronto.
+
+ Cada indicação concluída       WhatsApp            Monize              “1 de 3: a [nome] já está usando.”
+
+ Convite para a colega          WhatsApp dela       Diogo (texto)       “Uso a Cauly no WebDiet para ver o contexto da paciente na consulta. Com
+                                                                        meu link você testa com 5 pacientes.”
+
+ Lançamento do Copiloto         WhatsApp            Monize              “Um assistente no WhatsApp por R$ 89,90, menos de 10% de uma secretária
+ (mar/27)                                                               remota.”
+
+
+
+Os textos são ponto de partida; a versão final sai do primeiro mês com o grupo inicial.
+
+
+   Cauly                                                            Confidencial                                                                  11 / 28
+4.1 · Planos
+
+
+Entrada barata pelo Contexto; o Copiloto é onde o ticket
+cresce.
+Plano                     Inclui                                                              Preço mensal                           Para quem
+
+
+Grupo inicial             Contexto e recomendação, 10 pacientes por mês; +10 a cada 3         Grátis em nov/26 · R$ 19,90 a partir   ~15 early adopters
+                          indicações                                                          de dez/26
+
+
+Contexto                  Contexto e recomendação, 5 pacientes por mês; +5 a cada 3           R$ 29,90 · R$ 39,90 para novas a       Demais nutricionistas, a partir
+                          indicações                                                          partir de jul/27                       de jan/27
+
+
+Copiloto                  Contexto e assistente no WhatsApp: pré-consulta, entre consultas,   R$ 89,90                               A partir de mar/27
+                          alerta de abandono
+
+
+Copiloto ampliado         Confirmação, lembretes e cobrança pelo WhatsApp, tarefas que        Sobe por degraus até R$ 200            A partir de 2028
+                          hoje ficam com a secretária
+
+
+
+                    O Contexto se compara ao software clínico (WebDiet a partir de R$ 94,90). O Copiloto se compara à secretária: a
+  Âncora
+                    remota custa ~R$ 1,1 mil e a CLT, R$ 3,2–3,6 mil com encargos.
+
+
+
+
+  Cauly                                                              Confidencial                                                                            12 / 28
+4.2 · Sequência de produto
+
+
+Cada camada tem data e uma condição para começar a cobrar.
+Camada                              Quando                     Para cobrar                                             Plano
+
+
+Contexto na extensão                No ar (nov/26)             Cobrança em dez/26 (grupo inicial) e jan/27 (demais)    Grupo inicial · Contexto
+
+
+Recomendação na prescrição          Nov/26                     Uso em metade das prescrições, sem erro clínico, em 2   Contexto
+                                                               semanas
+
+Copiloto no WhatsApp                v1 entre dez/26 e jan/27   ~2 meses de beta, sem banimento da Meta; cobrança em    Copiloto · R$ 89,90
+                                                               mar/27
+
+
+Tarefas da secretária no Copiloto   2028                       Confirmação, lembretes e cobrança funcionando para      Copiloto · até R$ 200
+                                                               quem tem secretária
+
+Outros softwares e profissões       Depois do Copiloto         25% dos leads em outro software, ou demanda de outra    Copiloto
+                                                               profissão
+
+
+
+                 Uma camada em construção por vez. O WhatsApp é a via de expansão para outros softwares, sem uma integração
+ Regra
+                 por sistema.
+
+
+
+
+  Cauly                                                          Confidencial                                                                  13 / 28
+4.3 · Riscos
+
+
+Seis riscos que um investidor vai perguntar, e a resposta de
+cada um.
+Risco                                  Probabilidade   Impacto       Mitigação
+
+WebDiet bloqueia a extensão            Média           Alto          Contexto guardado na Cauly; Copiloto no WhatsApp independe do software;
+                                                                     segundo software pronto para priorizar
+
+Meta bane o perfil por automação       Média           Alto          200 contatos por dia com mensagens que variam, monitoramento semanal de
+                                                                     alertas e perfil reserva
+
+O caminho sem call não ativa           Média           Alto          Teste lado a lado com a call desde nov/26; se ativar menos de 70% da call, a call
+                                                                     continua sendo o padrão
+
+O limite de 5 pacientes não convence   Média           Médio         Indicação libera +5; o grupo inicial mostra quanto uso leva à assinatura; o Copiloto
+                                                                     não tem limite
+
+A base do WebDiet se esgota            Média           Médio         ~70 mil contatos por ano numa base de 70–80 mil: recontato após 6 meses,
+                                                                     indicação e outros softwares pelo WhatsApp
+
+Anúncio usando a marca WebDiet         Baixa           Médio         Campanhas com termos genéricos; uso da marca só depois de parecer jurídico
+
+
+
+
+  Cauly                                                          Confidencial                                                                       14 / 28
+                                      Cauly
+                        Cuidado contínuo para quem atende nutrição clínica.
+
+
+
+
+Plano de go-to-market                        Novembro de 2026                 Confidencial
+Material de apoio
+
+
+
+
+A
+Anexo
+Marca, funil, freemium, rotina e os números de 2027 e 2028.
+
+
+
+  Cauly                                         Confidencial   16 / 28
+A1 · Marca
+
+
+Quatro cores, duas famílias tipográficas e uma voz.
+
+ Tinta                              Papel                            Oliva                       Musgo
+ #212121                            #FCFCFC                          #5B6B57                     #2F3A2C
+
+
+
+  Tipografia                                  Voz                                     Instagram
+
+  DM Serif Display                            Atenta                                  Bio
+                                              Cena específica no lugar de adjetivo.   Cuidado contínuo para quem atende
+  Títulos, sem itálico.
+                                                                                      nutrição clínica. Funciona dentro
+  Plus Jakarta Sans                           Do lado de quem cuida                   do WebDiet.
+  Texto de apoio, peso 300 a 600.             Fala como colega, nunca como coach.
+                                                                                      Avatar
+                                              Sóbria                                  Folha sobre oliva.
+                                              Sem urgência fabricada e sem
+                                                                                      Assinatura
+                                              promessa clínica.
+                                                                                      Nome e folha em posição fixa em todo post.
+
+
+
+
+  Cauly                                                   Confidencial                                                    17 / 28
+A2 · Conteúdo
+
+
+Quatro pilares, medidos por conversa gerada e não por
+curtida.
+Pilar                                              Conteúdo                                                                                   Feed                    Métrica
+
+Educativo                                          Anamnese, exames, WhatsApp, retenção, precificação, gestão                                 40%                     Salvamentos
+                                                   do consultório
+
+Dia a dia da nutricionista                         Situações da rotina, incluindo a falta de contexto na consulta                             25%                     Compartilhamentos
+
+Gente construindo                                  Dados de abandono, aprendizados das conversas, nutricionistas                              20%                     Seguidores
+                                                   convidadas                                                                                                         qualificados
+
+Produto                                            Uma funcionalidade por vez, instalação, novidades                                          15%                     DMs e instalações
+
+
+ Rostos                                                                  Produção                                                     Meta até jan/27
+ Nutricionistas convidadas em posts colaborativos, usuárias do grupo     Seis modelos fixos e um banco de 60 imagens: fotos reais e   30 DMs iniciadas por nutricionistas por mês, com 4 posts por semana.
+ inicial com autorização e o time de produto. Sem bastidores pessoais.
+                                                                         imagens geradas apenas de textura e objeto.
+
+
+
+
+  Cauly                                                                                    Confidencial                                                                                          18 / 28
+A3 · Processo comercial
+
+
+Da primeira mensagem à assinatura em seis etapas, pela call
+ou pelo link.
+01                                02                       03                       04                        05                               06
+
+Contato                           Agendamento              Call                     Ativação                  Limite                           Assinatura
+                                                                                    Monize                    Monize                           Monize
+Bot · Diogo                       Diogo / MONIZE           Monize
+                                                                                    Primeira consulta com     Perto do limite de pacientes,    R$ 29,90 a partir de jan/27
+DM e follow-ups, ~160             Confirmação na véspera   20 min de descoberta e                             convite para indicar.            (grupo inicial: R$ 19,90
+por dia.                          e lembrete.              instalação guiada.
+                                                                                    contexto em até 7 dias.
+                                                                                                                                               desde dez).
+
+
+ SLA                                                                                Prazo                                             Dono
+
+
+ Confirmação da call agendada                                                       Na véspera                                        Diogo
+
+
+ Primeira consulta com contexto                                                     Até 7 dias após a call                            Monize
+
+
+ Registro da conversa no kanban                                                     No mesmo dia                                      Quem conduziu
+
+
+
+
+     Sem                 Caminho sem call: link, vídeo de instalação e 5 pacientes, em teste desde nov/26. O envio pelo bot do Instagram
+     call                vem depois.
+
+
+
+
+     Cauly                                                                Confidencial                                                                             19 / 28
+A4 · Funil
+
+
+Com 200 contatos por dia, as calls trazem ~400 pagantes no ano; o
+resto vem de fora delas.
+ Bot no Instagram                     Número      Taxa                     Novas pagantes em 2027      Total         Ritmo
+
+ Contatos por dia                     200                                  Calls                       ~400          ~33 por mês
+
+ Calls agendadas por semana           ~39         2,8% dos                 Sem call                    ~570          de 5 a 90 por mês
+                                                  contatos
+                                                                           Indicação                   ~390          de 5 a 60 por mês
+ Calls realizadas por semana          ~31         79% comparecem
+                                                                           Total                       ~1.360        churn de 5% leva ~250
+ Novas pagantes por mês               ~33         25% das calls
+                                                  (premissa)
+
+
+
+                    As calls trazem ~30% da meta. O caminho sem call precisa chegar a 90 novas pagantes por mês em dez/27: é a
+  Leitura
+                    premissa que mais pesa no plano.
+
+
+
+
+Taxas da primeira semana do bot: 500 contatos, 14 calls agendadas, 11 realizadas. Call para pagante: 70% instalam × 70% ativam × 50% assinam ≈
+25%, a medir.
+
+
+   Cauly                                                       Confidencial                                                              20 / 28
+A5 · Primeiro experimento
+
+
+Call contra link: qual caminho ativa mais nutricionistas.
+ Desenho
+ A partir da semana que vem, metade dos contatos que aceitam conhecer a Cauly recebe a call; a outra metade recebe o link, um vídeo de
+ instalação e 5 pacientes, com acompanhamento pelo WhatsApp.
+
+
+Métrica                                                  Hoje                Com call                     Sem call (meta)
+
+Instalação                                               A medir             ≥ 70% das calls              ≥ 50% de quem recebe o link
+
+Primeira consulta com contexto em 7 dias                 A medir             ≥ 60%                        ≥ 70% da taxa com call
+
+Indicações por usuária ativa                             A medir             ≥1                           ≥1
+
+Assinatura em jan/27                                     A medir             ≥ 50% das ativas             ≥ 50% das ativas
+
+
+
+                  Se a ativação sem call ficar em 70% ou mais da ativação com call, o link vira o padrão e a call fica para quem pede
+ Decisão
+                  ou trava.
+
+
+
+
+  Cauly                                                       Confidencial                                                               21 / 28
+A6 · Limite de pacientes e indicação
+
+
+O limite de pacientes é o gatilho para indicar ou subir de plano.
+ Quem                          Entrada                          Preço                              Indicação
+
+ Grupo inicial (~15)           Nov/26: grátis, 10 pacientes     R$ 19,90 a partir de dez/26        +10 pacientes a cada 3 indicações
+
+ Demais nutricionistas         Teste com 5 pacientes            R$ 29,90 a partir de jan/27        +5 pacientes a cada 3 indicações
+
+ Copiloto                      —                                R$ 89,90 a partir de mar/27        Sem limite de pacientes
+
+
+ Regra                                         Custo por usuária                              Por que funciona
+ A indicação conta quando a colega instala     ~R$ 3,90 por mês com 5 pacientes e             O limite aparece quando ela já usa. Indicar
+ e faz a primeira consulta com contexto.       ~R$ 6,80 com 10, entre transcrição, IA         é o caminho mais barato para ganhar
+ Cadastro vazio não libera pacientes.          e infraestrutura.                              pacientes, e cada indicação chega
+                                                                                              já interessada.
+
+
+
+
+  Cauly                                                       Confidencial                                                          22 / 28
+A7 · Métrica principal
+
+
+Uma métrica e as três que a movem.
+
+  Métrica principal                                                      Ativação
+                                                                         Primeira consulta com contexto em até 7 dias. Meta: ≥ 60%.
+  Consultas com contexto
+  por nutricionista ativa,
+  por semana                                                             Cobertura
+                                                                         Consultas com contexto ÷ consultas da semana. Meta: ≥ 60%.
+
+
+
+  Meta
+  No Contexto, usar o limite todo. No Copiloto, ≥ 5 por semana.
+                                                                         Constância
+  Por que esta                                                           Usuárias ativas em 4 semanas seguidas. Meta: ≥ 60%.
+  Mede uso real, antecipa churn e é o que a paciente sente
+  na consulta.
+
+
+
+
+  Cauly                                                           Confidencial                                                   23 / 28
+A8 · Descoberta
+
+
+Roteiro de 20 minutos para entender a dor sem induzir
+a resposta.
+                                                                Tempo      Bloco                Pergunta-chave
+  Regras
+
+       Perguntar sobre casos passados e específicos,            2 min      Abertura             Objetivo da conversa; pedido para gravar
+  01
+       nunca sobre intenção futura.
+                                                                3 min      Contexto             Volume de pacientes; acompanhamento;
+                                                                                                origem
+  02 A nutricionista fala 80% do tempo; a demonstração
+       vem no fim.
+                                                                6 min      Última consulta      O que fez antes do retorno; o que precisou
+  03 Não apresentar a dor antes que ela a mencione.                                             procurar
+
+
+  04 Pedir para ver a tela, e não para descrever.               5 min      Entre consultas      O que chegou pelo WhatsApp; a última paciente
+                                                                                                que sumiu
+  05 Encerrar com um compromisso concreto: instalar,
+       indicar, enviar dados.                                   2 min      Soluções atuais      O que já tentou; quanto custou; por que parou
+
+                                                                2 min      Fecho                Prioridade dela e pedido de compromisso
+
+
+
+Método baseado em The Mom Test (Rob Fitzpatrick). Notas em seis campos: cena, frequência, custo, solução atual, frase literal e compromisso.
+
+
+   Cauly                                                       Confidencial                                                                24 / 28
+A9 · Rotina de gestão
+
+
+Cinco rituais mantêm o funil e os donos sob controle.
+ Quando     Ritual                       Quem                    Pauta
+
+
+ Segunda    Revisão do funil             Monize e Diogo          Volume e conversão por etapa contra a meta; gargalo da semana
+
+
+ Quarta     Síntese de descoberta        Monize → Diego          Três aprendizados que afetam produto ou mensagem
+
+
+ Sexta      Revisão de conteúdo          Diogo                   Salvamentos, DMs e instalações por post; tema da semana
+                                                                 seguinte
+
+
+ Domingo    Portões e prioridades        Todos                   Status dos portões de produto e decisões da semana
+
+
+ Mensal     Preço e unit economics       Monize                  Custo por assinante, churn, conversão em pagante, CAC
+
+
+
+                Um kanban único no Notion, ligado à base de contatos. Uma linha por nutricionista, com dono, etapa e data do
+  Ferramenta
+                próximo passo.
+
+
+
+
+  Cauly                                              Confidencial                                                          25 / 28
+A10 · Unit economics
+
+
+Cada plano paga o próprio custo; o Copiloto concentra
+a margem.
+ Plano                                                             Preço                                Custo variável                      Margem de                                       LTV (churn 5%)
+                                                                                                                                            contribuição
+
+ Grupo inicial                                                     R$ 19,90                             R$ 6,81                             R$ 10,70                                        R$ 214
+
+ Contexto                                                          R$ 29,90                             R$ 3,90                             R$ 22,41                                        R$ 448
+
+ Contexto (novas, jul/27)                                          R$ 39,90                             R$ 3,90                             R$ 31,21                                        R$ 624
+
+ Copiloto                                                          R$ 89,90                             R$ 19,01                            R$ 60,10                                        R$ 1.202
+
+ Média em dez/27                                                   R$ 51,84                                                                 R$ 37,42                                        R$ 748
+
+
+  Teto de custo de aquisição                                                                                       Valor para a nutricionista
+  R$ 249 por pagante na média de dez/27 (LTV/CAC de 3×). Hoje o custo é o tempo do bot e da call, sem              Contexto com 5 pacientes: ~R$ 135 por mês de tempo economizado (~4,5×). Copiloto: R$ 89,90 contra ~R$ 1,1 mil
+
+
+
+Custo variável: Soniox a US$ 0,12 por hora e IA (estimativa) por paciente, mais R$ 1 de infraestrutura; Copiloto com 32 consultas e R$ 5 de WhatsApp.
+12% de imposto e meio de pagamento.
+
+
+   Cauly                                                                                                Confidencial                                                                                                   26 / 28
+A11 · Projeção 2027
+
+
+~1.120 pagantes em dez/27, de baixo para cima.
+ Mês                     Pagantes                   Novas no mês                      Ticket médio                 MRR
+
+ dez/26                  15                         0                                 R$ 19,90                     R$ 0,3 mil
+
+ mar/27                  174                        69                                R$ 36,28                     R$ 6,3 mil
+
+ jun/27                  418                        107                               R$ 43,77                     R$ 18,3 mil
+
+ set/27                  737                        145                               R$ 49,48                     R$ 36,5 mil
+
+ dez/27                  1.120                      183                               R$ 51,84                     R$ 58,0 mil
+
+
+  Novas pagantes                                    Preço e mix                                          Retenção
+  Calls: ~33 por mês. Sem call: de 5 em jan a       Grupo inicial a R$ 19,90; Contexto a R$ 29,90 e R$   Churn de 5% ao mês em todos os planos.
+                                                    39,90 a partir de jul; 30% das novas no Copiloto
+  90 em dez. Indicação: de 5 a 60.                                                                       ARR de saída: ~R$ 700 mil.
+                                                    desde mar/27.
+
+
+
+
+Planilha: Cauly · Projeção 2027, com as premissas editáveis.
+
+
+   Cauly                                                           Confidencial                                                            27 / 28
+A12 · Retiradas
+
+
+A receita paga a primeira retirada em mai/27 e as três
+em ago/27.
+Diego · € 800                               Diogo · R$ 5 mil                           Monize · R$ 5 mil
+
+
+                                            jun/27                                     ago/27
+mai/27                                      418 pagantes · sobra de R$ 10,5 mil        623 pagantes · sobra de R$ 19,0 mil
+
+328 pagantes. Sobram R$ 7,4 mil depois do
+custo fixo.
+
+
+
+
+                        Caminho sem call chegando a 90 pagantes por mês e 30% das novas no Copiloto. Sobra = margem de
+Depende de
+                        contribuição menos ~R$ 2,5 mil de custo fixo.
+
+
+
+   Cauly                                                  Confidencial                                                       28 / 28
+

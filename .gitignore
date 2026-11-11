@@ -20,3 +20,7 @@ assets/audio/*.stem-*.wav
 assets/acervo
 assets/audio/**/*.stem-*.wav
 assets/audio/kit-teste/   # gerado por engine/tools/edicao/teste_ponta_a_ponta.sh
+captacao/crm/kanban/ajustes.json
+captacao/crm/kanban/*.tmp
+captacao/crm/kanban/contatos-notion.csv
+captacao/crm/kanban/conversas-local.json

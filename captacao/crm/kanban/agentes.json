@@ -1,0 +1,25 @@
+{
+ "regras_comuns": "Sem emoji, sem exclamação. \"Estamos desenvolvendo\" e \"funciona junto com o WebDiet\"; nunca \"dentro do WebDiet\", \"criamos\", \"temos\" ou nome do fundador. Sem citar concorrente. No máximo 2 frases.",
+ "agentes": [
+  {"id": "padrao", "nome": "Padrão", "aprovado": true,
+   "estilo": "Os textos aprovados em 07/11. Em Conversando, retoma o ponto exato em que a conversa parou (rascunho escrito para cada contato).",
+   "quando_brilha": "Conversas com contexto: ela já disse algo concreto.",
+   "fu1": "Oi, {nome}, tudo bem? Passando para saber se ainda faz sentido te mostrar o que estamos desenvolvendo. Funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela. Te mostro em 15 minutos, qual dia fica bom para você?",
+   "fu2": "Oi, {nome}. Última mensagem por aqui para não te incomodar. Se em algum momento quiser ver o contexto clínico da paciente ao lado do perfil dela, junto com o WebDiet, é só responder esta mensagem."},
+  {"id": "direta", "nome": "Direta", "aprovado": false,
+   "estilo": "Curta e objetiva: pula a explicação e pede dia e horário.",
+   "quando_brilha": "Quem já disse sim e só falta marcar.",
+   "fu1": "Oi, {nome}, tudo bem? Consegue 15 minutos esta semana para eu te mostrar? Me diz o dia e o horário que ficam melhores.",
+   "fu2": "Oi, {nome}. Vou parar por aqui para não te incomodar; se quiser ver depois, é só responder esta mensagem."},
+  {"id": "dor", "nome": "Dor", "aprovado": true,
+   "estilo": "Abre pela cena da dor (lembrar o que a paciente contou na hora de prescrever) e só depois convida.",
+   "quando_brilha": "Quem respondeu morno ou perguntou o que é.",
+   "fu1": "Oi, {nome}, tudo bem? Sabe quando você vai prescrever e precisa lembrar o que a paciente contou na consulta passada? É isso que estamos desenvolvendo, junto com o WebDiet; te mostro em 15 minutos, qual dia fica bom?",
+   "fu2": "Oi, {nome}. Última mensagem por aqui. Se um dia quiser prescrever com o contexto clínico da paciente ao lado do perfil dela, junto com o WebDiet, é só responder."},
+  {"id": "leve", "nome": "Leve", "aprovado": false,
+   "estilo": "Sem pressão: oferece um vídeo curto para ver quando puder, em vez de call.",
+   "quando_brilha": "Quem está sem tempo ou quer testar sozinha.",
+   "fu1": "Oi, {nome}, tudo bem? Sem pressa: se preferir, te mando um vídeo curto mostrando como funciona junto com o WebDiet, e você vê quando puder. Quer?",
+   "fu2": "Oi, {nome}. Não quero te encher de mensagem; fico à disposição se quiser ver mais para frente."}
+ ]
+}
