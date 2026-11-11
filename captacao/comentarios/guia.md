@@ -57,6 +57,11 @@ Comentar só onde muita gente vai ver. Antes de interagir, conferir os números 
 - Preferir os primeiros comentários de posts recém-publicados e responder os comentários mais curtidos.
 - Antes de comentar, olhar os comentários do topo: se o nosso não somar algo específico, pular.
 
+**Perfis que funcionaram (10/11, comece por eles e entre nos posts das primeiras horas):** @caioasena, @giselasavioli,
+@nutribrunanogs, @nutri.rafaelalbergaria, @nutricionista_carolfaria, @alessandrafeltre, @drsavioli, @marinalucenanutri,
+@carollapenda, @nutrigabizamarchi, @leandrotwin, @marcioatalla. Limitam comentário a seguidores: @paulomuzy, @bellafalconi.
+Pular posts de venda ("comente BLACK").
+
 **Registro:** acrescentar no fim de cada linha `|views ou curtidas|comentários` do post, para medirmos o alcance.
 
 ## Plano de GTM (desde 10/11/2026, vale para toda interação)

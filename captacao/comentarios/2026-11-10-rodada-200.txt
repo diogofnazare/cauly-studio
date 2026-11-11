@@ -1,4 +1,4 @@
-# 10/11 noite: rodada de 200 com filtro de relevância, sem curtidas (pedido do Diego às 20h26). Parcial 1-50: 20h40-23h30, 28 comentários e 22 respostas, sem aviso. 2 respostas não publicaram (@jojozinnha, @analuizapicoli), fora da contagem. Limite liberado: até 5 por perfil com 100 mil+ seguidores.
+# 10/11 noite: rodada de 200 com filtro de relevância, sem curtidas (pedido do Diego às 20h26). Fechou em 57 (20h40-00h17): 30 comentários e 27 respostas, sem aviso. 1 dor (linha 48). 2 respostas não publicaram (@jojozinnha, @analuizapicoli), fora da contagem. Ficou o limite de 3 por perfil.
 # n|link|@autor|formato|tipo|texto|dor|persona|views ou curtidas|comentários
 1|https://www.instagram.com/p/DffmgphDw4n/|@marcioatalla|reels|comentario|com as canetas cada vez mais comuns, falar de preservar massa muscular virou urgente 💪 conversa muito necessária|nao|4|1,6 mil curtidas|16
 2|https://www.instagram.com/p/DffmgphDw4n/|@marcioatalla|reels|resposta a @drhenriquealvesg|@drhenriquealvesg acompanhar força e composição também ajuda a ajustar proteína e treino no meio do caminho 👏|nao|4|1,6 mil curtidas|16
@@ -50,3 +50,11 @@
 48|https://www.instagram.com/p/Dfk2KlLh9lI/|@nutri.rafaelalbergaria|reels|resposta a @vitoriacecilianutri|@vitoriacecilianutri o questionário volta todo "não tomo nada" e a medicação aparece no meio da consulta 😅 estamos desenvolvendo algo pra trazer esse contexto pra tela, se quiser trocar uma ideia chama no direct 🤍|sim|3|11,6 mil views|23
 49|https://www.instagram.com/p/Dfk2KlLh9lI/|@nutri.rafaelalbergaria|reels|resposta a @nutri.lipe|@nutri.lipe todo dia uma surpresa nova no consultório, e a gente refazendo a conta na hora 😂|nao|3|11,6 mil views|23
 50|https://www.instagram.com/p/DfiU2_SBBxZ/|@drguilhermeneif|reels|resposta a @dra.paula_camacho|@dra.paula_camacho rindo de nervoso é o modo padrão de quem dá plantão 😂|nao|4|59,5 mil views|36
+51|https://www.instagram.com/p/DfadBnkBF8H/|@drguilhermeneif|reels|resposta a @danubiagbarcelos|@danubiagbarcelos a vida de quem trabalha em hospital tem um humor próprio, né 😂|nao|4|148 mil views|58
+52|https://www.instagram.com/p/DfaS5Okp1ZW/|@radiologistafranklin (com @drguilhermeneif)|reels|resposta a @rmfitness_sp|@rmfitness_sp a final da várzea sempre vem antes do repouso na lista de prioridades 😂|nao|4|55,1 mil views|116
+53|https://www.instagram.com/p/DfjzDzQkUwO/|@giselasavioli|reels|comentario|um detalhe tão simples no preparo do alho e tanta gente nunca ouviu falar 🧄 amei a dica|nao|2|30,7 mil views|98
+54|https://www.instagram.com/p/DfjzDzQkUwO/|@giselasavioli|reels|resposta a @sylviabarsotti|@sylviabarsotti direto ao ponto é tudo, dá pra aplicar na cozinha no mesmo dia 👏|nao|2|30,7 mil views|98
+55|https://www.instagram.com/p/DfWmQCEs3am/|@dra_karina_nutrologa|reels|comentario|o intestino conversando com o cérebro o dia inteiro, que jeito bonito de explicar esse eixo 🌿|nao|4|14,1 mil views|15
+56|https://www.instagram.com/p/DfPCzYwM7H7/|@dra_karina_nutrologa|reels|comentario|um não também pode ser autocuidado, lembrete que muita gente precisava ouvir hoje 🤍|nao|4|30,7 mil views|39
+57|https://www.instagram.com/p/DfRqH-tDWwN/|@giselasavioli|reels|comentario|virar a embalagem e ler a lista de ingredientes é o hábito que mais muda as escolhas no mercado 🏷️|nao|2|34,5 mil views|60
+# fim: 57 de 200. Gargalo: poucos posts passam do filtro (1 em 5-6), perfis que limitam comentários (Paulo Muzy, Bella Falconi), muitos posts de venda, limite de 3 por perfil.
