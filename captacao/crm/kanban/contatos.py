@@ -785,8 +785,8 @@ def marcar_email(c, v):
 
 def reunioes(rel):
     """@ ou nome|AAAA-MM-DD HH:MM da call|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs|proposta_em|email|agendado_em
-    proposta_em: dia em que propusemos o horário e pedimos o e-mail. email: dia em que ela mandou o e-mail, "sim", "nao"/"falta"
-    ou "enviado". agendado_em: dia da nossa confirmação ("agendado", "convite enviado", "quem vai falar com você é a Monize").
+    proposta_em: primeira menção a horário, de qualquer lado (só informação). email: dia em que ela mandou o e-mail, "sim", "nao"/"falta"
+    ou "enviado". agendado_em: dia da nossa resposta depois do e-mail ("marcado", "feito", "agendado", "convite enviado").
     REGRA (Diego, 11/11): só é AGENDADA com os três passos; o dia do agendamento é agendado_em (ver painel/coleta-calls.md).
     Remarcação mantém as datas do agendamento e só troca reuniao_em."""
     cs = carregar()
