@@ -5906,7 +5906,7 @@
   "ordem": 236,
   "texto": "recursos",
   "enviado_em": "2026-11-04T12:00:00Z",
-  "etapa": "conversando",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
@@ -5919,6 +5919,12 @@
     "em": "2026-11-10T22:11:36Z",
     "por": "auto",
     "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-11T00:53:45Z",
+    "por": "auto",
+    "motivo": "e-mail recebido, falta nossa confirmação (exportação)"
    }
   ],
   "n_nossas": 11,
@@ -5929,7 +5935,10 @@
    "quer_testar"
   ],
   "resumo": "Pediu ligação na hora, Meet não conectou; mandou telefone e e-mail; falta fechar horário",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "lido_em": "2026-11-10T22:11:36Z",
+  "email_confirmado": true,
+  "email_confirmado_em": "2026-11-10",
+  "reuniao_obs": "mandou o e-mail 10/11 18h01; falta nosso \"marcado\" (exportação)"
  },
  {
   "h": "nutrijeniffercorreia",
@@ -11222,15 +11231,29 @@
   "ordem": 561,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-04T19:15:00Z",
-  "etapa": "enviada",
+  "etapa": "reuniao",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-07T15:04:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "reuniao",
+    "em": "2026-11-11T00:53:45Z",
+    "por": "auto",
+    "motivo": "reunião encontrada (direct)"
    }
-  ]
+  ],
+  "reuniao_em": "2026-11-05 17:30",
+  "reuniao_status": "marcada",
+  "reuniao_obs": "achada na exportação; e-mail 10h15, convite enviado 10h26",
+  "proposta_em": "2026-11-04",
+  "email_confirmado": true,
+  "email_confirmado_em": "2026-11-05",
+  "agendado_em": "2026-11-05",
+  "reuniao_marcada_em": "2026-11-05"
  },
  {
   "h": "fersousanutri",
