@@ -23016,5 +23016,3766 @@
     "motivo": "fila de envio"
    }
   ]
+ },
+ {
+  "h": "nutri.isiszorzal",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1501,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T12:00:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.valenvalentim",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1484,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T12:00:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri_marciaoliveiraa",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1452,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T12:00:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "protreina_nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1443,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T12:00:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "vivianelealnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1489,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T12:00:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "alinebarrosnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1283,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "alinecoelho.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1281,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "andreariso.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1273,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "brunamottanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1285,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "cacau_freitas_nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1311,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "camilarochanutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1288,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "chaienienutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1263,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "emanuellehenriquenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1274,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "emersonlimanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1255,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "esthercarvalhonutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1310,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "eudianefreirenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1309,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "gleyceassis.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1313,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "gra.personalnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1267,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "ingrydcarolnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1291,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "isabellafernandesnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1305,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "jesscaires.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1258,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "karla.araujo.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1290,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "mahallahannenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1302,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "mariahpolato.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1298,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "marlloniorionutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1277,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.angelafernandes",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1292,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.fernnanda",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1316,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.giorgia",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1315,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.javison",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1306,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.miszraim",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1275,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri_elaineneves",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1269,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri_lucilenelima",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1289,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri_milamoraes",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1300,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrialcionerui",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1278,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrialessandratoffano",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1259,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutribrunabustamante",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1266,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionista.adrianasoares7",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1262,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionistadouglasmartins",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1308,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionistakallynebolognini",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1257,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionistavanessabraga",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1299,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricynthiasouza",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1261,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrifeliciamendes",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1284,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriheloizaoliveira",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1265,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriizabelacampos",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1287,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrijulianafranco",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1276,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrimichele.esposito",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1268,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutripalomaquintao",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1295,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutripatricianogueira",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1279,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutritatitodero",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1294,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrivicleiva",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1314,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "rafamellonutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1280,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "raquelopesnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1303,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "reginacoeli.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1304,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "renata.carneiro.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1296,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "renatamc.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1270,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "rudienenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1256,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "saratravassosnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1312,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "uyaralimanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1293,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "valmartins.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1301,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:08:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "adrianabarrosonutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1356,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "adrianamondego.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1346,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "alinelima_nutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1334,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "almilenaroquenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1317,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "amandaduarte_nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1369,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "anaandrade.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1364,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "anadantas_nutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1361,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "andrezacoutinhonutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1359,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "cami.nutrionco",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1343,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "daniellemellonutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1326,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "danynutri_funcional",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1358,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "dianaanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1368,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "elgapassosnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1341,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "giselecarvalho.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1344,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "jezamboni.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1337,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "juliavitoria.nutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1327,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "karinelimanutri_",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1338,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "linamonteiro.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1348,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "maysasuzanenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1366,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "merciamarquesnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1333,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "mylenabritonutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1318,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nicea_andrade_nutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1350,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.camilamaas",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1328,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.franweber",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1319,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.hbonatto",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1342,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.mi_oakes",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1324,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.thayssa",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1325,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri_annelenhaverde",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1331,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri_nathalieaf",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1355,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriandrezzatrevisan",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1351,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionista.drakarinagomes",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1362,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionista.tiago.fernandes",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1340,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriemanuellyportugal",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1353,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriesteticacinthia",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1347,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrigi.alves",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1349,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrijuliadiaz",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1330,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrikatiawolff",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1329,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrimalupimentel",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1332,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrimaridutra",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1360,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrimaycongeorge",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1367,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrimichellefried",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1363,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrirobertobatista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1321,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrisilvialoiola",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1345,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "onutridasestrelas",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1322,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "paulaparnahyba.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1336,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "samiralimanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1320,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "taianny_nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1357,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "tamyressantosnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1365,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:19:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "andreiaoliveiranutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1420,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "brunocambenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1406,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "carolprudencionutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1417,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "claraxaviernutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1386,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "claudiaarrudanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1427,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "dani.nutriintegrativa",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1400,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "daniflores.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1383,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "ericasebanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1421,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "ferlama.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1423,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "flaviafariasnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1389,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "fredlucena_nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1398,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "ideanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1425,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "ionice.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1419,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "jessikarodriguesnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1394,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "joaocavalcantenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1410,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "jocielinutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1430,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "leticiavg.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1376,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "lucasaraujo.nutrii",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1416,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "mamaroccinutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1380,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nathalliajord_nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1395,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "naynutrii",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1393,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nilva.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1379,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.elaineferreira",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1396,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.gepaiva",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1412,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.juliana.santana",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1424,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.katiavillano",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1426,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.miryancavalcanti",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1422,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionista.fabianasouza",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1388,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionistapatriciarito",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1397,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutridanipaixao",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1382,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrideboraph",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1411,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrideisianereis",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1385,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "nao_entregue",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrifernandahottes",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1409,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrigabilouro",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1414,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrigrazinunes",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1375,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrikarlamarinho",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1377,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrilaymuniz",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1381,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriluestetica",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1378,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrimoniquebrito",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1391,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriporfirio",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1429,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrisheilacamilo",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1387,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutritaianelettieri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1403,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrivanessaalmeida",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1390,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "paulafeccininutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1405,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "prinutrinfantil",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1404,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "roselenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1371,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "sandrapires_nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1418,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "sula.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1401,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "thaiswerneck.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1392,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "viih.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1408,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:31:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "alicepinhonutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1445,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "annakarina.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1486,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "beatrizkoeppenutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1492,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "biafogonutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1463,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "biancafarraponutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1468,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "brunavilela.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1481,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "camylaoliveiranutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1500,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "cibelyoliveira.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1474,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "cintiadias.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1467,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "deuzariannutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1460,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "eduardobarboss.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1472,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "gealvesnutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1495,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "idaylanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1450,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "jephersonmachado.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1446,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "jpedro.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1449,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "julianamurcia.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1502,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "kyannenascimento_nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1433,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "laurasoares.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1451,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "leticiaandretta.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1455,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "maisadiasnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1475,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "natan.nutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1487,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.anapaulalimaa",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1439,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.celihoffmann",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1459,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.leidegerber",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1471,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.maristelakozlowski",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1461,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.paullacoutt",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1448,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri.vivian_lima",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1504,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri_elyssandrakatayama",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1491,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutri_karineladeira",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1447,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriadrinakaoshi",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1464,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriamandavianna",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1465,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriandressash",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1454,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutribialima",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1438,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutribiancacorreia",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1476,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricarlaribeiro",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1493,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricarolmojon",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1480,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionista_eliane",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1477,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionistacarolsiqueira",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1488,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionistamaite",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1498,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricionistapollyduraes",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1432,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutricyntiaceciliano",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1473,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutridianacarlalisboa",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1485,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrifernandawitka",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1466,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrijuliagoulart",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1456,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrilauralacerda",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1483,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrimarciareis",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1462,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrimaria.eduarda",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1478,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrimarycarneiro",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1482,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriqueilasantiago",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1435,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrirosangeladegino",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1497,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutrisousajessi",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1479,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriveronicam",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1457,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "renataaquinonutricionista",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1434,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "robs.rednutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1444,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "tamiressilvanutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1440,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "vanessacarvalhonutri_",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1441,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "vaniasoaresnutri",
+  "nome": "",
+  "rodada": "1255-1504",
+  "ordem": 1494,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:53:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:53:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "dra.hengrieth.nutri",
+  "nome": "",
+  "rodada": "1505-1512",
+  "ordem": 1507,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:55:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:55:49Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "julianesouza.nutri",
+  "nome": "",
+  "rodada": "1505-1512",
+  "ordem": 1505,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:55:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:55:49Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
+ },
+ {
+  "h": "nutriquesiacastro",
+  "nome": "",
+  "rodada": "1505-1512",
+  "ordem": 1506,
+  "texto": "webdiet-curto",
+  "enviado_em": "2026-11-11T18:55:00Z",
+  "etapa": "enviada",
+  "historico": [
+   {
+    "etapa": "enviada",
+    "em": "2026-11-11T18:55:49Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   }
+  ]
  }
 ]
