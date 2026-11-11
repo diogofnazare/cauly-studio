@@ -156,3 +156,12 @@ Definidos em `agentes.json` (estilo, quando funciona melhor, textos FU1 e FU2). 
 
 ## Fluxo de follow-up do plano de GTM (10/11)
 Quatro fluxos em `followups.json`: sem resposta à abertura (A1 +3 d, A2 +4 d, recontato em 180 d), parou depois da 1ª resposta (P1 +2 d com 2 horários, P2 +3 d, P3 +5 d), não compareceu (N1 no dia, N2 +2 d, N3 +4 d) e desmarcou (D1 no dia, D2 +3 d, D3 +4 d). `python3 contatos.py fila_fu` lista os que vencem hoje, na prioridade do plano e até `limite_dia`. Textos e decisões em `captacao/follow-up-gtm.md`.
+
+## Quando uma call conta como agendada (regra do Diego, 11/11)
+Agendada = ela aceitou um horário E mandou o e-mail para o convite, e nós confirmamos ("agendado"). O dia do agendamento é o dia
+em que ela manda o e-mail e nós confirmamos, não o dia em que propusemos o horário (ex.: horário proposto na quinta, e-mail e
+"agendado" na sexta = agendada na sexta). Quem conversa pode ser o Diego ou a Monize.
+- Leitura da caixa: no relatório de reuniões, 6ª coluna `marcada_em` = dia da nossa confirmação depois do e-mail; 7ª coluna `email` =
+  dia em que ela mandou o e-mail (ou `nao`). Sem e-mail, o card fica em "Horário aceito, falta e-mail" e a fila pede o e-mail.
+- No card, a caixa "Ela confirmou o e-mail do convite" faz o mesmo à mão.
+- `contatos.agendada(c)` é a definição única usada pelo CRM e pelo painel.

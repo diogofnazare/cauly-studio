@@ -1,9 +1,9 @@
 # Confirmação do e-mail do convite (regra do Diego, 10/11), tirada das leituras da caixa já registradas.
 # As demais reuniões (nutrithaimartins, juoliveira.nutri, gionalinutri, nutri.solangearaujo, taperaltanutricionista) ficam sem e-mail até a leitura confirmar.
-# 11/11: Yasmin sem evidência de e-mail nas leituras (link foi pelo direct); fica pendente até a conferência no direct.
 matheusdmnutri|2026-11-04 18:00|marcada|caixa|Convite enviado; não dá para ver no direct se a call aconteceu||2026-11-04
 nutri.fernandavimercati|2026-11-04 16:00|marcada|caixa|Aceitou conversa às 16h e mandou e-mail para o convite||2026-11-04
-eunutriyasmin|2026-11-10 08:00|marcada|caixa|pediu o link às 8h01; confirmar se aconteceu||
+eunutriyasmin|2026-11-10 08:00|marcada|caixa|pediu o link às 8h01; confirmar se aconteceu||2026-11-06
 catiasouza.nutri|2026-11-11 10:30|marcada|caixa|convite enviado, ela confirmou||2026-11-10
 nutri.leticiafs|2026-11-11 13:00|marcada|caixa|ela pediu para seguir pelo WhatsApp; confirmar lá||2026-11-10
 isabellagomez.nutri|2026-11-11 16:00|marcada|caixa|falta o e-mail para o convite||nao
+# 11/11: Diego confirmou que a Yasmin mandou o e-mail na sexta 06/11 e a call foi agendada no mesmo dia.
