@@ -252,6 +252,36 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "horarios":
         for x in horarios_livres()[:30]:
             print(x.strftime("%a %d/%m %H:%M"), "-", falar(x))
+    elif len(sys.argv) > 3 and sys.argv[1] == "segunda":
+        # 2ª mensagem (regra do Diego, 11/11): python respostas.py segunda @perfil "texto dela"
+        # Imprime ENVIAR|jogada|texto, HUMANO|jogada|motivo ou IGNORAR|motivo.
+        pb = carregar_playbook()
+        sm = pb.get("segunda_mensagem", {})
+        h = sys.argv[2].lstrip("@")
+        try:
+            import contatos as C
+            cs = C.carregar()
+        except Exception:
+            cs = {}
+        c = dict(cs.get(h) or {"h": h})
+        c["trecho"] = (c.get("trecho") or []) + [{"de": "ela", "t": sys.argv[3]}]
+        c["sinais"] = list(c.get("sinais") or [])
+        t3 = sys.argv[3].lower()
+        if re.search(r"n[aã]o uso (o )?web ?diet|uso (o |a )?(dietbox|dietpro|nutrium|dietsystem|avanutri|outr[oa])|n[aã]o (trabalho|atendo) com (o )?web ?diet", t3):
+            c["sinais"].append("outra_plataforma")
+        elif re.search(r"n[aã]o tenho interesse|sem interesse|n[aã]o quero|n[aã]o, obrigad", t3):
+            c["sinais"].append("sem_interesse")
+        elif re.search(r"estudante|ainda (estou|t[oô]) na faculdade|n[aã]o sou nutri", t3):
+            c["sinais"].append("nao_nutri")
+        if re.search(r"resposta autom[aá]tica|mensagem autom[aá]tica|retornarei|em breve retorno|obrigad[ao] pelo contato", sys.argv[3], re.I):
+            print("IGNORAR|resposta automática")
+        else:
+            j = jogada(c) or "sim"
+            r = rascunho(c, cs or None, pb=pb)
+            if j in sm.get("para_humano", []) or not r or r.get("passa_para_diego") or not r.get("texto"):
+                print(f"HUMANO|{j}|{(r or {}).get('motivo') or 'fica com o Diego ou a Monize'}")
+            else:
+                print(f"ENVIAR|{j}|{r['texto']}")
     elif len(sys.argv) > 2 and sys.argv[1] == "teste":
         c = {"h": "teste", "trecho": [{"de": "ela", "t": sys.argv[2]}]}
         print(json.dumps(rascunho(c), ensure_ascii=False, indent=1))

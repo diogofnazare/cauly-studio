@@ -1,45 +1,140 @@
 {
  "regras": "Sem emoji, sem exclamação. 1 ou 2 frases, no tamanho da mensagem dela. \"Estamos desenvolvendo\" e \"funciona junto com o WebDiet\"; nunca \"dentro do WebDiet\", \"criamos\", \"temos\", nome do fundador ou concorrente. Sempre que o objetivo for marcar, oferecer 2 horários concretos ({opcoes}) em vez de perguntar quando ela pode.",
  "agenda": {
-  "dias": [0, 1, 2, 3, 4],
-  "inicio": "09:00", "fim": "18:00",
-  "almoco": ["11:30", "13:30"],
+  "dias": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "inicio": "09:00",
+  "fim": "18:00",
+  "almoco": [
+   "11:30",
+   "13:30"
+  ],
   "bloco_min": 30,
   "antecedencia_horas": 2,
   "dias_a_frente": 2
  },
  "jogadas": [
-  {"id": "sim", "nome": "Sim curto", "quando": "\"sim\", \"pode sim\", \"quero ver\", \"claro\"",
+  {
+   "id": "sim",
+   "nome": "Sim curto",
+   "quando": "\"sim\", \"pode sim\", \"quero ver\", \"claro\"",
    "textos": [
-    "Que bom. É para você ter o contexto clínico da paciente ao lado do perfil dela na hora de prescrever, junto com o WebDiet. Te mostro em 15 minutos: {opcoes}?",
-    "Legal. Estamos desenvolvendo algo que funciona junto com o WebDiet e traz o contexto clínico da paciente para a hora da prescrição. São 15 minutos, {opcoes}?",
-    "Ótimo. Em 15 minutos te mostro como fica o contexto clínico da paciente ao lado do perfil dela, junto com o WebDiet. Pode ser {opcoes}?"]},
-  {"id": "o_que_e", "nome": "O que é / como funciona", "quando": "\"o que seria?\", \"como funciona?\", \"qual o app?\"",
+    "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e guarda o que cada paciente contou, para você ter esse contexto ao lado do perfil dela na hora de prescrever. Você teria disponibilidade para uma call rápida de 15 minutos, {opcoes}?",
+    "Legal. É uma camada que funciona junto com o WebDiet: guarda o que cada paciente contou e mostra o que mudou desde a última consulta, ao lado do perfil dela. Consegue uma call rápida de 15 minutos, {opcoes}?"
+   ]
+  },
+  {
+   "id": "o_que_e",
+   "nome": "O que é / como funciona",
+   "quando": "\"o que seria?\", \"como funciona?\", \"qual o app?\"",
    "textos": [
-    "Sabe quando você vai prescrever e precisa lembrar o que a paciente contou na consulta passada? Estamos desenvolvendo algo que traz isso para você, junto com o WebDiet; te mostro em 15 minutos, {opcoes}?",
-    "É uma forma de ter o contexto clínico da paciente ao lado do perfil dela na hora de prescrever, sem sair do fluxo do WebDiet. Fica mais fácil ver do que explicar: {opcoes}, 15 minutos?"]},
-  {"id": "dentro", "nome": "É dentro do WebDiet? Parceria?", "quando": "\"é dentro do WebDiet?\", \"tem parceria?\"",
+    "Sabe quando a paciente volta e você precisa lembrar o que ela contou na consulta passada? Estamos desenvolvendo algo que funciona junto com o WebDiet e mostra isso ao lado do perfil dela; você teria disponibilidade para uma call rápida de 15 minutos, {opcoes}?",
+    "É uma camada que funciona junto com o WebDiet: guarda o que cada paciente contou e mostra o que mudou desde a última consulta, ao lado do perfil dela. Fica mais fácil ver do que explicar; consegue uma call rápida de 15 minutos, {opcoes}?"
+   ]
+  },
+  {
+   "id": "dentro",
+   "nome": "É dentro do WebDiet? Parceria?",
+   "quando": "\"é dentro do WebDiet?\", \"tem parceria?\"",
    "textos": [
-    "Não é do WebDiet. Funciona junto com ele, e você continua usando o WebDiet normalmente. Quer ver em 15 minutos, {opcoes}?"]},
-  {"id": "quem", "nome": "Vocês são novos? Com quem falo?", "quando": "\"vocês são novos?\", \"quem são?\", \"com quem falo?\"",
+    "Não é do WebDiet. Funciona junto com ele, e você continua usando o WebDiet normalmente. Quer ver em 15 minutos, {opcoes}?"
+   ]
+  },
+  {
+   "id": "quem",
+   "nome": "Vocês são novos? Com quem falo?",
+   "quando": "\"vocês são novos?\", \"quem são?\", \"com quem falo?\"",
    "textos": [
-    "Somos sim. Estamos desenvolvendo com poucas nutris que usam WebDiet, e o que elas dizem muda o que construímos. Quer ver em 15 minutos, {opcoes}?"]},
-  {"id": "sem_tempo", "nome": "Sem tempo agora", "quando": "\"agora não consigo\", \"agenda cheia\"",
+    "Somos sim. Estamos desenvolvendo com poucas nutris que usam WebDiet, e o que elas dizem muda o que construímos. Quer ver em 15 minutos, {opcoes}?"
+   ]
+  },
+  {
+   "id": "sem_tempo",
+   "nome": "Sem tempo agora",
+   "quando": "\"agora não consigo\", \"agenda cheia\"",
    "textos": [
-    "Sem problema. São só 15 minutos; fica melhor {opcoes}?"]},
-  {"id": "horario_proposto", "nome": "Ela propôs dia ou hora", "quando": "\"quinta de manhã?\", \"pode ser às 14h\"",
-   "textos_livre": ["Combinado, {quando}. Te mando o link aqui antes."],
-   "textos_ocupado": ["Nesse horário não consigo. Pode ser {opcoes}?"],
-   "textos": ["Pode ser {opcoes}?"]},
-  {"id": "whatsapp", "nome": "Prefere WhatsApp", "quando": "\"me chama no WhatsApp\"",
-   "textos": ["Claro, me passa seu número que chamamos por lá."], "passa_para_diego": true},
-  {"id": "preco", "nome": "Quanto custa?", "quando": "\"qual o valor?\"",
-   "textos": [], "passa_para_diego": true, "motivo": "falta definir a oferta única de teste e preço"},
-  {"id": "outra_plataforma", "nome": "Usa outra plataforma", "quando": "usa outro sistema",
-   "textos": ["E o que você mais sente falta nela na hora de prescrever?"]},
-  {"id": "estudante", "nome": "Estudante / não é nutri", "quando": "ainda na faculdade",
-   "textos": ["Obrigado pela resposta. Quando estiver atendendo, vamos gostar de te mostrar."]},
-  {"id": "sem_interesse", "nome": "Sem interesse", "quando": "\"não tenho interesse\"",
-   "textos": ["Obrigado pela resposta. Fico à disposição."]}
- ]
+    "Sem problema. São só 15 minutos; fica melhor {opcoes}?"
+   ]
+  },
+  {
+   "id": "horario_proposto",
+   "nome": "Ela propôs dia ou hora",
+   "quando": "\"quinta de manhã?\", \"pode ser às 14h\"",
+   "textos_livre": [
+    "Combinado, {quando}. Me passa seu e-mail para eu te mandar o convite?"
+   ],
+   "textos_ocupado": [
+    "Nesse horário não consigo. Pode ser {opcoes}?"
+   ],
+   "textos": [
+    "Pode ser {opcoes}?"
+   ]
+  },
+  {
+   "id": "whatsapp",
+   "nome": "Prefere WhatsApp",
+   "quando": "\"me chama no WhatsApp\"",
+   "textos": [
+    "Claro, me passa seu número que chamamos por lá."
+   ],
+   "passa_para_diego": true
+  },
+  {
+   "id": "preco",
+   "nome": "Quanto custa?",
+   "quando": "\"qual o valor?\"",
+   "textos": [],
+   "passa_para_diego": true,
+   "motivo": "falta definir a oferta única de teste e preço"
+  },
+  {
+   "id": "outra_plataforma",
+   "nome": "Usa outra plataforma",
+   "quando": "usa outro sistema",
+   "textos": [
+    "E o que você mais sente falta nela na hora de prescrever?"
+   ]
+  },
+  {
+   "id": "estudante",
+   "nome": "Estudante / não é nutri",
+   "quando": "ainda na faculdade",
+   "textos": [
+    "Obrigado pela resposta. Quando estiver atendendo, vamos gostar de te mostrar."
+   ]
+  },
+  {
+   "id": "sem_interesse",
+   "nome": "Sem interesse",
+   "quando": "\"não tenho interesse\"",
+   "textos": [
+    "Obrigado pela resposta. Fico à disposição."
+   ]
+  }
+ ],
+ "segunda_mensagem": {
+  "regra": "Diego, 11/11: quando ela responde à abertura e ninguém responde em até 15 minutos, o agente manda a 2ª mensagem: o que a Cauly faz, curto, e já pede uma call rápida de 15 minutos com 2 horários. Depois disso, um humano (Diego ou Monize) assume a conversa.",
+  "espera_min": 15,
+  "automaticas": [
+   "sim",
+   "o_que_e",
+   "dentro",
+   "quem",
+   "sem_tempo",
+   "horario_proposto",
+   "outra_plataforma",
+   "estudante",
+   "sem_interesse"
+  ],
+  "para_humano": [
+   "preco",
+   "whatsapp"
+  ],
+  "ignorar": "respostas automáticas, conversas em que já mandamos a 2ª mensagem ou em que o Diego/Monize já responderam"
+ }
 }
