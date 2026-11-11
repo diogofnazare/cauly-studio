@@ -1,0 +1,7 @@
+# Formato novo: @|call|status|fonte|obs|proposta_em|email|agendado_em. Datas de e-mail e confirmação das 5 agendadas,
+# a partir das leituras de 04/11 a 10/11 e da explicação do Diego (11/11: e-mail e "agendado" no mesmo dia). O PC confere no direct.
+matheusdmnutri|2026-11-04 18:00|marcada|caixa|mandou e-mail; convite enviado||2026-11-04|2026-11-04
+nutri.fernandavimercati|2026-11-04 16:00|marcada|caixa|aceitou 16h e mandou e-mail para o convite||2026-11-04|2026-11-04
+eunutriyasmin|2026-11-10 08:00|marcada|caixa|proposta na quinta, e-mail e agendado na sexta (Diego)|2026-11-05|2026-11-06|2026-11-06
+catiasouza.nutri|2026-11-11 10:30|marcada|caixa|convite enviado ao e-mail, ela confirmou||2026-11-10|2026-11-10
+nutri.leticiafs|2026-11-11 13:00|marcada|caixa|mandou e-mail, pediu para seguir no WhatsApp||2026-11-10|2026-11-10

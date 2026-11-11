@@ -371,7 +371,7 @@ function abrir(h) {
     <label>Primeira mensagem</label><div>${esc(NOME_TEXTO[c.texto] || c.texto || "")}${c.enviado_em ? ", " + esc(c.enviado_em.slice(0, 10)) : ""}${c.rodada ? ", rodada " + esc(c.rodada) : ""}</div>
     <label>Data e hora da reunião</label><input type="datetime-local" id="gReu" value="${esc((c.reuniao_em || "").replace(" ", "T"))}">
     <label>Situação da reunião</label><select id="gReuSt">${[["","Sem reunião"],["marcada","Marcada"],["feita","Feita"],["nao_compareceu","Não compareceu"],["desmarcou","Desmarcou"],["remarcar","Remarcar"]].map(([v,n]) => `<option value="${v}"${(c.reuniao_status || "") === v ? " selected" : ""}>${n}</option>`).join("")}</select>
-    <label>E-mail do convite</label><label style="font-weight:normal"><input type="checkbox" id="gEmail"${c.email_confirmado ? " checked" : ""}> Ela confirmou o e-mail do convite (só assim conta como agendada)</label>
+    <label>E-mail do convite</label><label style="font-weight:normal"><input type="checkbox" id="gEmail"${c.email_confirmado ? " checked" : ""}> Ela mandou o e-mail e confirmamos o agendamento (só assim conta como agendada)</label>
     <label>Próximo passo</label><input type="text" id="gProx" value="${esc(c.proximo_passo || "")}" placeholder="Ex.: mandar link da agenda">
     <label>Data do próximo passo</label><input type="date" id="gProxEm" value="${esc(c.proximo_em || "")}">
     <label>Notas</label><textarea id="gNotas">${esc(c.notas || "")}</textarea>

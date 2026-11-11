@@ -174,6 +174,9 @@ def proxima_acao(c):
     if e == "horario_aceito":
         r = c.get("reuniao_em") or ""
         ja = [f for f in c.get("fus") or [] if f.get("n") in ("pedir_email", "confirmar_email", "email_passou")]
+        if c.get("email_confirmado") and not c.get("agendado_em"):
+            out.update(acao="responder", rotulo="Ela mandou o e-mail: confirmar o agendamento", vence_em=0)
+            return out
         if r and r[:16] <= hoje_iso():
             a = "email_passou"
         else:
@@ -254,8 +257,9 @@ def primeiro(c):
 
 
 def agendada(c):
-    """Call agendada de verdade: horário marcado e e-mail do convite confirmado por ela (ou a call já aconteceu)."""
-    return bool(c.get("reuniao_em")) and (bool(c.get("email_confirmado")) or c.get("reuniao_status") == "feita")
+    """Call agendada de verdade (regra do Diego, 11/11): horário proposto, ela mandou o e-mail E nós confirmamos ("agendado").
+    O dia do agendamento é agendado_em. Call registrada como feita também conta."""
+    return bool(c.get("reuniao_em")) and ((bool(c.get("email_confirmado")) and bool(c.get("agendado_em"))) or c.get("reuniao_status") == "feita")
 
 
 def regras_de_leitura(c):
@@ -583,7 +587,7 @@ def com_ajustes():
         if not c:
             continue
         c = cs[h] = dict(c)
-        for k in ("notas", "proximo_passo", "proximo_em", "reuniao_em", "reuniao_status", "lembrete_em", "email_confirmado", "email_confirmado_em"):
+        for k in ("notas", "proximo_passo", "proximo_em", "reuniao_em", "reuniao_status", "lembrete_em", "email_confirmado", "email_confirmado_em", "agendado_em"):
             if a.get(k) is not None:
                 c[k] = a[k]
         f = a.get("feito")
@@ -780,16 +784,18 @@ def marcar_email(c, v):
 
 
 def reunioes(rel):
-    """@ ou nome|AAAA-MM-DD HH:MM|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs|marcada_em|email
-    marcada_em (opcional, AAAA-MM-DD): dia em que ela aceitou dia e hora.
-    email (opcional): AAAA-MM-DD ou "sim" = ela mandou/confirmou o e-mail do convite; "nao" ou "falta" = não; "enviado" = convite
-    enviado e falta ela confirmar. REGRA (Diego, 11/11): só é AGENDADA com horário aceito E e-mail confirmado (ou call feita).
-    reuniao_marcada_em = dia da confirmação do e-mail.
-    Remarcação mantém a data original de agendamento e só troca reuniao_em."""
+    """@ ou nome|AAAA-MM-DD HH:MM da call|marcada/feita/nao_compareceu/desmarcou/remarcar|fonte|obs|proposta_em|email|agendado_em
+    proposta_em: dia em que propusemos o horário e pedimos o e-mail. email: dia em que ela mandou o e-mail, "sim", "nao"/"falta"
+    ou "enviado". agendado_em: dia da nossa confirmação ("agendado", "convite enviado", "quem vai falar com você é a Monize").
+    REGRA (Diego, 11/11): só é AGENDADA com os três passos; o dia do agendamento é agendado_em (ver painel/coleta-calls.md).
+    Remarcação mantém as datas do agendamento e só troca reuniao_em."""
     cs = carregar()
     sem = []
+    data = lambda x: x if re.match(r"\d{4}-\d{2}-\d{2}$", x or "") else ""
     for l in open(rel, encoding="utf-8"):
-        p = [x.strip() for x in l.split("|")]
+        if l.startswith("#"):
+            continue
+        p = [x.strip() for x in l.rstrip("\n").split("|")]
         if len(p) < 3 or not re.match(r"\d{4}-\d{2}-\d{2}", p[1]):
             continue
         h = achar(cs, p[0])
@@ -803,16 +809,20 @@ def reunioes(rel):
         c["reuniao_status"] = p[2]
         if len(p) > 4 and p[4]:
             c["reuniao_obs"] = p[4]
+        if len(p) > 5 and data(p[5]):
+            c["proposta_em"] = p[5]
         if len(p) > 6 and p[6]:
             if p[6].lower() == "enviado":
                 c["convite_enviado"] = True
             else:
                 marcar_email(c, {"confirmado": "sim", "falta": "nao", "pediu": "nao"}.get(p[6].lower(), p[6]))
+        if len(p) > 7 and data(p[7]):
+            c["agendado_em"] = p[7]
         if agendada(c):
             mover(c, "reuniao_feita" if p[2] == "feita" else "reuniao", motivo="reunião encontrada (" + (p[3] if len(p) > 3 else "") + ")")
-            c["reuniao_marcada_em"] = c.get("email_confirmado_em") or (p[5] if len(p) > 5 and re.match(r"\d{4}-\d{2}-\d{2}$", p[5]) else c.get("reuniao_marcada_em") or hoje_iso()[:10])
+            c["reuniao_marcada_em"] = c.get("agendado_em") or c.get("email_confirmado_em") or c.get("reuniao_marcada_em") or hoje_iso()[:10]
         else:
-            mover(c, "horario_aceito", motivo="horário aceito, falta confirmar o e-mail (" + (p[3] if len(p) > 3 else "") + ")")
+            mover(c, "horario_aceito", motivo="horário proposto, falta e-mail ou nossa confirmação (" + (p[3] if len(p) > 3 else "") + ")")
             c.pop("reuniao_marcada_em", None)
     salvar(cs)
     print("reuniões sem contato no quadro:", sem)

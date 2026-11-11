@@ -3243,10 +3243,11 @@
   "lido_em": "2026-11-10T22:11:36Z",
   "reuniao_em": "2026-11-11 13:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "ela pediu para seguir pelo WhatsApp; confirmar lá",
+  "reuniao_obs": "mandou e-mail, pediu para seguir no WhatsApp",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-10",
-  "reuniao_marcada_em": "2026-11-10"
+  "reuniao_marcada_em": "2026-11-10",
+  "agendado_em": "2026-11-10"
  },
  {
   "h": "nutri.stefanyserafim",
@@ -4753,11 +4754,12 @@
   "lido_em": "2026-11-07T15:59:38Z",
   "reuniao_em": "2026-11-04 18:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "Convite enviado; não dá para ver no direct se a call aconteceu",
+  "reuniao_obs": "mandou e-mail; convite enviado",
   "convite_enviado": true,
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-04",
-  "reuniao_marcada_em": "2026-11-04"
+  "reuniao_marcada_em": "2026-11-04",
+  "agendado_em": "2026-11-04"
  },
  {
   "h": "nandadelazari",
@@ -7612,10 +7614,11 @@
   "n_dela": 1,
   "reuniao_em": "2026-11-04 16:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "Aceitou conversa às 16h e mandou e-mail para o convite",
+  "reuniao_obs": "aceitou 16h e mandou e-mail para o convite",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-04",
-  "reuniao_marcada_em": "2026-11-04"
+  "reuniao_marcada_em": "2026-11-04",
+  "agendado_em": "2026-11-04"
  },
  {
   "h": "nutri.graziellenascimento",
@@ -9192,7 +9195,7 @@
   ],
   "reuniao_em": "2026-11-10 08:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "pediu o link às 8h01; confirmar se aconteceu",
+  "reuniao_obs": "proposta na quinta, e-mail e agendado na sexta (Diego)",
   "n_nossas": 22,
   "n_dela": 18,
   "ultima_de": "nos",
@@ -9204,7 +9207,9 @@
   "lido_em": "2026-11-10T22:11:36Z",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-06",
-  "reuniao_marcada_em": "2026-11-06"
+  "reuniao_marcada_em": "2026-11-06",
+  "proposta_em": "2026-11-05",
+  "agendado_em": "2026-11-06"
  },
  {
   "h": "gasparini.nutri",
@@ -19928,10 +19933,11 @@
   "lido_em": "2026-11-10T22:11:36Z",
   "reuniao_em": "2026-11-11 10:30",
   "reuniao_status": "marcada",
-  "reuniao_obs": "convite enviado, ela confirmou",
+  "reuniao_obs": "convite enviado ao e-mail, ela confirmou",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-10",
-  "reuniao_marcada_em": "2026-11-10"
+  "reuniao_marcada_em": "2026-11-10",
+  "agendado_em": "2026-11-10"
  },
  {
   "h": "claudiasoaresnutri",

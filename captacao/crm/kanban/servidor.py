@@ -95,6 +95,7 @@ class H(SimpleHTTPRequestHandler):
                 if "email_confirmado" in d:
                     a["email_confirmado"] = bool(d["email_confirmado"])
                     a["email_confirmado_em"] = C.hoje_iso()[:10] if d["email_confirmado"] else ""
+                    a["agendado_em"] = C.hoje_iso()[:10] if d["email_confirmado"] else ""
             elif self.path == "/api/feito":
                 # registra que a mensagem sugerida foi enviada hoje
                 c = cs[h]
