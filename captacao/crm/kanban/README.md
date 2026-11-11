@@ -165,3 +165,10 @@ em que ela manda o e-mail e nós confirmamos, não o dia em que propusemos o hor
   dia em que ela mandou o e-mail (ou `nao`). Sem e-mail, o card fica em "Horário aceito, falta e-mail" e a fila pede o e-mail.
 - No card, a caixa "Ela confirmou o e-mail do convite" faz o mesmo à mão.
 - `contatos.agendada(c)` é a definição única usada pelo CRM e pelo painel.
+
+## 2ª mensagem automática (regra do Diego, 11/11)
+Quando ela responde à abertura e ninguém responde em até 15 minutos, o PC manda a 2ª mensagem: o que a Cauly faz (curto) e o
+pedido de uma call rápida de 15 minutos com 2 horários livres. Daí em diante a conversa é do Diego ou da Monize.
+`py -3 captacao/crm/kanban/respostas.py segunda @perfil "texto dela"` devolve ENVIAR|jogada|texto, HUMANO|jogada|motivo (preço,
+WhatsApp) ou IGNORAR (resposta automática). Textos em `respostas.json` (jogadas `sim`, `o_que_e` etc.; chave `segunda_mensagem`).
+Se ela já propôs horário, a resposta aceita e pede o e-mail para o convite.
