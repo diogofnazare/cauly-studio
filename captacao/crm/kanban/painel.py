@@ -14,8 +14,11 @@ Como cada número é contado (combinado com a thread de captação em 11/11/2026
 - Call no dia: reuniao_em. Status: marcada, feita, nao_compareceu, desmarcou, remarcar; "a confirmar" quando a
   hora passou e ninguém registrou o resultado.
 - Semana: segunda a domingo, horário de Brasília.
+- Exportação do direct (painel/direct.json, gerado por painel/direct.py): quando existe, vale para os dias que ela
+  cobre (até a data de "ate"): conversas, não entregues e o funil por coorte saem dela; calls agendadas = as do CRM
+  mais as que só aparecem no direct (ligadas pelo nome). Depois dessa data, tudo vem do CRM.
 """
-import json, os, sys
+import json, os, sys, unicodedata
 from datetime import date, datetime, timedelta, timezone
 
 import contatos as C
@@ -49,6 +52,36 @@ def marcada_em(c):
     if call:
         cands.append(call)
     return (min(cands), 1) if cands else (None, 0)
+
+
+def _norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return " ".join("".join(ch if ch.isalnum() else " " for ch in s).split())
+
+
+def direct():
+    arq = os.path.join(C.AQUI, "painel", "direct.json")
+    if not os.path.exists(arq):
+        return None
+    with open(arq, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def so_no_direct(dx, crm_ag):
+    """Calls agendadas no direct que não estão no CRM. crm_ag: [(dia, nome)] das agendadas do CRM."""
+    livres = list(crm_ag)
+    extras = []
+    for a in dx.get("agendadas", []):
+        dia, t = a["agendado_em"][:10], _norm(a["nome"])
+        par = next((x for x in livres if x[0] == dia and _norm(x[1]).split()[:1] and
+                    all(w in t.split() for w in _norm(x[1]).split()[:2])), None)
+        if par is None and t == "usuario do instagram":   # perfil apagado: liga com uma do CRM no mesmo dia
+            par = next((x for x in livres if x[0] == dia and not any(_norm(x[1]) in _norm(b["nome"]) for b in dx["agendadas"])), None)
+        if par:
+            livres.remove(par)
+        else:
+            extras.append(a)
+    return extras
 
 
 def status_call(c, agora):
@@ -104,6 +137,31 @@ def montar():
                           "dia": (c.get("reuniao_em") or "")[:10], "status": status_call(c, agora) if c.get("reuniao_em") else "sem_data",
                           "marcada_em": m.isoformat() if m else "", "estimado": est,
                           "email": "confirmado" if C.agendada(c) else (c.get("email") or "falta"), "obs": c.get("reuniao_obs", "")})
+    dx = direct()
+    ate = _d(dx["ate"]) if dx else None
+    if dx:
+        crm_ag = [((_d(c.get("agendado_em")) or _d(c.get("email_confirmado_em"))).isoformat(), c.get("nome") or c["h"])
+                  for c in cs.values() if C.agendada(c) and (c.get("agendado_em") or c.get("email_confirmado_em"))]
+        for a in so_no_direct(dx, crm_ag):
+            dia = _d(a["agendado_em"])
+            if dia >= INICIO:
+                agendadas[dia] = agendadas.get(dia, 0) + 1
+                ini = _d(a["inicio"])
+                ag_coorte[ini] = ag_coorte.get(ini, 0) + 1
+                calls.append({"contato": a["nome"], "nome": a["nome"], "call_em": "", "dia": "", "status": "sem_data",
+                              "marcada_em": dia.isoformat(), "estimado": 0, "email": "confirmado",
+                              "obs": "só no direct (exportação); falta no CRM"})
+        for k, v in dx["dias"].items():
+            dd = _d(k)
+            if dd < INICIO or dd > ate:
+                continue
+            conversas[dd], nao_ent[dd] = v.get("conversas", 0), v.get("nao_entregues", 0)
+            resp_coorte[dd], seg_coorte[dd], resp2_coorte[dd] = v.get("respostas_coorte", 0), v.get("segunda_coorte", 0), v.get("respostas2_coorte", 0)
+            ag_coorte[dd] = v.get("calls_coorte", 0)
+        for dd in list(conversas):
+            if INICIO <= dd <= ate and dd.isoformat() not in dx["dias"]:
+                conversas[dd] = 0
+                resp_coorte[dd] = seg_coorte[dd] = resp2_coorte[dd] = ag_coorte[dd] = 0
     calls.sort(key=lambda r: r["call_em"] or "9999")
 
     # dias: do 1º envio até 7 dias à frente (para ver as calls que vêm)
@@ -149,7 +207,8 @@ def montar():
         {"ordem": 6, "etapa": "Desmarcou", "n": st.count("desmarcou"), "nota": "desmarcou a call"},
         {"ordem": 7, "etapa": "A confirmar", "n": st.count("a_confirmar"), "nota": "hora passou e o resultado não foi registrado"},
     ]
-    out = {"gerado_em": agora, "hoje": hoje.isoformat(), "metas": {"conversas_dia": META_DIA, "calls_semana": META_SEMANA},
+    fonte = {"direct_ate": dx["ate"] if dx else "", "email_sem_confirmacao": dx.get("email_sem_confirmacao", []) if dx else []}
+    out = {"gerado_em": agora, "fonte": fonte, "hoje": hoje.isoformat(), "metas": {"conversas_dia": META_DIA, "calls_semana": META_SEMANA},
            "dias": dias, "semanas": semanas, "calls": calls, "funil": funil}
     with open(SAIDA, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)

@@ -233,7 +233,9 @@
     fn: ({ answer }) => {
       const o = typeof answer === 'string' ? JSON.parse(answer) : answer;
       if (!o || !Array.isArray(o.dias)) throw new Error('painel.json sem a lista dias');
-      return { data: o.dias, meta: [{ label: 'Gerado em (horário de Brasília)', value: String(o.gerado_em || '') }] };
+      const meta = [{ label: 'Gerado em (horário de Brasília)', value: String(o.gerado_em || '') }];
+      if (o.fonte && o.fonte.direct_ate) meta.push({ label: 'Conferido no direct do Instagram até', value: String(o.fonte.direct_ate) });
+      return { data: o.dias, meta };
     },
   });
 </script>
