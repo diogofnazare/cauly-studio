@@ -18,7 +18,7 @@ Como cada número é contado (combinado com a thread de captação em 11/11/2026
   cobre (até a data de "ate"): conversas, não entregues e o funil por coorte saem dela; calls agendadas = as do CRM
   mais as que só aparecem no direct (ligadas pelo nome). Depois dessa data, tudo vem do CRM.
 """
-import json, os, sys, unicodedata
+import json, os, re, sys, unicodedata
 from datetime import date, datetime, timedelta, timezone
 
 import contatos as C
@@ -27,6 +27,8 @@ META_DIA = 200
 META_SEMANA = 39
 BRT = timezone(timedelta(hours=-3))
 SAIDA = os.path.join(C.AQUI, "painel.json")
+SAIDA_DET = os.path.join(C.AQUI, "painel", "detalhe.json")   # tem mensagens: fora do git (.gitignore)
+CONVERSAS = os.environ.get("DIRECT_CONVERSAS", "/mnt/project-files/captacao/direct-conversas.json")
 INICIO = date(2026, 11, 1)   # o painel começa aqui (pedido do Diego, 10/11)
 DIAS_PT = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 
@@ -84,6 +86,102 @@ def so_no_direct(dx, crm_ag):
     return extras
 
 
+def coorte_crm(c):
+    """(respondeu à 1ª, recebeu a 2ª, respondeu à 2ª, agendou) pelo CRM, mesmas regras do funil do CRM.
+    2ª mensagem = a nossa depois que ela respondeu à 1ª; respondeu à 2ª = escreveu depois dela (contagens, não a ordem exata)."""
+    reu = ("reuniao", "reuniao_feita")
+    et = c.get("etapa") or ""
+    r1 = bool(((c.get("n_dela") or 0) >= 1 and et != "enviada") or et in reu)
+    s2 = r1 and ((c.get("n_nossas") or 0) >= 2 or (C.RANK.get(et) or -1) >= 2 or et in reu)
+    r2 = s2 and ((c.get("n_dela") or 0) >= 2 or et in ("conversando",) + reu)
+    return r1, bool(s2), bool(r2), bool(C.agendada(c))
+
+
+def _par_direct(c, por_slug, por_nome, linhas):
+    """A conversa do direct de um contato do CRM: pelo @ (a pasta da exportação às vezes é o @) ou pelo nome, se único."""
+    k = _norm(c["h"]).replace(" ", "")
+    if k in por_slug:
+        return por_slug[k]
+    nome = _norm(c.get("nome"))
+    lst = por_nome.get(nome, [])
+    if len(lst) == 1:
+        return lst[0]
+    ws = nome.split()
+    if len(ws) >= 2:
+        lst = [i for i, L in linhas.items() if L["fonte"] == "direct" and all(w in _norm(L["nome"]).split() for w in ws)]
+        if len(lst) == 1:
+            return lst[0]
+    if C.agendada(c):   # perfil apagado ("Usuário do Instagram"): a call do mesmo dia
+        dia = (c.get("agendado_em") or c.get("email_confirmado_em") or "")[:10]
+        lst = [i for i, L in linhas.items() if _norm(L["nome"]) == "usuario do instagram" and L["call"]
+               and any(m[3] == "nosso marcado" and m[1][:10] == dia for m in L["msgs"])]
+        if len(lst) == 1:
+            return lst[0]
+    return None
+
+
+def detalhe(cs, dx, conv, ate):
+    """Uma linha por contato que entra em algum número do painel, com as mensagens de cada etapa quando há exportação.
+    Mesmas regras de montar(): até a data da exportação, conversas e funil vêm do direct; depois, do CRM.
+    Calls agendadas: as do CRM (dia de agendado_em) mais as que só aparecem no direct."""
+    linhas = {}
+    por_slug, por_nome = {}, {}
+    for t in (conv or []):
+        if t["inicio"][:10] < INICIO.isoformat():
+            continue
+        lid = "d:" + t["slug"] + ":" + t["inicio"]
+        linhas[lid] = {"id": lid, "nome": t["nome"], "arroba": "", "inicio": t["inicio"], "fonte": "direct",
+                       "conversa": "" if t["nao_entregue"] else t["inicio"][:10],
+                       "r1": int(bool(t["r1"]) and not t["nao_entregue"]), "s2": int(bool(t["s2"]) and not t["nao_entregue"]),
+                       "r2": int(bool(t["r2"]) and not t["nao_entregue"]), "call": int(bool(t["agendado"]) and not t["nao_entregue"]),
+                       "agendada": "", "agendada_em": "", "resumo": "", "msgs": t["msgs"]}
+        por_slug.setdefault(t["slug"].replace("_", "").replace(".", ""), lid)
+        por_nome.setdefault(_norm(re.split(r"[|•]", t["nome"])[0]), []).append(lid)
+    por_slug = {_norm(k).replace(" ", ""): v for k, v in por_slug.items()}
+    for c in cs.values():
+        if C.primeiro(c) < C.DATA_INICIO:
+            continue
+        lid = _par_direct(c, por_slug, por_nome, linhas) if conv else None
+        if lid:
+            linhas[lid]["arroba"] = c["h"]
+            if not linhas[lid]["resumo"]:
+                linhas[lid]["resumo"] = c.get("resumo", "")
+        d = _d(c.get("enviado_em") or c.get("primeiro_em"))
+        crm_conta = d and (ate is None or d > ate) and c.get("etapa") != "nao_entregue"
+        ag_dia = None
+        if (c.get("reuniao_em") or c.get("etapa") in ("reuniao", "reuniao_feita")) and C.agendada(c):
+            ag_dia = _d(c.get("agendado_em")) or _d(c.get("reuniao_marcada_em")) or _d(c.get("email_confirmado_em")) or marcada_em(c)[0]
+        if not (crm_conta or ag_dia):
+            continue
+        if not lid:
+            lid = "c:" + c["h"]
+            linhas[lid] = {"id": lid, "nome": c.get("nome", ""), "arroba": c["h"], "inicio": (c.get("enviado_em") or c.get("primeiro_em") or "")[:16],
+                           "fonte": "CRM", "conversa": "", "r1": 0, "s2": 0, "r2": 0, "call": 0, "agendada": "", "agendada_em": "",
+                           "resumo": c.get("resumo", ""), "msgs": []}
+        L = linhas[lid]
+        if crm_conta:
+            L["conversa"] = d.isoformat()
+            L["r1"], L["s2"], L["r2"], L["call"] = map(int, coorte_crm(c))
+        if ag_dia and ag_dia >= INICIO:
+            L["agendada"] = ag_dia.isoformat()
+            L["agendada_em"] = L["agendada_em"] or ag_dia.isoformat()
+    if dx:
+        crm_ag = [((_d(c.get("agendado_em")) or _d(c.get("email_confirmado_em"))).isoformat(), c.get("nome") or c["h"])
+                  for c in cs.values() if C.agendada(c) and (c.get("agendado_em") or c.get("email_confirmado_em"))]
+        for a in so_no_direct(dx, crm_ag):
+            if a["agendado_em"][:10] < INICIO.isoformat():
+                continue
+            L = next((x for x in linhas.values() if x["fonte"] == "direct" and x["nome"] == a["nome"] and x["inicio"] == a["inicio"]), None)
+            if L:
+                L["agendada"] = a["agendado_em"][:10]
+    # hora exata do nosso "marcado" quando o direct a tem
+    for L in linhas.values():
+        if L["agendada"]:
+            ts = next((m[1] for m in L["msgs"] if m[3] == "nosso marcado"), "")
+            L["agendada_em"] = ts if ts[:10] == L["agendada"] else L["agendada"]
+    return sorted((x for x in linhas.values() if x["conversa"] or x["agendada"]), key=lambda x: x["inicio"])
+
+
 def status_call(c, agora):
     st = c.get("reuniao_status") or "marcada"
     if st == "marcada" and (c.get("reuniao_em") or "")[:16] <= agora:
@@ -110,19 +208,10 @@ def montar():
             alvo = nao_ent if c.get("etapa") == "nao_entregue" else conversas
             alvo[d] = alvo.get(d, 0) + 1
             if c.get("etapa") != "nao_entregue":
-                # coorte: das conversas iniciadas neste dia, quantas responderam e quantas viraram call (mesma regra do funil do CRM)
-                r1 = ((c.get("n_dela") or 0) >= 1 and c.get("etapa") != "enviada") or c.get("etapa") in reu
-                if r1:
-                    resp_coorte[d] = resp_coorte.get(d, 0) + 1
-                # 2ª mensagem = a nossa mensagem depois que ela respondeu à 1ª; respondeu à 2ª = escreveu depois dela
-                # (mesmas regras de "Receberam a 2ª" e "Responderam a 2ª" do funil do CRM; contagens, não a ordem exata)
-                s2 = r1 and ((c.get("n_nossas") or 0) >= 2 or (C.RANK.get(c.get("etapa") or "") or -1) >= 2 or c.get("etapa") in reu)
-                if s2:
-                    seg_coorte[d] = seg_coorte.get(d, 0) + 1
-                if s2 and ((c.get("n_dela") or 0) >= 2 or c.get("etapa") in ("conversando",) + reu):
-                    resp2_coorte[d] = resp2_coorte.get(d, 0) + 1
-                if C.agendada(c):
-                    ag_coorte[d] = ag_coorte.get(d, 0) + 1
+                r1, s2, r2, ag = coorte_crm(c)
+                for alvo_c, ok in ((resp_coorte, r1), (seg_coorte, s2), (resp2_coorte, r2), (ag_coorte, ag)):
+                    if ok:
+                        alvo_c[d] = alvo_c.get(d, 0) + 1
         if c.get("reuniao_em") or c.get("etapa") in ("reuniao", "reuniao_feita"):
             m, est = marcada_em(c)
             # REGRA (Diego, 10/11): agendada = horário aceito + e-mail do convite confirmado; conta no dia em que as duas coisas existem
@@ -212,6 +301,14 @@ def montar():
            "dias": dias, "semanas": semanas, "calls": calls, "funil": funil}
     with open(SAIDA, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
+    conv = None
+    if dx and os.path.exists(CONVERSAS):
+        with open(CONVERSAS, encoding="utf-8") as fh:
+            conv = json.load(fh)["conversas"]
+    det = detalhe(cs, dx, conv, ate if conv else None)
+    with open(SAIDA_DET, "w", encoding="utf-8") as fh:
+        json.dump({"gerado_em": agora, "direct_ate": dx["ate"] if dx and conv else "", "contatos": det}, fh, ensure_ascii=False)
+    out["detalhe"] = len(det)
     return out
 
 
