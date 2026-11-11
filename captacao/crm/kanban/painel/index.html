@@ -84,6 +84,8 @@
   .mc .msgs li.marca { border-color: var(--color-fg); border-width: 2px; }
   .mc .msgs .quem { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: normal; }
   .mc .msgs .quem .chip { margin-left: 6px; color: var(--color-fg); border-color: var(--color-fg); }
+  .mc .motivo { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 2px; max-width: 80ch; }
+  .mc .pessoa > summary .motivo { flex-basis: 100%; color: var(--color-fg); font-size: var(--cds-font-size-body); }
   .mc .mais { justify-self: start; font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 5px 12px; cursor: pointer; }
   .mc .def { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); grid-column: 1 / -1; margin-top: -4px; }
 </style>
@@ -198,7 +200,7 @@
 
   <section id="detalhe">
     <h2 data-draw="det-titulo">—</h2>
-    <p class="hint">Clique numa barra dos gráficos do dia a dia ou numa etapa do funil para ver os contatos daquele número. Abra um contato para ver a sequência de mensagens; as que definem cada etapa ficam com borda e com o nome da etapa. Os e-mails aparecem como [e-mail].</p>
+    <p class="hint">Clique numa barra dos gráficos do dia a dia ou numa etapa do funil para ver os contatos daquele número. Cada contato diz por que está ali, com a mensagem e o horário que definem a etapa. Abra o contato para ver a conversa inteira; as mensagens de cada etapa ficam com borda e com o nome da etapa. Os e-mails aparecem como [e-mail].</p>
     <p class="hint" data-draw="det-fonte">—</p>
     <div class="det-lista" data-draw="det-lista" data-source="contatos"></div>
   </section>
@@ -611,8 +613,37 @@
     const filtra = (rows, s) => rows.filter((x) => s.tipo === 'agendada'
       ? x.agendada && x.agendada >= s.de && x.agendada <= s.ate
       : x.conversa && x.conversa >= s.de && x.conversa <= s.ate && (s.tipo === 'conversas' || N(x[s.tipo])));
-    const quando = (x, s) => s.tipo === 'agendada' ? 'marcado em ' + M.dm(x.agendada) + (x.agendada_em.length > 10 ? ' ' + x.agendada_em.slice(11) : '')
-      : 'iniciada em ' + M.dm(x.inicio.slice(0, 10)) + (x.inicio.length > 10 ? ' ' + x.inicio.slice(11, 16) : '');
+    const hora = (ts) => !ts ? '' : M.dm(ts.slice(0, 10)) + (ts.length > 10 ? ' às ' + ts.slice(11, 16).replace(':', 'h') : '');
+    const STATUS = { marcada: 'ainda vai acontecer', feita: 'aconteceu', nao_compareceu: 'ela não entrou', desmarcou: 'ela desmarcou',
+      remarcar: 'ela pediu para remarcar', a_confirmar: 'a hora passou e o resultado ainda não foi registrado' };
+    const msg = (x, marca) => (Array.isArray(x.msgs) ? x.msgs : []).find((m) => m[3] === marca);
+    const cita = (m) => { const t = (m[2] || '[mídia ou reação]').replace(/\s+/g, ' '); return '"' + (t.length > 140 ? t.slice(0, 140) + '…' : t) + '"'; };
+    // o motivo de o contato estar neste número, com as mensagens e os horários que o definem
+    const motivo = (x, s) => {
+      const L = [];
+      const add = (rot, m, quem) => { if (m) L.push(rot + ' em ' + hora(m[1]) + (quem ? ': ' + cita(m) : '.')); };
+      if (s.tipo === 'agendada' || s.tipo === 'call') {
+        const em = msg(x, 'mandou o e-mail'), ok = msg(x, 'nosso marcado');
+        if (em || ok) {
+          add('Ela mandou o e-mail', em, false);
+          add('Nós respondemos', ok, true);
+        } else L.push('Call agendada em ' + hora(x.agendada_em || x.agendada) + '.' + (x.resumo ? ' Resumo da conversa: ' + x.resumo : ''));
+        if (x.call_em) L.push('Call marcada para ' + hora(x.call_em) + (x.call_status ? ' (' + (STATUS[x.call_status] || x.call_status) + ').' : '.'));
+      } else if (s.tipo === 'conversas') {
+        add('Nossa 1ª mensagem', msg(x, '1ª mensagem'), false);
+      } else if (s.tipo === 'r1') {
+        add('Nossa 1ª mensagem', msg(x, '1ª mensagem'), false);
+        add('Ela respondeu', msg(x, 'respondeu à 1ª'), true);
+      } else if (s.tipo === 's2') {
+        add('Ela respondeu à 1ª', msg(x, 'respondeu à 1ª'), true);
+        add('Nossa 2ª mensagem', msg(x, '2ª mensagem'), true);
+      } else if (s.tipo === 'r2') {
+        add('Nossa 2ª mensagem', msg(x, '2ª mensagem'), true);
+        add('Ela respondeu', msg(x, 'respondeu à 2ª'), true);
+      }
+      if (!L.length) L.push(x.resumo ? 'Resumo da conversa: ' + x.resumo : 'Conversa iniciada em ' + hora(x.inicio) + '.');
+      return L;
+    };
 
     dash.draw('det-titulo', (el) => {
       const s = selAtual();
@@ -636,7 +667,7 @@
       if (!s || d.status !== 'ok') { el.textContent = '—'; return; }
       const rows = filtra(d.data, s).sort((a, b) => s.tipo === 'agendada' ? (a.agendada_em < b.agendada_em ? -1 : 1) : (a.inicio < b.inicio ? -1 : 1));
       if (!rows.length) { el.textContent = 'Nenhum contato neste número.'; return; }
-      const abre = s.tipo === 'agendada' || rows.length <= 12;
+      const abre = rows.length <= 1;
       rows.slice(0, M.lim).forEach((x) => {
         const det = document.createElement('details');
         det.className = 'pessoa';
@@ -651,8 +682,9 @@
           a.textContent = '@' + x.arroba;
           sm.appendChild(a);
         }
-        const q = document.createElement('small'); q.textContent = quando(x, s) + ' · fonte: ' + (x.fonte === 'direct' ? 'direct do Instagram' : 'CRM');
-        sm.appendChild(q);
+        const mv = document.createElement('ul'); mv.className = 'motivo';
+        motivo(x, s).forEach((t) => { const li = document.createElement('li'); li.textContent = t; mv.appendChild(li); });
+        sm.appendChild(mv);
         det.appendChild(sm);
         const msgs = Array.isArray(x.msgs) ? x.msgs : [];
         if (msgs.length) {
@@ -668,10 +700,6 @@
             ul.appendChild(li);
           });
           det.appendChild(ul);
-        } else {
-          const p = document.createElement('p'); p.className = 'hint';
-          p.textContent = 'Sem as mensagens: esta etapa aconteceu depois da exportação do Instagram e veio do CRM.' + (x.resumo ? ' Resumo da leitura da caixa: ' + x.resumo : '');
-          det.appendChild(p);
         }
         el.appendChild(det);
       });

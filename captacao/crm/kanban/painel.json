@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-10 22:09",
+ "gerado_em": "2026-11-10 22:16",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -71,7 +71,7 @@
    "respostas_coorte": 9,
    "segunda_coorte": 9,
    "respostas2_coorte": 5,
-   "calls_coorte": 0,
+   "calls_coorte": 1,
    "calls_agendadas": 0,
    "sem_email": 0,
    "calls_no_dia": 0,

@@ -69,13 +69,21 @@ def direct():
         return json.load(fh)
 
 
+def _apelidos():
+    """Nome da conversa no direct -> @ no CRM, quando o nome do perfil não tem o nome dela (painel/apelidos.json)."""
+    arq = os.path.join(C.AQUI, "painel", "apelidos.json")
+    return json.load(open(arq, encoding="utf-8")) if os.path.exists(arq) else {}
+
+
 def so_no_direct(dx, crm_ag):
-    """Calls agendadas no direct que não estão no CRM. crm_ag: [(dia, nome)] das agendadas do CRM."""
+    """Calls agendadas no direct que não estão no CRM. crm_ag: [(dia, nome, @)] das agendadas do CRM."""
     livres = list(crm_ag)
     extras = []
+    ap = _apelidos()
     for a in dx.get("agendadas", []):
         dia, t = a["agendado_em"][:10], _norm(a["nome"])
-        par = next((x for x in livres if x[0] == dia and _norm(x[1]).split()[:1] and
+        par = next((x for x in livres if ap.get(a["nome"]) == x[2]), None) or \
+              next((x for x in livres if x[0] == dia and _norm(x[1]).split()[:1] and
                     all(w in t.split() for w in _norm(x[1]).split()[:2])), None)
         if par is None and t == "usuario do instagram":   # perfil apagado: liga com uma do CRM no mesmo dia
             par = next((x for x in livres if x[0] == dia and not any(_norm(x[1]) in _norm(b["nome"]) for b in dx["agendadas"])), None)
@@ -102,6 +110,10 @@ def _par_direct(c, por_slug, por_nome, linhas):
     k = _norm(c["h"]).replace(" ", "")
     if k in por_slug:
         return por_slug[k]
+    ap = [n for n, h in _apelidos().items() if h == c["h"]]
+    lst = [i for i, L in linhas.items() if L["fonte"] == "direct" and L["nome"] in ap]
+    if len(lst) == 1:
+        return lst[0]
     nome = _norm(c.get("nome"))
     lst = por_nome.get(nome, [])
     if len(lst) == 1:
@@ -120,7 +132,7 @@ def _par_direct(c, por_slug, por_nome, linhas):
     return None
 
 
-def detalhe(cs, dx, conv, ate):
+def detalhe(cs, dx, conv, ate, agora):
     """Uma linha por contato que entra em algum número do painel, com as mensagens de cada etapa quando há exportação.
     Mesmas regras de montar(): até a data da exportação, conversas e funil vêm do direct; depois, do CRM.
     Calls agendadas: as do CRM (dia de agendado_em) mais as que só aparecem no direct."""
@@ -134,7 +146,8 @@ def detalhe(cs, dx, conv, ate):
                        "conversa": "" if t["nao_entregue"] else t["inicio"][:10],
                        "r1": int(bool(t["r1"]) and not t["nao_entregue"]), "s2": int(bool(t["s2"]) and not t["nao_entregue"]),
                        "r2": int(bool(t["r2"]) and not t["nao_entregue"]), "call": int(bool(t["agendado"]) and not t["nao_entregue"]),
-                       "agendada": "", "agendada_em": "", "resumo": "", "msgs": t["msgs"]}
+                       "agendada": "", "agendada_em": "", "resumo": "", "msgs": t["msgs"],
+                       "call_em": "", "call_status": ""}
         por_slug.setdefault(t["slug"].replace("_", "").replace(".", ""), lid)
         por_nome.setdefault(_norm(re.split(r"[|•]", t["nome"])[0]), []).append(lid)
     por_slug = {_norm(k).replace(" ", ""): v for k, v in por_slug.items()}
@@ -144,6 +157,11 @@ def detalhe(cs, dx, conv, ate):
         lid = _par_direct(c, por_slug, por_nome, linhas) if conv else None
         if lid:
             linhas[lid]["arroba"] = c["h"]
+            if c.get("nome") and _norm(c["nome"]).split()[0] not in _norm(linhas[lid]["nome"]).split():
+                linhas[lid]["nome"] = c["nome"] + " (perfil: " + linhas[lid]["nome"] + ")"
+            if c.get("reuniao_em"):
+                linhas[lid]["call_em"] = c["reuniao_em"][:16]
+                linhas[lid]["call_status"] = status_call(c, agora)
             if not linhas[lid]["resumo"]:
                 linhas[lid]["resumo"] = c.get("resumo", "")
         d = _d(c.get("enviado_em") or c.get("primeiro_em"))
@@ -157,7 +175,8 @@ def detalhe(cs, dx, conv, ate):
             lid = "c:" + c["h"]
             linhas[lid] = {"id": lid, "nome": c.get("nome", ""), "arroba": c["h"], "inicio": (c.get("enviado_em") or c.get("primeiro_em") or "")[:16],
                            "fonte": "CRM", "conversa": "", "r1": 0, "s2": 0, "r2": 0, "call": 0, "agendada": "", "agendada_em": "",
-                           "resumo": c.get("resumo", ""), "msgs": []}
+                           "resumo": c.get("resumo", ""), "msgs": [],
+                           "call_em": (c.get("reuniao_em") or "")[:16], "call_status": status_call(c, agora) if c.get("reuniao_em") else ""}
         L = linhas[lid]
         if crm_conta:
             L["conversa"] = d.isoformat()
@@ -166,7 +185,7 @@ def detalhe(cs, dx, conv, ate):
             L["agendada"] = ag_dia.isoformat()
             L["agendada_em"] = L["agendada_em"] or ag_dia.isoformat()
     if dx:
-        crm_ag = [((_d(c.get("agendado_em")) or _d(c.get("email_confirmado_em"))).isoformat(), c.get("nome") or c["h"])
+        crm_ag = [((_d(c.get("agendado_em")) or _d(c.get("email_confirmado_em"))).isoformat(), c.get("nome") or c["h"], c["h"])
                   for c in cs.values() if C.agendada(c) and (c.get("agendado_em") or c.get("email_confirmado_em"))]
         for a in so_no_direct(dx, crm_ag):
             if a["agendado_em"][:10] < INICIO.isoformat():
@@ -229,7 +248,7 @@ def montar():
     dx = direct()
     ate = _d(dx["ate"]) if dx else None
     if dx:
-        crm_ag = [((_d(c.get("agendado_em")) or _d(c.get("email_confirmado_em"))).isoformat(), c.get("nome") or c["h"])
+        crm_ag = [((_d(c.get("agendado_em")) or _d(c.get("email_confirmado_em"))).isoformat(), c.get("nome") or c["h"], c["h"])
                   for c in cs.values() if C.agendada(c) and (c.get("agendado_em") or c.get("email_confirmado_em"))]
         for a in so_no_direct(dx, crm_ag):
             dia = _d(a["agendado_em"])
@@ -305,7 +324,7 @@ def montar():
     if dx and os.path.exists(CONVERSAS):
         with open(CONVERSAS, encoding="utf-8") as fh:
             conv = json.load(fh)["conversas"]
-    det = detalhe(cs, dx, conv, ate if conv else None)
+    det = detalhe(cs, dx, conv, ate if conv else None, agora)
     with open(SAIDA_DET, "w", encoding="utf-8") as fh:
         json.dump({"gerado_em": agora, "direct_ate": dx["ate"] if dx and conv else "", "contatos": det}, fh, ensure_ascii=False)
     out["detalhe"] = len(det)

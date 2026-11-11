@@ -178,7 +178,8 @@
    "respostas_coorte": 9,
    "segunda_coorte": 9,
    "nao_entregues": 11,
-   "respostas2_coorte": 5
+   "respostas2_coorte": 5,
+   "calls_coorte": 1
   },
   "2026-11-04": {
    "conversas": 350,
@@ -283,6 +284,12 @@
    "agendado_em": "2026-11-08 22:49",
    "email_em": "2026-11-08 18:05",
    "inicio": "2026-11-07 11:33"
+  },
+  {
+   "nome": "Especialista em Endurance",
+   "agendado_em": "2026-11-10 18:32",
+   "email_em": "2026-11-10 18:30",
+   "inicio": "2026-11-03 23:10"
   },
   {
    "nome": "Catia Souza",

@@ -21,7 +21,7 @@ SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "direct.json")
 # conversas com as mensagens (dados pessoais): fora do git, na pasta do projeto; o painel.py lê daqui
 CONVERSAS = os.environ.get("DIRECT_CONVERSAS", "/mnt/project-files/captacao/direct-conversas.json")
 SEM_EMAIL = lambda t: EMAIL.sub("[e-mail]", t)
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+EMAIL = re.compile(r"[\w.+-]+ ?@ ?[\w-]+\.[a-zA-Z]{2,}[\w.]*")   # aceita "nome @gmail.com"
 AUTO = re.compile(r"mensagem autom|resposta autom|obrigad[ao] (pelo|por) (seu )?contato|retornarei|em breve (te )?(retorno|responder)"
                   r"|hor[aá]rio de atendimento|no momento n[aã]o|agradeço (o|seu) contato|assim que poss[ií]vel", re.I)
 CONF = re.compile(r"agendad|marcad|feito|combinad|confirmad|convite|invite|monize|te vejo|enviei|enviado|link"
