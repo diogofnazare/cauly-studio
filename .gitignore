@@ -19,3 +19,4 @@ assets/audio/trilhas/candidatas/
 assets/audio/*.stem-*.wav
 assets/acervo
 assets/audio/**/*.stem-*.wav
+assets/audio/kit-teste/   # gerado por engine/tools/edicao/teste_ponta_a_ponta.sh

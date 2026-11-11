@@ -1,0 +1,137 @@
+<!doctype html>
+<!--
+  Cauly · callouts em HyperFrames (HTML + GSAP → vídeo). Um callout por render, com fundo transparente, para
+  sobrepor a qualquer vídeo (cortes.py sobrepor) ou entrar como camada num Reels.
+  Cores e fontes vêm de brand/tokens.css (copiado para _vendor/ por engine/tools/edicao/hf.py). Nada de hex aqui.
+  Tipos: anel · seta · pilula · contador · traco · titulo · palavras   (ver docs/kit-edicao.md)
+-->
+<html lang="pt-BR" data-resolution="portrait" data-composition-variables='[
+  {"id":"tipo","type":"string","label":"Tipo","default":"anel"},
+  {"id":"texto","type":"string","label":"Texto","default":"o que ela contou"},
+  {"id":"sub","type":"string","label":"Linha de apoio","default":""},
+  {"id":"x","type":"number","label":"x","default":240},
+  {"id":"y","type":"number","label":"y","default":820},
+  {"id":"w","type":"number","label":"largura do alvo","default":600},
+  {"id":"h","type":"number","label":"altura do alvo","default":180},
+  {"id":"ax","type":"number","label":"seta: x do alvo","default":700},
+  {"id":"ay","type":"number","label":"seta: y do alvo","default":1150},
+  {"id":"valor","type":"number","label":"contador: valor final","default":3},
+  {"id":"sufixo","type":"string","label":"contador: sufixo","default":""},
+  {"id":"tema","type":"string","label":"claro ou escuro","default":"claro"},
+  {"id":"dur","type":"number","label":"duração (s)","default":2.6},
+  {"id":"fundo","type":"string","label":"fundo de prévia (transparente no render)","default":"nenhum"}
+]'>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <link rel="stylesheet" href="_vendor/brand/tokens.css" />
+  <script src="_vendor/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+    #root { position: relative; width: 1080px; height: 1920px; font-family: "Plus Jakarta Sans", sans-serif; }
+    .prev-claro { background: var(--surface); } .prev-escuro { background: var(--night); }
+    svg.camada { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .traco { fill: none; stroke: var(--moss); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .escuro .traco { stroke: var(--green-soft); }
+    .rotulo { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 999px;
+      background: var(--moss); color: var(--paper); font-weight: 600; font-size: 40px; letter-spacing: -.01em; white-space: nowrap;
+      box-shadow: 0 10px 28px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.12); }
+    .escuro .rotulo { background: var(--green-soft); color: var(--ink); }
+    .cartao { position: absolute; background: var(--paper); color: var(--ink); border-radius: 26px; padding: 34px 42px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.18), 0 6px 16px rgba(0,0,0,.10); }
+    .escuro .cartao { background: var(--ink-2); color: var(--paper); }
+    .num { font-family: "DM Serif Display", serif; font-size: 190px; line-height: .95; letter-spacing: -.02em; color: var(--moss); }
+    .escuro .num { color: var(--green-soft); }
+    .leg { font-size: 38px; font-weight: 500; color: var(--muted); margin-top: 10px; }
+    .escuro .leg { color: var(--border); }
+    .serif { font-family: "DM Serif Display", serif; font-size: 76px; line-height: 1.02; letter-spacing: -.02em; }
+    .serif em { font-style: normal; color: var(--moss); }
+    .escuro .serif em { color: var(--green-soft); }
+    .label { font-size: 26px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .pal { display: inline-block; margin-right: .26em; opacity: 0; }
+    .palavras { position: absolute; font-family: "DM Serif Display", serif; font-size: 96px; line-height: 1.04; letter-spacing: -.02em; color: var(--ink); }
+    .escuro .palavras { color: var(--paper); }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="2.6" data-width="1080" data-height="1920">
+    <div id="cena" class="clip" data-start="0" data-duration="2.6" style="position:absolute;inset:0"></div>
+  </div>
+  <script>
+  (function () {
+    const V = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
+    const D = Number(V.dur || 2.6), root = document.getElementById("root"), cena = document.getElementById("cena");
+    root.dataset.duration = D; cena.dataset.duration = D;
+    if (V.tema === "escuro") root.classList.add("escuro");
+    if (V.fundo === "claro" || V.fundo === "escuro") root.classList.add("prev-" + V.fundo);
+    const tl = gsap.timeline({ paused: true });
+    const OUT = Math.max(.6, D - .3);  // saída: metade da entrada, easeIn (MOTION.md §4)
+    const E_IN = "expo.out", E_OUT = "power2.in";
+    const svgNS = "http://www.w3.org/2000/svg";
+    const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; cena.appendChild(e); return e; };
+    const svg = () => { const s = document.createElementNS(svgNS, "svg"); s.setAttribute("class", "camada"); s.setAttribute("viewBox", "0 0 1080 1920"); cena.appendChild(s); return s; };
+    const path = (s, d) => { const p = document.createElementNS(svgNS, "path"); p.setAttribute("d", d); p.setAttribute("class", "traco"); s.appendChild(p); return p; };
+    const desenha = (p, at, dur) => { const L = p.getTotalLength(); gsap.set(p, { strokeDasharray: L, strokeDashoffset: L }); tl.to(p, { strokeDashoffset: 0, duration: dur, ease: "power2.inOut" }, at); };
+    const pop = (e, at) => { gsap.set(e, { scale: 0, opacity: 0, transformOrigin: "50% 50%" });
+      tl.to(e, { scale: 1.1, opacity: 1, duration: .16, ease: "power2.out" }, at).to(e, { scale: 1, duration: .14, ease: "power2.inOut" }, at + .16); };
+    const sai = (e) => tl.to(e, { opacity: 0, y: "-=10", duration: .25, ease: E_OUT }, OUT);
+    const x = +V.x, y = +V.y, w = +V.w, h = +V.h, txt = V.texto || "";
+
+    if (V.tipo === "anel") {            // círculo à mão em volta da palavra/objeto + rótulo embaixo
+      const s = svg(), cx = x + w / 2, cy = y + h / 2, rx = w / 2 + 34, ry = h / 2 + 30;
+      const p = path(s, `M ${cx - rx * .2} ${cy - ry * 1.02} C ${cx + rx * .75} ${cy - ry * 1.08}, ${cx + rx * 1.06} ${cy - ry * .3}, ${cx + rx} ${cy + ry * .1}
+        C ${cx + rx * .92} ${cy + ry * .9}, ${cx + rx * .1} ${cy + ry * 1.06}, ${cx - rx * .45} ${cy + ry * .96}
+        C ${cx - rx * 1.1} ${cy + ry * .78}, ${cx - rx * 1.08} ${cy - ry * .55}, ${cx - rx * .55} ${cy - ry * .9}
+        C ${cx - rx * .3} ${cy - ry * 1.05}, ${cx + rx * .05} ${cy - ry * 1.1}, ${cx + rx * .25} ${cy - ry * .98}`);
+      desenha(p, .1, .55); sai(s);
+      if (txt) { const r = el("div", "rotulo", txt); r.style.left = (cx - 20) + "px"; r.style.top = (cy + ry + 26) + "px"; r.style.transform = "translateX(-50%)";
+        pop(r, .55); sai(r); }
+    }
+    if (V.tipo === "seta") {            // rótulo que aponta para um alvo com seta curva desenhada
+      const r = el("div", "rotulo", txt); r.style.left = x + "px"; r.style.top = y + "px"; pop(r, .05);
+      const s = svg(), ax = +V.ax, ay = +V.ay, sx = x + 40, sy = y + 96;
+      const mx = (sx + ax) / 2 + (ay > sy ? -120 : 120), my = (sy + ay) / 2;
+      const ang = Math.atan2(ay - my, ax - mx), k = 34;
+      const p1 = path(s, `M ${sx} ${sy} Q ${mx} ${my} ${ax} ${ay}`);
+      const p2 = path(s, `M ${ax - k * Math.cos(ang - .5)} ${ay - k * Math.sin(ang - .5)} L ${ax} ${ay} L ${ax - k * Math.cos(ang + .5)} ${ay - k * Math.sin(ang + .5)}`);
+      desenha(p1, .3, .45); desenha(p2, .72, .14); sai(r); sai(s);
+    }
+    if (V.tipo === "pilula") {          // pílula musgo com pop 0 → 110 → 100 %
+      const r = el("div", "rotulo", txt); r.style.left = x + "px"; r.style.top = y + "px"; pop(r, .05); sai(r);
+      if (V.sub) { const s2 = el("div", "rotulo", V.sub); s2.style.left = (x + 40) + "px"; s2.style.top = (y + 100) + "px";
+        s2.style.background = "var(--paper)"; s2.style.color = "var(--ink)"; pop(s2, .3); sai(s2); }
+    }
+    if (V.tipo === "contador") {        // número que conta e assenta (overshoot) + legenda; número sem fonte → example
+      const c = el("div", "cartao", `<div class="num"><span id="n">0</span>${V.sufixo || ""}</div><div class="leg">${txt}</div>`);
+      c.style.left = x + "px"; c.style.top = y + "px";
+      gsap.set(c, { opacity: 0, y: 30 }); tl.to(c, { opacity: 1, y: 0, duration: .5, ease: E_IN }, .05);
+      const o = { v: 0 }, n = c.querySelector("#n"), alvo = +V.valor;
+      tl.to(o, { v: alvo, duration: Math.min(1.2, D - 1), ease: "back.out(1.4)", onUpdate: () => { n.textContent = Math.round(o.v); } }, .2);
+      sai(c);
+    }
+    if (V.tipo === "traco") {           // traço que se desenha sob a palavra que conclui
+      const s = svg(), y2 = y + h;
+      const p = path(s, `M ${x - 6} ${y2} C ${x + w * .3} ${y2 + 10}, ${x + w * .7} ${y2 - 8}, ${x + w + 8} ${y2 + 4}`);
+      desenha(p, .08, .4); sai(s);
+    }
+    if (V.tipo === "titulo") {          // cartão de título: rótulo em caixa alta + frase em serifa (palavra em <em> fica musgo)
+      const c = el("div", "cartao", (V.sub ? `<div class="label">${V.sub}</div>` : "") + `<div class="serif">${txt}</div>`);
+      c.style.left = x + "px"; c.style.top = y + "px"; c.style.maxWidth = (w || 860) + "px";
+      gsap.set(c, { opacity: 0, y: 40, rotation: -1.2 }); tl.to(c, { opacity: 1, y: 0, rotation: 0, duration: .6, ease: E_IN }, .05); sai(c);
+    }
+    if (V.tipo === "palavras") {        // frase que entra palavra a palavra (stagger 0,09 s)
+      const b = el("div", "palavras"); b.style.left = x + "px"; b.style.top = y + "px"; b.style.width = (w || 900) + "px";
+      txt.split(/\s+/).forEach((p, i) => { const s = document.createElement("span"); s.className = "pal";
+        s.innerHTML = p.startsWith("*") ? `<span style="color:var(--moss)">${p.slice(1)}</span>` : p; b.appendChild(s);
+        gsap.set(s, { y: 24 }); tl.to(s, { opacity: 1, y: 0, duration: .35, ease: E_IN }, .05 + i * .09); });
+      sai(b);
+    }
+    tl.to({}, { duration: 0 }, D);  // garante a duração do timeline
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  })();
+  </script>
+</body>
+</html>

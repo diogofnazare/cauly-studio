@@ -36,7 +36,7 @@ gerada pelo Chrome do Diego, ou a voz dele. Regras, pauta e exemplos: `docs/esco
 | Vídeo narrado com b-roll | `templates/video-narrado` | MP4 9:16 + áudio | `video-narrado` |
 
 ## Fluxo padrão
-pauta → roteiro (skill `roteiro`) → **revisão por outra pessoa** (agente `revisor-de-roteiro`, até APROVADO) → brief JSON em `briefs/` (com o bloco `legenda`) → **mostrar o plano ao usuário** (copy, peça e legenda) → render →
+pauta → roteiro (skill `roteiro`) → **revisão por outra pessoa** (agente `revisor-de-roteiro`, até APROVADO) → brief JSON em `briefs/` (com o bloco `legenda`) → **mostrar o plano ao usuário** (copy, peça e legenda) → **vídeo: storyboard** (skill `storyboard`) → render →
 `revisao-de-frames` → corrigir → `legenda.py checar` → entregar em `out/` a peça e `out/X-legenda.md`.
 
 ## Comandos
@@ -49,6 +49,10 @@ python engine/tools/legenda.py checar briefs/X.json      # regras da legenda (do
 python engine/tools/legenda.py exportar briefs/X.json    # out/X-legenda.md pronto para copiar
 python engine/serve.py         # preview no navegador com play/scrub
 ```
+- **Kit de edição** (11/11/2026, `docs/kit-edicao.md`, skills `editar-video` e `storyboard`; instale com `./setup.sh --edicao`):
+  `engine/tools/edicao/whisper.py` (legenda e tempo por palavra), `cortes.py` (FFmpeg: silêncios, vícios, cortes, 720p),
+  `hf.py` (callouts HyperFrames com alfa, `callouts` no brief), `referencia.py` (yt-dlp → acervo `referencia/videos/`),
+  `storyboard.py` (quadros-chave para validar antes do render).
 - **Início de sessão (nuvem ou local):** rode `./setup.sh`. Ele instala o que falta, clona o acervo, cria os atalhos
   `assets/acervo` e `assets/fotos/pexels`, lista fotos de briefs que faltam no acervo e faz um render de teste.
 - Carrosséis com slides `layout`/`title` (anteriores aos 6 modelos) são do template legado `templates/carrossel`;
