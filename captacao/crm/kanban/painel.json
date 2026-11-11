@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-10 21:39",
+ "gerado_em": "2026-11-10 21:41",
  "hoje": "2026-11-10",
  "metas": {
   "conversas_dia": 200,
@@ -84,7 +84,7 @@
    "respostas_coorte": 41,
    "segunda_coorte": 39,
    "respostas2_coorte": 26,
-   "calls_coorte": 3,
+   "calls_coorte": 4,
    "calls_agendadas": 2,
    "sem_email": 0,
    "calls_no_dia": 2,
@@ -129,7 +129,7 @@
    "segunda_coorte": 4,
    "respostas2_coorte": 1,
    "calls_coorte": 0,
-   "calls_agendadas": 0,
+   "calls_agendadas": 1,
    "sem_email": 1,
    "calls_no_dia": 1,
    "feitas": 0,
@@ -152,7 +152,7 @@
    "respostas2_coorte": 5,
    "calls_coorte": 0,
    "calls_agendadas": 0,
-   "sem_email": 2,
+   "sem_email": 1,
    "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
@@ -394,7 +394,7 @@
    "semana": "2026-11-02",
    "fim": "2026-11-08",
    "conversas": 589,
-   "calls_agendadas": 2,
+   "calls_agendadas": 3,
    "calls_realizadas": 0,
    "dias_uteis": 5
   },
@@ -469,9 +469,9 @@
    "call_em": "2026-11-10 08:00",
    "dia": "2026-11-10",
    "status": "a_confirmar",
-   "marcada_em": "2026-11-07",
-   "estimado": 1,
-   "email": "falta",
+   "marcada_em": "2026-11-06",
+   "estimado": 0,
+   "email": "confirmado",
    "obs": "pediu o link às 8h01; confirmar se aconteceu"
   },
   {
