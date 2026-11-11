@@ -1,0 +1,13 @@
+# Conferência no direct pelo PC (11/11, só leitura). Formato: @|call|status|fonte|obs|proposta_em|email|agendado_em
+# Fernanda Vimercati: perfil não existe mais; mantidos os dados da leitura de 04/11 (mandou e-mail, agendado 04/11).
+# Thai Martins: sem horário nem e-mail no direct (seguiu pelo WhatsApp): não conta como agendada.
+catiasouza.nutri|2026-11-11 10:30|marcada|direct|pediu amanhã, convite enviado para 10h30, ela respondeu "até amanhã"|2026-11-10|2026-11-10|2026-11-10
+nutri.leticiafs|2026-11-11 13:00|marcada|direct|propôs 13h, mandou e-mail, pediu para seguir no WhatsApp; nós "feitoo"|2026-11-04|2026-11-10|2026-11-10
+isabellagomez.nutri|2026-11-11 16:00|marcada|direct|propôs 16h, pedimos o e-mail, sem resposta|2026-11-04|falta|
+matheusdmnutri|2026-11-04 18:00|marcada|direct|propôs hoje 18h, mandou e-mail, confirmou 10 min antes; resultado não aparece|2026-11-04|2026-11-04|2026-11-04
+juoliveira.nutri|2026-11-09 11:15|marcada|direct|era 05/11 14h, remarcou para 09/11 11h15; link enviado, sem resposta depois|2026-11-04|2026-11-04|2026-11-04
+nutri.fernandavimercati|2026-11-04 16:00|marcada|caixa|leitura de 04/11: aceitou 16h e mandou e-mail; perfil não existe mais|2026-11-04|2026-11-04|2026-11-04
+eunutriyasmin|2026-11-10 08:00|marcada|direct|pediu o link às 8h01 e recebeu; confirmar com a Monize se aconteceu|2026-11-04|2026-11-06|2026-11-06
+gionalinutri|2026-11-06 15:00|nao_compareceu|direct|propôs 15h, mandou e-mail, marcamos; não entrou; 08/11 perguntamos se quer remarcar, sem resposta|2026-11-04|2026-11-06|2026-11-06
+nutri.solangearaujo|2026-11-10 17:30|desmarcou|direct|em 09/11 pediu para remarcar; nova data não está no direct|2026-11-04|2026-11-05|2026-11-05
+taperaltanutricionista|2026-11-10 16:30|marcada|direct|confirmou o convite no e-mail; perguntou se seria pelo WhatsApp; resultado não aparece|2026-11-08|2026-11-08|2026-11-08

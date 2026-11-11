@@ -3243,11 +3243,12 @@
   "lido_em": "2026-11-10T22:11:36Z",
   "reuniao_em": "2026-11-11 13:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "mandou e-mail, pediu para seguir no WhatsApp",
+  "reuniao_obs": "propôs 13h, mandou e-mail, pediu para seguir no WhatsApp; nós \"feitoo\"",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-10",
   "reuniao_marcada_em": "2026-11-10",
-  "agendado_em": "2026-11-10"
+  "agendado_em": "2026-11-10",
+  "proposta_em": "2026-11-04"
  },
  {
   "h": "nutri.stefanyserafim",
@@ -4222,8 +4223,9 @@
   ],
   "reuniao_em": "2026-11-11 16:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "falta o e-mail para o convite",
-  "email_confirmado": false
+  "reuniao_obs": "propôs 16h, pedimos o e-mail, sem resposta",
+  "email_confirmado": false,
+  "proposta_em": "2026-11-04"
  },
  {
   "h": "nutri.claudiacampos",
@@ -4754,12 +4756,13 @@
   "lido_em": "2026-11-07T15:59:38Z",
   "reuniao_em": "2026-11-04 18:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "mandou e-mail; convite enviado",
+  "reuniao_obs": "propôs hoje 18h, mandou e-mail, confirmou 10 min antes; resultado não aparece",
   "convite_enviado": true,
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-04",
   "reuniao_marcada_em": "2026-11-04",
-  "agendado_em": "2026-11-04"
+  "agendado_em": "2026-11-04",
+  "proposta_em": "2026-11-04"
  },
  {
   "h": "nandadelazari",
@@ -6697,7 +6700,7 @@
   "ordem": 295,
   "texto": "engajadas",
   "enviado_em": "2026-11-04T13:00:00Z",
-  "etapa": "horario_aceito",
+  "etapa": "reuniao",
   "historico": [
    {
     "etapa": "enviada",
@@ -6716,6 +6719,12 @@
     "em": "2026-11-11T00:37:43Z",
     "por": "auto",
     "motivo": "regra de 11/11: sem e-mail do convite confirmado não é agendada"
+   },
+   {
+    "etapa": "reuniao",
+    "em": "2026-11-11T00:46:29Z",
+    "por": "auto",
+    "motivo": "reunião encontrada (direct)"
    }
   ],
   "n_nossas": 16,
@@ -6729,7 +6738,12 @@
   "lido_em": "2026-11-10T22:11:36Z",
   "reuniao_em": "2026-11-09 11:15",
   "reuniao_status": "marcada",
-  "reuniao_obs": "link enviado, sem resposta dela; confirmar"
+  "reuniao_obs": "era 05/11 14h, remarcou para 09/11 11h15; link enviado, sem resposta depois",
+  "proposta_em": "2026-11-04",
+  "email_confirmado": true,
+  "email_confirmado_em": "2026-11-04",
+  "agendado_em": "2026-11-04",
+  "reuniao_marcada_em": "2026-11-04"
  },
  {
   "h": "leoveloso.nutri",
@@ -7614,11 +7628,12 @@
   "n_dela": 1,
   "reuniao_em": "2026-11-04 16:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "aceitou 16h e mandou e-mail para o convite",
+  "reuniao_obs": "leitura de 04/11: aceitou 16h e mandou e-mail; perfil não existe mais",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-04",
   "reuniao_marcada_em": "2026-11-04",
-  "agendado_em": "2026-11-04"
+  "agendado_em": "2026-11-04",
+  "proposta_em": "2026-11-04"
  },
  {
   "h": "nutri.graziellenascimento",
@@ -9195,7 +9210,7 @@
   ],
   "reuniao_em": "2026-11-10 08:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "proposta na quinta, e-mail e agendado na sexta (Diego)",
+  "reuniao_obs": "pediu o link às 8h01 e recebeu; confirmar com a Monize se aconteceu",
   "n_nossas": 22,
   "n_dela": 18,
   "ultima_de": "nos",
@@ -9208,7 +9223,7 @@
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-06",
   "reuniao_marcada_em": "2026-11-06",
-  "proposta_em": "2026-11-05",
+  "proposta_em": "2026-11-04",
   "agendado_em": "2026-11-06"
  },
  {
@@ -10242,7 +10257,7 @@
   "ordem": 521,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-04T18:15:00Z",
-  "etapa": "horario_aceito",
+  "etapa": "reuniao",
   "historico": [
    {
     "etapa": "enviada",
@@ -10261,6 +10276,12 @@
     "em": "2026-11-11T00:37:43Z",
     "por": "auto",
     "motivo": "regra de 11/11: sem e-mail do convite confirmado não é agendada"
+   },
+   {
+    "etapa": "reuniao",
+    "em": "2026-11-11T00:46:29Z",
+    "por": "auto",
+    "motivo": "reunião encontrada (direct)"
    }
   ],
   "n_nossas": 13,
@@ -10274,7 +10295,7 @@
   "lido_em": "2026-11-07T15:59:38Z",
   "reuniao_em": "2026-11-06 15:00",
   "reuniao_status": "nao_compareceu",
-  "reuniao_obs": "Combinou 15h e não entrou no Meet; mandamos \"Estou esperando aqui\" sem resposta",
+  "reuniao_obs": "propôs 15h, mandou e-mail, marcamos; não entrou; 08/11 perguntamos se quer remarcar, sem resposta",
   "fus": [
    {
     "agente": "padrao",
@@ -10282,7 +10303,12 @@
     "em": "2026-11-08"
    }
   ],
-  "nossas_seguidas": 2
+  "nossas_seguidas": 2,
+  "proposta_em": "2026-11-04",
+  "email_confirmado": true,
+  "email_confirmado_em": "2026-11-06",
+  "agendado_em": "2026-11-06",
+  "reuniao_marcada_em": "2026-11-06"
  },
  {
   "h": "leticiateixeira_nutri",
@@ -10417,7 +10443,7 @@
   "ordem": 507,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-04T18:15:00Z",
-  "etapa": "horario_aceito",
+  "etapa": "reuniao",
   "historico": [
    {
     "etapa": "enviada",
@@ -10442,6 +10468,12 @@
     "em": "2026-11-11T00:37:43Z",
     "por": "auto",
     "motivo": "regra de 11/11: sem e-mail do convite confirmado não é agendada"
+   },
+   {
+    "etapa": "reuniao",
+    "em": "2026-11-11T00:46:29Z",
+    "por": "auto",
+    "motivo": "reunião encontrada (direct)"
    }
   ],
   "n_nossas": 13,
@@ -10454,8 +10486,14 @@
   "resumo": "Reunião de 10/11 17h30 remarcada a pedido dela; nova data não está no direct",
   "lido_em": "2026-11-10T22:11:36Z",
   "reuniao_em": "2026-11-10 17:30",
-  "reuniao_status": "remarcar",
-  "reuniao_obs": "ela pediu remarcação; nova data não está no direct"
+  "reuniao_status": "desmarcou",
+  "reuniao_obs": "em 09/11 pediu para remarcar; nova data não está no direct",
+  "desmarcou_em": "2026-11-10",
+  "proposta_em": "2026-11-04",
+  "email_confirmado": true,
+  "email_confirmado_em": "2026-11-05",
+  "agendado_em": "2026-11-05",
+  "reuniao_marcada_em": "2026-11-05"
  },
  {
   "h": "nutri_rubia_barros",
@@ -15097,7 +15135,7 @@
   "ordem": 758,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-07T15:30:00Z",
-  "etapa": "horario_aceito",
+  "etapa": "reuniao",
   "historico": [
    {
     "etapa": "enviada",
@@ -15122,6 +15160,12 @@
     "em": "2026-11-11T00:37:43Z",
     "por": "auto",
     "motivo": "regra de 11/11: sem e-mail do convite confirmado não é agendada"
+   },
+   {
+    "etapa": "reuniao",
+    "em": "2026-11-11T00:46:29Z",
+    "por": "auto",
+    "motivo": "reunião encontrada (direct)"
    }
   ],
   "n_nossas": 18,
@@ -15151,7 +15195,12 @@
   "rascunho_fu": "Tudo bem, e você? Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?",
   "reuniao_em": "2026-11-10 16:30",
   "reuniao_status": "marcada",
-  "reuniao_obs": "perguntou se seria pelo WhatsApp; confirmar se aconteceu"
+  "reuniao_obs": "confirmou o convite no e-mail; perguntou se seria pelo WhatsApp; resultado não aparece",
+  "proposta_em": "2026-11-08",
+  "email_confirmado": true,
+  "email_confirmado_em": "2026-11-08",
+  "agendado_em": "2026-11-08",
+  "reuniao_marcada_em": "2026-11-08"
  },
  {
   "h": "anapaulalima.nutri",
@@ -19933,11 +19982,12 @@
   "lido_em": "2026-11-10T22:11:36Z",
   "reuniao_em": "2026-11-11 10:30",
   "reuniao_status": "marcada",
-  "reuniao_obs": "convite enviado ao e-mail, ela confirmou",
+  "reuniao_obs": "pediu amanhã, convite enviado para 10h30, ela respondeu \"até amanhã\"",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-10",
   "reuniao_marcada_em": "2026-11-10",
-  "agendado_em": "2026-11-10"
+  "agendado_em": "2026-11-10",
+  "proposta_em": "2026-11-10"
  },
  {
   "h": "claudiasoaresnutri",
