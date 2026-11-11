@@ -23177,11 +23177,17 @@
   "ordem": 1311,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:08:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -23653,11 +23659,17 @@
   "ordem": 1308,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:08:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -23755,11 +23767,17 @@
   "ordem": 1287,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:08:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -23823,11 +23841,17 @@
   "ordem": 1279,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:08:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:08:42Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -24027,11 +24051,17 @@
   "ordem": 1356,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:19:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -24078,11 +24108,17 @@
   "ordem": 1317,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:19:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -24129,11 +24165,17 @@
   "ordem": 1361,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:19:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -24724,11 +24766,17 @@
   "ordem": 1321,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:19:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:19:12Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -25115,11 +25163,17 @@
   "ordem": 1376,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:31:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -25183,11 +25237,17 @@
   "ordem": 1393,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:31:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -25234,11 +25294,17 @@
   "ordem": 1412,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:31:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
@@ -25370,11 +25436,17 @@
   "ordem": 1385,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:31:00Z",
-  "etapa": "enviada",
+  "etapa": "nao_entregue",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:31:05Z",
+    "por": "auto",
+    "motivo": "fila de envio"
+   },
+   {
+    "etapa": "nao_entregue",
+    "em": "2026-11-11T18:53:44Z",
     "por": "auto",
     "motivo": "fila de envio"
    }
