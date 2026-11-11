@@ -2667,8 +2667,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Respondeu \"Sim\" à abertura; aguarda nossa resposta",
-  "lido_em": "2026-11-07T21:40:28Z",
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "etapa": "respondeu",
   "historico": [
    {
@@ -2719,8 +2719,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Respondeu \"Sim\"; aguarda nossa resposta",
-  "lido_em": "2026-11-09T17:37:40Z",
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "etapa": "respondeu",
   "historico": [
    {
@@ -3124,15 +3124,28 @@
   "ordem": 43,
   "texto": "cobranca",
   "enviado_em": "2026-11-04T02:00:00Z",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-07T15:04:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 3,
+  "n_dela": 2,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-06",
+  "sinais": [],
+  "resumo": "direct (exportação): Liked a message",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "kelimattos.nutri",
@@ -3455,8 +3468,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Agendar pelo WhatsApp; número enviado",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): 11 99973-0350",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -3762,8 +3775,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Quero ver\"; propusemos horário, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Olá sim quero ver bom dia",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -3890,15 +3903,28 @@
   "ordem": 118,
   "texto": "suporte",
   "enviado_em": "2026-11-04T02:40:00Z",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-07T15:04:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-04",
+  "sinais": [],
+  "resumo": "direct (exportação): Liked a message",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "nutrideborafranca",
@@ -4196,8 +4222,8 @@
   "sinais": [
    "reuniao_marcada"
   ],
-  "resumo": "Reunião 11/11 16h a pedido dela; falta o e-mail para o convite",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Pode ser amanhã às 16h?",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -4300,15 +4326,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 4,
+  "n_nossas": 5,
   "n_dela": 5,
   "ultima_de": "nos",
   "ultima_em": "2026-11-08",
   "sinais": [
    "interessada"
   ],
-  "resumo": "Tem interesse; perguntamos disponibilidade, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Finalizei os atendimentos agora, se tiverem disponibilidade eu consigo hoje. Ou agendamos para outro",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -4576,15 +4602,15 @@
     "motivo": "CRM anterior"
    }
   ],
-  "resumo": "Respondeu sim; sem continuidade",
+  "resumo": "direct (exportação): Sim",
   "n_dela": 2,
-  "n_nossas": 2,
+  "n_nossas": 3,
   "ultima_de": "nos",
   "ultima_em": "2026-11-08",
   "sinais": [
    "interessada"
   ],
-  "lido_em": "2026-11-07T15:59:38Z",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -4718,7 +4744,7 @@
   "ordem": 210,
   "texto": "engajadas",
   "enviado_em": "2026-11-04T11:20:00Z",
-  "etapa": "reuniao",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
@@ -4743,17 +4769,24 @@
     "em": "2026-11-11T00:39:07Z",
     "por": "auto",
     "motivo": "reunião encontrada (caixa)"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 6,
+  "n_nossas": 7,
   "n_dela": 5,
   "ultima_de": "ela",
   "ultima_em": "2026-11-04",
   "sinais": [
+   "email_confirmado",
    "reuniao_marcada"
   ],
-  "resumo": "Call às 18h confirmada, mandou e-mail",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "reuniao_em": "2026-11-04 18:00",
   "reuniao_status": "marcada",
   "reuniao_obs": "propôs hoje 18h, mandou e-mail, confirmou 10 min antes; resultado não aparece",
@@ -5358,8 +5391,8 @@
   "sinais": [
    "automatica"
   ],
-  "resumo": "Resposta automática",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Olá! Agradecemos o contato. Esta é uma confirmação de que recebemos sua mensagem.",
+  "lido_em": "2026-11-11T00:54:49Z",
   "auto_resposta": true
  },
  {
@@ -5906,7 +5939,7 @@
   "ordem": 236,
   "texto": "recursos",
   "enviado_em": "2026-11-04T12:00:00Z",
-  "etapa": "horario_aceito",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
@@ -5925,17 +5958,24 @@
     "em": "2026-11-11T00:53:45Z",
     "por": "auto",
     "motivo": "e-mail recebido, falta nossa confirmação (exportação)"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "n_nossas": 11,
-  "n_dela": 11,
+  "n_dela": 12,
   "ultima_de": "ela",
   "ultima_em": "2026-11-10",
   "sinais": [
-   "quer_testar"
+   "quer_testar",
+   "email_confirmado"
   ],
-  "resumo": "Pediu ligação na hora, Meet não conectou; mandou telefone e e-mail; falta fechar horário",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): [e-mail]",
+  "lido_em": "2026-11-11T00:54:49Z",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-10",
   "reuniao_obs": "mandou o e-mail 10/11 18h01; falta nosso \"marcado\" (exportação)"
@@ -6252,14 +6292,14 @@
    }
   ],
   "n_nossas": 6,
-  "n_dela": 2,
+  "n_dela": 3,
   "ultima_de": "nos",
   "ultima_em": "2026-11-06",
   "sinais": [
    "interessada"
   ],
-  "resumo": "Topou call; propusemos segunda 10h, aguardando confirmação",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Sim, amanhã de manhã pode ser? Ou na segunda-feira pela manhã",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -6709,7 +6749,7 @@
   "ordem": 295,
   "texto": "engajadas",
   "enviado_em": "2026-11-04T13:00:00Z",
-  "etapa": "reuniao",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
@@ -6734,6 +6774,12 @@
     "em": "2026-11-11T00:46:29Z",
     "por": "auto",
     "motivo": "reunião encontrada (direct)"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "n_nossas": 16,
@@ -6741,10 +6787,11 @@
   "ultima_de": "nos",
   "ultima_em": "2026-11-09",
   "sinais": [
+   "email_confirmado",
    "reuniao_marcada"
   ],
-  "resumo": "Remarcada para 09/11 11h15; link enviado, sem resposta depois",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Pode sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "reuniao_em": "2026-11-09 11:15",
   "reuniao_status": "marcada",
   "reuniao_obs": "era 05/11 14h, remarcou para 09/11 11h15; link enviado, sem resposta depois",
@@ -7016,15 +7063,28 @@
   "ordem": 327,
   "texto": "engajadas",
   "enviado_em": "2026-11-04T13:30:00Z",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-07T15:04:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-04",
+  "sinais": [],
+  "resumo": "direct (exportação): Quero conhecer",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "ellisnutricionista",
@@ -7033,15 +7093,28 @@
   "ordem": 311,
   "texto": "engajadas",
   "enviado_em": "2026-11-04T13:30:00Z",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-07T15:04:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 5,
+  "n_dela": 3,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-04",
+  "sinais": [],
+  "resumo": "direct (exportação): Liked a message",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "hosanapessoa.nutri",
@@ -7067,15 +7140,28 @@
   "ordem": 314,
   "texto": "engajadas",
   "enviado_em": "2026-11-04T13:30:00Z",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-07T15:04:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-04",
+  "sinais": [],
+  "resumo": "direct (exportação): Oi como funciona?",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "jackson_nutri",
@@ -7343,15 +7429,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "resumo": "Perguntou com quem fala; Diogo se apresentou, sem retorno",
+  "resumo": "direct (exportação): com quem falo?",
   "n_dela": 2,
-  "n_nossas": 7,
+  "n_nossas": 6,
   "ultima_de": "nos",
   "ultima_em": "2026-11-06",
   "sinais": [
    "pediu_info"
   ],
-  "lido_em": "2026-11-07T15:59:38Z",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -7425,15 +7511,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 4,
+  "n_nossas": 5,
   "n_dela": 2,
   "ultima_de": "nos",
   "ultima_em": "2026-11-08",
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Quero sim\"; propusemos amanhã à tarde, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Quero sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -7673,8 +7759,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Disse sim; perguntamos se topa falar, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -8241,15 +8327,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 3,
+  "n_nossas": 4,
   "n_dela": 2,
   "ultima_de": "nos",
   "ultima_em": "2026-11-08",
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "Quer saber como funciona; propusemos 15 min, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Gostaria de saber como funciona",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -8415,15 +8501,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 2,
-  "n_dela": 2,
+  "n_nossas": 3,
+  "n_dela": 3,
   "ultima_de": "nos",
   "ultima_em": "2026-11-08",
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Quero sim\"; propusemos 15 min hoje, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Quero sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -8732,8 +8818,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Propusemos segunda 09/11 14h; sem aceite",
-  "lido_em": "2026-11-08T16:46:11Z",
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "nos",
@@ -9164,8 +9250,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Usa WebDiet; perguntamos se topa falar, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Oie. WebDiet",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -9190,7 +9276,7 @@
   "ordem": 452,
   "texto": "frias-b",
   "enviado_em": "2026-11-04T16:00:00Z",
-  "etapa": "reuniao",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
@@ -9215,20 +9301,27 @@
     "em": "2026-11-11T00:41:34Z",
     "por": "auto",
     "motivo": "reunião encontrada (caixa)"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "reuniao_em": "2026-11-10 08:00",
   "reuniao_status": "marcada",
   "reuniao_obs": "pediu o link às 8h01 e recebeu; confirmar com a Monize se aconteceu",
   "n_nossas": 22,
-  "n_dela": 18,
+  "n_dela": 21,
   "ultima_de": "nos",
   "ultima_em": "2026-11-10",
   "sinais": [
+   "email_confirmado",
    "reuniao_marcada"
   ],
-  "resumo": "Reunião 10/11 8h; pediu o link às 8h01 e recebeu",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Tem algum link?",
+  "lido_em": "2026-11-11T00:54:49Z",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-06",
   "reuniao_marcada_em": "2026-11-06",
@@ -9393,15 +9486,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 6,
+  "n_nossas": 7,
   "n_dela": 7,
   "ultima_de": "nos",
   "ultima_em": "2026-11-08",
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "Perguntou se há parceria com WebDiet; explicamos, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Vocês tem parceria com WebDiet ?",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -9455,8 +9548,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Usa WebDiet; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Olá Webdiet",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -9519,7 +9612,7 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "resumo": "Aceitou call mas não marcou; perguntamos hoje ou amanhã",
+  "resumo": "direct (exportação): Vou olhar",
   "n_dela": 7,
   "n_nossas": 11,
   "ultima_de": "nos",
@@ -9527,7 +9620,7 @@
   "sinais": [
    "interessada"
   ],
-  "lido_em": "2026-11-10T22:11:36Z",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -9761,8 +9854,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Usa WebDiet; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Olá, utilizo webdiet",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -9904,15 +9997,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 7,
+  "n_nossas": 9,
   "n_dela": 3,
   "ultima_de": "nos",
   "ultima_em": "2026-11-08",
   "sinais": [
    "interessada"
   ],
-  "resumo": "Usa WebDiet, topou; propusemos 18h, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Amanhã eu trabalho o dia todo, só depois de 17:30",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -10255,8 +10348,8 @@
   "sinais": [
    "outra_plataforma:Dietbox"
   ],
-  "resumo": "Não usa WebDiet, usa Dietbox; perguntamos se gosta",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Dietbox",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "Dietbox"
  },
  {
@@ -10377,8 +10470,8 @@
   "sinais": [
    "automatica"
   ],
-  "resumo": "Resposta automática",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "resumo": "direct (exportação): Olá! Agradecemos o contato. Esta é uma confirmação de que recebemos sua mensagem.",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "millenamuniznutri",
@@ -10419,15 +10512,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 6,
+  "n_nossas": 5,
   "n_dela": 3,
   "ultima_de": "nos",
   "ultima_em": "2026-11-06",
   "sinais": [
    "interessada"
   ],
-  "resumo": "Respondeu sim; aguardamos horário",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -10452,7 +10545,7 @@
   "ordem": 507,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-04T18:15:00Z",
-  "etapa": "reuniao",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
@@ -10483,17 +10576,25 @@
     "em": "2026-11-11T00:46:29Z",
     "por": "auto",
     "motivo": "reunião encontrada (direct)"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "n_nossas": 13,
-  "n_dela": 8,
+  "n_dela": 9,
   "ultima_de": "ela",
   "ultima_em": "2026-11-09",
   "sinais": [
-   "interessada"
+   "interessada",
+   "email_confirmado",
+   "reuniao_marcada"
   ],
-  "resumo": "Reunião de 10/11 17h30 remarcada a pedido dela; nova data não está no direct",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Td bem tbm!! Muito obrigada",
+  "lido_em": "2026-11-11T00:54:49Z",
   "reuniao_em": "2026-11-10 17:30",
   "reuniao_status": "desmarcou",
   "reuniao_obs": "em 09/11 pediu para remarcar; nova data não está no direct",
@@ -10629,8 +10730,8 @@
   "sinais": [
    "automatica"
   ],
-  "resumo": "Resposta automática",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Olá, Mulher! Seja Muito Bem Vinda ao meu Instagram  Que bom ter você aqui comigo Tudo que você preci",
+  "lido_em": "2026-11-11T00:54:49Z",
   "auto_resposta": true
  },
  {
@@ -11065,7 +11166,7 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "resumo": "Disse sim; sugerimos papo de 15 min, sem retorno",
+  "resumo": "direct (exportação): Sim",
   "n_dela": 1,
   "n_nossas": 4,
   "ultima_de": "nos",
@@ -11073,7 +11174,7 @@
   "sinais": [
    "interessada"
   ],
-  "lido_em": "2026-11-07T15:59:38Z",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -11120,8 +11221,8 @@
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "Perguntou o que seria; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Oi bem e você? O que seria?",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -11231,7 +11332,7 @@
   "ordem": 561,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-04T19:15:00Z",
-  "etapa": "reuniao",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
@@ -11244,6 +11345,12 @@
     "em": "2026-11-11T00:53:45Z",
     "por": "auto",
     "motivo": "reunião encontrada (direct)"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "reuniao_em": "2026-11-05 17:30",
@@ -11253,7 +11360,17 @@
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-05",
   "agendado_em": "2026-11-05",
-  "reuniao_marcada_em": "2026-11-05"
+  "reuniao_marcada_em": "2026-11-05",
+  "n_nossas": 11,
+  "n_dela": 8,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-05",
+  "sinais": [
+   "email_confirmado",
+   "reuniao_marcada"
+  ],
+  "resumo": "direct (exportação): Reacted 👍 to your message",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "fersousanutri",
@@ -11464,15 +11581,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 6,
+  "n_nossas": 7,
   "n_dela": 4,
   "ultima_de": "nos",
   "ultima_em": "2026-11-06",
   "sinais": [
    "interessada"
   ],
-  "resumo": "Quer agendar; trocando horários",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): se for esses horários, podemos tentar marcar na quinta-feira?",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -11547,14 +11664,14 @@
    }
   ],
   "n_nossas": 6,
-  "n_dela": 6,
+  "n_dela": 7,
   "ultima_de": "nos",
   "ultima_em": "2026-11-04",
   "sinais": [
    "sem_interesse"
   ],
-  "resumo": "Disse que não consegue agora; encerrou agradecendo",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "resumo": "direct (exportação): Obrigada",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "laraanutricionista",
@@ -11585,8 +11702,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Respondeu \"Ok\"; propusemos 15 min, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Ok",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -11735,8 +11852,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Disse sim; follow-up \"topa falar?\" sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Olá sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -11783,8 +11900,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Disse sim; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -11843,15 +11960,28 @@
   "ordem": 583,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-04T19:45:00Z",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-07T15:04:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 10,
+  "n_dela": 6,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-04",
+  "sinais": [],
+  "resumo": "direct (exportação): Liked a message",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "nutrirafaelfernando",
@@ -12001,8 +12131,8 @@
   "sinais": [
    "outra_plataforma:?"
   ],
-  "resumo": "Não usa WebDiet; perguntamos o que usa, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Ola, não uso Webdiet. Obrigada.",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "não disse qual"
  },
  {
@@ -12197,7 +12327,7 @@
     "motivo": "CRM anterior"
    }
   ],
-  "resumo": "Não usa mais WebDiet; perguntamos qual usa, sem retorno",
+  "resumo": "direct (exportação): Eu não uso mais o Webdiet.",
   "n_dela": 1,
   "n_nossas": 3,
   "ultima_de": "nos",
@@ -12205,7 +12335,7 @@
   "sinais": [
    "outra_plataforma:?"
   ],
-  "lido_em": "2026-11-07T15:59:38Z",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "não disse qual"
  },
  {
@@ -13062,15 +13192,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 5,
+  "n_nossas": 4,
   "n_dela": 1,
   "ultima_de": "nos",
   "ultima_em": "2026-11-06",
   "sinais": [
    "interessada"
   ],
-  "resumo": "Disse sim; perguntamos se topa falar, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "ela",
@@ -13117,8 +13247,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Tenho interesse\"; pitch e \"toparia falar?\"",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Olá tudo bem? Tenho interesse",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "laricematosnutri",
@@ -13523,8 +13653,8 @@
   "sinais": [
    "sem_interesse"
   ],
-  "resumo": "Agradeceu e disse que não tem interesse",
-  "lido_em": "2026-11-07T15:59:38Z"
+  "resumo": "direct (exportação): Mas não tenho interesse",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "nutricionistathamyresmaia",
@@ -13708,8 +13838,8 @@
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "\"Pode me mandar\"; propusemos 15 min",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Pode me mandar",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "renatacrosaranutri",
@@ -13944,14 +14074,14 @@
    }
   ],
   "n_nossas": 6,
-  "n_dela": 2,
+  "n_dela": 3,
   "ultima_de": "nos",
   "ultima_em": "2026-11-08",
   "sinais": [
    "sem_tempo"
   ],
-  "resumo": "Disse que está sem agenda e não trabalha no domingo; perguntamos amanhã ou terça",
-  "lido_em": "2026-11-08T16:46:11Z",
+  "resumo": "direct (exportação): Estou sem agenda e no domingo não trabalho.",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "nos",
@@ -14537,8 +14667,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "Recebeu explicação e convite para conversar",
-  "lido_em": "2026-11-08T16:46:11Z",
+  "resumo": "direct (exportação): Sim, quero ver",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "nos",
@@ -14614,8 +14744,8 @@
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "Perguntou o valor; teste gratuito e proposta de chamada",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Qual o valor da extensão",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "nos",
@@ -14872,8 +15002,8 @@
   "sinais": [
    "software_proprio"
   ],
-  "resumo": "Nunca usou outro software, usa o próprio",
-  "lido_em": "2026-11-08T16:46:11Z",
+  "resumo": "direct (exportação): Só o meu mesmo",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "próprio software"
  },
  {
@@ -15047,8 +15177,8 @@
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "Recebeu explicação e convite para conversar",
-  "lido_em": "2026-11-08T16:46:11Z",
+  "resumo": "direct (exportação): Qual seria o app?",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "nos",
@@ -15158,7 +15288,7 @@
   "ordem": 758,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-07T15:30:00Z",
-  "etapa": "reuniao",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
@@ -15189,6 +15319,12 @@
     "em": "2026-11-11T00:46:29Z",
     "por": "auto",
     "motivo": "reunião encontrada (direct)"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "n_nossas": 18,
@@ -15196,10 +15332,11 @@
   "ultima_de": "nos",
   "ultima_em": "2026-11-10",
   "sinais": [
+   "email_confirmado",
    "reuniao_marcada"
   ],
-  "resumo": "Reunião 10/11 16h30 confirmada; perguntou se seria pelo WhatsApp; confirmar se aconteceu",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Aqui mesmo? Ou WhatsApp poderia ser?",
+  "lido_em": "2026-11-11T00:54:49Z",
   "trecho": [
    {
     "de": "nos",
@@ -15294,8 +15431,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Sim\"; pitch e \"toparia falar?\"",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "daniellanutricionista",
@@ -15847,8 +15984,8 @@
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "\"Como funciona?\"; pitch e \"toparia falar?\"",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Como funciona?",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "marisocoloskinutri",
@@ -15885,8 +16022,8 @@
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "\"Como funciona?\"; pitch e \"toparia falar?\"",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Como funciona ?",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "meridiananutricionista",
@@ -15957,8 +16094,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Sim\"; pitch e \"toparia falar?\"",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "nutri.ingridfer",
@@ -16080,8 +16217,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Sim\"; perguntamos a agenda de hoje ou amanhã",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "nutriceicamelo",
@@ -16328,8 +16465,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Gostaria sim\"; propusemos chamada de 15 min",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Olá,  gostaria sim!",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "draednarochanutri",
@@ -16814,8 +16951,8 @@
   "sinais": [
    "automatica"
   ],
-  "resumo": "Resposta automática",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Automation powered by @Manychat 🐙",
+  "lido_em": "2026-11-11T00:54:49Z",
   "auto_resposta": true
  },
  {
@@ -16870,8 +17007,8 @@
   "sinais": [
    "outra_plataforma:Nutrium"
   ],
-  "resumo": "Não usa WebDiet",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Eu uso o Nutrium",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "Nutrium"
  },
  {
@@ -17141,8 +17278,8 @@
   "sinais": [
    "outra_plataforma:DietSystem"
   ],
-  "resumo": "Ama o DietSystem; avisaremos; \"tá joia\"",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Ta joia",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "DietSystem"
  },
  {
@@ -17265,8 +17402,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Sim\"; pitch e \"toparia falar?\"",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "nutriandressareeduca",
@@ -17569,8 +17706,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Quero sim\"; pitch e \"toparia falar?\"",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Claro, quero sim!",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "flavisnutri",
@@ -17601,14 +17738,14 @@
    }
   ],
   "n_nossas": 3,
-  "n_dela": 2,
-  "ultima_de": "nos",
+  "n_dela": 4,
+  "ultima_de": "ela",
   "ultima_em": "2026-11-10",
   "sinais": [
    "sem_interesse"
   ],
-  "resumo": "\"No momento não tenho interesse\"",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Liked a message",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "gliziaaparecidanutri",
@@ -17704,15 +17841,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 5,
-  "n_dela": 3,
+  "n_nossas": 6,
+  "n_dela": 4,
   "ultima_de": "ela",
   "ultima_em": "2026-11-10",
   "sinais": [
    "outra_plataforma:Dietbox"
   ],
-  "resumo": "Usa Dietbox e gosta; \"muito obrigado\"",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Muito obrigado ☺️",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "Dietbox"
  },
  {
@@ -18334,8 +18471,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Sim\"; pitch e \"toparia falar?\"",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "descomplica.nutri_bastos",
@@ -18824,8 +18961,8 @@
   "sinais": [
    "outra_plataforma:Numax"
   ],
-  "resumo": "Não usa WebDiet",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Utilizo a Numax",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "Numax"
  },
  {
@@ -19163,8 +19300,8 @@
   "sinais": [
    "outra_plataforma:?"
   ],
-  "resumo": "Não usa WebDiet; perguntamos a plataforma",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Boa tarde! Não uso o webdiet!",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "não disse qual"
  },
  {
@@ -19276,8 +19413,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Sim\"; propusemos ligação e perguntamos a agenda de amanhã",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Sim",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "nutri.magaligoettems",
@@ -19820,8 +19957,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Pode ser\"; mandamos explicação",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Olá, tudo bem!? Pode ser",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "vanessasantos.nutricao",
@@ -19852,8 +19989,8 @@
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "\"Do que se trata?\"; mandamos explicação e proposta de ligação",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Boa tarde, tudo bem? Do que se trata?",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "yaracapelarinutri",
@@ -19918,8 +20055,8 @@
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "Pediu explicação; mandamos",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Pode me explicar melhor ?",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "anielesousanutri",
@@ -19979,7 +20116,7 @@
   "ordem": 1067,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-10T19:59:00Z",
-  "etapa": "reuniao",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
@@ -19992,17 +20129,24 @@
     "em": "2026-11-10T22:11:36Z",
     "por": "auto",
     "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-11T00:54:49Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "n_nossas": 7,
-  "n_dela": 6,
+  "n_dela": 7,
   "ultima_de": "ela",
   "ultima_em": "2026-11-10",
   "sinais": [
+   "email_confirmado",
    "reuniao_marcada"
   ],
-  "resumo": "Quer sim; reunião 11/11 10h30, convite enviado ao e-mail, ela respondeu \"até amanhã\"",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Ótimo, até amanhã 😘",
+  "lido_em": "2026-11-11T00:54:49Z",
   "reuniao_em": "2026-11-11 10:30",
   "reuniao_status": "marcada",
   "reuniao_obs": "pediu amanhã, convite enviado para 10h30, ela respondeu \"até amanhã\"",
@@ -20501,8 +20645,8 @@
   "sinais": [
    "interessada"
   ],
-  "resumo": "\"Podem me mostrar\"; mandamos pitch e proposta de ligação de 15 min",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Ola! Tudo bem!  Sim, podem me mostrar",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "pauloricardo.nutri",
@@ -20854,8 +20998,8 @@
   "sinais": [
    "outra_plataforma:Amplinutri"
   ],
-  "resumo": "Não usa mais WebDiet; perguntamos por que migrou",
-  "lido_em": "2026-11-10T22:11:36Z",
+  "resumo": "direct (exportação): Olá! Não utilizo mais. Atualmente estou no Amplinutri",
+  "lido_em": "2026-11-11T00:54:49Z",
   "plataforma": "Amplinutri"
  },
  {
@@ -21244,8 +21388,8 @@
   "sinais": [
    "pediu_info"
   ],
-  "resumo": "\"Como funciona?\"; mandamos explicação",
-  "lido_em": "2026-11-10T22:11:36Z"
+  "resumo": "direct (exportação): Tudo bem sim, como funciona ?",
+  "lido_em": "2026-11-11T00:54:49Z"
  },
  {
   "h": "nutrivaleron",
