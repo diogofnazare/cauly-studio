@@ -15,6 +15,12 @@ Ver o cabeçalho de `../painel.py`. Resumo:
   do relatório de reuniões: `@|AAAA-MM-DD HH:MM|status|fonte|obs|marcada_em`). Sem o campo, data estimada (marcada com *).
 - Call no dia = `reuniao_em`; desmarcadas não contam.
 
+## Exportação do direct
+Quando o Diego mandar uma exportação nova do Instagram (zip em /mnt/project-files, nunca no repositório): descompacte fora do
+repositório e rode `python -I painel/direct.py <pasta>`. Isso gera `painel/direct.json`, com contagens por dia e as calls
+agendadas. O painel.py usa esse arquivo para os dias que ele cobre e, depois disso, o CRM. Calls que só aparecem no direct
+entram com a obs "falta no CRM".
+
 ## Atualizar (ao fim de cada rodada de envio ou leitura da caixa)
 1. `python captacao/crm/kanban/painel.py` gera `painel.json`.
 2. Artifact publish com `url` do painel, `asset: true`, `file_path` = o `painel.json`. Guarde o `/_blob/<id>` devolvido.
