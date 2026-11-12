@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-12 20:21",
+ "gerado_em": "2026-11-12 20:43",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -272,11 +272,11 @@
    "calls_coorte": 2,
    "calls_agendadas": 2,
    "sem_email": 0,
-   "calls_no_dia": 1,
+   "calls_no_dia": 0,
    "feitas": 0,
    "faltou": 0,
-   "desmarcou": 1,
-   "a_confirmar": 1,
+   "desmarcou": 0,
+   "a_confirmar": 0,
    "marcadas": 0
   },
   {
@@ -360,12 +360,12 @@
    "calls_coorte": 0,
    "calls_agendadas": 0,
    "sem_email": 0,
-   "calls_no_dia": 2,
+   "calls_no_dia": 4,
    "feitas": 0,
    "faltou": 0,
    "desmarcou": 0,
    "a_confirmar": 0,
-   "marcadas": 2
+   "marcadas": 4
   },
   {
    "data": "2026-11-17",
@@ -594,28 +594,6 @@
    "obs": "mandou e-mail 11/11 06h19; nós \"Marcado aqui\" 08h47"
   },
   {
-   "contato": "@nutriveronicam",
-   "nome": "Verônica Machado",
-   "call_em": "2026-11-12 13:30",
-   "dia": "2026-11-12",
-   "status": "a_confirmar",
-   "marcada_em": "2026-11-11",
-   "estimado": 0,
-   "email": "confirmado",
-   "obs": "ela pediu o início da tarde"
-  },
-  {
-   "contato": "@nutripalomaquintao",
-   "nome": "Paloma Quintão",
-   "call_em": "2026-11-12 14:30",
-   "dia": "2026-11-12",
-   "status": "desmarcou",
-   "marcada_em": "2026-11-11",
-   "estimado": 0,
-   "email": "confirmado",
-   "obs": "recusou o convite; perguntamos outro horário"
-  },
-  {
    "contato": "@fredlucena_nutri",
    "nome": "Fred Lucena",
    "call_em": "2026-11-13 11:00",
@@ -671,6 +649,17 @@
    "obs": "amanhã viaja para congresso"
   },
   {
+   "contato": "@nutriveronicam",
+   "nome": "Verônica Machado",
+   "call_em": "2026-11-16 11:45",
+   "dia": "2026-11-16",
+   "status": "marcada",
+   "marcada_em": "2026-11-11",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "remarcada pela agenda contato@cauly.co (era 12/11 13h30)"
+  },
+  {
    "contato": "@thaisrutenutri",
    "nome": "Thaís Rute",
    "call_em": "2026-11-16 14:00",
@@ -680,6 +669,17 @@
    "estimado": 0,
    "email": "confirmado",
    "obs": "-"
+  },
+  {
+   "contato": "@nutripalomaquintao",
+   "nome": "Paloma Quintão",
+   "call_em": "2026-11-16 15:00",
+   "dia": "2026-11-16",
+   "status": "marcada",
+   "marcada_em": "2026-11-11",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "remarcada pela agenda contato@cauly.co; ela aceitou o convite"
   }
  ],
  "funil": [
@@ -716,13 +716,13 @@
   {
    "ordem": 6,
    "etapa": "Desmarcou",
-   "n": 3,
+   "n": 2,
    "nota": "desmarcou a call"
   },
   {
    "ordem": 7,
    "etapa": "A confirmar",
-   "n": 9,
+   "n": 8,
    "nota": "hora passou e o resultado não foi registrado"
   }
  ]
