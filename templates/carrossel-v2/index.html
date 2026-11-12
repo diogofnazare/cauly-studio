@@ -69,7 +69,7 @@ const DEFAULTS = { slides: [ { tipo: "tipo", fundo: "paper", titulo: "toda pacie
     if (!t) return;
     const o = Object.assign({}, padrao, typeof t === "string" || Array.isArray(t) ? { v: t } : t);
     const e = el("div", o.serif ? "tt" : "tx", o.serif ? rich(o.v) : paras(o.v), Object.assign(box(o), { textAlign: o.alinha || "left" }));
-    if (o.fs) e.style.setProperty("--fs", o.fs + "px"); if (o.cor === "on-photo") e.classList.add("on-photo");
+    if (o.fs) e.style.setProperty("--fs", o.fs + "px"); if (o.cor === "on-photo") e.classList.add("on-photo"); if (o.cor === "tinta") e.style.color = "var(--ink)";
     r.appendChild(e);
   };
 
@@ -90,7 +90,8 @@ const DEFAULTS = { slides: [ { tipo: "tipo", fundo: "paper", titulo: "toda pacie
       const n = s.faixas.length, h = (H - 120) / n;
       s.faixas.forEach((f, k) => {
         r.appendChild(foto(f.foto, "", { left: 0, right: 0, top: 120 + k * h + "px", height: h - (k < n - 1 ? 6 : 0) + "px" }, f.foco));
-        r.appendChild(el("div", "tx on-photo", paras(f.texto), { left: "96px", right: "96px", top: 120 + k * h + h / 2 - 30 + "px", textAlign: "center" }));
+        r.appendChild(el("div", null, null, { position: "absolute", left: 0, right: 0, top: 120 + k * h + "px", height: h - 6 + "px", background: "linear-gradient(180deg, rgba(14,14,14,.45) 0%, rgba(14,14,14,.08) 55%)" }));
+        r.appendChild(el("div", "tx on-photo", paras(f.texto), { left: "96px", right: "96px", top: 120 + k * h + 44 + "px", textAlign: "left" }));
       });
       r.style.background = "var(--paper)";
     } else if (s.tipo === "cartao") {  // 4. cartão de cor com frase sublinhada
@@ -108,9 +109,10 @@ const DEFAULTS = { slides: [ { tipo: "tipo", fundo: "paper", titulo: "toda pacie
       texto(r, s.titulo, { left: 130, right: 130, top: s.topo || 420, serif: true, alinha: "center", cor: s.foto ? "on-photo" : null });
       texto(r, s.texto, { left: 130, right: 130, bottom: 190, alinha: "center", cor: s.foto ? "on-photo" : null });
     }
-    if (foto_cheia) r.classList.add("on-photo");
+    if (foto_cheia && !s.claro) r.classList.add("on-photo");
+    if (s.claro) r.style.color = "var(--ink)";
     if (s.sombra) r.style.setProperty("--sombra", s.sombra);
-    const claro = ["paper", "surface"].includes(fundo) && !foto_cheia;
+    const claro = (["paper", "surface"].includes(fundo) && !foto_cheia) || s.claro;
     if (s.topo_fio !== false) {
       r.appendChild(el("div", "topo e")); r.appendChild(el("div", "topo d"));
       const m = el("div", "marca"); logo(m, base, claro ? "dark" : "light");

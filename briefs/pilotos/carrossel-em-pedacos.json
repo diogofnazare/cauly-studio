@@ -1,0 +1,144 @@
+{
+ "linha_cor": "var(--paper)",
+ "linha": [
+  {
+   "s": 1,
+   "x": 96,
+   "y": 1262,
+   "ponto": true
+  },
+  {
+   "s": 1,
+   "x": 1080,
+   "y": 1262
+  },
+  {
+   "s": 2,
+   "x": 0,
+   "y": 1262
+  },
+  {
+   "s": 2,
+   "x": 540,
+   "y": 1262,
+   "ponto": true
+  },
+  {
+   "s": 2,
+   "x": 1080,
+   "y": 1262
+  },
+  {
+   "s": 3,
+   "x": 0,
+   "y": 1262
+  },
+  {
+   "s": 3,
+   "x": 540,
+   "y": 1262,
+   "ponto": true
+  }
+ ],
+ "slides": [
+  {
+   "tipo": "capa",
+   "foto": "assets/acervo/foto/pexels/pilotos/capa-7582013.jpg",
+   "foco": "50% 60%",
+   "topo": 250,
+   "sombra": "linear-gradient(180deg, rgba(14,14,14,.10) 0%, rgba(14,14,14,0) 40%)",
+   "titulo": {
+    "v": "ela te contou tudo.\n__só que em pedaços.__",
+    "fs": 78,
+    "cor": "tinta"
+   },
+   "claro": true
+  },
+  {
+   "tipo": "foto",
+   "foto": "assets/acervo/foto/pexels/pilotos/celular-12498416.jpg",
+   "foco": "50% 55%",
+   "texto": {
+    "v": "o que ela belisca à noite\nveio num áudio, dias depois.",
+    "fs": 40,
+    "bottom": 260
+   }
+  },
+  {
+   "tipo": "faixas",
+   "faixas": [
+    {
+     "foto": "assets/acervo/foto/pexels/pilotos/porta-7487488.jpg",
+     "foco": "50% 45%",
+     "texto": "o remédio novo, ela contou na porta."
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/pilotos/papeis-6077587.jpg",
+     "foco": "50% 60%",
+     "texto": "o exame chegou por e-mail."
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/pilotos/caderno-37323042.jpg",
+     "foco": "50% 55%",
+     "texto": "a rotina ficou na ficha."
+    }
+   ]
+  },
+  {
+   "tipo": "bloco",
+   "fundo": "escuro",
+   "foto": "assets/acervo/foto/pexels/pilotos/prato-36583482.jpg",
+   "bloco": {
+    "left": 300,
+    "top": 300,
+    "width": 480,
+    "height": 600
+   },
+   "antes": {
+    "v": "cada pedaço é verdade.",
+    "fs": 40
+   },
+   "texto": {
+    "v": "só que eles não se encontram\nna hora de montar o plano.",
+    "fs": 40,
+    "top": 960
+   }
+  },
+  {
+   "tipo": "foto",
+   "foto": "assets/acervo/foto/pexels/pilotos/textura-33260748.jpg",
+   "foco": "50% 50%",
+   "texto": {
+    "v": "e o retorno começa com ela\n__contando tudo de novo.__",
+    "fs": 44,
+    "bottom": 300
+   }
+  },
+  {
+   "tipo": "cartao",
+   "fundo": "surface",
+   "cartao": "musgo",
+   "titulo": {
+    "v": "a consulta é uma só.\no que ela contou também deveria __estar num lugar só.__",
+    "fs": 68
+   },
+   "texto": {
+    "v": "é isso que a gente está construindo.",
+    "fs": 36
+   }
+  },
+  {
+   "tipo": "tipo",
+   "fundo": "paper",
+   "topo": 420,
+   "titulo": {
+    "v": "você também prescreve __juntando pedaços?__",
+    "fs": 86
+   },
+   "texto": {
+    "v": "comenta PEDAÇOS\nou chama a gente no direct.",
+    "fs": 38
+   }
+  }
+ ]
+}
