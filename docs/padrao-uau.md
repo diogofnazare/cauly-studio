@@ -181,6 +181,15 @@ destaque, versão clara ou escura conforme o tema.
 
 ---
 
+### Regras do Diego para Reels (12/11, depois da prévia do painel)
+- **Fecho:** dor + uma frase curta com a intenção da solução, sem mostrá-la ("A gente quer juntar esses pedaços antes
+  do plano.") + convite com motivo ("Poucas nutris vão testar primeiro. Comenta PEDAÇOS e a gente te chama." ou direct).
+  Só "comenta X" não dá motivo para comentar.
+- **Linhas e setas** saem da borda de um cartão e chegam exatamente na borda do outro.
+- **Legenda** nunca fica sobre o que está sendo mostrado.
+- **Área segura 9:16:** nada no topo (y < 220) nem na base (y > 1420). Conferir com
+  `python engine/tools/area_segura.py briefs/X.json --template templates/<template>`.
+
 ## 7. Estáticos e carrosséis
 
 Decisão do Diego (12/11/2026): o carrossel estilo Figo Saúde foi **recusado** (a foto sobressai sobre o texto).
