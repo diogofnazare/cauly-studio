@@ -1,0 +1,6 @@
+{ "fundo": "grao", "size": [1080, 1350], "slides": [
+ {"t":"capa","estilo":"papel","titulo":"No retorno, toda\npaciente me dizia\nque **foi tudo bem**."},
+ {"t":"capa","estilo":"noite","titulo":"No retorno, toda\npaciente me dizia\nque **foi tudo bem**."},
+ {"t":"capa","estilo":"foto","foto":"out/capa-teste/foto.jpg","foco":"50% 30%","fs":92,"titulo":"No retorno, toda\npaciente me dizia\nque **foi tudo bem**."},
+ {"t":"capa","estilo":"metade","foto":"out/capa-teste/foto.jpg","foco":"50% 30%","titulo":"No retorno, toda\npaciente me dizia\nque **foi tudo bem**."}
+]}

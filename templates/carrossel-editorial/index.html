@@ -52,6 +52,28 @@ html, body { margin: 0; }
 .t-capa .titulo { position: absolute; left: var(--m); right: var(--m); bottom: 250px; text-align: center; font-size: 100px; line-height: 1.0; color: var(--paper); text-wrap: balance; }
 .t-capa .sub { position: absolute; right: var(--m); bottom: 130px; max-width: 520px; text-align: right; font: 500 30px/1.3 var(--sans); color: rgba(255,255,255,.92); }
 
+
+/* capas novas (12/11/2026, padrão v2): mesma linguagem da capa dos Reels (templates/capa-podcast) */
+.t-capa.cv .titulo { bottom: auto; top: var(--ct, 470px); font-size: var(--cfs, 104px); line-height: 1.04; letter-spacing: -.015em; }
+.t-capa.cv .accent { position: relative; white-space: nowrap; font-weight: inherit; margin: 0; padding: 0; text-decoration: none; background: none; box-shadow: none; }
+.t-capa.cv.c-noite, .t-capa.cv.c-metade, .t-capa.cv.c-foto { color: var(--paper); }
+.t-capa.cv.c-noite .foot, .t-capa.cv.c-metade .foot, .t-capa.cv.c-noite .foot *, .t-capa.cv.c-metade .foot * { color: var(--paper); }
+.t-capa.cv .accent::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: .08em; height: .045em; border-radius: 2px; background: currentColor; }
+.t-capa.cv.c-papel { background: radial-gradient(ellipse 70% 55% at 50% 48%, var(--surface) 0%, var(--paper) 100%); }
+.t-capa.cv.c-papel .titulo { color: var(--ink); }
+.t-capa.cv.c-papel .accent { color: var(--moss); }
+.t-capa.cv.c-noite { background: radial-gradient(ellipse 70% 55% at 50% 48%, var(--ink-2) 0%, var(--night) 100%); }
+.t-capa.cv.c-noite .titulo { color: var(--paper); }
+.t-capa.cv.c-noite .accent, .t-capa.cv.c-foto .accent, .t-capa.cv.c-metade .accent { color: var(--green-soft); }
+.t-capa.cv .lgc { position: absolute; left: 0; right: 0; bottom: 120px; display: flex; justify-content: center; }
+.t-capa.cv .lgc .logo-lockup { font-size: 40px; }
+.t-capa.cv.c-foto .titulo { top: auto; bottom: 300px; }
+.t-capa.cv.c-metade .mf { position: absolute; left: 0; right: 0; top: 0; height: 830px; overflow: hidden; }
+.t-capa.cv.c-metade .mf .ph { position: absolute; inset: 0; }
+.t-capa.cv.c-metade .mf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,14,0) 45%, var(--night) 100%); }
+.t-capa.cv.c-metade { background: var(--night); }
+.t-capa.cv.c-metade .titulo { top: 800px; font-size: var(--cfs, 88px); color: var(--paper); }
+
 /* legenda (fórmula 1) */
 .t-legenda .em, .t-capa .em { font-weight: 400; }
 .t-legenda .accent { font-weight: 700; }
@@ -498,7 +520,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
   const S = [];
   for (let i = 0; i < n; i++) {
     const s = D.slides[i], t = s.t;
-    const isPhoto = ["capa", "legenda", "arte", "manchete", "duas", "fototexto", "sequencia", "anotacao", "linha", "lado", "quatro", "mosaico", "lista", "detalhe", "tres"].includes(t) || ((t === "frase" || t === "fim") && s.foto);
+    const cv = t === "capa" && s.estilo; const isPhoto = (cv && ["papel", "noite", "metade"].includes(s.estilo)) ? false : ["capa", "legenda", "arte", "manchete", "duas", "fototexto", "sequencia", "anotacao", "linha", "lado", "quatro", "mosaico", "lista", "detalhe", "tres"].includes(t) || ((t === "frase" || t === "fim") && s.foto);
     const papel = ["falas", "quiz", "respostas", "tese", "item", "passo", "revista", "cartao", "topico", "pergunta", "numero", "caixas", "frase", "prova", "fim", "recorte", "regua", "objeto", "calendario", "moldura", "barras", "fluxo", "noticia"].includes(t) && !isPhoto;
     const fundo = s.fundo || D.fundo;
     const escuro = papel && (s.escuro ?? D.tema === "escuro");
@@ -520,7 +542,13 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
       root.appendChild(veu(s.veu || V));
     }
     const add = (cls, html) => { const e = el("div", cls, rich(html)); root.appendChild(e); return e; };
-    if (t === "capa") { add("titulo serif", s.titulo); if (s.sub) add("sub", s.sub); }
+    if (t === "capa" && cv) {
+      root.classList.add("cv", "c-" + s.estilo); root.classList.remove("on-photo", "papel", "grao");
+      if (s.estilo === "foto") root.classList.add("on-photo");
+      if (s.estilo === "metade") { const m = el("div", "mf"); await photo(m, s.foto, s.foco); root.appendChild(m); }
+      const tt = add("titulo serif", s.titulo); if (s.fs) root.style.setProperty("--cfs", s.fs + "px"); if (s.topo) root.style.setProperty("--ct", s.topo + "px");
+      const lg = el("div", "lgc"); logo(lg, base, s.estilo === "papel" ? "dark" : "light"); root.appendChild(lg);
+    } else if (t === "capa") { add("titulo serif", s.titulo); if (s.sub) add("sub", s.sub); }
     if (t === "fototexto") { if (s.painel) root.classList.add("painel"); const b = el("div", "bloco"); if (s.tag) b.appendChild(el("div", "tag", rich(s.tag))); b.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(b); if (s.apoio) add("ap", s.apoio); }
     if (t === "topico") { const h = el("div", "hd"); if (s.num) h.appendChild(el("div", "num", rich(s.num))); h.appendChild(el("div", "tt", rich(s.titulo))); root.appendChild(h);
       const q = el("div", "quad" + (s.ui ? " ui" : "")); q.style.backgroundImage = `url("${base}${s.img}")`; if (s.foco) q.style.backgroundPosition = s.foco; root.appendChild(q);
