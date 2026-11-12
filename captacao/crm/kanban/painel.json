@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-12 12:04",
+ "gerado_em": "2026-11-12 20:21",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -266,18 +266,18 @@
    "semana": "2026-11-09",
    "conversas": 200,
    "nao_entregues": 13,
-   "respostas_coorte": 0,
-   "segunda_coorte": 0,
-   "respostas2_coorte": 0,
-   "calls_coorte": 0,
-   "calls_agendadas": 0,
+   "respostas_coorte": 22,
+   "segunda_coorte": 21,
+   "respostas2_coorte": 12,
+   "calls_coorte": 2,
+   "calls_agendadas": 2,
    "sem_email": 0,
-   "calls_no_dia": 3,
+   "calls_no_dia": 1,
    "feitas": 0,
    "faltou": 0,
-   "desmarcou": 0,
-   "a_confirmar": 0,
-   "marcadas": 3
+   "desmarcou": 1,
+   "a_confirmar": 1,
+   "marcadas": 0
   },
   {
    "data": "2026-11-13",
@@ -294,12 +294,12 @@
    "calls_coorte": 0,
    "calls_agendadas": 0,
    "sem_email": 0,
-   "calls_no_dia": 2,
+   "calls_no_dia": 4,
    "feitas": 0,
    "faltou": 0,
    "desmarcou": 0,
    "a_confirmar": 0,
-   "marcadas": 2
+   "marcadas": 4
   },
   {
    "data": "2026-11-14",
@@ -360,12 +360,12 @@
    "calls_coorte": 0,
    "calls_agendadas": 0,
    "sem_email": 0,
-   "calls_no_dia": 1,
+   "calls_no_dia": 2,
    "feitas": 0,
    "faltou": 0,
    "desmarcou": 0,
    "a_confirmar": 0,
-   "marcadas": 1
+   "marcadas": 2
   },
   {
    "data": "2026-11-17",
@@ -455,7 +455,7 @@
    "semana": "2026-11-09",
    "fim": "2026-11-15",
    "conversas": 771,
-   "calls_agendadas": 9,
+   "calls_agendadas": 11,
    "calls_realizadas": 0,
    "dias_uteis": 4
   }
@@ -594,22 +594,11 @@
    "obs": "mandou e-mail 11/11 06h19; nós \"Marcado aqui\" 08h47"
   },
   {
-   "contato": "@tamyressantosnutri",
-   "nome": "Tamyres Santos",
-   "call_em": "2026-11-12 13:00",
-   "dia": "2026-11-12",
-   "status": "marcada",
-   "marcada_em": "2026-11-11",
-   "estimado": 0,
-   "email": "confirmado",
-   "obs": "renegociado 11/11 19h06 de 14h30 para 13h; \"Marcado aqui\""
-  },
-  {
    "contato": "@nutriveronicam",
    "nome": "Verônica Machado",
    "call_em": "2026-11-12 13:30",
    "dia": "2026-11-12",
-   "status": "marcada",
+   "status": "a_confirmar",
    "marcada_em": "2026-11-11",
    "estimado": 0,
    "email": "confirmado",
@@ -620,11 +609,11 @@
    "nome": "Paloma Quintão",
    "call_em": "2026-11-12 14:30",
    "dia": "2026-11-12",
-   "status": "marcada",
+   "status": "desmarcou",
    "marcada_em": "2026-11-11",
    "estimado": 0,
    "email": "confirmado",
-   "obs": "era 15h, mudou para 14h30 (dia provável 12/11)"
+   "obs": "recusou o convite; perguntamos outro horário"
   },
   {
    "contato": "@fredlucena_nutri",
@@ -638,6 +627,17 @@
    "obs": "confirmou que recebeu o convite"
   },
   {
+   "contato": "@tamyressantosnutri",
+   "nome": "Tamyres Santos",
+   "call_em": "2026-11-13 13:00",
+   "dia": "2026-11-13",
+   "status": "marcada",
+   "marcada_em": "2026-11-11",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "12/11 13h não aconteceu; remarcada para 13/11 13h"
+  },
+  {
    "contato": "@nutrimichellefried",
    "nome": "Michelle Fried",
    "call_em": "2026-11-13 14:00",
@@ -649,6 +649,17 @@
    "obs": "sexta só de manhã para ela; ficou 14h"
   },
   {
+   "contato": "@patriciapolidoronutri",
+   "nome": "Patrícia Polidoro",
+   "call_em": "2026-11-13 14:30",
+   "dia": "2026-11-13",
+   "status": "marcada",
+   "marcada_em": "2026-11-12",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "-"
+  },
+  {
    "contato": "@dianaanutri",
    "nome": "Diana Villanova",
    "call_em": "2026-11-16 10:00",
@@ -658,6 +669,17 @@
    "estimado": 0,
    "email": "confirmado",
    "obs": "amanhã viaja para congresso"
+  },
+  {
+   "contato": "@thaisrutenutri",
+   "nome": "Thaís Rute",
+   "call_em": "2026-11-16 14:00",
+   "dia": "2026-11-16",
+   "status": "marcada",
+   "marcada_em": "2026-11-12",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "-"
   }
  ],
  "funil": [
@@ -670,13 +692,13 @@
   {
    "ordem": 2,
    "etapa": "Resposta",
-   "n": 134,
+   "n": 155,
    "nota": "responderam à 1ª mensagem"
   },
   {
    "ordem": 3,
    "etapa": "Agendada",
-   "n": 18,
+   "n": 20,
    "nota": "call com dia e hora aceitos"
   },
   {
@@ -694,13 +716,13 @@
   {
    "ordem": 6,
    "etapa": "Desmarcou",
-   "n": 2,
+   "n": 3,
    "nota": "desmarcou a call"
   },
   {
    "ordem": 7,
    "etapa": "A confirmar",
-   "n": 8,
+   "n": 9,
    "nota": "hora passou e o resultado não foi registrado"
   }
  ]

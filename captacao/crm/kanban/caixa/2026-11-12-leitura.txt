@@ -1,0 +1,29 @@
+tamyressantosnutri|Tamyres Santos|12|6|nos|2026-11-12|reuniao_marcada|Call de 12/11 13h não aconteceu (agenda mudou); remarcada para 13/11 13h, "reagendei aqui"
+nutripalomaquintao|Paloma Quintão|9|6|nos|2026-11-12|interessada|Recusou o convite de 12/11 14h30; perguntamos outro horário, sem resposta
+nutri.solangearaujo|Solange Araújo|0|0|nos|2026-11-12|interessada|Disse "vou entrar"; link enviado 17h47; resultado não aparece
+nutrielainefranca|Elaine França|0|0|ela|2026-11-12|interessada,whatsapp|Prefere WhatsApp (problema no e-mail); mandou telefone 18h55
+thaisrutenutri|Thaís Rute|6|5|nos|2026-11-12|reuniao_marcada|Segunda 16/11 14h; e-mail dado; convite enviado
+patriciapolidoronutri|Patrícia Polidoro|6|4|ela|2026-11-12|reuniao_marcada|13/11 14h30; e-mail dado; "marcado pra amanhã"
+marcelamosconinutri|Marcela Mosconi|4|3|nos|2026-11-12|interessada|Negociando 13/11 16h30; falta e-mail
+nutrilaralumbre|Lara Lumbre|3|2|nos|2026-11-12|interessada|Propusemos segunda 16/11 16h; falta confirmar e e-mail
+nutriianna|Ianna Silva|4|3|nos|2026-11-12|interessada|Só semana que vem; propusemos segunda
+nutri.alexmarques|Alex Marques|4|2|nos|2026-11-12|interessada|Propusemos 13/11 15h; falta confirmar
+mirellanutri|Mirella Freire|4|2|nos|2026-11-12|interessada|Perguntou duração; respondemos 15 min
+guillermo_nutricionista|Guillermo Urquiola|4|3|nos|2026-11-12|pediu_info|Perguntou se é acompanhamento do paciente; explicamos e convidamos
+nutri.andreiarodrigues|Andreia Rodrigues|2|3|ela|2026-11-12|interessada|"ótimo, pode ser"; falta propor horário
+sabrinatonininutri|Sabrina Tonini|3|1|nos|2026-11-12|outra_plataforma|Não usa WebDiet há mais de 1 ano
+reijesacramento.nutri|Reijeane Sacramento|2|2|ela|2026-11-12|outra_plataforma|Usa Dietsystem
+cleidinutricionista_|Cleidiane Muniz|3|3|ela|2026-11-12|outra_plataforma|Usa Nutrisoft
+emilialemos_nutri|Emília Lemos|3|1|nos|2026-11-12|outra_plataforma|Usa Dietbox
+nutri.jennifer_|Jennifer Costa|3|1|nos|2026-11-12|interessada|"pode sim"; contexto enviado
+nutri.paula.santos|Paula Santos|3|1|nos|2026-11-12|interessada|"pode mandar"; contexto enviado
+katianutricionista_|Kátia|2|1|nos|2026-11-12|pediu_info|"?"; contexto enviado
+isakelly_nutri|Isa Kelly|3|1|nos|2026-11-12|interessada|"quero"; contexto enviado
+lucasqueresnutri|Lucas Queres|3|1|nos|2026-11-12|interessada|"sim"; contexto enviado
+nutrilevitorello|Letícia Vitorello|3|2|nos|2026-11-12|interessada|"quero sim"; contexto enviado
+nutrigabieemedeiros|Gabrielle Medeiros|3|1|nos|2026-11-12|pediu_info|"como funciona?"; contexto enviado
+nutricionista_jucicleagois|Jucicléa Gois|3|1|nos|2026-11-12|interessada|"interessante verificar"; contexto enviado
+mariemarchettinutri|Marie Marchetti|1|1|ela|2026-11-12|interessada|Respondeu "ok" à abertura
+lelanutri|Valéria Azevedo|1|1|ela|2026-11-12|automatica|Resposta automática
+maisalopes.nutri|Maísa Lopes|1|1|ela|2026-11-12|automatica|Resposta automática
+nutricrausecelso|Crause Celso|1|1|ela|2026-11-12|automatica|Resposta automática
