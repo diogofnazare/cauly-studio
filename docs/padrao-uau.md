@@ -183,44 +183,33 @@ destaque, versão clara ou escura conforme o tema.
 
 ## 7. Estáticos e carrosséis
 
-Referência: **Figo Saúde** (@figosaude). Análise e 84 imagens no cauly-acervo, branch
-`referencia/figo-e-pumpai-2026-11-12`, `referencia/imagens/figosaude/ANALISE.md`.
+Decisão do Diego (12/11/2026): o carrossel estilo Figo Saúde foi **recusado** (a foto sobressai sobre o texto).
+Figo não é referência de carrossel. Os carrosséis continuam nos modelos que já funcionavam; só a capa mudou.
 
-### Imagem
-- **Fotografia editorial** de nível de fotógrafo: textura e fragmento (mão, pele, papel, caneta, prato visto de cima,
-  folha, janela, luz), poucas pessoas de frente; quando houver, luz lateral e recorte.
-- Pexels sempre na **maior resolução disponível**. Nunca quadro de vídeo como foto. IA vale no mesmo nível (skill `imagem-ia`).
-- A cor do post conversa com a foto, dentro da paleta da marca (papel, tinta, oliva, musgo).
-- Foto de post publicado não volta em outro post.
+### Carrossel: modelos em uso
+- **Modelo 2**: foto de fundo com legenda amarela (a nutri fala em amarelo, a paciente entre aspas em branco),
+  duas fotos por slide. Template `templates/carrossel-editorial`, slides `duas`.
+- **Modelo 1**: texto alinhado à esquerda em cima e à direita embaixo, sobre foto.
+- Guia dos modelos: `docs/carrossel-modelos.md`. Exemplos: `briefs/2026-11-11-as-antigas-sumiam.json`.
 
-### Texto
-- Frases curtas de 1 a 4 linhas, minúsculas como falado, tamanho pequeno a médio, muito respiro.
-- Títulos em DM Serif Display; apoio em Plus Jakarta Sans 300. Sem itálico.
-- **Destaque por sublinhado fino** na frase-chave (no lugar do marca-texto).
-- Um post conta **uma ideia** em frases que se encadeiam de slide em slide, como roteiro (seção 5).
+### Capa do carrossel (nova)
+Só tipografia, na mesma linguagem da capa dos Reels (`templates/capa-podcast`):
+- Fundo **papel** (estilo A) ou **noite** (estilo B), alternando entre posts no feed.
+- Frase de 2 a 4 linhas em DM Serif Display, centralizada; **um** trecho de destaque sublinhado
+  (musgo no papel, verde suave no noite). Logo pequeno embaixo, seta de carrossel no rodapé.
+- Sem foto na capa. A foto entra do slide 2 em diante.
+- Brief: `{"t": "capa", "estilo": "papel" | "noite", "titulo": "linha\nlinha que **destaque**."}`.
+  Os estilos `foto` e `metade` existem no template, mas não foram aprovados.
+- Exemplos: `/mnt/project-files/padrao-novo/pilotos/capas-carrossel/` (A e B aprovados).
 
-### Linhas
-- Fio fino horizontal no topo de todo slide com o logo pequeno.
-- Linhas finas com pontos que atravessam de um slide para o outro, ligando as frases como uma linha do tempo.
-  É o mesmo vocabulário das linhas dos Reels: o "futurístico discreto" da marca.
+### Imagem (vale para os slides com foto)
+- Foto em nível de fotógrafo, na **maior resolução disponível** (Pexels original ou IA no mesmo nível, skill `imagem-ia`).
+  Nunca quadro de vídeo como foto. Foto de post publicado não volta em outro post.
+- O texto sempre vence a foto: sombra ou recorte suficiente para a legenda ler de primeira.
 
-### Layouts (um sistema, não um modelo por post)
-1. Foto cheia com texto pequeno.
-2. Foto recortada num bloco sobre cor chapada.
-3. Duas ou três faixas de foto empilhadas, uma frase em cada.
-4. Cartão de cor com frase sublinhada.
-5. Produto: celular com a tela da Cauly sobre fundo claro, muito respiro (estilo Apple).
-6. Tipografia forte sobre fundo, sem imagem.
-
-Carrossel: no máximo 3 layouts diferentes por post. Estático puro: layouts 1, 5 ou 6.
-
-### Capa
-Frase de 2 a 4 linhas sobre foto de textura ou fundo chapado, um trecho sublinhado, logo pequeno. Mesma linguagem da
-capa dos Reels, adaptada ao 4:5.
-
-### Narrativa (molde Figo para a dor A)
-Problema → as partes soltas, uma por slide ("o que ela contou ficou no caderno", "o exame ficou no e-mail", "a
-mensagem ficou no WhatsApp") → virada em uma frase → a Cauly só no fim.
+### Estático puro
+Tipografia forte sobre papel ou noite, frase curta com um trecho sublinhado
+(piloto: `briefs/pilotos/estatico-tres-semanas.json`, em validação).
 
 ---
 
