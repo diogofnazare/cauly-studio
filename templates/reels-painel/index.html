@@ -140,7 +140,10 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     for (const id in C) {
       const { e, c: cf, br, itens } = C[id];
       const a = ease.out(P(t, cf.at ?? 0, .6));
-      e.style.opacity = a; e.style.transform = `translateY(${(1 - a) * 40}px) scale(${.97 + .03 * a})`;
+      // área segura: cartão que sai para a faixa da interface (topo < 220, base > 1420) apaga
+      const sTop = CY + (cf.y - cf.h / 2 - c.y) * c.z, sBot = CY + (cf.y + cf.h / 2 - c.y) * c.z;
+      const vis = clamp((1400 - sTop) / 160, 0, 1) * clamp((sBot - 240) / 160, 0, 1);
+      e.style.opacity = a * vis; e.style.transform = `translateY(${(1 - a) * 40}px) scale(${.97 + .03 * a})`;
       let on = 0; for (const [t0, t1] of cf.ativo || []) on = Math.max(on, P(t, t0, .4) * (1 - P(t, t1, .5)));
       const pulso = on * (.75 + .25 * Math.sin((t - (cf.ativo?.[0]?.[0] || 0)) * 3.2));
       br.style.opacity = pulso; e.style.borderColor = `rgba(255,255,255,${.12 + .1 * on})`;
@@ -153,7 +156,8 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     }
     // linhas que se desenham (ate < 1 para a linha parar no meio)
     for (const o of L) {
-      const u = ease.inOut(P(t, o.l.at, o.l.dur || 1.2)) * (o.l.ate ?? 1);
+      let u = ease.inOut(P(t, o.l.at, o.l.dur || 1.2)) * (o.l.ate ?? 1);
+      if (o.l.completa != null) u += (1 - (o.l.ate ?? 1)) * ease.inOut(P(t, o.l.completa, .9));
       o.p.style.strokeDashoffset = o.len * (1 - u);
       const q = o.p.getPointAtLength(o.len * u); o.dot.setAttribute("cx", q.x); o.dot.setAttribute("cy", q.y);
       o.dot.style.opacity = u > 0.001 ? 1 : 0;
