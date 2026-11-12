@@ -153,6 +153,14 @@ inteligentes, legenda bonita, nada com cara de edição de IA.
    muro de elementos (ex.: dezenas de mensagens de WhatsApp que encolhem até uma só).
 9. **CTA mostrado como coisa que a nutri recebe** (ex.: o painel inteiro chegando no direct), não só dito.
 
+### Reels de produto (sem rosto)
+Referência: Reels "Dia 1: o que é o Pumpy?" de @matheusgobbi (`DfknCwrPY5m`). O mesmo jeito de mostrar produto, sem o rosto:
+- Quadro claro infinito; a câmera viaja por ele.
+- Gravação real da tela da Cauly dentro de um celular em perspectiva, com toque.
+- Diagramas de linha (celulares, ficha, paciente, setas) que se desenham na fala e explicam como a coisa funciona.
+- Anotações curtas e contornos no acento musgo em volta do que importa (a confirmar com o Diego: ver pendências).
+- Fim: zoom out com o quadro inteiro e o CTA chegando como conversa no direct.
+
 ### Som
 O Diego gosta de efeitos (clique, digitação, transição, som de legenda) e de música. O problema hoje é a **curadoria e
 o volume**: whoosh ruim, digitação fraca, som de legenda que não serve, música fora de contexto e alta demais.
@@ -172,25 +180,46 @@ destaque, versão clara ou escura conforme o tema.
 
 ---
 
-## 7. Estáticos
+## 7. Estáticos e carrosséis
+
+Referência: **Figo Saúde** (@figosaude). Análise e 84 imagens no cauly-acervo, branch
+`referencia/figo-e-pumpai-2026-11-12`, `referencia/imagens/figosaude/ANALISE.md`.
 
 ### Imagem
-- Nível de **fotógrafo profissional**: nítida, bem iluminada, sem ruído.
-- Pexels sempre na **maior resolução disponível** (original ou 4K). Nunca aproveitar quadro de vídeo como foto de fundo.
-- Imagem de IA vale se tiver o mesmo nível e fizer sentido no contexto (skill `imagem-ia`).
-- Foto de post publicado não volta em outro post (catálogo do acervo).
+- **Fotografia editorial** de nível de fotógrafo: textura e fragmento (mão, pele, papel, caneta, prato visto de cima,
+  folha, janela, luz), poucas pessoas de frente; quando houver, luz lateral e recorte.
+- Pexels sempre na **maior resolução disponível**. Nunca quadro de vídeo como foto. IA vale no mesmo nível (skill `imagem-ia`).
+- A cor do post conversa com a foto, dentro da paleta da marca (papel, tinta, oliva, musgo).
+- Foto de post publicado não volta em outro post.
 
-### Três tipos de estático puro
-1. **Foto:** uma foto de fotógrafo dominando o quadro, frase curta.
-2. **Produto:** interface da Cauly em destaque, estilo Apple, muito respiro, um detalhe por post.
-3. **Tipografia:** frase forte sobre fundo claro ou escuro, sem imagem.
+### Texto
+- Frases curtas de 1 a 4 linhas, minúsculas como falado, tamanho pequeno a médio, muito respiro.
+- Títulos em DM Serif Display; apoio em Plus Jakarta Sans 300. Sem itálico.
+- **Destaque por sublinhado fino** na frase-chave (no lugar do marca-texto).
+- Um post conta **uma ideia** em frases que se encadeiam de slide em slide, como roteiro (seção 5).
 
-### Carrossel
-- Capa na mesma linguagem da capa dos Reels, adaptada ao 4:5.
-- Texto dos slides escrito como roteiro (seção 5): uma linha de raciocínio do primeiro ao último slide, cada slide puxa
-  o próximo, ligado à dor e ao pilar do post.
-- Imagem de fundo pelas regras de imagem acima.
-- Modelos 1, 2 e 6 continuam como base até os pilotos (seção 9) dizerem o contrário.
+### Linhas
+- Fio fino horizontal no topo de todo slide com o logo pequeno.
+- Linhas finas com pontos que atravessam de um slide para o outro, ligando as frases como uma linha do tempo.
+  É o mesmo vocabulário das linhas dos Reels: o "futurístico discreto" da marca.
+
+### Layouts (um sistema, não um modelo por post)
+1. Foto cheia com texto pequeno.
+2. Foto recortada num bloco sobre cor chapada.
+3. Duas ou três faixas de foto empilhadas, uma frase em cada.
+4. Cartão de cor com frase sublinhada.
+5. Produto: celular com a tela da Cauly sobre fundo claro, muito respiro (estilo Apple).
+6. Tipografia forte sobre fundo, sem imagem.
+
+Carrossel: no máximo 3 layouts diferentes por post. Estático puro: layouts 1, 5 ou 6.
+
+### Capa
+Frase de 2 a 4 linhas sobre foto de textura ou fundo chapado, um trecho sublinhado, logo pequeno. Mesma linguagem da
+capa dos Reels, adaptada ao 4:5.
+
+### Narrativa (molde Figo para a dor A)
+Problema → as partes soltas, uma por slide ("o que ela contou ficou no caderno", "o exame ficou no e-mail", "a
+mensagem ficou no WhatsApp") → virada em uma frase → a Cauly só no fim.
 
 ---
 
@@ -213,5 +242,6 @@ A métrica que importa é conversa iniciada (GTM: 30 DMs iniciadas por nutricion
 - Qualquer peça que falhe na régua não sai, mesmo com prazo.
 
 ## 10. Pendências
+- Decidir se anotação curta à mão em musgo entra (o Pumpy usa; em 11/11 o Diego reprovou o papel de caderno com letra de mão).
 - Biblioteca de sons nova, para o Diego ouvir.
 - Pilotos.
