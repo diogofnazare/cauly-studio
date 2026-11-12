@@ -2,7 +2,7 @@
 
 Status: **rascunho**, escrito a partir da entrevista com o Diego em 11/11/2026 (15 perguntas, respostas em
 `/mnt/project-files/padrao-novo/respostas-diego.md`). A seção de edição e som será fechada depois da análise quadro a
-quadro do vídeo de referência (Instagram `DflIbFny1zw`). Quando aprovado, este documento **vale acima** de
+quadro do vídeo de referência (Instagram `DflIbFny1zw`, feita em 12/11, seção 6). Quando aprovado, este documento **vale acima** de
 `padrao-edicao-broll.md`, `padrao-tipografia.md`, `reels-modelos.md`, `escopo-dores.md` e `carrossel-modelos.md`
 onde houver conflito.
 
@@ -128,17 +128,30 @@ desenhados, balões genéricos, qualquer coisa "fofa".
 - A entrada das fotos do Reels "o plano dela tem leite".
 - Área útil entre y 230 e 1415 (`engine/tools/area_segura.py`).
 
-### Edição (a fechar com a análise da referência)
-Direção dada pelo Diego a partir do vídeo `DflIbFny1zw`:
-- Tudo correlacionado com a fala; fundo muito clean.
-- Zoom in e zoom out para destacar uma parte; mostrar partes de forma animada, sem parecer infantil.
-- Transições muito boas e inteligentes; entradas e saídas de imagem pensadas.
-- Legenda que aparece muito bem.
-- Não pode parecer edição de IA nem o padrão dos vídeos editados por IA.
+### Edição
+Base: análise quadro a quadro do Reels `DflIbFny1zw` de @matheusgobbi e dos dois mais vistos dele (cauly-acervo,
+branch `referencia/matheusgobbi-2026-11-11`, `referencia/videos/matheusgobbi/ANALISE.md`). O que o Diego quer dele:
+tudo correlacionado com a fala, fundo clean, zoom para destacar, animação sem infantilizar, transições e entradas
+inteligentes, legenda bonita, nada com cara de edição de IA.
 
-A análise quadro a quadro vai definir aqui: tipos de transição e quando usar cada uma, curva e duração dos
-movimentos, ritmo de cortes, comportamento de zoom, entrada e saída de imagem e de legenda. Também serão estudados
-os vídeos mais vistos do mesmo criador (roteiro e estrutura), adaptando para produto em vez de pessoa.
+1. **Um mundo por vídeo.** O Reels acontece num único painel (claro ou escuro) com 3 ou 4 áreas numeradas, uma por
+   passo do roteiro ("01 a consulta", "02 o que ela contou", "03 a prescrição"). A câmera visita cada área. No fim, zoom
+   out mostra o painel inteiro e recapitula a história. Nada de cenas soltas sem relação entre si.
+2. **Câmera em vez de efeito.** Troca de área = push ou pan com desfoque de movimento de cerca de 0,3 s. Dentro da área,
+   câmera parada ou deriva lenta. Proibido: shake, giro, whip colorido, flash, transição pronta.
+3. **Tudo se monta na palavra dita.** Linhas finas (1 a 2 px, cantos arredondados) que se desenham ligando um objeto ao
+   outro; itens que brotam um a um; texto digitado num campo; um controle que se move. Cada elemento novo responde a
+   uma palavra da voz (tempo por palavra do Parakeet/Whisper).
+4. **Um acento só.** Fundo e cartões neutros (`--paper`/`--surface` no claro, `--night`/`--ink-2` no escuro); musgo como
+   único acento, com brilho suave e um pulso de luz quando o elemento é o assunto. Rótulos pequenos com número em musgo.
+5. **Cartões.** Cantos arredondados, borda de 1 px de baixa opacidade, sombra suave no claro. Dentro deles, os objetos
+   reais da nutri (ficha, plano, WhatsApp, exame) ou a interface da Cauly.
+6. **Legenda.** Fica a nossa (palavra no tempo da voz, 2 a 3 linhas curtas) em DM Serif/Plus Jakarta, posição fixa
+   abaixo do cartão. Destaque em musgo só na palavra que conclui. Sem caixa, sem pílula, sem pular.
+7. **B-roll** em tela cheia, 4K, no máximo um por vídeo, sempre ligado ao painel (a câmera "entra" na foto ou sai dela).
+8. **Abertura (0 a 3 s)** com movimento já no primeiro quadro: a câmera chega no painel vindo de um detalhe ou de um
+   muro de elementos (ex.: dezenas de mensagens de WhatsApp que encolhem até uma só).
+9. **CTA mostrado como coisa que a nutri recebe** (ex.: o painel inteiro chegando no direct), não só dito.
 
 ### Som
 O Diego gosta de efeitos (clique, digitação, transição, som de legenda) e de música. O problema hoje é a **curadoria e
@@ -148,8 +161,9 @@ Na referência, voz, roteiro, edição e som de fundo são uma coisa só. Regras
   digitação, destaque), todos da mesma família sonora (limpos, curtos, graves suaves, sem cara de desenho animado).
   A biblioteca atual (Pixabay em `sfx/pixabay` do acervo) fica fora do padrão até ser refeita e ouvida pelo Diego.
 - **Música só se casar com o assunto.** Na dúvida, sem música. Nada de batida marcada sob história de consulta.
-- **Volume:** voz em -16 LUFS integrado; música entre 18 e 22 dB abaixo da voz quando há fala; efeitos discretos,
-  nunca mais altos que a voz.
+- **Volume:** master em -14 LUFS integrado (a referência mede -14,2), voz comprimida e sempre na frente (LRA perto de
+  2 LU); fundo sonoro contínuo cerca de 12 dB abaixo da voz, nunca silêncio total; efeitos discretos, nunca mais altos
+  que a voz.
 - Efeito só onde algo se move na tela. Nunca um efeito por palavra.
 
 ### Capa
@@ -199,7 +213,5 @@ A métrica que importa é conversa iniciada (GTM: 30 DMs iniciadas por nutricion
 - Qualquer peça que falhe na régua não sai, mesmo com prazo.
 
 ## 10. Pendências
-- Análise quadro a quadro do vídeo de referência e dos mais vistos do criador (precisa do @ ou do arquivo; o
-  Instagram bloqueia o servidor).
 - Biblioteca de sons nova, para o Diego ouvir.
 - Pilotos.
