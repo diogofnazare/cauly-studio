@@ -1,5 +1,5 @@
 {
- "fonte": "Plano de GTM da Cauly (nov/26): 200 contatos por dia, 39 agendamentos por semana (2,8% dos contatos), call de 20 min, confirmação na véspera, recontato após 6 meses. Voz: atenta (cena no lugar de adjetivo), do lado de quem cuida, sóbria (sem urgência fabricada).",
+ "fonte": "Plano de GTM da Cauly (nov/26): 200 contatos por dia, 39 agendamentos por semana (2,8% dos contatos), call de 15 min (Diego, 11/11), confirmação na véspera, recontato após 6 meses. Voz: atenta (cena no lugar de adjetivo), do lado de quem cuida, sóbria (sem urgência fabricada).",
  "regras": "Sem emoji, sem exclamação. 1 ou 2 frases. \"Estamos desenvolvendo\" e \"junto com o WebDiet\"; nunca \"dentro do WebDiet\", \"criamos\", \"temos\", nome do fundador ou concorrente. Sempre que for para marcar, 2 horários concretos ({opcoes}). Variante 1 = agente Padrão, variante 2 = agente Dor (sorteio fixo pelo @).",
  "limite_dia": 100,
  "prioridade": ["desmarcou", "nao_compareceu", "parou", "sem_resposta"],
@@ -23,14 +23,14 @@
    "quando": "Ela respondeu, nós escrevemos por último e a conversa parou (Sem resposta à 2ª ou Conversando).",
    "passos": [
     {"id": "p1", "dias": 2, "textos": [
-      "Oi, {nome}, separei dois horários para te mostrar, são 20 minutos: {opcoes}. Algum funciona?",
-      "Oi, {nome}, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser {opcoes}?"]},
+      "Oi, {nome}, separei dois horários para te mostrar, são 15 minutos: {opcoes}. Algum funciona?",
+      "Oi, {nome}, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser {opcoes}?"]},
     {"id": "p2", "dias": 3, "textos": [
       "Oi, {nome}. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?",
       "Oi, {nome}, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?"]},
     {"id": "p3", "dias": 5, "textos": [
       "Oi, {nome}. Vou parar de insistir por aqui. Se quiser ver depois, é só responder esta mensagem que te mostro.",
-      "Oi, {nome}. Deixo por aqui para não te incomodar; quando fizer sentido, é só responder e marcamos 20 minutos."]}
+      "Oi, {nome}. Deixo por aqui para não te incomodar; quando fizer sentido, é só responder e marcamos 15 minutos."]}
    ],
    "depois": "Sem resposta 5 dias após p3: Sem interesse (motivo: sumiu após os follow-ups)."
   },
@@ -40,9 +40,9 @@
    "passos": [
     {"id": "n1", "dias": 0, "textos": [
       "Oi, {nome}, acho que o horário de hoje acabou apertando, sem problema. Consigo {opcoes}; qual fica melhor?",
-      "Oi, {nome}, imagino que o dia ficou corrido. Podemos fazer {opcoes}, são 20 minutos?"]},
+      "Oi, {nome}, imagino que o dia ficou corrido. Podemos fazer {opcoes}, são 15 minutos?"]},
     {"id": "n2", "dias": 2, "textos": [
-      "Oi, {nome}, ainda quero te mostrar, são só 20 minutos. Pode ser {opcoes}?",
+      "Oi, {nome}, ainda quero te mostrar, são só 15 minutos. Pode ser {opcoes}?",
       "Oi, {nome}, tudo bem? Ficou faltando a nossa conversa; tenho {opcoes}, algum funciona?"]},
     {"id": "n3", "dias": 4, "textos": [
       "Oi, {nome}. Para não te incomodar, deixo por aqui. Quando fizer sentido, é só responder e marcamos.",
@@ -58,7 +58,7 @@
       "Sem problema, {nome}. Podemos fazer {opcoes}?",
       "Tranquilo, {nome}. Fica melhor {opcoes}?"]},
     {"id": "d2", "dias": 3, "textos": [
-      "Oi, {nome}, tudo bem? Ficamos de remarcar nossa conversa de 20 minutos. Tenho {opcoes}; algum funciona?",
+      "Oi, {nome}, tudo bem? Ficamos de remarcar nossa conversa de 15 minutos. Tenho {opcoes}; algum funciona?",
       "Oi, {nome}, passando para remarcar: pode ser {opcoes}?"]},
     {"id": "d3", "dias": 4, "textos": [
       "Oi, {nome}. Deixo o convite em aberto: quando quiser, é só responder e marcamos.",
