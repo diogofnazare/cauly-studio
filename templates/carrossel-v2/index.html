@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Carrossel v2</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* CARROSSEL E ESTÁTICO DO PADRÃO V2 (12/11/2026, docs/padrao-uau.md seção 7). Referência: Figo Saúde.
+   Foto editorial, texto pequeno em minúsculas, sublinhado fino como destaque, fio no topo com o logo,
+   linhas finas com pontos que atravessam os slides. O carrossel é desenhado numa faixa contínua
+   (n × 1080) e cada slide é um recorte dela, para a linha passar de um slide ao outro sem quebra.
+   python engine/render.py slides templates/carrossel-v2 --data briefs/X.json --outdir out/X --sheet
+   Brief: { slides: [ { tipo, ... } ], linha: [ {s, x, y, ponto?} ] }  (veja briefs/pilotos/) */
+html, body { margin: 0; }
+#frame { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); }
+#faixa { position: absolute; left: 0; top: 0; height: 1350px; }
+.s { position: absolute; top: 0; width: 1080px; height: 1350px; overflow: hidden; color: var(--ink); background: var(--paper); }
+.s.escuro { color: var(--paper); background: var(--night); }
+.s.musgo { color: var(--paper); background: var(--moss); }
+.s.surface { background: var(--surface); }
+.foto { position: absolute; overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto.cheia { inset: 0; }
+.foto.cheia::after { content: ""; position: absolute; inset: 0; background: var(--sombra, linear-gradient(180deg, rgba(14,14,14,.28) 0%, rgba(14,14,14,0) 26%, rgba(14,14,14,0) 55%, rgba(14,14,14,.42) 100%)); }
+.topo { position: absolute; top: 72px; height: 1px; background: currentColor; opacity: .55; }
+.topo.e { left: 64px; width: 386px; } .topo.d { right: 64px; width: 386px; }
+.marca { position: absolute; top: 52px; left: 0; right: 0; display: flex; justify-content: center; }
+.marca .logo-lockup { font-size: 30px; padding: 0 22px; background: var(--fundo-marca, transparent); }
+.on-photo { color: var(--on-photo); }
+.tx { position: absolute; font: 400 var(--fs, 40px)/1.28 var(--sans); letter-spacing: -.005em; text-wrap: pretty; }
+.tx p { margin: 0 0 .9em; }
+.tx p:last-child { margin-bottom: 0; }
+.tt { position: absolute; font-family: var(--serif); font-size: var(--fs, 84px); line-height: 1.06; letter-spacing: -.015em; text-wrap: balance; }
+.u { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.tt .u { text-decoration-thickness: 3px; }
+.k { color: var(--moss); }
+.escuro .k, .musgo .k, .on-photo .k { color: var(--green-soft); }
+.cartao { position: absolute; border-radius: 28px; overflow: hidden; }
+.moldura { position: absolute; top: 150px; bottom: 150px; width: 1px; background: currentColor; opacity: .6; }
+.n { position: absolute; right: 64px; bottom: 56px; font: 500 22px var(--sans); letter-spacing: .12em; opacity: .7; }
+svg#linhas { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="frame"><div id="faixa"></div></div>
+<canvas class="grain" id="grain"></canvas>
+<script src="../../engine/runtime.js"></script>
+<script>
+const DEFAULTS = { slides: [ { tipo: "tipo", fundo: "paper", titulo: "toda paciente te conta\nalguma coisa que você só vai\nprecisar __daqui a três semanas.__" } ] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { $, logo } = Cauly; const base = "../../";
+  const W = 1080, H = 1350, N = D.slides.length;
+  const rich = (x) => String(x)
+    .replace(/__([\s\S]+?)__/g, '<span class="u">$1</span>')
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<span class="k">$1</span>')
+    .replace(/\n/g, "<br>");
+  const paras = (x) => [].concat(x).map(p => "<p>" + rich(p) + "</p>").join("");
+  const el = (tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (css) Object.assign(e.style, css); return e; };
+  const imgs = [];
+  const foto = (src, cls, css, foco) => {
+    const f = el("div", "foto " + (cls || ""), null, css);
+    const i = new Image(); i.src = base + src; if (foco) i.style.objectPosition = foco; f.appendChild(i); imgs.push(i); return f;
+  };
+  const px = (v) => typeof v === "number" ? v + "px" : v;
+  const box = (o) => { const c = {}; for (const k of ["left", "right", "top", "bottom", "width", "height"]) if (o[k] != null) c[k] = px(o[k]); return c; };
+  const texto = (r, t, padrao) => {
+    if (!t) return;
+    const o = Object.assign({}, padrao, typeof t === "string" || Array.isArray(t) ? { v: t } : t);
+    const e = el("div", o.serif ? "tt" : "tx", o.serif ? rich(o.v) : paras(o.v), Object.assign(box(o), { textAlign: o.alinha || "left" }));
+    if (o.fs) e.style.setProperty("--fs", o.fs + "px"); if (o.cor === "on-photo") e.classList.add("on-photo");
+    r.appendChild(e);
+  };
+
+  const faixa = $("#faixa"); faixa.style.width = W * N + "px";
+  D.slides.forEach((s, i) => {
+    const fundo = s.fundo || "paper";
+    const r = el("div", "s " + fundo, null, { left: i * W + "px" });
+    let foto_cheia = false;
+    if (s.tipo === "foto") {           // 1. foto cheia com texto pequeno
+      r.appendChild(foto(s.foto, "cheia", null, s.foco)); foto_cheia = true;
+      texto(r, s.texto, { left: 96, right: 96, bottom: 150, cor: "on-photo" });
+      texto(r, s.titulo, { left: 96, right: 96, top: 230, serif: true, cor: "on-photo" });
+    } else if (s.tipo === "bloco") {   // 2. foto recortada num bloco sobre cor chapada
+      r.appendChild(foto(s.foto, "", box(Object.assign({ left: 330, top: 300, width: 420, height: 560 }, s.bloco)), s.foco));
+      texto(r, s.texto, { left: 96, right: 96, top: 940, alinha: "center" });
+      texto(r, s.antes, { left: 96, right: 96, top: 170, alinha: "center" });
+    } else if (s.tipo === "faixas") {  // 3. duas ou três faixas de foto, uma frase em cada
+      const n = s.faixas.length, h = (H - 120) / n;
+      s.faixas.forEach((f, k) => {
+        r.appendChild(foto(f.foto, "", { left: 0, right: 0, top: 120 + k * h + "px", height: h - (k < n - 1 ? 6 : 0) + "px" }, f.foco));
+        r.appendChild(el("div", "tx on-photo", paras(f.texto), { left: "96px", right: "96px", top: 120 + k * h + h / 2 - 30 + "px", textAlign: "center" }));
+      });
+      r.style.background = "var(--paper)";
+    } else if (s.tipo === "cartao") {  // 4. cartão de cor com frase sublinhada
+      const c = el("div", "cartao " + (s.cartao || "musgo"), null, { left: "56px", right: "56px", top: "150px", bottom: "120px", background: s.cartao === "escuro" ? "var(--night)" : s.cartao === "papel" ? "var(--paper)" : "var(--moss)", color: s.cartao === "papel" ? "var(--ink)" : "var(--paper)" });
+      r.appendChild(c);
+      texto(c, s.titulo, { left: 64, right: 64, top: 80, serif: true });
+      texto(c, s.texto, { left: 64, right: 64, bottom: 80 });
+    } else if (s.tipo === "tipo") {    // 6. tipografia forte sobre fundo
+      if (s.moldura) { r.appendChild(el("div", "moldura", null, { left: "64px" })); r.appendChild(el("div", "moldura", null, { right: "64px" })); }
+      texto(r, s.titulo, { left: 120, right: 120, top: s.topo || 430, serif: true, alinha: s.alinha || "left" });
+      texto(r, s.texto, { left: 120, right: 120, bottom: 200, alinha: s.alinha || "left" });
+    } else if (s.tipo === "capa") {    // capa: foto de textura ou fundo chapado, frase sublinhada, molduras
+      if (s.foto) { r.appendChild(foto(s.foto, "cheia", null, s.foco)); foto_cheia = true; }
+      r.appendChild(el("div", "moldura", null, { left: "64px" })); r.appendChild(el("div", "moldura", null, { right: "64px" }));
+      texto(r, s.titulo, { left: 130, right: 130, top: s.topo || 420, serif: true, alinha: "center", cor: s.foto ? "on-photo" : null });
+      texto(r, s.texto, { left: 130, right: 130, bottom: 190, alinha: "center", cor: s.foto ? "on-photo" : null });
+    }
+    if (foto_cheia) r.classList.add("on-photo");
+    if (s.sombra) r.style.setProperty("--sombra", s.sombra);
+    const claro = ["paper", "surface"].includes(fundo) && !foto_cheia;
+    if (s.topo_fio !== false) {
+      r.appendChild(el("div", "topo e")); r.appendChild(el("div", "topo d"));
+      const m = el("div", "marca"); logo(m, base, claro ? "dark" : "light");
+      m.style.setProperty("--fundo-marca", foto_cheia ? "transparent" : (fundo === "paper" ? "var(--paper)" : fundo === "surface" ? "var(--surface)" : fundo === "musgo" ? "var(--moss)" : "var(--night)"));
+      r.appendChild(m);
+      if (foto_cheia) r.querySelectorAll(".topo").forEach(t => t.style.opacity = .75);
+    }
+    if (N > 1 && s.numero !== false) r.appendChild(el("div", "n", `${i + 1}/${N}`));
+    faixa.appendChild(r);
+  });
+
+  // linha contínua que atravessa os slides: pontos {s, x, y, ponto}
+  if (D.linha && D.linha.length) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg"); svg.id = "linhas";
+    svg.setAttribute("width", W * N); svg.setAttribute("height", H);
+    const pts = D.linha.map(p => [p.s * W + p.x, p.y, p]);
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", pts.map((p, k) => (k ? "L" : "M") + p[0] + " " + p[1]).join(" "));
+    const cor = D.linha_cor || "var(--paper)";
+    path.setAttribute("fill", "none"); path.style.stroke = cor; path.setAttribute("stroke-width", "2");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(path);
+    pts.filter(p => p[2].ponto).forEach(p => {
+      const c = document.createElementNS(ns, "circle"); c.setAttribute("cx", p[0]); c.setAttribute("cy", p[1]); c.setAttribute("r", 9);
+      c.style.fill = cor; svg.appendChild(c);
+    });
+    faixa.appendChild(svg);
+  }
+
+  await Promise.all(imgs.map(i => i.decode().catch(() => console.error("foto não carregou: " + i.src))));
+  const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; g.style.mixBlendMode = "multiply"; $("#frame").appendChild(g);
+  const show = (i) => { faixa.style.transform = `translateX(${-i * W}px)`; Cauly.grain(g, i, .03); };
+  await Cauly.stage({ width: W, height: H, slides: N, seek: () => {}, showSlide: show });
+})();
+</script>
+</body>
+</html>

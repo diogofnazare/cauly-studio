@@ -1,0 +1,31 @@
+{
+  "slides": [
+    {
+      "tipo": "tipo",
+      "fundo": "paper",
+      "topo": 380,
+      "titulo": {
+        "v": "toda paciente te conta alguma coisa que você só vai precisar __daqui a três semanas.__",
+        "fs": 82
+      },
+      "texto": {
+        "v": "a dúvida é onde isso vai estar\nno dia em que você for prescrever.",
+        "fs": 36
+      }
+    }
+  ],
+  "linha": [
+    {
+      "s": 0,
+      "x": 122,
+      "y": 790
+    },
+    {
+      "s": 0,
+      "x": 122,
+      "y": 1030,
+      "ponto": true
+    }
+  ],
+  "linha_cor": "var(--moss)"
+}
