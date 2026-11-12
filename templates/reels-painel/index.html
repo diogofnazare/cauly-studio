@@ -167,11 +167,12 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       const a = ease.out(P(t, cf.at ?? 0, .6));
       let dx = 0, dy = 0, dr = 0;
       if (cf.de) { const u = ease.inOut(P(t, cf.de.t0, cf.de.t1 - cf.de.t0)); dx = (cf.de.x - cf.x) * (1 - u); dy = (cf.de.y - cf.y) * (1 - u); dr = (cf.de.r || 0) * (1 - u); }
-      if (nt) { const k = P(t, cf.notif.t, .35), sai = P(t, cf.notif.t + (cf.notif.d || 2), .4); nt.style.opacity = ease.out(k) * (1 - sai); nt.style.transform = `translateY(${(1 - ease.out(k)) * -24}px)`; }
       // área segura: cartão que sai para a faixa da interface (topo < 220, base > 1420) apaga
-      const sTop = CY + (cf.y - cf.h / 2 - c.y) * c.z, sBot = CY + (cf.y + cf.h / 2 - c.y) * c.z;
-      const sL = W / 2 + (cf.x - cf.w / 2 - c.x) * c.z, sR = W / 2 + (cf.x + cf.w / 2 - c.x) * c.z;
-      const vis = clamp((sTop - 140) / 80, 0, 1) * clamp((1500 - sBot) / 80, 0, 1) * clamp((sL + 20) / 60, 0, 1) * clamp((1100 - sR) / 60, 0, 1);
+      const sTop = CY + (cf.y + dy - cf.h / 2 - c.y) * c.z, sBot = CY + (cf.y + dy + cf.h / 2 - c.y) * c.z;
+      const sL = W / 2 + (cf.x + dx - cf.w / 2 - c.x) * c.z, sR = W / 2 + (cf.x + dx + cf.w / 2 - c.x) * c.z;
+      const visS = clamp((sTop - 140) / 80, 0, 1) * clamp((1500 - sBot) / 80, 0, 1) * clamp((sL + 20) / 60, 0, 1) * clamp((1100 - sR) / 60, 0, 1);
+      const vis = Math.max(visS, clamp((bx + by - 4) / 8, 0, 1));
+      if (nt) { const k = P(t, cf.notif.t, .35), sai = P(t, cf.notif.t + (cf.notif.d || 2), .4); nt.style.opacity = ease.out(k) * (1 - sai); nt.style.transform = `translateY(${(1 - ease.out(k)) * -24}px)`; }
       e.style.opacity = a * vis; e.style.transform = `translate(${dx}px, ${dy + (1 - a) * 40}px) rotate(${dr}deg) scale(${.97 + .03 * a})`;
       let on = 0; for (const [t0, t1] of cf.ativo || []) on = Math.max(on, P(t, t0, .4) * (1 - P(t, t1, .5)));
       const pulso = on * (.75 + .25 * Math.sin((t - (cf.ativo?.[0]?.[0] || 0)) * 3.2));
