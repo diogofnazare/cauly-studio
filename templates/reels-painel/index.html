@@ -16,7 +16,7 @@ html, body { margin: 0; }
 #frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); color: var(--paper); }
 #fundo { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 55% at 50% 45%, #1A1C18 0%, var(--night) 70%); }
 #mundo { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform, filter; }
-.cartao { position: absolute; border-radius: 34px; background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.04));
+.cartao { position: absolute; border-radius: 34px; background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.04)), var(--night);
   border: 1.5px solid rgba(255,255,255,.16); box-shadow: 0 40px 80px rgba(0,0,0,.45); }
 .cartao .rot { position: absolute; left: 40px; top: 32px; font: 500 30px var(--sans); color: rgba(255,255,255,.62); letter-spacing: .01em; }
 .cartao .rot b { font-weight: 600; color: var(--green-soft); margin-right: 12px; }
@@ -43,6 +43,15 @@ html, body { margin: 0; }
 .row .v { font-weight: 500; }
 .esq { height: 22px; border-radius: 11px; background: rgba(255,255,255,.07); margin: 22px 0; }
 .tag { position: absolute; right: 40px; top: 30px; font: 600 18px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+.grade { position: absolute; left: -6000px; top: -6000px; width: 12000px; height: 12000px; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255,255,255,.09) 2.2px, transparent 2.6px); background-size: 64px 64px; }
+.notif { position: absolute; left: 40px; top: -96px; display: flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 40px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); font: 500 26px var(--sans); color: rgba(255,255,255,.85); opacity: 0; white-space: nowrap; }
+.notif::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--green-soft); box-shadow: 0 0 14px var(--green-soft); }
+.it .car { position: absolute; top: 18%; width: 3px; height: 64%; background: var(--green-soft); opacity: 0; }
+.fant { position: absolute; border-radius: 30px; border: 2.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); }
+.fant i { position: absolute; left: 40px; height: 20px; border-radius: 10px; background: rgba(255,255,255,.08); }
+.fant b { position: absolute; left: 40px; top: 36px; width: 120px; height: 20px; border-radius: 10px; background: rgba(221,227,215,.22); }
 svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
 /* tela */
 #leg { position: absolute; left: 90px; right: 90px; top: 1290px; height: 120px; text-align: center; font: 500 46px/1.25 var(--sans); color: var(--paper); letter-spacing: -.005em; }
@@ -78,18 +87,32 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
   const el = (tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (css) Object.assign(e.style, css); return e; };
   const mundo = $("#mundo");
 
+  mundo.appendChild(el("div", "grade"));
+  // ---------- fantasmas: outros painéis iguais, de outras pacientes ----------
+  const FT = [];
+  for (const g of D.fantasmas || []) {
+    const grp = el("div", null, null, { position: "absolute", left: g.x + "px", top: g.y + "px", transform: `scale(${g.s || 1})`, transformOrigin: "0 0" });
+    for (const [x, y] of [[-470, -620], [470, -620], [-470, 520], [470, 520]]) {
+      const f = el("div", "fant", null, { left: x - 390 + "px", top: y - 310 + "px", width: "780px", height: "620px" });
+      f.appendChild(el("b")); [130, 200, 270].forEach((t, k) => f.appendChild(el("i", null, null, { top: t + "px", width: [480, 560, 380][k] + "px" })));
+      grp.appendChild(f);
+    }
+    mundo.appendChild(grp); FT.push({ grp, g });
+  }
   // ---------- cartões ----------
   const C = {};
   for (const c of D.cartoes) {
     const e = el("div", "cartao", null, { left: c.x - c.w / 2 + "px", top: c.y - c.h / 2 + "px", width: c.w + "px", height: c.h + "px" });
+    if (c.zi) e.style.zIndex = c.zi;
     e.appendChild(el("div", "rot", `<b>${c.num || ""}</b>${c.rotulo || ""}`));
     if (c.tag) e.appendChild(el("div", "tag", c.tag));
     const corpo = el("div", "corpo"); e.appendChild(corpo);
     const br = el("div", "brilho"); e.appendChild(br);
-    const itens = (c.itens || []).map(it => { const n = el("div", "it " + (it.cls || ""), it.html); corpo.appendChild(n); return { n, it }; });
+    const itens = (c.itens || []).map(it => { const n = el("div", "it " + (it.cls || ""), it.html); corpo.appendChild(n); let car = null; if (it.rev) { car = el("span", "car"); n.appendChild(car); } return { n, it, car }; });
+    const nt = c.notif ? el("div", "notif", c.notif.txt) : null; if (nt) e.appendChild(nt);
     // onda de áudio determinística
     e.querySelectorAll(".onda").forEach(o => { for (let k = 0; k < 34; k++) { const h = 14 + 40 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * .43)); o.appendChild(el("span", null, null, { height: h + "px" })); } });
-    mundo.appendChild(e); C[c.id] = { e, c, br, itens };
+    mundo.appendChild(e); C[c.id] = { e, c, br, itens, nt };
   }
 
   // ---------- linhas ----------
@@ -101,8 +124,10 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     p.setAttribute("fill", "none"); p.setAttribute("stroke-width", l.esp || 3); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
     p.style.stroke = l.cor === "acento" ? "var(--green-soft)" : "rgba(255,255,255,.55)";
     svg.appendChild(p);
+    const gh = p.cloneNode(); gh.style.stroke = "rgba(255,255,255,.28)"; gh.setAttribute("stroke-width", 2); gh.style.strokeDasharray = "6 14"; gh.style.opacity = 0; svg.insertBefore(gh, p);
     const dot = document.createElementNS(ns, "circle"); dot.setAttribute("r", 9); dot.style.fill = p.style.stroke; svg.appendChild(dot);
-    return { p, dot, l, len: 0 };
+    const pul = [0, 1, 2].map(() => { const c = document.createElementNS(ns, "circle"); c.setAttribute("r", 7); c.style.fill = "var(--green-soft)"; c.style.filter = "drop-shadow(0 0 8px rgba(221,227,215,.9))"; c.style.opacity = 0; svg.appendChild(c); return c; });
+    return { p, gh, dot, pul, l, len: 0 };
   });
 
   // ---------- legenda ----------
@@ -138,22 +163,29 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
 
     // cartões: entrada, itens e brilho de ativo
     for (const id in C) {
-      const { e, c: cf, br, itens } = C[id];
+      const { e, c: cf, br, itens, nt } = C[id];
       const a = ease.out(P(t, cf.at ?? 0, .6));
+      let dx = 0, dy = 0, dr = 0;
+      if (cf.de) { const u = ease.inOut(P(t, cf.de.t0, cf.de.t1 - cf.de.t0)); dx = (cf.de.x - cf.x) * (1 - u); dy = (cf.de.y - cf.y) * (1 - u); dr = (cf.de.r || 0) * (1 - u); }
+      if (nt) { const k = P(t, cf.notif.t, .35), sai = P(t, cf.notif.t + (cf.notif.d || 2), .4); nt.style.opacity = ease.out(k) * (1 - sai); nt.style.transform = `translateY(${(1 - ease.out(k)) * -24}px)`; }
       // área segura: cartão que sai para a faixa da interface (topo < 220, base > 1420) apaga
       const sTop = CY + (cf.y - cf.h / 2 - c.y) * c.z, sBot = CY + (cf.y + cf.h / 2 - c.y) * c.z;
-      const vis = clamp((1400 - sTop) / 160, 0, 1) * clamp((sBot - 240) / 160, 0, 1);
-      e.style.opacity = a * vis; e.style.transform = `translateY(${(1 - a) * 40}px) scale(${.97 + .03 * a})`;
+      const sL = W / 2 + (cf.x - cf.w / 2 - c.x) * c.z, sR = W / 2 + (cf.x + cf.w / 2 - c.x) * c.z;
+      const vis = clamp((sTop - 140) / 80, 0, 1) * clamp((1500 - sBot) / 80, 0, 1) * clamp((sL + 20) / 60, 0, 1) * clamp((1100 - sR) / 60, 0, 1);
+      e.style.opacity = a * vis; e.style.transform = `translate(${dx}px, ${dy + (1 - a) * 40}px) rotate(${dr}deg) scale(${.97 + .03 * a})`;
       let on = 0; for (const [t0, t1] of cf.ativo || []) on = Math.max(on, P(t, t0, .4) * (1 - P(t, t1, .5)));
       const pulso = on * (.75 + .25 * Math.sin((t - (cf.ativo?.[0]?.[0] || 0)) * 3.2));
       br.style.opacity = pulso; e.style.borderColor = `rgba(255,255,255,${.12 + .1 * on})`;
-      for (const { n, it } of itens) {
+      for (const { n, it, car } of itens) { if (car) it._car = car;
         const p = ease.out(P(t, it.at ?? 0, .5));
         n.style.opacity = p; n.style.transform = `translateY(${(1 - p) * 18}px)`;
+        if (it.rev) { const r = P(t, it.at, it.rev); n.style.clipPath = r >= 1 ? "none" : `inset(-10px ${(1 - r) * 100}% -10px -10px)`; n.style.transform = "none"; n.style.opacity = t >= it.at ? 1 : 0;
+          it._car.style.left = r * 100 + "%"; it._car.style.opacity = r > 0 && r < 1 ? 1 : 0; }
         n.querySelectorAll(".sub").forEach(s => { const at = +s.dataset.at || it.at; s.style.setProperty("--p", ease.inOut(P(t, at, .7)) * 100 + "%"); });
         n.querySelectorAll(".onda").forEach(o => { let f = 0; for (const j of o.dataset.j.split(";")) { const [t0, t1] = j.split(",").map(Number); if (t >= t0) f = clamp((t - t0) / (t1 - t0), 0, 1); } [...o.children].forEach((s, k, arr) => s.classList.toggle("on", k / arr.length < f)); });
       }
     }
+    for (const { grp, g } of FT) { const a = ease.out(P(t, g.at, .6)) * (1 - P(t, g.sai ?? 1e9, .5)); grp.style.opacity = a; grp.style.transform = `scale(${(g.s || 1) * (.92 + .08 * a)})`; }
     // linhas que se desenham (ate < 1 para a linha parar no meio)
     for (const o of L) {
       let u = ease.inOut(P(t, o.l.at, o.l.dur || 1.2)) * (o.l.ate ?? 1);
@@ -162,6 +194,15 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       const q = o.p.getPointAtLength(o.len * u); o.dot.setAttribute("cx", q.x); o.dot.setAttribute("cy", q.y);
       o.dot.style.opacity = u > 0.001 ? 1 : 0;
       o.p.style.opacity = u > 0 ? 1 : 0;
+      const ate = o.l.ate ?? 1, fim = o.l.at + (o.l.dur || 1.2);
+      // linha que parou: rota tracejada até o destino e ponto piscando
+      if (ate < 1) { const fal = P(t, fim, .5) * (o.l.completa != null ? 1 - P(t, o.l.completa + .6, .3) : 1); o.gh.style.opacity = fal;
+        if (t > fim && (o.l.completa == null || t < o.l.completa)) o.dot.style.opacity = .35 + .65 * Math.abs(Math.cos((t - fim) * 4)); }
+      // pulsos correndo pela linha quando ela chega inteira
+      const cheia = u >= .999 ? (o.l.completa != null ? o.l.completa + .9 : fim) : Infinity;
+      o.pul.forEach((c, k) => { if (t < cheia) { c.style.opacity = 0; return; }
+        const f = ((t - cheia) / 1.1 + k / 3) % 1; const q2 = o.p.getPointAtLength(o.len * f);
+        c.setAttribute("cx", q2.x); c.setAttribute("cy", q2.y); c.style.opacity = Math.sin(f * Math.PI) * clamp((t - cheia) / .3, 0, 1); });
     }
     // legenda: bloco atual, palavra entra quando é dita
     const b = blocos.find(b => t >= b.ini && t < b.fim);
