@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Reels painel</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* REELS DO PADRÃO V2 (12/11/2026, docs/padrao-uau.md seção 6). "Um mundo por vídeo": um painel único com áreas
+   numeradas; uma câmera (x, y, zoom) visita cada área com desfoque de movimento proporcional à velocidade;
+   tudo se monta na palavra dita; um acento só (musgo claro) com brilho; legenda no tempo da voz, posição fixa.
+   Função pura de t. python engine/render.py video templates/reels-painel --data briefs/pilotos/X.json --out out/X.mp4
+   Brief: { dur, tema, camera:[{t,x,y,z}], cartoes:[{id,x,y,w,h,num,rotulo,ativo:[t0,t1],at,itens:[{html,at,cls}]}],
+            linhas:[{pts:[[x,y]..], at, dur, ate?}], legenda:[{t,w,fim?}], cta:{at,palavra} } */
+html, body { margin: 0; }
+#frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); color: var(--paper); }
+#fundo { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 55% at 50% 45%, #1A1C18 0%, var(--night) 70%); }
+#mundo { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform, filter; }
+.cartao { position: absolute; border-radius: 34px; background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.04));
+  border: 1.5px solid rgba(255,255,255,.16); box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+.cartao .rot { position: absolute; left: 40px; top: 32px; font: 500 30px var(--sans); color: rgba(255,255,255,.62); letter-spacing: .01em; }
+.cartao .rot b { font-weight: 600; color: var(--green-soft); margin-right: 12px; }
+.cartao .brilho { position: absolute; inset: -2px; border-radius: 36px; border: 2px solid var(--green-soft); opacity: 0;
+  box-shadow: 0 0 40px rgba(221,227,215,.35), inset 0 0 30px rgba(221,227,215,.08); pointer-events: none; }
+.cartao .corpo { position: absolute; left: 40px; right: 40px; top: 100px; bottom: 40px; }
+.it { position: relative; will-change: opacity, transform; }
+/* conteúdos */
+.lin { font: 400 38px/1.35 var(--sans); color: rgba(255,255,255,.88); padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.lin.mut { color: rgba(255,255,255,.45); font-size: 26px; border: 0; padding: 0 0 10px; }
+.sub { position: relative; white-space: nowrap; }
+.sub i { position: absolute; left: 0; bottom: -4px; height: 3px; background: var(--green-soft); border-radius: 2px; width: var(--p, 0%); font-style: normal; }
+.audio { display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,.07); border-radius: 26px; padding: 22px 26px; }
+.audio .play { width: 56px; height: 56px; border-radius: 50%; background: var(--green-soft); display: grid; place-items: center; flex: none; }
+.audio .play::after { content: ""; border-left: 18px solid var(--night); border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px; }
+.audio .onda { display: flex; align-items: center; gap: 5px; height: 60px; flex: 1; }
+.audio .onda span { width: 6px; border-radius: 3px; background: rgba(255,255,255,.35); }
+.audio .onda span.on { background: var(--green-soft); }
+.audio .dur { font: 500 24px var(--sans); color: rgba(255,255,255,.55); }
+.trans { font: 400 36px/1.35 var(--sans); color: rgba(255,255,255,.88); margin-top: 26px; }
+.trans .q { color: rgba(255,255,255,.45); }
+.row { display: flex; justify-content: space-between; font: 400 36px var(--sans); color: rgba(255,255,255,.75); padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.row.alvo { color: var(--paper); }
+.row .v { font-weight: 500; }
+.esq { height: 22px; border-radius: 11px; background: rgba(255,255,255,.07); margin: 22px 0; }
+.tag { position: absolute; right: 40px; top: 30px; font: 600 18px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
+/* tela */
+#leg { position: absolute; left: 90px; right: 90px; top: 1290px; height: 120px; text-align: center; font: 500 46px/1.25 var(--sans); color: var(--paper); letter-spacing: -.005em; }
+#leg span { opacity: 0; }
+#leg span.k { color: var(--green-soft); }
+#cta { position: absolute; left: 110px; right: 110px; top: 820px; opacity: 0; }
+#cta .campo { display: flex; align-items: center; gap: 22px; border: 1.5px solid rgba(255,255,255,.2); border-radius: 60px; padding: 28px 34px; font: 500 40px var(--sans); }
+#cta .av { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.1); flex: none; }
+#cta .cur { display: inline-block; width: 3px; height: 44px; background: var(--green-soft); vertical-align: middle; margin-left: 4px; }
+#cta .pub { margin-left: auto; color: var(--green-soft); font-size: 34px; opacity: .4; }
+#marca { position: absolute; left: 0; right: 0; top: 1120px; display: flex; justify-content: center; opacity: 0; }
+#marca .logo-lockup { font-size: 64px; }
+#veu { position: absolute; inset: 0; background: var(--night); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="fundo"></div>
+  <div id="mundo"></div>
+  <div id="veu"></div>
+  <div id="cta"><div class="campo"><div class="av"></div><span id="ctxt"></span><span class="cur"></span><span class="pub">Publicar</span></div></div>
+  <div id="marca"></div>
+  <div id="leg"></div>
+</div>
+<canvas class="grain screen" id="grain"></canvas>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<script src="../../engine/runtime.js"></script>
+<script>
+(async () => {
+  const D = await Cauly.loadData({});
+  const { $, clamp, lerp, ease, logo } = Cauly; const base = "../../";
+  const W = 1080, H = 1920, CY = 900;          // centro da câmera na tela (acima do centro: legenda embaixo)
+  const el = (tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (css) Object.assign(e.style, css); return e; };
+  const mundo = $("#mundo");
+
+  // ---------- cartões ----------
+  const C = {};
+  for (const c of D.cartoes) {
+    const e = el("div", "cartao", null, { left: c.x - c.w / 2 + "px", top: c.y - c.h / 2 + "px", width: c.w + "px", height: c.h + "px" });
+    e.appendChild(el("div", "rot", `<b>${c.num || ""}</b>${c.rotulo || ""}`));
+    if (c.tag) e.appendChild(el("div", "tag", c.tag));
+    const corpo = el("div", "corpo"); e.appendChild(corpo);
+    const br = el("div", "brilho"); e.appendChild(br);
+    const itens = (c.itens || []).map(it => { const n = el("div", "it " + (it.cls || ""), it.html); corpo.appendChild(n); return { n, it }; });
+    // onda de áudio determinística
+    e.querySelectorAll(".onda").forEach(o => { for (let k = 0; k < 34; k++) { const h = 14 + 40 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * .43)); o.appendChild(el("span", null, null, { height: h + "px" })); } });
+    mundo.appendChild(e); C[c.id] = { e, c, br, itens };
+  }
+
+  // ---------- linhas ----------
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg"); svg.id = "linhas"; mundo.appendChild(svg);
+  const L = (D.linhas || []).map(l => {
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", l.pts.map((q, k) => (k ? "L" : "M") + q[0] + " " + q[1]).join(" "));
+    p.setAttribute("fill", "none"); p.setAttribute("stroke-width", l.esp || 3); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
+    p.style.stroke = l.cor === "acento" ? "var(--green-soft)" : "rgba(255,255,255,.55)";
+    svg.appendChild(p);
+    const dot = document.createElementNS(ns, "circle"); dot.setAttribute("r", 9); dot.style.fill = p.style.stroke; svg.appendChild(dot);
+    return { p, dot, l, len: 0 };
+  });
+
+  // ---------- legenda ----------
+  const leg = $("#leg");
+  const blocos = []; let cur = null;
+  for (const w of D.legenda || []) { if (!cur || w.novo) { cur = { ws: [] }; blocos.push(cur); } cur.ws.push(w); }
+  blocos.forEach((b, i) => { b.ini = b.ws[0].t; b.fim = (blocos[i + 1] ? blocos[i + 1].ws[0].t : D.dur) - 0.12; if (b.ws[b.ws.length - 1].fim) b.fim = b.ws[b.ws.length - 1].fim; });
+
+  logo($("#marca"), base, "light");
+  await document.fonts.ready;
+  L.forEach(o => { o.len = o.p.getTotalLength(); o.p.style.strokeDasharray = o.len; });
+
+  // ---------- câmera ----------
+  const K = D.camera;
+  function cam(t) {
+    if (t <= K[0].t) return K[0];
+    for (let i = 0; i < K.length - 1; i++) {
+      const a = K[i], b = K[i + 1];
+      if (t <= b.t) { const u = ease[b.curva || "inOut"]((t - a.t) / (b.t - a.t)); return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), u)) }; }
+    }
+    const z = K[K.length - 1]; return { x: z.x, y: z.y, z: z.z * (1 + (D.deriva || 0.012) * (t - z.t)) };
+  }
+  const P = (t, at, d = 0.45) => clamp((t - at) / d, 0, 1);
+
+  function seek(t) {
+    // câmera + desfoque de movimento (velocidade na tela, px por quadro)
+    const c = cam(t), c0 = cam(Math.max(0, t - 1 / 30));
+    const vx = (c.x - c0.x) * c.z, vy = (c.y - c0.y) * c.z, vz = Math.abs(Math.log(c.z / c0.z)) * 900;
+    const bx = Math.min(Math.abs(vx) * .35 + vz * .25, 26), by = Math.min(Math.abs(vy) * .35 + vz * .25, 26);
+    mundo.style.transform = `translate(${W / 2}px, ${CY}px) scale(${c.z}) translate(${-c.x}px, ${-c.y}px)`;
+    $("#mbg").setAttribute("stdDeviation", `${(bx / c.z).toFixed(2)} ${(by / c.z).toFixed(2)}`);
+    mundo.style.filter = bx + by > .4 ? "url(#mb)" : "none";
+
+    // cartões: entrada, itens e brilho de ativo
+    for (const id in C) {
+      const { e, c: cf, br, itens } = C[id];
+      const a = ease.out(P(t, cf.at ?? 0, .6));
+      e.style.opacity = a; e.style.transform = `translateY(${(1 - a) * 40}px) scale(${.97 + .03 * a})`;
+      let on = 0; for (const [t0, t1] of cf.ativo || []) on = Math.max(on, P(t, t0, .4) * (1 - P(t, t1, .5)));
+      const pulso = on * (.75 + .25 * Math.sin((t - (cf.ativo?.[0]?.[0] || 0)) * 3.2));
+      br.style.opacity = pulso; e.style.borderColor = `rgba(255,255,255,${.12 + .1 * on})`;
+      for (const { n, it } of itens) {
+        const p = ease.out(P(t, it.at ?? 0, .5));
+        n.style.opacity = p; n.style.transform = `translateY(${(1 - p) * 18}px)`;
+        n.querySelectorAll(".sub").forEach(s => { const at = +s.dataset.at || it.at; s.style.setProperty("--p", ease.inOut(P(t, at, .7)) * 100 + "%"); });
+        n.querySelectorAll(".onda").forEach(o => { let f = 0; for (const j of o.dataset.j.split(";")) { const [t0, t1] = j.split(",").map(Number); if (t >= t0) f = clamp((t - t0) / (t1 - t0), 0, 1); } [...o.children].forEach((s, k, arr) => s.classList.toggle("on", k / arr.length < f)); });
+      }
+    }
+    // linhas que se desenham (ate < 1 para a linha parar no meio)
+    for (const o of L) {
+      const u = ease.inOut(P(t, o.l.at, o.l.dur || 1.2)) * (o.l.ate ?? 1);
+      o.p.style.strokeDashoffset = o.len * (1 - u);
+      const q = o.p.getPointAtLength(o.len * u); o.dot.setAttribute("cx", q.x); o.dot.setAttribute("cy", q.y);
+      o.dot.style.opacity = u > 0.001 ? 1 : 0;
+      o.p.style.opacity = u > 0 ? 1 : 0;
+    }
+    // legenda: bloco atual, palavra entra quando é dita
+    const b = blocos.find(b => t >= b.ini && t < b.fim);
+    const key = b ? b.ini : -1;
+    if (leg.dataset.k != key) { leg.innerHTML = b ? b.ws.map(w => `<span class="${w.k ? "k" : ""}">${w.w}</span>`).join(" ") : ""; leg.dataset.k = key; }
+    if (b) [...leg.children].forEach((s, k) => { s.style.opacity = ease.out(P(t, b.ws[k].t, .16)); });
+    // fecho: véu, campo de comentário digitando, marca
+    if (D.cta) {
+      const a = D.cta.at, pal = D.cta.palavra || "";
+      $("#veu").style.opacity = .82 * ease.inOut(P(t, a, .6));
+      const ca = ease.out(P(t, a + .3, .5)); $("#cta").style.opacity = ca; $("#cta").style.transform = `translateY(${(1 - ca) * 30}px)`;
+      const nch = Math.floor(clamp((t - a - .9) / .09, 0, pal.length)); $("#ctxt").textContent = pal.slice(0, nch);
+      $(".cur").style.opacity = (Math.floor(t * 2.2) % 2 === 0 || nch < pal.length) ? 1 : 0;
+      $(".pub").style.opacity = nch >= pal.length && pal ? 1 : .4;
+      $("#marca").style.opacity = ease.out(P(t, a + 1.6, .6));
+    }
+    Cauly.grain($("#grain"), Math.floor(t * 12), .035);
+  }
+  const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; $("#frame").appendChild(g);
+  await Cauly.stage({ width: W, height: H, duration: D.dur, fps: 30, seek, posterAt: D.poster ?? 4 });
+})();
+</script>
+</body>
+</html>
