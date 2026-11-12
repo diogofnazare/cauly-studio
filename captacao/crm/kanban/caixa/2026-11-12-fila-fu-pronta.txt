@@ -1,0 +1,100 @@
+@nutrithaimartins|email_passou|email|Oi, Thai, acabamos não fechando o convite da nossa conversa. Podemos marcar 20 minutos amanhã às 9h30 ou segunda às 15h30? Se puder, me passa seu e-mail para eu mandar o convite.
+@nutri.solangearaujo|d1|desmarcou|Tranquilo, Solange. Fica melhor amanhã às 9h30 ou segunda às 16h?
+@nutripalomaquintao|d1|desmarcou|Tranquilo, Paloma. Fica melhor amanhã às 10h30 ou segunda às 17h30?
+@nutri.fernandavimercati|d1|desmarcou|Tranquilo, Fernanda. Fica melhor amanhã às 9h30 ou segunda às 17h?
+@catiasouza.nutri|n1|nao_compareceu|Oi, Catia, acho que o horário de hoje acabou apertando, sem problema. Consigo amanhã às 10h ou segunda às 15h; qual fica melhor?
+@gionalinutri|n2|nao_compareceu|Oi, Giovana, ainda quero te mostrar, são só 20 minutos. Pode ser amanhã às 9h ou segunda às 15h30?
+@nutridani.fava|p1|parou|Oi, Daniela, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h30 ou segunda às 16h30. Algum funciona?
+@nutriatsonbarbosa|p1|parou|Oi, Atson, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h ou segunda às 15h30. Algum funciona?
+@nutri.laylabarros|p1|parou|Oi, Layla, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 16h. Algum funciona?
+@vanessasantos.nutricao|p1|parou|Oi, Vanessa, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou segunda às 17h30?
+@nutritatianasouza|p1|parou|Oi, Tati, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 14h30. Algum funciona?
+@nutri.mariaizabel|p2|parou|Oi, Maria. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri_rmiguelsaraiva|p1|parou|Oi, Rafael, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h ou segunda às 14h30. Algum funciona?
+@mariagabriela.nutri|p1|parou|Oi, Maria, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 16h30. Algum funciona?
+@dudaandradenutri|p1|parou|Oi, Duda, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h30 ou segunda às 17h30. Algum funciona?
+@anacarolnutri|p2|parou|Oi, Ana. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@annapaulaliberato|p2|parou|Oi, Anna. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@leticiahriguete|p2|parou|Oi, Letícia. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@madu_nutricao|p2|parou|Oi, Madu. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@naiana_l|p2|parou|Oi, Naiana, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@natashanavarronutri|p2|parou|Oi, Natasha. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri.iaradipp|p2|parou|Oi, Iara. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri.ismaelbonfim|p2|parou|Oi, Ismael. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri.marinavictoria|p2|parou|Oi, Marina. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutricionista_luanasantos|p2|parou|Oi, Luana. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@thaina_fmartins|p2|parou|Oi, Thainá. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri.veridianasass|p2|parou|Oi, Veridiana. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@gelismarafernandesnutri|p2|parou|Oi, Gelismara. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@andressalr_nutri|p2|parou|Oi, Andressa. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutrimarischuhli|p2|parou|Oi, Mari. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@kmilanutricap|p2|parou|Oi, Camila. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@henrique_teixeira.nutri|p1|parou|Oi, Henrique, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h ou segunda às 15h. Algum funciona?
+@nutri.fabiolanascimento|p2|parou|Oi, Fabíola. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@adriana_amorim.nutri|p2|parou|Oi, Adriana. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@carlenapupa.nutri|p1|parou|Oi, Carlena, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 16h. Algum funciona?
+@nutriclaragameiro|p1|parou|Oi, Clara, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 9h30 ou segunda às 16h?
+@josianealves.nutri|p1|parou|Oi, Josiane, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 16h30. Algum funciona?
+@nutri.fabianaoliveira|p1|parou|Oi, Fabiana, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h ou segunda às 15h. Algum funciona?
+@nutriizadiniz|p1|parou|Oi, Iza, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h ou segunda às 15h. Algum funciona?
+@amandaf_nutri|p1|parou|Oi, Amanda, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 16h. Algum funciona?
+@regina.nutrioncologica|p1|parou|Oi, Regina, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h30 ou segunda às 15h. Algum funciona?
+@nutri.carolbrito|p1|parou|Oi, Carol, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h30 ou segunda às 15h30. Algum funciona?
+@nutrinakashigue|p1|parou|Oi, Renata, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h ou segunda às 17h30. Algum funciona?
+@joaogantoisnutri|p1|parou|Oi, João, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 9h30 ou segunda às 16h?
+@nutri.graziellenascimento|p1|parou|Oi, Grazielle, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 15h. Algum funciona?
+@regianenutriesaude|p1|parou|Oi, Regiane, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou segunda às 15h30?
+@drakerollenkecthcya|p1|parou|Oi, Kerollen, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h ou segunda às 14h30. Algum funciona?
+@nutricionistamatheus|p1|parou|Oi, Matheus, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou segunda às 16h?
+@eduardameneses.nutri|p1|parou|Oi, Eduarda, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 16h. Algum funciona?
+@isapiresnutri|p1|parou|Oi, Isadora, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 17h. Algum funciona?
+@dayaneribeironutri|p1|parou|Oi, Dayane, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 9h30 ou segunda às 14h30?
+@nutri.ingridmarcele|p1|parou|Oi, Ingrid, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 14h30. Algum funciona?
+@nutrilauravl|p1|parou|Oi, Laura, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 9h30 ou segunda às 14h30?
+@tainahguimaraesnutri|p1|parou|Oi, Tainah, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 17h30. Algum funciona?
+@nutrigeisianesantos|p1|parou|Oi, Geisiane, separei dois horários para te mostrar, são 20 minutos: amanhã às 10h ou segunda às 15h. Algum funciona?
+@nutrilararocha|p1|parou|Oi, Lara, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou segunda às 16h?
+@laraanutricionista|p1|parou|Oi, Ana, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h ou segunda às 16h30. Algum funciona?
+@nutri.simonestrack|p1|parou|Oi, Simone, separei dois horários para te mostrar, são 20 minutos: amanhã às 9h ou segunda às 17h. Algum funciona?
+@nutri_nayarahemerly|p1|parou|Oi, Nayara, retomando nossa conversa: te mostro em 20 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 9h30 ou segunda às 17h?
+@alineveras_nutri|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@amanda_uma_nutri_foradopadrao|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@anacarolinadias.nutri|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@anutricionistajessica|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@carolgrippnutri|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@ceaneoliveira.nutri|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@daianeribeiro_nutri|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@fernandaoliveira.nutri|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@gizelibarretonutricionista|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@meridiananutricionista|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@nutri.danirocha|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@nutri.ingridfer|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutri.jaquefonseca|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@nutri.prinunes|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@nutri_andrenatividade|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutri_sandrav.eising|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutriceicamelo|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutridanipressutto_celiaca|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutrijeniferbocardi|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@nutrilaysfranco|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@nutriveramedeiros|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@walyson.nutri|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@adriana.ferreira.nutri|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@aline.marques.nutri|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@andreabucinonutricionista|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@angelicarodriguesnutri|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@daniella.nutricionista|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@draednarochanutri|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@drafabiabitencourt.nutri|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@jessica.chavesnutri|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@jullialadeira.nutri|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@mariaklaranutri|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@morgannanutricionista|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutri.angelapaixao|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@nutri_simonetomaz|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutricarolinerodrigues|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutrieridanberte|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@nutrifrancianesoares|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutrijessicajardim|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@nutrimais.reeducacao|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@nutriraquelcustodio|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
