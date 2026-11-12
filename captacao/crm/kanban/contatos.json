@@ -25114,7 +25114,7 @@
   "ordem": 1365,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:19:00Z",
-  "etapa": "horario_aceito",
+  "etapa": "reuniao",
   "historico": [
    {
     "etapa": "enviada",
@@ -25133,6 +25133,12 @@
     "em": "2026-11-11T21:48:28Z",
     "por": "auto",
     "motivo": "horário proposto, falta e-mail ou nossa confirmação (direct)"
+   },
+   {
+    "etapa": "reuniao",
+    "em": "2026-11-12T13:50:47Z",
+    "por": "auto",
+    "motivo": "reunião encontrada (direct)"
    }
   ],
   "n_nossas": 5,
@@ -25145,9 +25151,9 @@
   ],
   "resumo": "Aceitou 14h30 (provável 12/11) e mandou e-mail 18h34; falta nosso \"marcado/convite enviado\"",
   "lido_em": "2026-11-11T21:48:28Z",
-  "reuniao_em": "2026-11-12 14:30",
+  "reuniao_em": "2026-11-12 13:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "aceitou 14h30 e mandou e-mail; falta nosso \"marcado/convite enviado\"",
+  "reuniao_obs": "renegociado 11/11 19h06 de 14h30 para 13h; \"Marcado aqui\"",
   "proposta_em": "2026-11-11",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-11",
@@ -25165,7 +25171,9 @@
   ],
   "o_que_falta": "confirmar o dia e mandar o convite",
   "contexto_em": "2026-11-11T21:48:28Z",
-  "nossas_seguidas": 0
+  "nossas_seguidas": 0,
+  "agendado_em": "2026-11-11",
+  "reuniao_marcada_em": "2026-11-11"
  },
  {
   "h": "andreiaoliveiranutricionista",

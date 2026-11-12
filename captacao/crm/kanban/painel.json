@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-11 18:48",
+ "gerado_em": "2026-11-12 10:50",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -9,7 +9,7 @@
    }
   ]
  },
- "hoje": "2026-11-11",
+ "hoje": "2026-11-12",
  "metas": {
   "conversas_dia": 200,
   "calls_semana": 39
@@ -240,15 +240,15 @@
    "dia_semana": "qua",
    "util": 1,
    "futuro": 0,
-   "hoje": 1,
+   "hoje": 0,
    "semana": "2026-11-09",
    "conversas": 199,
    "nao_entregues": 18,
    "respostas_coorte": 18,
    "segunda_coorte": 15,
    "respostas2_coorte": 9,
-   "calls_coorte": 5,
-   "calls_agendadas": 6,
+   "calls_coorte": 6,
+   "calls_agendadas": 7,
    "sem_email": 0,
    "calls_no_dia": 3,
    "feitas": 0,
@@ -261,8 +261,8 @@
    "data": "2026-11-12",
    "dia_semana": "qui",
    "util": 1,
-   "futuro": 1,
-   "hoje": 0,
+   "futuro": 0,
+   "hoje": 1,
    "semana": "2026-11-09",
    "conversas": 0,
    "nao_entregues": 0,
@@ -271,7 +271,7 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
-   "sem_email": 1,
+   "sem_email": 0,
    "calls_no_dia": 3,
    "feitas": 0,
    "faltou": 0,
@@ -410,6 +410,28 @@
    "desmarcou": 0,
    "a_confirmar": 0,
    "marcadas": 0
+  },
+  {
+   "data": "2026-11-19",
+   "dia_semana": "qui",
+   "util": 1,
+   "futuro": 1,
+   "hoje": 0,
+   "semana": "2026-11-16",
+   "conversas": 0,
+   "nao_entregues": 0,
+   "respostas_coorte": 0,
+   "segunda_coorte": 0,
+   "respostas2_coorte": 0,
+   "calls_coorte": 0,
+   "calls_agendadas": 0,
+   "sem_email": 0,
+   "calls_no_dia": 0,
+   "feitas": 0,
+   "faltou": 0,
+   "desmarcou": 0,
+   "a_confirmar": 0,
+   "marcadas": 0
   }
  ],
  "semanas": [
@@ -433,9 +455,9 @@
    "semana": "2026-11-09",
    "fim": "2026-11-15",
    "conversas": 571,
-   "calls_agendadas": 8,
+   "calls_agendadas": 9,
    "calls_realizadas": 0,
-   "dias_uteis": 3
+   "dias_uteis": 4
   }
  ],
  "calls": [
@@ -572,6 +594,17 @@
    "obs": "mandou e-mail 11/11 06h19; nós \"Marcado aqui\" 08h47"
   },
   {
+   "contato": "@tamyressantosnutri",
+   "nome": "Tamyres Santos",
+   "call_em": "2026-11-12 13:00",
+   "dia": "2026-11-12",
+   "status": "marcada",
+   "marcada_em": "2026-11-11",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "renegociado 11/11 19h06 de 14h30 para 13h; \"Marcado aqui\""
+  },
+  {
    "contato": "@nutriveronicam",
    "nome": "Verônica Machado",
    "call_em": "2026-11-12 13:30",
@@ -592,17 +625,6 @@
    "estimado": 0,
    "email": "confirmado",
    "obs": "era 15h, mudou para 14h30 (dia provável 12/11)"
-  },
-  {
-   "contato": "@tamyressantosnutri",
-   "nome": "Tamyres Santos",
-   "call_em": "2026-11-12 14:30",
-   "dia": "2026-11-12",
-   "status": "marcada",
-   "marcada_em": "2026-11-12",
-   "estimado": 1,
-   "email": "falta",
-   "obs": "aceitou 14h30 e mandou e-mail; falta nosso \"marcado/convite enviado\""
   },
   {
    "contato": "@fredlucena_nutri",
