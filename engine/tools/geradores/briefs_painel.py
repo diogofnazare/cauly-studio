@@ -49,63 +49,119 @@ def main():
             if w.strip(".,?:") in DESTAQUE: item["k"] = True
             leg.append(item); n += 1; k += 1
     cw, ch = 780, 620
+    X = 540                       # meia distância horizontal entre colunas (vão de 300 px entre cartões)
     cta = F[13] - 0.9
+    OV = {"x": 15, "y": 270, "z": 0.45}            # visão geral
+    COL = {"x": X, "y": 220, "z": 0.58}           # coluna da direita: whatsapp + retorno
+    ROW = {"x": 0, "y": 1150, "z": 0.5}           # linha de baixo: e-mail + retorno
+    k = lambda t, o, **kw: {"t": round(t, 3), **o, **kw}
     b = {"dur": round(fim + 2.6, 2) if fim + 2.6 > cta + 3.6 else round(cta + 3.6, 2), "poster": F[2] + 2,
      "camera": [
       {"t": 0, "x": 0, "y": 100, "z": 0.86},
       {"t": F[1] - 0.05, "x": 0, "y": 90, "z": 0.92, "curva": "inOut"},
-      {"t": F[1] + 0.8, "x": 20, "y": 270, "z": 0.48},
-      {"t": F[2] - 0.1, "x": 20, "y": 260, "z": 0.50, "curva": "out"},
-      {"t": F[2] + 0.6, "x": -470, "y": -640, "z": 1.0},
-      {"t": F[3] - 0.3, "x": -470, "y": -620, "z": 1.04, "curva": "out"},
-      {"t": F[3] + 0.3, "x": 470, "y": -640, "z": 1.0},
-      {"t": F[4] - 0.3, "x": 470, "y": -620, "z": 1.04, "curva": "out"},
-      {"t": F[4] + 0.3, "x": -470, "y": 500, "z": 1.0},
-      {"t": F[5] - 0.3, "x": -470, "y": 520, "z": 1.04, "curva": "out"},
-      {"t": F[5] + 0.9, "x": 20, "y": 270, "z": 0.48},
-      {"t": F[6] - 0.05, "x": 20, "y": 265, "z": 0.49, "curva": "out"},
-      {"t": F[6] + 0.35, "x": 20, "y": 230, "z": 0.55, "curva": "out"},
-      {"t": F[7] - 0.1, "x": 20, "y": 230, "z": 0.56, "curva": "out"},
-      {"t": F[7] + 0.5, "x": 20, "y": 200, "z": 0.52},
-      {"t": F[8] + 0.5, "x": 20, "y": 330, "z": 0.52},
-      {"t": F[9] + 0.4, "x": 20, "y": 270, "z": 0.48},
-      {"t": F[10] - 0.05, "x": 20, "y": 265, "z": 0.49, "curva": "out"},
+      k(F[1] + 0.8, OV),
+      k(F[2] - 0.1, OV, z=0.48, curva="out"),
+      {"t": F[2] + 0.6, "x": -X, "y": -640, "z": 1.0},
+      {"t": F[3] - 0.3, "x": -X, "y": -620, "z": 1.04, "curva": "out"},
+      {"t": F[3] + 0.3, "x": X, "y": -640, "z": 1.0},
+      {"t": F[4] - 0.3, "x": X, "y": -620, "z": 1.04, "curva": "out"},
+      {"t": F[4] + 0.3, "x": -X, "y": 500, "z": 1.0},
+      {"t": F[5] - 0.3, "x": -X, "y": 520, "z": 1.04, "curva": "out"},
+      # "No retorno, a nutri abre a ficha para ajustar o plano": close no cartão do retorno, com os 3 campos vazios
+      {"t": F[5] + 0.45, "x": X, "y": 540, "z": 1.0},
+      {"t": F[6] - 0.2, "x": X, "y": 520, "z": 1.04, "curva": "out"},
+      # "Só o primeiro pedaço está lá": abre para o painel, a linha da ficha chega e preenche o 1º campo
+      k(F[6] + 0.45, OV),
+      k(F[7] - 0.2, OV, z=0.48, curva="out"),
+      # "O remédio ficou no áudio": coluna whatsapp + retorno, a linha para no meio
+      k(F[7] + 0.4, COL),
+      k(F[8] - 0.2, COL, z=0.6, curva="out"),
+      # "A ferritina, no e-mail": linha e-mail + retorno, a linha para no meio
+      k(F[8] + 0.4, ROW),
+      k(F[9] - 0.2, ROW, z=0.51, curva="out"),
+      # "E a paciente conta tudo de novo": painel inteiro, as fontes acendem em sequência
+      k(F[9] + 0.45, OV),
+      k(F[10] - 0.05, OV, z=0.47, curva="out"),
       {"t": F[10] + 1.1, "x": 0, "y": -500, "z": 0.19},
       {"t": F[11] - 0.05, "x": 0, "y": -500, "z": 0.20, "curva": "out"},
-      {"t": F[11] + 0.9, "x": 20, "y": 270, "z": 0.48},
-      {"t": cta, "x": 20, "y": 255, "z": 0.52, "curva": "out"},
+      k(F[11] + 0.9, OV),
+      k(cta, OV, z=0.45, curva="out"),
      ],
-     "fantasmas": [{"x": gx, "y": gy, "s": gs, "at": F[10] + 0.35 + k * 0.12, "sai": F[11] + 0.1} for k, (gx, gy, gs) in enumerate(
-       [(-1950, -2050, .9), (1950, 0, .95), (0, -2150, .85), (-1950, 0, .95), (1950, -2050, .9)])],
+     "fantasmas": [{"x": gx, "y": gy, "s": gs, "at": F[10] + 0.35 + j * 0.12, "sai": F[11] + 0.1} for j, (gx, gy, gs) in enumerate(
+       [(-2150, -2050, .9), (2150, 0, .95), (0, -2150, .85), (-2150, 0, .95), (2150, -2050, .9)])],
      "cartoes": [
-      {"id": "c1", "x": -470, "y": -620, "w": cw, "h": ch, "num": "01", "rotulo": "ficha", "at": -1, "zi": 3, "de": {"x": -40, "y": -40, "r": -7, "t0": F[1] - 0.05, "t1": F[1] + 0.75}, "ativo": [[F[2], F[3]], [F[6], F[7]], [F[9], F[9] + 0.5]],
+      {"id": "c1", "x": -X, "y": -620, "w": cw, "h": ch, "num": "01", "rotulo": "ficha", "at": -1, "zi": 3, "de": {"x": -40, "y": -40, "r": -7, "t0": F[1] - 0.05, "t1": F[1] + 0.75},
+       "ativo": [[F[2], F[3]], [F[6], F[7]], [F[9] + 0.1, F[9] + 0.6]],
        "itens": [{"cls": "lin mut", "html": "anotação da consulta", "at": -1},
                  {"cls": "lin", "html": "almoça no trabalho", "at": -1},
                  {"cls": "lin", "html": f"não janta, <span class='sub' data-at='{F[2]+1.9}'>belisca até dormir<i></i></span>", "at": F[2] + 0.6, "rev": 1.1},
                  {"cls": "lin", "html": "treina de manhã", "at": -1}]},
-      {"id": "c2", "x": 470, "y": -620, "w": cw, "h": ch, "num": "02", "rotulo": "whatsapp", "at": -1, "de": {"x": 30, "y": -60, "r": 4, "t0": F[1], "t1": F[1] + 0.8}, "notif": {"t": F[3] + 0.25, "txt": "novo áudio · 0:42", "d": 2.2}, "ativo": [[F[3], F[4]], [F[7], F[8]], [F[9], F[10]]],
+      {"id": "c2", "x": X, "y": -620, "w": cw, "h": ch, "num": "02", "rotulo": "whatsapp", "at": -1, "de": {"x": 30, "y": -60, "r": 4, "t0": F[1], "t1": F[1] + 0.8},
+       "notif": {"t": F[3] + 0.25, "txt": "novo áudio · 0:42", "d": 2.2}, "ativo": [[F[3], F[4]], [F[7], F[8]], [F[9] + 0.5, F[9] + 1.0]],
        "itens": [{"cls": "lin mut", "html": "áudio", "at": -1},
-                 {"cls": "", "html": f"<div class='audio'><div class='play'></div><div class='onda' data-j='{F[3]+0.4},{F[4]-0.4};{F[9]},{F[10]-0.3}'></div><div class='dur'>0:42</div></div>", "at": -1},
+                 {"cls": "", "html": f"<div class='audio'><div class='play'></div><div class='onda' data-j='{F[3]+0.4},{F[4]-0.4};{F[9]+0.5},{F[10]-0.3}'></div><div class='dur'>0:42</div></div>", "at": -1},
                  {"cls": "trans", "html": f"<span class='q'>“</span>comecei um <span class='sub' data-at='{F[3]+2.2}'>remédio novo<i></i></span> essa semana<span class='q'>”</span>", "at": F[3] + 1.2, "rev": 1.2}]},
-      {"id": "c3", "x": -470, "y": 520, "w": cw, "h": ch, "num": "03", "rotulo": "e-mail", "tag": "exemplo", "at": -1, "de": {"x": 0, "y": -20, "r": 9, "t0": F[1] + 0.05, "t1": F[1] + 0.85}, "notif": {"t": F[4] + 0.25, "txt": "novo e-mail · resultado de exame", "d": 2.2}, "ativo": [[F[4], F[5]], [F[8], F[9] + 1.0]],
+      {"id": "c3", "x": -X, "y": 520, "w": cw, "h": ch, "num": "03", "rotulo": "e-mail", "tag": "exemplo", "at": -1, "de": {"x": 0, "y": -20, "r": 9, "t0": F[1] + 0.05, "t1": F[1] + 0.85},
+       "notif": {"t": F[4] + 0.25, "txt": "novo e-mail · resultado de exame", "d": 2.2}, "ativo": [[F[4], F[5]], [F[8], F[9]], [F[9] + 0.9, F[9] + 1.4]],
        "itens": [{"cls": "lin mut", "html": "resultado de exame", "at": -1},
                  {"cls": "row", "html": "<span>hemoglobina</span><span class='v'>12,9 g/dL</span>", "at": -1},
                  {"cls": "row alvo", "html": f"<span class='sub' data-at='{F[4]+1.7}'>ferritina<i></i></span><span class='v'>9 ng/mL</span>", "at": -1},
                  {"cls": "row", "html": "<span>vitamina D</span><span class='v'>31 ng/mL</span>", "at": -1}]},
-      {"id": "rx", "x": 470, "y": 520, "w": cw, "h": ch, "rotulo": "retorno · ajustar plano", "at": F[5] + 0.5, "ativo": [[F[5] + 0.8, F[7]], [F[11], cta]],
-       "itens": [{"cls": "lin", "html": "não janta, belisca até dormir", "at": F[6] + 0.9, "rev": 0.6},
-                 {"cls": "lin", "html": "começou um remédio novo", "at": F[11] + 1.1, "rev": 0.6},
-                 {"cls": "lin", "html": "ferritina baixa", "at": F[11] + 1.5, "rev": 0.5},
-                 {"cls": "esq", "html": "", "at": F[5] + 0.8}, {"cls": "esq", "html": "", "at": F[5] + 0.9}]},
+      {"id": "rx", "x": X, "y": 520, "w": cw, "h": ch, "num": "", "rotulo": "retorno · ajustar plano", "at": F[5] + 0.15,
+       "notif": {"t": F[9] + 0.15, "txt": "a paciente conta tudo de novo", "d": 1.9},
+       "ativo": [[F[5] + 0.5, F[6] + 1.6], [F[11] + 0.9, cta]],
+       "itens": [{"cls": "slot", "html": "<span class='l'>jantar</span><span class='v'>não janta, belisca até dormir</span><span class='vz'></span>", "at": F[5] + 0.5,
+                  "enche": F[6] + 1.25, "pisca": []},
+                 {"cls": "slot", "html": "<span class='l'>medicação</span><span class='v'>começou um remédio novo</span><span class='vz'></span>", "at": F[5] + 0.65,
+                  "enche": F[11] + 1.2, "pisca": [[F[6] + 1.5, F[7] - 0.1], [F[7] + 1.0, F[8]]]},
+                 {"cls": "slot", "html": "<span class='l'>exames</span><span class='v'>ferritina baixa</span><span class='vz'></span>", "at": F[5] + 0.8,
+                  "enche": F[11] + 1.5, "pisca": [[F[6] + 1.5, F[7] - 0.1], [F[8] + 1.0, F[9]]]}]},
      ],
      "linhas": [
-      {"pts": [[-470, -310], [-470, -50], [370, -50], [370, 210]], "at": F[6] - 0.1, "dur": 1.0, "cor": "acento"},
-      {"pts": [[570, -310], [570, 210]], "at": F[6] + 0.1, "dur": 1.2, "ate": 0.45, "completa": F[11] + 0.3},
-      {"pts": [[-80, 520], [80, 520]], "at": F[6] + 0.2, "dur": 1.2, "ate": 0.45, "completa": F[11] + 0.5},
+      {"pts": [[-X, -310], [-X, -50], [X - 100, -50], [X - 100, 210]], "at": F[6] + 0.3, "dur": 0.95, "cor": "acento", "de": "c1"},
+      {"pts": [[X + 100, -310], [X + 100, 210]], "at": F[7] + 0.35, "dur": 0.8, "ate": 0.45, "de": "c2", "completa": F[11] + 0.3},
+      {"pts": [[-X + 390, 520], [X - 390, 520]], "at": F[8] + 0.35, "dur": 0.8, "ate": 0.45, "completa": F[11] + 0.5},
      ],
      "legenda": leg,
      "cta": {"at": cta, "palavra": "PEDAÇOS"},
     }
+    # ---------- trilha de efeitos (sem voz): t = instante do impacto; o mix desconta o início de cada arquivo ----------
+    S = []
+    def som(t, f, g, d=None, fade=0.08): S.append({"t": round(t, 3), "f": f, "g": g, **({"d": d} if d else {}), "fade": fade})
+    som(0.05, "transicao-592513", -14)                          # entrada do bloco
+    som(F[1] - 0.05, "transicao-592512", -9)                    # "em pedaços": o bloco se parte
+    som(F[1] + 0.55, "toque-126517", -16)                       # cartões assentam
+    for t in (F[2] + 0.1, F[3] + 0.0, F[4] + 0.0, F[5] - 0.15): som(t, "transicao-561941", -17)   # câmera entre cartões
+    som(F[2] + 0.6, "digitacao-14870", -2, d=1.1, fade=0.15)    # digitando "não janta, belisca..."
+    som(F[2] + 1.9, "texto-517465", -14)                        # sublinhado
+    som(F[3] + 0.25, "destaque-131438", -12)                    # notificação de áudio
+    som(F[3] + 0.4, "toque-124464", -20)                        # play no áudio
+    som(F[3] + 1.2, "digitacao-14870", -2, d=1.2, fade=0.15)    # transcrição
+    som(F[3] + 2.2, "texto-517465", -14)
+    som(F[4] + 0.25, "destaque-131438", -12)                    # notificação de e-mail
+    som(F[4] + 1.7, "texto-517465", -14)
+    som(F[5] + 0.15, "texto-516939", -10)                       # nasce o cartão do retorno
+    for j, t in enumerate((F[5] + 0.5, F[5] + 0.65, F[5] + 0.8)): som(t, "texto-467466", -22 - j)   # campos vazios
+    som(F[6] + 0.0, "transicao-561941", -17)
+    som(F[6] + 1.25, "toque-126517", -12)                       # linha da ficha chega
+    som(F[6] + 1.3, "digitacao-14870", -4, d=0.6, fade=0.12)    # 1º campo preenche
+    som(F[7] + 0.0, "transicao-561941", -18)
+    som(F[7] + 0.95, "toque-124464", -22)                       # linha para no meio
+    som(F[8] + 0.0, "transicao-561941", -18)
+    som(F[8] + 0.95, "toque-124464", -22)
+    som(F[9] + 0.05, "transicao-561941", -18)
+    som(F[9] + 0.15, "destaque-131438", -14)                    # "conta tudo de novo"
+    for t in (F[9] + 0.1, F[9] + 0.5, F[9] + 0.9): som(t, "texto-517465", -18)   # fontes acendem em sequência
+    som(F[10] + 0.0, "transicao-592513", -11)                   # câmera se afasta: outras pacientes
+    for j in range(5): som(F[10] + 0.35 + j * 0.12, "texto-467466", -27)
+    som(F[11] - 0.05, "transicao-592512", -12)                  # volta ao painel
+    som(F[11] + 0.3, "destaque-153308", -9)                     # as linhas completam
+    som(F[11] + 1.2, "texto-467466", -16); som(F[11] + 1.5, "texto-467466", -16)   # campos preenchem
+    som(cta - 0.05, "transicao-592513", -16)                    # véu do fecho
+    som(cta + 0.9, "digitacao-336778", -6, d=0.75, fade=0.1)    # digita PEDAÇOS
+    som(cta + 0.9 + 0.09 * 7 + 0.15, "toque-126517", -14)       # publicar
+    som(cta + 1.6, "destaque-131438", -14)                      # logo
+    b["sons"] = S
     out = Path("briefs/pilotos/reels-em-pedacos.json"); out.write_text(json.dumps(b, ensure_ascii=False, indent=1))
     print("✓", out, "dur", b["dur"], "cta", round(cta, 2))
 

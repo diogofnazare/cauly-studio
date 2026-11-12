@@ -52,6 +52,10 @@ html, body { margin: 0; }
 .fant { position: absolute; border-radius: 30px; border: 2.5px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); }
 .fant i { position: absolute; left: 40px; height: 20px; border-radius: 10px; background: rgba(255,255,255,.08); }
 .fant b { position: absolute; left: 40px; top: 36px; width: 120px; height: 20px; border-radius: 10px; background: rgba(221,227,215,.22); }
+.slot { display: flex; align-items: center; gap: 24px; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,.08); font: 400 36px/1.2 var(--sans); color: rgba(255,255,255,.9); }
+.slot .l { width: 170px; flex: none; font: 500 24px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+.slot .v { flex: 1; white-space: nowrap; }
+.slot .vz { position: absolute; left: 194px; right: 0; top: 16px; bottom: 16px; border: 2px dashed rgba(255,255,255,.22); border-radius: 14px; }
 svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
 /* tela */
 #leg { position: absolute; left: 90px; right: 90px; top: 1290px; height: 120px; text-align: center; font: 500 46px/1.25 var(--sans); color: var(--paper); letter-spacing: -.005em; }
@@ -92,7 +96,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
   const FT = [];
   for (const g of D.fantasmas || []) {
     const grp = el("div", null, null, { position: "absolute", left: g.x + "px", top: g.y + "px", transform: `scale(${g.s || 1})`, transformOrigin: "0 0" });
-    for (const [x, y] of [[-470, -620], [470, -620], [-470, 520], [470, 520]]) {
+    for (const [x, y] of D.cartoes.map(c => [c.x, c.y])) {
       const f = el("div", "fant", null, { left: x - 390 + "px", top: y - 310 + "px", width: "780px", height: "620px" });
       f.appendChild(el("b")); [130, 200, 270].forEach((t, k) => f.appendChild(el("i", null, null, { top: t + "px", width: [480, 560, 380][k] + "px" })));
       grp.appendChild(f);
@@ -159,7 +163,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     const bx = Math.min(Math.abs(vx) * .35 + vz * .25, 26), by = Math.min(Math.abs(vy) * .35 + vz * .25, 26);
     mundo.style.transform = `translate(${W / 2}px, ${CY}px) scale(${c.z}) translate(${-c.x}px, ${-c.y}px)`;
     $("#mbg").setAttribute("stdDeviation", `${(bx / c.z).toFixed(2)} ${(by / c.z).toFixed(2)}`);
-    mundo.style.filter = bx + by > .4 ? "url(#mb)" : "none";
+    mundo.style.filter = bx + by > .4 ? "url(#mb)" : "none"; mundo.dataset.borrado = bx + by > 6 ? "1" : "0";
 
     // cartões: entrada, itens e brilho de ativo
     for (const id in C) {
@@ -173,13 +177,17 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       const visS = clamp((sTop - 140) / 80, 0, 1) * clamp((1500 - sBot) / 80, 0, 1) * clamp((sL + 20) / 60, 0, 1) * clamp((1100 - sR) / 60, 0, 1);
       const vis = Math.max(visS, clamp((bx + by - 4) / 8, 0, 1));
       if (nt) { const k = P(t, cf.notif.t, .35), sai = P(t, cf.notif.t + (cf.notif.d || 2), .4); nt.style.opacity = ease.out(k) * (1 - sai); nt.style.transform = `translateY(${(1 - ease.out(k)) * -24}px)`; }
-      e.style.opacity = a * vis; e.style.transform = `translate(${dx}px, ${dy + (1 - a) * 40}px) rotate(${dr}deg) scale(${.97 + .03 * a})`;
+      C[id].vis = vis; e.style.opacity = a * vis; e.style.transform = `translate(${dx}px, ${dy + (1 - a) * 40}px) rotate(${dr}deg) scale(${.97 + .03 * a})`;
       let on = 0; for (const [t0, t1] of cf.ativo || []) on = Math.max(on, P(t, t0, .4) * (1 - P(t, t1, .5)));
       const pulso = on * (.75 + .25 * Math.sin((t - (cf.ativo?.[0]?.[0] || 0)) * 3.2));
       br.style.opacity = pulso; e.style.borderColor = `rgba(255,255,255,${.12 + .1 * on})`;
       for (const { n, it, car } of itens) { if (car) it._car = car;
         const p = ease.out(P(t, it.at ?? 0, .5));
         n.style.opacity = p; n.style.transform = `translateY(${(1 - p) * 18}px)`;
+        if (it.enche != null) { const v = n.querySelector(".v"), vz = n.querySelector(".vz"), r = P(t, it.enche, .55);
+          v.style.clipPath = r >= 1 ? "none" : `inset(-10px ${(1 - r) * 100}% -10px -10px)`;
+          let pis = 0; for (const [a0, a1] of it.pisca || []) if (t >= a0 && t < a1) pis = Math.max(pis, .5 + .5 * Math.cos((t - a0) * 7));
+          vz.style.opacity = (1 - P(t, it.enche, .3)); vz.style.borderColor = pis ? `rgba(221,227,215,${.25 + .6 * pis})` : "rgba(255,255,255,.22)"; }
         if (it.rev) { const r = P(t, it.at, it.rev); n.style.clipPath = r >= 1 ? "none" : `inset(-10px ${(1 - r) * 100}% -10px -10px)`; n.style.transform = "none"; n.style.opacity = t >= it.at ? 1 : 0;
           it._car.style.left = r * 100 + "%"; it._car.style.opacity = r > 0 && r < 1 ? 1 : 0; }
         n.querySelectorAll(".sub").forEach(s => { const at = +s.dataset.at || it.at; s.style.setProperty("--p", ease.inOut(P(t, at, .7)) * 100 + "%"); });
@@ -194,16 +202,17 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       o.p.style.strokeDashoffset = o.len * (1 - u);
       const q = o.p.getPointAtLength(o.len * u); o.dot.setAttribute("cx", q.x); o.dot.setAttribute("cy", q.y);
       o.dot.style.opacity = u > 0.001 ? 1 : 0;
-      o.p.style.opacity = u > 0 ? 1 : 0;
+      const fv = o.l.de && C[o.l.de] ? C[o.l.de].vis : 1;
+      o.p.style.opacity = u > 0 ? fv : 0; o.dot.style.opacity *= fv;
       const ate = o.l.ate ?? 1, fim = o.l.at + (o.l.dur || 1.2);
       // linha que parou: rota tracejada até o destino e ponto piscando
-      if (ate < 1) { const fal = P(t, fim, .5) * (o.l.completa != null ? 1 - P(t, o.l.completa + .6, .3) : 1); o.gh.style.opacity = fal;
-        if (t > fim && (o.l.completa == null || t < o.l.completa)) o.dot.style.opacity = .35 + .65 * Math.abs(Math.cos((t - fim) * 4)); }
+      if (ate < 1) { const fal = P(t, fim, .5) * (o.l.completa != null ? 1 - P(t, o.l.completa + .6, .3) : 1); o.gh.style.opacity = fal * fv;
+        if (t > fim && (o.l.completa == null || t < o.l.completa)) o.dot.style.opacity = (.35 + .65 * Math.abs(Math.cos((t - fim) * 4))) * fv; }
       // pulsos correndo pela linha quando ela chega inteira
       const cheia = u >= .999 ? (o.l.completa != null ? o.l.completa + .9 : fim) : Infinity;
       o.pul.forEach((c, k) => { if (t < cheia) { c.style.opacity = 0; return; }
         const f = ((t - cheia) / 1.1 + k / 3) % 1; const q2 = o.p.getPointAtLength(o.len * f);
-        c.setAttribute("cx", q2.x); c.setAttribute("cy", q2.y); c.style.opacity = Math.sin(f * Math.PI) * clamp((t - cheia) / .3, 0, 1); });
+        c.setAttribute("cx", q2.x); c.setAttribute("cy", q2.y); c.style.opacity = Math.sin(f * Math.PI) * clamp((t - cheia) / .3, 0, 1) * fv; });
     }
     // legenda: bloco atual, palavra entra quando é dita
     const b = blocos.find(b => t >= b.ini && t < b.fim);

@@ -14,6 +14,7 @@ As zonas (1080×1920) estão em docs/area-segura.md e no template (variáveis --
   base      y > 1420    nome do perfil, legenda, áudio e barra do app
   direita   x > 940 e y > 940   coluna de curtir, comentar, compartilhar, salvar
   lateral   x < 60 ou x > 1020  margem de corte
+Elemento com data-borrado="1" (câmera em movimento com desfoque forte) não é conferido.
 Texto dentro de um elemento com data-ui="1" (tela da plataforma, celular, teclado) só é conferido
 nas zonas de base e de botões, porque é a interface que a nutri lê no vídeo.
 """
@@ -34,6 +35,7 @@ JS = r"""
     for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
       const s = getComputedStyle(e);
       if (s.display === 'none' || s.visibility === 'hidden') return 0;
+      if (e.dataset && e.dataset.borrado === '1') return 0;   // em movimento de câmera com desfoque forte: ilegível
       o *= parseFloat(s.opacity);
       if (o < 0.15) return 0;
     } return o; };
