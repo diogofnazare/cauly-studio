@@ -119,7 +119,7 @@ Em ordem de preferência:
 4. **B-roll de banco** só quando necessário: **4K ou a maior resolução disponível**, em **tela cheia**, como b-roll de
    verdade. **Nunca em moldura no meio da tela.**
 
-Aposentado: bonecos, papel de caderno com letra de mão falsa, polaroides caindo, stickers, cards girando, ícones
+Aposentado: bonecos, papel de caderno, qualquer letra de mão ou cursiva (anotação só nas fontes da marca), polaroides caindo, stickers, cards girando, ícones
 desenhados, balões genéricos, qualquer coisa "fofa".
 
 ### O que fica do padrão atual
@@ -158,7 +158,8 @@ Referência: Reels "Dia 1: o que é o Pumpy?" de @matheusgobbi (`DfknCwrPY5m`). 
 - Quadro claro infinito; a câmera viaja por ele.
 - Gravação real da tela da Cauly dentro de um celular em perspectiva, com toque.
 - Diagramas de linha (celulares, ficha, paciente, setas) que se desenham na fala e explicam como a coisa funciona.
-- Anotações curtas e contornos no acento musgo em volta do que importa (a confirmar com o Diego: ver pendências).
+- Anotações curtas e contornos no acento musgo em volta do que importa, **sempre nas fontes da marca** (Plus Jakarta Sans
+  ou DM Serif). Letra de mão, cursiva ou caderno nunca entram (Diego, 12/11).
 - Fim: zoom out com o quadro inteiro e o CTA chegando como conversa no direct.
 
 ### Som
@@ -242,6 +243,5 @@ A métrica que importa é conversa iniciada (GTM: 30 DMs iniciadas por nutricion
 - Qualquer peça que falhe na régua não sai, mesmo com prazo.
 
 ## 10. Pendências
-- Decidir se anotação curta à mão em musgo entra (o Pumpy usa; em 11/11 o Diego reprovou o papel de caderno com letra de mão).
 - Biblioteca de sons nova, para o Diego ouvir.
 - Pilotos.
