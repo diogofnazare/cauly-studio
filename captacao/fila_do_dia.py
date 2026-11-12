@@ -14,6 +14,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 CAND = os.path.join(AQUI, "2026-11-04-candidatas-webdiet.csv")
 TEXTO = ("Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo algo que funciona junto com ele "
          "e mostra o contexto clínico da paciente ao lado do perfil dela. Quer ver?")
+HOJE = ""   # dia da fila; definido em montar()
 norm = lambda x: x.strip().lstrip("@").lower()
 
 
@@ -21,8 +22,8 @@ def ja_usados():
     usados, ultima = set(), 0
     for f in glob.glob(os.path.join(AQUI, "*fila*.csv")):
         for r in csv.DictReader(open(f, encoding="utf-8")):
-            if r.get("status", "") in ("", "aguardando_aprovacao"):
-                continue   # sobrou de outro dia sem uso: volta para as candidatas
+            if r.get("status", "") in ("", "aguardando_aprovacao") and HOJE not in os.path.basename(f):
+                continue   # sobrou de outro dia sem uso: volta para as candidatas (as de hoje seguem reservadas)
             usados.add(norm(r.get("instagram", "")))
             try:
                 ultima = max(ultima, int(r.get("ordem") or 0))
@@ -62,6 +63,8 @@ def candidatas(usados):
 def montar(dia, n=200, bloco=100):
     if dia.weekday() >= 5:
         sys.exit(f"{dia} é fim de semana: sem fila (o Diego não quer disparo no sábado ou domingo).")
+    global HOJE
+    HOJE = dia.isoformat()
     usados, ultima = ja_usados()
     cand = candidatas(usados)
     pega = cand[:n]
