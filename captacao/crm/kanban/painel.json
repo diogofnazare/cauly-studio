@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-12 10:50",
+ "gerado_em": "2026-11-12 12:04",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -264,8 +264,8 @@
    "futuro": 0,
    "hoje": 1,
    "semana": "2026-11-09",
-   "conversas": 0,
-   "nao_entregues": 0,
+   "conversas": 200,
+   "nao_entregues": 13,
    "respostas_coorte": 0,
    "segunda_coorte": 0,
    "respostas2_coorte": 0,
@@ -454,7 +454,7 @@
   {
    "semana": "2026-11-09",
    "fim": "2026-11-15",
-   "conversas": 571,
+   "conversas": 771,
    "calls_agendadas": 9,
    "calls_realizadas": 0,
    "dias_uteis": 4
@@ -664,7 +664,7 @@
   {
    "ordem": 1,
    "etapa": "Abertura",
-   "n": 1184,
+   "n": 1384,
    "nota": "conversas iniciadas e entregues"
   },
   {
