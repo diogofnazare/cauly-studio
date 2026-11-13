@@ -92,7 +92,7 @@ body.claro #frame { background: var(--paper); color: var(--night); }
 body.claro #fundo { background: radial-gradient(ellipse 80% 55% at 50% 45%, #FFFFFF 0%, #F3F4F1 80%); }
 body.claro .grade { background-image: radial-gradient(circle, rgba(14,14,14,.08) 2.2px, transparent 2.6px); }
 body.claro #veu { background: var(--paper); }
-.heroi { position: absolute; display: grid; justify-items: center; gap: 22px; will-change: transform, opacity; }
+.heroi { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 22px; will-change: transform, opacity; }
 .heroi .tile { position: relative; border-radius: 26%; background: var(--r-tile); display: grid; place-items: center; color: var(--paper);
   box-shadow: 0 30px 70px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18); }
 .heroi .tile .ico, .heroi .tile .app { position: absolute; }
@@ -113,7 +113,9 @@ body.claro #veu { background: var(--paper); }
 .pasta .pi { position: absolute; left: 92px; display: flex; align-items: center; gap: 18px; font: 400 32px var(--sans); color: var(--r-fg); white-space: nowrap; }
 .pasta .pi > .ico { font-size: 38px; color: var(--r-mut); }
 .pasta .pi.ac > .ico { color: var(--r-ac); }
-.pasta .pi .vz { position: absolute; left: 56px; right: -40px; top: -8px; bottom: -8px; border: 2px dashed var(--r-lin); border-radius: 12px; min-width: 360px; }
+.pasta .pi .vz { position: absolute; left: 56px; right: 58px; top: -10px; bottom: -10px; border: 2px dashed var(--r-lin); border-radius: 14px; }
+.pasta .pi.vazio { width: var(--lw, 600px); }
+.pasta .pi.vazio .bd { position: absolute; right: 0; }
 .pasta .pi .bd { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; margin-left: 6px; }
 .pasta .pi .bd.ok { background: var(--r-ac); color: var(--r-bg); }
 .pasta .pi .bd.al { border: 2px solid var(--r-fg); color: var(--r-fg); }
@@ -187,7 +189,9 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
   const ico = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${ICO[n] || ""}</svg>`;
   const tok = h => (h == null ? h : String(h).replace(/\{ico:([a-z0-9-]+)\}/g, (_, n) => ico(n)));
   const APPS = await fetch(base + "brand/icones/apps.json").then(r => r.json()).catch(() => ({}));
-  const app = (n, px) => `<svg class="app" viewBox="0 0 24 24" width="${px || "1em"}" height="${px || "1em"}" fill="currentColor"><path d="${APPS[n] || ""}"/></svg>`;
+  const APPC = D.appsCor ? await fetch(base + "brand/icones/apps-cor.json").then(r => r.json()).catch(() => ({})) : {};
+  const app = (n, px) => APPC[n] ? `<svg class="app" viewBox="0 0 ${APPC[n].w} ${APPC[n].h}" width="${px || "1em"}" height="${px || "1em"}" preserveAspectRatio="xMidYMid meet">${APPC[n].body}</svg>`
+    : `<svg class="app" viewBox="0 0 24 24" width="${px || "1em"}" height="${px || "1em"}" fill="currentColor"><path d="${APPS[n] || ""}"/></svg>`;
   const icn = (o, px) => o.app ? app(o.app, px) : ico(o.ico || "circle");
   if (D.tema === "claro") document.body.classList.add("claro"); if (D.legendaEstilo === "cinetica") document.body.classList.add("cin");
   const backOut = u => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
@@ -263,14 +267,14 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       tile.innerHTML = o.app ? app(o.app, tam * .52 + "px") : ico(o.ico); if (o.troca) { extra.b = el("div", null, ico(o.troca.ico), { position: "absolute", display: "grid", placeItems: "center", inset: 0, opacity: 0 }); tile.appendChild(extra.b); extra.a = tile.firstChild; }
       extra.halo = el("div", "halo"); tile.appendChild(extra.halo); e.appendChild(tile);
       if (o.t) e.appendChild(el("div", "t", o.t)); if (o.s) e.appendChild(el("div", "s", o.s));
-      e.style.left = o.x + "px"; e.style.top = o.y - tam / 2 + "px"; e.style.width = "0"; e.style.justifyItems = "center"; extra.w = 0; }
+      e.style.left = o.x - tam / 2 + "px"; e.style.top = o.y - tam / 2 + "px"; e.style.width = tam + "px"; e.style.transformOrigin = `${tam / 2}px ${tam / 2}px`; }
     if (o.tipo === "zona") { e = el("div", "zona", `<div class="zr"><b>${o.num || ""}</b>${o.t || ""}</div><div class="zg"></div>`, { width: o.w + "px", height: o.h + "px" }); extra.gl = e.querySelector(".zg"); }
     if (o.tipo === "no") { e = el("div", "nod", `<div class="ic"><span class="i1">${o.app ? app(o.app, "44px") : ico(o.ico)}</span>${o.troca ? `<span class="i2" style="opacity:0">${ico(o.troca.ico)}</span>` : ""}</div><div><div class="t">${o.t}</div>${o.s ? `<div class="s">${o.s}</div>` : ""}</div><div class="gl"></div>`); extra.gl = e.querySelector(".gl"); if (o.troca) { extra.a = e.querySelector(".i1"); extra.b = e.querySelector(".i2"); } }
     if (o.tipo === "pasta") { const passo = o.passo || 78;
       e = el("div", "pasta", `<div class="cab">${ico(o.ico || "folder")}<span>${o.t}</span></div>`);
       const sv = document.createElementNS(ns, "svg"); sv.setAttribute("class", "arv"); sv.setAttribute("width", 10); sv.setAttribute("height", 10); e.appendChild(sv);
       extra.its = (o.itens || []).map((it, k) => { const y = 70 + passo * (k + 1) - 20;
-        const n = el("div", "pi" + (it.ac ? " ac" : ""), `${ico(it.ico || "file")}<span class="tx">${tok(it.txt || "")}</span>${it.vazio ? '<span class="vz"></span><span class="bd al">' + ico("circle-alert") + '</span><span class="bd ok">' + ico("check") + "</span>" : ""}`, { top: y - 26 + "px" });
+        const n = el("div", "pi" + (it.ac ? " ac" : "") + (it.vazio ? " vazio" : ""), `${ico(it.ico || "file")}<span class="tx">${tok(it.txt || "")}</span>${it.vazio ? '<span class="vz"></span><span class="bd al">' + ico("circle-alert") + '</span><span class="bd ok">' + ico("check") + "</span>" : ""}`, { top: y - 26 + "px" });
         e.appendChild(n); const pa = document.createElementNS(ns, "path"); pa.setAttribute("d", `M 29 62 L 29 ${y - 14} Q 29 ${y} 43 ${y} L 76 ${y}`); sv.appendChild(pa);
         return { n, it, pa, len: 0 }; }); }
     e.style.position = "absolute"; if (o.tipo !== "heroi") { e.style.left = o.x + "px"; e.style.top = o.y + "px"; }
@@ -368,7 +372,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
         if (t > fim && (o.l.completa == null || t < o.l.completa)) o.dot.style.opacity = (.35 + .65 * Math.abs(Math.cos((t - fim) * 4))) * fv; }
       // pulsos correndo pela linha quando ela chega inteira
       const cheia = u >= .999 ? (o.l.completa != null ? o.l.completa + .9 : fim) : Infinity;
-      o.pul.forEach((c, k) => { if (t < cheia) { c.style.opacity = 0; return; }
+      o.pul.forEach((c, k) => { if (t < cheia || (D.pulsos === "acento" && o.l.cor !== "acento")) { c.style.opacity = 0; return; }
         const f = ((t - cheia) / 1.1 + k / 3) % 1; const q2 = o.p.getPointAtLength(o.len * f);
         c.setAttribute("cx", q2.x); c.setAttribute("cy", q2.y); c.style.opacity = Math.sin(f * Math.PI) * clamp((t - cheia) / .3, 0, 1) * fv; });
     }

@@ -70,7 +70,7 @@ def main():
     k = lambda t, o, **kw: {"t": round(t, 3), **o, **kw}
     # ---------- mundo (v3, 13/11): árvore conectada. Paciente no alto; 3 zonas numeradas (consulta, áudio, e-mail); plano embaixo ----------
     ZW, ZH = 640, 540; ZX = [-720, 0, 720]; ZT = -270                # zonas das fontes: centro x, topo
-    PW, PH, PT = 820, 500, 485                                       # zona do retorno (plano)
+    PW, PH, PT = 820, 590, 485                                       # zona do retorno (plano)
     HY = -640                                                        # herói: a paciente
     CY = 1040; TOPO, BASE = 700, 1400                                # janela do desenho, abaixo da legenda do alto
     def fit(x0, x1, y0, y1, zmax=1.35):
@@ -79,10 +79,10 @@ def main():
     OV = fit(-1060, 1060, -760, PT + PH + 10)
     Z = [fit(x - ZW / 2 - 25, x + ZW / 2 + 25, ZT - 20, ZT + ZH + 20) for x in ZX]
     PL = fit(-PW / 2 - 25, PW / 2 + 25, PT - 20, PT + PH + 20)
-    COL = fit(-PW / 2 - 20, PW / 2 + 20, ZT - 20, PT + PH + 20); DIR = fit(-PW / 2 - 20, ZX[2] + ZW / 2 + 20, ZT - 20, PT + PH + 20)
+    COL = fit(-PW / 2 - 20, 560, ZT - 20, PT + PH + 20); DIR = fit(-PW / 2 - 20, ZX[2] + ZW / 2 + 20, ZT - 20, PT + PH + 20)
     ABRE = fit(-300, 300, HY - 130, HY + 190, zmax=1.5); LONGE = fit(-3100, 3100, -2850, 2950)
     b = {"dur": round(max(pal[-1]["t"] + 3.2, cta + 3.6), 2), "poster": F[2] + 2, "tema": "claro" if "--claro" in sys.argv else "escuro", "cy": CY,
-     "legendaEstilo": "cinetica", "raio": 40, "veu": 0.95,
+     "legendaEstilo": "cinetica", "raio": 40, "veu": 0.95, "appsCor": True, "pulsos": "acento",
      "camera": [
       k(0, ABRE), k(F[1] - 0.05, ABRE, z=ABRE["z"] * 1.05, curva="inOut"),
       k(F[1] + 0.9, OV), k(F[2] - 0.1, OV, z=OV["z"] * 1.04, curva="out"),
@@ -134,11 +134,12 @@ def main():
        {"ico": "pill-bottle", "txt": "medicação: remédio novo", "vazio": True, "at": F[5] + 0.7, "enche": F[11] + 1.2, "alerta": F[6] + 1.5},
        {"ico": "test-tube", "txt": "exames: ferritina baixa", "vazio": True, "at": F[5] + 0.85, "enche": F[11] + 1.5, "alerta": F[6] + 1.5}]})
     LN.append({"pts": [[-PW / 2 + 96, PT + 206], [-PW / 2 + 96, PT + 238]], "at": F[5] + 0.35, "dur": 0.25, "ponto": False})
-    # pedaços -> retorno: a consulta chega (acento); áudio e e-mail param no meio
-    ent = [-200, 0, 200]
-    LN.append({"pts": [[ZX[0], ZT + ZH + 2], [ZX[0], 380], [ent[0], 380], [ent[0], PT - 2]], "at": F[6] + 0.3, "dur": 0.95, "cor": "acento", "icone": "utensils"})
-    LN.append({"pts": [[ZX[1], ZT + ZH + 2], [ZX[1], PT - 2]], "at": F[7] + 0.35, "dur": 0.8, "ate": 0.45, "completa": F[11] + 0.3, "icone": "pill-bottle", "tam": 96})
-    LN.append({"pts": [[ZX[2], ZT + ZH + 2], [ZX[2], 380], [ent[2], 380], [ent[2], PT - 2]], "at": F[8] + 0.35, "dur": 0.8, "ate": 0.45, "completa": F[11] + 0.5, "icone": "droplet"})
+    # pedaços -> retorno: cada linha chega no SEU campo do plano (consulta -> jantar, áudio -> medicação, e-mail -> exames)
+    sy = [PT + 236 + 70 + 66 * (j + 1) - 20 for j in range(3)]       # centro de cada campo do plano
+    LN.append({"pts": [[ZX[0], ZT + ZH + 2], [ZX[0], sy[0]], [-PW / 2 - 2, sy[0]]], "at": F[6] + 0.3, "dur": 0.95, "cor": "acento", "icone": "utensils"})
+    LN.append({"pts": [[ZX[1], ZT + ZH + 2], [ZX[1], 380], [540, 380], [540, sy[1]], [PW / 2 + 2, sy[1]]], "at": F[7] + 0.35, "dur": 0.9, "ate": 0.42,
+               "completa": F[11] + 0.3, "icone": "pill-bottle"})
+    LN.append({"pts": [[ZX[2], ZT + ZH + 2], [ZX[2], sy[2]], [PW / 2 + 2, sy[2]]], "at": F[8] + 0.35, "dur": 0.9, "ate": 0.45, "completa": F[11] + 0.5, "icone": "droplet"})
     # outras pacientes: a mesma árvore em miniatura, com os mesmos pedaços soltos
     G = []
     for j, (gx, gy) in enumerate([(-2500, -1300), (2500, -1300), (-2500, 1450), (2500, 1450), (0, -2250), (0, 2350)]):
@@ -155,37 +156,33 @@ def main():
     b["nos"] = [{"ico": "repeat", "x": 190, "y": HY - 110, "tam": 110, "at": F[9] + 0.1, "sai": F[10] - 0.1, "flut": 5}]
     b["legenda"] = leg
     b["cta"] = {"at": cta, "palavra": "PEDAÇOS"}
-    # ---------- trilha de efeitos (v3, 13/11): um som por acontecimento, cada um com função; nada repetido em sequência ----------
+    # ---------- trilha de efeitos (v4, 13/11, docs/padrao-uau.md "Som"): só acontecimentos da história; câmera andando não tem som ----------
     S = []
-    def som(t, f, g, d=None, fade=0.08): S.append({"t": round(t, 3), "f": f, "g": g, **({"d": d} if d else {}), "fade": fade})
-    som(0.0, "ambiente-59350", -33, d=round(b["dur"], 2), fade=1.5)    # fundo de consultório, contínuo e baixo
-    som(0.05, "impacto-494833", -12)                                  # abre na paciente
-    som(F[1] - 0.05, "impacto-291095", -9)                            # "em pedaços": a história se parte
-    som(F[1] + 0.12, "transicao-454860", -17)                         # as linhas correm para as três zonas
-    for j, t in enumerate((F[2] + 0.1, F[3] + 0.0, F[4] + 0.0, F[5] - 0.15)):
-        som(t, ("transicao-351043", "transicao-383769")[j % 2], -18)    # câmera de zona em zona
-    som(F[2] + 1.9, "escrita-84424", -12, d=0.7, fade=0.15)           # sublinha "belisca até dormir"
-    som(F[3] + 0.25, "celular-96623", -12)                            # chega o áudio (vibração)
-    som(F[4] + 0.25, "celular-37619", -14)                            # chega o e-mail
-    som(F[5] + 0.15, "camera-6305", -11)                              # abre o retorno
-    som(F[6] + 0.0, "transicao-561933", -17)
-    som(F[6] + 1.25, "texto-411629", -13)                             # o primeiro pedaço chega ao plano
-    som(F[6] + 1.6, "pop-185287", -16)                                # selo de ok
-    som(F[7] + 0.0, "transicao-382724", -17)
-    som(F[7] + 0.95, "erro-126627", -19)                              # o remédio não chega
-    som(F[8] + 0.95, "erro-101308", -20)                              # a ferritina não chega
-    som(F[10] - 3.5, "riser-414575", -15, d=3.55, fade=0.1)           # sobe até a câmera se afastar
-    som(F[10] + 0.0, "impacto-302682", -11)                           # outras pacientes
-    som(F[11] - 0.05, "transicao-454860", -14)                        # volta à árvore
-    som(F[11] + 0.3, "destaque-487898", -15)                          # os pedaços se juntam
-    for t in (F[11] + 1.55, F[11] + 1.85): som(t, "pop-185287", -17)
+    def som(t, f, g, d=None, fade=0.08, por=""): S.append({"t": round(t, 3), "f": f, "g": g, **({"d": d} if d else {}), "fade": fade, **({"por": por} if por else {})})
+    som(0.0, "ambiente-59350", -33, d=round(b["dur"], 2), fade=1.5, por="fundo de consultório, contínuo e baixo")    # fundo de consultório, contínuo e baixo
+    som(0.05, "impacto-494833", -12, por="abre na paciente")                                  # abre na paciente
+    som(F[1] - 0.05, "impacto-291095", -9, por='"em pedaços": a história se parte')                            # "em pedaços": a história se parte
+    som(F[2] + 1.9, "escrita-84424", -12, d=0.7, fade=0.15, por='sublinha "belisca até dormir"')           # sublinha "belisca até dormir"
+    som(F[3] + 0.25, "celular-96623", -12, por="chega o áudio (vibração)")                            # chega o áudio (vibração)
+    som(F[4] + 0.25, "celular-37619", -14, por="chega o e-mail")                            # chega o e-mail
+    som(F[5] + 0.15, "camera-6305", -11, por="abre o retorno")                              # abre o retorno
+    som(F[6] + 0.0, "transicao-561933", -17, por="câmera volta à árvore inteira")
+    som(F[6] + 1.25, "texto-411629", -13, por="o primeiro pedaço chega ao plano")                             # o primeiro pedaço chega ao plano
+    som(F[6] + 1.6, "pop-185287", -16, por="selo de ok")                                # selo de ok
+    som(F[7] + 0.95, "erro-126627", -19, por="o remédio não chega")                              # o remédio não chega
+    som(F[8] + 0.95, "erro-101308", -20, por="a ferritina não chega")                              # a ferritina não chega
+    som(F[10] - 3.5, "riser-414575", -15, d=3.55, fade=0.1, por="sobe até a câmera se afastar")           # sobe até a câmera se afastar
+    som(F[10] + 0.0, "impacto-302682", -11, por="outras pacientes")                           # outras pacientes
+    som(F[11] - 0.05, "transicao-454860", -14, por="volta à árvore")                        # volta à árvore
+    som(F[11] + 0.3, "destaque-487898", -15, por="os pedaços se juntam")                          # os pedaços se juntam
+    for t in (F[11] + 1.55, F[11] + 1.85): som(t, "pop-185287", -17, por="selo de ok nos campos que enchem")
     # legenda: obturador só na palavra de impacto e só quando não há outro som perto
     for w in leg:
-        if w["tam"] == "x" and w["t"] < cta and all(abs(x["t"] - w["t"]) > 0.35 for x in S[1:]): som(w["t"] - 0.02, "camera-569825", -15)
-    som(cta - 0.05, "transicao-487667", -15)                          # véu do fecho
-    som(cta + 0.9, "digitacao-101683", -8, d=0.75, fade=0.1)          # digita PEDAÇOS
-    som(cta + 0.9 + 0.09 * 7 + 0.15, "computador-290204", -12)        # publicar
-    som(cta + 1.6, "camera-390310", -12)                              # logo
+        if w["tam"] == "x" and w["t"] < cta and all(abs(x["t"] - w["t"]) > 0.35 for x in S[1:]): som(w["t"] - 0.02, "camera-569825", -15, por="legenda: palavra de impacto \"" + w["w"].strip(".,?") + "\"")
+    som(cta - 0.05, "transicao-487667", -15, por="véu do fecho")                          # véu do fecho
+    som(cta + 0.9, "digitacao-101683", -8, d=0.75, fade=0.1, por="digita PEDAÇOS")          # digita PEDAÇOS
+    som(cta + 0.9 + 0.09 * 7 + 0.15, "computador-290204", -12, por="publicar")        # publicar
+    som(cta + 1.6, "camera-390310", -12, por="logo")                              # logo
     b["sons"] = S
     out = Path("briefs/pilotos/reels-em-pedacos-rede" + ("-claro" if "--claro" in sys.argv else "") + ".json"); out.write_text(json.dumps(b, ensure_ascii=False, indent=1))
     print("✓", out, "dur", b["dur"], "cta", round(cta, 2))

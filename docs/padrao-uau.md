@@ -179,7 +179,24 @@ Na referência, voz, roteiro, edição e som de fundo são uma coisa só. Regras
 - **Volume:** master em -14 LUFS integrado (a referência mede -14,2), voz comprimida e sempre na frente (LRA perto de
   2 LU); fundo sonoro contínuo cerca de 12 dB abaixo da voz, nunca silêncio total; efeitos discretos, nunca mais altos
   que a voz.
-- Efeito só onde algo se move na tela. Nunca um efeito por palavra.
+- **Mapa de som (Diego, 13/11): som é para acontecimento da história, não para movimento.** Referências: Gobbi
+  (fundo contínuo, efeitos raros) e a legenda de DfpzfXXSRmf. Num Reels de 30 s, de 15 a 20 efeitos no máximo, em quatro
+  camadas e volumes fixos (voz em -14 LUFS = 0):
+  1. **Fundo** contínuo (ambiente), -33 dB, do primeiro ao último quadro.
+  2. **Estrutura** (3 momentos): abertura (impacto grave, -12), virada (subida de 3 s + impacto, -15/-11), fecho
+     (transição do véu, -15; logo, -12).
+  3. **Objetos da história**, quando o objeto entra: vibração do celular, e-mail, caneta sublinhando, selo de ok,
+     erro quando algo falha (-12 a -20).
+  4. **Legenda**: obturador só na palavra de impacto (a serifada em musgo), -15, e só se não houver outro som a 0,35 s.
+  Câmera andando de um quadro a outro não tem som. Transição só nas duas trocas grandes (volta à visão geral). Nunca o
+  mesmo som duas vezes seguidas. Cada som do brief tem `por` (o motivo), e o mapa aparece na prévia antes do render.
+
+### Ver antes de renderizar (Diego, 13/11)
+1. **Prévia ao vivo:** `python engine/tools/previa.py --nome X --template templates/reels-painel --versao "Preto:briefs/X.json:out/X-sons.wav" --versao "Branco:..."`
+   e publicar `out/previa/X/` como página (index.html + arquivos). Play, barra de tempo, versões, mapa de sons e legenda
+   tela a tela, sem render. Render completo (cerca de 10 min por versão) só na versão final.
+2. **Quadros do que mudou:** a cada pedido, mandar primeiro só os segundos afetados em imagem
+   (`render.py still --t` ou `render.py sheet --from A --to B --every 0.5`), em cerca de 1 min.
 
 ### Capa
 Fica o padrão atual (`templates/capa-podcast`): fundo clean, frase clara em no máximo 2 ou 3 linhas, um trecho em
