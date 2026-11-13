@@ -85,9 +85,9 @@ html, body { margin: 0; }
   background: var(--night); display: grid; place-items: center; color: rgba(255,255,255,.55); font-size: 130px; }
 /* ---- rede de ícones (13/11, referência Gobbi): herói, nós e pastas no mundo; tema claro com body.claro ---- */
 :root { --r-bg: var(--night); --r-fg: var(--paper); --r-ac: var(--green-soft); --r-mut: rgba(255,255,255,.5); --r-lin: rgba(255,255,255,.16);
-  --r-card: rgba(255,255,255,.055); --r-brd: rgba(255,255,255,.14); --r-glow: rgba(221,227,215,.28); --r-tile: linear-gradient(160deg, #2A2E26, #151713); }
+  --r-veu2: rgba(0,0,0,.72); --r-card: rgba(255,255,255,.055); --r-brd: rgba(255,255,255,.14); --r-glow: rgba(221,227,215,.28); --r-tile: linear-gradient(160deg, #2A2E26, #151713); }
 body.claro { --r-bg: var(--paper); --r-fg: var(--night); --r-ac: var(--green); --r-mut: rgba(14,14,14,.48); --r-lin: rgba(14,14,14,.14);
-  --r-card: #F6F7F4; --r-brd: rgba(14,14,14,.1); --r-glow: rgba(96,106,87,.25); --r-tile: linear-gradient(160deg, #6E785F, var(--green)); }
+  --r-veu2: rgba(244,245,241,.82); --r-card: #F6F7F4; --r-brd: rgba(14,14,14,.1); --r-glow: rgba(96,106,87,.25); --r-tile: linear-gradient(160deg, #6E785F, var(--green)); }
 body.claro #frame { background: var(--paper); color: var(--night); }
 body.claro #fundo { background: radial-gradient(ellipse 80% 55% at 50% 45%, #FFFFFF 0%, #F3F4F1 80%); }
 body.claro .grade { background-image: radial-gradient(circle, rgba(14,14,14,.08) 2.2px, transparent 2.6px); }
@@ -193,6 +193,20 @@ body:not(.claro) .obj { background: var(--night); }
 .frase .p { font: 600 64px/1.15 var(--sans); }
 .frase .g { font: 800 168px/0.98 var(--sans); letter-spacing: -.05em; }
 .frase .x { font: 800 168px/0.98 var(--sans); letter-spacing: -.05em; color: var(--r-ac); }
+.foco { position: absolute; border-radius: 28px; box-shadow: 0 0 0 6000px var(--r-veu2); pointer-events: none; will-change: opacity; }
+.foco .borda { position: absolute; inset: -3px; border-radius: 30px; border: 3px solid var(--r-ac); }
+.scan { position: absolute; overflow: hidden; border-radius: 30px; pointer-events: none; }
+.scan .barra { position: absolute; left: 0; right: 0; height: 160px; background: linear-gradient(to bottom, transparent, var(--r-glow) 85%, var(--r-ac) 98%, transparent); }
+.scan .rastro { position: absolute; left: 0; right: 0; top: 0; background: var(--r-glow); opacity: .25; }
+.balanca { position: absolute; }
+.balanca svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.balanca .poste { stroke: var(--r-fg); stroke-width: 10; stroke-linecap: round; fill: none; }
+.balanca .viga { stroke: var(--r-fg); stroke-width: 10; stroke-linecap: round; }
+.balanca .fio { stroke: var(--r-mut); stroke-width: 3; }
+.balanca .prato { position: absolute; width: 330px; margin-left: -165px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.balanca .prato .pr { width: 300px; height: 26px; border-radius: 0 0 160px 160px; background: var(--r-fg); }
+.balanca .prato .lb { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; background: var(--r-card); border: 2px solid var(--r-brd); font: 700 42px var(--sans); color: var(--r-fg); white-space: nowrap; }
+.balanca .prato .lb .ico { color: var(--r-ac); }
 svg.app { display: inline-block; flex: none; }
 #palco { position: absolute; inset: 0; }
 #hud { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
@@ -356,6 +370,12 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
         return `<div class="${k}">${ico(r.ico || "user")}<span>${sw(r.txt, r.txt2)}</span>${r.risca ? '<i class="rx"></i>' : ""}</div>`; };
       e = el("div", "obj " + o.tipo, cab + (o.tipo === "conversa" ? `<div class="msgs">${(o.linhas || []).map(linha).join("")}</div>` : (o.linhas || []).map(linha).join("")) + '<div class="gl"></div>', { width: (o.w || 560) + "px" });
       extra.gl = e.querySelector(".gl"); extra.ris = [...e.querySelectorAll(".ri")].map((n, k) => ({ n, r: o.linhas[k] })); }
+    if (o.tipo === "foco") { e = el("div", "foco", '<div class="borda"></div>', { width: o.w + "px", height: o.h + "px" }); }
+    if (o.tipo === "scan") { e = el("div", "scan", '<div class="rastro"></div><div class="barra"></div>', { width: o.w + "px", height: o.h + "px" }); extra.br = e.querySelector(".barra"); extra.ra = e.querySelector(".rastro"); }
+    if (o.tipo === "balanca") { const w = o.w || 760, h = 420;
+      e = el("div", "balanca", `<svg width="10" height="10"><path class="poste" d="M ${w / 2} 30 L ${w / 2} ${h} M ${w / 2 - 120} ${h} L ${w / 2 + 120} ${h}"/><circle cx="${w / 2}" cy="30" r="14" fill="currentColor"/><g class="bv"><line class="viga" x1="0" y1="30" x2="${w}" y2="30"/></g><line class="fio fe"/><line class="fio fd"/></svg>
+        <div class="prato pe"><div class="pr"></div><div class="lb">${tok(o.esq)}</div></div><div class="prato pd"><div class="pr"></div><div class="lb">${tok(o.dir)}</div></div>`, { width: w + "px", color: "var(--r-fg)" });
+      extra.bv = e.querySelector(".bv"); extra.pe = e.querySelector(".pe"); extra.pd = e.querySelector(".pd"); extra.fe = e.querySelector(".fe"); extra.fd = e.querySelector(".fd"); extra.bw = w; }
     if (o.tipo === "midia") { const isV = /\.(webm|mp4|mov)$/i.test(o.src);
       e = el("div", "midia" + (o.pb ? " pb" : ""), null, { width: o.w + "px", height: o.h + "px" });
       const m = document.createElement(isV ? "video" : "img"); if (isV) { m.muted = true; m.preload = "auto"; m.playsInline = true; }
@@ -498,7 +518,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     for (const x of EL) { const o = x.o, ent = P(t, o.at ?? 0, .45), sai = P(t, o.sai ?? 1e9, .35);
       let on = 0; for (const [t0, t1] of o.ativo || []) on = Math.max(on, P(t, t0, .35) * (1 - P(t, t1, .45)));
       x.e.style.opacity = ease.out(ent) * (1 - sai);
-      const sc = ent ? (["pasta", "ficha", "conversa", "plano", "agenda", "midia", "semana", "frase", "marca"].includes(o.tipo) ? .96 + .04 * ease.out(ent) : o.tipo === "zona" ? .94 + .06 * ease.out(ent) : .6 + .4 * backOut(ent)) : .6;
+      const sc = ent ? (["pasta", "ficha", "conversa", "plano", "agenda", "midia", "semana", "frase", "marca", "foco", "scan", "balanca"].includes(o.tipo) ? .96 + .04 * ease.out(ent) : o.tipo === "zona" ? .94 + .06 * ease.out(ent) : .6 + .4 * backOut(ent)) : .6;
       let mv = "";
       if (o.mov) { let a = { x: 0, y: 0, s: 1 };
         for (const k of o.mov) { if (t < k.t) break; const u = ease.inOut(clamp((t - k.t) / (k.dur || .7), 0, 1)), b = { x: k.x ?? a.x, y: k.y ?? a.y, s: k.s ?? a.s };
@@ -509,6 +529,15 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       if (x.halo) { const f = (t * .7) % 1; x.halo.style.opacity = on * (1 - f); x.halo.style.transform = `scale(${1 + .25 * f})`; }
       if (x.gl) x.gl.style.opacity = on * (o.tipo === "zona" ? .8 : .7 + .3 * Math.sin(t * 3.2));
       if (x.b) { const k = P(t, o.troca.t, .35); x.b.style.opacity = k; x.a.style.opacity = 1 - k; x.b.style.transform = `scale(${k ? backOut(k) : .5})`; }
+      if (o.tipo === "scan") { const u = ease.inOut(clamp((t - (o.at ?? 0)) / (o.dur || 1.2), 0, 1)), H = o.h; x.br.style.top = (-160 + (H + 160) * u) + "px"; x.ra.style.height = H * u + "px";
+        x.e.style.opacity = (t >= (o.at ?? 0) ? 1 : 0) * (1 - P(t, (o.at ?? 0) + (o.dur || 1.2), .35)); }
+      if (o.tipo === "balanca") { const K = o.incl || [{ t: 0, a: 0 }]; let a = K[0].a;
+        for (let k = 1; k < K.length; k++) if (t >= K[k].t) a = lerp(K[k - 1].a, K[k].a, backOut(clamp((t - K[k].t) / (K[k].dur || .6), 0, 1)));
+        const w = x.bw, r = a * Math.PI / 180, cx = w / 2, cy = 30, ex = cx - Math.cos(r) * w / 2, ey = cy - Math.sin(r) * w / 2, dx = cx + Math.cos(r) * w / 2, dy = cy + Math.sin(r) * w / 2;
+        x.bv.setAttribute("transform", `rotate(${a} ${cx} ${cy})`);
+        x.fe.setAttribute("x1", ex); x.fe.setAttribute("y1", ey); x.fe.setAttribute("x2", ex); x.fe.setAttribute("y2", ey + 120);
+        x.fd.setAttribute("x1", dx); x.fd.setAttribute("y1", dy); x.fd.setAttribute("x2", dx); x.fd.setAttribute("y2", dy + 120);
+        x.pe.style.left = ex + "px"; x.pe.style.top = ey + 120 + "px"; x.pd.style.left = dx + "px"; x.pd.style.top = dy + 120 + "px"; }
       if (o.tipo === "midia") { const u = clamp((t - (o.at ?? 0)) / Math.max(1, (o.sai ?? D.dur) - (o.at ?? 0)), 0, 1), kb = o.kb || [1.04, 1.14];
         x.m.style.transform = `scale(${lerp(kb[0], kb[1], u)}) translate(${(o.pan || [0, 0])[0] * u}px, ${(o.pan || [0, 0])[1] * u}px)`;
         if (x.isV && x.e.style.opacity > 0.001) { const d = x.m.duration || 1e9, tg = ((o.from || 0) + Math.max(0, t - (o.at ?? 0))) % d;

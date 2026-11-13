@@ -129,6 +129,58 @@ def pao(F, fit, pal):
     return [he, *fl, fi, cir, cv, *ops], LN, tom, ev
 
 
+# ============ 3b. CLOSE v2: Pão (Diego 13/11 20h48, ref. DfnQwC2K6EA: scan, duas telas, foco, in/out, círculo, balança) ============
+def pao2(F, fit, pal):
+    co = {"tipo": "ficha", "x": -440, "y": -1200, "w": 880, "ico": "message-circle", "t": "Consulta", "s": "60 min de conversa", "at": -1, "linhas": [
+        {"l": "min 03", "v": "café com leite e pão na chapa", "at": 0.15},
+        {"l": "min 18", "v": "pão todo dia de manhã", "at": 0.35},
+        {"l": "min 34", "v": "o integral eu não gosto", "at": 0.55},
+        {"l": "min 47", "v": "à noite, às vezes, pão de novo", "at": 0.75},
+        {"l": "min 58", "v": "sem pão eu fico com fome", "at": 0.95}]}
+    c0, c1, c2, c3 = caixa(co)
+    an = {"tipo": "ficha", "x": -440, "y": c3 + 140, "w": 880, "ico": "clipboard-list", "t": "Anotação", "s": "o que ficou", "at": F[1] - 0.1, "linhas": [
+        {"l": "café", "v": "pão", "ac": True, "at": F[1] + 1.0}]}
+    a0, a1, a2, a3 = caixa(an); ya = linha_y(an, 0)
+    div = R("{ico:arrow-down} 60 min viram 1 palavra", -250, c3 + 40, F[1] + 0.4, claro=True, sai=F[2])
+    fo1 = {"tipo": "foco", "x": -420, "y": round(ya - 50), "w": 840, "h": 100, "at": F[1] + 1.5, "sai": F[2] + 0.2}
+    cir = C(-440 + 30 + 168 - 30, ya - 42, 150, 84, F[1] + 2.1, sai=F[5] + 0.4)
+    ba = {"tipo": "balanca", "x": -300, "y": a3 + 160, "w": 600, "esq": "{ico:scissors} cortar", "dir": "{ico:repeat} trocar", "at": F[2] + 1.2,
+          "incl": [{"t": 0, "a": 0}, {"t": F[2] + 2.3, "a": -11, "dur": 0.7}, {"t": F[2] + 3.1, "a": 11, "dur": 0.7},
+                   {"t": F[2] + 3.9, "a": -6, "dur": 0.6}, {"t": F[2] + 4.5, "a": 4, "dur": 0.6}, {"t": F[3] - 0.1, "a": 0, "dur": 0.5}]}
+    b0, b3 = ba["y"], ba["y"] + 720
+    q = R("{ico:circle-help} qual dos dois?", -210, b3 - 60, F[2] + 4.2, sai=F[3] + 0.3)
+    cv = {"tipo": "conversa", "x": -420, "y": b3 + 140, "w": 840, "t": "A paciente", "at": F[3] + 0.1, "linhas": [
+        {"de": "nutri", "txt": "Oi, sobre o pão: era para cortar ou só trocar?", "at": F[3] + 0.4}]}
+    v0, v1, v2, v3 = caixa(cv)
+    pl = {"tipo": "plano", "x": -380, "y": v3 + 120, "w": 760, "ico": "clipboard-pen", "t": "Plano alimentar", "s": "esperando resposta", "at": F[3] + 1.0, "linhas": [
+        {"ico": "coffee", "nome": "Café da manhã", "itens": "?", "itens2": "pão na chapa, sem integral", "vira": F[5] + 1.6, "ac": True, "at": F[3] + 1.3, "pisca": [[F[3] + 1.6, F[5] + 1.5]]},
+        {"ico": "moon", "nome": "Jantar", "itens": "", "itens2": "às vezes pão, sem fome", "vira": F[5] + 2.0, "at": F[5] + 1.8}]}
+    p0, p1, p2, p3 = caixa(pl); yp = linha_y(pl, 0)
+    ss = R("{ico:clock} sem resposta", 60, v3 - 20, F[3] + 1.8, claro=True, sai=F[5])
+    fo2 = {"tipo": "foco", "x": -400, "y": round(yp - 50), "w": 800, "h": 100, "at": F[3] + 2.2, "sai": F[4] + 0.1}
+    sc = {"tipo": "scan", "x": c0, "y": c2, "w": c1 - c0, "h": c3 - c2, "at": F[0] + 0.9, "dur": 1.6}
+    LN = [{"pts": [[440, linha_y(co, k)], [490 + 30 * j, linha_y(co, k)], [490 + 30 * j, linha_y(pl, d)], [382, linha_y(pl, d)]], "at": F[5] + 0.15 + 0.2 * j, "dur": 1.1,
+           "cor": "acento", "ponto": False} for j, (k, d) in enumerate([(0, 0), (1, 0), (2, 0), (3, 1), (4, 1)])]
+    tom = [(0, fit(-440, 440, c2, c2 + 380, zmax=1.5)), (F[0] + 0.8, fit(-440, 440, c2, c3, zmax=1.3)),
+           (F[1] - 0.1, fit(-440, 440, c2 + 120, a3, zmax=1)), (F[1] + 1.4, fit(-440, 440, ya - 90, ya + 90, zmax=1.6)),
+           (F[1] + 2.0, fit(-440, 200, ya - 70, ya + 60, zmax=1.9)),
+           (F[2] + 1.0, fit(-470, 470, b0 - 40, b3, zmax=1.3)), (F[3] + 0.2, fit(-420, 420, v2, v3 + 80, zmax=1.6)),
+           (F[3] + 1.1, fit(-420, 420, v2, p3, zmax=1.4)),
+           (F[4] + 0.1, fit(-440, 440, a2, b3, zmax=1)), (F[5] - 0.1, fit(-440, 620, c2, c3, zmax=1.1)), (F[5] + 1.0, fit(-400, 620, p2, p3, zmax=1.4))]
+    ev = [(0.05, "impacto-494833", -12, "abre na consulta de uma hora"),
+          (F[0] + 0.9, "riser-415195", -16, "scan da conversa inteira", {"d": 1.6, "fade": 0.2}),
+          (F[1] - 0.1, "transicao-561933", -16, "divide: conversa em cima, anotação embaixo"),
+          (F[1] + 1.0, "escrita-84424", -12, "uma palavra só", {"d": 0.5, "fade": 0.12}),
+          (F[2] + 1.2, "transicao-383769", -16, "entra a balança"),
+          (F[2] + 2.3, "objeto-91925", -14, "pesa: cortar"), (F[2] + 3.1, "objeto-91925", -15, "pesa: trocar"),
+          (F[3] + 0.4, "celular-37619", -14, "mensagem enviada"),
+          (F[3] + 1.8, "erro-126627", -20, "sem resposta"),
+          (F[4] + 0.1, "transicao-376875", -15, "volta para o pão e a balança"),
+          (F[5] + 0.2, "riser-327342", -16, "a consulta desce até o plano", {"d": 1.0, "fade": 0.15}),
+          (F[5] + 1.6, "destaque-487898", -15, "o plano sai do jeito dela")]
+    return [co, sc, div, an, ba, q, cv, ss, pl, fo1, cir, fo2], LN, tom, ev
+
+
 # ============ 4. LINHA DO TEMPO: Plano ============
 def plano(F, fit, pal):
     dias = [{"t": "seg", "ico": "stethoscope"}, {"t": "ter", "ico": "copy"}, {"t": "qua", "ico": "repeat"}, {"t": "qui", "ico": "scale"}, {"t": "sex", "ico": "send"}]
@@ -316,9 +368,9 @@ def linha_tempo(F, fit, pal):
 
 if __name__ == "__main__":
     qual = [a for a in sys.argv[1:] if not a.startswith("--")] or ["todos"]
-    feitos = {"rotina": rotina, "pao": pao, "plano": plano, "retorno": retorno}
+    feitos = {"rotina": rotina, "pao": pao, "pao2": pao2, "plano": plano, "retorno": retorno}
     for n in (["rotina", "pao", "plano", "retorno", "troca", "tempo"] if qual[0] == "todos" else qual):
         if n == "troca": montar("troca", *TROCA, troca, cin=False)
         elif n == "tempo": montar("tempo", *TL, linha_tempo, ini=1.6, janela_=(980, 700, 1260))
         else:
-            fr, tl, pw, _ = VIDEOS[n]; montar(n, fr, tl, pw, feitos[n])
+            fr, tl, pw, _ = VIDEOS[n.rstrip("2")]; montar(n, fr, tl, pw, feitos[n])
