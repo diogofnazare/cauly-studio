@@ -76,7 +76,8 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .blk.curto .hr { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .blk.medio .hr { display: none; }
 .blk .slots { display: flex; flex-direction: column; flex: 1; margin-top: 3px; }
-.blk .slot { flex: 1; border-top: 1px solid var(--bg); font-size: 10.5px; display: flex; justify-content: space-between; align-items: center; color: var(--fg-2); }
+.blk .slot { flex: 1; border-top: 1px solid var(--bg); font-size: 10.5px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; overflow: hidden; color: var(--fg-2); }
+.blk .slot b { font-size: 10.5px; margin-right: 4px; }
 .blk .slot i { font-style: normal; color: var(--accent); font-size: 10px; }
 .blk .alca { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; cursor: ns-resize; }
 .blk .alca::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 22px; height: 3px; margin-left: -11px; border-radius: 3px; background: var(--line); }
@@ -211,16 +212,17 @@ button, select, input, textarea { font: inherit; color: inherit; }
   };
   const PALETA = [
     { tipo: "at", titulo: "Consultas", faz: "", dur: 240 },
-    { tipo: "pl", titulo: "Planos", faz: "montar todos em sequência", dur: 180 },
+    { tipo: "pl", titulo: "Montar os planos", faz: "todos em sequência", dur: 180 },
     { tipo: "pl", titulo: "Enviar os planos", faz: "com um áudio curto explicando", dur: 60 },
     { tipo: "wa", titulo: "WhatsApp", faz: "responder tudo de uma vez", dur: 30 },
-    { tipo: "al", titulo: "Almoço", faz: "pausa de verdade", dur: 75 },
+    { tipo: "al", titulo: "Pausa para almoço", faz: "", dur: 75 },
     { tipo: "ge", titulo: "Gestão", faz: "pagar, cobrar e conferir a agenda", dur: 60 },
     { tipo: "ge", titulo: "Retenção", faz: "mensagem para quem está sumindo", dur: 60 },
     { tipo: "ge", titulo: "Estudo e casos", faz: "um artigo ou um caso difícil", dur: 60 },
     { tipo: "ge", titulo: "Financeiro", faz: "receber, recibos e caixa", dur: 60 },
-    { tipo: "co", titulo: "Gravar conteúdo", faz: "posts da semana em sequência", dur: 90 },
-    { tipo: "co", titulo: "Editar e agendar", faz: "legenda e horário", dur: 60 },
+    { tipo: "co", titulo: "Gravar conteúdo", faz: "posts da semana em sequência", dur: 180 },
+    { tipo: "co", titulo: "Editar conteúdo", faz: "cortar, legendar e agendar", dur: 120 },
+    { tipo: "co", titulo: "Comentários", faz: "responder quem interagiu e os directs", dur: 60 },
     { tipo: "li", titulo: "Bloco livre", faz: "", dur: 60 }
   ];
   const h = (x) => x * 60;
@@ -228,36 +230,30 @@ button, select, input, textarea { font: inherit; color: inherit; }
   function add(arr, dia, ini, fim, tipo, titulo, faz) { arr.push({ dia, ini, fim, tipo, titulo, faz: faz || "" }); }
   (function montarModelo() {
     const m = MODELO;
-    const meio = (d) => { add(m, d, h(12), h(13.25), "al", "Almoço", "pausa de verdade, longe do celular"); add(m, d, h(13.25), h(14), "wa", "WhatsApp", "responder tudo da manhã de uma vez"); };
-    add(m, 0, h(8), h(9), "ge", "Gestão", "pagar, cobrar e conferir a agenda da semana");
-    add(m, 0, h(9), h(12), "pl", "Planos pendentes", "terminar e enviar o que ficou da semana passada"); meio(0);
-    add(m, 0, h(14), h(15.5), "co", "Gravar conteúdo", "1 post: a dúvida mais ouvida");
-    add(m, 0, h(15.5), h(16.5), "co", "Editar e agendar", "legenda e horário do post");
-    add(m, 0, h(16.5), h(17.5), "ge", "Estudo e casos", "um artigo ou um caso difícil");
+    const meio = (d) => { add(m, d, h(12), h(13.25), "al", "Pausa para almoço", ""); add(m, d, h(13.25), h(14), "wa", "WhatsApp", "responder tudo da manhã de uma vez"); };
+    add(m, 0, h(8), h(12), "ge", "Gestão", "pagar e cobrar, conferir a agenda da semana, responder e-mails e organizar o consultório"); meio(0);
+    add(m, 0, h(14), h(17.5), "co", "Gravar conteúdo", "todos os posts da semana, um atrás do outro, com roteiro em tópicos");
     add(m, 0, h(17.5), h(18), "wa", "WhatsApp", "confirmar terça");
-    [1, 3].forEach((d) => {
+    [[1, "quarta"], [3, "sexta"]].forEach(([d, am]) => {
       add(m, d, h(8), h(12), "at", "Consultas da manhã", ""); meio(d);
       add(m, d, h(14), h(17), "at", "Consultas da tarde", "");
       add(m, d, h(17), h(17.5), "at", "Fichas do dia", "pendências");
-      add(m, d, h(17.5), h(18), "wa", "WhatsApp", "confirmar amanhã");
+      add(m, d, h(17.5), h(18), "wa", "WhatsApp", "confirmar " + am);
     });
-    add(m, 2, h(8), h(11), "pl", "Planos de terça", "montar todos em sequência");
+    add(m, 2, h(8), h(11), "pl", "Montar os planos", "das pacientes de terça, todos em sequência");
     add(m, 2, h(11), h(12), "pl", "Enviar os planos", "com um áudio curto explicando"); meio(2);
-    add(m, 2, h(14), h(15.5), "co", "Gravar conteúdo", "2 posts: bastidor e rotina");
-    add(m, 2, h(15.5), h(16.5), "co", "Editar e agendar", "legenda e horário de cada post");
-    add(m, 2, h(16.5), h(17.5), "co", "Comentários e direct", "responder quem interagiu");
+    add(m, 2, h(14), h(16.5), "co", "Editar conteúdo", "cortar, legendar e agendar os posts da semana");
+    add(m, 2, h(16.5), h(17.5), "co", "Comentários", "responder quem interagiu e os directs");
     add(m, 2, h(17.5), h(18), "wa", "WhatsApp", "confirmar quinta");
-    add(m, 4, h(8), h(11), "pl", "Planos de quinta", "montar todos em sequência");
+    add(m, 4, h(8), h(11), "pl", "Montar os planos", "das pacientes de quinta, todos em sequência");
     add(m, 4, h(11), h(12), "pl", "Enviar os planos", "com um áudio curto explicando"); meio(4);
-    add(m, 4, h(14), h(15), "ge", "Retenção", "mensagem para quem está sumindo");
-    add(m, 4, h(15), h(16), "ge", "Financeiro", "receber, emitir recibos e fechar o caixa");
-    add(m, 4, h(16), h(17.5), "ge", "Fechar a semana", "pendências e agenda da próxima");
+    add(m, 4, h(14), h(17.5), "ge", "Retenção, financeiro e fechamento", "mensagem para quem está sumindo, receber e emitir recibos, fechar o caixa e a agenda da próxima semana");
     add(m, 4, h(17.5), h(18), "wa", "WhatsApp", "fechar a semana");
   })();
 
   let st = { ini: h(8), fim: h(18), consulta: 50, blocos: [] };
   let seq = 1, diaAtivo = 0, selId = null;
-  const KEY = "cauly-montador-semana-v1";
+  const KEY = "cauly-montador-semana-v2";
   function salvar() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function carregar() {
     try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.blocos)) return s; } catch (e) {}
@@ -321,41 +317,37 @@ button, select, input, textarea { font: inherit; color: inherit; }
     const planosDe = {};
     for (let d = 0; d < 5; d++) if (diasAtende[d]) { let n = d + 1; while (n < 5 && diasAtende[n]) n++; if (n < 5 && !planosDe[n]) planosDe[n] = d; }
     let conteudoFeito = 0;
+    const fimDoDia = (d) => d === 4 ? "fechar a semana" : "confirmar " + nomes[d + 1];
     for (let d = 0; d < 5; d++) {
-      add(m, d, alm, almFim, "al", "Almoço", "pausa de verdade, longe do celular");
+      add(m, d, alm, almFim, "al", "Pausa para almoço", "");
       add(m, d, almFim, waFim, "wa", "WhatsApp", "responder tudo da manhã de uma vez");
+      add(m, d, fimWa, fim, "wa", "WhatsApp", fimDoDia(d));
       if (diasAtende[d]) {
         const manha = Math.floor((alm - ini) / slot) * slot;
         if (manha > 0) add(m, d, ini, ini + manha, "at", "Consultas da manhã", "");
         const tarde = Math.floor((fimWa - 30 - waFim) / slot) * slot;
         if (tarde > 0) add(m, d, waFim, waFim + tarde, "at", "Consultas da tarde", "");
         add(m, d, fimWa - 30, fimWa, "at", "Fichas do dia", "pendências");
-        add(m, d, fimWa, fim, "wa", "WhatsApp", "confirmar amanhã");
         continue;
       }
-      let t = ini;
-      if (d === 0) { add(m, d, t, t + 60, "ge", "Gestão", "pagar, cobrar e conferir a agenda da semana"); t += 60; }
       if (planosDe[d] !== undefined) {
-        const fimPl = Math.min(alm - 60, t + 180);
-        if (fimPl > t) add(m, d, t, fimPl, "pl", "Planos de " + nomes[planosDe[d]], "montar todos em sequência");
-        add(m, d, Math.max(t, fimPl), alm, "pl", "Enviar os planos", "com um áudio curto explicando");
-      } else if (alm > t) {
-        add(m, d, t, alm, "pl", d === 0 ? "Planos pendentes" : "Planos e estudo", d === 0 ? "terminar o que ficou da semana passada" : "pendências e um caso difícil");
+        const fimPl = Math.max(ini, alm - 60);
+        if (fimPl > ini) add(m, d, ini, fimPl, "pl", "Montar os planos", "das pacientes de " + nomes[planosDe[d]] + ", todos em sequência");
+        add(m, d, fimPl, alm, "pl", "Enviar os planos", "com um áudio curto explicando");
+      } else if (alm > ini) {
+        add(m, d, ini, alm, "ge", "Gestão", "pagar e cobrar, conferir a agenda da semana, responder e-mails e organizar o consultório");
       }
-      let u = waFim;
+      if (fimWa <= waFim) continue;
       if (d === 4) {
-        add(m, d, u, u + 60, "ge", "Retenção", "mensagem para quem está sumindo"); u += 60;
-        add(m, d, u, u + 60, "ge", "Financeiro", "receber, emitir recibos e fechar o caixa"); u += 60;
-        if (fimWa > u) add(m, d, u, fimWa, "ge", "Fechar a semana", "pendências e agenda da próxima");
-      } else if (conteudoFeito < 2) {
-        add(m, d, u, u + 90, "co", "Gravar conteúdo", "posts da semana em sequência"); u += 90;
-        add(m, d, u, u + 60, "co", "Editar e agendar", "legenda e horário"); u += 60;
-        if (fimWa > u) add(m, d, u, fimWa, "ge", "Estudo e casos", "um artigo ou um caso difícil");
-        conteudoFeito++;
-      } else if (fimWa > u) {
-        add(m, d, u, fimWa, "ge", "Retenção e estudo", "quem está sumindo e um caso difícil");
+        add(m, d, waFim, fimWa, "ge", "Retenção, financeiro e fechamento", "mensagem para quem está sumindo, receber e emitir recibos, fechar o caixa e a agenda da próxima semana");
+      } else if (conteudoFeito === 0) {
+        add(m, d, waFim, fimWa, "co", "Gravar conteúdo", "todos os posts da semana, um atrás do outro, com roteiro em tópicos"); conteudoFeito++;
+      } else if (conteudoFeito === 1) {
+        add(m, d, waFim, fimWa - 60, "co", "Editar conteúdo", "cortar, legendar e agendar os posts da semana");
+        add(m, d, fimWa - 60, fimWa, "co", "Comentários", "responder quem interagiu e os directs"); conteudoFeito++;
+      } else {
+        add(m, d, waFim, fimWa, "ge", "Estudo e casos", "um artigo ou um caso difícil");
       }
-      add(m, d, fimWa, fim, "wa", "WhatsApp", diasAtende[d + 1] ? "confirmar amanhã" : "dúvidas do dia");
     }
     st = { ini: Math.min(ini, h(8)), fim: Math.max(fim, h(18)), consulta: dur, blocos: comIds(m.filter((b) => b.fim > b.ini)) };
     $("auto").hidden = true; fecharEditor(); render(); salvar();
@@ -403,7 +395,7 @@ button, select, input, textarea { font: inherit; color: inherit; }
     else html += '<span class="hr">' + fmt(b.ini) + (b.faz ? " · " + esc(b.faz) : "") + "</span>";
     if (b.faz && !curto) html += '<span class="faz">' + esc(b.faz) + "</span>";
     const n = consultas(b);
-    if (n && dur >= 90) { html += '<span class="slots">'; for (let i = 0; i < n; i++) html += '<span class="slot"><span>Consulta ' + (i + 1) + "</span><i>+10 min ficha</i></span>"; html += "</span>"; }
+    if (n && dur >= 90) { html += '<span class="slots">'; for (let i = 0; i < n; i++) html += '<span class="slot"><span><b>' + fmt(b.ini + i * (st.consulta + 10)) + "</b> Consulta " + (i + 1) + "</span><i>+10 min para a ficha</i></span>"; html += "</span>"; }
     html += '<span class="alca" aria-hidden="true"></span>';
     el.innerHTML = html;
     el.addEventListener("pointerdown", (ev) => iniciarArrasteBloco(ev, b, ev.target.classList.contains("alca")));

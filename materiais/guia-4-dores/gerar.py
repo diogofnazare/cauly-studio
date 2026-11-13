@@ -81,7 +81,8 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .b.curto .h { font-size: 6.4pt; align-items: flex-start; }
 .b.curto .h em { font-style: normal; font-weight: 500; }
 .slots { display:flex; flex-direction: column; margin-top: .8mm; flex: 1; }
-.slot { flex: 1; border-top: .25mm solid var(--paper); font-size: 6.4pt; color: var(--ink-2); display:flex; justify-content: space-between; align-items: center; }
+.slot { flex: 1; border-top: .25mm solid var(--paper); font-size: 6.6pt; color: var(--ink-2); display:flex; flex-direction: column; justify-content: center; gap: .3mm; white-space: nowrap; }
+.slot b { font-weight: 700; color: var(--ink); margin-right: 1mm; }
 .slot i { font-style: normal; color: var(--moss); font-size: 5.8pt; }
 .legenda { display:flex; gap: 5mm; margin-top: 4mm; font-size: 7.4pt; color: var(--ink-2); }
 .legenda span { display:flex; align-items:center; gap: 1.4mm; }
@@ -241,52 +242,47 @@ def bloco(cls, h0, h1, icone, titulo, faz="", consultas=0):
         inner += f"<small>{faz}</small>"
     if consultas:
         inner += '<div class="slots">' + "".join(
-            f'<div class="slot"><span>Consulta {k+1}</span><i>+10 min ficha</i></div>' for k in range(consultas)) + "</div>"
+            f'<div class="slot"><span><b>{int(h0 + k)}h</b> Consulta {k+1}</span><i>+10 min para a ficha</i></div>' for k in range(consultas)) + "</div>"
     return f'<div class="b {cls}{" curto" if curto else ""}" style="top:{y(h0):.2f}mm;height:{(h1-h0)*HMM-0.9:.2f}mm">{inner}</div>'
 
 
 def MEIO():
-    return [bloco("al", 12, 13.25, "utensils", "Almoço", "pausa de verdade, longe do celular"),
+    return [bloco("al", 12, 13.25, "utensils", "Pausa para almoço", ""),
             bloco("wa", 13.25, 14, "message-circle", "WhatsApp", "responder tudo da manhã de uma vez")]
 
 
-def FIM(txt="dúvidas do dia"):
+def FIM(txt):
     return bloco("wa", 17.5, 18, "message-circle", "WhatsApp", txt)
 
 
-def ATENDE(d):
-    return [bloco("at", 8, 12, "stethoscope", "Consultas da manhã", consultas=4), *MEIO(),
-            bloco("at", 14, 17, "stethoscope", "Consultas da tarde", consultas=3),
+def ATENDE(amanha):
+    return [bloco("at", 8, 12, "stethoscope", "Consultas da manhã", "8h às 12h", consultas=4), *MEIO(),
+            bloco("at", 14, 17, "stethoscope", "Consultas da tarde", "14h às 17h", consultas=3),
             bloco("at", 17, 17.5, "file-text", "Fichas do dia", "pendências"),
-            FIM("confirmar amanhã")]
+            FIM(f"confirmar {amanha}")]
 
 
 dias = {
-    "Segunda": [bloco("ge", 8, 9, "wallet", "Gestão", "pagar, cobrar e conferir a agenda da semana"),
-                bloco("pl", 9, 12, "clipboard-pen", "Planos pendentes", "terminar e enviar o que ficou da semana passada"),
+    "Segunda": [bloco("ge", 8, 12, "wallet", "Gestão", "pagar e cobrar, conferir a agenda da semana, responder e-mails e organizar o consultório"),
                 *MEIO(),
-                bloco("co", 14, 15.5, "video", "Gravar conteúdo", "1 post: a dúvida mais ouvida"),
-                bloco("co", 15.5, 16.5, "send", "Editar e agendar", "legenda e horário do post"),
-                bloco("ge", 16.5, 17.5, "book-open", "Estudo e casos", "um artigo ou um caso difícil"),
+                bloco("co", 14, 17.5, "video", "Gravar conteúdo", "todos os posts da semana, um atrás do outro, com roteiro em tópicos"),
                 FIM("confirmar terça")],
-    "Terça": ATENDE("Terça"),
-    "Quarta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de terça", "montar todos em sequência"),
+    "Terça": ATENDE("quarta"),
+    "Quarta": [bloco("pl", 8, 11, "clipboard-pen", "Montar os planos", "das pacientes de terça, todos em sequência"),
                bloco("pl", 11, 12, "send", "Enviar os planos", "com um áudio curto explicando"),
                *MEIO(),
-               bloco("co", 14, 15.5, "video", "Gravar conteúdo", "2 posts: bastidor e rotina"),
-               bloco("co", 15.5, 16.5, "send", "Editar e agendar", "legenda e horário de cada post"),
-               bloco("co", 16.5, 17.5, "messages-square", "Comentários", "responder quem interagiu"),
+               bloco("co", 14, 16.5, "scissors", "Editar conteúdo", "cortar, legendar e agendar os posts da semana"),
+               bloco("co", 16.5, 17.5, "messages-square", "Comentários", "responder quem interagiu e os directs"),
                FIM("confirmar quinta")],
-    "Quinta": ATENDE("Quinta"),
-    "Sexta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de quinta", "montar todos em sequência"),
+    "Quinta": ATENDE("sexta"),
+    "Sexta": [bloco("pl", 8, 11, "clipboard-pen", "Montar os planos", "das pacientes de quinta, todos em sequência"),
               bloco("pl", 11, 12, "send", "Enviar os planos", "com um áudio curto explicando"),
               *MEIO(),
-              bloco("ge", 14, 15, "heart-handshake", "Retenção", "mensagem para quem está sumindo"),
-              bloco("ge", 15, 16, "wallet", "Financeiro", "receber, emitir recibos e fechar o caixa"),
-              bloco("ge", 16, 17.5, "list-checks", "Fechar a semana", "pendências e agenda da próxima"),
+              bloco("ge", 14, 17.5, "heart-handshake", "Retenção, financeiro e fechamento",
+                    "mensagem para quem está sumindo, receber e emitir recibos, fechar o caixa e a agenda da próxima semana"),
               FIM("fechar a semana")],
 }
-subs = {"Segunda": "organizar e criar", "Terça": "atender", "Quarta": "prescrever e criar", "Quinta": "atender",
+subs = {"Segunda": "organizar e criar", "Terça": "atender", "Quarta": "prescrever e editar", "Quinta": "atender",
         "Sexta": "prescrever e cuidar"}
 hrs = "".join(f'<span style="top:{y(h):.2f}mm">{h}h</span>' for h in range(8, 19))
 cal = '<div class="cal"><div></div>' + "".join(
@@ -439,13 +435,13 @@ P.append(f'''<section class="page">{top("stethoscope", "03 · Atendimento")}
 fluxo = [("message-square-text", "Ela pergunta", "na consulta ou no WhatsApp"),
          ("notebook-pen", "Você anota", "sem identificar ninguém"),
          ("lightbulb", "Vira pauta", "pergunta repetida é post"),
-         ("video", "Quarta, 1h30", "grava os 3 da semana")]
+         ("video", "Segunda à tarde", "grava os 3 da semana")]
 seta = f'<div class="seta">{ic("arrow-right")}</div>'
 fl = seta.join(f'<div class="passo"><div class="q">{ic(i)}</div><b>{t}</b><small>{s}</small></div>' for i, t, s in fluxo)
 semana = f'''<div class="semana">
-  <div class="dia"><span>Seg</span><div class="post e"><b>{ic("book-open")}Educa</b>responde uma dúvida</div></div>
+  <div class="dia"><span>Seg</span><div class="post e"><b>{ic("book-open")}Educa</b>responde uma dúvida</div><div class="post g"><b>{ic("video")}Gravar</b>os posts da semana</div></div>
   <div class="dia"><span>Ter</span></div>
-  <div class="dia"><span>Qua</span><div class="post bt"><b>{ic("camera")}Bastidor</b>como você trabalha</div><div class="post g"><b>{ic("video")}Gravar</b>a semana seguinte</div></div>
+  <div class="dia"><span>Qua</span><div class="post bt"><b>{ic("camera")}Bastidor</b>como você trabalha</div><div class="post g"><b>{ic("scissors")}Editar</b>e agendar</div></div>
   <div class="dia"><span>Qui</span></div>
   <div class="dia"><span>Sex</span><div class="post r"><b>{ic("coffee")}Rotina</b>algo para aplicar hoje</div></div>
 </div>'''
