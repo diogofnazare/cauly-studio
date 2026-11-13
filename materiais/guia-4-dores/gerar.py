@@ -38,7 +38,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 
 /* capa */
 .capa { padding: 0; background: var(--night); color: var(--paper); }
-.capa .foto { position:absolute; inset: 0 0 auto 0; height: 168mm; background-size: cover; background-position: center 35%; }
+.capa .foto { filter: grayscale(1) contrast(1.05); position:absolute; inset: 0 0 auto 0; height: 168mm; background-size: cover; background-position: center 35%; }
 .capa .foto::after { content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(14,14,14,.10) 0%, rgba(14,14,14,0) 40%, rgba(14,14,14,1) 100%); }
 .capa .lockup { position:absolute; top: 16mm; left: 18mm; }
 .capa .lockup span { color: var(--paper); }
@@ -57,32 +57,38 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .cal { position: relative; margin-top: 7mm; display:grid; grid-template-columns: 11mm repeat(5, 1fr); column-gap: 1.6mm; }
 .cal .dh { text-align: center; font-size: 7.6pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; padding-bottom: 2mm; border-bottom: .3mm solid var(--ink); }
 .cal .dh small { display:block; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); font-size: 6.8pt; margin-top: .5mm; }
-.cal .col { position: relative; height: 124mm; background: repeating-linear-gradient(180deg, var(--border) 0 .15mm, transparent .15mm 11.2727mm); }
-.cal .hrs { position: relative; height: 124mm; }
+.cal .col { position: relative; height: 158mm; background: repeating-linear-gradient(180deg, var(--border) 0 .15mm, transparent .15mm 14.3636mm); }
+.cal .hrs { position: relative; height: 158mm; }
 .cal .hrs span { position:absolute; right: 1.5mm; font-size: 6.6pt; color: var(--muted); transform: translateY(-50%); }
 .b { position:absolute; left: 0; right: 0; border-radius: 1.6mm; padding: 1.6mm 1.8mm; overflow: hidden; display:flex; flex-direction: column; gap: .8mm; }
 .b .h { display:flex; align-items:center; gap: 1.2mm; font-size: 7.4pt; font-weight: 700; line-height: 1.15; }
 .b .h .ic { width: 3.4mm; height: 3.4mm; stroke-width: 2; }
 .b small { font-size: 6.6pt; line-height: 1.25; opacity: .85; }
-.b.at { background: var(--ink); color: var(--paper); }
-.b.pl { background: var(--moss); color: var(--paper); }
-.b.wa { background: var(--surface); color: var(--ink-2); border: .2mm solid var(--border); padding: .8mm 1.6mm; justify-content: center; }
+.b.at, .sw.at { background: var(--green-soft); color: var(--ink); border-left: 1mm solid var(--moss); }
+.b.pl, .sw.pl { background: var(--paper); color: var(--ink); border: .3mm solid var(--moss); }
+.b.ge, .sw.ge { background: var(--surface); color: var(--ink); border-left: 1mm solid var(--muted); }
+.b.wa, .sw.wa { background: var(--surface); color: var(--muted); }
+.b.wa { padding: .6mm 1.6mm; justify-content: center; }
 .b.wa .h { font-size: 6.6pt; font-weight: 600; }
-.b.ge { background: var(--green-soft); color: var(--ink); }
-.b.co { background: var(--paper); border: .35mm solid var(--moss); color: var(--ink); }
-.slots { display:flex; flex-direction: column; gap: 0; margin-top: .6mm; flex: 1; }
-.slot { flex: 1; border-top: .2mm dashed var(--muted); font-size: 6pt; color: var(--green-soft); display:flex; justify-content: space-between; align-items: flex-end; padding-bottom: .4mm; }
-.slot i { font-style: normal; color: var(--green-soft); }
+.b.co, .sw.co { background: var(--paper); color: var(--ink); border: .3mm dashed var(--moss); }
+.b .h .ic { color: var(--moss); }
+.b small { color: var(--ink-2); opacity: 1; }
+.slots { display:flex; flex-direction: column; margin-top: .8mm; flex: 1; }
+.slot { flex: 1; border-top: .25mm solid var(--paper); font-size: 6.4pt; color: var(--ink-2); display:flex; justify-content: space-between; align-items: center; }
+.slot i { font-style: normal; color: var(--moss); font-size: 5.8pt; }
 .legenda { display:flex; gap: 5mm; margin-top: 4mm; font-size: 7.4pt; color: var(--ink-2); }
 .legenda span { display:flex; align-items:center; gap: 1.4mm; }
-.legenda i { width: 3.2mm; height: 3.2mm; border-radius: .8mm; display:inline-block; }
+.legenda i { width: 4mm; height: 3.2mm; border-radius: .8mm; display:inline-block; }
 
 
-.baixo { display:grid; grid-template-columns: 1.15fr 1fr; gap: 9mm; margin-top: 7mm; }
+.baixo { display:grid; grid-template-columns: 1.1fr 1fr; gap: 9mm; margin-top: 6mm; }
+.monte .tt { font-size: 7.2pt; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2mm; }
+.ms { display:flex; gap: 2.4mm; align-items:center; font-size: 8.2pt; padding: 1.6mm 0; border-bottom: .2mm solid var(--border); }
+.ms span { width: 5mm; height: 5mm; border-radius: 50%; background: var(--green-soft); color: var(--moss); font-weight: 700; font-size: 7.4pt; display:flex; align-items:center; justify-content:center; flex: none; }
 .barras .tt { font-size: 7.2pt; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 3mm; }
 .barra { display:grid; grid-template-columns: 22mm 1fr 12mm; align-items:center; gap: 2mm; margin-top: 2.2mm; font-size: 8pt; }
 .barra .trilho { height: 4.2mm; background: var(--surface); border-radius: 1mm; overflow: hidden; }
-.barra .fill { height: 100%; border-radius: 1mm; }
+.barra .fill { height: 100%; border-radius: 1mm; box-sizing: border-box; }
 .barra b { text-align: right; font-size: 8pt; }
 .regras2 { display:grid; grid-template-columns: 1fr 1fr; gap: 4mm 4mm; }
 /* regras com ícone */
@@ -97,7 +103,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .jornada { position: relative; margin-top: 8mm; height: 74mm; }
 .jornada svg.curva { position:absolute; inset: 0; width: 100%; height: 100%; }
 .no { position:absolute; width: 38mm; text-align: center; transform: translateX(-50%); }
-.no .dot { width: 13mm; height: 13mm; border-radius: 50%; margin: 0 auto; display:flex; align-items:center; justify-content:center; background: var(--ink); color: var(--paper); }
+.no .dot { width: 13mm; height: 13mm; border-radius: 50%; margin: 0 auto; display:flex; align-items:center; justify-content:center; background: var(--paper); color: var(--moss); border: .5mm solid var(--moss); }
 .no .dot .ic { width: 6mm; height: 6mm; }
 .no.m .dot { background: var(--moss); }
 .no b { display:block; font-size: 6.8pt; letter-spacing: 1.1pt; text-transform: uppercase; color: var(--muted); margin-top: 2mm; }
@@ -124,12 +130,12 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .road .linha::before { content:""; position:absolute; left: 0; right: 0; top: 4mm; height: .5mm; background: var(--moss); }
 .road .pt { position:absolute; top: 0; width: 26mm; transform: translateX(-50%); text-align:center; }
 .road .pt i { display:block; width: 8.5mm; height: 8.5mm; border-radius: 50%; background: var(--paper); border: .5mm solid var(--moss); margin: 0 auto; }
-.road .pt.f i { background: var(--ink); border-color: var(--ink); }
+.road .pt.f i { background: var(--moss); border-color: var(--moss); }
 .road .pt b { display:block; font-size: 7pt; letter-spacing: 1pt; text-transform: uppercase; color: var(--moss); margin-top: 1.6mm; }
 .road .pt span { display:block; font-size: 8pt; line-height: 1.3; margin-top: .6mm; }
 /* atendimento */
 .at-grid { display:grid; grid-template-columns: 62mm 1fr; gap: 8mm; margin-top: 8mm; }
-.fotoat { height: 106mm; border-radius: 3mm; background-size: cover; background-position: 40% center; }
+.fotoat { filter: grayscale(1) contrast(1.05); height: 106mm; border-radius: 3mm; background-size: cover; background-position: 40% center; }
 .donut { position: relative; width: 66mm; height: 66mm; margin: 0 auto; }
 .dleg { display:grid; grid-template-columns: 1fr 1fr; gap: 3mm 4mm; margin-top: 6mm; }
 .dleg div { display:flex; gap: 2mm; font-size: 7.8pt; line-height: 1.3; color: var(--ink-2); }
@@ -143,14 +149,14 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .dlab { position:absolute; width: 34mm; font-size: 7.6pt; line-height: 1.3; color: var(--ink-2); }
 .dlab b { display:block; font-size: 9pt; color: var(--ink); }
 .dlab em { font-style: normal; color: var(--moss); font-weight: 700; }
-.prep { margin-top: 8mm; background: var(--ink); color: var(--paper); border-radius: 3mm; padding: 5mm 6mm; }
-.prep .t { display:flex; align-items:center; gap: 2.4mm; font-size: 7.6pt; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--green-soft); font-weight: 600; }
+.prep { margin-top: 8mm; background: var(--green-soft); color: var(--ink); border-radius: 3mm; padding: 5mm 6mm; }
+.prep .t { display:flex; align-items:center; gap: 2.4mm; font-size: 7.6pt; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--moss); font-weight: 600; }
 .prep .row { display:grid; grid-template-columns: repeat(5,1fr); gap: 2mm; margin-top: 4mm; }
 .prep .p { text-align:center; position: relative; }
-.prep .p .ic { width: 7mm; height: 7mm; color: var(--paper); stroke-width: 1.5; }
+.prep .p .ic { width: 7mm; height: 7mm; color: var(--moss); stroke-width: 1.5; }
 .prep .p b { display:block; font-size: 8.6pt; margin-top: 2mm; }
-.prep .p small { display:block; font-size: 6.8pt; color: var(--green-soft); margin-top: .6mm; }
-.prep .p .n { position:absolute; top: -1mm; left: 50%; margin-left: 4mm; font-size: 6.4pt; background: var(--moss); border-radius: 50%; width: 3.8mm; height: 3.8mm; display:flex; align-items:center; justify-content:center; }
+.prep .p small { display:block; font-size: 6.8pt; color: var(--ink-2); margin-top: .6mm; }
+.prep .p .n { position:absolute; top: -1mm; left: 50%; margin-left: 4mm; font-size: 6.4pt; background: var(--moss); border-radius: 50%; width: 3.8mm; height: 3.8mm; display:flex; align-items:center; justify-content:center; color: var(--paper); }
 
 /* conteúdo */
 .fluxo { display:grid; grid-template-columns: 1fr 6mm 1fr 6mm 1fr 6mm 1fr; align-items: center; margin-top: 9mm; }
@@ -168,13 +174,13 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .post b { display:flex; align-items:center; gap: 1.2mm; font-size: 8pt; }
 .post b .ic { width: 3.4mm; height: 3.4mm; }
 .post.e { background: var(--moss); color: var(--paper); }
-.post.bt { background: var(--ink); color: var(--paper); }
+.post.bt { background: var(--green-soft); color: var(--ink); border-left: 1mm solid var(--moss); }
 .post.r { background: var(--green-soft); }
 .post.g { background: var(--paper); border: .35mm dashed var(--moss); color: var(--ink-2); }
 .pautas { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.6mm; margin-top: 4mm; }
 .pauta { border: .25mm solid var(--border); border-radius: 2.2mm; padding: 2.8mm; font-size: 8.2pt; line-height: 1.35; display:flex; gap: 2mm; }
 .pauta .ic { width: 4mm; height: 4mm; color: var(--moss); margin-top: .3mm; }
-.foodband { height: 40mm; border-radius: 3mm; background-size: cover; background-position: center 60%; margin-top: 7mm; position: relative; }
+.foodband { filter: grayscale(1) contrast(1.05); height: 40mm; border-radius: 3mm; background-size: cover; background-position: center 60%; margin-top: 7mm; position: relative; }
 .foodband p { position:absolute; left: 5mm; bottom: 4mm; right: 5mm; color: var(--paper); font-size: 9pt; font-weight: 600; text-shadow: 0 .3mm 2mm rgba(0,0,0,.4); }
 .etica { display:flex; gap: 2.4mm; align-items:center; font-size: 7.8pt; color: var(--muted); margin-top: 5mm; }
 .etica .ic { width: 4mm; height: 4mm; color: var(--moss); }
@@ -183,7 +189,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 /* final */
 .final { background: var(--night); color: var(--paper); }
 .final .lockup span { color: var(--paper); }
-.final .fotof { height: 92mm; border-radius: 3mm; background-size: cover; background-position: center 30%; margin-top: 10mm; opacity: .92; }
+.final .fotof { filter: grayscale(1) contrast(1.05); height: 92mm; border-radius: 3mm; background-size: cover; background-position: center 30%; margin-top: 10mm; opacity: .92; }
 .final h2 { color: var(--paper); font-size: 28pt; margin-top: 9mm; }
 .final h2 span { color: var(--green-soft); }
 .final .sub { color: var(--green-soft); max-width: 150mm; }
@@ -209,42 +215,47 @@ def foot(t, n):
 
 
 # ---------- calendário ----------
-H0, H1, HMM = 8, 19, 124 / 11  # 8h às 19h em 124 mm
+H0, H1, HMM = 8, 19, 158 / 11  # 8h às 19h em 158 mm
+HORAS = {}
 
 
 def y(h):
     return (h - H0) * HMM
 
 
-def bloco(cls, h0, h1, icone, titulo, sub="", slots=None):
+def bloco(cls, h0, h1, icone, titulo, faz="", consultas=0):
+    HORAS[cls] = HORAS.get(cls, 0) + (h1 - h0)
     inner = f'<div class="h">{ic(icone)}{titulo}</div>'
-    if sub:
-        inner += f"<small>{sub}</small>"
-    if slots:
+    if faz:
+        inner += f"<small>{faz}</small>"
+    if consultas:
         inner += '<div class="slots">' + "".join(
-            f'<div class="slot"><span>{s}</span><i>ficha</i></div>' for s in slots) + "</div>"
-    return f'<div class="b {cls}" style="top:{y(h0):.2f}mm;height:{(h1-h0)*HMM-0.8:.2f}mm">{inner}</div>'
+            f'<div class="slot"><span>Consulta {k+1}</span><i>+10 min ficha</i></div>' for k in range(consultas)) + "</div>"
+    return f'<div class="b {cls}" style="top:{y(h0):.2f}mm;height:{(h1-h0)*HMM-0.9:.2f}mm">{inner}</div>'
 
 
-WA = lambda h: bloco("wa", h, h + 0.5, "message-circle", "WhatsApp")
-CONS_M = ["consulta"] * 4
+def WA(h):
+    return bloco("wa", h, h + 0.5, "message-circle", "WhatsApp", "")
+
+
 dias = {
-    "Segunda": [bloco("ge", 8, 9.5, "wallet", "Gestão", "agenda da semana, confirmações e financeiro"),
-                bloco("pl", 9.5, 12, "clipboard-pen", "Planos pendentes"), WA(12.5),
-                bloco("ge", 14, 16, "book-open", "Estudo e casos"),
-                bloco("pl", 16, 17.5, "clipboard-pen", "Planos pendentes"), WA(18)],
-    "Terça": [bloco("at", 8, 12, "stethoscope", "Consultas", slots=CONS_M), WA(12.5),
-              bloco("at", 14, 18, "stethoscope", "Consultas", slots=CONS_M),
-              bloco("ge", 18, 18.75, "calendar-check", "Fichas e confirmações")],
-    "Quarta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de terça", "todos de uma vez"), WA(12.5),
-               bloco("co", 14, 15.5, "video", "Gravar", "3 posts da semana"),
-               bloco("co", 15.5, 16.5, "send", "Editar e agendar"), WA(18)],
-    "Quinta": [bloco("at", 8, 12, "stethoscope", "Consultas", slots=CONS_M), WA(12.5),
-               bloco("at", 14, 18, "stethoscope", "Consultas", slots=CONS_M),
-               bloco("ge", 18, 18.75, "calendar-check", "Fichas e confirmações")],
-    "Sexta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de quinta", "todos de uma vez"), WA(12.5),
-              bloco("ge", 14, 14.75, "heart-handshake", "Retenção"),
-              bloco("ge", 14.75, 15.75, "list-checks", "Fechar a semana"), WA(18)],
+    "Segunda": [bloco("ge", 8, 9.5, "wallet", "Gestão", "pagar, cobrar e olhar a agenda da semana"),
+                bloco("pl", 9.5, 12, "clipboard-pen", "Planos pendentes", "terminar o que ficou da semana passada"), WA(12.5),
+                bloco("ge", 14, 16, "book-open", "Estudo e casos", "revisar os casos difíceis da semana"),
+                bloco("at", 16, 17.5, "list-checks", "Preparar terça", "folha de preparo e confirmar as pacientes"), WA(18)],
+    "Terça": [bloco("at", 8, 12, "stethoscope", "Consultas", consultas=4), WA(12.5),
+              bloco("at", 14, 18, "stethoscope", "Consultas", consultas=4),
+              bloco("at", 18, 18.75, "file-text", "Fichas do dia", "pendências")],
+    "Quarta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de terça", "montar e enviar todos de uma vez"), WA(12.5),
+               bloco("co", 14, 15.5, "video", "Gravar conteúdo", "os 3 posts da semana, em sequência"),
+               bloco("co", 15.5, 16.5, "send", "Editar e agendar", "legenda e horário de cada post"),
+               bloco("at", 16.5, 17.5, "list-checks", "Preparar quinta", "folha de preparo e confirmar"), WA(18)],
+    "Quinta": [bloco("at", 8, 12, "stethoscope", "Consultas", consultas=4), WA(12.5),
+               bloco("at", 14, 18, "stethoscope", "Consultas", consultas=4),
+               bloco("at", 18, 18.75, "file-text", "Fichas do dia", "pendências")],
+    "Sexta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de quinta", "montar e enviar todos de uma vez"), WA(12.5),
+              bloco("ge", 14, 15, "heart-handshake", "Retenção", "mensagem para quem está sumindo"),
+              bloco("ge", 15, 16, "list-checks", "Fechar a semana", "pendências e próxima agenda"), WA(18)],
 }
 subs = {"Segunda": "organizar", "Terça": "atender", "Quarta": "prescrever e criar", "Quinta": "atender",
         "Sexta": "prescrever e cuidar"}
@@ -252,11 +263,21 @@ hrs = "".join(f'<span style="top:{y(h):.2f}mm">{h}h</span>' for h in range(8, 20
 cal = '<div class="cal"><div></div>' + "".join(
     f'<div class="dh">{d}<small>{subs[d]}</small></div>' for d in dias) + f'<div class="hrs">{hrs}</div>' + "".join(
     f'<div class="col">{"".join(bs)}</div>' for bs in dias.values()) + "</div>"
-legenda = ('<div class="legenda"><span><i style="background:var(--ink)"></i>Atender</span>'
-           '<span><i style="background:var(--moss)"></i>Prescrever</span>'
-           '<span><i style="background:var(--surface);border:.2mm solid var(--border)"></i>Responder</span>'
-           '<span><i style="background:var(--green-soft)"></i>Gerir e cuidar</span>'
-           '<span><i style="border:.35mm solid var(--moss)"></i>Conteúdo</span></div>')
+TIPOS = [("at", "Atender", "consultas, preparo e fichas"), ("pl", "Prescrever", "planos de uma vez"),
+         ("ge", "Gerir e cuidar", "gestão, estudo, retenção"), ("wa", "Responder", "WhatsApp em 2 janelas"),
+         ("co", "Conteúdo", "gravar e agendar")]
+legenda = '<div class="legenda">' + "".join(f'<span><i class="sw {c}"></i>{n}</span>' for c, n, _ in TIPOS) + "</div>"
+
+
+def fmt(h):
+    hh, mm = int(h), round((h - int(h)) * 60)
+    return f"{hh}h" + (f"{mm:02d}" if mm else "")
+
+
+tot = sum(HORAS.values())
+bars = "".join(
+    f'<div class="barra"><span>{n}</span><div class="trilho"><div class="fill" style="background:var(--moss);width:{HORAS[c]/max(HORAS.values())*100:.1f}%"></div></div><b>{fmt(HORAS[c])}</b></div>'
+    for c, n, _ in TIPOS)
 
 
 def regra(icone, t, d):
@@ -283,18 +304,18 @@ P.append(f'''<section class="page capa">
 
 P.append(f'''<section class="page">{top("clock", "01 · Tempo")}
   <h2>Sua semana em blocos</h2>
-  <p class="sub">Cada tipo de tarefa tem o seu lugar. Assim, nada invade o resto.</p>
+  <p class="sub">Cada bloco diz o que fazer naquele horário. As consultas ficam protegidas.</p>
   {cal}{legenda}
   <div class="baixo">
-    <div class="barras"><div class="tt">Onde vão as 40 horas desta semana</div><div class="barra"><span>Atender</span><div class="trilho"><div class="fill" style="width:100.0%;background:var(--ink)"></div></div><b>16h</b></div><div class="barra"><span>Prescrever</span><div class="trilho"><div class="fill" style="width:62.5%;background:var(--moss)"></div></div><b>10h</b></div><div class="barra"><span>Gerir e cuidar</span><div class="trilho"><div class="fill" style="width:42.2%;background:var(--green-soft)"></div></div><b>6h45</b></div><div class="barra"><span>Responder</span><div class="trilho"><div class="fill" style="width:31.2%;background:var(--muted)"></div></div><b>5h</b></div><div class="barra"><span>Conteúdo</span><div class="trilho"><div class="fill" style="width:15.6%;background:var(--moss);border:.35mm solid var(--moss);background:var(--paper)"></div></div><b>2h30</b></div></div>
-    <div class="regras2">
-    {regra("clipboard-pen", "Dia seguinte prescreve", "Plano em até 48 h")}
-    {regra("timer", "10 min depois", "Ficha fechada na hora")}
-    {regra("message-circle", "WhatsApp 2x ao dia", "Almoço e fim do dia")}
-    {regra("calendar-check", "Confirmar na véspera", "Com 2 horários de troca")}
+    <div class="barras"><div class="tt">Onde vão as horas desta semana</div>{bars}</div>
+    <div class="monte"><div class="tt">Monte a sua</div>
+      <div class="ms"><span>1</span>Marque os dias em que você atende</div>
+      <div class="ms"><span>2</span>No dia seguinte a cada um, um bloco para os planos</div>
+      <div class="ms"><span>3</span>Na véspera, 1 hora para preparar e confirmar</div>
+      <div class="ms"><span>4</span>Gestão, retenção e conteúdo no que sobrar</div>
     </div>
   </div>
-  {foot("Exemplo para quem atende dois dias por semana. Monte a sua com os seus dias de consulta.", 2)}
+  {foot("Exemplo para quem atende dois dias por semana, com consultas de 50 minutos.", 2)}
 </section>''')
 
 # retenção: jornada com curva
@@ -350,17 +371,17 @@ def arco(a0, a1, r=40, cx=50, cy=50):
     return f"M{p0[0]:.2f} {p0[1]:.2f} A{r} {r} 0 {large} 1 {p1[0]:.2f} {p1[1]:.2f}"
 
 
-seg = [(0, 5, "#000000"), (5, 15, "#697064"), (15, 35, "#606A57"), (35, 40, "#DDE3D7")]
+seg = [(0, 5, "#697064"), (5, 15, "#DDE3D7"), (15, 35, "#606A57"), (35, 40, "#D8D5CC")]
 paths = "".join(
     f'<path d="{arco(a*9+1.5, b*9-1.5)}" fill="none" stroke="{c}" stroke-width="13"/>' for a, b, c in seg)
 donut = f'''<div class="donut"><svg viewBox="0 0 100 100">{paths}</svg>
   <div class="centro"><small>Retorno</small><b>40 min</b><small>exemplo</small></div>
 </div>
 <div class="dleg">
-  <div><i style="background:#000"></i><span><em>5 min</em><b>Abrir</b>com algo que ela contou</span></div>
-  <div><i style="background:#697064"></i><span><em>10 min</em><b>Revisar</b>a meta anterior</span></div>
+  <div><i style="background:#697064"></i><span><em>5 min</em><b>Abrir</b>com algo que ela contou</span></div>
+  <div><i style="background:#DDE3D7"></i><span><em>10 min</em><b>Revisar</b>a meta anterior</span></div>
   <div><i style="background:#606A57"></i><span><em>20 min</em><b>Ajustar</b>uma coisa só</span></div>
-  <div><i style="background:#DDE3D7"></i><span><em>5 min</em><b>Fechar</b>resumo e próximo passo</span></div>
+  <div><i style="background:#D8D5CC"></i><span><em>5 min</em><b>Fechar</b>resumo e próximo passo</span></div>
 </div>'''
 prep = [("clipboard-pen", "Conduta", "o que combinaram"), ("message-circle", "Conversa", "o que ela contou"),
         ("flask-conical", "Exames", "o que mudou"), ("lightbulb", "3 perguntas", "para abrir"),
