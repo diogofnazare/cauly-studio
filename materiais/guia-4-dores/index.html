@@ -161,7 +161,8 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .pauta { border: .25mm solid var(--border); border-radius: 2.2mm; padding: 2.8mm; font-size: 8.2pt; line-height: 1.35; display:flex; gap: 2mm; }
 .pauta .ic { width: 4mm; height: 4mm; color: var(--moss); margin-top: .3mm; }
 .foodband { filter: grayscale(1) contrast(1.05); height: 40mm; border-radius: 3mm; background-size: cover; background-position: center 60%; margin-top: 7mm; position: relative; }
-.foodband p { position:absolute; left: 5mm; bottom: 4mm; right: 5mm; color: var(--paper); font-size: 9pt; font-weight: 600; text-shadow: 0 .3mm 2mm rgba(0,0,0,.4); }
+.foodband::after { content:''; position:absolute; inset:0; border-radius:3mm; background: linear-gradient(to top, rgba(14,14,14,.75), rgba(14,14,14,0) 60%); }
+.foodband p { z-index:1; position:absolute; left: 5mm; bottom: 4mm; right: 5mm; font-size: 11pt; color: var(--paper); font-weight: 600; text-shadow: 0 .3mm 2mm rgba(0,0,0,.4); }
 .etica { display:flex; gap: 2.4mm; align-items:center; font-size: 7.8pt; color: var(--muted); margin-top: 5mm; }
 .etica .ic { width: 4mm; height: 4mm; color: var(--moss); }
 .mini { font-size: 7.2pt; letter-spacing: 1.3pt; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-top: 8mm; }
