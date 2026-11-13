@@ -44,6 +44,9 @@ def ja_usados():
     for f in ("2026-11-03-nutris-webdiet.csv", "2026-11-04-candidatas-webdiet.csv"):
         for r in csv.DictReader(open(os.path.join(AQUI, f), encoding="utf-8")):
             usados.add(norm(r["instagram"]))
+    for f in glob.glob(os.path.join(AQUI, "*candidatas-curtidas*.csv")):   # coleta de curtidas da thread de disparos
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            usados.add(norm(r.get("instagram") or r.get("@") or ""))
     for f in glob.glob(os.path.join(AQUI, "*fila*.csv")):
         for r in csv.DictReader(open(f, encoding="utf-8")):
             usados.add(norm(r.get("instagram", "")))
@@ -55,6 +58,22 @@ def ja_usados():
     except (OSError, ValueError):
         pass
     return usados
+
+
+def origem(e):
+    """De onde veio o contato: comentario, pedido de material (comente a palavra), palestrante do evento, marcacao."""
+    t = sem_acento(e["trecho"])
+    if "nutricao.info" in t or "site webdiet" in t:
+        return "site_webdiet"
+    if "comente a palavra" in t:
+        return "comentario_pedindo_material"
+    if "palestrante" in t:
+        return "palestrante_conference"
+    if "coment" in e["fontes"]:
+        return "comentario_post_webdiet"
+    if "tag" in e["fontes"]:
+        return "post_que_marca_webdiet"
+    return "+".join(sorted(e["fontes"]))
 
 
 def main():
@@ -82,7 +101,9 @@ def main():
     for u, e in pessoas.items():
         nutri = bool(NUTRI.search(u) or NUTRI.search(sem_acento(e["nome"])))
         comentou = "coment" in e["fontes"]
-        if SAIU.search(sem_acento(e["trecho"])):
+        if "nutricao.info" in e["trecho"] or "site webdiet" in sem_acento(e["trecho"]):
+            g, ordem = "a", 0   # tem site feito pelo WebDiet: usa com certeza
+        elif SAIU.search(sem_acento(e["trecho"])):
             g, ordem = "d", 4
         elif (comentou or "tag" in e["fontes"]) and USO.search(sem_acento(e["trecho"])):
             g, ordem = "a", 0
@@ -97,11 +118,11 @@ def main():
         linhas.append((ordem + (10 if e["priv"] else 0), u, [
             "@" + u, GRUPOS[g], "sim" if NUTRI.search(u) else "não", e["trecho"],
             f"https://www.instagram.com/p/{e['code']}/" if e["code"] else "", f"https://www.instagram.com/{u}/",
-            "a verificar" + (" (privado)" if e["priv"] else ""), "não enviado"]))
+            "a verificar" + (" (privado)" if e["priv"] else ""), "não enviado", origem(e)]))
     linhas.sort(key=lambda x: (x[0], x[1]))
     with open(SAIDA, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["instagram", "grupo", "nutri_no_arroba", "trecho_comentario", "post", "perfil", "verificacao", "status_envio"])
+        w.writerow(["instagram", "grupo", "nutri_no_arroba", "trecho_comentario", "post", "perfil", "verificacao", "status_envio", "origem"])
         w.writerows(l[2] for l in linhas)
     cont = {}
     for l in linhas:
