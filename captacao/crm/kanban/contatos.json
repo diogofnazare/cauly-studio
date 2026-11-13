@@ -8,7 +8,7 @@
   "n_nossas": 8,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "quer_testar"
   ],
@@ -38,13 +38,18 @@
   ],
   "o_que_falta": "perguntar se cadastrou",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Sei que a rotina com bebê pequeno é corrida; quando tiver um tempinho, te mostro em 15 minutos, qual dia fica bom para você?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -150,7 +155,7 @@
   "n_nossas": 5,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "quer_testar"
   ],
@@ -180,13 +185,18 @@
   ],
   "o_que_falta": "aguardar o retorno dela; follow-up de contexto",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Conseguiu analisar? Se ajudar, te mostro em 15 minutos como funciona junto com a sua rotina, qual dia fica bom para você?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -980,7 +990,7 @@
   "n_nossas": 5,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -1010,13 +1020,18 @@
   ],
   "o_que_falta": "follow-up",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para te mostrar em 15 minutos?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -1150,7 +1165,7 @@
   "n_nossas": 7,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -1180,13 +1195,18 @@
   ],
   "o_que_falta": "retomar e propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -1252,7 +1272,7 @@
   "n_nossas": 6,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -1282,13 +1302,18 @@
   ],
   "o_que_falta": "confirmar vídeo",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Conseguiu ver o vídeo? Se quiser, te mostro ao vivo em 15 minutos, qual dia fica bom para você?",
   "fus": [
    {
     "agente": "dor",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -1301,7 +1326,7 @@
   "n_nossas": 7,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -1331,13 +1356,18 @@
   ],
   "o_que_falta": "follow-up",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Em resumo, é algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; qual dia e horário ficam bons para te mostrar em 15 minutos?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -1444,7 +1474,7 @@
   "n_nossas": 7,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -1474,13 +1504,18 @@
   ],
   "o_que_falta": "esclarecer e propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Não fica dentro do WebDiet, funciona junto com ele, ao lado do perfil da paciente enquanto você prescreve; qual dia e horário ficam bons para te mostrar em 15 minutos?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -1493,7 +1528,7 @@
   "n_nossas": 6,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -1523,13 +1558,18 @@
   ],
   "o_que_falta": "follow-up",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -1542,7 +1582,7 @@
   "n_nossas": 6,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -1572,13 +1612,18 @@
   ],
   "o_que_falta": "follow-up",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -1938,7 +1983,7 @@
   "n_nossas": 2,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -1968,13 +2013,18 @@
   ],
   "o_que_falta": "follow-up",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Para a gente te mostrar em 15 minutos, qual dia e horário ficam bons para você esta semana?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -2846,7 +2896,7 @@
   "n_nossas": 3,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -2876,13 +2926,18 @@
   ],
   "o_que_falta": "follow-up",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -3469,7 +3524,7 @@
   "n_nossas": 6,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-10",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -3489,8 +3544,15 @@
   ],
   "o_que_falta": "aguardar; se não voltar, propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutriisaramos",
@@ -3611,9 +3673,16 @@
   ],
   "o_que_falta": "follow-up",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "ultima_em": "2026-11-04",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?"
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Se ainda fizer sentido, te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "sarahkaline",
@@ -3776,7 +3845,7 @@
   "n_nossas": 4,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -3796,8 +3865,15 @@
   ],
   "o_que_falta": "novo horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "larissamendesnutri",
@@ -3926,10 +4002,18 @@
   "n_nossas": 2,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [],
   "resumo": "direct (exportação): Liked a message",
-  "lido_em": "2026-11-11T00:54:49Z"
+  "lido_em": "2026-11-11T00:54:49Z",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ],
+  "nossas_seguidas": 2
  },
  {
   "h": "nutrideborafranca",
@@ -4354,7 +4438,7 @@
   "n_nossas": 5,
   "n_dela": 5,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -4374,13 +4458,18 @@
   ],
   "o_que_falta": "horário concreto, ela prefere fim do dia",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Você comentou que fica livre depois dos atendimentos; qual dia desta semana, no fim da tarde, fica bom para os 15 minutos?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -4631,7 +4720,7 @@
   "n_dela": 2,
   "n_nossas": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -4650,13 +4739,18 @@
   ],
   "o_que_falta": "novo horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -6319,7 +6413,7 @@
   "n_nossas": 6,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-06",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -6339,8 +6433,15 @@
   ],
   "o_que_falta": "confirmar seg 09/11 10h e pedir email",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Confirmando a nossa conversa na segunda, 09/11, às 10h: qual email posso usar para te mandar o convite?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Confirmando a nossa conversa na segunda, 09/11, às 10h: qual email posso usar para te mandar o convite?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "anajunqueiranutri",
@@ -7106,10 +7207,18 @@
   "n_nossas": 2,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [],
   "resumo": "direct (exportação): Quero conhecer",
-  "lido_em": "2026-11-11T00:54:49Z"
+  "lido_em": "2026-11-11T00:54:49Z",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ],
+  "nossas_seguidas": 2
  },
  {
   "h": "ellisnutricionista",
@@ -7183,10 +7292,18 @@
   "n_nossas": 2,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [],
   "resumo": "direct (exportação): Oi como funciona?",
-  "lido_em": "2026-11-11T00:54:49Z"
+  "lido_em": "2026-11-11T00:54:49Z",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ],
+  "nossas_seguidas": 2
  },
  {
   "h": "jackson_nutri",
@@ -7539,7 +7656,7 @@
   "n_nossas": 5,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -7559,13 +7676,18 @@
   ],
   "o_que_falta": "novo horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -7781,7 +7903,7 @@
   "n_nossas": 5,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-05",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -7801,8 +7923,15 @@
   ],
   "o_que_falta": "propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutri.sofiamelo",
@@ -8356,7 +8485,7 @@
   "n_nossas": 4,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "pediu_info"
   ],
@@ -8376,13 +8505,18 @@
   ],
   "o_que_falta": "follow-up com horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Na prática, quando você abre o perfil da paciente no WebDiet, aparece ao lado o que importa do histórico dela; qual dia e horário ficam bons para te mostrar em 15 minutos?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -8530,7 +8664,7 @@
   "n_nossas": 3,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -8550,13 +8684,18 @@
   ],
   "o_que_falta": "novo horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -8840,7 +8979,7 @@
   "n_nossas": 7,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -8860,8 +8999,15 @@
   ],
   "o_que_falta": "propor dia e hora",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 0,
-  "rascunho_fu": "Ótimo. Qual dia e horário ficam bons para você esta semana? São 15 minutos por vídeo."
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Ótimo. Qual dia e horário ficam bons para você esta semana? São 15 minutos por vídeo.",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "lucianeblp.nutri",
@@ -9272,7 +9418,7 @@
   "n_nossas": 5,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -9292,8 +9438,15 @@
   ],
   "o_que_falta": "follow-up com horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "eunutriyasmin",
@@ -9515,7 +9668,7 @@
   "n_nossas": 7,
   "n_dela": 7,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "pediu_info"
   ],
@@ -9535,13 +9688,18 @@
   ],
   "o_que_falta": "responder e propor call",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Não somos do WebDiet, é algo independente que estamos desenvolvendo para funcionar junto com ele; qual dia e horário ficam bons para te mostrar em 15 minutos?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -9570,7 +9728,7 @@
   "n_nossas": 5,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -9590,8 +9748,15 @@
   ],
   "o_que_falta": "follow-up com horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutri.jaqueferreira",
@@ -9642,7 +9807,7 @@
   "n_dela": 7,
   "n_nossas": 11,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-09",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -9661,13 +9826,18 @@
   ],
   "o_que_falta": "novo horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 2,
+  "nossas_seguidas": 3,
   "rascunho_fu": "Oi, tudo bem? Sim, uma call rápida de 15 minutos; qual dia e horário ficam bons para você esta semana?",
   "fus": [
    {
     "agente": "padrao",
     "n": "fu1",
     "em": "2026-11-08"
+   },
+   {
+    "agente": "padrao",
+    "n": "p2",
+    "em": "2026-11-12"
    }
   ]
  },
@@ -9876,7 +10046,7 @@
   "n_nossas": 5,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -9896,8 +10066,15 @@
   ],
   "o_que_falta": "follow-up",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Como você usa o WebDiet, acho que vai fazer sentido ver como isso funciona junto com ele; qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutrilaviniamaria",
@@ -10541,7 +10718,7 @@
   "n_nossas": 5,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-06",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -10561,8 +10738,15 @@
   ],
   "o_que_falta": "follow-up com horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutri.solangearaujo",
@@ -10806,7 +10990,7 @@
   "n_nossas": 6,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -10826,8 +11010,15 @@
   ],
   "o_que_falta": "propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "adrianasoutoesteticaenutricao",
@@ -11200,7 +11391,7 @@
   "n_dela": 1,
   "n_nossas": 4,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -11219,8 +11410,15 @@
   ],
   "o_que_falta": "propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutrilararocha",
@@ -11247,7 +11445,7 @@
   "n_nossas": 5,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "pediu_info"
   ],
@@ -11267,8 +11465,15 @@
   ],
   "o_que_falta": "follow-up curto com horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Em resumo, é algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; qual dia e horário ficam bons para te mostrar em 15 minutos?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Em resumo, é algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela; qual dia e horário ficam bons para te mostrar em 15 minutos?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutritatianesesering",
@@ -11728,7 +11933,7 @@
   "n_nossas": 2,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -11748,8 +11953,15 @@
   ],
   "o_que_falta": "propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Acabou não dando certo naquele dia; qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "leticiacavalcantenutri",
@@ -11878,7 +12090,7 @@
   "n_nossas": 5,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -11898,8 +12110,15 @@
   ],
   "o_que_falta": "propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutri_nayarahemerly",
@@ -11926,7 +12145,7 @@
   "n_nossas": 5,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-04",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -11946,8 +12165,15 @@
   ],
   "o_que_falta": "propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutricao.eduardofrancois",
@@ -13225,7 +13451,7 @@
   "n_nossas": 4,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-06",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -13245,8 +13471,15 @@
   ],
   "o_que_falta": "follow-up com horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 1,
-  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Oi, tudo bem? Para a gente marcar os 15 minutos, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "kimfurquim_nutri",
@@ -14106,7 +14339,7 @@
   "n_nossas": 6,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "sem_tempo"
   ],
@@ -14126,8 +14359,15 @@
   ],
   "o_que_falta": "apresentar e propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 0,
-  "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "cibellevasconcelosnutri",
@@ -14398,7 +14638,7 @@
   "n_nossas": 4,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "pediu_info"
   ],
@@ -14418,8 +14658,15 @@
   ],
   "o_que_falta": "explicar e convidar para call",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 0,
-  "rascunho_fu": "É uma ferramenta que estamos desenvolvendo para funcionar junto com o WebDiet: na hora de prescrever, ela mostra ao lado do perfil da paciente o histórico e o que ela já te contou. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "É uma ferramenta que estamos desenvolvendo para funcionar junto com o WebDiet: na hora de prescrever, ela mostra ao lado do perfil da paciente o histórico e o que ela já te contou. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutrileonice_fernandes",
@@ -14605,7 +14852,7 @@
   "n_nossas": 5,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -14625,8 +14872,15 @@
   ],
   "o_que_falta": "apresentar e propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 0,
-  "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "leilanutricionista_",
@@ -14693,7 +14947,7 @@
   "n_nossas": 4,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
@@ -14713,8 +14967,15 @@
   ],
   "o_que_falta": "propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 0,
-  "rascunho_fu": "Ótimo. Te mostro em 15 minutos por vídeo como funciona junto com o WebDiet, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Ótimo. Te mostro em 15 minutos por vídeo como funciona junto com o WebDiet, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutri.renatabottino",
@@ -14770,7 +15031,7 @@
   "n_nossas": 6,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-09",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "pediu_info"
   ],
@@ -14790,8 +15051,15 @@
   ],
   "o_que_falta": "apresentar e propor horário",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 0,
-  "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "Que bom. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa o contexto clínico da paciente ao lado do perfil dela na hora de prescrever. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutriariadnemmachado",
@@ -15203,7 +15471,7 @@
   "n_nossas": 5,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-08",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "pediu_info"
   ],
@@ -15223,8 +15491,15 @@
   ],
   "o_que_falta": "explicar e convidar para call de 15 min",
   "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 0,
-  "rascunho_fu": "É uma ferramenta que estamos desenvolvendo para funcionar junto com o WebDiet: enquanto você prescreve, ela mostra ao lado do perfil da paciente o que importa do histórico dela. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?"
+  "nossas_seguidas": 2,
+  "rascunho_fu": "É uma ferramenta que estamos desenvolvendo para funcionar junto com o WebDiet: enquanto você prescreve, ela mostra ao lado do perfil da paciente o que importa do histórico dela. Te mostro em 15 minutos por vídeo, qual dia e horário ficam bons para você esta semana?",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ]
  },
  {
   "h": "nutriliz.rocha",
@@ -15818,7 +16093,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "amanda_uma_nutri_foradopadrao",
@@ -15835,7 +16120,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "anacarolinadias.nutri",
@@ -15852,7 +16147,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "anutricionistajessica",
@@ -15869,7 +16174,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "biaaraujo.nutrii",
@@ -15909,7 +16224,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "ceaneoliveira.nutri",
@@ -15926,7 +16251,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "daianeribeiro_nutri",
@@ -15943,7 +16278,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "fernandaoliveira.nutri",
@@ -15960,7 +16305,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "gizelibarretonutricionista",
@@ -15977,7 +16332,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "mariagabriela.nutri",
@@ -16010,12 +16375,20 @@
   "n_nossas": 5,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-09",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "pediu_info"
   ],
   "resumo": "direct (exportação): Como funciona?",
-  "lido_em": "2026-11-11T00:54:49Z"
+  "lido_em": "2026-11-11T00:54:49Z",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ],
+  "nossas_seguidas": 2
  },
  {
   "h": "marisocoloskinutri",
@@ -16070,7 +16443,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutri.danirocha",
@@ -16087,7 +16470,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutri.ericavicente",
@@ -16142,7 +16535,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutri.jaquefonseca",
@@ -16159,7 +16562,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutri.prinunes",
@@ -16176,7 +16589,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutri_andrenatividade",
@@ -16193,7 +16616,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutri_sandrav.eising",
@@ -16243,12 +16676,20 @@
   "n_nossas": 4,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-10",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
   "resumo": "direct (exportação): Sim",
-  "lido_em": "2026-11-11T00:54:49Z"
+  "lido_em": "2026-11-11T00:54:49Z",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ],
+  "nossas_seguidas": 2
  },
  {
   "h": "nutriceicamelo",
@@ -16265,7 +16706,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutridanipressutto_celiaca",
@@ -16282,7 +16733,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutrijeniferbocardi",
@@ -16299,7 +16760,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutrilaysfranco",
@@ -16316,7 +16787,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutriveramedeiros",
@@ -16333,7 +16814,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "walyson.nutri",
@@ -16350,7 +16841,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "adriana.ferreira.nutri",
@@ -16367,7 +16868,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "aline.marques.nutri",
@@ -16384,7 +16895,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "andreabucinonutricionista",
@@ -16401,7 +16922,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "andrealopes.nutri",
@@ -16441,7 +16972,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "daniella.nutricionista",
@@ -16458,7 +16999,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "douglasampaionutri",
@@ -16513,7 +17064,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "drafabiabitencourt.nutri",
@@ -16530,7 +17091,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "jessica.chavesnutri",
@@ -16547,7 +17118,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "jullialadeira.nutri",
@@ -16564,7 +17145,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "mariaklaranutri",
@@ -16581,7 +17172,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "morgannanutricionista",
@@ -16598,7 +17199,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutri.angelapaixao",
@@ -16615,7 +17226,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutri_simonetomaz",
@@ -16632,7 +17253,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutriandreiapiola",
@@ -16672,7 +17303,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutrieridanberte",
@@ -16689,7 +17330,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutrifrancianesoares",
@@ -16706,7 +17357,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutrijessicajardim",
@@ -16723,7 +17384,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutrimais.reeducacao",
@@ -16740,7 +17411,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "nutriraquelcustodio",
@@ -16757,7 +17438,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "walkirianutri",
@@ -16774,7 +17465,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "adrianareisnutricionista",
@@ -16791,7 +17492,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "alinecezithnutri",
@@ -16808,7 +17519,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "alinetorre_nutri",
@@ -16825,7 +17546,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "deborahleitenutri",
@@ -16842,7 +17573,17 @@
     "por": "auto",
     "motivo": "fila de envio"
    }
-  ]
+  ],
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "a1",
+    "em": "2026-11-12"
+   }
+  ],
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "nossas_seguidas": 2
  },
  {
   "h": "ellynecordeiro.nutri",
@@ -17732,12 +18473,20 @@
   "n_nossas": 5,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-09",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
   "resumo": "direct (exportação): Claro, quero sim!",
-  "lido_em": "2026-11-11T00:54:49Z"
+  "lido_em": "2026-11-11T00:54:49Z",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ],
+  "nossas_seguidas": 2
  },
  {
   "h": "flavisnutri",
@@ -19439,12 +20188,20 @@
   "n_nossas": 6,
   "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-10",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "interessada"
   ],
   "resumo": "direct (exportação): Sim",
-  "lido_em": "2026-11-11T00:54:49Z"
+  "lido_em": "2026-11-11T00:54:49Z",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ],
+  "nossas_seguidas": 2
  },
  {
   "h": "nutri.magaligoettems",
@@ -21474,12 +22231,20 @@
   "n_nossas": 2,
   "n_dela": 1,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-10",
+  "ultima_em": "2026-11-12",
   "sinais": [
    "pediu_info"
   ],
   "resumo": "direct (exportação): Tudo bem sim, como funciona ?",
-  "lido_em": "2026-11-11T00:54:49Z"
+  "lido_em": "2026-11-11T00:54:49Z",
+  "fus": [
+   {
+    "agente": "padrao",
+    "n": "p1",
+    "em": "2026-11-12"
+   }
+  ],
+  "nossas_seguidas": 2
  },
  {
   "h": "nutrivaleron",
