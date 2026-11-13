@@ -167,8 +167,8 @@ body:not(.claro) .obj { background: var(--night); }
   background: var(--r-bg); color: var(--r-fg); font: 600 28px var(--sans); }
 .midia .cap .ico { color: var(--r-ac); }
 .marca { position: absolute; will-change: transform, opacity; }
-.marca svg { position: absolute; left: 0; top: 0; overflow: visible; }
-.marca path { fill: none; stroke: var(--r-ac); stroke-width: 7; stroke-linecap: round; }
+.marca > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.marca > svg path { fill: none; stroke: var(--r-ac); stroke-width: 7; stroke-linecap: round; }
 .marca .rt { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border-radius: 999px; white-space: nowrap;
   background: var(--r-ac); color: var(--r-bg); font: 700 40px var(--sans); box-shadow: 0 16px 40px rgba(0,0,0,.25); transform-origin: 0 50%; }
 .marca .rt.cl { background: var(--r-bg); color: var(--r-fg); border: 2px solid var(--r-brd); }
@@ -195,6 +195,8 @@ body:not(.claro) .obj { background: var(--night); }
 .frase .x { font: 800 168px/0.98 var(--sans); letter-spacing: -.05em; color: var(--r-ac); }
 svg.app { display: inline-block; flex: none; }
 #palco { position: absolute; inset: 0; }
+#hud { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+#hud > * { transform-origin: 50% 50%; }
 body.cin #palco { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px); mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px); }
 .zona { position: absolute; border-radius: 40px; background: var(--r-card); border: 1.5px solid var(--r-brd); will-change: opacity, transform; }
 .zona .zr { position: absolute; left: 36px; top: 30px; font: 500 28px var(--sans); color: var(--r-mut); letter-spacing: .01em; }
@@ -240,6 +242,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
 <div id="frame">
   <div id="fundo"></div>
   <div id="palco"><div id="mundo"></div></div>
+  <div id="hud"></div>
   <div id="veu"></div>
   <div id="cta"><div class="campo"><div class="av"></div><span id="ctxt"></span><span class="cur"></span><span class="pub">Publicar</span></div></div>
   <div id="marca"></div>
@@ -368,7 +371,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     if (o.tipo === "semana") { const n = o.dias.length, w = o.w || 960;
       e = el("div", "semana", `${o.cont ? `<div class="cnt"><b>1</b><span>${o.cont}</span></div>` : ""}<div class="trk"><div class="lin0"></div><div class="lin1"></div>${o.dias.map((d, k) =>
         `<div class="dia" style="left:${50 + (w - 100) * k / (n - 1)}px"><i>${ico(d.ico || "circle")}</i><span>${d.t}</span></div>`).join("")}</div>`, { width: w + "px" });
-      extra.dias = [...e.querySelectorAll(".dia")]; extra.l1 = e.querySelector(".lin1"); extra.num = e.querySelector(".cnt b"); extra.sw = w - 100; }
+      extra.dias = [...e.querySelectorAll(".dia")]; extra.cnt = e.querySelector(".cnt"); extra.l1 = e.querySelector(".lin1"); extra.num = e.querySelector(".cnt b"); extra.sw = w - 100; }
     if (o.tipo === "frase") {
       e = el("div", "frase", o.linhas.map((ln, a) => `<div class="fl" style="${ln.ml ? "margin-left:" + ln.ml + "px" : ""}">${ln.ws.map((w, b) => `<span class="w ${w.tam || "p"}" data-k="${a}.${b}">${tok(w.w)}</span>`).join("")}</div>`).join(""), { width: (o.w || 920) + "px" });
       extra.ws = [...e.querySelectorAll(".w")].map(n => { const [a, b] = n.dataset.k.split(".").map(Number); return { n, w: o.linhas[a].ws[b] }; }); }
@@ -380,7 +383,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
         e.appendChild(n); const pa = document.createElementNS(ns, "path"); pa.setAttribute("d", `M 29 62 L 29 ${y - 14} Q 29 ${y} 43 ${y} L 76 ${y}`); sv.appendChild(pa);
         return { n, it, pa, len: 0 }; }); }
     e.style.position = "absolute"; if (o.tipo !== "heroi") { e.style.left = o.x + "px"; e.style.top = o.y + "px"; }
-    if (o.tipo === "zona") mundo.insertBefore(e, svg); else mundo.appendChild(e); return { e, o, ...extra };
+    if (o.fixo) $("#hud").appendChild(e); else if (o.tipo === "zona") mundo.insertBefore(e, svg); else mundo.appendChild(e); return { e, o, ...extra };
   });
 
   // ---------- legenda ----------
@@ -496,7 +499,13 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       let on = 0; for (const [t0, t1] of o.ativo || []) on = Math.max(on, P(t, t0, .35) * (1 - P(t, t1, .45)));
       x.e.style.opacity = ease.out(ent) * (1 - sai);
       const sc = ent ? (["pasta", "ficha", "conversa", "plano", "agenda", "midia", "semana", "frase", "marca"].includes(o.tipo) ? .96 + .04 * ease.out(ent) : o.tipo === "zona" ? .94 + .06 * ease.out(ent) : .6 + .4 * backOut(ent)) : .6;
-      x.e.style.transform = `translateY(${(1 - ease.out(ent)) * 30}px) scale(${sc * (1 + .04 * on)})`;
+      let mv = "";
+      if (o.mov) { let a = { x: 0, y: 0, s: 1 };
+        for (const k of o.mov) { if (t < k.t) break; const u = ease.inOut(clamp((t - k.t) / (k.dur || .7), 0, 1)), b = { x: k.x ?? a.x, y: k.y ?? a.y, s: k.s ?? a.s };
+          a = { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), s: lerp(a.s, b.s, u) }; if (u < 1) break; }
+        mv = `translate(${a.x}px, ${a.y}px) scale(${a.s}) `; }
+      if (x.cnt) x.cnt.style.opacity = 1 - P(t, o.contSai ?? 1e9, .3);
+      x.e.style.transform = mv + `translateY(${(1 - ease.out(ent)) * 30}px) scale(${sc * (1 + .04 * on)})`;
       if (x.halo) { const f = (t * .7) % 1; x.halo.style.opacity = on * (1 - f); x.halo.style.transform = `scale(${1 + .25 * f})`; }
       if (x.gl) x.gl.style.opacity = on * (o.tipo === "zona" ? .8 : .7 + .3 * Math.sin(t * 3.2));
       if (x.b) { const k = P(t, o.troca.t, .35); x.b.style.opacity = k; x.a.style.opacity = 1 - k; x.b.style.transform = `scale(${k ? backOut(k) : .5})`; }

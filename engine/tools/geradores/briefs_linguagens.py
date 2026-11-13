@@ -21,12 +21,13 @@ def janela(topo, base, cy):
     return fit
 
 
-def montar(nome, frases, telas, palavra, cena, cin=True):
+def montar(nome, frases, telas, palavra, cena, cin=True, ini=0.0, janela_=None):
     pal = tempos(frases)
+    for w in pal: w["t"] = round(w["t"] + ini, 2)                 # ini: abertura sem voz (gancho visual antes da primeira palavra)
     F, k = [], 0
     for f in frases: F.append(pal[k]["t"]); k += len(f.split())
     cta = F[-1] - 0.9
-    cy, topo, base = (1060, 700, 1460) if cin else (930, 250, 1560)
+    cy, topo, base = janela_ or ((1060, 700, 1460) if cin else (930, 250, 1560))
     fit = janela(topo, base, cy)
     rede, LN, tom, ev = cena(F, fit, pal)
     cam = []
@@ -246,10 +247,78 @@ def troca(F, fit, pal):
     return R_, LN, tom, ev
 
 
+# ============ 4. LINHA DO TEMPO (v2, Diego 13/11 20h42): a semana montada no começo e a história contada dia a dia ============
+# Gancho: a barra corre de segunda a sexta, aparece "isso não é pra mim" e a barra volta para segunda (0-1,6 s, sem voz).
+# Depois a linha encolhe para a base da tela e fica lá o vídeo todo; a câmera visita o dia que a voz diz; o ponto da barra acompanha.
+TL = (["Segunda: a paciente conta que não toma café da manhã.", "Terça: a nutri parte do modelo de outra paciente.",
+       "Quarta: refaz as quantidades.", "Quinta: confere tudo de novo.", "Sexta: o plano sai, com café da manhã.",
+       'E volta no mesmo dia: "isso não é pra mim".', "Segunda de novo.", "Você também passa por isso?",
+       "A gente quer que o plano saia do jeito de cada paciente.", "Poucas nutris vão testar primeiro.", "Comenta PLANO e a gente te chama."],
+      ["#Segunda: | a paciente conta | que *não *toma | café da manhã.", "#Terça: | a nutri parte do #modelo | de outra paciente.",
+       "#Quarta: | refaz as *quantidades.", "#Quinta: | confere tudo | de *novo.", "#Sexta: | o plano sai, | com *café da manhã.",
+       'E volta no mesmo dia: | *"isso não é pra *mim".', "#Segunda de *novo.", "Você também passa por *isso?",
+       "A gente quer que o #plano | saia do *jeito | de cada #paciente.", "Poucas nutris vão #testar #primeiro.", "Comenta *PLANO e a gente te chama."],
+      "PLANO")
+GAP = 1150
+
+
+def linha_tempo(F, fit, pal):
+    dias = [{"t": "seg", "ico": "stethoscope"}, {"t": "ter", "ico": "copy"}, {"t": "qua", "ico": "calculator"}, {"t": "qui", "ico": "scale"}, {"t": "sex", "ico": "send"}]
+    encolhe = F[0] + 0.5
+    se = {"tipo": "semana", "fixo": True, "x": 60, "y": 700, "w": 960, "dias": dias, "cont": "dias até o plano sair", "at": -1, "contSai": encolhe,
+          "mov": [{"t": encolhe, "y": 560, "s": 0.62, "dur": 0.7}],
+          "barra": [{"t": 0, "p": 0}, {"t": 0.1, "p": 4, "dur": 0.8}, {"t": 1.2, "p": 0, "dur": 0.45},
+                    {"t": F[1] - 0.15, "p": 1}, {"t": F[2] - 0.15, "p": 2}, {"t": F[3] - 0.15, "p": 3}, {"t": F[4] - 0.15, "p": 4},
+                    {"t": F[6] - 0.1, "p": 0, "dur": 1.0}, {"t": F[8] + 0.2, "p": 0.05, "dur": 0.2}]}
+    gancho = [R('“isso não é pra mim”', 470, 1090, 0.85, fixo=True, sai=1.35)]
+    X = lambda k: k * GAP
+    # segunda: a consulta
+    he = {"tipo": "heroi", "x": X(0), "y": -170, "tam": 190, "ico": "user", "t": "a paciente", "at": F[0] + 0.3,
+          "ativo": [[F[0] + 0.3, F[0] + 2.5], [F[3 - 0] + 99, 0]]}
+    fala = R("{ico:coffee} não toma café da manhã", X(0) - 330, 130, F[0] + 1.5)
+    # terça: o modelo de outra paciente
+    pl = {"tipo": "plano", "x": X(1) - 380, "y": -300, "w": 760, "ico": "copy", "t": "Plano alimentar", "s": "modelo de outra paciente", "at": F[1] - 0.45, "linhas": [
+        {"ico": "coffee", "nome": "Café da manhã", "itens": "pão, ovo, fruta", "ac": True, "at": F[1] - 0.1, "pisca": [[F[4] + 99, 0]], "risca": F[8] + 1.4},
+        {"ico": "utensils", "nome": "Almoço", "itens": "frango 120 g, arroz", "itens2": "frango 150 g, arroz", "vira": F[2] + 0.7, "at": F[1] + 0.2},
+        {"ico": "apple", "nome": "Lanche", "itens": "iogurte 170 g", "itens2": "iogurte 200 g", "vira": F[2] + 1.0, "at": F[1] + 0.5}]}
+    # quarta: refaz
+    qua = [{"tipo": "heroi", "x": X(2), "y": -170, "tam": 190, "ico": "calculator", "at": F[2] - 0.45, "ativo": [[F[2] + 0.2, F[3]]]},
+           R("frango 120 g {ico:arrow-right} 150 g", X(2) - 300, 80, F[2] + 0.3, claro=True), R("iogurte 170 g {ico:arrow-right} 200 g", X(2) - 300, 175, F[2] + 0.9, claro=True)]
+    # quinta: confere de novo
+    qui = [{"tipo": "heroi", "x": X(3), "y": -170, "tam": 190, "ico": "scale", "at": F[3] - 0.45, "ativo": [[F[3] + 0.2, F[4]]]},
+           R("{ico:check} proteína", X(3) - 330, 80, F[3] + 0.3, claro=True), R("{ico:check} calorias", X(3) + 20, 80, F[3] + 0.75, claro=True),
+           R("{ico:repeat} de novo", X(3) - 140, 175, F[3] + 1.1)]
+    # sexta: sai e volta
+    sex = [R("{ico:send} plano enviado, com {ico:coffee} café da manhã", X(4) - 420, -330, F[4] - 0.3, claro=True)]
+    cv = {"tipo": "conversa", "x": X(4) - 400, "y": -190, "w": 800, "t": "A paciente", "at": F[4] + 0.3, "linhas": [
+        {"de": "nutri", "txt": "Seu plano está pronto", "at": F[4] + 0.6}, {"de": "ela", "txt": "isso não é pra mim", "at": F[5] + 1.0}]}
+    yc = linha_y(pl, 0)
+    LN = [{"pts": [[X(0) + 30, 210], [X(0) + 30, 260], [X(1) - 460, 260], [X(1) - 460, yc], [X(1) - 382, yc]], "at": F[8] + 0.2, "dur": 1.0, "cor": "acento", "icone": "coffee"}]
+    cena = lambda k, y0=-360, y1=260, z=1.25: fit(X(k) - 440, X(k) + 440, y0, y1, zmax=z)
+    tom = [(0, cena(0)), (F[1] - 0.2, fit(X(1) - 400, X(1) + 400, -320, caixa(pl)[3], zmax=1.2)), (F[2] - 0.2, cena(2)), (F[3] - 0.2, cena(3)),
+           (F[4] - 0.2, fit(X(4) - 440, X(4) + 440, -360, caixa(cv)[3], zmax=1.2)),
+           (F[6] - 0.1, fit(X(0) - 440, X(4) + 440, -380, 360, zmax=1)), (F[6] + 1.0, cena(0)),
+           (F[8] - 0.1, fit(X(0) - 380, X(1) + 400, -320, 300, zmax=1))]
+    ev = [(0.1, "riser-327342", -15, "a semana corre de segunda a sexta", {"d": 0.8, "fade": 0.1}),
+          (0.85, "celular-96623", -13, "isso não é pra mim"),
+          (1.2, "transicao-454860", -14, "volta para segunda"),
+          (F[0] + 1.5, "texto-411629", -16, "o que ela conta na consulta"),
+          (F[1] + 0.25, "objeto-336933", -13, "abre o modelo de outra paciente"),
+          (F[2] + 0.6, "texto-411630", -16, "refaz as quantidades"),
+          (F[3] + 0.5, "pop-197872", -17, "confere"),
+          (F[4] - 0.3, "celular-37619", -15, "plano enviado"),
+          (F[5] + 1.0, "impacto-291095", -10, "isso não é pra mim"),
+          (F[6] - 0.1, "transicao-376875", -14, "a semana volta para segunda"),
+          (F[8] + 0.3, "destaque-487898", -15, "o que ela contou chega ao plano"),
+          (F[8] + 1.4, "escrita-84424", -15, "risca o café da manhã", {"d": 0.5, "fade": 0.1})]
+    return [se, *gancho, he, fala, pl, *qua, *qui, *sex, cv], LN, tom, ev
+
+
 if __name__ == "__main__":
     qual = [a for a in sys.argv[1:] if not a.startswith("--")] or ["todos"]
     feitos = {"rotina": rotina, "pao": pao, "plano": plano, "retorno": retorno}
-    for n in (["rotina", "pao", "plano", "retorno", "troca"] if qual[0] == "todos" else qual):
+    for n in (["rotina", "pao", "plano", "retorno", "troca", "tempo"] if qual[0] == "todos" else qual):
         if n == "troca": montar("troca", *TROCA, troca, cin=False)
+        elif n == "tempo": montar("tempo", *TL, linha_tempo, ini=1.6, janela_=(980, 700, 1260))
         else:
             fr, tl, pw, _ = VIDEOS[n]; montar(n, fr, tl, pw, feitos[n])
