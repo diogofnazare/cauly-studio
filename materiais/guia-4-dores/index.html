@@ -128,6 +128,27 @@
   .form h3 { font-size: 13pt; font-weight: 700; color: var(--paper); }
   .form p { margin-top: 2.5mm; font-size: 9.6pt; }
   .form .url { margin-top: 4mm; font-size: 8.4pt; color: #9AA192; word-break: break-all; }
+</style><style>
+  .wk { margin-top: 5mm; display:grid; grid-template-columns: 17mm repeat(5,1fr); gap: 1.6mm; }
+  .wk .hd { font-size: 7pt; letter-spacing: 1.1pt; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 0 0 1mm 1mm; }
+  .wk .tm { font-size: 7.4pt; color: var(--muted); padding-top: 1.6mm; line-height: 1.3; }
+  .wk .c { border-radius: 1.8mm; padding: 2mm 2.2mm; font-size: 7.6pt; line-height: 1.35; color: var(--ink-2); min-height: 12.5mm; }
+  .wk .c b { display:block; font-size: 7.9pt; color: var(--ink); font-weight: 700; margin-bottom: .6mm; }
+  .c.at { background: var(--ink); color: #D9DDD3; } .c.at b { color: var(--paper); }
+  .c.pl { background: var(--moss); color: #EEF1EA; } .c.pl b { color: var(--paper); }
+  .c.wa { background: var(--surface); min-height: 9mm; }
+  .c.ge { background: var(--green-soft); }
+  .c.co { background: var(--paper); border: .3mm solid var(--moss); }
+  .leg { display:flex; gap: 5mm; margin-top: 3mm; font-size: 7.6pt; color: var(--muted); flex-wrap: wrap; }
+  .leg i { display:inline-block; width: 3mm; height: 3mm; border-radius: .8mm; margin-right: 1.4mm; vertical-align: -0.4mm; }
+  .rules { margin-top: 5mm; display:grid; grid-template-columns: repeat(4,1fr); gap: 4mm; }
+  .rule2 { border-top: .3mm solid var(--ink); padding-top: 2.4mm; }
+  .rule2 h3 { font-size: 9.2pt; font-weight: 700; line-height: 1.3; }
+  .rule2 p { font-size: 8.3pt; line-height: 1.45; color: var(--ink-2); margin-top: 1.2mm; }
+  .naagenda { margin-top: 5mm; display:flex; gap: 4mm; align-items: flex-start; background: var(--ink); color: var(--paper); border-radius: 2.5mm; padding: 3.8mm 4.6mm; }
+  .naagenda .k { font-size: 6.8pt; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--green-soft); font-weight: 600; white-space: nowrap; padding-top: .6mm; }
+  .naagenda p { font-size: 9pt; line-height: 1.5; color: #DADDD5; }
+  .naagenda p b { color: var(--paper); }
 </style></head><body><section class="page capa">
   <div><div class="lockup"><img src="../../brand/logo/cauly-logo-mark-light.png" alt=""><span>Cauly</span></div></div>
   <div>
@@ -139,24 +160,17 @@
     <div class="meta" style="margin-top:5mm"><p>01 Tempo · 02 Retenção<br>03 Atendimento · 04 Conteúdo</p><p style="text-align:right">Edição 1 · novembro de 2026<br>cauly.co</p></div></div>
 </section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
   <div class="pain"><span class="num">01</span><div class="label">Tempo</div></div>
-  <h2 class="t">A semana em blocos.</h2>
-  <div class="dor"><b>A dor:</b> o dia some entre uma consulta, uma mensagem, um plano para terminar e uma planilha. Nada é grande, mas tudo interrompe.</div>
-  <p class="lead">O antídoto é dar a cada tipo de tarefa o seu horário, para que ela pare de invadir o resto. Comece por uma semana e ajuste.</p>
-  <div class="tempos">
-    <div class="tempo"><div class="k">Bloco 1</div><h3>Atender</h3><p>Consultas seguidas, com 10 minutos de folga entre elas para fechar a anotação na hora.</p></div>
-    <div class="tempo"><div class="k">Bloco 2</div><h3>Prescrever</h3><p>Planos de uma vez só, em um horário fixo do dia, e não entre uma consulta e outra.</p></div>
-    <div class="tempo"><div class="k">Bloco 3</div><h3>Responder</h3><p>WhatsApp em duas janelas por dia, com o horário avisado às pacientes.</p></div>
-    <div class="tempo"><div class="k">Bloco 4</div><h3>Gerir</h3><p>Financeiro, agenda da semana e conteúdo em uma manhã fixa.</p></div>
+  <h2 class="t" style="font-size:26pt">Uma semana em que tudo tem lugar.</h2>
+  <div class="dor"><b>A dor:</b> o plano fica para a noite, a mensagem interrompe a consulta e o financeiro vira domingo. Nada é grande, mas tudo invade o resto.</div>
+  <div class="wk"><div></div><div class="hd">Segunda</div><div class="hd">Terça</div><div class="hd">Quarta</div><div class="hd">Quinta</div><div class="hd">Sexta</div><div class="tm">8h às 10h</div><div class="c ge"><b>Gestão</b>Agenda da semana, confirmações e financeiro</div><div class="c at"><b>Consultas</b></div><div class="c pl"><b>Planos de terça</b>Todos de uma vez</div><div class="c at"><b>Consultas</b></div><div class="c pl"><b>Planos de quinta</b>Todos de uma vez</div><div class="tm">10h às 12h</div><div class="c pl"><b>Planos pendentes</b></div><div class="c at"><b>Consultas</b>10 min de folga entre elas</div><div class="c pl"><b>Planos de terça</b></div><div class="c at"><b>Consultas</b>10 min de folga entre elas</div><div class="c pl"><b>Planos de quinta</b></div><div class="tm">Almoço</div><div class="c wa"><b>WhatsApp · 20 min</b></div><div class="c wa"><b>WhatsApp · 20 min</b></div><div class="c wa"><b>WhatsApp · 20 min</b></div><div class="c wa"><b>WhatsApp · 20 min</b></div><div class="c wa"><b>WhatsApp · 20 min</b></div><div class="tm">14h às 16h</div><div class="c pl"><b>Planos pendentes</b></div><div class="c at"><b>Consultas</b></div><div class="c co"><b>Conteúdo</b>Gravar os 3 posts da semana</div><div class="c at"><b>Consultas</b></div><div class="c ge"><b>Retenção · 30 min</b>Quem está sumindo e quem não remarcou</div><div class="tm">16h às 18h</div><div class="c ge"><b>Estudo e casos</b></div><div class="c at"><b>Consultas</b></div><div class="c co"><b>Conteúdo</b>Editar e agendar</div><div class="c at"><b>Consultas</b></div><div class="c ge"><b>Fechar a semana</b>Pendências e agenda da próxima</div><div class="tm">Fim do dia</div><div class="c wa"><b>WhatsApp · 20 min</b></div><div class="c wa"><b>Fichas do dia + confirmações de amanhã</b></div><div class="c wa"><b>WhatsApp · 20 min</b></div><div class="c wa"><b>Fichas do dia + confirmações de amanhã</b></div><div class="c wa"><b>WhatsApp · 20 min</b></div></div><div class="leg"><span><i style="background:var(--ink)"></i>Atender</span><span><i style="background:var(--moss)"></i>Prescrever</span><span><i style="background:var(--surface);border:.2mm solid var(--border)"></i>Responder</span><span><i style="background:var(--green-soft)"></i>Gerir e reter</span><span><i style="border:.3mm solid var(--moss)"></i>Conteúdo</span></div>
+  <div class="rules">
+    <div class="rule2"><h3>Dia seguinte prescreve</h3><p>Os planos de cada dia de consulta saem no dia seguinte, num bloco só. A paciente recebe em até 48 h.</p></div>
+    <div class="rule2"><h3>10 minutos depois de cada consulta</h3><p>Feche a ficha na hora, enquanto lembra. É o que evita a anotação à noite.</p></div>
+    <div class="rule2"><h3>WhatsApp em duas janelas</h3><p>Almoço e fim do dia. Fora delas, a mensagem de ausência avisa quando você responde.</p></div>
+    <div class="rule2"><h3>Confirmação na véspera</h3><p>No fim de cada dia de consulta, confirme as de amanhã com duas opções prontas para quem precisar remarcar.</p></div>
   </div>
-  <div class="tbl">
-    <div class="r h"><span>O que come o seu tempo</span><span>O antídoto</span></div>
-    <div class="r"><span>Escrever a mesma resposta várias vezes por dia</span><span>Respostas rápidas no WhatsApp Business, acionadas com "/"</span></div>
-    <div class="r"><span>Montar cada plano do zero</span><span>Três planos-base por perfil de paciente, ajustados caso a caso</span></div>
-    <div class="r"><span>Remarcação e falta em cima da hora</span><span>Confirmação na véspera, com duas opções de horário prontas</span></div>
-    <div class="r"><span>Anotação da consulta feita à noite</span><span>Folga de 10 minutos depois de cada atendimento para fechar a ficha</span></div>
-    <div class="r"><span>Procurar exame e conversa antiga</span><span>Uma pasta por paciente e o que importa copiado para a ficha no mesmo dia</span></div>
-  </div>
-  <div class="foot"><span>Tempo</span><span>02 / 06</span></div>
+  <div class="naagenda"><span class="k">Monte a sua</span><p><b>1.</b> Marque os dias em que você atende. <b>2.</b> Coloque um bloco de planos no dia seguinte a cada um. <b>3.</b> Encaixe gestão, retenção e conteúdo no que sobrar. Use por duas semanas antes de mudar.</p></div>
+  <div class="foot"><span>Exemplo para quem atende dois dias por semana. Com mais dias de consulta, os blocos de planos acompanham.</span><span>02 / 06</span></div>
 </section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
   <div class="pain"><span class="num">02</span><div class="label">Retenção</div></div>
   <h2 class="t">Os três primeiros retornos decidem se ela fica.</h2>
@@ -174,7 +188,7 @@
     <div class="msg"><div class="k">Duas semanas sem contato</div><div class="bubble">Lembrei de você porque falamos de [algo que ela contou]. Como estão as coisas por aí?</div></div>
     <div class="msg"><div class="k">Faltou ao retorno</div><div class="bubble">Senti sua falta no retorno. Aconteceu algo na rotina? Se quiser, a gente ajusta o plano para essa fase.</div></div>
   </div>
-  <div class="foot"><span>Retenção</span><span>03 / 06</span></div>
+  <div class="naagenda"><span class="k">Na sua agenda</span><p><b>Sexta, 30 min:</b> abra a lista de pacientes e veja quem está há mais de três semanas sem contato ou não remarcou. Mande a mensagem pessoal para cada uma.</p></div><div class="foot"><span>Retenção</span><span>03 / 06</span></div>
 </section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
   <div class="pain"><span class="num">03</span><div class="label">Atendimento</div></div>
   <h2 class="t">O retorno em quatro tempos.</h2>
@@ -192,7 +206,7 @@
     <div class="item"><h3>Exames na conversa</h3><p>Mostre sempre ao lado do anterior e ligue cada resultado a uma ação: o que é, o que mudou e o que vamos fazer com isso.</p></div>
     <div class="item"><h3>A frase dela na ficha</h3><p>Anote com as palavras da paciente. "Só consigo jantar tarde porque busco meu filho na faculdade" vale mais no terceiro retorno do que "horário irregular".</p></div>
   </div>
-  <div class="foot"><span>Atendimento</span><span>04 / 06</span></div>
+  <div class="naagenda"><span class="k">Na sua agenda</span><p><b>5 minutos antes de cada retorno</b> para o preparo e <b>10 minutos depois</b> para fechar a ficha. Numa tarde de seis consultas, isso cabe nas folgas entre elas.</p></div><div class="foot"><span>Atendimento</span><span>04 / 06</span></div>
 </section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
   <div class="pain"><span class="num">04</span><div class="label">Conteúdo</div></div>
   <h2 class="t">O consultório já é a sua pauta.</h2>
@@ -200,12 +214,12 @@
   <div class="grid2" style="margin-top:7mm">
     <div class="item"><h3>Anote as perguntas, não os temas</h3><p>Durante a semana, anote cada dúvida que uma paciente trouxe, sem identificar ninguém. Cada pergunta repetida é um post que alguém já quer ler.</p></div>
     <div class="item"><h3>Três tipos de post por semana</h3><p>Um que educa (responde uma dúvida), um de bastidor (como você trabalha) e um de rotina (algo prático para aplicar hoje).</p></div>
-    <div class="item"><h3>Grave tudo em uma manhã</h3><p>No bloco de gestão, grave os três vídeos da semana de uma vez, com a mesma roupa e a mesma luz. Edite em uma segunda sessão.</p></div>
+    <div class="item"><h3>Grave tudo de uma vez</h3><p>No bloco de conteúdo, grave os três vídeos da semana em sequência, com a mesma roupa e a mesma luz. Edite em uma segunda sessão.</p></div>
     <div class="item"><h3>Siga o Código de Ética</h3><p>Sem foto de antes e depois de paciente, sem promessa de resultado e sem expor dados de quem você atende.</p></div>
   </div>
   <div class="label" style="margin-top:8mm">Nove pautas para começar</div>
   <div class="pautas"><div class="pauta"><b>Dúvida</b>A pergunta que mais ouvi esta semana no consultório</div><div class="pauta"><b>Mito</b>O que a paciente leu na internet e o que fazemos de verdade</div><div class="pauta"><b>Bastidor</b>Como eu preparo um retorno antes de a paciente entrar</div><div class="pauta"><b>Rotina</b>Três trocas simples para quem janta tarde</div><div class="pauta"><b>Exame</b>O que eu olho primeiro quando chega um exame novo</div><div class="pauta"><b>Processo</b>O que acontece na primeira consulta, do começo ao fim</div><div class="pauta"><b>Dúvida</b>Posso comer fruta à noite? A resposta curta e a completa</div><div class="pauta"><b>Bastidor</b>O que eu faço quando a paciente some</div><div class="pauta"><b>Rotina</b>Como montar marmitas da semana em uma tarde</div></div>
-  <div class="foot"><span>Conteúdo</span><span>05 / 06</span></div>
+  <div class="naagenda"><span class="k">Na sua agenda</span><p><b>Durante a semana:</b> anote as dúvidas das pacientes. <b>Quarta à tarde:</b> 1h30 para gravar os três posts e 1h para editar e agendar. Nos outros dias, conteúdo não entra.</p></div><div class="foot"><span>Conteúdo</span><span>05 / 06</span></div>
 </section><section class="page final">
   <div><div class="lockup"><img src="../../brand/logo/cauly-logo-mark-light.png" alt=""><span>Cauly</span></div></div>
   <div>
