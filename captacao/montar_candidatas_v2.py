@@ -60,6 +60,8 @@ def ja_usados():
 def origem(e):
     """De onde veio o contato: comentario, pedido de material (comente a palavra), palestrante do evento, marcacao."""
     t = sem_acento(e["trecho"])
+    if "nutricao.info" in t or "site webdiet" in t:
+        return "site_webdiet"
     if "comente a palavra" in t:
         return "comentario_pedindo_material"
     if "palestrante" in t:
@@ -96,7 +98,9 @@ def main():
     for u, e in pessoas.items():
         nutri = bool(NUTRI.search(u) or NUTRI.search(sem_acento(e["nome"])))
         comentou = "coment" in e["fontes"]
-        if SAIU.search(sem_acento(e["trecho"])):
+        if "nutricao.info" in e["trecho"] or "site webdiet" in sem_acento(e["trecho"]):
+            g, ordem = "a", 0   # tem site feito pelo WebDiet: usa com certeza
+        elif SAIU.search(sem_acento(e["trecho"])):
             g, ordem = "d", 4
         elif (comentou or "tag" in e["fontes"]) and USO.search(sem_acento(e["trecho"])):
             g, ordem = "a", 0
