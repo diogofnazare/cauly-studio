@@ -144,7 +144,7 @@ def pao2(F, fit, pal):
     div = R("{ico:arrow-down} 60 min viram 1 palavra", -250, c3 + 40, F[1] + 0.4, claro=True, sai=F[2])
     fo1 = {"tipo": "foco", "x": -420, "y": round(ya - 50), "w": 840, "h": 100, "at": F[1] + 1.5, "sai": F[2] + 0.2}
     cir = C(-440 + 30 + 168 - 30, ya - 42, 150, 84, F[1] + 2.1, sai=F[5] + 0.4)
-    ba = {"tipo": "balanca", "x": -300, "y": a3 + 160, "w": 600, "esq": "{ico:scissors} cortar", "dir": "{ico:repeat} trocar", "at": F[2] + 1.2,
+    ba = {"tipo": "balanca", "x": -300, "y": a3 + 160, "w": 600, "esq": "{ico:scissors} cortar", "dir": "{ico:repeat} trocar", "at": F[2] + 1.2, "esqAt": F[2] + 2.0, "dirAt": F[2] + 2.8,
           "incl": [{"t": 0, "a": 0}, {"t": F[2] + 2.3, "a": -11, "dur": 0.7}, {"t": F[2] + 3.1, "a": 11, "dur": 0.7},
                    {"t": F[2] + 3.9, "a": -6, "dur": 0.6}, {"t": F[2] + 4.5, "a": 4, "dur": 0.6}, {"t": F[3] - 0.1, "a": 0, "dur": 0.5}]}
     b0, b3 = ba["y"], ba["y"] + 720

@@ -230,6 +230,8 @@
    "esq": "{ico:scissors} cortar",
    "dir": "{ico:repeat} trocar",
    "at": 6.49,
+   "esqAt": 7.29,
+   "dirAt": 8.09,
    "incl": [
     {
      "t": 0,
