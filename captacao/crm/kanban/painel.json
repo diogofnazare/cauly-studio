@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-13 15:51",
+ "gerado_em": "2026-11-13 19:01",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -244,11 +244,11 @@
    "semana": "2026-11-09",
    "conversas": 199,
    "nao_entregues": 18,
-   "respostas_coorte": 18,
+   "respostas_coorte": 19,
    "segunda_coorte": 15,
    "respostas2_coorte": 9,
    "calls_coorte": 6,
-   "calls_agendadas": 7,
+   "calls_agendadas": 6,
    "sem_email": 0,
    "calls_no_dia": 3,
    "feitas": 0,
@@ -266,9 +266,9 @@
    "semana": "2026-11-09",
    "conversas": 200,
    "nao_entregues": 13,
-   "respostas_coorte": 22,
-   "segunda_coorte": 21,
-   "respostas2_coorte": 12,
+   "respostas_coorte": 28,
+   "segunda_coorte": 26,
+   "respostas2_coorte": 16,
    "calls_coorte": 2,
    "calls_agendadas": 2,
    "sem_email": 0,
@@ -288,17 +288,17 @@
    "semana": "2026-11-09",
    "conversas": 202,
    "nao_entregues": 18,
-   "respostas_coorte": 0,
-   "segunda_coorte": 0,
-   "respostas2_coorte": 0,
-   "calls_coorte": 0,
-   "calls_agendadas": 0,
-   "sem_email": 0,
+   "respostas_coorte": 24,
+   "segunda_coorte": 23,
+   "respostas2_coorte": 10,
+   "calls_coorte": 1,
+   "calls_agendadas": 2,
+   "sem_email": 2,
    "calls_no_dia": 4,
    "feitas": 0,
-   "faltou": 0,
+   "faltou": 1,
    "desmarcou": 0,
-   "a_confirmar": 4,
+   "a_confirmar": 3,
    "marcadas": 0
   },
   {
@@ -359,13 +359,13 @@
    "respostas2_coorte": 0,
    "calls_coorte": 0,
    "calls_agendadas": 0,
-   "sem_email": 0,
-   "calls_no_dia": 4,
+   "sem_email": 3,
+   "calls_no_dia": 9,
    "feitas": 0,
    "faltou": 0,
    "desmarcou": 0,
    "a_confirmar": 0,
-   "marcadas": 4
+   "marcadas": 9
   },
   {
    "data": "2026-11-17",
@@ -477,7 +477,7 @@
    "semana": "2026-11-09",
    "fim": "2026-11-15",
    "conversas": 973,
-   "calls_agendadas": 11,
+   "calls_agendadas": 12,
    "calls_realizadas": 0,
    "dias_uteis": 5
   }
@@ -616,17 +616,6 @@
    "obs": "mandou e-mail 11/11 06h19; nós \"Marcado aqui\" 08h47"
   },
   {
-   "contato": "@fredlucena_nutri",
-   "nome": "Fred Lucena",
-   "call_em": "2026-11-13 11:00",
-   "dia": "2026-11-13",
-   "status": "a_confirmar",
-   "marcada_em": "2026-11-11",
-   "estimado": 0,
-   "email": "confirmado",
-   "obs": "confirmou que recebeu o convite"
-  },
-  {
    "contato": "@tamyressantosnutri",
    "nome": "Tamyres Santos",
    "call_em": "2026-11-13 13:00",
@@ -635,7 +624,7 @@
    "marcada_em": "2026-11-11",
    "estimado": 0,
    "email": "confirmado",
-   "obs": "12/11 13h não aconteceu; remarcada para 13/11 13h"
+   "obs": "\"Confirmado\" às 10h38; resultado não aparece"
   },
   {
    "contato": "@nutrimichellefried",
@@ -660,6 +649,28 @@
    "obs": "-"
   },
   {
+   "contato": "@nutriguilhermemartins",
+   "nome": "",
+   "call_em": "2026-11-13 15:00",
+   "dia": "2026-11-13",
+   "status": "nao_compareceu",
+   "marcada_em": "2026-11-13",
+   "estimado": 1,
+   "email": "falta",
+   "obs": "-"
+  },
+  {
+   "contato": "@amandaf_nutri",
+   "nome": "Amanda França",
+   "call_em": "2026-11-16 10:00",
+   "dia": "2026-11-16",
+   "status": "marcada",
+   "marcada_em": "2026-11-16",
+   "estimado": 1,
+   "email": "falta",
+   "obs": "horário sem e-mail; pedimos o e-mail"
+  },
+  {
    "contato": "@dianaanutri",
    "nome": "Diana Villanova",
    "call_em": "2026-11-16 10:00",
@@ -669,6 +680,17 @@
    "estimado": 0,
    "email": "confirmado",
    "obs": "amanhã viaja para congresso"
+  },
+  {
+   "contato": "@fredlucena_nutri",
+   "nome": "Fred Lucena",
+   "call_em": "2026-11-16 10:30",
+   "dia": "2026-11-16",
+   "status": "marcada",
+   "marcada_em": "2026-11-13",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "cancelou a de 13/11; remarcada"
   },
   {
    "contato": "@nutriveronicam",
@@ -693,6 +715,28 @@
    "obs": "-"
   },
   {
+   "contato": "@bsuassuna.nutri",
+   "nome": "Brunela Suassuna",
+   "call_em": "2026-11-16 14:30",
+   "dia": "2026-11-16",
+   "status": "remarcar",
+   "marcada_em": "2026-11-16",
+   "estimado": 1,
+   "email": "falta",
+   "obs": "horário proposto, sem resposta; mesmo horário do Vinícius"
+  },
+  {
+   "contato": "@nutriviniciusneto",
+   "nome": "Vinícius Neto",
+   "call_em": "2026-11-16 14:30",
+   "dia": "2026-11-16",
+   "status": "remarcar",
+   "marcada_em": "2026-11-16",
+   "estimado": 1,
+   "email": "falta",
+   "obs": "horário proposto, sem resposta"
+  },
+  {
    "contato": "@nutripalomaquintao",
    "nome": "Paloma Quintão",
    "call_em": "2026-11-16 15:00",
@@ -702,6 +746,28 @@
    "estimado": 0,
    "email": "confirmado",
    "obs": "remarcada pela agenda contato@cauly.co; ela aceitou o convite"
+  },
+  {
+   "contato": "@anutrisamanthalopes",
+   "nome": "Samantha Lopes",
+   "call_em": "2026-11-16 16:00",
+   "dia": "2026-11-16",
+   "status": "marcada",
+   "marcada_em": "2026-11-13",
+   "estimado": 0,
+   "email": "confirmado",
+   "obs": "-"
+  },
+  {
+   "contato": "@nutrigilmarafreitas",
+   "nome": "Gilmara Freitas",
+   "call_em": "",
+   "dia": "",
+   "status": "sem_data",
+   "marcada_em": "2026-11-13",
+   "estimado": 0,
+   "email": "falta",
+   "obs": ""
   }
  ],
  "funil": [
@@ -714,13 +780,13 @@
   {
    "ordem": 2,
    "etapa": "Resposta",
-   "n": 155,
+   "n": 190,
    "nota": "responderam à 1ª mensagem"
   },
   {
    "ordem": 3,
    "etapa": "Agendada",
-   "n": 20,
+   "n": 26,
    "nota": "call com dia e hora aceitos"
   },
   {
@@ -732,7 +798,7 @@
   {
    "ordem": 5,
    "etapa": "Faltou",
-   "n": 2,
+   "n": 3,
    "nota": "não entrou na call"
   },
   {
@@ -744,7 +810,7 @@
   {
    "ordem": 7,
    "etapa": "A confirmar",
-   "n": 12,
+   "n": 11,
    "nota": "hora passou e o resultado não foi registrado"
   }
  ]
