@@ -35,10 +35,10 @@ Se ela não demonstrar interesse, mande só o roteiro e encerre com cordialidade
 **Resposta pronta conforme a dor que ela escolher** (rascunho; só vai depois do ok do Diego):
 
 - Tempo (página 2):
-  > Faz sentido, {nome}, é a dor mais comum. Uma coisa que libera bastante tempo é separar dias de atender e dias de prescrever, fazendo os planos todos de uma vez no dia seguinte, em vez de entre uma consulta e outra. Na página 2 tem uma semana inteira montada assim.
+  > Faz sentido, {nome}. Uma coisa que libera bastante tempo é separar dias de atender e dias de prescrever, fazendo os planos todos de uma vez no dia seguinte, em vez de entre uma consulta e outra. Na página 2 tem uma semana inteira montada assim.
 
 - Retenção (página 3):
-  > Faz sentido, {nome}, é onde mais nutri perde paciente. Uma coisa simples que funciona é, entre o 1º e o 3º retorno, mandar uma mensagem curta citando algo que ela contou na consulta. Na página 3 tem os sinais de que ela vai sumir e o modelo da mensagem.
+  > Faz sentido, {nome}. Uma coisa simples que funciona é, entre o 1º e o 3º retorno, mandar uma mensagem curta citando algo que ela contou na consulta. Na página 3 tem os sinais de que ela vai sumir e o modelo da mensagem.
 
 - Atendimento (página 4):
   > Faz sentido, {nome}. O que mais muda o retorno é abrir com algo que ela contou da última vez, porque ela percebe na primeira pergunta se você lembra dela. Na página 4 tem o retorno em quatro tempos e o que olhar 5 minutos antes de chamar a paciente.
