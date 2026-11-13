@@ -1,4 +1,3 @@
-Rodadas 1 a 7 de sites nutricao.info concluídas em 13/11 (cerca de 855 sites ativos lidos).
-Google pediu captcha na 50ª busca da rodada 6: dar descanso de algumas horas a um dia antes de novas buscas.
-Faltam buscar: Santa Maria RS, Passo Fundo, Itajaí, Uberaba, Ipatinga, Campina Grande, Caruaru, Imperatriz, Juazeiro do Norte,
-Sobral, Rio Branco, Macapá, Boa Vista e as páginas 2 das cidades grandes. Alternativa: Bing ou DuckDuckGo com site:nutricao.info.
+Rodadas 1 a 8 de sites nutricao.info concluídas em 13/11 (cerca de 977 sites ativos lidos).
+Rodada 8 (13/11 tarde): 30 buscas com pausa de 8 s, sem captcha. Cidades pequenas esgotando (0 a 5 inéditos);
+páginas 2 das capitais ainda trazem 3 a 7 inéditos cada. Próximo: páginas 2 e 3 das capitais e das cidades médias.
