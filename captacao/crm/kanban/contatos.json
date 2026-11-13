@@ -1471,15 +1471,15 @@
   "rodada": "caixa",
   "texto": "anterior",
   "enviado_em": "",
-  "n_nossas": 7,
-  "n_dela": 2,
-  "ultima_de": "nos",
+  "n_nossas": 3,
+  "n_dela": 4,
+  "ultima_de": "ela",
   "ultima_em": "2026-11-12",
   "sinais": [
-   "interessada"
+   "respondeu"
   ],
-  "resumo": "Usa WebDiet; propusemos mostrar na prática, sem retorno",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "pergunta se terá custo futuro; sem resposta nossa",
+  "lido_em": "2026-11-13T22:00:32Z",
   "etapa": "conversando",
   "historico": [
    {
@@ -1492,20 +1492,19 @@
   "primeiro_em": "2026-10-29",
   "trecho": [
    {
-    "de": "ela",
-    "t": "perguntou se a experiência é dentro do WebDiet",
+    "de": "nos",
+    "t": "explicação",
     "em": ""
    },
    {
-    "de": "nos",
-    "t": "Tem 15 minutinhos essa semana?",
-    "em": "2026-11-03"
+    "de": "ela",
+    "t": "vai ter custo futuro?",
+    "em": "2026-11-12"
    }
   ],
-  "o_que_falta": "esclarecer e propor horário",
-  "contexto_em": "2026-11-07T17:40:56Z",
-  "nossas_seguidas": 3,
-  "rascunho_fu": "Oi, tudo bem? Não fica dentro do WebDiet, funciona junto com ele, ao lado do perfil da paciente enquanto você prescreve; qual dia e horário ficam bons para te mostrar em 15 minutos?",
+  "o_que_falta": "responder sobre custo (Diego)",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0,
   "fus": [
    {
     "agente": "padrao",
@@ -2898,10 +2897,10 @@
   "ultima_de": "nos",
   "ultima_em": "2026-11-12",
   "sinais": [
-   "interessada"
+   "respondeu"
   ],
-  "resumo": "Disse sim; follow-up sem resposta",
-  "lido_em": "2026-11-07T15:59:38Z",
+  "resumo": "usa prontuário de outro app? perguntamos se usa WebDiet, sem resposta",
+  "lido_em": "2026-11-13T22:00:32Z",
   "etapa": "followup",
   "historico": [
    {
@@ -3984,7 +3983,7 @@
   "ordem": 118,
   "texto": "suporte",
   "enviado_em": "2026-11-04T02:40:00Z",
-  "etapa": "followup",
+  "etapa": "sem_interesse",
   "historico": [
    {
     "etapa": "enviada",
@@ -3997,15 +3996,23 @@
     "em": "2026-11-11T00:54:49Z",
     "por": "auto",
     "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "sem_interesse",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 2,
+  "n_nossas": 4,
   "n_dela": 1,
   "ultima_de": "nos",
   "ultima_em": "2026-11-12",
-  "sinais": [],
-  "resumo": "direct (exportação): Liked a message",
-  "lido_em": "2026-11-11T00:54:49Z",
+  "sinais": [
+   "sem_interesse"
+  ],
+  "resumo": "\"hoje não tenho interesse\"",
+  "lido_em": "2026-11-13T22:00:32Z",
   "fus": [
    {
     "agente": "padrao",
@@ -6395,7 +6402,7 @@
   "ordem": 264,
   "texto": "recursos",
   "enviado_em": "2026-11-04T12:30:00Z",
-  "etapa": "conversando",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
@@ -6408,6 +6415,12 @@
     "em": "2026-11-07T15:59:38Z",
     "por": "auto",
     "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "horário proposto, falta e-mail ou nossa confirmação (direct)"
    }
   ],
   "n_nossas": 6,
@@ -6441,7 +6454,12 @@
     "n": "p1",
     "em": "2026-11-12"
    }
-  ]
+  ],
+  "reuniao_em": "2026-11-16 10:00",
+  "reuniao_status": "marcada",
+  "reuniao_obs": "horário sem e-mail; pedimos o e-mail",
+  "proposta_em": "2026-11-12",
+  "email_confirmado": false
  },
  {
   "h": "anajunqueiranutri",
@@ -9710,7 +9728,7 @@
   "ordem": 477,
   "texto": "frias-b",
   "enviado_em": "2026-11-04T16:00:00Z",
-  "etapa": "followup",
+  "etapa": "sem_interesse",
   "historico": [
    {
     "etapa": "enviada",
@@ -9723,17 +9741,23 @@
     "em": "2026-11-07T15:59:38Z",
     "por": "auto",
     "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "sem_interesse",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "n_nossas": 5,
-  "n_dela": 1,
+  "n_dela": 2,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-12",
+  "ultima_em": "2026-11-13",
   "sinais": [
-   "interessada"
+   "sem_interesse"
   ],
-  "resumo": "direct (exportação): Olá Webdiet",
-  "lido_em": "2026-11-11T00:54:49Z",
+  "resumo": "atende pouco, não precisa agora",
+  "lido_em": "2026-11-13T22:00:32Z",
   "trecho": [
    {
     "de": "ela",
@@ -14849,15 +14873,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 5,
+  "n_nossas": 6,
   "n_dela": 1,
   "ultima_de": "nos",
   "ultima_em": "2026-11-12",
   "sinais": [
-   "interessada"
+   "respondeu"
   ],
-  "resumo": "Recebeu explicação e convite para conversar",
-  "lido_em": "2026-11-08T16:46:11Z",
+  "resumo": "sem dinheiro para investir > teste gratuito",
+  "lido_em": "2026-11-13T22:00:32Z",
   "trecho": [
    {
     "de": "nos",
@@ -15983,15 +16007,24 @@
   "ordem": 793,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-07T16:00:00Z",
-  "etapa": "enviada",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-07T15:04:01Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "horário proposto, falta e-mail ou nossa confirmação (direct)"
    }
-  ]
+  ],
+  "reuniao_em": "2026-11-13 15:00",
+  "reuniao_status": "nao_compareceu",
+  "reuniao_obs": "-"
  },
  {
   "h": "nutrihelomartins",
@@ -16986,18 +17019,24 @@
  },
  {
   "h": "daniella.nutricionista",
-  "nome": "",
+  "nome": "Daniella",
   "rodada": "701-900",
   "ordem": 804,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:45:00Z",
-  "etapa": "enviada",
+  "etapa": "sem_interesse",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:34:23Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "sem_interesse",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "fus": [
@@ -17007,9 +17046,16 @@
     "em": "2026-11-12"
    }
   ],
-  "ultima_de": "nos",
+  "ultima_de": "ela",
   "ultima_em": "2026-11-12",
-  "nossas_seguidas": 2
+  "nossas_seguidas": 2,
+  "n_nossas": 2,
+  "n_dela": 1,
+  "sinais": [
+   "sem_interesse"
+  ],
+  "resumo": "\"Não tenho interesse\"",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "douglasampaionutri",
@@ -17506,18 +17552,24 @@
  },
  {
   "h": "alinecezithnutri",
-  "nome": "",
+  "nome": "Aline Cezith",
   "rodada": "701-900",
   "ordem": 869,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-09T16:51:00Z",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-09T16:51:19Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
   "fus": [
@@ -17528,8 +17580,15 @@
    }
   ],
   "ultima_de": "nos",
-  "ultima_em": "2026-11-12",
-  "nossas_seguidas": 2
+  "ultima_em": "2026-11-13",
+  "nossas_seguidas": 2,
+  "n_nossas": 4,
+  "n_dela": 2,
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Como seria essa apresentação?\" > 15 minutos",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "alinetorre_nutri",
@@ -21431,20 +21490,35 @@
  },
  {
   "h": "nutrilucasmartins_",
-  "nome": "",
+  "nome": "Lucas Martins",
   "rodada": "1002-1201",
   "ordem": 1054,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-10T19:59:00Z",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-10T19:59:29Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Claro\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutrinanymota",
@@ -23150,20 +23224,50 @@
  },
  {
   "h": "magdaaraujo_nutri",
-  "nome": "",
+  "nome": "Magda Araujo",
   "rodada": "1196-1265",
   "ordem": 1196,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-10T22:39:00Z",
-  "etapa": "enviada",
+  "etapa": "respondeu",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-10T22:39:15Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-12",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\", sem resposta nossa",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "abertura",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": "2026-11-12"
+   }
+  ],
+  "o_que_falta": "explicar e propor horário",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "mariaedjanenutri",
@@ -25974,7 +26078,7 @@
   "lido_em": "2026-11-12T23:21:27Z",
   "reuniao_em": "2026-11-13 13:00",
   "reuniao_status": "marcada",
-  "reuniao_obs": "12/11 13h não aconteceu; remarcada para 13/11 13h",
+  "reuniao_obs": "\"Confirmado\" às 10h38; resultado não aparece",
   "proposta_em": "2026-11-11",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-11",
@@ -26228,31 +26332,61 @@
   ],
   "resumo": "Sexta 13/11 11h; e-mail dado; convite enviado; \"recebi aqui\"",
   "lido_em": "2026-11-11T21:48:28Z",
-  "reuniao_em": "2026-11-13 11:00",
+  "reuniao_em": "2026-11-16 10:30",
   "reuniao_status": "marcada",
-  "reuniao_obs": "confirmou que recebeu o convite",
-  "proposta_em": "2026-11-11",
+  "reuniao_obs": "cancelou a de 13/11; remarcada",
+  "proposta_em": "2026-11-13",
   "email_confirmado": true,
   "email_confirmado_em": "2026-11-11",
-  "agendado_em": "2026-11-11",
-  "reuniao_marcada_em": "2026-11-11"
+  "agendado_em": "2026-11-13",
+  "reuniao_marcada_em": "2026-11-13"
  },
  {
   "h": "ideanutri",
-  "nome": "",
+  "nome": "Andréa Waisenberg",
   "rodada": "1255-1504",
   "ordem": 1425,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-11T18:31:00Z",
-  "etapa": "enviada",
+  "etapa": "respondeu",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-11T18:31:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "respondeu"
+  ],
+  "resumo": "abertura em 11/11 > \"Como?\"",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "abertura",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Como?",
+    "em": "2026-11-13"
+   }
+  ],
+  "o_que_falta": "explicar",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "ionice.nutri",
@@ -29263,7 +29397,7 @@
   "ordem": 1587,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-12T14:33:00Z",
-  "etapa": "outra_plataforma",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
@@ -29276,17 +29410,38 @@
     "em": "2026-11-12T23:21:27Z",
     "por": "auto",
     "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 3,
-  "n_dela": 1,
-  "ultima_de": "nos",
+  "n_nossas": 2,
+  "n_dela": 2,
+  "ultima_de": "ela",
   "ultima_em": "2026-11-12",
   "sinais": [
-   "outra_plataforma"
+   "nao_usa"
   ],
-  "resumo": "Usa Dietbox",
-  "lido_em": "2026-11-12T23:21:27Z"
+  "resumo": "usa outro software; lista de espera",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "tem usado WebDiet?",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "usa outro software",
+    "em": "2026-11-12"
+   }
+  ],
+  "o_que_falta": "lista de espera",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "evelynmendoncanutri",
@@ -29307,20 +29462,50 @@
  },
  {
   "h": "fabienemotta.nutri",
-  "nome": "",
+  "nome": "Fabiene Bastos Motta",
   "rodada": "1508-1757",
   "ordem": 1636,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-12T14:33:00Z",
-  "etapa": "enviada",
+  "etapa": "respondeu",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-12T14:33:25Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "abertura em 12/11 > \"Oi quero sim\"",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "abertura",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Oi quero sim",
+    "em": "2026-11-13"
+   }
+  ],
+  "o_que_falta": "propor horário e pedir o e-mail",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "fabieneoliveiranutri",
@@ -29577,20 +29762,35 @@
  },
  {
   "h": "nutri.maymymisquita",
-  "nome": "",
+  "nome": "Mayamy Misquita",
   "rodada": "1508-1757",
   "ordem": 1601,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-12T14:33:00Z",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-12T14:33:25Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 3,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-12",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutri.rodolfogreco",
@@ -29711,20 +29911,50 @@
  },
  {
   "h": "nutricionista_julianaoliveira",
-  "nome": "",
+  "nome": "Juliana Oliveira",
   "rodada": "1508-1757",
   "ordem": 1602,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-12T14:33:00Z",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-12T14:33:25Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 2,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação > \"Olá, eu aceito\"",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "explicação do teste",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Olá, eu aceito",
+    "em": "2026-11-13"
+   }
+  ],
+  "o_que_falta": "propor horário e pedir o e-mail",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "nutricionistakarinabernardes",
@@ -31076,20 +31306,35 @@
  },
  {
   "h": "_rafaelnutri",
-  "nome": "",
+  "nome": "Rafael Xavier",
   "rodada": "1508-1757",
   "ordem": 1691,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-12T15:03:00Z",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-12T15:03:57Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 3,
+  "n_dela": 2,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Como funciona?\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "alinecorreia.nutri",
@@ -31763,15 +32008,15 @@
     "motivo": "leitura da caixa"
    }
   ],
-  "n_nossas": 4,
+  "n_nossas": 3,
   "n_dela": 3,
   "ultima_de": "nos",
-  "ultima_em": "2026-11-12",
+  "ultima_em": "2026-11-13",
   "sinais": [
-   "interessada"
+   "respondeu"
   ],
-  "resumo": "Só semana que vem; propusemos segunda",
-  "lido_em": "2026-11-12T23:21:27Z"
+  "resumo": "\"vou ver o momento certo\" > explicamos",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutrijackelinepassos",
@@ -32079,20 +32324,35 @@
  },
  {
   "h": "shirleidejesus.nutrifarma",
-  "nome": "",
+  "nome": "Shirlei de Jesus",
   "rodada": "1508-1757",
   "ordem": 1725,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-12T15:03:00Z",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-12T15:03:57Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 3,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "respondeu"
+  ],
+  "resumo": "perguntou se é IA dentro do WebDiet > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "tannure_nutri",
@@ -32196,20 +32456,50 @@
  },
  {
   "h": "nutrirafa.a",
-  "nome": "",
+  "nome": "Rafaela Cristina",
   "rodada": "1758-1762",
   "ordem": 1758,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-12T17:00:00Z",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-12T15:04:00Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 2,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Olá, claro\" > explicação do teste > \"Pode ser sim\"",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "explicação do teste",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Pode ser sim",
+    "em": "2026-11-13"
+   }
+  ],
+  "o_que_falta": "propor horário e pedir o e-mail",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "uai_nutri",
@@ -32383,20 +32673,35 @@
  },
  {
   "h": "alba_inez",
-  "nome": "",
+  "nome": "Alba Inêz",
   "rodada": "1763-2012",
   "ordem": 1994,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Quero sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "albertoguedesnutricionista",
@@ -32604,20 +32909,35 @@
  },
  {
   "h": "almiraferreiranutri",
-  "nome": "",
+  "nome": "Almira Ferreira",
   "rodada": "1763-2012",
   "ordem": 1830,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "amandalimanutri",
@@ -32791,20 +33111,35 @@
  },
  {
   "h": "anapaulaoliveiranutri",
-  "nome": "",
+  "nome": "Ana Paula Oliveira",
   "rodada": "1763-2012",
   "ordem": 1890,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "sem_interesse",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "sem_interesse",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "sem_interesse"
+  ],
+  "resumo": "\"No momento, não, obrigada\"",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "anapaularamosnutri",
@@ -32842,37 +33177,67 @@
  },
  {
   "h": "andrea.nutri",
-  "nome": "",
+  "nome": "Andréa",
   "rodada": "2013-2032",
   "ordem": 2029,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Quero sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "anicnutri",
-  "nome": "",
+  "nome": "Anic Scopinho",
   "rodada": "1763-2012",
   "ordem": 1883,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "anutridosvegetarianos",
@@ -32893,37 +33258,81 @@
  },
  {
   "h": "anutrijessica",
-  "nome": "",
+  "nome": "Jessica Oliveira",
   "rodada": "1763-2012",
   "ordem": 1844,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Quero sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "anutrisamanthalopes",
-  "nome": "",
+  "nome": "Samantha Lopes",
   "rodada": "1763-2012",
   "ordem": 1915,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "reuniao",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "reuniao",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "reunião encontrada (direct)"
    }
-  ]
+  ],
+  "n_nossas": 5,
+  "n_dela": 5,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "reuniao_marcada"
+  ],
+  "resumo": "segunda 16h aceita, e-mail recebido, convite enviado",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "reuniao_em": "2026-11-16 16:00",
+  "reuniao_status": "marcada",
+  "reuniao_obs": "-",
+  "proposta_em": "2026-11-13",
+  "email_confirmado": true,
+  "email_confirmado_em": "2026-11-13",
+  "agendado_em": "2026-11-13",
+  "reuniao_marcada_em": "2026-11-13"
  },
  {
   "h": "brunacastanheira.nutri",
@@ -32944,37 +33353,78 @@
  },
  {
   "h": "brunaverao.nutri",
-  "nome": "",
+  "nome": "Bruna Verão",
   "rodada": "1763-2012",
   "ordem": 1834,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 5,
+  "n_dela": 4,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "reuniao_marcada"
+  ],
+  "resumo": "e-mail recebido, convite e link enviados; horário não lido",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "bsuassuna.nutri",
-  "nome": "",
+  "nome": "Brunela Suassuna",
   "rodada": "1763-2012",
   "ordem": 1777,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "horário proposto, falta e-mail ou nossa confirmação (direct)"
    }
-  ]
+  ],
+  "n_nossas": 4,
+  "n_dela": 2,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Pode ser\" > propusemos segunda 14h30 (mesmo horário do Vinícius), sem resposta",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "reuniao_em": "2026-11-16 14:30",
+  "reuniao_status": "remarcar",
+  "reuniao_obs": "horário proposto, sem resposta; mesmo horário do Vinícius",
+  "proposta_em": "2026-11-13",
+  "email_confirmado": false
  },
  {
   "h": "camialmeidanutri",
@@ -33403,20 +33853,50 @@
  },
  {
   "h": "guineverduque.nutri",
-  "nome": "",
+  "nome": "Guinever Duque",
   "rodada": "1763-2012",
   "ordem": 1778,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 2,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Quero sim\" > explicação > \"Qual horário?\"",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "explicação do teste",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Qual horário?",
+    "em": "2026-11-13"
+   }
+  ],
+  "o_que_falta": "propor horário e pedir o e-mail",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "henriquecarvalhonutri",
@@ -33437,20 +33917,35 @@
  },
  {
   "h": "isabelalimaverdenutri",
-  "nome": "",
+  "nome": "Isabela Limaverde",
   "rodada": "1763-2012",
   "ordem": 1970,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Pode ser\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "jaquemartinsnutri",
@@ -33760,20 +34255,50 @@
  },
  {
   "h": "marcelle.nutri",
-  "nome": "",
+  "nome": "Marcelle Comenale",
   "rodada": "1763-2012",
   "ordem": 1965,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 3,
+  "n_dela": 2,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "nao_usa"
+  ],
+  "resumo": "só fez período de teste do WebDiet; usa planilhas; lista de espera",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "tem usado WebDiet?",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "usa planilhas",
+    "em": "2026-11-13"
+   }
+  ],
+  "o_que_falta": "lista de espera",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "maria.fernanda.nutri",
@@ -33930,20 +34455,50 @@
  },
  {
   "h": "mestrehenriquepersonalnutri",
-  "nome": "",
+  "nome": "Henrique Santiago",
   "rodada": "1763-2012",
   "ordem": 1827,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "respondeu",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\"",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "abertura",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Sim",
+    "em": "2026-11-13"
+   }
+  ],
+  "o_que_falta": "explicar e propor horário",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "michellechahara.nutri",
@@ -34134,20 +34689,35 @@
  },
  {
   "h": "nutri.carolt",
-  "nome": "",
+  "nome": "Carolyn Tomé",
   "rodada": "1763-2012",
   "ordem": 1870,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutri.dais",
@@ -34253,37 +34823,67 @@
  },
  {
   "h": "nutri.isabelandrade",
-  "nome": "",
+  "nome": "Isabel Andrade",
   "rodada": "1763-2012",
   "ordem": 1864,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutri.kellyoliveira",
-  "nome": "",
+  "nome": "Kelly Oliveira",
   "rodada": "1763-2012",
   "ordem": 1872,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutri.leticiaornelas",
@@ -34661,20 +35261,35 @@
  },
  {
   "h": "nutricaguimaraes",
-  "nome": "",
+  "nome": "Camila Guimarães",
   "rodada": "1763-2012",
   "ordem": 1837,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutricao.integrativa.brasil",
@@ -34695,37 +35310,67 @@
  },
  {
   "h": "nutricarlamanzur",
-  "nome": "",
+  "nome": "Carla Manzur",
   "rodada": "1763-2012",
   "ordem": 1814,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutricarlapittvieira",
-  "nome": "",
+  "nome": "Carla Pitt Vieira",
   "rodada": "1763-2012",
   "ordem": 1857,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "followup",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "followup",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 1,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutricarolgabriel",
@@ -35103,20 +35748,36 @@
  },
  {
   "h": "nutrigilmarafreitas",
-  "nome": "",
+  "nome": "Gilmara Freitas",
   "rodada": "1763-2012",
   "ordem": 1823,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "reuniao_feita",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "reuniao_feita",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 1,
+  "n_dela": 1,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "reuniao_feita"
+  ],
+  "resumo": "diz que a Monize já reuniu com ela",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "reuniao_marcada_em": "2026-11-13"
  },
  {
   "h": "nutrigiuliaorlov",
@@ -35324,20 +35985,35 @@
  },
  {
   "h": "nutripollyhauser",
-  "nome": "",
+  "nome": "Pollyanna Hauser",
   "rodada": "1763-2012",
   "ordem": 1937,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 2,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "respondeu"
+  ],
+  "resumo": "migrando para outro software; perguntamos se tem gostado",
+  "lido_em": "2026-11-13T22:00:32Z"
  },
  {
   "h": "nutripriscila_oliveira7",
@@ -35528,20 +36204,46 @@
  },
  {
   "h": "nutriviniciusneto",
-  "nome": "",
+  "nome": "Vinícius Neto",
   "rodada": "1763-2012",
   "ordem": 1767,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "horario_aceito",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
+   },
+   {
+    "etapa": "horario_aceito",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "horário proposto, falta e-mail ou nossa confirmação (direct)"
    }
-  ]
+  ],
+  "n_nossas": 3,
+  "n_dela": 4,
+  "ultima_de": "nos",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Claro, tenho sim\" > propusemos segunda 14h30, sem resposta",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "reuniao_em": "2026-11-16 14:30",
+  "reuniao_status": "remarcar",
+  "reuniao_obs": "horário proposto, sem resposta",
+  "proposta_em": "2026-11-13",
+  "email_confirmado": false
  },
  {
   "h": "nutrivithoriahenriques",
@@ -35817,20 +36519,50 @@
  },
  {
   "h": "sarasiqueiranutri",
-  "nome": "",
+  "nome": "Sara Siqueira",
   "rodada": "1763-2012",
   "ordem": 1781,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 3,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Como? Não entendi\" > explicação > \"Dá certo\"",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "explicação",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Dá certo",
+    "em": "2026-11-13"
+   }
+  ],
+  "o_que_falta": "propor horário e pedir o e-mail",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "saulo.nutri",
@@ -35851,20 +36583,50 @@
  },
  {
   "h": "suzianny_nutricionista",
-  "nome": "",
+  "nome": "Suzianny",
   "rodada": "1763-2012",
   "ordem": 1806,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-13",
-  "etapa": "enviada",
+  "etapa": "conversando",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-13T18:51:05Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "conversando",
+    "em": "2026-11-13T22:00:32Z",
+    "por": "auto",
+    "motivo": "leitura da caixa"
    }
-  ]
+  ],
+  "n_nossas": 2,
+  "n_dela": 2,
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-13",
+  "sinais": [
+   "interessada"
+  ],
+  "resumo": "\"Sim\" > explicação > \"Pode ser\"",
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "nos",
+    "t": "explicação do teste",
+    "em": ""
+   },
+   {
+    "de": "ela",
+    "t": "Pode ser",
+    "em": "2026-11-13"
+   }
+  ],
+  "o_que_falta": "propor horário e pedir o e-mail",
+  "contexto_em": "2026-11-13T22:00:32Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "thaybarbosanutri",

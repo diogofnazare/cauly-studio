@@ -1,0 +1,42 @@
+fabienemotta.nutri|Fabiene Bastos Motta|1|1|ela|2026-11-13|interessada|abertura em 12/11 > "Oi quero sim"
+nutrirafa.a|Rafaela Cristina|2|2|ela|2026-11-13|interessada|"Olá, claro" > explicação do teste > "Pode ser sim"
+suzianny_nutricionista|Suzianny|2|2|ela|2026-11-13|interessada|"Sim" > explicação > "Pode ser"
+guineverduque.nutri|Guinever Duque|2|2|ela|2026-11-13|interessada|"Quero sim" > explicação > "Qual horário?"
+nutrigilmarafreitas|Gilmara Freitas|1|1|ela|2026-11-13|reuniao_feita|diz que a Monize já reuniu com ela
+mestrehenriquepersonalnutri|Henrique Santiago|1|1|ela|2026-11-13|interessada|"Sim"
+sarasiqueiranutri|Sara Siqueira|2|3|ela|2026-11-13|interessada|"Como? Não entendi" > explicação > "Dá certo"
+nutricionista_julianaoliveira|Juliana Oliveira|2|2|ela|2026-11-13|interessada|"Sim" > explicação > "Olá, eu aceito"
+ideanutri|Andréa Waisenberg|1|1|ela|2026-11-13|respondeu|abertura em 11/11 > "Como?"
+anicnutri|Anic Scopinho|2|1|nos|2026-11-13|interessada|"Sim" > explicação
+isabelalimaverdenutri|Isabela Limaverde|2|1|nos|2026-11-13|interessada|"Pode ser" > explicação
+almiraferreiranutri|Almira Ferreira|2|1|nos|2026-11-13|interessada|"sim" > explicação
+anutrijessica|Jessica Oliveira|2|1|nos|2026-11-13|interessada|"Quero sim" > explicação
+andrea.nutri|Andréa|2|1|nos|2026-11-13|interessada|"Quero sim" > explicação
+marcelle.nutri|Marcelle Comenale|3|2|ela|2026-11-13|nao_usa|só fez período de teste do WebDiet; usa planilhas; lista de espera
+nutriviniciusneto|Vinícius Neto|3|4|nos|2026-11-13|interessada|"Claro, tenho sim" > propusemos segunda 14h30, sem resposta
+nutricarlamanzur|Carla Manzur|2|1|nos|2026-11-13|interessada|"Sim" > explicação
+nutricaguimaraes|Camila Guimarães|2|1|nos|2026-11-13|interessada|"Sim" > explicação
+bsuassuna.nutri|Brunela Suassuna|4|2|nos|2026-11-13|interessada|"Pode ser" > propusemos segunda 14h30 (mesmo horário do Vinícius), sem resposta
+alba_inez|Alba Inêz|2|1|nos|2026-11-13|interessada|"Quero sim" > explicação
+anutrisamanthalopes|Samantha Lopes|5|5|nos|2026-11-13|reuniao_marcada|segunda 16h aceita, e-mail recebido, convite enviado
+brunaverao.nutri|Bruna Verão|5|4|nos|2026-11-13|reuniao_marcada|e-mail recebido, convite e link enviados; horário não lido
+anapaulaoliveiranutri|Ana Paula Oliveira|2|1|nos|2026-11-13|sem_interesse|"No momento, não, obrigada"
+nutrilucasmartins_|Lucas Martins|2|1|nos|2026-11-13|interessada|"Claro" > explicação
+nutri.isabelandrade|Isabel Andrade|2|1|nos|2026-11-13|interessada|"Sim" > explicação
+nutri.carolt|Carolyn Tomé|2|1|nos|2026-11-13|interessada|"Sim" > explicação
+nutripollyhauser|Pollyanna Hauser|2|2|nos|2026-11-13|respondeu|migrando para outro software; perguntamos se tem gostado
+nutri.kellyoliveira|Kelly Oliveira|2|1|nos|2026-11-13|interessada|"Sim" > explicação
+nutricarlapittvieira|Carla Pitt Vieira|2|1|nos|2026-11-13|interessada|"Sim" > explicação
+nutriianna|Ianna Sillva|3|3|nos|2026-11-13|respondeu|"vou ver o momento certo" > explicamos
+shirleidejesus.nutrifarma|Shirlei de Jesus|3|1|nos|2026-11-13|respondeu|perguntou se é IA dentro do WebDiet > explicação
+alinecezithnutri|Aline Cezith|4|2|nos|2026-11-13|interessada|"Como seria essa apresentação?" > 15 minutos
+nutri.ingridmarcele|Ingrid Marcele|5|2|nos|2026-11-13|sem_interesse|atende pouco, não precisa agora
+_rafaelnutri|Rafael Xavier|3|2|nos|2026-11-13|interessada|"Como funciona?" > explicação
+nutricionistamatheus|Matheus|4|1|nos|2026-11-12|sem_interesse|"hoje não tenho interesse"
+nutri.maymymisquita|Mayamy Misquita|3|1|nos|2026-11-12|interessada|"Sim" > explicação
+nutri.iaradipp|Iara Dipp|3|4|ela|2026-11-12|respondeu|pergunta se terá custo futuro; sem resposta nossa
+thaina_fmartins|Thainá Martins|3|1|nos|2026-11-12|respondeu|usa prontuário de outro app? perguntamos se usa WebDiet, sem resposta
+emilialemos_nutri|Emília Lemos|2|2|ela|2026-11-12|nao_usa|usa outro software; lista de espera
+josianealves.nutri|Josiane Alves|6|1|nos|2026-11-12|respondeu|sem dinheiro para investir > teste gratuito
+magdaaraujo_nutri|Magda Araujo|1|1|ela|2026-11-12|interessada|"Sim", sem resposta nossa
+daniella.nutricionista|Daniella|2|1|ela|2026-11-12|sem_interesse|"Não tenho interesse"
