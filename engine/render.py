@@ -203,15 +203,17 @@ def cmd_video(a):
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     silent = out.with_suffix(".silent.mp4") if (a.audio or a.music) else out
     with sync_playwright() as pw:
-        scale = 0.5 if a.draft else 1.0
+        # --hq: captura em 2x e reduz para 1080x1920 (supersampling: bordas, ícones e texto mais nítidos, crf 15)
+        scale = 0.5 if a.draft else (2.0 if a.hq else 1.0)
         b, page, (w, h), meta, errs = open_page(pw, port, a.template, a.data, scale, a.query or "")
         fps = a.fps or meta["fps"]; dur = a.duration or meta["d"]
         n = int(round(dur * fps))
-        W, H = int(w * scale) // 2 * 2, int(h * scale) // 2 * 2
+        sc_out = 0.5 if a.draft else 1.0
+        W, H = int(w * sc_out) // 2 * 2, int(h * sc_out) // 2 * 2
         ff = subprocess.Popen([
             "ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-i", "-",
             "-vf", f"scale={W}:{H}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "medium" if not a.draft else "veryfast",
-            "-crf", "20" if not a.draft else "24", "-movflags", "+faststart",
+            "-crf", "24" if a.draft else ("15" if a.hq else "20"), "-movflags", "+faststart",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", str(silent)], stdin=subprocess.PIPE)
         for i in range(n):
             seek(page, i / fps)
@@ -262,7 +264,7 @@ def main():
             s.add_argument("--from", dest="start", type=float); s.add_argument("--to", dest="end", type=float)
         if name == "video":
             s.add_argument("--out", required=True); s.add_argument("--fps", type=int); s.add_argument("--duration", type=float)
-            s.add_argument("--draft", action="store_true"); s.add_argument("--audio"); s.add_argument("--music")
+            s.add_argument("--draft", action="store_true"); s.add_argument("--hq", action="store_true"); s.add_argument("--audio"); s.add_argument("--music")
     a = p.parse_args()
     {"still": cmd_still, "slides": cmd_slides, "sheet": cmd_sheet, "video": cmd_video}[a.cmd](a)
 

@@ -56,11 +56,45 @@ html, body { margin: 0; }
 .slot .l { width: 170px; flex: none; font: 500 24px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45); }
 .slot .v { flex: 1; white-space: nowrap; }
 .slot .vz { position: absolute; left: 194px; right: 0; top: 16px; bottom: 16px; border: 2px dashed rgba(255,255,255,.22); border-radius: 14px; }
+/* ---- ícones (brand/icones, Lucide ISC) e legenda dinâmica: padrão premium 13/11 ---- */
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex: none; }
+.chip { position: absolute; left: 36px; top: 26px; width: 66px; height: 66px; border-radius: 20px; background: rgba(221,227,215,.1);
+  border: 1.5px solid rgba(221,227,215,.3); display: grid; place-items: center; color: var(--green-soft); font-size: 36px; }
+.cartao.comchip .rot { left: 122px; top: 42px; }
+.cartao.comchip .corpo { top: 118px; }
+.notif.ic::before { display: none; }
+.notif .ico { color: var(--green-soft); font-size: 30px; }
+.slot .ic { font-size: 36px; color: rgba(255,255,255,.5); width: 40px; flex: none; }
+.slot .l { width: 150px !important; font-size: 22px !important; }
+.slot .v { font-size: 31px; }
+.slot .vz { left: 238px !important; right: 64px !important; }
+.slot .st { position: absolute; right: 0; top: 50%; width: 46px; height: 46px; margin-top: -23px; }
+.slot .st b { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; font-size: 28px; opacity: 0; }
+.slot .st b.a { color: var(--paper); border: 2px solid rgba(255,255,255,.55); }
+.slot .st b.ok { background: var(--green-soft); color: var(--night); }
+.no { position: absolute; border-radius: 50%; display: grid; place-items: center; color: var(--green-soft); background: var(--night);
+  border: 2px solid rgba(221,227,215,.45); box-shadow: 0 0 40px rgba(221,227,215,.18), 0 20px 50px rgba(0,0,0,.5); will-change: transform, opacity; }
+.no.hero { border-width: 3px; background: radial-gradient(circle at 50% 35%, #23261F, var(--night) 70%); }
+.no .anel { position: absolute; inset: -18px; border-radius: 50%; border: 2px solid rgba(221,227,215,.35); }
+.no .bad { position: absolute; right: -8px; top: -8px; width: 44%; height: 44%; border-radius: 50%; background: var(--paper); color: var(--night);
+  display: grid; place-items: center; font-size: .5em; opacity: 0; }
+.fant .fico { position: absolute; left: 36px; top: 26px; width: 66px; height: 66px; border-radius: 20px; border: 2px solid rgba(255,255,255,.14);
+  display: grid; place-items: center; color: rgba(255,255,255,.3); font-size: 36px; }
+.fant b { left: 122px !important; top: 48px !important; }
+.fusr { position: absolute; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; border: 3px solid rgba(255,255,255,.2);
+  background: var(--night); display: grid; place-items: center; color: rgba(255,255,255,.55); font-size: 130px; }
 svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
 /* tela */
-#leg { position: absolute; left: 90px; right: 90px; top: 1290px; height: 120px; text-align: center; font: 500 46px/1.25 var(--sans); color: var(--paper); letter-spacing: -.005em; }
-#leg span { opacity: 0; }
-#leg span.k { color: var(--green-soft); }
+#leg { position: absolute; left: 70px; right: 70px; top: 1236px; height: 170px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start;
+  column-gap: .26em; row-gap: 6px; font: 600 58px/1.18 var(--sans); color: var(--paper); letter-spacing: -.012em; }
+#leg em { font-style: normal; }
+.lin .ico, .row .ico { color: rgba(255,255,255,.42); margin-right: 16px; font-size: .9em; }
+#leg .w { display: inline-flex; align-items: center; gap: .18em; opacity: 0; transform-origin: 50% 80%; will-change: transform, opacity; }
+#leg .w.k em { font-style: normal; color: var(--night); background: var(--green-soft); border-radius: .22em; padding: 0 .2em; margin: 0 -.06em;
+  box-shadow: 0 0 34px rgba(221,227,215,.35); }
+#leg .w.d { color: rgba(255,255,255,.62); }
+#leg .lico { display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; border-radius: .3em; font-size: .78em;
+  border: 2px solid rgba(221,227,215,.5); color: var(--green-soft); background: rgba(221,227,215,.08); }
 #cta { position: absolute; left: 110px; right: 110px; top: 820px; opacity: 0; }
 #cta .campo { display: flex; align-items: center; gap: 22px; border: 1.5px solid rgba(255,255,255,.2); border-radius: 60px; padding: 28px 34px; font: 500 40px var(--sans); }
 #cta .av { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.1); flex: none; }
@@ -90,6 +124,11 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
   const W = 1080, H = 1920, CY = 900;          // centro da câmera na tela (acima do centro: legenda embaixo)
   const el = (tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (css) Object.assign(e.style, css); return e; };
   const mundo = $("#mundo");
+  // ícones da marca (brand/icones/icones.json): {ico:nome} em qualquer html do brief
+  const ICO = await fetch(base + "brand/icones/icones.json").then(r => r.json()).catch(() => ({}));
+  const ico = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${ICO[n] || ""}</svg>`;
+  const tok = h => (h == null ? h : String(h).replace(/\{ico:([a-z0-9-]+)\}/g, (_, n) => ico(n)));
+  const backOut = u => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
 
   mundo.appendChild(el("div", "grade"));
   // ---------- fantasmas: outros painéis iguais, de outras pacientes ----------
@@ -98,9 +137,10 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     const grp = el("div", null, null, { position: "absolute", left: g.x + "px", top: g.y + "px", transform: `scale(${g.s || 1})`, transformOrigin: "0 0" });
     for (const [x, y] of D.cartoes.map(c => [c.x, c.y])) {
       const f = el("div", "fant", null, { left: x - 390 + "px", top: y - 310 + "px", width: "780px", height: "620px" });
-      f.appendChild(el("b")); [130, 200, 270].forEach((t, k) => f.appendChild(el("i", null, null, { top: t + "px", width: [480, 560, 380][k] + "px" })));
+      f.appendChild(el("div", "fico", ico(["clipboard-list", "mic", "mail", "clipboard-check"][grp.children.length % 4]))); f.appendChild(el("b")); [130, 200, 270].forEach((t, k) => f.appendChild(el("i", null, null, { top: t + "px", width: [480, 560, 380][k] + "px" })));
       grp.appendChild(f);
     }
+    const u = el("div", "fusr", ico("user"), { left: (g.cx ?? 0) + "px", top: (g.cy ?? -50) + "px" }); grp.appendChild(u);
     mundo.appendChild(grp); FT.push({ grp, g });
   }
   // ---------- cartões ----------
@@ -108,12 +148,13 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
   for (const c of D.cartoes) {
     const e = el("div", "cartao", null, { left: c.x - c.w / 2 + "px", top: c.y - c.h / 2 + "px", width: c.w + "px", height: c.h + "px" });
     if (c.zi) e.style.zIndex = c.zi;
+    if (c.icone) { e.classList.add("comchip"); c._chip = el("div", "chip", ico(c.icone)); e.appendChild(c._chip); if (c.icone2) { c._chip2 = el("div", "chip", ico(c.icone2), { opacity: 0 }); e.appendChild(c._chip2); } }
     e.appendChild(el("div", "rot", `<b>${c.num || ""}</b>${c.rotulo || ""}`));
     if (c.tag) e.appendChild(el("div", "tag", c.tag));
     const corpo = el("div", "corpo"); e.appendChild(corpo);
     const br = el("div", "brilho"); e.appendChild(br);
-    const itens = (c.itens || []).map(it => { const n = el("div", "it " + (it.cls || ""), it.html); corpo.appendChild(n); let car = null; if (it.rev) { car = el("span", "car"); n.appendChild(car); } return { n, it, car }; });
-    const nt = c.notif ? el("div", "notif", c.notif.txt) : null; if (nt) e.appendChild(nt);
+    const itens = (c.itens || []).map(it => { const n = el("div", "it " + (it.cls || ""), tok(it.html)); corpo.appendChild(n); let car = null; if (it.rev) { car = el("span", "car"); n.appendChild(car); } return { n, it, car }; });
+    const nt = c.notif ? el("div", "notif" + (/\{ico:/.test(c.notif.txt) ? " ic" : ""), tok(c.notif.txt)) : null; if (nt) e.appendChild(nt);
     // onda de áudio determinística
     e.querySelectorAll(".onda").forEach(o => { for (let k = 0; k < 34; k++) { const h = 14 + 40 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * .43)); o.appendChild(el("span", null, null, { height: h + "px" })); } });
     mundo.appendChild(e); C[c.id] = { e, c, br, itens, nt };
@@ -133,6 +174,15 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     const pul = [0, 1, 2].map(() => { const c = document.createElementNS(ns, "circle"); c.setAttribute("r", 7); c.style.fill = "var(--green-soft)"; c.style.filter = "drop-shadow(0 0 8px rgba(221,227,215,.9))"; c.style.opacity = 0; svg.appendChild(c); return c; });
     return { p, gh, dot, pul, l, len: 0 };
   });
+
+  // chip de ícone que viaja na ponta da linha (l.icone); parado no meio ganha o selo de alerta
+  L.forEach(o => { if (!o.l.icone) return; const tam = o.l.tam || 116;
+    o.chip = el("div", "no", ico(o.l.icone), { width: tam + "px", height: tam + "px", fontSize: tam * .5 + "px", opacity: 0 });
+    o.bad = el("div", "bad", ico("circle-alert")); o.chip.appendChild(o.bad); mundo.appendChild(o.chip); });
+  // nós: ícones soltos no mundo (abertura: a paciente que se parte nos pedaços)
+  const NO = (D.nos || []).map(n => { const tam = n.tam || 110;
+    const e = el("div", "no " + (n.cls || ""), ico(n.ico), { width: tam + "px", height: tam + "px", fontSize: tam * .48 + "px", opacity: 0 });
+    if (n.anel) e.appendChild(el("div", "anel")); mundo.appendChild(e); return { e, n, tam }; });
 
   // ---------- legenda ----------
   const leg = $("#leg");
@@ -180,6 +230,8 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       C[id].vis = vis; e.style.opacity = a * vis; e.style.transform = `translate(${dx}px, ${dy + (1 - a) * 40}px) rotate(${dr}deg) scale(${.97 + .03 * a})`;
       let on = 0; for (const [t0, t1] of cf.ativo || []) on = Math.max(on, P(t, t0, .4) * (1 - P(t, t1, .5)));
       const pulso = on * (.75 + .25 * Math.sin((t - (cf.ativo?.[0]?.[0] || 0)) * 3.2));
+      if (cf._chip) cf._chip.style.opacity = P(t, cf.chipAt ?? -9, .15) * (cf._chip2 ? 1 - ease.out(P(t, cf.icone2At, .35)) : 1);
+      if (cf._chip2) { const k = ease.out(P(t, cf.icone2At, .35)); cf._chip2.style.opacity = k; cf._chip2.style.transform = `scale(${.6 + .4 * backOut(k)})`; }
       br.style.opacity = pulso; e.style.borderColor = `rgba(255,255,255,${.12 + .1 * on})`;
       for (const { n, it, car } of itens) { if (car) it._car = car;
         const p = ease.out(P(t, it.at ?? 0, .5));
@@ -187,7 +239,11 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
         if (it.enche != null) { const v = n.querySelector(".v"), vz = n.querySelector(".vz"), r = P(t, it.enche, .55);
           v.style.clipPath = r >= 1 ? "none" : `inset(-10px ${(1 - r) * 100}% -10px -10px)`;
           let pis = 0; for (const [a0, a1] of it.pisca || []) if (t >= a0 && t < a1) pis = Math.max(pis, .5 + .5 * Math.cos((t - a0) * 7));
-          vz.style.opacity = (1 - P(t, it.enche, .3)); vz.style.borderColor = pis ? `rgba(221,227,215,${.25 + .6 * pis})` : "rgba(255,255,255,.22)"; }
+          vz.style.opacity = (1 - P(t, it.enche, .3)); vz.style.borderColor = pis ? `rgba(221,227,215,${.25 + .6 * pis})` : "rgba(255,255,255,.22)";
+          const ok = n.querySelector(".st .ok"), al = n.querySelector(".st .a");
+          if (ok) { const k = P(t, it.enche + .35, .35); ok.style.opacity = k; ok.style.transform = `scale(${k ? backOut(k) : 0})`; }
+          if (al) { const p0 = (it.pisca || [])[0]; const on = p0 ? P(t, p0[0], .25) * (1 - P(t, it.enche, .2)) : 0;
+            al.style.opacity = on * (.55 + .45 * Math.abs(Math.cos((t - (p0 ? p0[0] : 0)) * 3.5))); } }
         if (it.rev) { const r = P(t, it.at, it.rev); n.style.clipPath = r >= 1 ? "none" : `inset(-10px ${(1 - r) * 100}% -10px -10px)`; n.style.transform = "none"; n.style.opacity = t >= it.at ? 1 : 0;
           it._car.style.left = r * 100 + "%"; it._car.style.opacity = r > 0 && r < 1 ? 1 : 0; }
         n.querySelectorAll(".sub").forEach(s => { const at = +s.dataset.at || it.at; s.style.setProperty("--p", ease.inOut(P(t, at, .7)) * 100 + "%"); });
@@ -214,11 +270,37 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
         const f = ((t - cheia) / 1.1 + k / 3) % 1; const q2 = o.p.getPointAtLength(o.len * f);
         c.setAttribute("cx", q2.x); c.setAttribute("cy", q2.y); c.style.opacity = Math.sin(f * Math.PI) * clamp((t - cheia) / .3, 0, 1) * fv; });
     }
+    // chips das linhas
+    for (const o of L) { if (!o.chip) continue;
+      let u = ease.inOut(P(t, o.l.at, o.l.dur || 1.2)) * (o.l.ate ?? 1);
+      if (o.l.completa != null) u += (1 - (o.l.ate ?? 1)) * ease.inOut(P(t, o.l.completa, .9));
+      const q = o.p.getPointAtLength(o.len * u), fim = o.l.at + (o.l.dur || 1.2);
+      const chega = u >= .999 ? (o.l.completa != null ? o.l.completa + .9 : fim) : Infinity;
+      const ent = P(t, o.l.at, .25), sai = P(t, chega + .1, .3), fv = o.l.de && C[o.l.de] ? C[o.l.de].vis : 1;
+      o.chip.style.opacity = ease.out(ent) * (1 - sai) * fv;
+      o.chip.style.transform = `translate(${q.x - (o.l.tam || 116) / 2}px, ${q.y - (o.l.tam || 116) / 2}px) scale(${(.5 + .5 * backOut(ent)) * (1 - .4 * sai)})`;
+      const parado = (o.l.ate ?? 1) < 1 && t > fim && (o.l.completa == null || t < o.l.completa);
+      const kb = parado ? P(t, fim, .3) : 0; o.bad.style.opacity = kb; o.bad.style.transform = `scale(${kb ? backOut(kb) : 0})`;
+      o.chip.style.borderColor = parado ? `rgba(255,255,255,${.35 + .4 * Math.abs(Math.cos((t - fim) * 4))})` : ""; }
+    // nós soltos: entram, voam (de -> para) e saem
+    for (const { e, n, tam } of NO) {
+      const ent = P(t, n.at ?? 0, .4), sai = P(t, n.sai ?? 1e9, n.saiD || .3);
+      let x = n.x, y = n.y; if (n.para) { const u = ease.inOut(P(t, n.para.t0, n.para.t1 - n.para.t0)); x = lerp(n.x, n.para.x, u); y = lerp(n.y, n.para.y, u); }
+      const flut = n.flut ? Math.sin(t * 1.6 + (n.fase || 0)) * n.flut : 0;
+      const sc = (.4 + .6 * backOut(ent)) * (1 + (n.cresceSai || 0) * sai) * (n.para ? lerp(1, n.para.s ?? 1, ease.inOut(P(t, n.para.t0, n.para.t1 - n.para.t0))) : 1);
+      e.style.opacity = (ent > 0 ? ease.out(ent) : 0) * (1 - sai);
+      e.style.transform = `translate(${x - tam / 2}px, ${y - tam / 2 + flut}px) scale(${sc})`;
+      const an = e.querySelector(".anel"); if (an) { const f = (t * .6) % 1; an.style.transform = `scale(${1 + .35 * f})`; an.style.opacity = (1 - f) * .8; } }
     // legenda: bloco atual, palavra entra quando é dita
     const b = blocos.find(b => t >= b.ini && t < b.fim);
     const key = b ? b.ini : -1;
-    if (leg.dataset.k != key) { leg.innerHTML = b ? b.ws.map(w => `<span class="${w.k ? "k" : ""}">${w.w}</span>`).join(" ") : ""; leg.dataset.k = key; }
-    if (b) [...leg.children].forEach((s, k) => { s.style.opacity = ease.out(P(t, b.ws[k].t, .16)); });
+    if (leg.dataset.k != key) { leg.innerHTML = b ? b.ws.map(w => `<span class="w${w.k ? " k" : ""}"><em>${w.w}</em>${w.ico ? `<span class="lico">${ico(w.ico)}</span>` : ""}</span>`).join("") : ""; leg.dataset.k = key; }
+    // palavra salta (sobe + escala com leve passada), destaque cresce em pílula musgo, ícone pula logo depois; as já ditas recuam um tom
+    if (b) [...leg.children].forEach((s, k) => { const w = b.ws[k], p = P(t, w.t, w.k ? .3 : .2), nx = b.ws[k + 1];
+      s.style.opacity = ease.out(clamp(p * 1.6, 0, 1));
+      s.style.transform = `translateY(${(1 - ease.out(p)) * 26}px) scale(${p ? (w.k ? .7 + .3 * backOut(p) : .88 + .12 * backOut(p)) : .7})`;
+      s.classList.toggle("d", !w.k && !!nx && t > nx.t + .25);
+      const li = s.querySelector(".lico"); if (li) { const q = P(t, w.t + .12, .3); li.style.opacity = q; li.style.transform = `scale(${q ? backOut(q) : 0}) rotate(${(1 - q) * -20}deg)`; } });
     // fecho: véu, campo de comentário digitando, marca
     if (D.cta) {
       const a = D.cta.at, pal = D.cta.palavra || "";
