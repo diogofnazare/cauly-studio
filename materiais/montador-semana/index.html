@@ -1,0 +1,555 @@
+<title>Monte sua semana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: uma bancada de agenda. Paleta de blocos à esquerda, semana de segunda a sexta ao centro, resumo de horas embaixo. */
+:root {
+  --bg: #FFFFFF; --fg: #000000; --fg-2: #20231E; --muted: #697064;
+  --line: #D8D5CC; --surface: #F4F5F1; --soft: #DDE3D7; --accent: #606A57; --on-accent: #FFFFFF;
+  --block: #FFFFFF;
+  --serif: "DM Serif Display", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ppm: 1.2px; /* pixels por minuto */
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E0E0E; --fg: #FFFFFF; --fg-2: #DDE3D7; --muted: #A3AA9C; --line: #2E322B; --surface: #20231E;
+  --soft: #3A4234; --accent: #DDE3D7; --on-accent: #0E0E0E; --block: #161815; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E0E0E; --fg: #FFFFFF; --fg-2: #DDE3D7; --muted: #A3AA9C; --line: #2E322B; --surface: #20231E;
+  --soft: #3A4234; --accent: #DDE3D7; --on-accent: #0E0E0E; --block: #161815; color-scheme: dark }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.logo-d, .logo-l { width: 22px; height: 22px; }
+.logo-l { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-d { display: none; } :root:not([data-theme="light"]) .logo-l { display: inline; } }
+:root[data-theme="dark"] .logo-d { display: none; } :root[data-theme="dark"] .logo-l { display: inline; }
+.top { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 20px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 20px 0 8px; text-wrap: balance; }
+.lead { color: var(--fg-2); max-width: 62ch; margin: 0; font-size: 15px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 16px; }
+button, select, input, textarea { font: inherit; color: inherit; }
+.btn { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.btn:hover { border-color: var(--accent); }
+.btn.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn:focus-visible, .chip:focus-visible, .blk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.msg { min-height: 20px; color: var(--muted); font-size: 13px; }
+
+.mesa { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
+.paleta { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); display: flex; flex-direction: column; gap: 6px; }
+.paleta h2, .resumo h2, .auto h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0 0 4px; }
+.paleta .dica { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.chip { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; cursor: grab; user-select: none; touch-action: none; font-weight: 600; font-size: 13px; }
+.chip small { margin-left: auto; font-weight: 500; color: var(--muted); font-size: 11px; }
+
+/* estilos dos tipos, iguais ao guia */
+.t-at { background: var(--soft); border-left: 4px solid var(--accent); }
+.t-pl { background: var(--block); border: 1px solid var(--accent); }
+.t-ge { background: var(--surface); border-left: 4px solid var(--muted); }
+.t-wa { background: var(--surface); color: var(--muted); }
+.t-co { background: var(--block); border: 1px dashed var(--accent); }
+.t-al { background: repeating-linear-gradient(135deg, var(--block) 0 5px, var(--surface) 5px 10px); border: 1px solid var(--line); color: var(--muted); }
+.t-li { background: var(--block); border: 1px solid var(--line); }
+
+.semana { overflow-x: auto; }
+.tabs { display: none; gap: 6px; margin-bottom: 10px; }
+.tab { flex: 1; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 0; font-weight: 700; font-size: 12px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.grade { display: grid; grid-template-columns: 44px repeat(5, minmax(120px, 1fr)); column-gap: 6px; min-width: 680px; padding-bottom: 12px; }
+.dh { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1.5px solid var(--fg); }
+.dh small { display: block; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.horas { position: relative; }
+.horas span { position: absolute; right: 6px; transform: translateY(-50%); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.col { position: relative; background-image: repeating-linear-gradient(180deg, var(--line) 0 1px, transparent 1px calc(var(--ppm) * 60)); }
+.col.alvo { background-color: var(--surface); }
+.blk { position: absolute; left: 0; right: 0; border-radius: 6px; padding: 4px 7px; overflow: hidden; cursor: grab; touch-action: none; user-select: none; display: flex; flex-direction: column; gap: 1px; }
+.blk b { font-size: 12px; line-height: 1.2; }
+.blk .faz { font-size: 11px; color: var(--fg-2); line-height: 1.25; }
+.t-wa .faz, .t-al .faz { color: var(--muted); }
+.blk .hr { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.blk.curto { flex-direction: row; align-items: center; gap: 6px; padding-block: 0; }
+.blk.curto .faz, .blk.curto .slots { display: none; }
+.blk.curto b { white-space: nowrap; }
+.blk.curto .hr { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.blk.medio .hr { display: none; }
+.blk .slots { display: flex; flex-direction: column; flex: 1; margin-top: 3px; }
+.blk .slot { flex: 1; border-top: 1px solid var(--bg); font-size: 10.5px; display: flex; justify-content: space-between; align-items: center; color: var(--fg-2); }
+.blk .slot i { font-style: normal; color: var(--accent); font-size: 10px; }
+.blk .alca { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; cursor: ns-resize; }
+.blk .alca::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 22px; height: 3px; margin-left: -11px; border-radius: 3px; background: var(--line); }
+.blk.choque { outline: 2px dashed var(--muted); outline-offset: -2px; }
+.blk.sel { box-shadow: 0 0 0 2px var(--accent); }
+.fantasma { position: fixed; pointer-events: none; z-index: 50; padding: 8px 10px; border-radius: 8px; font-weight: 600; font-size: 13px; opacity: .9; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+
+.editor { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(360px, calc(100vw - 32px)); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 12px 36px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 10px; }
+.editor .lin { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.editor label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.editor input, .editor select, .editor textarea, .auto select { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: var(--bg); font-size: 14px; font-weight: 500; color: var(--fg); }
+.editor textarea { resize: vertical; min-height: 44px; }
+.editor .rep { display: flex; gap: 4px; flex-wrap: wrap; }
+.editor .rep button { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 4px 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.editor .rep button[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); }
+.editor .fim { display: flex; gap: 8px; justify-content: space-between; }
+
+.auto { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px; }
+.auto .campos { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+.auto label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--fg-2); }
+.auto .dias { display: flex; gap: 4px; }
+.auto .dias button { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 6px 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+.auto .dias button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+.rodape { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 28px; }
+.barra { display: grid; grid-template-columns: 110px minmax(0, 1fr) 52px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+.trilho { height: 12px; background: var(--surface); border-radius: 3px; overflow: hidden; }
+.trilho div { height: 100%; background: var(--accent); }
+.barra b { text-align: right; font-variant-numeric: tabular-nums; }
+.total { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.cta { background: var(--surface); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.cta h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.cta p { margin: 0; color: var(--fg-2); }
+.cta a { align-self: flex-start; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 999px; }
+.nota { font-size: 12px; color: var(--muted); margin-top: 24px; }
+
+@media (max-width: 760px) {
+  .mesa { grid-template-columns: minmax(0, 1fr); }
+  .paleta { position: static; flex-direction: row; flex-wrap: wrap; }
+  .paleta h2, .paleta .dica { flex-basis: 100%; }
+  .chip { flex: 0 0 auto; }
+  .chip small { display: none; }
+  .tabs { display: flex; }
+  .grade { min-width: 0; grid-template-columns: 44px minmax(0, 1fr); }
+  .grade .dh, .grade .col { display: none; }
+  .grade .dh.ativo, .grade .col.ativo { display: block; }
+  .rodape { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <div class="top"><img class="logo-d" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAD6UlEQVR42u2ba4jOWRzHP8Ng3Wdbcr8ruyLXkPsLiijeSF5IjS1tbtnckiThhTfeYaMohMILRLmUELsuuRO1uSyLkcsOuY3xeHHOk7/xzMz/cp6/2c73U6eZp/n/z8x8zvmf53d+5/eAEEIIIYQQQgghhBBCCCGEEEIIIYQjugKLgQKpSJ/BwG0gA4yRjvQoAH4DXlr5GeAMUFdq8k8nYFdAfLBNkp780RCYBfxbifwMcBqoI1Vu+REoBi5VIT7byoHRUuaGPsAa4O8Q4oNth9TFp4Fdxw8BbyOKz7bnQFupjL7MzAYux5ResRVLaTgaATOBW47EZ9seqa2eicBFx+Kz7R/7VIkcdAZ2JhRcVs3PPwFDpPpbpgAPEsr/L2Qfs6T7C/WBtXZmJl1ergAlIa7bKO2GFsBBR2v7R+Cw/Vrdtce/xz9bqwau9weAsY76u2Gfotohrm1t9xXe0h646ji6WQPcDXltiX36vHwCmgLbgR4O+7wBPAM6RNhVN/Zx5hcAW/IQ288GjkYMVXv7OADT8yD/DDA+RPxfMTPa3zf5HYAnjuWXY44bo27ePgL9fBuATXmY/Vswqel3Ee97D/T0SX4v4qeQK2tPMKnlXTHuLcUcX3rDhjzM/qnA0JAbr4rtEdDMF/nNgceO5e8GCoE/Y95/DY+qJCY7ln8H+AlzVhC3j/0+pSJGOezrHeZEqwGwPEE/53yZ/YXABYezf67td1/C0HW4T9nOEkfy19s+ZyTs56ZPibieNuZOKn8/pqiqD1+XHMZpK30KP4c5kH8Kc4ZbRPJz4tfAzz4NwMiEws4DbWwSb4eDwdzsW/pheAJZ54B2tp8VDuSXAr/4NgD9Yu5UT2FOrcAcoJc7GIBVeEhHO/OiiNpnN1oA04APDuRfs+8h3tGQaAW064Ef7L3FMbKcudobYAQec4hw6eH5gXvmxFy6crWFeM6yagTdA8YFds6rHe6cN1DzqkFSZ1AVs/kY5pOMAC0xhbOu5G8NLGdeU4/cpeXbMBXQ2Q3bdYfy19nfKyxLKgjaGxA0NUakVNVO93fpzh2OvrCSLgbCzAmOIp0McNanLGcc/rDRzgD7uhPmaDCp+AfAgsByJiqhG/Br4PW2BNI/YSqhFwGtpDY6A4mWpi6zT8sJm1IY9n+McApr0N8yjy+H4kfs8lQENMF8XiCDKWN5BTwF7gMP7fciIV0CUc8boK+UpMt8vi4vESlSGzgZeCMdKyXp0tVulrL1PU18+udrQlJqCCZFjX0SSjUA6RLcqZ7VgpAudTA1OWXAX0B3KUmXImApJj1dKB1CCCGEEEIIIYQQQgghhBBCCCGEcMZnaUE2Lio8vYAAAAAASUVORK5CYII=" alt=""><img class="logo-l" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEVklEQVR42u2bbWiVZRjH/4/bmm7LJr2szNLZIpPCtMjIUoiCpA8JIREUwghEsqBYJVFRUX7oS/Ql9VMftCxqQRYURBQpvTjCirI3Ytm7mSWrdL7t14dzLw+y7bw8986Z3P8fHNjh3M8F53c9973rvp/rSMYYY4wxxhhjjDHGGGOMMcYYY4wxMQC6gDVAZhu1l38l8A0FrreR2onPgFXAPo7xAXCS7Yy//E7gRUZmuQ2Nn/hWYDXwC6PzPtBkW3HFTwO6gU8ozVHgOluLI34+8CTwHZWx2faql94CLAfeAA5QHX8CM2yz8mXmTuBT4tBtq+WJbwPuAL4mLr22W1r+MmAH48OPwDRbHln8bOCFnIIPl/h8CFhUj+83aYLLv0XSe5JuzhFmQNLuEmMySfOdgGPipwBPSXpO0tk5w+2SVM6Rw7x6fNfGCSi/Q9KzkpZGCHdU0m+S5pYx9vzkZwAwW9LrkeRL0k5JQ5Iayhg7HWhJNgHAuZJelXRZxLBvSppT5th2SScnmQDglLDeXxQx7E5JeyXNLHN8S5IJCE+mnpZ0VeTQ6yVVctDWLKktxRnQLWlF5JgfSuqXtKRCF41JJQCYKWlt5LBDkh6VdGuFQgmvpGbAQ5LOiBxzY9h4LauiZD2U0hHDvBxHyKOxG5gxxiPIsRgAOlOaAaskTY4cs0fSLEk3VXHtv5L+TmInDJxexRJRil5JmyVtK3PjdTx7VTg3SmIGXCOpI2K87yWtDK+FVcboz7LsUCoJuDZirMFQyrZIeiRHnL56iKj5EgQ0SloQMeSaLMveAbZIOi1H6fpuKtVPB/B7pKpnXYi5MmecL+txEFevBFwMHIwg/zWgKbSj7MsZ6/GU6v+rI8jfFjoj2iM8J/4HmFMvH/UoQxtyXv+xCo8o90l6XtIlOeO9lGXZVynNgMU57tY+4JwQ57EIM2kAuFApAVwKHKly2ZkeYqwOfZ15eUKpAcwKd14lbAFODdevAA5FkP850J5iAlorbKBdB0wO13YDgxHk7weWKFVCM20pDgI9RdfcVeXSNRL3KWWAh0sI2gXcMLxzBtZGPLJeD0xKPQFXjHE3vw10hXFnAr0R5W8cXs5ST0DzKK3lm4C2og3bFxHlPwM0y/yfhAeOE/TKsCDgtioqpbF2uvfY+Mjl6F9B0o6iMvPGSJUOwHZgsW2PnoQNodq5PLzvBH6NIP4n4N7h5cyMnoALgNuL3m/KIX0I+Ay4HzjrRHGQTaBkLFThtwDl/nr9iKQ/JH0raasKfaB9WZYNnkg34URqT7+7SP5bkjao0DA7VdIUFZqmDqjQubBH0g+Sfs6ybI/Xkvx3/3lFVc9+YIGt1DYBPUVr+cs2Ulv5DcDWon+kS22ltgnoCpslgH5gakrffyIcSi2S1Br+3ppl2YATUFuKd6rbvSbUdvlpCj05h4GPgLm2UtsEtAMPhuPpRhsxxhhjjDHGGGOMMcYYY4wxxhhjTDT+A+9sP+YhN4KWAAAAAElFTkSuQmCC" alt="">Cauly</div>
+  <h1>Monte a sua semana</h1>
+  <p class="lead">Arraste os blocos para a semana, puxe a borda de baixo para mudar a duração e toque num bloco para escrever o que fazer nele. Fica salvo neste navegador.</p>
+
+  <div class="acoes">
+    <button class="btn pri" id="b-auto" type="button">Montar para mim</button>
+    <button class="btn" id="b-modelo" type="button">Usar a semana do guia</button>
+    <button class="btn" id="b-zero" type="button">Começar do zero</button>
+    <button class="btn" id="b-copiar" type="button">Copiar como texto</button>
+  </div>
+
+  <section class="auto" id="auto" hidden>
+    <h2>Montar para mim</h2>
+    <div class="campos">
+      <label>Dias em que você atende<span class="dias" id="a-dias"></span></label>
+      <label for="a-dur">Consulta<select id="a-dur"><option value="30">30 min</option><option value="45">45 min</option><option value="50" selected>50 min</option><option value="60">60 min</option></select></label>
+      <label for="a-ini">Começa às<select id="a-ini"></select></label>
+      <label for="a-fim">Termina às<select id="a-fim"></select></label>
+      <label for="a-alm">Almoço<select id="a-alm"><option value="690">11h30</option><option value="720" selected>12h</option><option value="750">12h30</option><option value="780">13h</option></select></label>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap">
+      <button class="btn pri" id="a-ok" type="button">Montar a semana</button>
+      <button class="btn" id="a-x" type="button">Fechar</button>
+    </div>
+    <p class="msg" style="margin:0">Cada consulta ganha 10 minutos para a ficha. No dia seguinte a cada dia de consultas entra um bloco para os planos. Depois é só arrastar o que quiser mudar.</p>
+  </section>
+
+  <p class="msg" id="msg" role="status"></p>
+
+  <div class="mesa">
+    <aside class="paleta" id="paleta" aria-label="Blocos para arrastar">
+      <h2>Blocos</h2>
+    </aside>
+    <div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="semana"><div class="grade" id="grade"></div></div>
+    </div>
+  </div>
+
+  <div class="rodape">
+    <section class="resumo">
+      <h2>Onde vão as horas da sua semana</h2>
+      <div id="barras"></div>
+      <p class="total" id="total"></p>
+    </section>
+    <section class="cta">
+      <h3>O que ainda toma tempo é lembrar de cada paciente.</h3>
+      <p>Estamos desenvolvendo uma camada que deixa o contexto da paciente pronto antes de cada consulta, junto com o software que você já usa.</p>
+      <a href="https://docs.google.com/forms/d/1_MSA_NZD6dfOQrz9hs2GQ_FftaNhvjCLPTIQJ36oo1s/viewform" target="_blank" rel="noopener">Entrar na lista de espera</a>
+    </section>
+  </div>
+  <p class="nota">Parte do guia "Quatro dores do consultório", da Cauly. Funciona com qualquer software.</p>
+</div>
+
+<div class="editor" id="editor" hidden role="dialog" aria-label="Editar bloco">
+  <label for="e-tit">Nome do bloco<input id="e-tit" maxlength="40"></label>
+  <label for="e-faz">O que fazer nele<textarea id="e-faz" maxlength="90"></textarea></label>
+  <div class="lin">
+    <label for="e-tipo">Tipo<select id="e-tipo"></select></label>
+    <label for="e-dia">Dia<select id="e-dia"></select></label>
+  </div>
+  <div class="lin">
+    <label for="e-ini">Começa<select id="e-ini"></select></label>
+    <label for="e-fim">Termina<select id="e-fim"></select></label>
+  </div>
+  <label>Repetir também em<span class="rep" id="e-rep"></span></label>
+  <div class="fim">
+    <button class="btn" id="e-del" type="button">Apagar</button>
+    <button class="btn pri" id="e-ok" type="button">Pronto</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta"];
+  const CURTO = ["Seg", "Ter", "Qua", "Qui", "Sex"];
+  const TIPOS = {
+    at: "Atender", pl: "Prescrever", ge: "Gerir e cuidar", wa: "Responder", co: "Conteúdo", al: "Almoço", li: "Outro"
+  };
+  const PALETA = [
+    { tipo: "at", titulo: "Consultas", faz: "", dur: 240 },
+    { tipo: "pl", titulo: "Planos", faz: "montar todos em sequência", dur: 180 },
+    { tipo: "pl", titulo: "Enviar os planos", faz: "com um áudio curto explicando", dur: 60 },
+    { tipo: "wa", titulo: "WhatsApp", faz: "responder tudo de uma vez", dur: 30 },
+    { tipo: "al", titulo: "Almoço", faz: "pausa de verdade", dur: 75 },
+    { tipo: "ge", titulo: "Gestão", faz: "pagar, cobrar e conferir a agenda", dur: 60 },
+    { tipo: "ge", titulo: "Retenção", faz: "mensagem para quem está sumindo", dur: 60 },
+    { tipo: "ge", titulo: "Estudo e casos", faz: "um artigo ou um caso difícil", dur: 60 },
+    { tipo: "ge", titulo: "Financeiro", faz: "receber, recibos e caixa", dur: 60 },
+    { tipo: "co", titulo: "Gravar conteúdo", faz: "posts da semana em sequência", dur: 90 },
+    { tipo: "co", titulo: "Editar e agendar", faz: "legenda e horário", dur: 60 },
+    { tipo: "li", titulo: "Bloco livre", faz: "", dur: 60 }
+  ];
+  const h = (x) => x * 60;
+  const MODELO = [];
+  function add(arr, dia, ini, fim, tipo, titulo, faz) { arr.push({ dia, ini, fim, tipo, titulo, faz: faz || "" }); }
+  (function montarModelo() {
+    const m = MODELO;
+    const meio = (d) => { add(m, d, h(12), h(13.25), "al", "Almoço", "pausa de verdade, longe do celular"); add(m, d, h(13.25), h(14), "wa", "WhatsApp", "responder tudo da manhã de uma vez"); };
+    add(m, 0, h(8), h(9), "ge", "Gestão", "pagar, cobrar e conferir a agenda da semana");
+    add(m, 0, h(9), h(12), "pl", "Planos pendentes", "terminar e enviar o que ficou da semana passada"); meio(0);
+    add(m, 0, h(14), h(15.5), "co", "Gravar conteúdo", "1 post: a dúvida mais ouvida");
+    add(m, 0, h(15.5), h(16.5), "co", "Editar e agendar", "legenda e horário do post");
+    add(m, 0, h(16.5), h(17.5), "ge", "Estudo e casos", "um artigo ou um caso difícil");
+    add(m, 0, h(17.5), h(18), "wa", "WhatsApp", "confirmar terça");
+    [1, 3].forEach((d) => {
+      add(m, d, h(8), h(12), "at", "Consultas da manhã", ""); meio(d);
+      add(m, d, h(14), h(17), "at", "Consultas da tarde", "");
+      add(m, d, h(17), h(17.5), "at", "Fichas do dia", "pendências");
+      add(m, d, h(17.5), h(18), "wa", "WhatsApp", "confirmar amanhã");
+    });
+    add(m, 2, h(8), h(11), "pl", "Planos de terça", "montar todos em sequência");
+    add(m, 2, h(11), h(12), "pl", "Enviar os planos", "com um áudio curto explicando"); meio(2);
+    add(m, 2, h(14), h(15.5), "co", "Gravar conteúdo", "2 posts: bastidor e rotina");
+    add(m, 2, h(15.5), h(16.5), "co", "Editar e agendar", "legenda e horário de cada post");
+    add(m, 2, h(16.5), h(17.5), "co", "Comentários e direct", "responder quem interagiu");
+    add(m, 2, h(17.5), h(18), "wa", "WhatsApp", "confirmar quinta");
+    add(m, 4, h(8), h(11), "pl", "Planos de quinta", "montar todos em sequência");
+    add(m, 4, h(11), h(12), "pl", "Enviar os planos", "com um áudio curto explicando"); meio(4);
+    add(m, 4, h(14), h(15), "ge", "Retenção", "mensagem para quem está sumindo");
+    add(m, 4, h(15), h(16), "ge", "Financeiro", "receber, emitir recibos e fechar o caixa");
+    add(m, 4, h(16), h(17.5), "ge", "Fechar a semana", "pendências e agenda da próxima");
+    add(m, 4, h(17.5), h(18), "wa", "WhatsApp", "fechar a semana");
+  })();
+
+  let st = { ini: h(8), fim: h(18), consulta: 50, blocos: [] };
+  let seq = 1, diaAtivo = 0, selId = null;
+  const KEY = "cauly-montador-semana-v1";
+  function salvar() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function carregar() {
+    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.blocos)) return s; } catch (e) {}
+    return null;
+  }
+  function comIds(lista) { return lista.map((b) => Object.assign({}, b, { id: seq++ })); }
+
+  const $ = (id) => document.getElementById(id);
+  const fmt = (min) => { const hh = Math.floor(min / 60), mm = min % 60; return hh + "h" + (mm ? String(mm).padStart(2, "0") : ""); };
+  const fmtDur = (min) => { const hh = Math.floor(min / 60), mm = Math.round(min % 60); return (hh ? hh + "h" : "") + (mm ? (hh ? String(mm).padStart(2, "0") : mm + " min") : (hh ? "" : "0h")); };
+  const snap = (min) => Math.round(min / 15) * 15;
+  const ppm = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ppm")) || 1.2;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function aviso(t) { $("msg").textContent = t; }
+
+  /* paleta */
+  PALETA.forEach((p, i) => {
+    const c = document.createElement("div");
+    c.className = "chip t-" + p.tipo; c.tabIndex = 0; c.setAttribute("role", "button");
+    c.innerHTML = esc(p.titulo) + "<small>" + fmtDur(p.dur) + "</small>";
+    c.dataset.i = i;
+    c.addEventListener("pointerdown", (ev) => iniciarArrasteNovo(ev, p));
+    c.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); adicionarLivre(p, diaAtivo); } });
+    $("paleta").appendChild(c);
+  });
+  const dica = document.createElement("p"); dica.className = "dica";
+  dica.textContent = "Arraste para um horário, ou toque para colocar no primeiro horário livre do dia aberto.";
+  $("paleta").appendChild(dica);
+
+  /* abas (celular) */
+  DIAS.forEach((d, i) => {
+    const t = document.createElement("button");
+    t.className = "tab"; t.type = "button"; t.textContent = CURTO[i]; t.setAttribute("role", "tab");
+    t.addEventListener("click", () => { diaAtivo = i; render(); });
+    $("tabs").appendChild(t);
+  });
+
+  /* selects de horário */
+  function opcoesHora(sel, de, ate, passo, valor) {
+    sel.innerHTML = "";
+    for (let m = de; m <= ate; m += passo) { const o = document.createElement("option"); o.value = m; o.textContent = fmt(m); if (m === valor) o.selected = true; sel.appendChild(o); }
+  }
+  opcoesHora($("a-ini"), h(6), h(10), 30, h(8));
+  opcoesHora($("a-fim"), h(16), h(21), 30, h(18));
+  Object.entries(TIPOS).forEach(([k, v]) => { const o = document.createElement("option"); o.value = k; o.textContent = v; $("e-tipo").appendChild(o); });
+  DIAS.forEach((d, i) => { const o = document.createElement("option"); o.value = i; o.textContent = d; $("e-dia").appendChild(o); });
+
+  /* gerador */
+  const diasAtende = [false, true, false, true, false];
+  CURTO.forEach((d, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = d; b.setAttribute("aria-pressed", diasAtende[i]);
+    b.addEventListener("click", () => { diasAtende[i] = !diasAtende[i]; b.setAttribute("aria-pressed", diasAtende[i]); });
+    $("a-dias").appendChild(b);
+  });
+  function gerar() {
+    const ini = +$("a-ini").value, fim = +$("a-fim").value, alm = +$("a-alm").value, dur = +$("a-dur").value;
+    if (!diasAtende.some(Boolean)) { aviso("Escolha pelo menos um dia de atendimento."); return; }
+    const slot = dur + 10, m = [];
+    const almFim = alm + 75, waFim = almFim + 45, fimWa = fim - 30;
+    const nomes = { 0: "segunda", 1: "terça", 2: "quarta", 3: "quinta", 4: "sexta" };
+    const planosDe = {};
+    for (let d = 0; d < 5; d++) if (diasAtende[d]) { let n = d + 1; while (n < 5 && diasAtende[n]) n++; if (n < 5 && !planosDe[n]) planosDe[n] = d; }
+    let conteudoFeito = 0;
+    for (let d = 0; d < 5; d++) {
+      add(m, d, alm, almFim, "al", "Almoço", "pausa de verdade, longe do celular");
+      add(m, d, almFim, waFim, "wa", "WhatsApp", "responder tudo da manhã de uma vez");
+      if (diasAtende[d]) {
+        const manha = Math.floor((alm - ini) / slot) * slot;
+        if (manha > 0) add(m, d, ini, ini + manha, "at", "Consultas da manhã", "");
+        const tarde = Math.floor((fimWa - 30 - waFim) / slot) * slot;
+        if (tarde > 0) add(m, d, waFim, waFim + tarde, "at", "Consultas da tarde", "");
+        add(m, d, fimWa - 30, fimWa, "at", "Fichas do dia", "pendências");
+        add(m, d, fimWa, fim, "wa", "WhatsApp", "confirmar amanhã");
+        continue;
+      }
+      let t = ini;
+      if (d === 0) { add(m, d, t, t + 60, "ge", "Gestão", "pagar, cobrar e conferir a agenda da semana"); t += 60; }
+      if (planosDe[d] !== undefined) {
+        const fimPl = Math.min(alm - 60, t + 180);
+        if (fimPl > t) add(m, d, t, fimPl, "pl", "Planos de " + nomes[planosDe[d]], "montar todos em sequência");
+        add(m, d, Math.max(t, fimPl), alm, "pl", "Enviar os planos", "com um áudio curto explicando");
+      } else if (alm > t) {
+        add(m, d, t, alm, "pl", d === 0 ? "Planos pendentes" : "Planos e estudo", d === 0 ? "terminar o que ficou da semana passada" : "pendências e um caso difícil");
+      }
+      let u = waFim;
+      if (d === 4) {
+        add(m, d, u, u + 60, "ge", "Retenção", "mensagem para quem está sumindo"); u += 60;
+        add(m, d, u, u + 60, "ge", "Financeiro", "receber, emitir recibos e fechar o caixa"); u += 60;
+        if (fimWa > u) add(m, d, u, fimWa, "ge", "Fechar a semana", "pendências e agenda da próxima");
+      } else if (conteudoFeito < 2) {
+        add(m, d, u, u + 90, "co", "Gravar conteúdo", "posts da semana em sequência"); u += 90;
+        add(m, d, u, u + 60, "co", "Editar e agendar", "legenda e horário"); u += 60;
+        if (fimWa > u) add(m, d, u, fimWa, "ge", "Estudo e casos", "um artigo ou um caso difícil");
+        conteudoFeito++;
+      } else if (fimWa > u) {
+        add(m, d, u, fimWa, "ge", "Retenção e estudo", "quem está sumindo e um caso difícil");
+      }
+      add(m, d, fimWa, fim, "wa", "WhatsApp", diasAtende[d + 1] ? "confirmar amanhã" : "dúvidas do dia");
+    }
+    st = { ini: Math.min(ini, h(8)), fim: Math.max(fim, h(18)), consulta: dur, blocos: comIds(m.filter((b) => b.fim > b.ini)) };
+    $("auto").hidden = true; fecharEditor(); render(); salvar();
+    aviso("Semana montada. Arraste o que quiser mudar.");
+  }
+
+  /* render */
+  function intervaloGrade() {
+    let a = st.ini, b = st.fim;
+    st.blocos.forEach((x) => { a = Math.min(a, Math.floor(x.ini / 60) * 60); b = Math.max(b, Math.ceil(x.fim / 60) * 60); });
+    return [a, b];
+  }
+  function choques(b) { return st.blocos.some((o) => o !== b && o.dia === b.dia && o.ini < b.fim && b.ini < o.fim); }
+  function render() {
+    const [a, z] = intervaloGrade(), k = ppm(), alt = (z - a) * k;
+    const g = $("grade"); g.innerHTML = "";
+    g.appendChild(document.createElement("div"));
+    DIAS.forEach((d, i) => {
+      const el = document.createElement("div"); el.className = "dh" + (i === diaAtivo ? " ativo" : "");
+      const tot = st.blocos.filter((b) => b.dia === i && b.tipo === "at").reduce((s, b) => s + consultas(b), 0);
+      el.innerHTML = d + "<small>" + (tot ? tot + (tot === 1 ? " consulta" : " consultas") : "sem consultas") + "</small>";
+      g.appendChild(el);
+    });
+    const hr = document.createElement("div"); hr.className = "horas"; hr.style.height = alt + "px";
+    for (let m = a; m <= z; m += 60) { const s = document.createElement("span"); s.style.top = (m - a) * k + "px"; s.textContent = fmt(m); hr.appendChild(s); }
+    g.appendChild(hr);
+    DIAS.forEach((d, i) => {
+      const c = document.createElement("div"); c.className = "col" + (i === diaAtivo ? " ativo" : ""); c.dataset.dia = i; c.style.height = alt + "px";
+      st.blocos.filter((b) => b.dia === i).sort((x, y) => x.ini - y.ini).forEach((b) => c.appendChild(blocoEl(b, a, k)));
+      g.appendChild(c);
+    });
+    [...$("tabs").children].forEach((t, i) => t.setAttribute("aria-selected", i === diaAtivo));
+    resumo();
+  }
+  function consultas(b) { return b.tipo === "at" && /consulta/i.test(b.titulo) ? Math.floor((b.fim - b.ini) / (st.consulta + 10)) : 0; }
+  function blocoEl(b, a, k) {
+    const el = document.createElement("div");
+    const dur = b.fim - b.ini, curto = dur <= 45, medio = dur <= 60;
+    el.className = "blk t-" + b.tipo + (curto ? " curto" : medio ? " medio" : "") + (choques(b) ? " choque" : "") + (b.id === selId ? " sel" : "");
+    el.style.top = (b.ini - a) * k + "px"; el.style.height = Math.max(dur * k - 3, 14) + "px";
+    el.tabIndex = 0; el.dataset.id = b.id; el.setAttribute("role", "button");
+    el.setAttribute("aria-label", DIAS[b.dia] + ", " + fmt(b.ini) + " a " + fmt(b.fim) + ": " + b.titulo);
+    let html = "<b>" + esc(b.titulo) + "</b>";
+    if (!curto) html += '<span class="hr">' + fmt(b.ini) + " às " + fmt(b.fim) + "</span>";
+    else html += '<span class="hr">' + fmt(b.ini) + (b.faz ? " · " + esc(b.faz) : "") + "</span>";
+    if (b.faz && !curto) html += '<span class="faz">' + esc(b.faz) + "</span>";
+    const n = consultas(b);
+    if (n && dur >= 90) { html += '<span class="slots">'; for (let i = 0; i < n; i++) html += '<span class="slot"><span>Consulta ' + (i + 1) + "</span><i>+10 min ficha</i></span>"; html += "</span>"; }
+    html += '<span class="alca" aria-hidden="true"></span>';
+    el.innerHTML = html;
+    el.addEventListener("pointerdown", (ev) => iniciarArrasteBloco(ev, b, ev.target.classList.contains("alca")));
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") { abrirEditor(b); }
+      if (ev.key === "ArrowUp" || ev.key === "ArrowDown") { ev.preventDefault(); const d = ev.key === "ArrowUp" ? -15 : 15; b.ini += d; b.fim += d; render(); salvar(); focar(b); }
+      if (ev.key === "Delete" || ev.key === "Backspace") { apagar(b); }
+    });
+    return el;
+  }
+  function focar(b) { const el = document.querySelector('.blk[data-id="' + b.id + '"]'); if (el) el.focus(); }
+  function resumo() {
+    const tot = {}; let soma = 0;
+    st.blocos.forEach((b) => { if (b.tipo === "al") return; tot[b.tipo] = (tot[b.tipo] || 0) + (b.fim - b.ini); soma += b.fim - b.ini; });
+    const max = Math.max(1, ...Object.values(tot));
+    $("barras").innerHTML = ["at", "pl", "ge", "wa", "co", "li"].filter((t) => tot[t]).map((t) =>
+      '<div class="barra"><span>' + TIPOS[t] + '</span><div class="trilho"><div style="width:' + (tot[t] / max * 100).toFixed(1) + '%"></div></div><b>' + fmtDur(tot[t]) + "</b></div>").join("") ||
+      '<p class="total">Arraste um bloco para a semana e as horas aparecem aqui.</p>';
+    const nc = st.blocos.reduce((s, b) => s + consultas(b), 0);
+    $("total").textContent = soma ? "Total de " + fmtDur(soma) + " de trabalho na semana, com " + nc + (nc === 1 ? " consulta" : " consultas") + " de " + st.consulta + " minutos." : "";
+  }
+
+  /* arrastar */
+  function colunaEm(x, y) {
+    const els = document.elementsFromPoint(x, y);
+    for (const e of els) { if (e.classList && e.classList.contains("col")) return e; const p = e.closest && e.closest(".col"); if (p) return p; }
+    return null;
+  }
+  function minutoEm(col, y) { const r = col.getBoundingClientRect(); const [a] = intervaloGrade(); return snap(a + (y - r.top) / ppm()); }
+  function marcar(col) { document.querySelectorAll(".col.alvo").forEach((c) => c !== col && c.classList.remove("alvo")); if (col) col.classList.add("alvo"); }
+
+  function iniciarArrasteNovo(ev, p) {
+    ev.preventDefault();
+    const x0 = ev.clientX, y0 = ev.clientY; let fant = null, moveu = false;
+    function mv(e) {
+      if (!moveu && Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return;
+      moveu = true;
+      if (!fant) { fant = document.createElement("div"); fant.className = "fantasma t-" + p.tipo; fant.textContent = p.titulo; document.body.appendChild(fant); }
+      fant.style.left = e.clientX + 8 + "px"; fant.style.top = e.clientY + 8 + "px";
+      marcar(colunaEm(e.clientX, e.clientY));
+    }
+    function up(e) {
+      document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+      if (fant) fant.remove(); marcar(null);
+      if (!moveu) { adicionarLivre(p, diaAtivo); return; }
+      const col = colunaEm(e.clientX, e.clientY); if (!col) return;
+      const ini = minutoEm(col, e.clientY);
+      const b = { id: seq++, dia: +col.dataset.dia, ini, fim: ini + p.dur, tipo: p.tipo, titulo: p.titulo, faz: p.faz };
+      st.blocos.push(b); diaAtivo = b.dia; render(); salvar(); abrirEditor(b);
+    }
+    document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+  }
+  function adicionarLivre(p, dia) {
+    const doDia = st.blocos.filter((b) => b.dia === dia).sort((x, y) => x.ini - y.ini);
+    let t = st.ini;
+    for (const b of doDia) { if (b.ini - t >= p.dur) break; t = Math.max(t, b.fim); }
+    const b = { id: seq++, dia, ini: t, fim: t + p.dur, tipo: p.tipo, titulo: p.titulo, faz: p.faz };
+    st.blocos.push(b); render(); salvar(); abrirEditor(b);
+    aviso(p.titulo + " entrou na " + DIAS[dia].toLowerCase() + " às " + fmt(t) + ".");
+  }
+  function iniciarArrasteBloco(ev, b, redimensionar) {
+    ev.preventDefault();
+    const x0 = ev.clientX, y0 = ev.clientY, ini0 = b.ini, fim0 = b.fim, k = ppm(); let moveu = false;
+    const estreito = matchMedia("(max-width: 760px)").matches;
+    function mv(e) {
+      if (!moveu && Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return;
+      moveu = true;
+      const d = snap((e.clientY - y0) / k);
+      if (redimensionar) { b.fim = Math.max(b.ini + 15, fim0 + d); }
+      else {
+        b.ini = ini0 + d; b.fim = fim0 + d;
+        if (!estreito) { const col = colunaEm(e.clientX, e.clientY); if (col) b.dia = +col.dataset.dia; }
+      }
+      render();
+    }
+    function up() {
+      document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+      if (!moveu) { abrirEditor(b); return; }
+      salvar(); if (selId === b.id) preencherEditor(b);
+    }
+    document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+  }
+
+  /* editor */
+  let repetir = [];
+  function abrirEditor(b) { selId = b.id; repetir = []; preencherEditor(b); $("editor").hidden = false; render(); $("e-tit").focus({ preventScroll: true }); }
+  function preencherEditor(b) {
+    $("e-tit").value = b.titulo; $("e-faz").value = b.faz; $("e-tipo").value = b.tipo; $("e-dia").value = b.dia;
+    opcoesHora($("e-ini"), h(5), h(22) - 15, 15, b.ini); opcoesHora($("e-fim"), h(5) + 15, h(22), 15, b.fim);
+    const r = $("e-rep"); r.innerHTML = "";
+    CURTO.forEach((d, i) => {
+      if (i === b.dia) return;
+      const bt = document.createElement("button"); bt.type = "button"; bt.textContent = d; bt.setAttribute("aria-pressed", repetir.includes(i));
+      bt.addEventListener("click", () => { repetir = repetir.includes(i) ? repetir.filter((x) => x !== i) : repetir.concat(i); bt.setAttribute("aria-pressed", repetir.includes(i)); });
+      r.appendChild(bt);
+    });
+  }
+  function atual() { return st.blocos.find((b) => b.id === selId); }
+  function aplicar() {
+    const b = atual(); if (!b) return;
+    b.titulo = $("e-tit").value.trim() || "Bloco"; b.faz = $("e-faz").value.trim(); b.tipo = $("e-tipo").value; b.dia = +$("e-dia").value;
+    b.ini = +$("e-ini").value; b.fim = Math.max(b.ini + 15, +$("e-fim").value);
+    render(); salvar();
+  }
+  ["e-tit", "e-faz"].forEach((id) => $(id).addEventListener("input", aplicar));
+  ["e-tipo", "e-dia", "e-ini", "e-fim"].forEach((id) => $(id).addEventListener("change", () => { aplicar(); const b = atual(); if (b) { diaAtivo = b.dia; preencherEditor(b); render(); } }));
+  function fecharEditor() {
+    const b = atual();
+    if (b && repetir.length) {
+      repetir.forEach((d) => st.blocos.push(Object.assign({}, b, { id: seq++, dia: d })));
+      aviso(b.titulo + " repetido em " + repetir.map((d) => CURTO[d]).join(", ") + ".");
+    }
+    repetir = []; selId = null; $("editor").hidden = true; render(); salvar();
+  }
+  function apagar(b) { st.blocos = st.blocos.filter((x) => x !== b); selId = null; $("editor").hidden = true; render(); salvar(); aviso(b.titulo + " apagado."); }
+  $("e-ok").addEventListener("click", fecharEditor);
+  $("e-del").addEventListener("click", () => { const b = atual(); if (b) apagar(b); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("editor").hidden) fecharEditor(); });
+
+  /* ações */
+  $("b-auto").addEventListener("click", () => { $("auto").hidden = !$("auto").hidden; });
+  $("a-x").addEventListener("click", () => { $("auto").hidden = true; });
+  $("a-ok").addEventListener("click", gerar);
+  $("b-modelo").addEventListener("click", () => { st = { ini: h(8), fim: h(18), consulta: 50, blocos: comIds(MODELO) }; fecharEditor(); aviso("Semana do guia carregada."); });
+  let zeroArmado = false;
+  $("b-zero").addEventListener("click", (e) => {
+    if (!zeroArmado && st.blocos.length) { zeroArmado = true; e.target.textContent = "Toque de novo para apagar tudo"; setTimeout(() => { zeroArmado = false; e.target.textContent = "Começar do zero"; }, 3000); return; }
+    zeroArmado = false; e.target.textContent = "Começar do zero";
+    st = { ini: h(8), fim: h(18), consulta: st.consulta, blocos: [] }; fecharEditor(); aviso("Semana em branco. Arraste os blocos da lista.");
+  });
+  $("b-copiar").addEventListener("click", () => {
+    const txt = DIAS.map((d, i) => d + "\n" + st.blocos.filter((b) => b.dia === i).sort((x, y) => x.ini - y.ini)
+      .map((b) => "  " + fmt(b.ini) + " às " + fmt(b.fim) + "  " + b.titulo + (b.faz ? " (" + b.faz + ")" : "")).join("\n")).join("\n\n");
+    const ok = () => aviso("Semana copiada. Cole nas suas notas ou no WhatsApp.");
+    try { navigator.clipboard.writeText(txt).then(ok, () => mostrarTexto(txt)); } catch (e) { mostrarTexto(txt); }
+  });
+  function mostrarTexto(txt) {
+    const t = document.createElement("textarea"); t.value = txt; t.style.cssText = "width:100%;min-height:200px;margin-top:8px";
+    $("msg").textContent = "Não deu para copiar direto. Selecione o texto abaixo:"; $("msg").appendChild(t); t.select();
+  }
+
+  /* início */
+  const salvo = carregar();
+  if (salvo) { st = salvo; st.blocos = comIds(st.blocos.map(({ id, ...r }) => r)); }
+  else st.blocos = comIds(MODELO);
+  addEventListener("resize", () => render());
+  render();
+})();
+</script>

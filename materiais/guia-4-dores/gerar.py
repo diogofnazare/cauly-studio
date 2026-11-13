@@ -57,8 +57,8 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .cal { position: relative; margin-top: 7mm; display:grid; grid-template-columns: 11mm repeat(5, 1fr); column-gap: 1.6mm; }
 .cal .dh { text-align: center; font-size: 7.6pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; padding-bottom: 2mm; border-bottom: .3mm solid var(--ink); }
 .cal .dh small { display:block; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); font-size: 6.8pt; margin-top: .5mm; }
-.cal .col { position: relative; height: 158mm; background: repeating-linear-gradient(180deg, var(--border) 0 .15mm, transparent .15mm 14.3636mm); }
-.cal .hrs { position: relative; height: 158mm; }
+.cal .col { position: relative; height: 150mm; background: repeating-linear-gradient(180deg, var(--border) 0 .15mm, transparent .15mm 15mm); }
+.cal .hrs { position: relative; height: 150mm; }
 .cal .hrs span { position:absolute; right: 1.5mm; font-size: 6.6pt; color: var(--muted); transform: translateY(-50%); }
 .b { position:absolute; left: 0; right: 0; border-radius: 1.6mm; padding: 1.6mm 1.8mm; overflow: hidden; display:flex; flex-direction: column; gap: .8mm; }
 .b .h { display:flex; align-items:center; gap: 1.2mm; font-size: 7.4pt; font-weight: 700; line-height: 1.15; }
@@ -70,9 +70,16 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .b.wa, .sw.wa { background: var(--surface); color: var(--muted); }
 .b.wa { padding: .6mm 1.6mm; justify-content: center; }
 .b.wa .h { font-size: 6.6pt; font-weight: 600; }
+.b.al, .sw.al { background: repeating-linear-gradient(135deg, var(--paper) 0 1.2mm, var(--surface) 1.2mm 2.4mm); color: var(--muted); border: .25mm solid var(--border); }
+.b.al .h .ic { color: var(--muted); }
 .b.co, .sw.co { background: var(--paper); color: var(--ink); border: .3mm dashed var(--moss); }
 .b .h .ic { color: var(--moss); }
 .b small { color: var(--ink-2); opacity: 1; }
+.monte .montador { display:flex; align-items:center; gap: 1.6mm; margin-top: 2.4mm; background: var(--moss); color: var(--paper); font-weight: 600; font-size: 8pt; padding: 2mm 3.4mm; border-radius: 10mm; text-decoration: none; width: max-content; }
+.monte .montador .ic { width: 3.6mm; height: 3.6mm; color: var(--paper); }
+.b.curto { padding: .5mm 1.6mm; justify-content: center; }
+.b.curto .h { font-size: 6.4pt; align-items: flex-start; }
+.b.curto .h em { font-style: normal; font-weight: 500; }
 .slots { display:flex; flex-direction: column; margin-top: .8mm; flex: 1; }
 .slot { flex: 1; border-top: .25mm solid var(--paper); font-size: 6.4pt; color: var(--ink-2); display:flex; justify-content: space-between; align-items: center; }
 .slot i { font-style: normal; color: var(--moss); font-size: 5.8pt; }
@@ -217,7 +224,7 @@ def foot(t, n):
 
 
 # ---------- calendário ----------
-H0, H1, HMM = 8, 19, 158 / 11  # 8h às 19h em 158 mm
+H0, H1, HMM = 8, 18, 150 / 10  # 8h às 18h em 150 mm
 HORAS = {}
 
 
@@ -226,49 +233,70 @@ def y(h):
 
 
 def bloco(cls, h0, h1, icone, titulo, faz="", consultas=0):
-    HORAS[cls] = HORAS.get(cls, 0) + (h1 - h0)
-    inner = f'<div class="h">{ic(icone)}{titulo}</div>'
-    if faz:
+    if cls != "al":
+        HORAS[cls] = HORAS.get(cls, 0) + (h1 - h0)
+    curto = h1 - h0 <= 0.5
+    inner = f'<div class="h">{ic(icone)}<span>{titulo}' + (f'<em> · {faz}</em>' if curto and faz else "") + '</span></div>'
+    if faz and not curto:
         inner += f"<small>{faz}</small>"
     if consultas:
         inner += '<div class="slots">' + "".join(
             f'<div class="slot"><span>Consulta {k+1}</span><i>+10 min ficha</i></div>' for k in range(consultas)) + "</div>"
-    return f'<div class="b {cls}" style="top:{y(h0):.2f}mm;height:{(h1-h0)*HMM-0.9:.2f}mm">{inner}</div>'
+    return f'<div class="b {cls}{" curto" if curto else ""}" style="top:{y(h0):.2f}mm;height:{(h1-h0)*HMM-0.9:.2f}mm">{inner}</div>'
 
 
-def WA(h):
-    return bloco("wa", h, h + 0.5, "message-circle", "WhatsApp", "")
+def MEIO():
+    return [bloco("al", 12, 13.25, "utensils", "Almoço", "pausa de verdade, longe do celular"),
+            bloco("wa", 13.25, 14, "message-circle", "WhatsApp", "responder tudo da manhã de uma vez")]
+
+
+def FIM(txt="dúvidas do dia"):
+    return bloco("wa", 17.5, 18, "message-circle", "WhatsApp", txt)
+
+
+def ATENDE(d):
+    return [bloco("at", 8, 12, "stethoscope", "Consultas da manhã", consultas=4), *MEIO(),
+            bloco("at", 14, 17, "stethoscope", "Consultas da tarde", consultas=3),
+            bloco("at", 17, 17.5, "file-text", "Fichas do dia", "pendências"),
+            FIM("confirmar amanhã")]
 
 
 dias = {
-    "Segunda": [bloco("ge", 8, 9.5, "wallet", "Gestão", "pagar, cobrar e olhar a agenda da semana"),
-                bloco("pl", 9.5, 12, "clipboard-pen", "Planos pendentes", "terminar o que ficou da semana passada"), WA(12.5),
-                bloco("ge", 14, 16, "book-open", "Estudo e casos", "revisar os casos difíceis da semana"),
-                bloco("at", 16, 17.5, "list-checks", "Preparar terça", "folha de preparo e confirmar as pacientes"), WA(18)],
-    "Terça": [bloco("at", 8, 12, "stethoscope", "Consultas", consultas=4), WA(12.5),
-              bloco("at", 14, 18, "stethoscope", "Consultas", consultas=4),
-              bloco("at", 18, 18.75, "file-text", "Fichas do dia", "pendências")],
-    "Quarta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de terça", "montar e enviar todos de uma vez"), WA(12.5),
-               bloco("co", 14, 15.5, "video", "Gravar conteúdo", "os 3 posts da semana, em sequência"),
+    "Segunda": [bloco("ge", 8, 9, "wallet", "Gestão", "pagar, cobrar e conferir a agenda da semana"),
+                bloco("pl", 9, 12, "clipboard-pen", "Planos pendentes", "terminar e enviar o que ficou da semana passada"),
+                *MEIO(),
+                bloco("co", 14, 15.5, "video", "Gravar conteúdo", "1 post: a dúvida mais ouvida"),
+                bloco("co", 15.5, 16.5, "send", "Editar e agendar", "legenda e horário do post"),
+                bloco("ge", 16.5, 17.5, "book-open", "Estudo e casos", "um artigo ou um caso difícil"),
+                FIM("confirmar terça")],
+    "Terça": ATENDE("Terça"),
+    "Quarta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de terça", "montar todos em sequência"),
+               bloco("pl", 11, 12, "send", "Enviar os planos", "com um áudio curto explicando"),
+               *MEIO(),
+               bloco("co", 14, 15.5, "video", "Gravar conteúdo", "2 posts: bastidor e rotina"),
                bloco("co", 15.5, 16.5, "send", "Editar e agendar", "legenda e horário de cada post"),
-               bloco("at", 16.5, 17.5, "list-checks", "Preparar quinta", "folha de preparo e confirmar"), WA(18)],
-    "Quinta": [bloco("at", 8, 12, "stethoscope", "Consultas", consultas=4), WA(12.5),
-               bloco("at", 14, 18, "stethoscope", "Consultas", consultas=4),
-               bloco("at", 18, 18.75, "file-text", "Fichas do dia", "pendências")],
-    "Sexta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de quinta", "montar e enviar todos de uma vez"), WA(12.5),
+               bloco("co", 16.5, 17.5, "messages-square", "Comentários", "responder quem interagiu"),
+               FIM("confirmar quinta")],
+    "Quinta": ATENDE("Quinta"),
+    "Sexta": [bloco("pl", 8, 11, "clipboard-pen", "Planos de quinta", "montar todos em sequência"),
+              bloco("pl", 11, 12, "send", "Enviar os planos", "com um áudio curto explicando"),
+              *MEIO(),
               bloco("ge", 14, 15, "heart-handshake", "Retenção", "mensagem para quem está sumindo"),
-              bloco("ge", 15, 16, "list-checks", "Fechar a semana", "pendências e próxima agenda"), WA(18)],
+              bloco("ge", 15, 16, "wallet", "Financeiro", "receber, emitir recibos e fechar o caixa"),
+              bloco("ge", 16, 17.5, "list-checks", "Fechar a semana", "pendências e agenda da próxima"),
+              FIM("fechar a semana")],
 }
-subs = {"Segunda": "organizar", "Terça": "atender", "Quarta": "prescrever e criar", "Quinta": "atender",
+subs = {"Segunda": "organizar e criar", "Terça": "atender", "Quarta": "prescrever e criar", "Quinta": "atender",
         "Sexta": "prescrever e cuidar"}
-hrs = "".join(f'<span style="top:{y(h):.2f}mm">{h}h</span>' for h in range(8, 20))
+hrs = "".join(f'<span style="top:{y(h):.2f}mm">{h}h</span>' for h in range(8, 19))
 cal = '<div class="cal"><div></div>' + "".join(
     f'<div class="dh">{d}<small>{subs[d]}</small></div>' for d in dias) + f'<div class="hrs">{hrs}</div>' + "".join(
     f'<div class="col">{"".join(bs)}</div>' for bs in dias.values()) + "</div>"
 TIPOS = [("at", "Atender", "consultas, preparo e fichas"), ("pl", "Prescrever", "planos de uma vez"),
          ("ge", "Gerir e cuidar", "gestão, estudo, retenção"), ("wa", "Responder", "WhatsApp em 2 janelas"),
          ("co", "Conteúdo", "gravar e agendar")]
-legenda = '<div class="legenda">' + "".join(f'<span><i class="sw {c}"></i>{n}</span>' for c, n, _ in TIPOS) + "</div>"
+LEG = TIPOS + [("al", "Almoço", "")]
+legenda = '<div class="legenda">' + "".join(f'<span><i class="sw {c}"></i>{n}</span>' for c, n, _ in LEG) + "</div>"
 
 
 def fmt(h):
@@ -313,8 +341,9 @@ P.append(f'''<section class="page">{top("clock", "01 · Tempo")}
     <div class="monte"><div class="tt">Monte a sua</div>
       <div class="ms"><span>1</span>Marque os dias em que você atende</div>
       <div class="ms"><span>2</span>No dia seguinte a cada um, um bloco para os planos</div>
-      <div class="ms"><span>3</span>Na véspera, 1 hora para preparar e confirmar</div>
+      <div class="ms"><span>3</span>Almoço e duas janelas fixas de WhatsApp</div>
       <div class="ms"><span>4</span>Gestão, retenção e conteúdo no que sobrar</div>
+      <a class="montador" href="https://claude.ai/artifact/9kkBY5gWVmkQ5B8a2UmSZ3">{ic("mouse-pointer-click")}Monte a sua arrastando os blocos</a>
     </div>
   </div>
   {foot("Exemplo para quem atende dois dias por semana, com consultas de 50 minutos.", 2)}
