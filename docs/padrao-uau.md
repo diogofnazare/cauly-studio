@@ -166,9 +166,15 @@ Referência: Reels "Dia 1: o que é o Pumpy?" de @matheusgobbi (`DfknCwrPY5m`). 
 O Diego gosta de efeitos (clique, digitação, transição, som de legenda) e de música. O problema hoje é a **curadoria e
 o volume**: whoosh ruim, digitação fraca, som de legenda que não serve, música fora de contexto e alta demais.
 Na referência, voz, roteiro, edição e som de fundo são uma coisa só. Regras:
-- **Biblioteca nova e pequena**, escolhida a dedo: um som por função (transição, aparição de legenda-chave, clique,
-  digitação, destaque), todos da mesma família sonora (limpos, curtos, graves suaves, sem cara de desenho animado).
-  A biblioteca atual (Pixabay em `sfx/pixabay` do acervo) fica fora do padrão até ser refeita e ouvida pelo Diego.
+- **Só sons aprovados pelo Diego um a um** (12-13/11/2026): 70 sons em `sfx/aprovados/` do acervo (branch
+  claude/project-thread-gc7oon), pastas por função e `aprovados.json` com autor, link e licença. Nenhum outro entra.
+  Gosto dele: sons reais e físicos (obturador, vibração, água, batimento, caneta), impacto grave e subida cinematográfica;
+  nada de chime de notificação, tap de interface ou whoosh fino.
+- **Texto aparecendo na tela = obturador de câmera** (pasta `camera/`), o som de referência do Diego.
+- **Música de fundo em alta, colocada no app** (Diego, 13/11): o vídeo sai só com voz e efeitos; toda semana montamos a
+  lista de músicas em alta (TikTok Creative Center com filtro de uso comercial, áudios com seta de em alta no Reels) para
+  ele aprovar, e ele coloca a música no Instagram ao postar, em volume baixo. Nunca baixar música do Instagram ou TikTok
+  para dentro da edição. Reels com música em alta sai pelo app do celular (o Business Suite não tem essa biblioteca).
 - **Música só se casar com o assunto.** Na dúvida, sem música. Nada de batida marcada sob história de consulta.
 - **Volume:** master em -14 LUFS integrado (a referência mede -14,2), voz comprimida e sempre na frente (LRA perto de
   2 LU); fundo sonoro contínuo cerca de 12 dB abaixo da voz, nunca silêncio total; efeitos discretos, nunca mais altos
