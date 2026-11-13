@@ -44,6 +44,9 @@ def ja_usados():
     for f in ("2026-11-03-nutris-webdiet.csv", "2026-11-04-candidatas-webdiet.csv"):
         for r in csv.DictReader(open(os.path.join(AQUI, f), encoding="utf-8")):
             usados.add(norm(r["instagram"]))
+    for f in glob.glob(os.path.join(AQUI, "*candidatas-curtidas*.csv")):   # coleta de curtidas da thread de disparos
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            usados.add(norm(r.get("instagram") or r.get("@") or ""))
     for f in glob.glob(os.path.join(AQUI, "*fila*.csv")):
         for r in csv.DictReader(open(f, encoding="utf-8")):
             usados.add(norm(r.get("instagram", "")))
