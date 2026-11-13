@@ -128,39 +128,40 @@ def main():
     # ---------- trilha de efeitos (sem voz): t = instante do impacto; o mix desconta o início de cada arquivo ----------
     S = []
     def som(t, f, g, d=None, fade=0.08): S.append({"t": round(t, 3), "f": f, "g": g, **({"d": d} if d else {}), "fade": fade})
-    som(0.05, "transicao-592513", -14)                          # entrada do bloco
-    som(F[1] - 0.05, "transicao-592512", -9)                    # "em pedaços": o bloco se parte
-    som(F[1] + 0.55, "toque-126517", -16)                       # cartões assentam
-    for t in (F[2] + 0.1, F[3] + 0.0, F[4] + 0.0, F[5] - 0.15): som(t, "transicao-561941", -17)   # câmera entre cartões
-    som(F[2] + 0.6, "digitacao-14870", -2, d=1.1, fade=0.15)    # digitando "não janta, belisca..."
-    som(F[2] + 1.9, "texto-517465", -14)                        # sublinhado
-    som(F[3] + 0.25, "destaque-131438", -12)                    # notificação de áudio
-    som(F[3] + 0.4, "toque-124464", -20)                        # play no áudio
-    som(F[3] + 1.2, "digitacao-14870", -2, d=1.2, fade=0.15)    # transcrição
-    som(F[3] + 2.2, "texto-517465", -14)
-    som(F[4] + 0.25, "destaque-131438", -12)                    # notificação de e-mail
-    som(F[4] + 1.7, "texto-517465", -14)
-    som(F[5] + 0.15, "texto-516939", -10)                       # nasce o cartão do retorno
-    for j, t in enumerate((F[5] + 0.5, F[5] + 0.65, F[5] + 0.8)): som(t, "texto-467466", -22 - j)   # campos vazios
-    som(F[6] + 0.0, "transicao-561941", -17)
-    som(F[6] + 1.25, "toque-126517", -12)                       # linha da ficha chega
-    som(F[6] + 1.3, "digitacao-14870", -4, d=0.6, fade=0.12)    # 1º campo preenche
-    som(F[7] + 0.0, "transicao-561941", -18)
-    som(F[7] + 0.95, "toque-124464", -22)                       # linha para no meio
-    som(F[8] + 0.0, "transicao-561941", -18)
-    som(F[8] + 0.95, "toque-124464", -22)
-    som(F[9] + 0.05, "transicao-561941", -18)
-    som(F[9] + 0.15, "destaque-131438", -14)                    # "conta tudo de novo"
-    for t in (F[9] + 0.1, F[9] + 0.5, F[9] + 0.9): som(t, "texto-517465", -18)   # fontes acendem em sequência
-    som(F[10] + 0.0, "transicao-592513", -11)                   # câmera se afasta: outras pacientes
-    for j in range(5): som(F[10] + 0.35 + j * 0.12, "texto-467466", -27)
-    som(F[11] - 0.05, "transicao-592512", -12)                  # volta ao painel
-    som(F[11] + 0.3, "destaque-153308", -9)                     # as linhas completam
-    som(F[11] + 1.2, "texto-467466", -16); som(F[11] + 1.5, "texto-467466", -16)   # campos preenchem
-    som(cta - 0.05, "transicao-592513", -16)                    # véu do fecho
-    som(cta + 0.9, "digitacao-336778", -6, d=0.75, fade=0.1)    # digita PEDAÇOS
-    som(cta + 0.9 + 0.09 * 7 + 0.15, "toque-126517", -14)       # publicar
-    som(cta + 1.6, "destaque-131438", -14)                      # logo
+    # Só sons aprovados pelo Diego (acervo sfx/aprovados). Texto aparecendo = obturador de câmera.
+    som(0.0, "ambiente-59350", -33, d=round(b["dur"], 2), fade=1.5)   # fundo de escritório contínuo, bem baixo
+    som(0.05, "impacto-494833", -11)                            # entrada do bloco
+    som(F[1] - 0.05, "impacto-291095", -8)                      # "em pedaços": o bloco se parte
+    som(F[1] + 0.55, "camera-569825", -13)                      # cartões assentam
+    for k, t in enumerate((F[2] + 0.1, F[3] + 0.0, F[4] + 0.0, F[5] - 0.15)):
+        som(t, ("transicao-351043", "transicao-383769")[k % 2], -17)   # câmera entre cartões
+    som(F[2] + 0.6, "digitacao-101683", -7, d=1.1, fade=0.15)   # digitando "não janta, belisca..."
+    som(F[2] + 1.9, "escrita-84424", -11, d=0.7, fade=0.15)     # sublinhado
+    som(F[3] + 0.25, "celular-96623", -11)                      # chega o áudio (vibração)
+    som(F[3] + 1.2, "digitacao-101683", -7, d=1.2, fade=0.15)   # transcrição
+    som(F[3] + 2.2, "escrita-84424", -11, d=0.7, fade=0.15)
+    som(F[4] + 0.25, "celular-37619", -13)                      # chega o e-mail
+    som(F[4] + 1.7, "escrita-84424", -11, d=0.7, fade=0.15)
+    som(F[5] + 0.15, "camera-6305", -10)                        # nasce o cartão do retorno
+    for k, t in enumerate((F[5] + 0.5, F[5] + 0.65, F[5] + 0.8)): som(t, "camera-494026", -20 - k)   # campos vazios
+    som(F[6] + 0.0, "transicao-561933", -16)
+    som(F[6] + 1.25, "texto-411629", -12)                       # a linha da ficha chega
+    som(F[6] + 1.3, "escrita-84424", -10, d=0.6, fade=0.12)     # 1º campo preenche
+    som(F[7] + 0.0, "transicao-382724", -16)
+    som(F[7] + 0.95, "erro-126627", -19)                        # linha para no meio: falta
+    som(F[8] + 0.0, "transicao-561933", -16)
+    som(F[8] + 0.95, "erro-126627", -19)
+    som(F[9] + 0.1, "camera-272599", -15, d=1.0, fade=0.2)      # fontes acendem em sequência
+    som(F[10] - 3.5, "riser-414575", -14, d=3.55, fade=0.1)     # subida até a câmera se afastar
+    som(F[10] + 0.0, "impacto-302682", -11)                     # outras pacientes
+    for k in range(5): som(F[10] + 0.35 + k * 0.12, "camera-569825", -24)
+    som(F[11] - 0.05, "transicao-454860", -12)                  # volta ao painel
+    som(F[11] + 0.3, "destaque-487898", -15)                    # as linhas completam
+    som(F[11] + 1.2, "escrita-84424", -12, d=0.5, fade=0.1); som(F[11] + 1.5, "escrita-84424", -12, d=0.5, fade=0.1)
+    som(cta - 0.05, "transicao-487667", -15)                    # véu do fecho
+    som(cta + 0.9, "digitacao-101683", -7, d=0.75, fade=0.1)    # digita PEDAÇOS
+    som(cta + 0.9 + 0.09 * 7 + 0.15, "computador-290204", -12)  # publicar
+    som(cta + 1.6, "camera-390310", -12)                        # logo
     b["sons"] = S
     out = Path("briefs/pilotos/reels-em-pedacos.json"); out.write_text(json.dumps(b, ensure_ascii=False, indent=1))
     print("✓", out, "dur", b["dur"], "cta", round(cta, 2))

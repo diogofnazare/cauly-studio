@@ -6,7 +6,7 @@
 
 Cada item de "sons": {t, f, g, d?, fade?}
   t     instante do impacto (s); o início em silêncio do arquivo é descontado para o som bater em t
-  f     nome do arquivo sem .mp3 (biblioteca sfx/padrao-v2 do acervo)
+  f     nome do arquivo sem .mp3 (só sons aprovados: acervo sfx/aprovados, procura nas subpastas)
   g     ganho em dB
   d     duração máxima (s), corta o arquivo (útil em digitação longa)
   fade  saída em fade (s)
@@ -41,8 +41,9 @@ def main():
     pasta = Path(a.sons); cache = {}
     ins, fil, lab = [], [], []
     for i, s in enumerate(S):
-        arq = pasta / (s["f"] + ".mp3")
-        if not arq.exists(): sys.exit(f"falta o som {arq}")
+        achados = sorted(pasta.rglob(s["f"] + ".mp3"))
+        if not achados: sys.exit(f"falta o som {s['f']}.mp3 em {pasta}")
+        arq = achados[0]
         if s["f"] not in cache: cache[s["f"]] = onset(arq)
         ini = cache[s["f"]]
         ins += ["-i", str(arq)]
