@@ -121,6 +121,44 @@ body.claro #veu { background: var(--paper); }
 .pasta .pi .bd.al { border: 2px solid var(--r-fg); color: var(--r-fg); }
 .pasta .pi .sub2 { position: relative; }
 .pasta .pi .sub2 i { position: absolute; left: 0; bottom: -6px; height: 3px; border-radius: 2px; background: var(--r-ac); width: var(--p, 0%); }
+/* ---- objetos do consultório (13/11): ficha, conversa, plano alimentar, agenda. Linhas com data-at entram no tempo ---- */
+.obj { position: absolute; border-radius: 30px; background: var(--r-bg); border: 1.5px solid var(--r-brd); padding: 26px 30px 22px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.14); color: var(--r-fg); will-change: transform, opacity; }
+body:not(.claro) .obj { background: var(--night); }
+.obj .cab { display: flex; align-items: center; gap: 16px; font: 600 30px var(--sans); margin-bottom: 14px; }
+.obj .cab .ci { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 32px; color: var(--r-ac); background: var(--r-card); border: 1.5px solid var(--r-brd); flex: none; }
+.obj .cab small { display: block; font: 400 22px var(--sans); color: var(--r-mut); }
+.obj .ri { position: relative; will-change: opacity, transform; }
+.obj .gl { position: absolute; inset: -2px; border-radius: 32px; border: 2px solid var(--r-ac); box-shadow: 0 0 40px var(--r-glow); opacity: 0; pointer-events: none; }
+.ficha .ri { display: flex; gap: 18px; align-items: baseline; padding: 14px 0; border-top: 1.5px solid var(--r-lin); font: 400 30px/1.25 var(--sans); }
+.ficha .ri .l { width: 150px; flex: none; font: 600 19px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--r-mut); }
+.ficha .ri.ac .l { color: var(--r-ac); }
+.conversa { padding: 0; overflow: hidden; }
+.conversa .topo { display: flex; align-items: center; gap: 16px; padding: 20px 26px; border-bottom: 1.5px solid var(--r-lin); font: 600 28px var(--sans); }
+.conversa .topo .av { width: 54px; height: 54px; border-radius: 50%; background: var(--r-card); border: 1.5px solid var(--r-brd); display: grid; place-items: center; color: var(--r-mut); font-size: 30px; }
+.conversa .topo .app { margin-left: auto; }
+.conversa .msgs { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 26px; }
+.conversa .ri { max-width: 82%; padding: 16px 22px; border-radius: 24px; font: 400 28px/1.3 var(--sans); }
+.conversa .ri.ela { align-self: flex-start; background: var(--r-card); border: 1.5px solid var(--r-brd); border-bottom-left-radius: 8px; }
+.conversa .ri.nutri { align-self: flex-end; background: var(--wa-out); color: var(--wa-text); border-bottom-right-radius: 8px; }
+.conversa .ri .ond { display: flex; align-items: center; gap: 4px; height: 34px; }
+.conversa .ri .ond i { width: 5px; border-radius: 3px; background: currentColor; opacity: .55; }
+.plano .ri { display: grid; grid-template-columns: 48px 1fr; gap: 4px 16px; align-items: center; padding: 14px 0; border-top: 1.5px solid var(--r-lin); }
+.plano .ri .mi { font-size: 34px; color: var(--r-ac); grid-row: span 2; }
+.plano .ri b { font: 600 28px var(--sans); }
+.plano .ri span { font: 400 24px var(--sans); color: var(--r-mut); }
+.obj .ri .rx { position: absolute; left: 0; right: 0; top: 50%; height: 3px; border-radius: 2px; background: var(--r-fg); transform-origin: 0 50%; transform: scaleX(0); }
+.plano .ri .rx { left: 60px; }
+.agenda .ri .rx { left: 18px; right: 18px; }
+.obj .sw { display: inline-grid; } .obj .sw > span { grid-area: 1 / 1; }
+.obj .ri.mut .v, .obj .ri.mut > span:not(.mi), .obj .ri.mut b { color: var(--r-mut); }
+.obj .sub2 { position: relative; } .obj .sub2 i { position: absolute; left: 0; bottom: -6px; height: 3px; border-radius: 2px; background: var(--r-ac); width: var(--p, 0%); }
+.agenda .ri { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin-top: 10px; border-radius: 18px; background: var(--r-card); border: 1.5px solid var(--r-brd); font: 500 27px var(--sans); }
+.agenda .ri .ico { color: var(--r-mut); font-size: 30px; }
+.agenda .ri.ac { border-color: var(--r-ac); }
+.agenda .ri.ac .ico { color: var(--r-ac); }
+.agenda .ri.noite { background: var(--r-fg); color: var(--r-bg); border-color: var(--r-fg); }
+.agenda .ri.noite .ico { color: var(--r-bg); }
 svg.app { display: inline-block; flex: none; }
 #palco { position: absolute; inset: 0; }
 body.cin #palco { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px); mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px); }
@@ -270,6 +308,17 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       e.style.left = o.x - tam / 2 + "px"; e.style.top = o.y - tam / 2 + "px"; e.style.width = tam + "px"; e.style.transformOrigin = `${tam / 2}px ${tam / 2}px`; }
     if (o.tipo === "zona") { e = el("div", "zona", `<div class="zr"><b>${o.num || ""}</b>${o.t || ""}</div><div class="zg"></div>`, { width: o.w + "px", height: o.h + "px" }); extra.gl = e.querySelector(".zg"); }
     if (o.tipo === "no") { e = el("div", "nod", `<div class="ic"><span class="i1">${o.app ? app(o.app, "44px") : ico(o.ico)}</span>${o.troca ? `<span class="i2" style="opacity:0">${ico(o.troca.ico)}</span>` : ""}</div><div><div class="t">${o.t}</div>${o.s ? `<div class="s">${o.s}</div>` : ""}</div><div class="gl"></div>`); extra.gl = e.querySelector(".gl"); if (o.troca) { extra.a = e.querySelector(".i1"); extra.b = e.querySelector(".i2"); } }
+    if (["ficha", "conversa", "plano", "agenda"].includes(o.tipo)) {
+      const cab = o.tipo === "conversa" ? `<div class="topo"><div class="av">${ico("user")}</div><div>${o.t || "Paciente"}</div>${app("whatsapp", "40px")}</div>`
+        : `<div class="cab"><div class="ci">${o.app ? app(o.app, "34px") : ico(o.ico || "clipboard-list")}</div><div>${o.t || ""}${o.s ? `<small>${o.s}</small>` : ""}</div></div>`;
+      const sw = (a, b2) => b2 ? `<span class="sw"><span class="sa">${tok(a)}</span><span class="sb" style="opacity:0">${tok(b2)}</span></span>` : tok(a);
+      const linha = r => { const k = "ri" + (r.cls ? " " + r.cls : "") + (r.ac ? " ac" : "");
+        if (o.tipo === "ficha") return `<div class="${k}"><span class="l">${r.l}</span><span class="v">${sw(r.v, r.v2)}</span>${r.risca ? '<i class="rx"></i>' : ""}</div>`;
+        if (o.tipo === "conversa") return `<div class="${k} ${r.de || "ela"}">${r.audio ? `<div class="ond">${ico("play")}${Array.from({ length: 22 }, (_, q) => `<i style="height:${8 + 24 * Math.abs(Math.sin(q * 1.9) * Math.cos(q * .5))}px"></i>`).join("")}<span style="margin-left:10px;font-size:22px">${r.audio}</span></div>` : tok(r.txt)}</div>`;
+        if (o.tipo === "plano") return `<div class="${k}"><span class="mi">${ico(r.ico || "utensils")}</span><b>${r.nome}</b><span>${sw(r.itens || "", r.itens2)}</span>${r.risca ? '<i class="rx"></i>' : ""}</div>`;
+        return `<div class="${k}">${ico(r.ico || "user")}<span>${sw(r.txt, r.txt2)}</span>${r.risca ? '<i class="rx"></i>' : ""}</div>`; };
+      e = el("div", "obj " + o.tipo, cab + (o.tipo === "conversa" ? `<div class="msgs">${(o.linhas || []).map(linha).join("")}</div>` : (o.linhas || []).map(linha).join("")) + '<div class="gl"></div>', { width: (o.w || 560) + "px" });
+      extra.gl = e.querySelector(".gl"); extra.ris = [...e.querySelectorAll(".ri")].map((n, k) => ({ n, r: o.linhas[k] })); }
     if (o.tipo === "pasta") { const passo = o.passo || 78;
       e = el("div", "pasta", `<div class="cab">${ico(o.ico || "folder")}<span>${o.t}</span></div>`);
       const sv = document.createElementNS(ns, "svg"); sv.setAttribute("class", "arv"); sv.setAttribute("width", 10); sv.setAttribute("height", 10); e.appendChild(sv);
@@ -392,11 +441,17 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     for (const x of EL) { const o = x.o, ent = P(t, o.at ?? 0, .45), sai = P(t, o.sai ?? 1e9, .35);
       let on = 0; for (const [t0, t1] of o.ativo || []) on = Math.max(on, P(t, t0, .35) * (1 - P(t, t1, .45)));
       x.e.style.opacity = ease.out(ent) * (1 - sai);
-      const sc = ent ? (o.tipo === "pasta" ? 1 : o.tipo === "zona" ? .94 + .06 * ease.out(ent) : .6 + .4 * backOut(ent)) : .6;
+      const sc = ent ? (["pasta", "ficha", "conversa", "plano", "agenda"].includes(o.tipo) ? .96 + .04 * ease.out(ent) : o.tipo === "zona" ? .94 + .06 * ease.out(ent) : .6 + .4 * backOut(ent)) : .6;
       x.e.style.transform = `translateY(${(1 - ease.out(ent)) * 30}px) scale(${sc * (1 + .04 * on)})`;
       if (x.halo) { const f = (t * .7) % 1; x.halo.style.opacity = on * (1 - f); x.halo.style.transform = `scale(${1 + .25 * f})`; }
       if (x.gl) x.gl.style.opacity = on * (o.tipo === "zona" ? .8 : .7 + .3 * Math.sin(t * 3.2));
       if (x.b) { const k = P(t, o.troca.t, .35); x.b.style.opacity = k; x.a.style.opacity = 1 - k; x.b.style.transform = `scale(${k ? backOut(k) : .5})`; }
+      for (const { n, r } of x.ris || []) { const p = P(t, r.at ?? o.at ?? 0, .4);
+        n.style.opacity = ease.out(p) * (r.some ? 1 - P(t, r.some, .3) : 1); n.style.transform = `translateY(${(1 - ease.out(p)) * 16}px)`;
+        const rx = n.querySelector(".rx"); if (rx) rx.style.transform = `scaleX(${ease.inOut(P(t, r.risca, .45))})`;
+        if (r.vira != null) { const k2 = P(t, r.vira, .35), sa = n.querySelector(".sa"), sb = n.querySelector(".sb"); if (sa) { sa.style.opacity = 1 - k2; sb.style.opacity = k2; sb.style.transform = `translateY(${(1 - ease.out(k2)) * 10}px)`; } }
+        n.querySelectorAll(".sub2").forEach(sb => sb.style.setProperty("--p", ease.inOut(P(t, +sb.dataset.at, .6)) * 100 + "%"));
+        if (r.pisca) { let on = 0; for (const [a0, a1] of r.pisca) if (t >= a0 && t < a1) on = .5 + .5 * Math.cos((t - a0) * 7); n.style.outline = on ? `2px solid rgba(160,170,150,${on})` : "none"; n.style.outlineOffset = "4px"; } }
       for (const i of x.its || []) { const at = i.it.at ?? o.at ?? 0, p = P(t, at, .4);
         i.pa.style.strokeDashoffset = i.len * (1 - ease.inOut(P(t, at - .15, .35)));
         i.n.style.opacity = ease.out(p); i.n.style.transform = `translateX(${(1 - ease.out(p)) * -24}px)`;

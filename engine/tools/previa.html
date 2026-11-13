@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Prévia __TITULO__</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -20,13 +21,14 @@ h1 { font: 400 32px/1.1 var(--serif); margin: 0; letter-spacing: -.01em; }
 .tela { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.18); }
 .tela iframe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; border: 0; transform-origin: 0 0; pointer-events: none; }
 .tela .carregando { position: absolute; inset: 0; display: grid; place-items: center; color: #9AA092; font-size: 14px; }
-.ctl { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
 button { font: 600 14px var(--sans); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
 button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 #play { width: 46px; height: 46px; padding: 0; display: grid; place-items: center; font-size: 16px; }
 #tempo { font: 600 15px var(--sans); font-variant-numeric: tabular-nums; min-width: 92px; }
-.versoes { display: flex; gap: 8px; margin-left: auto; }
+.versoes { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.versoes button { padding: 7px 12px; font-size: 13px; }
 .trilho { position: relative; margin-top: 14px; height: 44px; }
 #scrub { width: 100%; margin: 0; accent-color: var(--ac); }
 .marcas { position: absolute; left: 0; right: 0; top: 26px; height: 16px; }
