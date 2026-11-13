@@ -72,32 +72,80 @@ html, body { margin: 0; }
 .slot .st b { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; font-size: 28px; opacity: 0; }
 .slot .st b.a { color: var(--paper); border: 2px solid rgba(255,255,255,.55); }
 .slot .st b.ok { background: var(--green-soft); color: var(--night); }
-.no { position: absolute; border-radius: 50%; display: grid; place-items: center; color: var(--green-soft); background: var(--night);
-  border: 2px solid rgba(221,227,215,.45); box-shadow: 0 0 40px rgba(221,227,215,.18), 0 20px 50px rgba(0,0,0,.5); will-change: transform, opacity; }
+.no { position: absolute; border-radius: 50%; display: grid; place-items: center; color: var(--r-ac); background: var(--r-bg);
+  border: 2px solid var(--r-ac); box-shadow: 0 0 40px var(--r-glow), 0 20px 50px rgba(0,0,0,.25); will-change: transform, opacity; }
 .no.hero { border-width: 3px; background: radial-gradient(circle at 50% 35%, #23261F, var(--night) 70%); }
 .no .anel { position: absolute; inset: -18px; border-radius: 50%; border: 2px solid rgba(221,227,215,.35); }
-.no .bad { position: absolute; right: -8px; top: -8px; width: 44%; height: 44%; border-radius: 50%; background: var(--paper); color: var(--night);
+.no .bad { position: absolute; right: -8px; top: -8px; width: 44%; height: 44%; border-radius: 50%; background: var(--r-fg); color: var(--r-bg);
   display: grid; place-items: center; font-size: .5em; opacity: 0; }
 .fant .fico { position: absolute; left: 36px; top: 26px; width: 66px; height: 66px; border-radius: 20px; border: 2px solid rgba(255,255,255,.14);
   display: grid; place-items: center; color: rgba(255,255,255,.3); font-size: 36px; }
 .fant b { left: 122px !important; top: 48px !important; }
 .fusr { position: absolute; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; border: 3px solid rgba(255,255,255,.2);
   background: var(--night); display: grid; place-items: center; color: rgba(255,255,255,.55); font-size: 130px; }
+/* ---- rede de ícones (13/11, referência Gobbi): herói, nós e pastas no mundo; tema claro com body.claro ---- */
+:root { --r-bg: var(--night); --r-fg: var(--paper); --r-ac: var(--green-soft); --r-mut: rgba(255,255,255,.5); --r-lin: rgba(255,255,255,.16);
+  --r-card: rgba(255,255,255,.055); --r-brd: rgba(255,255,255,.14); --r-glow: rgba(221,227,215,.28); --r-tile: linear-gradient(160deg, #2A2E26, #151713); }
+body.claro { --r-bg: var(--paper); --r-fg: var(--night); --r-ac: var(--green); --r-mut: rgba(14,14,14,.48); --r-lin: rgba(14,14,14,.14);
+  --r-card: #F6F7F4; --r-brd: rgba(14,14,14,.1); --r-glow: rgba(96,106,87,.25); --r-tile: linear-gradient(160deg, #6E785F, var(--green)); }
+body.claro #frame { background: var(--paper); color: var(--night); }
+body.claro #fundo { background: radial-gradient(ellipse 80% 55% at 50% 45%, #FFFFFF 0%, #F3F4F1 80%); }
+body.claro .grade { background-image: radial-gradient(circle, rgba(14,14,14,.08) 2.2px, transparent 2.6px); }
+body.claro #veu { background: var(--paper); }
+.heroi { position: absolute; display: grid; justify-items: center; gap: 22px; will-change: transform, opacity; }
+.heroi .tile { position: relative; border-radius: 26%; background: var(--r-tile); display: grid; place-items: center; color: var(--paper);
+  box-shadow: 0 30px 70px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18); }
+.heroi .tile .ico, .heroi .tile .app { position: absolute; }
+.heroi .halo { position: absolute; inset: -26px; border-radius: 30%; border: 2px solid var(--r-ac); opacity: 0; }
+.heroi .t { font: 600 40px var(--sans); color: var(--r-fg); white-space: nowrap; }
+.heroi .s { font: 400 28px var(--sans); color: var(--r-mut); margin-top: -16px; white-space: nowrap; }
+.nod { position: absolute; display: flex; align-items: center; gap: 22px; padding: 22px 30px 22px 22px; border-radius: 28px; background: var(--r-card);
+  border: 1.5px solid var(--r-brd); white-space: nowrap; will-change: transform, opacity; }
+.nod .ic { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; font-size: 42px; color: var(--r-ac); background: var(--r-card); border: 1.5px solid var(--r-brd); }
+.nod .t { font: 600 36px var(--sans); color: var(--r-fg); }
+.nod .s { font: 400 26px var(--sans); color: var(--r-mut); margin-top: 4px; }
+.nod .gl { position: absolute; inset: -2px; border-radius: 30px; border: 2px solid var(--r-ac); box-shadow: 0 0 40px var(--r-glow); opacity: 0; }
+.pasta { position: absolute; will-change: opacity; }
+.pasta .cab { display: flex; align-items: center; gap: 18px; font: 600 34px var(--sans); color: var(--r-fg); }
+.pasta .cab .ico { font-size: 58px; color: var(--r-ac); }
+.pasta svg.arv { position: absolute; left: 0; top: 0; overflow: visible; }
+.pasta svg.arv path { fill: none; stroke: var(--r-lin); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.pasta .pi { position: absolute; left: 92px; display: flex; align-items: center; gap: 18px; font: 400 32px var(--sans); color: var(--r-fg); white-space: nowrap; }
+.pasta .pi > .ico { font-size: 38px; color: var(--r-mut); }
+.pasta .pi.ac > .ico { color: var(--r-ac); }
+.pasta .pi .vz { position: absolute; left: 56px; right: -40px; top: -8px; bottom: -8px; border: 2px dashed var(--r-lin); border-radius: 12px; min-width: 360px; }
+.pasta .pi .bd { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; margin-left: 6px; }
+.pasta .pi .bd.ok { background: var(--r-ac); color: var(--r-bg); }
+.pasta .pi .bd.al { border: 2px solid var(--r-fg); color: var(--r-fg); }
+.pasta .pi .sub2 { position: relative; }
+.pasta .pi .sub2 i { position: absolute; left: 0; bottom: -6px; height: 3px; border-radius: 2px; background: var(--r-ac); width: var(--p, 0%); }
+svg.app { display: inline-block; flex: none; }
 svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
 /* tela */
+/* legenda cinética (13/11, referência DfpzfXXSRmf): uma tela por frase, no alto, à esquerda; palavras de ligação pequenas,
+   palavra-chave enorme em negrito, palavra de impacto na serifada da marca em musgo; cada palavra entra desfocada e fica nítida */
+#lc { position: absolute; left: 84px; right: 84px; top: 250px; height: 420px; color: var(--r-fg); }
+#lc .ln { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .26em; font-size: 40px; }
+#lc .w { display: inline-block; opacity: 0; will-change: transform, opacity, filter; transform-origin: 0 80%; }
+#lc .p { font: 600 40px/1.25 var(--sans); letter-spacing: -.005em; }
+#lc .g { font: 700 118px/1.0 var(--sans); letter-spacing: -.035em; }
+#lc .x { font: 400 132px/1.0 var(--serif); color: var(--r-ac); letter-spacing: -.01em; }
+#lc .ln.big { margin: 2px 0 10px -4px; font-size: 118px; column-gap: .22em; }
+#lc .ico2 { display: inline-grid; place-items: center; width: 96px; height: 96px; border-radius: 28px; margin-left: 14px; align-self: center;
+  background: var(--r-tile); color: var(--paper); font-size: 54px; opacity: 0; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
 #leg { position: absolute; left: 70px; right: 70px; top: 1236px; height: 170px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start;
-  column-gap: .26em; row-gap: 6px; font: 600 58px/1.18 var(--sans); color: var(--paper); letter-spacing: -.012em; }
+  column-gap: .26em; row-gap: 6px; font: 600 58px/1.18 var(--sans); color: var(--r-fg); letter-spacing: -.012em; }
 #leg em { font-style: normal; }
 .lin .ico, .row .ico { color: rgba(255,255,255,.42); margin-right: 16px; font-size: .9em; }
 #leg .w { display: inline-flex; align-items: center; gap: .18em; opacity: 0; transform-origin: 50% 80%; will-change: transform, opacity; }
-#leg .w.k em { font-style: normal; color: var(--night); background: var(--green-soft); border-radius: .22em; padding: 0 .2em; margin: 0 -.06em;
-  box-shadow: 0 0 34px rgba(221,227,215,.35); }
-#leg .w.d { color: rgba(255,255,255,.62); }
+#leg .w.k em { font-style: normal; color: var(--r-bg); background: var(--r-ac); border-radius: .22em; padding: 0 .2em; margin: 0 -.06em;
+  box-shadow: 0 0 34px var(--r-glow); }
+#leg .w.d { color: var(--r-mut); }
 #leg .lico { display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; border-radius: .3em; font-size: .78em;
-  border: 2px solid rgba(221,227,215,.5); color: var(--green-soft); background: rgba(221,227,215,.08); }
+  border: 2px solid var(--r-ac); color: var(--r-ac); background: var(--r-card); }
 #cta { position: absolute; left: 110px; right: 110px; top: 820px; opacity: 0; }
-#cta .campo { display: flex; align-items: center; gap: 22px; border: 1.5px solid rgba(255,255,255,.2); border-radius: 60px; padding: 28px 34px; font: 500 40px var(--sans); }
-#cta .av { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.1); flex: none; }
+#cta .campo { display: flex; align-items: center; gap: 22px; border: 1.5px solid var(--r-brd); background: var(--r-card); color: var(--r-fg); border-radius: 60px; padding: 28px 34px; font: 500 40px var(--sans); }
+#cta .av { width: 64px; height: 64px; border-radius: 50%; background: var(--r-brd); flex: none; }
 #cta .cur { display: inline-block; width: 3px; height: 44px; background: var(--green-soft); vertical-align: middle; margin-left: 4px; }
 #cta .pub { margin-left: auto; color: var(--green-soft); font-size: 34px; opacity: .4; }
 #marca { position: absolute; left: 0; right: 0; top: 1120px; display: flex; justify-content: center; opacity: 0; }
@@ -113,6 +161,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
   <div id="cta"><div class="campo"><div class="av"></div><span id="ctxt"></span><span class="cur"></span><span class="pub">Publicar</span></div></div>
   <div id="marca"></div>
   <div id="leg"></div>
+  <div id="lc"></div>
 </div>
 <canvas class="grain screen" id="grain"></canvas>
 <svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
@@ -121,13 +170,17 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
 (async () => {
   const D = await Cauly.loadData({});
   const { $, clamp, lerp, ease, logo } = Cauly; const base = "../../";
-  const W = 1080, H = 1920, CY = 900;          // centro da câmera na tela (acima do centro: legenda embaixo)
+  const W = 1080, H = 1920, CY = D.cy || 900;          // centro da câmera na tela (acima do centro: legenda embaixo)
   const el = (tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (css) Object.assign(e.style, css); return e; };
   const mundo = $("#mundo");
   // ícones da marca (brand/icones/icones.json): {ico:nome} em qualquer html do brief
   const ICO = await fetch(base + "brand/icones/icones.json").then(r => r.json()).catch(() => ({}));
   const ico = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${ICO[n] || ""}</svg>`;
   const tok = h => (h == null ? h : String(h).replace(/\{ico:([a-z0-9-]+)\}/g, (_, n) => ico(n)));
+  const APPS = await fetch(base + "brand/icones/apps.json").then(r => r.json()).catch(() => ({}));
+  const app = (n, px) => `<svg class="app" viewBox="0 0 24 24" width="${px || "1em"}" height="${px || "1em"}" fill="currentColor"><path d="${APPS[n] || ""}"/></svg>`;
+  const icn = (o, px) => o.app ? app(o.app, px) : ico(o.ico || "circle");
+  if (D.tema === "claro") document.body.classList.add("claro");
   const backOut = u => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
 
   mundo.appendChild(el("div", "grade"));
@@ -167,11 +220,11 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     const p = document.createElementNS(ns, "path");
     p.setAttribute("d", l.pts.map((q, k) => (k ? "L" : "M") + q[0] + " " + q[1]).join(" "));
     p.setAttribute("fill", "none"); p.setAttribute("stroke-width", l.esp || 3); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
-    p.style.stroke = l.cor === "acento" ? "var(--green-soft)" : "rgba(255,255,255,.55)";
+    p.style.stroke = l.cor === "acento" ? "var(--r-ac)" : "var(--r-mut)";
     svg.appendChild(p);
-    const gh = p.cloneNode(); gh.style.stroke = "rgba(255,255,255,.28)"; gh.setAttribute("stroke-width", 2); gh.style.strokeDasharray = "6 14"; gh.style.opacity = 0; svg.insertBefore(gh, p);
+    const gh = p.cloneNode(); gh.style.stroke = "var(--r-mut)"; gh.setAttribute("stroke-width", 2); gh.style.strokeDasharray = "6 14"; gh.style.opacity = 0; svg.insertBefore(gh, p);
     const dot = document.createElementNS(ns, "circle"); dot.setAttribute("r", 9); dot.style.fill = p.style.stroke; svg.appendChild(dot);
-    const pul = [0, 1, 2].map(() => { const c = document.createElementNS(ns, "circle"); c.setAttribute("r", 7); c.style.fill = "var(--green-soft)"; c.style.filter = "drop-shadow(0 0 8px rgba(221,227,215,.9))"; c.style.opacity = 0; svg.appendChild(c); return c; });
+    const pul = [0, 1, 2].map(() => { const c = document.createElementNS(ns, "circle"); c.setAttribute("r", 7); c.style.fill = "var(--r-ac)"; c.style.filter = "drop-shadow(0 0 8px var(--r-glow))"; c.style.opacity = 0; svg.appendChild(c); return c; });
     return { p, gh, dot, pul, l, len: 0 };
   });
 
@@ -184,15 +237,45 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     const e = el("div", "no " + (n.cls || ""), ico(n.ico), { width: tam + "px", height: tam + "px", fontSize: tam * .48 + "px", opacity: 0 });
     if (n.anel) e.appendChild(el("div", "anel")); mundo.appendChild(e); return { e, n, tam }; });
 
+  // ---------- rede: heróis, nós e pastas ----------
+  const EL = (D.rede || []).map(o => {
+    let e, extra = {};
+    if (o.tipo === "heroi") { const tam = o.tam || 220;
+      e = el("div", "heroi"); const tile = el("div", "tile", null, { width: tam + "px", height: tam + "px", fontSize: tam * .5 + "px" });
+      tile.innerHTML = o.app ? app(o.app, tam * .52 + "px") : ico(o.ico); if (o.troca) { extra.b = el("div", null, ico(o.troca.ico), { position: "absolute", display: "grid", placeItems: "center", inset: 0, opacity: 0 }); tile.appendChild(extra.b); extra.a = tile.firstChild; }
+      extra.halo = el("div", "halo"); tile.appendChild(extra.halo); e.appendChild(tile);
+      if (o.t) e.appendChild(el("div", "t", o.t)); if (o.s) e.appendChild(el("div", "s", o.s));
+      e.style.left = o.x + "px"; e.style.top = o.y - tam / 2 + "px"; e.style.width = "0"; e.style.justifyItems = "center"; extra.w = 0; }
+    if (o.tipo === "no") { e = el("div", "nod", `<div class="ic">${o.app ? app(o.app, "44px") : ico(o.ico)}</div><div><div class="t">${o.t}</div>${o.s ? `<div class="s">${o.s}</div>` : ""}</div><div class="gl"></div>`); extra.gl = e.querySelector(".gl"); }
+    if (o.tipo === "pasta") { const passo = o.passo || 78;
+      e = el("div", "pasta", `<div class="cab">${ico(o.ico || "folder")}<span>${o.t}</span></div>`);
+      const sv = document.createElementNS(ns, "svg"); sv.setAttribute("class", "arv"); sv.setAttribute("width", 10); sv.setAttribute("height", 10); e.appendChild(sv);
+      extra.its = (o.itens || []).map((it, k) => { const y = 70 + passo * (k + 1) - 20;
+        const n = el("div", "pi" + (it.ac ? " ac" : ""), `${ico(it.ico || "file")}<span class="tx">${tok(it.txt || "")}</span>${it.vazio ? '<span class="vz"></span><span class="bd al">' + ico("circle-alert") + '</span><span class="bd ok">' + ico("check") + "</span>" : ""}`, { top: y - 26 + "px" });
+        e.appendChild(n); const pa = document.createElementNS(ns, "path"); pa.setAttribute("d", `M 29 62 L 29 ${y - 14} Q 29 ${y} 43 ${y} L 76 ${y}`); sv.appendChild(pa);
+        return { n, it, pa, len: 0 }; }); }
+    e.style.position = "absolute"; if (o.tipo !== "heroi") { e.style.left = o.x + "px"; e.style.top = o.y + "px"; }
+    mundo.appendChild(e); return { e, o, ...extra };
+  });
+
   // ---------- legenda ----------
   const leg = $("#leg");
   const blocos = []; let cur = null;
   for (const w of D.legenda || []) { if (!cur || w.novo) { cur = { ws: [] }; blocos.push(cur); } cur.ws.push(w); }
   blocos.forEach((b, i) => { b.ini = b.ws[0].t; b.fim = (blocos[i + 1] ? blocos[i + 1].ws[0].t : D.dur) - 0.12; if (b.ws[b.ws.length - 1].fim) b.fim = b.ws[b.ws.length - 1].fim; });
 
-  logo($("#marca"), base, "light");
+  const CIN = D.legendaEstilo === "cinetica", lc = $("#lc");
+  const telas = []; if (CIN) { let tl = null; for (const w of D.legenda || []) { if (!tl || w.tela) { tl = { ws: [] }; telas.push(tl); } tl.ws.push(w); }
+    telas.forEach((x, i) => { x.ini = x.ws[0].t - .06; x.fim = telas[i + 1] ? telas[i + 1].ws[0].t - .1 : (D.cta ? D.cta.at : D.dur); }); }
+  function montaTela(x) { // linhas: palavras pequenas juntas; palavra grande quebra a linha
+    const ls = []; let cur = null;
+    x.ws.forEach((w, k) => { const big = w.tam === "g" || w.tam === "x"; if (!cur || cur.big !== big) { cur = { big, ws: [] }; ls.push(cur); } cur.ws.push([w, k]); });
+    return ls.map(l => `<div class="ln${l.big ? " big" : ""}">${l.ws.map(([w, k]) => `<span class="w ${w.tam || "p"}" data-k="${k}">${w.w}</span>${w.ico ? `<span class="ico2" data-k="${k}">${ico(w.ico)}</span>` : ""}`).join("")}</div>`).join(""); }
+  logo($("#marca"), base, D.tema === "claro" ? "dark" : "light");
   await document.fonts.ready;
   L.forEach(o => { o.len = o.p.getTotalLength(); o.p.style.strokeDasharray = o.len; });
+  EL.forEach(x => { (x.its || []).forEach(i => { i.len = i.pa.getTotalLength(); i.pa.style.strokeDasharray = i.len; });
+    if (x.o.tipo === "no" && x.o.centro) { x.e.style.left = x.o.x - x.e.offsetWidth / 2 + "px"; x.e.style.top = x.o.y - x.e.offsetHeight / 2 + "px"; } });
 
   // ---------- câmera ----------
   const K = D.camera;
@@ -282,6 +365,25 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       const parado = (o.l.ate ?? 1) < 1 && t > fim && (o.l.completa == null || t < o.l.completa);
       const kb = parado ? P(t, fim, .3) : 0; o.bad.style.opacity = kb; o.bad.style.transform = `scale(${kb ? backOut(kb) : 0})`;
       o.chip.style.borderColor = parado ? `rgba(255,255,255,${.35 + .4 * Math.abs(Math.cos((t - fim) * 4))})` : ""; }
+    // rede
+    for (const x of EL) { const o = x.o, ent = P(t, o.at ?? 0, .45), sai = P(t, o.sai ?? 1e9, .35);
+      let on = 0; for (const [t0, t1] of o.ativo || []) on = Math.max(on, P(t, t0, .35) * (1 - P(t, t1, .45)));
+      x.e.style.opacity = ease.out(ent) * (1 - sai);
+      const sc = ent ? (o.tipo === "pasta" ? 1 : .6 + .4 * backOut(ent)) : .6;
+      x.e.style.transform = `translateY(${(1 - ease.out(ent)) * 30}px) scale(${sc * (1 + .04 * on)})`;
+      if (x.halo) { const f = (t * .7) % 1; x.halo.style.opacity = on * (1 - f); x.halo.style.transform = `scale(${1 + .25 * f})`; }
+      if (x.gl) x.gl.style.opacity = on * (.7 + .3 * Math.sin(t * 3.2));
+      if (x.b) { const k = P(t, o.troca.t, .35); x.b.style.opacity = k; x.a.style.opacity = 1 - k; x.b.style.transform = `scale(${k ? backOut(k) : .5})`; }
+      for (const i of x.its || []) { const at = i.it.at ?? o.at ?? 0, p = P(t, at, .4);
+        i.pa.style.strokeDashoffset = i.len * (1 - ease.inOut(P(t, at - .15, .35)));
+        i.n.style.opacity = ease.out(p); i.n.style.transform = `translateX(${(1 - ease.out(p)) * -24}px)`;
+        i.n.querySelectorAll(".sub2").forEach(sb => sb.style.setProperty("--p", ease.inOut(P(t, +sb.dataset.at, .6)) * 100 + "%"));
+        if (i.it.vazio) { const tx = i.n.querySelector(".tx"), vz = i.n.querySelector(".vz"), al = i.n.querySelector(".al"), ok = i.n.querySelector(".ok");
+          const r = P(t, i.it.enche ?? 1e9, .5); tx.style.clipPath = r >= 1 ? "none" : `inset(-10px ${(1 - r) * 100}% -10px -10px)`;
+          vz.style.opacity = 1 - P(t, i.it.enche ?? 1e9, .25);
+          const pz = i.it.alerta ? P(t, i.it.alerta, .25) * (1 - P(t, i.it.enche ?? 1e9, .2)) : 0;
+          al.style.opacity = pz * (.55 + .45 * Math.abs(Math.cos((t - (i.it.alerta || 0)) * 3.5))); al.style.display = pz ? "grid" : "none";
+          const kk = P(t, (i.it.enche ?? 1e9) + .3, .3); ok.style.opacity = kk; ok.style.transform = `scale(${kk ? backOut(kk) : 0})`; ok.style.display = kk ? "grid" : "none"; } } }
     // nós soltos: entram, voam (de -> para) e saem
     for (const { e, n, tam } of NO) {
       const ent = P(t, n.at ?? 0, .4), sai = P(t, n.sai ?? 1e9, n.saiD || .3);
@@ -292,7 +394,17 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       e.style.transform = `translate(${x - tam / 2}px, ${y - tam / 2 + flut}px) scale(${sc})`;
       const an = e.querySelector(".anel"); if (an) { const f = (t * .6) % 1; an.style.transform = `scale(${1 + .35 * f})`; an.style.opacity = (1 - f) * .8; } }
     // legenda: bloco atual, palavra entra quando é dita
-    const b = blocos.find(b => t >= b.ini && t < b.fim);
+    if (CIN) { leg.style.display = "none";
+      const x = telas.find(x => t >= x.ini && t < x.fim), kk = x ? x.ini : -1;
+      if (lc.dataset.k != kk) { lc.innerHTML = x ? montaTela(x) : ""; lc.dataset.k = kk; }
+      if (x) { const saida = P(t, x.fim - .14, .14);
+        lc.querySelectorAll(".w").forEach(s => { const w = x.ws[+s.dataset.k], big = w.tam === "g" || w.tam === "x", p = P(t, w.t - .04, big ? .3 : .22);
+          s.style.opacity = ease.out(p) * (1 - saida); s.style.filter = `blur(${((1 - ease.out(p)) * (big ? 16 : 9) + saida * 8).toFixed(1)}px)`;
+          s.style.transform = `translateY(${(1 - ease.out(p)) * (big ? 30 : 12) - saida * 14}px) scale(${big ? .9 + .1 * ease.out(p) : 1})`; });
+        lc.querySelectorAll(".ico2").forEach(s => { const w = x.ws[+s.dataset.k], q = P(t, w.t + .1, .32);
+          s.style.opacity = q * (1 - saida); s.style.transform = `scale(${q ? backOut(q) : 0}) rotate(${(1 - q) * -12}deg)`; }); }
+    }
+    const b = CIN ? null : blocos.find(b => t >= b.ini && t < b.fim);
     const key = b ? b.ini : -1;
     if (leg.dataset.k != key) { leg.innerHTML = b ? b.ws.map(w => `<span class="w${w.k ? " k" : ""}"><em>${w.w}</em>${w.ico ? `<span class="lico">${ico(w.ico)}</span>` : ""}</span>`).join("") : ""; leg.dataset.k = key; }
     // palavra salta (sobe + escala com leve passada), destaque cresce em pílula musgo, ícone pula logo depois; as já ditas recuam um tom
