@@ -57,6 +57,20 @@ def ja_usados():
     return usados
 
 
+def origem(e):
+    """De onde veio o contato: comentario, pedido de material (comente a palavra), palestrante do evento, marcacao."""
+    t = sem_acento(e["trecho"])
+    if "comente a palavra" in t:
+        return "comentario_pedindo_material"
+    if "palestrante" in t:
+        return "palestrante_conference"
+    if "coment" in e["fontes"]:
+        return "comentario_post_webdiet"
+    if "tag" in e["fontes"]:
+        return "post_que_marca_webdiet"
+    return "+".join(sorted(e["fontes"]))
+
+
 def main():
     usados = ja_usados()
     pessoas = {}
@@ -97,11 +111,11 @@ def main():
         linhas.append((ordem + (10 if e["priv"] else 0), u, [
             "@" + u, GRUPOS[g], "sim" if NUTRI.search(u) else "não", e["trecho"],
             f"https://www.instagram.com/p/{e['code']}/" if e["code"] else "", f"https://www.instagram.com/{u}/",
-            "a verificar" + (" (privado)" if e["priv"] else ""), "não enviado"]))
+            "a verificar" + (" (privado)" if e["priv"] else ""), "não enviado", origem(e)]))
     linhas.sort(key=lambda x: (x[0], x[1]))
     with open(SAIDA, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["instagram", "grupo", "nutri_no_arroba", "trecho_comentario", "post", "perfil", "verificacao", "status_envio"])
+        w.writerow(["instagram", "grupo", "nutri_no_arroba", "trecho_comentario", "post", "perfil", "verificacao", "status_envio", "origem"])
         w.writerows(l[2] for l in linhas)
     cont = {}
     for l in linhas:
