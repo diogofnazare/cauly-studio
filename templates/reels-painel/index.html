@@ -159,6 +159,40 @@ body:not(.claro) .obj { background: var(--night); }
 .agenda .ri.ac .ico { color: var(--r-ac); }
 .agenda .ri.noite { background: var(--r-fg); color: var(--r-bg); border-color: var(--r-fg); }
 .agenda .ri.noite .ico { color: var(--r-bg); }
+/* ---- linguagens de cena (13/11): mídia (vídeo/foto), anotações, semana, frase grande ---- */
+.midia { position: absolute; border-radius: 36px; overflow: hidden; background: var(--r-card); border: 1.5px solid var(--r-brd); box-shadow: 0 30px 70px rgba(0,0,0,.28); will-change: transform, opacity; }
+.midia video, .midia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.midia.pb video, .midia.pb img { filter: grayscale(1) contrast(1.05) brightness(1.05); }
+.midia .cap { position: absolute; left: 26px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px;
+  background: var(--r-bg); color: var(--r-fg); font: 600 28px var(--sans); }
+.midia .cap .ico { color: var(--r-ac); }
+.marca { position: absolute; will-change: transform, opacity; }
+.marca svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.marca path { fill: none; stroke: var(--r-ac); stroke-width: 7; stroke-linecap: round; }
+.marca .rt { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border-radius: 999px; white-space: nowrap;
+  background: var(--r-ac); color: var(--r-bg); font: 700 40px var(--sans); box-shadow: 0 16px 40px rgba(0,0,0,.25); transform-origin: 0 50%; }
+.marca .rt.cl { background: var(--r-bg); color: var(--r-fg); border: 2px solid var(--r-brd); }
+.marca .rt.cl .ico { color: var(--r-ac); }
+.semana { position: absolute; will-change: transform, opacity; }
+.semana .cnt { display: flex; align-items: baseline; gap: 22px; margin-bottom: 40px; }
+.semana .cnt b { font: 800 210px/0.9 var(--sans); letter-spacing: -.05em; color: var(--r-fg); font-variant-numeric: tabular-nums; }
+.semana .cnt span { font: 600 44px var(--sans); color: var(--r-mut); }
+.semana .trk { position: relative; height: 150px; }
+.semana .lin0, .semana .lin1 { position: absolute; left: 50px; top: 38px; height: 8px; border-radius: 4px; }
+.semana .lin0 { right: 50px; background: var(--r-lin); }
+.semana .lin1 { background: var(--r-ac); width: 0; }
+.semana .dia { position: absolute; top: 0; width: 100px; margin-left: -50px; text-align: center; }
+.semana .dia i { display: block; width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; background: var(--r-card); border: 2px solid var(--r-brd);
+  display: grid; place-items: center; font-style: normal; font-size: 40px; color: var(--r-mut); }
+.semana .dia.on i { background: var(--r-ac); border-color: var(--r-ac); color: var(--r-bg); }
+.semana .dia span { font: 600 30px var(--sans); color: var(--r-mut); }
+.semana .dia.on span { color: var(--r-fg); }
+.frase { position: absolute; color: var(--r-fg); }
+.frase .fl { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px; margin-bottom: 6px; }
+.frase .w { display: inline-block; opacity: 0; will-change: transform, opacity, filter; }
+.frase .p { font: 600 64px/1.15 var(--sans); }
+.frase .g { font: 800 168px/0.98 var(--sans); letter-spacing: -.05em; }
+.frase .x { font: 800 168px/0.98 var(--sans); letter-spacing: -.05em; color: var(--r-ac); }
 svg.app { display: inline-block; flex: none; }
 #palco { position: absolute; inset: 0; }
 body.cin #palco { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px); mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px); }
@@ -172,13 +206,13 @@ body.cin #palco { -webkit-mask-image: linear-gradient(to bottom, transparent 0, 
 svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
 /* tela */
 /* legenda cinética (13/11, referência DfpzfXXSRmf): uma tela por frase, no alto, à esquerda; palavras de ligação pequenas,
-   palavra-chave enorme em negrito, palavra de impacto na serifada da marca em musgo; cada palavra entra desfocada e fica nítida */
+   palavra-chave enorme em negrito, palavra de impacto em negrito musgo (sem serifada, Diego 13/11); cada palavra entra desfocada e fica nítida */
 #lc { position: absolute; left: 84px; right: 84px; top: 250px; height: 420px; color: var(--r-fg); }
 #lc .ln { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .26em; font-size: 54px; }
 #lc .w { display: inline-block; opacity: 0; will-change: transform, opacity, filter; transform-origin: 0 80%; }
 #lc .p { font: 600 54px/1.2 var(--sans); letter-spacing: -.01em; }
 #lc .g { font: 700 112px/1.0 var(--sans); letter-spacing: -.035em; }
-#lc .x { font: 400 124px/1.0 var(--serif); color: var(--r-ac); letter-spacing: -.01em; }
+#lc .x { font: 800 116px/1.0 var(--sans); color: var(--r-ac); letter-spacing: -.04em; }
 #lc .ln.big { margin: 4px 0 12px -4px; font-size: 112px; column-gap: .22em; }
 #lc .ico2 { display: inline-grid; place-items: center; width: 96px; height: 96px; border-radius: 28px; margin-left: 14px; align-self: center;
   background: var(--r-tile); color: var(--paper); font-size: 54px; opacity: 0; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
@@ -319,6 +353,25 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
         return `<div class="${k}">${ico(r.ico || "user")}<span>${sw(r.txt, r.txt2)}</span>${r.risca ? '<i class="rx"></i>' : ""}</div>`; };
       e = el("div", "obj " + o.tipo, cab + (o.tipo === "conversa" ? `<div class="msgs">${(o.linhas || []).map(linha).join("")}</div>` : (o.linhas || []).map(linha).join("")) + '<div class="gl"></div>', { width: (o.w || 560) + "px" });
       extra.gl = e.querySelector(".gl"); extra.ris = [...e.querySelectorAll(".ri")].map((n, k) => ({ n, r: o.linhas[k] })); }
+    if (o.tipo === "midia") { const isV = /\.(webm|mp4|mov)$/i.test(o.src);
+      e = el("div", "midia" + (o.pb ? " pb" : ""), null, { width: o.w + "px", height: o.h + "px" });
+      const m = document.createElement(isV ? "video" : "img"); if (isV) { m.muted = true; m.preload = "auto"; m.playsInline = true; }
+      m.src = "../../" + o.src; if (o.pos) m.style.objectPosition = o.pos; e.appendChild(m); extra.m = m; extra.isV = isV;
+      if (o.cap) { extra.cap = el("div", "cap", tok(o.cap)); e.appendChild(extra.cap); } }
+    if (o.tipo === "marca") { e = el("div", "marca");
+      if (o.forma === "rotulo") { extra.rt = el("div", "rt" + (o.claro ? " cl" : ""), tok(o.txt)); e.appendChild(extra.rt); }
+      else { const sv = document.createElementNS(ns, "svg"); sv.setAttribute("width", 10); sv.setAttribute("height", 10); const pa = document.createElementNS(ns, "path");
+        const w = o.w, h = o.h || 0;
+        pa.setAttribute("d", o.forma === "circulo" ? `M ${w * .52} ${-h * .04} C ${w * 1.08} ${-h * .02} ${w * 1.06} ${h * 1.04} ${w * .5} ${h * 1.02} C ${-w * .06} ${h} ${-w * .08} ${h * .02} ${w * .58} ${h * .06}`
+          : `M 0 ${h} Q ${w * .5} ${h + 10} ${w} ${h - 4}`);
+        sv.appendChild(pa); e.appendChild(sv); extra.pa = pa; } }
+    if (o.tipo === "semana") { const n = o.dias.length, w = o.w || 960;
+      e = el("div", "semana", `${o.cont ? `<div class="cnt"><b>1</b><span>${o.cont}</span></div>` : ""}<div class="trk"><div class="lin0"></div><div class="lin1"></div>${o.dias.map((d, k) =>
+        `<div class="dia" style="left:${50 + (w - 100) * k / (n - 1)}px"><i>${ico(d.ico || "circle")}</i><span>${d.t}</span></div>`).join("")}</div>`, { width: w + "px" });
+      extra.dias = [...e.querySelectorAll(".dia")]; extra.l1 = e.querySelector(".lin1"); extra.num = e.querySelector(".cnt b"); extra.sw = w - 100; }
+    if (o.tipo === "frase") {
+      e = el("div", "frase", o.linhas.map((ln, a) => `<div class="fl" style="${ln.ml ? "margin-left:" + ln.ml + "px" : ""}">${ln.ws.map((w, b) => `<span class="w ${w.tam || "p"}" data-k="${a}.${b}">${tok(w.w)}</span>`).join("")}</div>`).join(""), { width: (o.w || 920) + "px" });
+      extra.ws = [...e.querySelectorAll(".w")].map(n => { const [a, b] = n.dataset.k.split(".").map(Number); return { n, w: o.linhas[a].ws[b] }; }); }
     if (o.tipo === "pasta") { const passo = o.passo || 78;
       e = el("div", "pasta", `<div class="cab">${ico(o.ico || "folder")}<span>${o.t}</span></div>`);
       const sv = document.createElementNS(ns, "svg"); sv.setAttribute("class", "arv"); sv.setAttribute("width", 10); sv.setAttribute("height", 10); e.appendChild(sv);
@@ -362,6 +415,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
   const P = (t, at, d = 0.45) => clamp((t - at) / d, 0, 1);
 
   function seek(t) {
+    const pend = [];
     // câmera + desfoque de movimento (velocidade na tela, px por quadro)
     const c = cam(t), c0 = cam(Math.max(0, t - 1 / 30));
     const vx = (c.x - c0.x) * c.z, vy = (c.y - c0.y) * c.z, vz = Math.abs(Math.log(c.z / c0.z)) * 900;
@@ -441,11 +495,25 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     for (const x of EL) { const o = x.o, ent = P(t, o.at ?? 0, .45), sai = P(t, o.sai ?? 1e9, .35);
       let on = 0; for (const [t0, t1] of o.ativo || []) on = Math.max(on, P(t, t0, .35) * (1 - P(t, t1, .45)));
       x.e.style.opacity = ease.out(ent) * (1 - sai);
-      const sc = ent ? (["pasta", "ficha", "conversa", "plano", "agenda"].includes(o.tipo) ? .96 + .04 * ease.out(ent) : o.tipo === "zona" ? .94 + .06 * ease.out(ent) : .6 + .4 * backOut(ent)) : .6;
+      const sc = ent ? (["pasta", "ficha", "conversa", "plano", "agenda", "midia", "semana", "frase", "marca"].includes(o.tipo) ? .96 + .04 * ease.out(ent) : o.tipo === "zona" ? .94 + .06 * ease.out(ent) : .6 + .4 * backOut(ent)) : .6;
       x.e.style.transform = `translateY(${(1 - ease.out(ent)) * 30}px) scale(${sc * (1 + .04 * on)})`;
       if (x.halo) { const f = (t * .7) % 1; x.halo.style.opacity = on * (1 - f); x.halo.style.transform = `scale(${1 + .25 * f})`; }
       if (x.gl) x.gl.style.opacity = on * (o.tipo === "zona" ? .8 : .7 + .3 * Math.sin(t * 3.2));
       if (x.b) { const k = P(t, o.troca.t, .35); x.b.style.opacity = k; x.a.style.opacity = 1 - k; x.b.style.transform = `scale(${k ? backOut(k) : .5})`; }
+      if (o.tipo === "midia") { const u = clamp((t - (o.at ?? 0)) / Math.max(1, (o.sai ?? D.dur) - (o.at ?? 0)), 0, 1), kb = o.kb || [1.04, 1.14];
+        x.m.style.transform = `scale(${lerp(kb[0], kb[1], u)}) translate(${(o.pan || [0, 0])[0] * u}px, ${(o.pan || [0, 0])[1] * u}px)`;
+        if (x.isV && x.e.style.opacity > 0.001) { const d = x.m.duration || 1e9, tg = ((o.from || 0) + Math.max(0, t - (o.at ?? 0))) % d;
+          if (Math.abs(x.m.currentTime - tg) > .02) { pend.push(new Promise(r => { x.m.addEventListener("seeked", r, { once: true }); setTimeout(r, 2500); })); x.m.currentTime = tg; } }
+        if (x.cap) { const q = P(t, o.capAt ?? (o.at ?? 0) + .5, .35); x.cap.style.opacity = q; x.cap.style.transform = `translateY(${(1 - ease.out(q)) * 14}px)`; } }
+      if (o.tipo === "marca") { const q = P(t, o.at ?? 0, o.forma === "rotulo" ? .35 : .55);
+        if (x.rt) { x.rt.style.transform = `scale(${q ? .6 + .4 * backOut(q) : .6})`; if (o.pisca) { let on = 0; for (const [a0, a1] of o.pisca) if (t >= a0 && t < a1) on = .5 + .5 * Math.cos((t - a0) * 7); x.rt.style.boxShadow = on ? `0 0 0 ${6 * on}px var(--r-glow)` : ""; } }
+        if (x.pa) { if (!x.len) x.len = x.pa.getTotalLength() || 1; x.pa.style.strokeDasharray = x.len; x.pa.style.strokeDashoffset = x.len * (1 - ease.inOut(q)); x.e.style.transform = "none"; } }
+      if (o.tipo === "semana") { const B = o.barra || [{ t: 0, p: 0 }]; let pv = B[0].p;
+        for (let k = 1; k < B.length; k++) if (t >= B[k].t) pv = lerp(B[k - 1].p, B[k].p, ease.inOut(clamp((t - B[k].t) / (B[k].dur || .8), 0, 1)));
+        const n = o.dias.length; x.l1.style.width = (x.sw * clamp(pv, 0, n - 1) / (n - 1)) + "px";
+        x.dias.forEach((d, k) => d.classList.toggle("on", pv >= k - .05)); if (x.num) x.num.textContent = Math.round(pv) + (o.contMais || 0); }
+      if (o.tipo === "frase") for (const { n, w } of x.ws) { const big = w.tam === "g" || w.tam === "x", p = P(t, w.at - .03, big ? .32 : .22);
+        n.style.opacity = ease.out(p); n.style.filter = `blur(${((1 - ease.out(p)) * (big ? 18 : 9)).toFixed(1)}px)`; n.style.transform = `translateY(${(1 - ease.out(p)) * (big ? 34 : 14)}px)`; }
       for (const { n, r } of x.ris || []) { const p = P(t, r.at ?? o.at ?? 0, .4);
         n.style.opacity = ease.out(p) * (r.some ? 1 - P(t, r.some, .3) : 1); n.style.transform = `translateY(${(1 - ease.out(p)) * 16}px)`;
         const rx = n.querySelector(".rx"); if (rx) rx.style.transform = `scaleX(${ease.inOut(P(t, r.risca, .45))})`;
@@ -502,6 +570,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
       $("#marca").style.opacity = ease.out(P(t, a + 1.6, .6));
     }
     Cauly.grain($("#grain"), Math.floor(t * 12), .035);
+    if (pend.length) return Promise.all(pend);
   }
   const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; $("#frame").appendChild(g);
   await Cauly.stage({ width: W, height: H, duration: D.dur, fps: 30, seek, posterAt: D.poster ?? 4 });

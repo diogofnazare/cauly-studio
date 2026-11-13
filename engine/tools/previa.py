@@ -32,6 +32,9 @@ def main():
         rot, brief, *aud = v.split(":")
         dst = out / brief; dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy(RAIZ / brief, dst)
         b = json.loads((RAIZ / brief).read_text())
+        for o in b.get("rede", []):                       # vídeos e fotos das linguagens de b-roll e foto anotada
+            if o.get("src") and not (out / o["src"]).exists():
+                d = out / o["src"]; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy((RAIZ / o["src"]).resolve(), d)
         item = {"rot": rot, "src": f"{a.template}/index.html?render=1&data=../../{brief}", "dur": b["dur"],
                 "sons": [{"t": s["t"], "f": s["f"], "g": s["g"], "por": s.get("por", "")} for s in b.get("sons", []) if not s["f"].startswith("ambiente")],
                 "telas": [{"t": w["t"], "txt": w["w"]} for w in b.get("legenda", []) if w.get("tela") or w.get("novo")]}
