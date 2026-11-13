@@ -1,3 +1,4 @@
-Rodadas 1 a 8 de sites nutricao.info concluídas em 13/11 (cerca de 977 sites ativos lidos).
-Rodada 8 (13/11 tarde): 30 buscas com pausa de 8 s, sem captcha. Cidades pequenas esgotando (0 a 5 inéditos);
-páginas 2 das capitais ainda trazem 3 a 7 inéditos cada. Próximo: páginas 2 e 3 das capitais e das cidades médias.
+Rodadas 1 a 9 de sites nutricao.info concluídas em 13/11 (cerca de 1.021 sites ativos lidos).
+Rodada 9: Google pediu captcha na 13ª busca (bem mais cedo que antes). Descanso de mais de um dia antes de novas buscas.
+Faltam: páginas 2 de Belém, São Luís, Cuiabá, Campo Grande, Aracaju, Recife (não leu), Niterói, Santos, Londrina,
+Uberlândia, Juiz de Fora, Joinville; página 3 de João Pessoa, Ribeirão Preto, Campinas; páginas 3+ de SP, Fortaleza, Brasília.
