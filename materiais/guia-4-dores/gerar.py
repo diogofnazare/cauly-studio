@@ -198,6 +198,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 
 .final .qr { width: 40mm; height: 40mm; background: var(--paper); padding: 3mm; border-radius: 2.4mm; }
 .final .form b { font-size: 13pt; }
 .final .form p { font-size: 9.4pt; color: var(--green-soft); margin-top: 2mm; line-height: 1.45; }
+.final .btn { display:inline-block; margin-top: 4mm; background: var(--green-soft); color: var(--ink); font-weight: 600; font-size: 10pt; padding: 2.6mm 5mm; border-radius: 10mm; text-decoration: none; }
 .final .passos3 { display:flex; gap: 4mm; margin-top: 4mm; font-size: 8pt; color: var(--paper); }
 .final .passos3 span { display:flex; align-items:center; gap: 1.4mm; }
 .final .passos3 .ic { width: 4mm; height: 4mm; color: var(--green-soft); }
@@ -443,7 +444,8 @@ P.append(f'''<section class="page final">{LL}
   <p class="sub">Estamos desenvolvendo uma camada que deixa esse contexto pronto antes de cada consulta, junto com o software que você já usa.</p>
   <div class="form"><div class="qr">{qr}</div>
     <div><b>Entre na lista de espera</b><p>Um grupo pequeno de nutricionistas está testando. Deixe seu nome e o software que você usa.</p>
-      <div class="passos3"><span>{ic("camera")}Aponte a câmera</span><span>{ic("file-text")}Preencha em 1 min</span><span>{ic("send")}A gente te avisa</span></div></div>
+      <a class="btn" href="https://docs.google.com/forms/d/1_MSA_NZD6dfOQrz9hs2GQ_FftaNhvjCLPTIQJ36oo1s/viewform">Entrar na lista de espera</a>
+      <div class="passos3"><span>{ic("camera")}Toque ou aponte a câmera</span><span>{ic("file-text")}Preencha em 1 min</span><span>{ic("send")}A gente te avisa</span></div></div>
   </div>
 </section>''')
 
