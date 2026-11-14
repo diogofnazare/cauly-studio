@@ -5,9 +5,10 @@ plataforma e vídeos narrados) **em código**, com uma única identidade. Funcio
 qualquer agente que leia este arquivo / `AGENTS.md`.
 
 ## Escopo do conteúdo (Diego, 02/11/2026: vale acima de tudo abaixo)
-Todo conteúdo, e principalmente os **Reels narrados de topo de funil**, fala só de duas dores da nutricionista:
+Todo conteúdo, e principalmente os **Reels narrados de topo de funil**, fala só de três dores da nutricionista (a 3ª entrou em 14/11, pelas calls):
 1. **Não ter o contexto clínico da paciente na hora de prescrever** (o que ela contou ficou no caderno, no WhatsApp, na memória).
 2. **A prescrição demora demais** (modelo de outra paciente, troca, refaz quantidade, confere, refaz de novo).
+3. **A paciente some entre uma consulta e outra** (retorno esquecido, plano que não renova, paciente que desanima e para).
 A nutricionista é a protagonista; a dor é a história. **Nunca** falar da plataforma (telas, demo, recursos, "na Cauly"),
 de exames ou de outros temas. A Cauly aparece só na logo do fim e no convite. Fecho: "Você também tem esse problema?
 A gente quer resolver isso." + convite para poucas nutris testarem, pelo direct. Voz: ElevenLabs (Carla, Fernanda)
