@@ -110,7 +110,7 @@ def rotina2(F, fit, pal):
     ag = {"tipo": "agenda", "x": X, "y": y, "w": W, "ico": "calendar-days", "t": "Hoje", "s": "agenda da nutri", "at": F[1] - 0.3, "linhas": [
         {"ico": "sun", "txt": "08:00 · a paciente", "ac": True, "at": F[1] - 0.1},
         *[{"ico": "user", "txt": f"{h} · {c}", "at": F[2] + 0.2 + 0.18 * k} for k, (h, c) in
-          enumerate([("09:30", "consulta"), ("11:00", "retorno"), ("14:00", "consulta"), ("16:30", "retorno"), ("18:00", "consulta")])],
+          enumerate([("10:00", "consulta"), ("14:00", "retorno"), ("17:00", "consulta")])],
         {"ico": "moon", "txt": "21:00 · plano da paciente", "cls": "noite", "at": F[1] + 0.6, "pisca": [[F[1] + 0.9, F[2]]]}]}
     a0, a1, a2, a3 = caixa(ag); y = a3 + 200
     m4 = M(V + "mao-anota.webm", X, y, W, H, F[3] - 0.3, kb=[1.0, 1.1], cap="{ico:pencil-line} entre uma consulta e outra", capAt=F[3] + 0.5); y4 = y; y += H + 200
@@ -124,12 +124,12 @@ def rotina2(F, fit, pal):
     m6 = M(V + "noite-notebook.webm", X, y, W, H, F[5] - 0.3, kb=[1.0, 1.06], cap="{ico:moon} 21:00", capAt=F[5] + 0.3); y6 = y; y += H + 200
     pl = DOC(X, y, W, H, F[5] + 1.2, [
         {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "380 kcal", "at": F[5] + 1.4, "itens": [
-            {"a": "Pão integral", "q": "50 g", "c": "2 fatias"}, {"a": "Ovo mexido", "q": "100 g", "c": "2 unidades"}]},
+            {"a": "Pão integral", "q": "50 g", "c": "2 fatias"}]},
         {"h": "?", "nome": "Pré-treino", "ico": "dumbbell", "kcal": "", "at": F[5] + 1.8, "itens": [
-            {"a": "não lembra o horário", "q": "?", "c": "?", "hl": [F[6] - 0.1, F[7] - 0.3]}]},
+            {"a": "horário?", "q": "?", "c": "?", "hl": [F[6] - 0.1, F[7] - 0.3]}]},
         {"h": "?", "nome": "Jantar", "ico": "moon", "kcal": "", "at": F[5] + 2.2, "itens": [
-            {"a": "não lembra", "q": "?", "c": "?", "hl": [F[6] + 0.2, F[7] - 0.3]}]}],
-        resumo=["montado às 21:00", "de memória"], entregue="Montado à noite, de memória")
+            {"a": "o que ela janta?", "q": "?", "c": "?", "hl": [F[6] + 0.2, F[7] - 0.3]}]}],
+        paciente="Paciente · 34 anos", entregue="Montado às 21:00, de memória")
     yp = y; y += H + 200
     m8 = M(Fo + "plano-na-consulta.jpg", X, y, W, H, F[7] - 0.3, kb=[1.0, 1.0]); y8 = y
     mk = [R("queixa: cansaço", X + 40, y4 + 60, F[3] + 1.6, claro=True), R("objetivo: emagrecer", X + 40, y4 + 150, F[3] + 2.2, claro=True),
@@ -214,18 +214,16 @@ def doc_y(d, r, k=None):
 
 def pao2(F, fit, pal):
     co = {"tipo": "ficha", "x": -440, "y": -1200, "w": 880, "ico": "message-circle", "t": "Consulta", "s": "60 min de conversa", "at": -1, "linhas": [
-        {"l": "min 03", "v": "café com leite e pão na chapa", "at": 0.15},
-        {"l": "min 18", "v": "pão todo dia de manhã", "at": 0.35},
-        {"l": "min 34", "v": "o integral eu não gosto", "at": 0.55},
-        {"l": "min 47", "v": "à noite, às vezes, pão de novo", "at": 0.75},
-        {"l": "min 58", "v": "sem pão eu fico com fome", "at": 0.95}]}
+        {"l": "min 03", "v": "pão na chapa todo dia", "at": 0.3},
+        {"l": "min 34", "v": "o integral eu não gosto", "at": 1.0},
+        {"l": "min 58", "v": "sem pão eu fico com fome", "at": 1.7}]}
     c0, c1, c2, c3 = caixa(co)
     an = {"tipo": "ficha", "x": -440, "y": c3 + 140, "w": 880, "ico": "clipboard-list", "t": "Anotação", "s": "o que ficou", "at": F[1] - 0.1, "linhas": [
         {"l": "café", "v": "pão", "ac": True, "at": F[1] + 1.0}]}
     a0, a1, a2, a3 = caixa(an); ya = linha_y(an, 0)
     div = R("{ico:arrow-down} 60 min viram 1 palavra", -250, c3 + 40, F[1] + 0.4, claro=True, sai=F[2])
     fo1 = {"tipo": "foco", "x": -420, "y": round(ya - 50), "w": 840, "h": 100, "at": F[1] + 1.5, "sai": F[2] + 0.2}
-    ba = {"tipo": "balanca", "x": -300, "y": a3 + 160, "w": 600, "esq": "{ico:scissors} cortar", "dir": "{ico:repeat} trocar", "at": F[2] + 1.2, "esqAt": F[2] + 2.0, "dirAt": F[2] + 2.8,
+    ba = {"tipo": "balanca", "x": -300, "y": a3 + 160, "w": 600, "esq": "{ico:scissors} cortar", "dir": "{ico:repeat} trocar", "at": F[2] + 0.3, "esqAt": F[2] + 2.0, "dirAt": F[2] + 2.8,
           "incl": [{"t": 0, "a": 0}, {"t": F[2] + 2.3, "a": -11, "dur": 0.7}, {"t": F[2] + 3.1, "a": 11, "dur": 0.7},
                    {"t": F[2] + 3.9, "a": -6, "dur": 0.6}, {"t": F[2] + 4.5, "a": 4, "dur": 0.6}, {"t": F[3] - 0.1, "a": 0, "dur": 0.5}]}
     b0, b3 = ba["y"], ba["y"] + 720
@@ -236,38 +234,34 @@ def pao2(F, fit, pal):
         {"txt": "Bom dia! Já te mando o plano", "me": True, "h": "09:12", "lido": True},
         {"txt": "Obrigada!", "h": "09:13"},
         {"txt": "Oi! Sobre o pão: era para cortar ou só trocar?", "me": True, "h": "21:14", "at": F[3] + 0.4}], status="visto por último hoje às 18:02")
-    ss = R("{ico:clock} sem resposta", 40, yc + hc - 520, F[3] + 1.6, claro=True, sai=F[5])
+    ss = R("{ico:clock} sem resposta", 40, yc + hc - 520, F[3] + 1.0, claro=True, sai=F[5])
     # plano alimentar de verdade, parado no café da manhã
-    caf = {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "380 kcal", "at": F[3] + 2.0, "itens": [
-        {"a": "Pão", "q": "?", "c": "?", "hl": [F[3] + 2.4, F[5] + 2.6], "troca": {"t": F[5] + 1.6, "a": "Pão francês na chapa", "q": "50 g", "c": "1 unidade"}},
-        {"a": "Café com leite", "q": "200 ml", "c": "1 xícara"}, {"a": "Mamão", "q": "150 g", "c": "1 fatia média"}],
+    caf = {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "380 kcal", "at": F[3] + 1.5, "itens": [
+        {"a": "Pão", "q": "?", "c": "?", "hl": [F[3] + 1.9, F[5] + 2.6], "troca": {"t": F[5] + 1.6, "a": "Pão francês na chapa", "q": "50 g", "c": "1 unidade"}},
+        {"a": "Café com leite", "q": "200 ml", "c": "1 xícara"}],
         "obs": "da consulta: não gosta de integral; sem pão fica com fome", "obsAt": F[5] + 2.0}
-    jan = {"h": "20:00", "nome": "Jantar", "ico": "moon", "kcal": "450 kcal", "at": F[3] + 2.2, "itens": [
-        {"a": "Arroz branco", "q": "100 g", "c": "3 col. sopa"}, {"a": "Frango grelhado", "q": "120 g", "c": "1 filé médio"},
-        {"a": "Pão (às vezes)", "q": "25 g", "c": "meia unidade", "at": F[5] + 2.3, "hl": [F[5] + 2.4, 99]}]}
     yd = yc + hc + 140
-    pl = DOC(-380, yd, 760, 980, F[3] + 1.8, [caf, jan], resumo=["~1.600 kcal", "5 refeições", "rascunho"], selo={"t": F[5] + 2.9, "txt": "Enviado"})
+    pl = DOC(-380, yd, 760, 640, F[3] + 1.3, [caf], selo={"t": F[5] + 2.9, "txt": "Enviado"}, paciente="Paciente · 34 anos", entregue="Rascunho")
     y_pao = doc_y(pl, 0, 0)
-    fo2 = {"tipo": "foco", "x": -380, "y": round(y_pao - 40), "w": 760, "h": 80, "at": F[3] + 2.6, "sai": F[4] + 0.1}
+    fo2 = {"tipo": "foco", "x": -380, "y": round(y_pao - 40), "w": 760, "h": 80, "at": F[3] + 2.0, "sai": F[4] + 0.1}
     sc = {"tipo": "scan", "x": c0, "y": c2, "w": c1 - c0, "h": c3 - c2, "at": F[0] + 0.9, "dur": 1.6}
     LN = [{"pts": [[440, linha_y(co, k)], [490 + 30 * j, linha_y(co, k)], [490 + 30 * j, yy], [382, yy]], "at": F[5] + 0.15 + 0.2 * j, "dur": 1.1,
-           "cor": "acento", "ponto": False} for j, (k, yy) in enumerate([(0, y_pao), (1, y_pao), (2, y_pao), (3, doc_y(pl, 1, 2)), (4, y_pao)])]
+           "cor": "acento", "ponto": False} for j, (k, yy) in enumerate([(0, y_pao), (1, y_pao), (2, y_pao)])]
     tom = [(0, fit(-440, 440, c2, c2 + 380, zmax=1.5)), (F[0] + 0.8, fit(-440, 440, c2, c3, zmax=1.3)),
-           (F[1] - 0.1, fit(-440, 440, c2 + 120, a3, zmax=1)), (F[1] + 1.4, fit(-440, 440, ya - 90, ya + 90, zmax=1.6)),
-           (F[1] + 2.0, fit(-440, 200, ya - 70, ya + 60, zmax=2.0)),
-           (F[2] + 1.0, fit(-470, 470, b0 - 40, b3, zmax=1.3)),
-           (F[3] - 0.25, fit(-380, 380, yc + hc - 700, yc + hc - 60, zmax=1.15)), (F[3] + 0.5, fit(-200, 380, yc + hc - 520, yc + hc - 120, zmax=1.55)),
-           (F[3] + 1.8, fit(-380, 380, yd, yd + 640, zmax=1.2)), (F[3] + 2.5, fit(-380, 380, y_pao - 200, y_pao + 200, zmax=1.5)),
-           (F[4] + 0.1, fit(-440, 440, a2, b3, zmax=1)), (F[5] - 0.1, fit(-440, 620, c2, c3, zmax=1.1)), (F[5] + 1.0, fit(-380, 380, yd + 150, doc_y(pl, 1) - 40, zmax=1.3)), (F[5] + 2.2, fit(-380, 380, doc_y(pl, 1) - 60, yd + 980, zmax=1.3)), (F[5] + 2.8, fit(-380, 380, yd, yd + 600, zmax=1.2))]
+           (F[1] - 0.1, fit(-440, 440, c2 + 120, a3, zmax=1)), (F[1] + 1.4, fit(-440, 200, ya - 80, ya + 70, zmax=1.9)),
+           (F[2] + 0.15, fit(-470, 470, b0 - 40, b3, zmax=1.3)),
+           (F[3] - 0.25, fit(-200, 380, yc + hc - 560, yc + hc - 120, zmax=1.5)),
+           (F[3] + 1.4, fit(-380, 380, y_pao - 260, y_pao + 220, zmax=1.4)),
+           (F[4] + 0.1, fit(-440, 440, a2, b3, zmax=1)), (F[5] - 0.1, fit(-440, 620, c2, c3, zmax=1.1)), (F[5] + 1.0, fit(-380, 380, yd, yd + 640, zmax=1.3))]
     ev = [(0.05, "impacto-494833", -12, "abre na consulta de uma hora"),
           (F[0] + 0.9, "riser-415195", -16, "scan da conversa inteira", {"d": 1.6, "fade": 0.2}),
           (F[1] - 0.1, "transicao-561933", -16, "divide: conversa em cima, anotação embaixo"),
           (F[1] + 1.0, "escrita-84424", -12, "uma palavra só", {"d": 0.5, "fade": 0.12}),
-          (F[2] + 1.2, "transicao-383769", -16, "entra a balança"),
+          (F[2] + 0.2, "transicao-383769", -16, "entra a balança"),
           (F[2] + 2.3, "objeto-91925", -14, "pesa: cortar"), (F[2] + 3.1, "objeto-91925", -15, "pesa: trocar"),
           (F[3] + 0.4, "celular-37619", -14, "mensagem enviada no WhatsApp"),
-          (F[3] + 1.6, "erro-126627", -20, "sem resposta"),
-          (F[3] + 2.0, "objeto-336933", -15, "o plano parado no café da manhã"),
+          (F[3] + 1.0, "erro-126627", -20, "sem resposta"),
+          (F[3] + 1.5, "objeto-336933", -15, "o plano parado no café da manhã"),
           (F[4] + 0.1, "transicao-376875", -15, "volta para o pão e a balança"),
           (F[5] + 0.2, "riser-327342", -16, "a consulta desce até o plano", {"d": 1.0, "fade": 0.15}),
           (F[5] + 1.6, "destaque-487898", -15, "o pão entra do jeito dela"),
@@ -433,14 +427,12 @@ def linha_tempo(F, fit, pal):
     # terça: o modelo de outra paciente
     pl = DOC(X(1) - 380, -330, 760, 460, F[1] - 0.45, [
         {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "380 kcal", "at": F[1] - 0.1, "itens": [
-            {"a": "Pão francês", "q": "50 g", "c": "1 unidade", "risca": F[8] + 1.4, "hl": [F[3] + 0.3, F[3] + 1.9]}, {"a": "Ovo mexido", "q": "100 g", "c": "2 unidades", "risca": F[8] + 1.55},
-            {"a": "Mamão", "q": "150 g", "c": "1 fatia média", "risca": F[8] + 1.7}]},
+            {"a": "Pão francês", "q": "50 g", "c": "1 unidade", "risca": F[8] + 1.4, "hl": [F[3] + 0.3, F[3] + 1.9]}, {"a": "Ovo mexido", "q": "100 g", "c": "2 unidades", "risca": F[8] + 1.55}]},
         {"h": "12:30", "nome": "Almoço", "ico": "utensils", "kcal": "520 kcal", "at": F[1] + 0.2, "itens": [
-            {"a": "Frango grelhado", "q": "120 g", "c": "1 filé médio", "hl": [F[2] + 0.5, F[3]], "troca": {"t": F[2] + 0.7, "q": "150 g", "c": "1 filé grande"}},
-            {"a": "Arroz branco", "q": "120 g", "c": "4 col. sopa", "hl": [F[3] + 0.9, F[3] + 1.9]}]},
+            {"a": "Frango grelhado", "q": "120 g", "c": "1 filé médio", "hl": [F[2] + 0.5, F[3]], "troca": {"t": F[2] + 0.7, "q": "150 g", "c": "1 filé grande"}}]},
         {"h": "16:00", "nome": "Lanche", "ico": "apple", "kcal": "180 kcal", "at": F[1] + 0.5, "itens": [
             {"a": "Iogurte natural", "q": "170 g", "c": "1 pote", "hl": [F[2] + 0.8, F[3]], "troca": {"t": F[2] + 1.0, "q": "200 g", "c": "1 pote grande"}}]}],
-        kicker="Modelo de outra paciente", titulo="Plano alimentar", paciente="Base copiada de outra paciente", entregue="Em ajuste para a paciente nova", rolar=[{"t": F[2] - 0.6, "y": 330, "dur": 0.7}, {"t": F[3] - 0.2, "y": 150, "dur": 0.6}, {"t": F[4] - 0.4, "y": 0, "dur": 0.5}])
+        kicker="Modelo de outra paciente", titulo="Plano alimentar", paciente="Copiado de outra paciente", entregue="Em ajuste", rolar=[{"t": F[2] - 0.6, "y": 330, "dur": 0.7}, {"t": F[3] - 0.2, "y": 150, "dur": 0.6}, {"t": F[4] - 0.4, "y": 0, "dur": 0.5}])
     scn = {"tipo": "scan", "x": X(1) - 380, "y": -330, "w": 760, "h": 460, "at": F[3] + 0.1, "dur": 1.6}
     refaz = R("{ico:repeat} de novo", X(1) + 150, 40, F[3] + 1.4, sai=F[4] - 0.2)
     # quarta: refaz

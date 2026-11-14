@@ -25,91 +25,91 @@
   {
    "t": 2.52,
    "x": 0,
-   "y": 1400,
+   "y": 1322,
    "z": 1.0
   },
   {
    "t": 6.7,
    "x": 0,
-   "y": 1400,
+   "y": 1322,
    "z": 1.04,
    "curva": "out"
   },
   {
    "t": 7.25,
    "x": 0,
-   "y": 2379,
+   "y": 2225,
    "z": 1.0
   },
   {
    "t": 11.08,
    "x": 0,
-   "y": 2379,
+   "y": 2225,
    "z": 1.04,
    "curva": "out"
   },
   {
    "t": 11.63,
    "x": 0,
-   "y": 3256,
+   "y": 3102,
    "z": 1.0
   },
   {
    "t": 13.91,
    "x": 0,
-   "y": 3256,
+   "y": 3102,
    "z": 1.04,
    "curva": "out"
   },
   {
    "t": 14.46,
    "x": 0,
-   "y": 4134,
+   "y": 3980,
    "z": 1.0
   },
   {
    "t": 15.16,
    "x": 0,
-   "y": 4134,
+   "y": 3980,
    "z": 1.04,
    "curva": "out"
   },
   {
    "t": 15.71,
    "x": 0,
-   "y": 5234,
+   "y": 5080,
    "z": 1.0
   },
   {
    "t": 19.88,
    "x": 0,
-   "y": 5234,
+   "y": 5080,
    "z": 1.04,
    "curva": "out"
   },
   {
    "t": 20.43,
    "x": 0,
-   "y": 6334,
+   "y": 6180,
    "z": 1.0
   },
   {
    "t": 21.43,
    "x": 0,
-   "y": 6334,
+   "y": 6180,
    "z": 1.04,
    "curva": "out"
   },
   {
    "t": 21.98,
    "x": 0,
-   "y": 6394,
+   "y": 6240,
    "z": 1.0
   },
   {
    "t": 25.44,
    "x": 0,
-   "y": 6394,
+   "y": 6240,
    "z": 1.04,
    "curva": "out"
   }
@@ -149,28 +149,18 @@
     },
     {
      "ico": "user",
-     "txt": "09:30 · consulta",
+     "txt": "10:00 · consulta",
      "at": 5.49
     },
     {
      "ico": "user",
-     "txt": "11:00 · retorno",
+     "txt": "14:00 · retorno",
      "at": 5.67
     },
     {
      "ico": "user",
-     "txt": "14:00 · consulta",
+     "txt": "17:00 · consulta",
      "at": 5.8500000000000005
-    },
-    {
-     "ico": "user",
-     "txt": "16:30 · retorno",
-     "at": 6.03
-    },
-    {
-     "ico": "user",
-     "txt": "18:00 · consulta",
-     "at": 6.21
     },
     {
      "ico": "moon",
@@ -190,7 +180,7 @@
    "tipo": "midia",
    "src": "assets/acervo/video/pexels/rotina/mao-anota.webm",
    "x": -456,
-   "y": 1959,
+   "y": 1805,
    "w": 912,
    "h": 900,
    "at": 7.2,
@@ -204,7 +194,7 @@
   {
    "tipo": "ficha",
    "x": -456,
-   "y": 3059,
+   "y": 2905,
    "w": 912,
    "ico": "clipboard-list",
    "t": "Ficha",
@@ -263,7 +253,7 @@
    "tipo": "midia",
    "src": "assets/acervo/video/pexels/rotina/noite-notebook.webm",
    "x": -456,
-   "y": 3714.0,
+   "y": 3560.0,
    "w": 912,
    "h": 900,
    "at": 14.41,
@@ -277,7 +267,7 @@
   {
    "tipo": "documento",
    "x": -456,
-   "y": 4814.0,
+   "y": 4660.0,
    "w": 912,
    "h": 900,
    "at": 15.91,
@@ -293,11 +283,6 @@
        "a": "Pão integral",
        "q": "50 g",
        "c": "2 fatias"
-      },
-      {
-       "a": "Ovo mexido",
-       "q": "100 g",
-       "c": "2 unidades"
       }
      ]
     },
@@ -309,7 +294,7 @@
      "at": 16.51,
      "itens": [
       {
-       "a": "não lembra o horário",
+       "a": "horário?",
        "q": "?",
        "c": "?",
        "hl": [
@@ -327,7 +312,7 @@
      "at": 16.91,
      "itens": [
       {
-       "a": "não lembra",
+       "a": "o que ela janta?",
        "q": "?",
        "c": "?",
        "hl": [
@@ -338,17 +323,14 @@
      ]
     }
    ],
-   "resumo": [
-    "montado às 21:00",
-    "de memória"
-   ],
-   "entregue": "Montado à noite, de memória"
+   "paciente": "Paciente · 34 anos",
+   "entregue": "Montado às 21:00, de memória"
   },
   {
    "tipo": "midia",
    "src": "assets/acervo/foto/pexels/rotina/plano-na-consulta.jpg",
    "x": -456,
-   "y": 5914.0,
+   "y": 5760.0,
    "w": 912,
    "h": 900,
    "at": 20.38,
@@ -362,7 +344,7 @@
    "forma": "rotulo",
    "txt": "queixa: cansaço",
    "x": -416,
-   "y": 2019,
+   "y": 1865,
    "at": 9.1,
    "claro": true
   },
@@ -371,7 +353,7 @@
    "forma": "rotulo",
    "txt": "objetivo: emagrecer",
    "x": -416,
-   "y": 2109,
+   "y": 1955,
    "at": 9.7,
    "claro": true
   },
@@ -379,7 +361,7 @@
    "tipo": "marca",
    "forma": "circulo",
    "x": -234,
-   "y": 6274.0,
+   "y": 6120.0,
    "w": 426,
    "h": 470,
    "at": 21.58
@@ -389,7 +371,7 @@
    "forma": "rotulo",
    "txt": "{ico:sun} o plano sai na consulta",
    "x": -220,
-   "y": 6854.0,
+   "y": 6700.0,
    "at": 22.18
   }
  ],
@@ -399,11 +381,11 @@
    "pts": [
     [
      -20,
-     6748.0
+     6594.0
     ],
     [
      -20,
-     6854.0
+     6700.0
     ]
    ],
    "at": 21.88,

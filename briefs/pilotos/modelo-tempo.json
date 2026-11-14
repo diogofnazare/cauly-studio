@@ -278,12 +278,6 @@
        "q": "100 g",
        "c": "2 unidades",
        "risca": 22.94
-      },
-      {
-       "a": "Mamão",
-       "q": "150 g",
-       "c": "1 fatia média",
-       "risca": 23.09
       }
      ]
     },
@@ -307,15 +301,6 @@
         "q": "150 g",
         "c": "1 filé grande"
        }
-      },
-      {
-       "a": "Arroz branco",
-       "q": "120 g",
-       "c": "4 col. sopa",
-       "hl": [
-        10.93,
-        11.93
-       ]
       }
      ]
     },
@@ -345,8 +330,8 @@
    ],
    "kicker": "Modelo de outra paciente",
    "titulo": "Plano alimentar",
-   "paciente": "Base copiada de outra paciente",
-   "entregue": "Em ajuste para a paciente nova",
+   "paciente": "Copiado de outra paciente",
+   "entregue": "Em ajuste",
    "rolar": [
     {
      "t": 7.84,
@@ -429,6 +414,7 @@
    }
   }
  ],
+ "video": false,
  "linhas": [
   {
    "pts": [
