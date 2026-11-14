@@ -23,6 +23,20 @@
    "foco": "50% 40%",
    "a": "O plano saiu com **iogurte no café.**",
    "b": "Não foi descuido. A informação só não estava ali na hora."
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/fotos/pexels/5185088.jpg",
+   "foco": "50% 50%",
+   "a": "No retorno, ela perguntou **por que o iogurte.**",
+   "b": "A informação existia. Só não estava onde a nutri precisava."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/30149857-jpg.jpg",
+   "foco": "50% 45%",
+   "titulo": "Você também já\nprescreveu sem\no contexto?",
+   "cta": "Chama a gente no direct"
   }
  ]
 }

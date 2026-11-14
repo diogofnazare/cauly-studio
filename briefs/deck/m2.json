@@ -27,6 +27,22 @@
    "fotoB": "assets/fotos/pexels/28587503.jpg",
    "focoB": "50% 40%",
    "b": "E ela achou que\ntinha desistido sozinha."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/3847603-jpg.jpg",
+   "focoA": "50% 50%",
+   "a": "O horário dela\nfoi para outra paciente.",
+   "fotoB": "assets/fotos/pexels/30231780-jpg.jpg",
+   "focoB": "50% 50%",
+   "b": "E a mensagem de retorno\nnunca foi mandada."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/31296628-jpg.jpg",
+   "foco": "50% 45%",
+   "titulo": "Quantas pacientes\nsumiram assim?",
+   "cta": "Manda para uma colega que vive isso"
   }
  ]
 }
