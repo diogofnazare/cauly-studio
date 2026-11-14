@@ -221,6 +221,7 @@ destaque, versão clara ou escura conforme o tema.
 - **Área útil:** legenda no alto, mundo entre y 780 e 1340 (cinética) ou 230 e 1340 (sem legenda). O mundo some em degradê de
   1340 a 1450, porque a faixa de baixo fica sob a interface do Instagram. Nada que precisa ser lido mora abaixo de 1340.
 - Rótulo de um objeto (sem o remédio, com o remédio) fica encostado no topo do próprio objeto, nunca solto acima dele.
+- Tipografia sobre vídeo (modelo do Sardinha) sai **só com a legenda clara** (Diego, 14/11): no tema claro a letra escurece e some no vídeo. Esse modelo tem uma versão só.
 - Objeto real no lugar de desenho: foto de prato do ChatGPT, agenda no estilo do calendário do celular, conversa com nome e foto.
 
 ## 7. Estáticos e carrosséis

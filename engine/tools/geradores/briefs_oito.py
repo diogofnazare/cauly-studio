@@ -112,7 +112,7 @@ def montar(nome, corpo, dest, cena, cin=True, ini=0.0, janela_=None):
         nxt = tom[i + 1][0] - 0.55 if i + 1 < len(tom) else cta
         if nxt > t + 0.1: cam.append({"t": round(nxt, 3), **b, "z": round(b["z"] * 1.04, 3), "curva": "out"})
     dur = round(max(pal[-1]["t"] + 1.6, cta + 4.2), 2)
-    claro = "--claro" in sys.argv
+    claro = "--claro" in sys.argv and nome != "sardinha"   # Diego 14/11: tipografia sobre vídeo só com legenda clara (o tema claro escurece a letra)
     b = {"dur": dur, "poster": F[1] + 1, "tema": "claro" if claro else "escuro", "cy": cy,
          "legendaEstilo": "cinetica" if cin else "nenhuma", "raio": 40, "veu": 0.95, "appsCor": True, "pulsos": "acento",
          "camera": cam, "cartoes": [], "rede": rede, "video": any(o.get("fundo") for o in rede), "linhas": LN,
@@ -131,7 +131,7 @@ def montar(nome, corpo, dest, cena, cin=True, ini=0.0, janela_=None):
     som(cta + 0.9 + 0.09 * 12 + 0.15, "computador-290204", -12, "enviar no direct")
     som(cta + 1.6, "camera-390310", -12, "logo")
     b["sons"] = sorted(S, key=lambda s: s["t"])
-    out = Path(f"briefs/oito/{nome}" + ("-claro" if claro else "") + ".json"); out.parent.mkdir(exist_ok=True)
+    out = Path(f"briefs/oito/{nome}" + ("-claro" if "--claro" in sys.argv else "") + ".json"); out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(b, ensure_ascii=False, indent=1))
     print("✓", out, "dur", dur, "voz", "real" if real else "estimada", "sons", len(S), "câmera", len(cam))
 
