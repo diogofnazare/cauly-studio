@@ -29733,15 +29733,33 @@
   "ordem": 1588,
   "texto": "webdiet-curto",
   "enviado_em": "2026-11-12T14:33:00Z",
-  "etapa": "enviada",
+  "etapa": "respondeu",
   "historico": [
    {
     "etapa": "enviada",
     "em": "2026-11-12T14:33:25Z",
     "por": "auto",
     "motivo": "fila de envio"
+   },
+   {
+    "etapa": "respondeu",
+    "em": "2026-11-14T14:43:36Z",
+    "por": "auto",
+    "motivo": "leitura do contexto"
    }
-  ]
+  ],
+  "ultima_de": "ela",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "(não lida, marcada como lida por engano em 14/11)",
+    "em": "2026-11-14"
+   }
+  ],
+  "o_que_falta": "responder (Diego ou Monize)",
+  "contexto_em": "2026-11-14T14:43:36Z",
+  "ultima_em": "2026-11-14",
+  "nossas_seguidas": 0
  },
  {
   "h": "nutri.camilasiqueira",
@@ -31479,13 +31497,23 @@
   ],
   "n_nossas": 3,
   "n_dela": 1,
-  "ultima_de": "nos",
-  "ultima_em": "2026-11-12",
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-14",
   "sinais": [
    "interessada"
   ],
   "resumo": "\"quero\"; contexto enviado",
-  "lido_em": "2026-11-12T23:21:27Z"
+  "lido_em": "2026-11-12T23:21:27Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "(não lida, marcada como lida por engano em 14/11)",
+    "em": "2026-11-14"
+   }
+  ],
+  "o_que_falta": "responder (Diego ou Monize)",
+  "contexto_em": "2026-11-14T14:43:36Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "kaiquesilva.nutri",
@@ -32010,13 +32038,23 @@
   ],
   "n_nossas": 3,
   "n_dela": 3,
-  "ultima_de": "nos",
-  "ultima_em": "2026-11-13",
+  "ultima_de": "ela",
+  "ultima_em": "2026-11-14",
   "sinais": [
    "respondeu"
   ],
   "resumo": "\"vou ver o momento certo\" > explicamos",
-  "lido_em": "2026-11-13T22:00:32Z"
+  "lido_em": "2026-11-13T22:00:32Z",
+  "trecho": [
+   {
+    "de": "ela",
+    "t": "(não lida, marcada como lida por engano em 14/11)",
+    "em": "2026-11-14"
+   }
+  ],
+  "o_que_falta": "responder (Diego ou Monize)",
+  "contexto_em": "2026-11-14T14:43:36Z",
+  "nossas_seguidas": 0
  },
  {
   "h": "nutrijackelinepassos",
