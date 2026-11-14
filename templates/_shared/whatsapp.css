@@ -141,3 +141,27 @@
 .wa-de { display: block; font: 500 14px/1.3 var(--wa-font); margin-bottom: 2px; }
 .wa-im .wa-de { padding: 2px 4px 4px; }
 .wa-sb.sb2 { background: transparent; color: var(--paper); }
+
+/* agenda (tela "agenda"): visão de dia do calendário do Android */
+.gc-pg { position: absolute; left: 0; right: 0; top: 34px; bottom: 24px; background: var(--gc-bg); z-index: 3; font-family: var(--wa-font); color: var(--gc-text); }
+.gc-top { display: flex; align-items: center; height: 64px; padding: 0 16px; gap: 14px; color: var(--gc-meta); }
+.gc-top b { font: 500 22px var(--wa-font); color: var(--gc-text); margin-left: 6px; }
+.gc-top .car { margin-left: -6px; display: flex; }
+.gc-top .r { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+.gc-top .av { width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--gc-ev2) 60%, var(--gc-bg)); display: block; }
+.gc-day { height: 86px; display: flex; align-items: center; padding-left: 14px; border-bottom: 1px solid var(--gc-line); }
+.gc-day .dd { width: 58px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.gc-day small { font: 600 12px var(--wa-font); color: var(--gc-accent); letter-spacing: .04em; }
+.gc-day b { width: 44px; height: 44px; border-radius: 50%; background: var(--gc-accent); color: var(--gc-bg); display: grid; place-items: center; font: 500 22px var(--wa-font); }
+.gc-grid { position: absolute; left: 0; right: 0; bottom: 0; }
+.gc-row { position: absolute; left: 0; right: 0; }
+.gc-row small { position: absolute; left: 10px; top: -8px; width: 52px; font: 400 12px var(--wa-font); color: var(--gc-meta); }
+.gc-row i { position: absolute; left: 66px; right: 0; top: 0; border-top: 1px solid var(--gc-line); }
+.gc-ev { position: absolute; left: 70px; right: 10px; border-radius: 8px; background: var(--gc-ev); color: var(--gc-bg); padding: 6px 10px; overflow: hidden; }
+.gc-ev.c2 { background: var(--gc-ev2); }
+.gc-ev b { display: block; font: 500 14px var(--wa-font); }
+.gc-ev small { display: block; font: 400 12px var(--wa-font); opacity: .9; }
+.gc-vz { position: absolute; left: 70px; right: 10px; border-radius: 8px; border: 2px dashed var(--gc-meta); }
+.gc-now { position: absolute; left: 62px; right: 0; height: 2px; background: var(--gc-accent); }
+.gc-now i { position: absolute; left: -5px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--gc-accent); }
+.gc-fab { position: absolute; right: 18px; bottom: 22px; width: 58px; height: 58px; border-radius: 18px; background: var(--gc-fab); color: var(--gc-accent); display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.15); }

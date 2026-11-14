@@ -38,40 +38,40 @@
   {
    "t": 7.56,
    "x": -720,
-   "y": 200,
-   "z": 0.627
+   "y": 525,
+   "z": 1.438
   },
   {
    "t": 9.89,
    "x": -720,
-   "y": 200,
-   "z": 0.652,
+   "y": 525,
+   "z": 1.496,
    "curva": "out"
   },
   {
    "t": 10.44,
    "x": 0,
-   "y": 200,
-   "z": 0.627
+   "y": -8,
+   "z": 1.394
   },
   {
    "t": 12.87,
    "x": 0,
-   "y": 200,
-   "z": 0.652,
+   "y": -8,
+   "z": 1.45,
    "curva": "out"
   },
   {
    "t": 13.42,
    "x": 720,
-   "y": 200,
-   "z": 0.627
+   "y": -8,
+   "z": 1.394
   },
   {
    "t": 15.91,
    "x": 720,
-   "y": 200,
-   "z": 0.652,
+   "y": -8,
+   "z": 1.45,
    "curva": "out"
   },
   {
@@ -225,8 +225,9 @@
    "wa": {
     "tela": "chat",
     "contato": {
-     "nome": "Paciente",
-     "status": "online"
+     "nome": "Beatriz Souza",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-03.jpg"
     },
     "data": "Hoje",
     "msgs": [
@@ -237,7 +238,7 @@
      },
      {
       "k": "img",
-      "pic": "prato",
+      "src": "../../assets/acervo/foto/chatgpt/whatsapp/prato-almoco.jpg",
       "txt": "meu almoço hoje",
       "h": "12:31",
       "at": 8.36
@@ -961,8 +962,7 @@
   {
    "t": 27.84,
    "w": "problema?",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 28.48,
@@ -988,8 +988,7 @@
   {
    "t": 29.84,
    "w": "isso.",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 30.4,
@@ -1015,8 +1014,7 @@
   {
    "t": 31.28,
    "w": "poucas",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 31.68,
@@ -1031,13 +1029,13 @@
   {
    "t": 32.48,
    "w": "testar",
-   "tam": "p"
+   "tam": "p",
+   "tela": true
   },
   {
    "t": 32.8,
    "w": "o",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 32.96,
@@ -1078,8 +1076,7 @@
   {
    "t": 34.96,
    "w": "direct.",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   }
  ],
  "cta": {

@@ -51,14 +51,14 @@
   {
    "t": 8.44,
    "x": 2300,
-   "y": -90,
-   "z": 0.737
+   "y": -376,
+   "z": 0.92
   },
   {
    "t": 11.77,
    "x": 2300,
-   "y": -90,
-   "z": 0.766,
+   "y": -376,
+   "z": 0.957,
    "curva": "out"
   },
   {
@@ -94,10 +94,23 @@
    "z": 0.718
   },
   {
-   "t": 32.17,
+   "t": 25.49,
    "x": 0,
    "y": 60,
    "z": 0.747,
+   "curva": "out"
+  },
+  {
+   "t": 26.04,
+   "x": 2300,
+   "y": -376,
+   "z": 0.92
+  },
+  {
+   "t": 32.17,
+   "x": 2300,
+   "y": -376,
+   "z": 0.957,
    "curva": "out"
   }
  ],
@@ -129,10 +142,10 @@
    ],
    "cont": "desde a última consulta",
    "at": -1,
-   "contSai": 0.6,
+   "contSai": 2.24,
    "mov": [
     {
-     "t": 0.6,
+     "t": 2.24,
      "y": 560,
      "s": 0.62,
      "dur": 0.7
@@ -181,11 +194,11 @@
    "y": -260,
    "tam": 190,
    "ico": "user",
-   "at": -0.2,
+   "at": 2.64,
    "ativo": [
     [
-     0.0,
-     3.74
+     2.74,
+     4.24
     ]
    ],
    "t": "a paciente"
@@ -196,7 +209,7 @@
    "txt": "{ico:calendar-check} volta em 40 dias",
    "x": -250,
    "y": 40,
-   "at": 1.0
+   "at": 3.04
   },
   {
    "tipo": "documento",
@@ -252,45 +265,36 @@
    "claro": true
   },
   {
-   "tipo": "agenda",
-   "x": 1920,
-   "y": -420,
-   "w": 760,
-   "ico": "calendar-days",
-   "t": "Dia 40",
-   "s": "agenda da nutri",
+   "tipo": "celular",
+   "x": 2000.0,
+   "y": -720,
+   "w": 600,
    "at": 8.44,
-   "linhas": [
-    {
-     "ico": "user",
-     "txt": "consulta · outra paciente",
-     "at": 8.64
+   "wa": {
+    "tela": "agenda",
+    "hora": false,
+    "dia": {
+     "sem": "SEX",
+     "n": "19",
+     "mes": "Dezembro"
     },
-    {
-     "ico": "user",
-     "txt": "retorno · outra paciente",
-     "at": 8.84
-    },
-    {
-     "ico": "circle-dashed",
-     "txt": "—",
-     "cls": "noite",
-     "at": 9.24,
-     "pisca": [
-      [
-       9.540000000000001,
-       12.62
-      ]
-     ]
+    "horas": [
+     12,
+     18
+    ],
+    "vazio": {
+     "h": 14,
+     "dur": 1,
+     "at": 9.24
     }
-   ]
+   }
   },
   {
    "tipo": "marca",
    "forma": "rotulo",
-   "txt": "{ico:bell-off} nada avisou",
-   "x": 2140,
-   "y": 160,
+   "txt": "{ico:bell-off} retorno: nada marcado",
+   "x": 2070,
+   "y": -152,
    "at": 10.040000000000001,
    "claro": true
   },
@@ -353,8 +357,9 @@
    "wa": {
     "tela": "chat",
     "contato": {
-     "nome": "Paciente",
-     "status": "online"
+     "nome": "Renata Gomes",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-05.jpg"
     },
     "data": "Hoje",
     "msgs": [
@@ -798,8 +803,7 @@
   {
    "t": 29.76,
    "w": "problema?",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 30.47,
@@ -825,8 +829,7 @@
   {
    "t": 31.76,
    "w": "isso.",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 32.32,
@@ -852,8 +855,7 @@
   {
    "t": 33.28,
    "w": "poucas",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 33.65,
@@ -868,13 +870,13 @@
   {
    "t": 34.4,
    "w": "testar",
-   "tam": "p"
+   "tam": "p",
+   "tela": true
   },
   {
    "t": 34.8,
    "w": "o",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 34.96,
@@ -915,8 +917,7 @@
   {
    "t": 37.04,
    "w": "direct.",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   }
  ],
  "cta": {

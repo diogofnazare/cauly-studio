@@ -12,66 +12,92 @@
   {
    "t": 0,
    "x": 0,
-   "y": 377,
-   "z": 0.75
+   "y": 480,
+   "z": 0.5
   },
   {
-   "t": 1.69,
+   "t": 1.79,
    "x": 0,
-   "y": 377,
-   "z": 0.78,
+   "y": 480,
+   "z": 0.52,
    "curva": "out"
   },
   {
-   "t": 2.24,
+   "t": 2.34,
+   "x": -255,
+   "y": 188,
+   "z": 0.92
+  },
+  {
+   "t": 3.49,
+   "x": -255,
+   "y": 188,
+   "z": 0.957,
+   "curva": "out"
+  },
+  {
+   "t": 4.04,
    "x": 0,
-   "y": -206,
-   "z": 0.69
+   "y": -527,
+   "z": 0.939
   },
   {
    "t": 6.65,
    "x": 0,
-   "y": -206,
-   "z": 0.718,
+   "y": -527,
+   "z": 0.977,
    "curva": "out"
   },
   {
    "t": 7.2,
-   "x": 245,
-   "y": 373,
-   "z": 0.775
+   "x": 255,
+   "y": 188,
+   "z": 0.92
   },
   {
    "t": 13.37,
-   "x": 245,
-   "y": 373,
-   "z": 0.806,
+   "x": 255,
+   "y": 188,
+   "z": 0.957,
    "curva": "out"
   },
   {
    "t": 13.92,
-   "x": 245,
-   "y": 350,
-   "z": 1.232
+   "x": 255,
+   "y": 326,
+   "z": 1.5
+  },
+  {
+   "t": 14.67,
+   "x": 255,
+   "y": 326,
+   "z": 1.56,
+   "curva": "out"
+  },
+  {
+   "t": 15.22,
+   "x": 255,
+   "y": 706,
+   "z": 1.5
   },
   {
    "t": 18.23,
-   "x": 245,
-   "y": 350,
-   "z": 1.281,
+   "x": 255,
+   "y": 706,
+   "z": 1.56,
    "curva": "out"
   },
   {
    "t": 18.78,
    "x": 0,
-   "y": 377,
-   "z": 0.75
+   "y": 480,
+   "z": 0.5
   },
   {
    "t": 20.81,
    "x": 0,
-   "y": 377,
-   "z": 0.78,
+   "y": 480,
+   "z": 0.52,
    "curva": "out"
   },
   {
@@ -93,33 +119,156 @@
   {
    "tipo": "ficha",
    "x": -450,
-   "y": -620,
+   "y": -640,
    "w": 900,
    "ico": "clipboard-list",
    "t": "Questionário",
    "s": "antes da consulta",
-   "at": 2.24,
+   "at": 3.44,
    "linhas": [
+    {
+     "l": "objetivo",
+     "v": "emagrecer",
+     "at": 3.64
+    },
     {
      "l": "remédios",
      "v": "não toma",
      "ac": true,
-     "at": 4.140000000000001
-    },
-    {
-     "l": "objetivo",
-     "v": "emagrecer",
-     "at": 2.74
+     "at": 4.04
     }
    ]
   },
   {
    "tipo": "documento",
-   "x": -470,
+   "x": -490,
    "y": 0,
-   "w": 450,
-   "h": 820,
+   "w": 470,
+   "h": 1180,
    "at": -0.1,
+   "refeicoes": [
+    {
+     "h": "07:00",
+     "nome": "Café da manhã",
+     "ico": "coffee",
+     "kcal": "",
+     "at": 0.1,
+     "itens": [
+      {
+       "a": "Café com leite",
+       "q": "200 ml",
+       "c": "1 xícara"
+      },
+      {
+       "a": "Pão integral",
+       "q": "50 g",
+       "c": "2 fatias"
+      },
+      {
+       "a": "Ovo mexido",
+       "q": "50 g",
+       "c": "1 unidade"
+      }
+     ]
+    },
+    {
+     "h": "10:00",
+     "nome": "Lanche da manhã",
+     "ico": "apple",
+     "kcal": "",
+     "at": 0.2,
+     "itens": [
+      {
+       "a": "Mamão",
+       "q": "150 g",
+       "c": "1 fatia"
+      }
+     ]
+    },
+    {
+     "h": "12:30",
+     "nome": "Almoço",
+     "ico": "utensils",
+     "kcal": "",
+     "at": 0.30000000000000004,
+     "itens": [
+      {
+       "a": "Arroz integral",
+       "q": "100 g",
+       "c": "4 colheres"
+      },
+      {
+       "a": "Feijão",
+       "q": "80 g",
+       "c": "1 concha"
+      },
+      {
+       "a": "Frango grelhado",
+       "q": "120 g",
+       "c": "1 filé"
+      },
+      {
+       "a": "Salada verde",
+       "q": "à vontade",
+       "c": ""
+      }
+     ]
+    },
+    {
+     "h": "16:00",
+     "nome": "Lanche da tarde",
+     "ico": "apple",
+     "kcal": "",
+     "at": 0.4,
+     "itens": [
+      {
+       "a": "Iogurte natural",
+       "q": "170 g",
+       "c": "1 pote"
+      },
+      {
+       "a": "Aveia",
+       "q": "15 g",
+       "c": "1 colher"
+      }
+     ]
+    },
+    {
+     "h": "20:00",
+     "nome": "Jantar",
+     "ico": "soup",
+     "kcal": "",
+     "at": 0.5,
+     "itens": [
+      {
+       "a": "Omelete com legumes",
+       "q": "150 g",
+       "c": "2 ovos"
+      },
+      {
+       "a": "Salada",
+       "q": "à vontade",
+       "c": ""
+      }
+     ]
+    }
+   ],
+   "kicker": "Plano 1",
+   "titulo": "Plano alimentar individual",
+   "paciente": "Paciente · com o questionário",
+   "entregue": "Antes da consulta",
+   "resumo": [
+    "5 refeições"
+   ],
+   "sai": 21.36
+  },
+  {
+   "tipo": "documento",
+   "x": 20,
+   "y": 0,
+   "w": 470,
+   "h": 1180,
+   "at": 0.1,
    "refeicoes": [
     {
      "h": "07:00",
@@ -131,81 +280,81 @@
       {
        "a": "Café com leite",
        "q": "200 ml",
-       "c": "1 xícara"
-      },
-      {
-       "a": "Pão integral",
-       "q": "50 g",
-       "c": "2 fatias"
-      }
-     ]
-    },
-    {
-     "h": "16:00",
-     "nome": "Lanche",
-     "ico": "apple",
-     "kcal": "",
-     "at": 0.5,
-     "itens": [
-      {
-       "a": "Iogurte",
-       "q": "170 g",
-       "c": "1 pote"
-      }
-     ]
-    }
-   ],
-   "kicker": "Com o questionário",
-   "titulo": "Plano 1",
-   "paciente": "Mesma paciente",
-   "entregue": "Antes da consulta",
-   "sai": 21.36
-  },
-  {
-   "tipo": "documento",
-   "x": 20,
-   "y": 0,
-   "w": 450,
-   "h": 820,
-   "at": 0.1,
-   "refeicoes": [
-    {
-     "h": "07:00",
-     "nome": "Café da manhã",
-     "ico": "coffee",
-     "kcal": "",
-     "at": 0.4,
-     "itens": [
-      {
-       "a": "Café com leite",
-       "q": "200 ml",
        "c": "1 xícara",
-       "risca": 14.62
+       "risca": 14.52
       },
       {
        "a": "Pão integral",
        "q": "50 g",
        "c": "2 fatias",
        "troca": {
-        "t": 14.92,
-        "a": "Após o remédio",
+        "t": 14.82,
+        "a": "Remédio em jejum",
         "q": "30 min",
-        "c": "esperar"
+        "c": "antes de comer"
        }
+      },
+      {
+       "a": "Ovo mexido",
+       "q": "50 g",
+       "c": "1 unidade"
       }
      ],
-     "obs": "remédio em jejum, todo dia",
-     "obsAt": 9.0
+     "obs": "da consulta: toma o remédio todo dia, em jejum",
+     "obsAt": 9.200000000000001
+    },
+    {
+     "h": "10:00",
+     "nome": "Lanche da manhã",
+     "ico": "apple",
+     "kcal": "",
+     "at": 0.4,
+     "itens": [
+      {
+       "a": "Mamão",
+       "q": "150 g",
+       "c": "1 fatia"
+      }
+     ]
+    },
+    {
+     "h": "12:30",
+     "nome": "Almoço",
+     "ico": "utensils",
+     "kcal": "",
+     "at": 0.5,
+     "itens": [
+      {
+       "a": "Arroz integral",
+       "q": "100 g",
+       "c": "4 colheres"
+      },
+      {
+       "a": "Feijão",
+       "q": "80 g",
+       "c": "1 concha"
+      },
+      {
+       "a": "Frango grelhado",
+       "q": "120 g",
+       "c": "1 filé"
+      },
+      {
+       "a": "Salada verde",
+       "q": "à vontade",
+       "c": ""
+      }
+     ]
     },
     {
      "h": "16:00",
-     "nome": "Lanche",
+     "nome": "Lanche da tarde",
      "ico": "apple",
      "kcal": "",
      "at": 0.6,
      "itens": [
       {
-       "a": "Iogurte",
+       "a": "Iogurte natural",
        "q": "170 g",
        "c": "1 pote",
        "troca": {
@@ -218,55 +367,125 @@
         15.32,
         18.88
        ]
+      },
+      {
+       "a": "Aveia",
+       "q": "15 g",
+       "c": "1 colher"
+      }
+     ]
+    },
+    {
+     "h": "20:00",
+     "nome": "Jantar",
+     "ico": "soup",
+     "kcal": "",
+     "at": 0.7,
+     "itens": [
+      {
+       "a": "Omelete com legumes",
+       "q": "150 g",
+       "c": "2 ovos"
+      },
+      {
+       "a": "Salada",
+       "q": "à vontade",
+       "c": ""
       }
      ]
     }
    ],
-   "kicker": "Depois da consulta",
-   "titulo": "Plano 2",
-   "paciente": "Mesma paciente",
+   "kicker": "Plano 2",
+   "titulo": "Plano alimentar individual",
+   "paciente": "Paciente · depois da consulta",
    "entregue": "Refeito",
-   "rolar": [
-    {
-     "t": 18.98,
-     "y": 60,
-     "dur": 0.5
-    },
-    {
-     "t": 19.68,
-     "y": 0,
-     "dur": 0.5
-    }
+   "resumo": [
+    "5 refeições"
    ],
    "sai": 21.36
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:file-x} sem o remédio",
+   "x": -420,
+   "y": -110,
+   "at": 2.64,
+   "sai": 21.36
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:pill} com o remédio",
+   "x": 100,
+   "y": -110,
+   "at": 7.6000000000000005,
+   "claro": true,
+   "sai": 21.36
+  },
+  {
+   "tipo": "scan",
+   "x": -490,
+   "y": 0,
+   "w": 470,
+   "h": 1180,
+   "at": 2.74,
+   "dur": 1.1
   },
   {
    "tipo": "scan",
    "x": 20,
    "y": 0,
-   "w": 450,
-   "h": 820,
+   "w": 470,
+   "h": 1180,
+   "at": 7.800000000000001,
+   "dur": 1.1
+  },
+  {
+   "tipo": "scan",
+   "x": 20,
+   "y": 0,
+   "w": 470,
+   "h": 1180,
    "at": 18.98,
    "dur": 1.3
+  },
+  {
+   "tipo": "foco",
+   "x": -490,
+   "y": -130,
+   "w": 470,
+   "h": 1310,
+   "at": 2.64,
+   "sai": 3.44
+  },
+  {
+   "tipo": "foco",
+   "x": -450,
+   "y": -486,
+   "w": 900,
+   "h": 90,
+   "at": 4.24,
+   "sai": 7.300000000000001
+  },
+  {
+   "tipo": "foco",
+   "x": 20,
+   "y": -130,
+   "w": 470,
+   "h": 1310,
+   "at": 7.5,
+   "sai": 18.68
   },
   {
    "tipo": "marca",
    "forma": "rotulo",
    "txt": "{ico:repeat} refez o plano inteiro",
-   "x": 40,
-   "y": 860,
+   "x": 60,
+   "y": 1220,
    "at": 19.48,
    "claro": true,
    "sai": 21.36
-  },
-  {
-   "tipo": "foco",
-   "x": -450,
-   "y": -534,
-   "w": 900,
-   "h": 90,
-   "at": 4.34,
-   "sai": 7.300000000000001
   },
   {
    "tipo": "balanca",
@@ -302,11 +521,11 @@
    "pts": [
     [
      -20,
-     160
+     300
     ],
     [
      0,
-     160
+     300
     ],
     [
      0,
@@ -318,7 +537,7 @@
     ]
    ],
    "at": 7.7,
-   "dur": 0.6,
+   "dur": 0.5,
    "cor": "acento",
    "icone": "pill"
   }
@@ -735,8 +954,7 @@
   {
    "t": 28.4,
    "w": "problema?",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 29.07,
@@ -762,8 +980,7 @@
   {
    "t": 30.4,
    "w": "isso.",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 30.95,
@@ -789,8 +1006,7 @@
   {
    "t": 31.92,
    "w": "poucas",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 32.32,
@@ -805,13 +1021,13 @@
   {
    "t": 33.12,
    "w": "testar",
-   "tam": "p"
+   "tam": "p",
+   "tela": true
   },
   {
    "t": 33.52,
    "w": "o",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 33.6,
@@ -852,8 +1068,7 @@
   {
    "t": 35.68,
    "w": "direct.",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   }
  ],
  "cta": {
@@ -900,18 +1115,18 @@
    "por": "legenda: palavra de impacto \"dois\""
   },
   {
-   "t": 2.74,
-   "f": "transicao-561933",
-   "g": -17,
-   "fade": 0.08,
-   "por": "o questionário"
-  },
-  {
-   "t": 4.14,
+   "t": 2.64,
    "f": "texto-411629",
    "g": -16,
    "fade": 0.08,
-   "por": "não toma remédio"
+   "por": "sem o remédio"
+  },
+  {
+   "t": 4.04,
+   "f": "transicao-561933",
+   "g": -17,
+   "fade": 0.08,
+   "por": "o questionário: não toma remédio"
   },
   {
    "t": 6.54,
@@ -921,11 +1136,11 @@
    "por": "legenda: palavra de impacto \"remédio\""
   },
   {
-   "t": 7.7,
+   "t": 7.6,
    "f": "impacto-291095",
    "g": -11,
    "fade": 0.08,
-   "por": "o remédio aparece na consulta"
+   "por": "com o remédio"
   },
   {
    "t": 8.46,
@@ -935,7 +1150,7 @@
    "por": "legenda: palavra de impacto \"depois\""
   },
   {
-   "t": 14.62,
+   "t": 14.52,
    "f": "escrita-84424",
    "g": -14,
    "fade": 0.1,

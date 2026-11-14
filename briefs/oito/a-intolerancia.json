@@ -112,8 +112,9 @@
    "wa": {
     "tela": "chat",
     "contato": {
-     "nome": "Paciente",
-     "status": "online"
+     "nome": "Fernanda Lima",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-02.jpg"
     },
     "data": "Hoje",
     "msgs": [
@@ -125,7 +126,7 @@
      },
      {
       "k": "img",
-      "pic": "prato",
+      "src": "../../assets/acervo/foto/chatgpt/whatsapp/prato-jantar.jpg",
       "txt": "jantar de hoje",
       "h": "20:13",
       "at": 0.4
@@ -714,8 +715,7 @@
   {
    "t": 29.12,
    "w": "problema?",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 29.85,
@@ -741,8 +741,7 @@
   {
    "t": 31.12,
    "w": "isso.",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 31.65,
@@ -768,8 +767,7 @@
   {
    "t": 32.56,
    "w": "poucas",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 32.96,
@@ -784,13 +782,13 @@
   {
    "t": 33.76,
    "w": "testar",
-   "tam": "p"
+   "tam": "p",
+   "tela": true
   },
   {
    "t": 34.08,
    "w": "o",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 34.24,
@@ -831,8 +829,7 @@
   {
    "t": 36.16,
    "w": "direct.",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   }
  ],
  "cta": {

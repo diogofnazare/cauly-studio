@@ -631,8 +631,7 @@
   {
    "t": 27.76,
    "w": "problema?",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 28.48,
@@ -658,8 +657,7 @@
   {
    "t": 29.92,
    "w": "isso.",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 30.44,
@@ -685,8 +683,7 @@
   {
    "t": 31.52,
    "w": "poucas",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 31.92,
@@ -701,13 +698,13 @@
   {
    "t": 32.72,
    "w": "testar",
-   "tam": "p"
+   "tam": "p",
+   "tela": true
   },
   {
    "t": 33.12,
    "w": "o",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 33.2,
@@ -748,8 +745,7 @@
   {
    "t": 35.44,
    "w": "direct.",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   }
  ],
  "cta": {
