@@ -161,7 +161,9 @@
 .gc-ev.c2 { background: var(--gc-ev2); }
 .gc-ev b { display: block; font: 500 14px var(--wa-font); }
 .gc-ev small { display: block; font: 400 12px var(--wa-font); opacity: .9; }
-.gc-vz { position: absolute; left: 70px; right: 10px; border-radius: 8px; border: 2px dashed var(--gc-meta); }
+.gc-vz { position: absolute; left: 70px; right: 10px; border-radius: 8px; border: 2px dashed var(--gc-meta); padding: 6px 10px; color: var(--gc-meta); }
+.gc-vz b { display: block; font: 600 14px var(--wa-font); }
+.gc-vz small { display: block; font: 400 12px var(--wa-font); }
 .gc-now { position: absolute; left: 62px; right: 0; height: 2px; background: var(--gc-accent); }
 .gc-now i { position: absolute; left: -5px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--gc-accent); }
 .gc-fab { position: absolute; right: 18px; bottom: 22px; width: 58px; height: 58px; border-radius: 18px; background: var(--gc-fab); color: var(--gc-accent); display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.15); }

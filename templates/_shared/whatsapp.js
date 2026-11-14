@@ -10,7 +10,7 @@
              toque: [t, índice] destaca a conversa tocada
    story:    story: { nome, foto, src, tempo: "2 min", texto, ty, tat, t0, dur, n, idx }  (story de rede social, sem logo; barra idx enche em [t0, t0+dur])
    agenda:   dia: { sem: "QUA", n: "24", mes: "Dezembro" }, horas: [8, 18], eventos: [{ h: 9, dur: 1, t, s, cor: 1|2, at }], agora: 13.5,
-             vazio: { h, dur, at } (contorno tracejado piscando onde deveria haver um compromisso)
+             vazio: { h, dur, at, txt, s } (contorno tracejado piscando onde deveria haver um compromisso, com texto opcional)
    bloqueio: relogio: "10:42" | false, dia: "terça-feira, 28 de outubro", notifs: [{ nome, txt, at, app }]
    Mensagem: { at, me, h, de, cor (grupo: nome e cor 1–4 de quem mandou), k: "txt" | "img" | "aud" | "doc" | "stk" | "data", txt, hl, lido }
      img: src "caminho.jpg" (foto real ou gerada) ou pic "rotulo" | "pizza" | "prato" (desenhada) + txt (legenda opcional) · stk: pic "nervoso"
@@ -176,7 +176,7 @@
       S.appendChild(pg); const g = q(pg, ".gc-grid"); set(g, { top: top + "px" });
       for (let h = h0; h <= h1; h++) g.appendChild(el("div", "gc-row", `<small>${String(h).padStart(2, "0")}:00</small><i></i>`)), set(g.lastChild, { top: (h - h0) * RH + "px", height: RH + "px" });
       const ev = (o.eventos || []).map((e) => { const x = el("div", "gc-ev" + (e.cor === 2 ? " c2" : ""), `<b>${e.t}</b>${e.s ? `<small>${e.s}</small>` : ""}`); set(x, { top: (e.h - h0) * RH + 1 + "px", height: (e.dur || 1) * RH - 3 + "px" }); g.appendChild(x); return { e, x }; });
-      let vz = null; if (o.vazio) { vz = el("div", "gc-vz"); set(vz, { top: (o.vazio.h - h0) * RH + 1 + "px", height: (o.vazio.dur || 1) * RH - 3 + "px" }); g.appendChild(vz); }
+      let vz = null; if (o.vazio) { vz = el("div", "gc-vz", o.vazio.txt ? `<b>${o.vazio.txt}</b>${o.vazio.s ? `<small>${o.vazio.s}</small>` : ""}` : null); set(vz, { top: (o.vazio.h - h0) * RH + 1 + "px", height: (o.vazio.dur || 1) * RH - 3 + "px" }); g.appendChild(vz); }
       let nw = null; if (o.agora != null) { nw = el("div", "gc-now", "<i></i>"); set(nw, { top: (o.agora - h0) * RH + "px" }); g.appendChild(nw); }
       api.update = (t) => {
         ev.forEach(({ e, x }) => { const p = prog(t, e.at ?? -1e9, (e.at ?? -1e9) + .3, ease.out); set(x, { opacity: p, transform: `scale(${.94 + .06 * p})` }); });
