@@ -1,0 +1,29 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "papel",
+   "titulo": "Um plano leva\n**mais tempo**\ndo que parece."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/fotos/pexels/14909542.jpg",
+   "tag": "Onde o tempo vai",
+   "titulo": "Modelo de outra paciente.",
+   "apoio": "Troca a refeição, **refaz a quantidade**, confere e refaz de novo."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/fotos/pexels/30215680.jpg",
+   "tag": "O que pesa",
+   "titulo": "Ela já tinha dito tudo.",
+   "apoio": "O que a paciente contou ficou na consulta, **não no plano**.",
+   "foco": "50% 35%"
+  }
+ ]
+}

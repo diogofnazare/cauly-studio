@@ -1,0 +1,32 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "noite",
+   "titulo": "O retorno era\nem **quarenta dias**."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/12899142.jpg",
+   "focoA": "50% 50%",
+   "a": "Na consulta, ela saiu\nanimada com o plano.",
+   "fotoB": "assets/fotos/pexels/6172482.jpg",
+   "focoB": "50% 40%",
+   "b": "No dia do retorno,\no horário ficou vazio."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/16168366.jpg",
+   "focoA": "40% 55%",
+   "a": "Entre uma consulta e outra,\nninguém chamou.",
+   "fotoB": "assets/fotos/pexels/28587503.jpg",
+   "focoB": "50% 40%",
+   "b": "E ela achou que\ntinha desistido sozinha."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "papel",
+   "titulo": "Ela contou na consulta.\nNa hora do plano,\n**ninguém lembrou**."
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/fotos/pexels/16168366.jpg",
+   "foco": "40% 50%",
+   "a": "A paciente contou que **não tolera leite.**",
+   "b": "Ficou no WhatsApp, entre um áudio e uma foto de prato."
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/fotos/pexels/8518990.jpg",
+   "foco": "50% 40%",
+   "a": "O plano saiu com **iogurte no café.**",
+   "b": "Não foi descuido. A informação só não estava ali na hora."
+  }
+ ]
+}
