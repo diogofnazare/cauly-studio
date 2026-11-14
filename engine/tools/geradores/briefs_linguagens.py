@@ -97,6 +97,53 @@ def rotina(F, fit, pal):
     return [m1, *tiles, m2, m3, pl, *mk], [], tom, ev
 
 
+# ============ 2b. B-ROLL + FOTO num modelo só (Diego 13/11 20h42): mídia de alta qualidade casada com cada frase ============
+def rotina2(F, fit, pal):
+    V, Fo = AC + "video/pexels/rotina/", AC + "foto/pexels/rotina/"
+    W, H, X = 900, 960, -450
+    Y = lambda k: k * 1120
+    m1 = M(V + "consulta-manha.webm", X, Y(0), W, H, -1, kb=[1.0, 1.08], cap="{ico:sun} consulta de manhã", capAt=F[0] + 0.7)
+    m2 = M(V + "pasta-fecha.webm", X, Y(1), W, H, F[1] - 0.3, kb=[1.0, 1.05], )
+    m3 = M(V + "relogio-parede.webm", X, Y(2), W, H, F[2] - 0.3, kb=[1.1, 1.0], cap="{ico:users} uma consulta atrás da outra", capAt=F[2] + 0.8)
+    m4 = M(V + "mao-anota.webm", X, Y(3), W, H, F[3] - 0.3, kb=[1.0, 1.1])
+    m5 = M(Fo + "mesa-noite.jpg", X, Y(4), W, H, F[4] - 0.3, kb=[1.02, 1.12], cap="{ico:moon} 21:00", capAt=F[4] + 0.4)
+    m6 = M(V + "noite-notebook.webm", X, Y(5), W, 760, F[5] - 0.3, kb=[1.0, 1.06])
+    pl = {"tipo": "plano", "x": -400, "y": Y(5) + 860, "w": 800, "ico": "clipboard-pen", "t": "Plano alimentar", "s": "montado de memória", "at": F[5] + 0.9, "linhas": [
+        {"ico": "coffee", "nome": "Café da manhã", "itens": "pão integral, ovo, fruta", "at": F[5] + 1.2},
+        {"ico": "dumbbell", "nome": "Pré-treino", "itens": "não lembra o horário", "cls": "mut", "at": F[5] + 1.6},
+        {"ico": "moon", "nome": "Jantar", "itens": "não lembra", "cls": "mut", "at": F[5] + 2.0, "pisca": [[F[5] + 2.2, F[6] + 0.5]]}]}
+    p0, p1, p2, p3 = caixa(pl)
+    m7 = M(V + "luminaria.webm", X, p3 + 160, W, H, F[6] - 0.3, kb=[1.0, 1.08])
+    y8 = p3 + 160 + 1120
+    m8 = M(Fo + "plano-na-consulta.jpg", X, y8, W, H, F[7] - 0.3, kb=[1.0, 1.0])
+    mk = [R("{ico:moon} o plano fica para a noite", X + 40, Y(1) + 60, F[1] + 0.5, claro=True),
+          R("queixa: cansaço", X + 40, Y(3) + 60, F[3] + 1.6, claro=True), R("objetivo: emagrecer", X + 40, Y(3) + 150, F[3] + 2.2, claro=True),
+          R("jantar: ?", X + 40, Y(4) + 520, F[4] + 1.0, claro=True, pisca=[[F[4] + 1.2, F[5]]]),
+          R("treino: ?", X + 40, Y(4) + 610, F[4] + 1.25, claro=True, pisca=[[F[4] + 1.45, F[5]]]),
+          R("rotina: ?", X + 40, Y(4) + 700, F[4] + 1.5, claro=True, pisca=[[F[4] + 1.7, F[5]]]),
+          C(X + 220, y8 + 360, 420, 480, F[7] + 0.9),
+          R("{ico:sun} o plano sai na consulta", X + 230, y8 + H + 50, F[7] + 1.5)]
+    LN = [{"pts": [[X + 430, y8 + 840], [X + 430, y8 + H + 50]], "at": F[7] + 1.2, "dur": 0.35, "ponto": False}]
+    fm = lambda o, z=1.3: fit(o["x"], o["x"] + o["w"], o["y"], o["y"] + o["h"], zmax=z)
+    tom = [(0, fm(m1)), (F[1] - 0.25, fm(m2)), (F[2] - 0.25, fm(m3)), (F[3] - 0.25, fm(m4)), (F[3] + 1.4, fit(X, X + 600, Y(3), Y(3) + 560, zmax=1.5)),
+           (F[4] - 0.25, fm(m5)), (F[5] - 0.25, fm(m6)), (F[5] + 0.8, fit(-420, 420, Y(5) + 300, p3, zmax=1.3)),
+           (F[6] - 0.25, fm(m7)), (F[7] - 0.25, fm(m8)), (F[7] + 0.8, fit(X + 200, X + 660, y8 + 340, y8 + 860, zmax=1.6)),
+           (F[7] + 1.4, fit(X, X + W, y8, y8 + H + 140, zmax=1.3))]
+    ev = [(0.05, "impacto-494833", -12, "abre na consulta de manhã"),
+          (F[1] - 0.25, "transicao-561933", -16, "corta para a pasta fechando"),
+          (F[1] + 0.5, "impacto-291095", -11, "o plano fica para a noite"),
+          (F[2] - 0.25, "transicao-383769", -16, "o relógio do dia"),
+          (F[3] + 1.6, "escrita-84424", -12, "anota o essencial", {"d": 0.9, "fade": 0.15}),
+          (F[4] - 0.25, "transicao-561933", -17, "vira noite"),
+          (F[4] + 1.0, "texto-515668", -15, "o que não foi anotado"),
+          (F[5] + 1.0, "objeto-102967", -13, "monta o plano", {"d": 1.1, "fade": 0.2}),
+          (F[5] + 2.2, "erro-126627", -19, "o jantar não chega"),
+          (F[6] - 0.25, "transicao-376875", -16, "a luminária"),
+          (F[7] + 0.9, "escrita-84424", -14, "circula o plano na consulta", {"d": 0.5, "fade": 0.1}),
+          (F[7] + 1.5, "destaque-487898", -15, "o plano sai no mesmo dia")]
+    return [m1, m2, m3, m4, m5, m6, pl, m7, m8, *mk], LN, tom, ev
+
+
 # ============ 3. OBJETO EM CLOSE: Pão ============
 def pao(F, fit, pal):
     falas = [("“pão todo dia de manhã”", -470, -760), ("“à noite, às vezes, pão de novo”", -60, -660), ("“o integral eu não gosto”", -470, -340),
@@ -368,9 +415,9 @@ def linha_tempo(F, fit, pal):
 
 if __name__ == "__main__":
     qual = [a for a in sys.argv[1:] if not a.startswith("--")] or ["todos"]
-    feitos = {"rotina": rotina, "pao": pao, "pao2": pao2, "plano": plano, "retorno": retorno}
+    feitos = {"rotina": rotina, "pao": pao, "pao2": pao2, "rotina2": rotina2, "plano": plano, "retorno": retorno}
     for n in (["rotina", "pao", "plano", "retorno", "troca", "tempo"] if qual[0] == "todos" else qual):
         if n == "troca": montar("troca", *TROCA, troca, cin=False)
         elif n == "tempo": montar("tempo", *TL, linha_tempo, ini=1.6, janela_=(980, 700, 1260))
         else:
-            fr, tl, pw, _ = VIDEOS[n.rstrip("2")]; montar(n, fr, tl, pw, feitos[n])
+            fr, tl, pw, _ = VIDEOS[n.rstrip("2")]; montar(n, fr, tl, pw, feitos[n], janela_=(1100, 660, 1600) if n == "rotina2" else None)
