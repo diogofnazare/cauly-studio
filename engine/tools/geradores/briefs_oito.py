@@ -103,7 +103,7 @@ def montar(nome, corpo, dest, cena, cin=True, ini=0.0, janela_=None):
     F, k = [], 0
     for f in frases: F.append(pal[k]["t"]); k += len(f.split())
     cta = F[-2] - 0.15                                     # o convite entra quando a voz diz "a gente está chamando poucas nutris"
-    cy, topo, base = janela_ or ((1110, 790, 1480) if cin else (930, 250, 1560))
+    cy, topo, base = janela_ or ((1090, 790, 1390) if cin else (900, 250, 1400))   # área útil do Reels: nada legível abaixo de y 1415
     fit = janela(topo, base, cy)
     rede, LN, tom, ev = cena(F, fit, pal, frases, telas, cta)
     cam = []
@@ -217,55 +217,67 @@ GAP = 1150
 
 
 def quarenta(F, fit, pal, *_):
-    # Diego 14/11: sem a linha do tempo (cortava no celular); cada salto de tempo é um rótulo no alto da cena,
-    # e a agenda vazia fica clara dentro do próprio calendário (o horário do retorno tracejado e vazio)
-    X = lambda k: k * GAP
-    def quando(txt, k, at, y=-640): return R("{ico:calendar-clock} " + txt, X(k) - 190, y, at, claro=True)
-    he = HE(X(0), -330, "user", 0.05, "a paciente", tam=230, ativo=[[0, F[1]]])
-    r0 = R("{ico:calendar-check} volta em 40 dias", X(0) - 250, -20, F[0] + 1.0)
-    pl = DOC(X(0) + 520, -470, 620, 620, F[1] - 0.3, [
-        {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "", "at": F[1] + 0.6, "itens": [{"a": "Iogurte natural", "q": "170 g", "c": "1 pote"}, {"a": "Aveia", "q": "15 g", "c": "1 colher"}]},
-        {"h": "12:30", "nome": "Almoço", "ico": "utensils", "kcal": "", "at": F[1] + 0.8, "itens": [{"a": "Frango grelhado", "q": "120 g", "c": "1 filé"}, {"a": "Arroz integral", "q": "100 g", "c": "4 colheres"}]}],
-        paciente="Paciente · 41 anos", entregue="Revisão em 40 dias", selo={"t": F[1] + 1.6, "txt": "Enviado"})
-    desp = R("{ico:hand} combinado na despedida", X(0) - 300, 110, F[1] + 2.4, claro=True)
-    # 40 dias depois: a agenda do celular no dia do retorno, com o horário vazio
-    AW = 640; B = round(AW * .021); AK = (AW - 2 * B) / 412; AY = -560
-    q40 = quando("40 dias depois", 2, F[2] - 0.2, y=AY - 130)
-    ag = {"tipo": "celular", "x": X(2) - AW / 2, "y": AY, "w": AW, "at": F[2] - 0.3,
+    """Um mundo só (padrão UAU, seção 6): quatro áreas numeradas lado a lado, uma por momento da história.
+    01 a consulta · 02 40 dias depois (a agenda) · 03 2 meses depois (o mesmo plano) · 04 4 meses depois (a mensagem).
+    Sem escurecer a tela (Diego 14/11): o assunto ganha contorno musgo, e a câmera chega perto dele.
+    No fim, a linha sai do "combinado na despedida" e chega no horário vazio da agenda: o combinado nunca chegou lá."""
+    ZW, ZH, ZY, PASSO = 760, 1240, -620, 920
+    X = lambda k: k * PASSO
+    Z = [ZO(X(k) - ZW / 2, ZY, ZW, ZH, f"0{k + 1}", t, a, at) for k, (t, a, at) in enumerate([
+        ("a consulta", -1, [[0, F[2] - 0.3], [F[5], F[7]]]), ("40 dias depois", F[2] - 0.5, [[F[2] - 0.3, F[3] - 0.3], [F[6], F[7] + 2]]),
+        ("2 meses depois", F[3] - 0.5, [[F[3] - 0.3, F[4] - 0.3]]), ("4 meses depois", F[4] - 0.5, [[F[4] - 0.3, F[5]]])])]
+    # 01 a consulta
+    he = HE(0, ZY + 110, "user", 0.05, "a paciente", tam=200, ativo=[[0, F[1]]])
+    r0 = R("{ico:calendar-check} volta em 40 dias", -250, ZY + 400, F[0] + 1.0)
+    pl = DOC(-300, ZY + 500, 600, 500, F[1] - 0.2, [
+        {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "", "at": F[1], "itens": [{"a": "Iogurte natural", "q": "170 g", "c": "1 pote"}, {"a": "Aveia", "q": "15 g", "c": "1 colher"}]},
+        {"h": "12:30", "nome": "Almoço", "ico": "utensils", "kcal": "", "at": F[1] + 0.2, "itens": [{"a": "Frango grelhado", "q": "120 g", "c": "1 filé"}]}],
+        paciente="Paciente · 41 anos", entregue="Revisão em 40 dias", selo={"t": F[1] + 1.4, "txt": "Enviado"})
+    yd = ZY + 1060
+    desp = R("{ico:hand} combinado na despedida", -300, yd, F[1] + 2.4, claro=True)
+    # 02 a agenda do dia do retorno: o horário dela está vazio
+    AW = 520; B = round(AW * .021); AK = (AW - 2 * B) / 412; AY = ZY + 110
+    ag = {"tipo": "celular", "x": X(1) - AW / 2, "y": AY, "w": AW, "at": F[2] - 0.3,
           "wa": {"tela": "agenda", "hora": False, "dia": {"sem": "SEX", "n": "19", "mes": "Dezembro"}, "horas": [12, 18],
                  "vazio": {"h": 14, "dur": 1.5, "at": F[2] + 0.4, "txt": "Retorno", "s": "nada marcado"}}}
-    y_vz = AY + B + (34 + 64 + 86 + 2 * 62) * AK
-    AGF = fit(X(2) - AW / 2, X(2) + AW / 2, AY - 140, round(y_vz + 1.5 * 62 * AK + 80), zmax=1.5)
-    fz = {"tipo": "foco", "x": X(2) - AW / 2 + B + 66 * AK, "y": round(y_vz - 6), "w": round(AW - 2 * B - 70 * AK), "h": round(1.5 * 62 * AK + 12),
-          "at": F[2] + 1.2, "sai": F[3] - 0.3}
-    # 2 meses depois: o plano de 40 dias continua valendo
-    q2 = quando("2 meses depois", 3, F[3] - 0.2, y=-600)
-    pl2 = DOC(X(3) - 330, -470, 660, 620, F[3] - 0.3, [
+    vx0, vy0 = X(1) - AW / 2 + B + 70 * AK, AY + B + (34 + 64 + 86 + 2 * 62) * AK
+    vw, vh = AW - 2 * B - 80 * AK, 1.5 * 62 * AK
+    fz = {"tipo": "foco", "x": round(vx0 - 6), "y": round(vy0 - 6), "w": round(vw + 12), "h": round(vh + 12), "at": F[2] + 1.1, "sai": F[3] - 0.3}
+    fz2 = {**fz, "at": F[6] + 1.0, "sai": F[7] + 2}
+    # 03 o mesmo plano continua valendo
+    pl2 = DOC(X(2) - 320, ZY + 140, 640, 560, F[3] - 0.3, [
         {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "", "at": F[3] - 0.2, "itens": [{"a": "Iogurte natural", "q": "170 g", "c": "1 pote"}, {"a": "Aveia", "q": "15 g", "c": "1 colher"}]},
-        {"h": "12:30", "nome": "Almoço", "ico": "utensils", "kcal": "", "at": F[3] - 0.1, "itens": [{"a": "Frango grelhado", "q": "120 g", "c": "1 filé"}, {"a": "Arroz integral", "q": "100 g", "c": "4 colheres"}]}],
+        {"h": "12:30", "nome": "Almoço", "ico": "utensils", "kcal": "", "at": F[3] - 0.1, "itens": [{"a": "Frango grelhado", "q": "120 g", "c": "1 filé"}]}],
         paciente="Paciente · 41 anos", entregue="Revisão em 40 dias", kicker="O mesmo plano")
-    fo = {"tipo": "foco", "x": X(3) - 330, "y": -470 + 60, "w": 660, "h": 110, "at": F[3] + 1.4, "sai": F[4] - 0.2}
-    # 4 meses depois: a mensagem
-    hc = cel_h(600)
-    q4 = quando("4 meses depois", 4, F[4] - 0.2, y=230 - hc - 130)
-    ce = contato(CEL(X(4) - 300, 230 - hc, 600, F[4] - 0.4, [
+    fo = {"tipo": "foco", "x": X(2) - 320, "y": ZY + 140 + 60, "w": 640, "h": 100, "at": F[3] + 1.4, "sai": F[4] - 0.3}
+    r3 = R("{ico:hourglass} pensado para 40 dias", X(2) - 270, ZY + 760, F[3] + 1.6)
+    # 04 a mensagem
+    CW = 520; hc = cel_h(CW)
+    ce = contato(CEL(X(3) - CW / 2, ZY + 110, CW, F[4] - 0.4, [
         {"txt": "Seu plano está pronto", "me": True, "h": "10:02", "lido": True},
         {"k": "data", "txt": "4 meses depois"},
         {"txt": "oi, sumi, né?", "h": "19:47", "at": F[4] + 1.6}], status="online"), 4)
-    # volta para a despedida e, em "nenhum outro lugar", para a agenda vazia
-    fo2 = {"tipo": "foco", "x": X(0) - 320, "y": 90, "w": 640, "h": 110, "at": F[5] + 0.2, "sai": F[6] + 0.9}
-    tom = [(0, fit(X(0) - 330, X(0) + 330, -470, 120, zmax=1.5)), (F[1] - 0.1, fit(X(0) + 500, X(0) + 1160, -490, 170, zmax=1.4)),
-           (F[1] + 2.2, fit(X(0) - 360, X(0) + 360, -470, 200, zmax=1.4)),
-           (F[2] - 0.3, AGF), (F[3] - 0.3, fit(X(3) - 350, X(3) + 350, -620, 170, zmax=1.3)),
-           (F[4] - 0.3, fit(X(4) - 320, X(4) + 320, 230 - 700 - 140, 240, zmax=1.4)),
-           (F[5] - 0.1, fit(X(0) - 360, X(0) + 360, -470, 220, zmax=1.4)), (F[6] + 1.0, AGF)]
+    yb = ZY + 110 + hc
+    # fim: a linha do combinado sai da despedida e chega no horário vazio
+    fd = {"tipo": "foco", "x": -310, "y": yd - 10, "w": 620, "h": 100, "at": F[5] + 0.3, "sai": F[7] + 2}
+    LN = [{"pts": [[300, yd + 40], [X(1) - ZW / 2 - 40, yd + 40], [X(1) - ZW / 2 - 40, round(vy0 + vh / 2)], [round(vx0), round(vy0 + vh / 2)]],
+           "at": F[6] + 0.3, "dur": 1.0, "cor": "acento", "icone": "x"}]
+    dupla = fit(-ZW / 2, X(1) + ZW / 2, ZY, ZY + ZH, zmax=1)
+    tom = [(0, fit(-330, 330, ZY + 60, ZY + 480, zmax=1.5)), (F[1] - 0.2, fit(-320, 320, ZY + 480, ZY + 1010, zmax=1.5)),
+           (F[1] + 2.2, fit(-340, 340, ZY + 380, yd + 110, zmax=1.4)),
+           (F[2] - 0.3, fit(X(1) - AW / 2, X(1) + AW / 2, ZY + 40, round(vy0 + vh + 60), zmax=1.5)),
+           (F[2] + 0.9, fit(X(1) - AW / 2 + 10, X(1) + AW / 2 - 10, round(vy0 - 150), round(vy0 + vh + 110), zmax=2.2)),
+           (F[3] - 0.3, fit(X(2) - 340, X(2) + 340, ZY + 40, ZY + 840, zmax=1.4)),
+           (F[4] - 0.3, fit(X(3) - CW / 2, X(3) + CW / 2, yb - 420, yb - 20, zmax=2.0)),
+           (F[5] - 0.1, fit(-ZW / 2, X(3) + ZW / 2, ZY - 20, ZY + ZH + 20, zmax=1)), (F[6] - 0.1, dupla)]
     ev = [(0.05, "impacto-494833", -12, "a paciente"), (F[0] + 1.0, "pop-197872", -16, "volta em 40 dias"),
-          (F[1] + 0.6, "objeto-336933", -14, "o plano caprichado"), (F[1] + 1.6, "pop-197872", -16, "plano enviado"),
-          (F[2] - 0.3, "transicao-561933", -16, "40 dias depois: a agenda"), (F[2] + 1.2, "erro-126627", -19, "o horário do retorno está vazio"),
-          (F[3] - 0.3, "transicao-383769", -16, "dois meses depois"), (F[3] + 1.4, "texto-411629", -17, "o plano de 40 dias segue valendo"),
-          (F[4] - 0.3, "transicao-376875", -16, "quatro meses depois"), (F[4] + 1.6, "celular-96623", -12, "oi, sumi, né?"),
-          (F[5] - 0.1, "transicao-454860", -15, "volta para a despedida"), (F[6] + 1.0, "destaque-487898", -15, "e a agenda vazia")]
-    return [he, r0, pl, desp, q40, ag, fz, q2, pl2, fo, q4, ce, fo2], [], tom, ev
+          (F[1] + 0.2, "objeto-336933", -14, "o plano caprichado"), (F[1] + 1.4, "pop-197872", -16, "plano enviado"),
+          (F[2] - 0.3, "transicao-561933", -16, "02: 40 dias depois, a agenda"), (F[2] + 1.1, "erro-126627", -19, "o horário do retorno está vazio"),
+          (F[3] - 0.3, "transicao-383769", -16, "03: dois meses depois"), (F[3] + 1.4, "texto-411629", -17, "o mesmo plano"),
+          (F[4] - 0.3, "transicao-376875", -16, "04: quatro meses depois"), (F[4] + 1.6, "celular-96623", -12, "oi, sumi, né?"),
+          (F[5] - 0.1, "transicao-454860", -15, "o painel inteiro"), (F[6] + 0.3, "riser-327342", -16, "a linha sai da despedida", {"d": 1.0, "fade": 0.2}),
+          (F[6] + 1.3, "destaque-487898", -15, "e não chega a lugar nenhum")]
+    return [*Z, he, r0, pl, desp, ag, fz, fz2, pl2, fo, r3, ce, fd], LN, tom, ev
 
 
 # ============ 3. A INTOLERÂNCIA · dor A · CLOSE ============
@@ -411,7 +423,7 @@ DOI = ["Mesma paciente, dois planos.", "O da esquerda foi feito com o questioná
 
 def dois(F, fit, pal, *_):
     # Diego 14/11: planos cheios como um plano de verdade, câmera perto, e marcação clara de qual é sem e qual é com o remédio
-    DW, DH, DY, XL, XR = 470, 1180, 0, -490, 20
+    DW, DH, DY, XL, XR = 470, 1180, 0, -530, 60
     qf = FI(-450, -640, 900, "clipboard-list", "Questionário", "antes da consulta", F[1] + 0.9, [
         {"l": "objetivo", "v": "emagrecer", "at": F[1] + 1.1}, {"l": "remédios", "v": "não toma", "ac": True, "at": F[1] + 1.5}])
     def ref(h, nome, ico, at, itens, **kw): return {"h": h, "nome": nome, "ico": ico, "kcal": "", "at": at, "itens": itens, **kw}
@@ -436,23 +448,23 @@ def dois(F, fit, pal, *_):
     dir_ = DOC(XR, DY, DW, DH, F[0] + 0.1, rd, kicker="Plano 2", titulo="Plano alimentar individual", paciente="Paciente · depois da consulta",
                entregue="Refeito", resumo=["5 refeições"])
     esq["sai"] = dir_["sai"] = F[5] - 0.3
-    sem = R("{ico:file-x} sem o remédio", XL + 70, DY - 110, F[1] + 0.1, sai=F[5] - 0.3)
-    com = R("{ico:pill} com o remédio", XR + 80, DY - 110, F[2] + 0.2, claro=True, sai=F[5] - 0.3)
+    sem = R("{ico:file-x} sem o remédio", XL + 70, DY - 38, F[1] + 0.1, sai=F[5] - 0.3)
+    com = R("{ico:pill} com o remédio", XR + 80, DY - 38, F[2] + 0.2, claro=True, sai=F[5] - 0.3)
     s1 = {"tipo": "scan", "x": XL, "y": DY, "w": DW, "h": DH, "at": F[1] + 0.2, "dur": 1.1}
     s2 = {"tipo": "scan", "x": XR, "y": DY, "w": DW, "h": DH, "at": F[2] + 0.4, "dur": 1.1}
     s3 = {"tipo": "scan", "x": XR, "y": DY, "w": DW, "h": DH, "at": F[4] + 0.1, "dur": 1.3}
     # uma tela acesa e a outra apagada: o foco escurece o resto
-    f1 = {"tipo": "foco", "x": XL, "y": DY - 130, "w": DW, "h": DH + 130, "at": F[1] + 0.1, "sai": F[1] + 0.9}
+    f1 = {"tipo": "foco", "x": XL, "y": DY, "w": DW, "h": DH, "at": F[1] + 0.1, "sai": F[1] + 0.9}
     fq = {"tipo": "foco", "x": -450, "y": round(linha_y(qf, 1) - 45), "w": 900, "h": 90, "at": F[1] + 1.7, "sai": F[2] - 0.1}
-    f2 = {"tipo": "foco", "x": XR, "y": DY - 130, "w": DW, "h": DH + 130, "at": F[2] + 0.1, "sai": F[4] - 0.2}
+    f2 = {"tipo": "foco", "x": XR, "y": DY, "w": DW, "h": DH, "at": F[2] + 0.1, "sai": F[4] - 0.2}
     rf = R("{ico:repeat} refez o plano inteiro", XR + 40, DY + DH + 40, F[4] + 0.6, claro=True, sai=F[5] - 0.3)
     ba = {"tipo": "balanca", "x": -300, "y": DY + 200, "w": 600, "esq": "{ico:calculator} as contas", "dir": "{ico:clock} a informação", "at": F[5] - 0.2,
           "esqAt": F[5] + 0.6, "dirAt": F[6] + 0.3, "incl": [{"t": 0, "a": 0}, {"t": F[5] + 0.6, "a": -6, "dur": 0.6}, {"t": F[6] + 0.3, "a": 12, "dur": 0.7}]}
     S = DW / 620; yc = lambda k: DY + doc_y(dir_, 0, k) if False else None  # noqa
     y_caf = DY + 34 * S + 123 * S + 58 * S          # topo do café da manhã
-    duas = fit(XL - 10, XR + DW + 10, DY - 130, DY + DH + 10, zmax=1)
-    tom = [(0, duas), (F[1] - 0.2, fit(XL, XL + DW, DY - 125, DY + 300, zmax=1.9)), (F[1] + 1.5, fit(-460, 460, -650, -350, zmax=1.6)),
-           (F[2] - 0.2, fit(XR, XR + DW, DY - 125, DY + 300, zmax=1.9)), (F[3] - 0.1, fit(XR, XR + DW, y_caf - 20, y_caf + 380, zmax=2.0)),
+    duas = fit(XL - 10, XR + DW + 10, DY - 60, DY + DH + 10, zmax=1)
+    tom = [(0, duas), (F[1] - 0.2, fit(XL, XL + DW, DY - 60, DY + 330, zmax=1.9)), (F[1] + 1.5, fit(-460, 460, -650, -350, zmax=1.6)),
+           (F[2] - 0.2, fit(XR, XR + DW, DY - 60, DY + 330, zmax=1.9)), (F[3] - 0.1, fit(XR, XR + DW, y_caf - 20, y_caf + 380, zmax=2.0)),
            (F[3] + 1.2, fit(XR, XR + DW, y_caf + 360, y_caf + 760, zmax=2.0)),
            (F[4] - 0.1, duas), (F[5] - 0.3, fit(-460, 460, DY + 80, DY + 700, zmax=0.95))]
     ev = [(0.05, "impacto-494833", -12, "dois planos lado a lado"), (F[1] + 0.1, "texto-411629", -16, "sem o remédio"),
@@ -557,5 +569,5 @@ if __name__ == "__main__":
         corpo, dest, cena = VIDEOS[n]
         if n == "sardinha": montar(n, corpo, dest, cena, cin=False)
         elif n == "quarenta-dias": montar(n, corpo, dest, cena, ini=1.2)
-        elif n in ("essa-semana-nao-deu", "olhar-ou-escrever"): montar(n, corpo, dest, cena, janela_=(1100, 660, 1600))
+        elif n in ("essa-semana-nao-deu", "olhar-ou-escrever"): montar(n, corpo, dest, cena, janela_=(1040, 660, 1400))
         else: montar(n, corpo, dest, cena)
