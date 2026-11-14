@@ -1,0 +1,66 @@
+1
+00:00:00,000 --> 00:00:03,920
+Antes de cada retorno, a Nutri
+faz outra consulta, só que
+
+2
+00:00:03,920 --> 00:00:04,400
+sozinha.
+
+3
+00:00:04,840 --> 00:00:06,700
+Ela abre a anamnese no
+formulário.
+
+4
+00:00:07,080 --> 00:00:09,920
+Depois, a rotina que a paciente
+contou no WhatsApp.
+
+5
+00:00:10,300 --> 00:00:14,080
+E, por fim, a anotação com o que
+mais importava da última
+
+6
+00:00:14,080 --> 00:00:14,520
+conversa.
+
+7
+00:00:14,880 --> 00:00:18,540
+Só assim o plano novo começa de
+onde a paciente parou.
+
+8
+00:00:18,940 --> 00:00:21,520
+É a consulta antes da consulta.
+
+9
+00:00:21,520 --> 00:00:22,520
+E no próximo retorno...
+
+10
+00:00:22,960 --> 00:00:25,990
+essa consulta sozinha começa do
+zero de novo.
+
+11
+00:00:26,690 --> 00:00:28,010
+Você também tem esse problema?
+
+12
+00:00:28,490 --> 00:00:29,930
+A gente quer resolver isso.
+
+13
+00:00:30,250 --> 00:00:33,440
+A gente está chamando poucas
+nutres para testar o que estamos
+
+14
+00:00:33,440 --> 00:00:33,870
+construindo.
+
+15
+00:00:34,310 --> 00:00:35,350
+Chama a gente no direct.
