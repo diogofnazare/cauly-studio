@@ -1,0 +1,1039 @@
+{
+ "dur": 37.28,
+ "poster": 3.54,
+ "tema": "claro",
+ "cy": 1110,
+ "legendaEstilo": "cinetica",
+ "raio": 40,
+ "veu": 0.95,
+ "appsCor": true,
+ "pulsos": "acento",
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 377,
+   "z": 0.75
+  },
+  {
+   "t": 1.69,
+   "x": 0,
+   "y": 377,
+   "z": 0.78,
+   "curva": "out"
+  },
+  {
+   "t": 2.24,
+   "x": 0,
+   "y": -206,
+   "z": 0.69
+  },
+  {
+   "t": 6.65,
+   "x": 0,
+   "y": -206,
+   "z": 0.718,
+   "curva": "out"
+  },
+  {
+   "t": 7.2,
+   "x": 245,
+   "y": 373,
+   "z": 0.775
+  },
+  {
+   "t": 13.37,
+   "x": 245,
+   "y": 373,
+   "z": 0.806,
+   "curva": "out"
+  },
+  {
+   "t": 13.92,
+   "x": 245,
+   "y": 350,
+   "z": 1.232
+  },
+  {
+   "t": 18.23,
+   "x": 245,
+   "y": 350,
+   "z": 1.281,
+   "curva": "out"
+  },
+  {
+   "t": 18.78,
+   "x": 0,
+   "y": 377,
+   "z": 0.75
+  },
+  {
+   "t": 20.81,
+   "x": 0,
+   "y": 377,
+   "z": 0.78,
+   "curva": "out"
+  },
+  {
+   "t": 21.36,
+   "x": 0,
+   "y": 363,
+   "z": 0.939
+  },
+  {
+   "t": 30.8,
+   "x": 0,
+   "y": 363,
+   "z": 0.977,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [],
+ "rede": [
+  {
+   "tipo": "ficha",
+   "x": -450,
+   "y": -620,
+   "w": 900,
+   "ico": "clipboard-list",
+   "t": "Questionário",
+   "s": "antes da consulta",
+   "at": 2.24,
+   "linhas": [
+    {
+     "l": "remédios",
+     "v": "não toma",
+     "ac": true,
+     "at": 4.140000000000001
+    },
+    {
+     "l": "objetivo",
+     "v": "emagrecer",
+     "at": 2.74
+    }
+   ]
+  },
+  {
+   "tipo": "documento",
+   "x": -470,
+   "y": 0,
+   "w": 450,
+   "h": 820,
+   "at": -0.1,
+   "refeicoes": [
+    {
+     "h": "07:00",
+     "nome": "Café da manhã",
+     "ico": "coffee",
+     "kcal": "",
+     "at": 0.3,
+     "itens": [
+      {
+       "a": "Café com leite",
+       "q": "200 ml",
+       "c": "1 xícara"
+      },
+      {
+       "a": "Pão integral",
+       "q": "50 g",
+       "c": "2 fatias"
+      }
+     ]
+    },
+    {
+     "h": "16:00",
+     "nome": "Lanche",
+     "ico": "apple",
+     "kcal": "",
+     "at": 0.5,
+     "itens": [
+      {
+       "a": "Iogurte",
+       "q": "170 g",
+       "c": "1 pote"
+      }
+     ]
+    }
+   ],
+   "kicker": "Com o questionário",
+   "titulo": "Plano 1",
+   "paciente": "Mesma paciente",
+   "entregue": "Antes da consulta",
+   "sai": 21.36
+  },
+  {
+   "tipo": "documento",
+   "x": 20,
+   "y": 0,
+   "w": 450,
+   "h": 820,
+   "at": 0.1,
+   "refeicoes": [
+    {
+     "h": "07:00",
+     "nome": "Café da manhã",
+     "ico": "coffee",
+     "kcal": "",
+     "at": 0.4,
+     "itens": [
+      {
+       "a": "Café com leite",
+       "q": "200 ml",
+       "c": "1 xícara",
+       "risca": 14.62
+      },
+      {
+       "a": "Pão integral",
+       "q": "50 g",
+       "c": "2 fatias",
+       "troca": {
+        "t": 14.92,
+        "a": "Após o remédio",
+        "q": "30 min",
+        "c": "esperar"
+       }
+      }
+     ],
+     "obs": "remédio em jejum, todo dia",
+     "obsAt": 9.0
+    },
+    {
+     "h": "16:00",
+     "nome": "Lanche",
+     "ico": "apple",
+     "kcal": "",
+     "at": 0.6,
+     "itens": [
+      {
+       "a": "Iogurte",
+       "q": "170 g",
+       "c": "1 pote",
+       "troca": {
+        "t": 15.42,
+        "a": "Fruta",
+        "q": "1 un.",
+        "c": "média"
+       },
+       "hl": [
+        15.32,
+        18.88
+       ]
+      }
+     ]
+    }
+   ],
+   "kicker": "Depois da consulta",
+   "titulo": "Plano 2",
+   "paciente": "Mesma paciente",
+   "entregue": "Refeito",
+   "rolar": [
+    {
+     "t": 18.98,
+     "y": 60,
+     "dur": 0.5
+    },
+    {
+     "t": 19.68,
+     "y": 0,
+     "dur": 0.5
+    }
+   ],
+   "sai": 21.36
+  },
+  {
+   "tipo": "scan",
+   "x": 20,
+   "y": 0,
+   "w": 450,
+   "h": 820,
+   "at": 18.98,
+   "dur": 1.3
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:repeat} refez o plano inteiro",
+   "x": 40,
+   "y": 860,
+   "at": 19.48,
+   "claro": true,
+   "sai": 21.36
+  },
+  {
+   "tipo": "foco",
+   "x": -450,
+   "y": -534,
+   "w": 900,
+   "h": 90,
+   "at": 4.34,
+   "sai": 7.300000000000001
+  },
+  {
+   "tipo": "balanca",
+   "x": -300,
+   "y": 200,
+   "w": 600,
+   "esq": "{ico:calculator} as contas",
+   "dir": "{ico:clock} a informação",
+   "at": 21.46,
+   "esqAt": 22.26,
+   "dirAt": 24.14,
+   "incl": [
+    {
+     "t": 0,
+     "a": 0
+    },
+    {
+     "t": 22.26,
+     "a": -6,
+     "dur": 0.6
+    },
+    {
+     "t": 24.14,
+     "a": 12,
+     "dur": 0.7
+    }
+   ]
+  }
+ ],
+ "video": false,
+ "linhas": [
+  {
+   "pts": [
+    [
+     -20,
+     160
+    ],
+    [
+     0,
+     160
+    ],
+    [
+     0,
+     300
+    ],
+    [
+     20,
+     300
+    ]
+   ],
+   "at": 7.7,
+   "dur": 0.6,
+   "cor": "acento",
+   "icone": "pill"
+  }
+ ],
+ "legenda": [
+  {
+   "t": 0.0,
+   "w": "Mesma",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 0.56,
+   "w": "paciente,",
+   "tam": "p"
+  },
+  {
+   "t": 1.36,
+   "w": "dois",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 1.68,
+   "w": "planos.",
+   "tam": "p"
+  },
+  {
+   "t": 2.54,
+   "w": "O",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 2.64,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 2.88,
+   "w": "esquerda",
+   "tam": "p"
+  },
+  {
+   "t": 3.36,
+   "w": "foi",
+   "tam": "p"
+  },
+  {
+   "t": 3.52,
+   "w": "feito",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 3.84,
+   "w": "com",
+   "tam": "p"
+  },
+  {
+   "t": 4.0,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 4.16,
+   "w": "questionário,",
+   "tam": "p"
+  },
+  {
+   "t": 4.88,
+   "w": "que",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 5.04,
+   "w": "dizia:",
+   "tam": "p"
+  },
+  {
+   "t": 5.84,
+   "w": "não",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 6.08,
+   "w": "toma",
+   "tam": "p"
+  },
+  {
+   "t": 6.56,
+   "w": "remédio.",
+   "tam": "x"
+  },
+  {
+   "t": 7.4,
+   "w": "O",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 7.52,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 7.68,
+   "w": "direita",
+   "tam": "p"
+  },
+  {
+   "t": 8.16,
+   "w": "veio",
+   "tam": "p"
+  },
+  {
+   "t": 8.48,
+   "w": "depois,",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 9.2,
+   "w": "quando,",
+   "tam": "p"
+  },
+  {
+   "t": 9.6,
+   "w": "no",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 9.76,
+   "w": "meio",
+   "tam": "p"
+  },
+  {
+   "t": 10.08,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 10.24,
+   "w": "consulta,",
+   "tam": "p"
+  },
+  {
+   "t": 10.88,
+   "w": "a",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 11.04,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 11.52,
+   "w": "lembrou",
+   "tam": "p"
+  },
+  {
+   "t": 12.0,
+   "w": "do",
+   "tam": "p"
+  },
+  {
+   "t": 12.16,
+   "w": "remédio",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 12.56,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 12.8,
+   "w": "toma",
+   "tam": "p"
+  },
+  {
+   "t": 13.2,
+   "w": "todo",
+   "tam": "p"
+  },
+  {
+   "t": 13.44,
+   "w": "dia.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 14.02,
+   "w": "Por",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 14.16,
+   "w": "causa",
+   "tam": "p"
+  },
+  {
+   "t": 14.48,
+   "w": "dele,",
+   "tam": "p"
+  },
+  {
+   "t": 14.88,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 15.04,
+   "w": "café",
+   "tam": "p"
+  },
+  {
+   "t": 15.36,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 15.52,
+   "w": "manhã,",
+   "tam": "p"
+  },
+  {
+   "t": 16.0,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 16.16,
+   "w": "lanche",
+   "tam": "p"
+  },
+  {
+   "t": 16.72,
+   "w": "e",
+   "tam": "p"
+  },
+  {
+   "t": 16.88,
+   "w": "as",
+   "tam": "p"
+  },
+  {
+   "t": 17.12,
+   "w": "contas",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 17.68,
+   "w": "tinham",
+   "tam": "p"
+  },
+  {
+   "t": 18.08,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 18.24,
+   "w": "mudar.",
+   "tam": "x"
+  },
+  {
+   "t": 18.88,
+   "w": "Então",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 19.12,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 19.28,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 19.84,
+   "w": "refez",
+   "tam": "p"
+  },
+  {
+   "t": 20.4,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 20.56,
+   "w": "plano",
+   "tam": "p"
+  },
+  {
+   "t": 20.88,
+   "w": "inteiro.",
+   "tam": "x"
+  },
+  {
+   "t": 21.66,
+   "w": "E",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 21.68,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 21.76,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 21.92,
+   "w": "demorou",
+   "tam": "p"
+  },
+  {
+   "t": 22.48,
+   "w": "não",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 22.64,
+   "w": "foram",
+   "tam": "p"
+  },
+  {
+   "t": 22.96,
+   "w": "as",
+   "tam": "p"
+  },
+  {
+   "t": 23.12,
+   "w": "contas.",
+   "tam": "x"
+  },
+  {
+   "t": 23.84,
+   "w": "Foi",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 24.16,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 24.32,
+   "w": "informação,",
+   "tam": "x"
+  },
+  {
+   "t": 25.12,
+   "w": "que",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 25.36,
+   "w": "chegou",
+   "tam": "p"
+  },
+  {
+   "t": 25.84,
+   "w": "depois",
+   "tam": "p"
+  },
+  {
+   "t": 26.24,
+   "w": "delas.",
+   "tam": "p"
+  },
+  {
+   "t": 27.22,
+   "w": "Você",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 27.52,
+   "w": "também",
+   "tam": "p"
+  },
+  {
+   "t": 27.84,
+   "w": "tem",
+   "tam": "p"
+  },
+  {
+   "t": 28.16,
+   "w": "esse",
+   "tam": "p"
+  },
+  {
+   "t": 28.4,
+   "w": "problema?",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 29.07,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 29.2,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 29.52,
+   "w": "quer",
+   "tam": "p"
+  },
+  {
+   "t": 29.84,
+   "w": "resolver",
+   "tam": "x"
+  },
+  {
+   "t": 30.4,
+   "w": "isso.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 30.95,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 30.96,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 31.2,
+   "w": "está",
+   "tam": "p"
+  },
+  {
+   "t": 31.44,
+   "w": "chamando",
+   "tam": "p"
+  },
+  {
+   "t": 31.92,
+   "w": "poucas",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 32.32,
+   "w": "nutris",
+   "tam": "p"
+  },
+  {
+   "t": 32.72,
+   "w": "pra",
+   "tam": "p"
+  },
+  {
+   "t": 33.12,
+   "w": "testar",
+   "tam": "p"
+  },
+  {
+   "t": 33.52,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 33.6,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 33.84,
+   "w": "estamos",
+   "tam": "p"
+  },
+  {
+   "t": 34.16,
+   "w": "construindo.",
+   "tam": "p"
+  },
+  {
+   "t": 35.01,
+   "w": "Chama",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 35.28,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 35.36,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 35.6,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 35.68,
+   "w": "direct.",
+   "tam": "x",
+   "tela": true
+  }
+ ],
+ "cta": {
+  "at": 30.8,
+  "palavra": "Quero testar",
+  "modo": "direct"
+ },
+ "linguagem": "dois-planos",
+ "vozReal": true,
+ "frases": [
+  "Mesma paciente, dois planos.",
+  "O da esquerda foi feito com o questionário, que dizia: não toma remédio.",
+  "O da direita veio depois, quando, no meio da consulta, a paciente lembrou do remédio que toma todo dia.",
+  "Por causa dele, o café da manhã, o lanche e as contas tinham que mudar.",
+  "Então a nutri refez o plano inteiro.",
+  "E o que demorou não foram as contas.",
+  "Foi a informação, que chegou depois delas.",
+  "Você também tem esse problema?",
+  "A gente quer resolver isso.",
+  "A gente está chamando poucas nutris pra testar o que estamos construindo.",
+  "Chama a gente no direct."
+ ],
+ "sons": [
+  {
+   "t": 0.0,
+   "f": "ambiente-59350",
+   "g": -34,
+   "fade": 1.5,
+   "d": 37.28,
+   "por": "fundo de consultório, contínuo e baixo"
+  },
+  {
+   "t": 0.05,
+   "f": "impacto-494833",
+   "g": -12,
+   "fade": 0.08,
+   "por": "dois planos lado a lado"
+  },
+  {
+   "t": 1.34,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"dois\""
+  },
+  {
+   "t": 2.74,
+   "f": "transicao-561933",
+   "g": -17,
+   "fade": 0.08,
+   "por": "o questionário"
+  },
+  {
+   "t": 4.14,
+   "f": "texto-411629",
+   "g": -16,
+   "fade": 0.08,
+   "por": "não toma remédio"
+  },
+  {
+   "t": 6.54,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"remédio\""
+  },
+  {
+   "t": 7.7,
+   "f": "impacto-291095",
+   "g": -11,
+   "fade": 0.08,
+   "por": "o remédio aparece na consulta"
+  },
+  {
+   "t": 8.46,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"depois\""
+  },
+  {
+   "t": 14.62,
+   "f": "escrita-84424",
+   "g": -14,
+   "fade": 0.1,
+   "d": 0.5,
+   "por": "risca o café com leite"
+  },
+  {
+   "t": 15.42,
+   "f": "texto-411630",
+   "g": -16,
+   "fade": 0.08,
+   "por": "troca o lanche"
+  },
+  {
+   "t": 18.22,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"mudar\""
+  },
+  {
+   "t": 18.98,
+   "f": "riser-327342",
+   "g": -16,
+   "fade": 0.2,
+   "d": 1.2,
+   "por": "refaz tudo"
+  },
+  {
+   "t": 20.86,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"inteiro\""
+  },
+  {
+   "t": 22.26,
+   "f": "objeto-91925",
+   "g": -14,
+   "fade": 0.08,
+   "por": "pesa: as contas"
+  },
+  {
+   "t": 23.1,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"contas\""
+  },
+  {
+   "t": 24.14,
+   "f": "objeto-91925",
+   "g": -13,
+   "fade": 0.08,
+   "por": "pesa mais: a informação"
+  },
+  {
+   "t": 28.38,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"problema\""
+  },
+  {
+   "t": 29.82,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"resolver\""
+  },
+  {
+   "t": 30.75,
+   "f": "transicao-487667",
+   "g": -15,
+   "fade": 0.08,
+   "por": "véu do fecho"
+  },
+  {
+   "t": 31.7,
+   "f": "digitacao-101683",
+   "g": -8,
+   "fade": 0.1,
+   "d": 1.15,
+   "por": "digita Quero testar"
+  },
+  {
+   "t": 32.4,
+   "f": "camera-390310",
+   "g": -12,
+   "fade": 0.08,
+   "por": "logo"
+  },
+  {
+   "t": 32.93,
+   "f": "computador-290204",
+   "g": -12,
+   "fade": 0.08,
+   "por": "enviar no direct"
+  }
+ ]
+}

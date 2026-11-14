@@ -144,7 +144,7 @@
         M.forEach((m, i) => { y += m.gap * ws[i]; const p = spring(t, m.at, "pop");
           set(m.el, { top: y + "px", opacity: clamp(p * 3), transform: `scale(${lerp(.86, 1, clamp(p, 0, 1.2))})`, visibility: ws[i] > 0 && y + hs[i] > -40 && y < HM + 40 ? "visible" : "hidden" });
           y += hs[i] * ws[i];
-          if (m.hlEl) { const a = m.hl ?? 1e9; set(m.hlEl, { opacity: t < a ? 0 : Math.min(prog(t, a, a + .2), 1 - prog(t, a + 1.6, a + 2.4) * .5) }); } });
+          if (m.hlEl) { const ar = Array.isArray(m.hl), a = (ar ? m.hl[0] : m.hl) ?? 1e9, b = ar ? m.hl[1] : null; set(m.hlEl, { opacity: t < a ? 0 : Math.min(prog(t, a, a + .2), b != null ? 1 - prog(t, b, b + .3) : 1 - prog(t, a + 1.6, a + 2.4) * .5) }); } });
       };
     }
 

@@ -1,0 +1,1244 @@
+{
+ "dur": 36.56,
+ "poster": 4.779999999999999,
+ "tema": "claro",
+ "cy": 1110,
+ "legendaEstilo": "cinetica",
+ "raio": 40,
+ "veu": 0.95,
+ "appsCor": true,
+ "pulsos": "acento",
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": -710,
+   "z": 1.278
+  },
+  {
+   "t": 3.13,
+   "x": 0,
+   "y": -710,
+   "z": 1.329,
+   "curva": "out"
+  },
+  {
+   "t": 3.68,
+   "x": 0,
+   "y": -132,
+   "z": 0.401
+  },
+  {
+   "t": 7.01,
+   "x": 0,
+   "y": -132,
+   "z": 0.417,
+   "curva": "out"
+  },
+  {
+   "t": 7.56,
+   "x": -720,
+   "y": 200,
+   "z": 0.627
+  },
+  {
+   "t": 9.89,
+   "x": -720,
+   "y": 200,
+   "z": 0.652,
+   "curva": "out"
+  },
+  {
+   "t": 10.44,
+   "x": 0,
+   "y": 200,
+   "z": 0.627
+  },
+  {
+   "t": 12.87,
+   "x": 0,
+   "y": 200,
+   "z": 0.652,
+   "curva": "out"
+  },
+  {
+   "t": 13.42,
+   "x": 720,
+   "y": 200,
+   "z": 0.627
+  },
+  {
+   "t": 15.91,
+   "x": 720,
+   "y": 200,
+   "z": 0.652,
+   "curva": "out"
+  },
+  {
+   "t": 16.46,
+   "x": 0,
+   "y": -132,
+   "z": 0.401
+  },
+  {
+   "t": 18.69,
+   "x": 0,
+   "y": -132,
+   "z": 0.417,
+   "curva": "out"
+  },
+  {
+   "t": 19.24,
+   "x": 0,
+   "y": 1350,
+   "z": 0.711
+  },
+  {
+   "t": 22.57,
+   "x": 0,
+   "y": 1350,
+   "z": 0.739,
+   "curva": "out"
+  },
+  {
+   "t": 23.12,
+   "x": 0,
+   "y": 1271,
+   "z": 1.022
+  },
+  {
+   "t": 26.03,
+   "x": 0,
+   "y": 1271,
+   "z": 1.063,
+   "curva": "out"
+  },
+  {
+   "t": 26.58,
+   "x": 0,
+   "y": 369,
+   "z": 0.246
+  },
+  {
+   "t": 30.25,
+   "x": 0,
+   "y": 369,
+   "z": 0.256,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [],
+ "rede": [
+  {
+   "tipo": "heroi",
+   "x": 0,
+   "y": -760,
+   "tam": 210,
+   "ico": "user",
+   "at": -1,
+   "ativo": [
+    [
+     0,
+     3.78
+    ],
+    [
+     16.56,
+     19.44
+    ]
+   ],
+   "t": "a paciente"
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:calendar-clock} última consulta: há um ano",
+   "x": -300,
+   "y": -540,
+   "at": 1.2
+  },
+  {
+   "tipo": "zona",
+   "x": -1040.0,
+   "y": -260,
+   "w": 640,
+   "h": 1000,
+   "num": "01",
+   "t": "WhatsApp",
+   "at": 3.98,
+   "ativo": [
+    [
+     7.76,
+     10.64
+    ],
+    [
+     16.56,
+     19.44
+    ]
+   ]
+  },
+  {
+   "tipo": "zona",
+   "x": -320.0,
+   "y": -260,
+   "w": 640,
+   "h": 1000,
+   "num": "02",
+   "t": "formulário",
+   "at": 4.13,
+   "ativo": [
+    [
+     10.64,
+     13.62
+    ],
+    [
+     16.759999999999998,
+     19.44
+    ]
+   ]
+  },
+  {
+   "tipo": "zona",
+   "x": 400.0,
+   "y": -260,
+   "w": 640,
+   "h": 1000,
+   "num": "03",
+   "t": "anotação",
+   "at": 4.28,
+   "ativo": [
+    [
+     13.62,
+     16.56
+    ],
+    [
+     16.959999999999997,
+     19.44
+    ]
+   ]
+  },
+  {
+   "tipo": "celular",
+   "x": -940,
+   "y": -160,
+   "w": 440,
+   "at": 7.56,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paciente",
+     "status": "online"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "Oi! Comecei a treinar de manhã cedo",
+      "h": "07:10",
+      "at": 7.96
+     },
+     {
+      "k": "img",
+      "pic": "prato",
+      "txt": "meu almoço hoje",
+      "h": "12:31",
+      "at": 8.36
+     },
+     {
+      "txt": "Que ótimo, me conta como foi a semana",
+      "me": true,
+      "h": "12:40",
+      "lido": true,
+      "at": 8.76
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:puzzle} um pedaço",
+   "x": -850,
+   "y": 620,
+   "at": 16.86,
+   "sai": 22.32
+  },
+  {
+   "tipo": "ficha",
+   "x": -280,
+   "y": -150,
+   "w": 560,
+   "ico": "clipboard-list",
+   "t": "Formulário",
+   "s": "primeira consulta",
+   "at": 10.440000000000001,
+   "linhas": [
+    {
+     "l": "objetivo",
+     "v": "emagrecer",
+     "at": 10.74
+    },
+    {
+     "l": "rotina",
+     "v": "trabalha em casa",
+     "at": 11.040000000000001
+    },
+    {
+     "l": "treino",
+     "v": "não treina",
+     "at": 11.34
+    },
+    {
+     "l": "alergias",
+     "v": "nenhuma",
+     "at": 11.64
+    }
+   ]
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:puzzle} um pedaço",
+   "x": -130,
+   "y": 620,
+   "at": 17.11,
+   "sai": 22.32
+  },
+  {
+   "tipo": "ficha",
+   "x": 440,
+   "y": -150,
+   "w": 560,
+   "ico": "pencil-line",
+   "t": "Anotação",
+   "s": "da consulta",
+   "at": 13.42,
+   "linhas": [
+    {
+     "l": "intestino",
+     "v": "preso",
+     "ac": true,
+     "at": 13.92
+    },
+    {
+     "l": "melhora",
+     "v": "com mamão",
+     "at": 14.319999999999999
+    },
+    {
+     "l": "água",
+     "v": "pouca",
+     "at": 14.62
+    }
+   ]
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:puzzle} um pedaço",
+   "x": 590,
+   "y": 620,
+   "at": 17.36,
+   "sai": 22.32
+  },
+  {
+   "tipo": "zona",
+   "x": -420.0,
+   "y": 960,
+   "w": 840,
+   "h": 880,
+   "num": "04",
+   "t": "o plano novo",
+   "at": 19.240000000000002,
+   "ativo": [
+    [
+     19.44,
+     26.68
+    ]
+   ]
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:circle-help} o que mudou nesse ano?",
+   "x": -260,
+   "y": 1060,
+   "at": 19.740000000000002,
+   "pisca": [
+    [
+     20.040000000000003,
+     22.32
+    ]
+   ]
+  },
+  {
+   "tipo": "documento",
+   "x": -380.0,
+   "y": 1160,
+   "w": 760,
+   "h": 640,
+   "at": 22.02,
+   "refeicoes": [
+    {
+     "h": "07:30",
+     "nome": "Café da manhã",
+     "ico": "coffee",
+     "kcal": "",
+     "at": 22.22,
+     "itens": [
+      {
+       "a": "Pão integral",
+       "q": "50 g",
+       "c": "2 fatias"
+      }
+     ]
+    },
+    {
+     "h": "12:30",
+     "nome": "Almoço",
+     "ico": "utensils",
+     "kcal": "",
+     "at": 22.42,
+     "itens": [
+      {
+       "a": "Frango grelhado",
+       "q": "120 g",
+       "c": "1 filé"
+      }
+     ]
+    }
+   ],
+   "paciente": "Paciente · retorno",
+   "entregue": "Feito com a consulta de um ano atrás"
+  },
+  {
+   "tipo": "foco",
+   "x": -380.0,
+   "y": 1230,
+   "w": 760,
+   "h": 90,
+   "at": 23.22,
+   "sai": 26.88
+  }
+ ],
+ "video": false,
+ "linhas": [
+  {
+   "pts": [
+    [
+     0,
+     -590
+    ],
+    [
+     0,
+     -400
+    ],
+    [
+     -720,
+     -400
+    ],
+    [
+     -720,
+     -262
+    ]
+   ],
+   "at": 3.88,
+   "dur": 0.6
+  },
+  {
+   "pts": [
+    [
+     0,
+     -590
+    ],
+    [
+     0,
+     -400
+    ],
+    [
+     0,
+     -262
+    ]
+   ],
+   "at": 3.98,
+   "dur": 0.6
+  },
+  {
+   "pts": [
+    [
+     0,
+     -590
+    ],
+    [
+     0,
+     -400
+    ],
+    [
+     720,
+     -400
+    ],
+    [
+     720,
+     -262
+    ]
+   ],
+   "at": 4.08,
+   "dur": 0.6
+  },
+  {
+   "pts": [
+    [
+     -720,
+     740
+    ],
+    [
+     -720,
+     850
+    ],
+    [
+     0,
+     850
+    ],
+    [
+     0,
+     960
+    ]
+   ],
+   "at": 22.32,
+   "dur": 0.5,
+   "ponto": false
+  },
+  {
+   "pts": [
+    [
+     0,
+     740
+    ],
+    [
+     0,
+     850
+    ],
+    [
+     0,
+     850
+    ],
+    [
+     0,
+     960
+    ]
+   ],
+   "at": 22.37,
+   "dur": 0.5,
+   "ponto": false
+  },
+  {
+   "pts": [
+    [
+     720,
+     740
+    ],
+    [
+     720,
+     850
+    ],
+    [
+     0,
+     850
+    ],
+    [
+     0,
+     960
+    ]
+   ],
+   "at": 22.42,
+   "dur": 0.5,
+   "ponto": false
+  }
+ ],
+ "legenda": [
+  {
+   "t": 0.0,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 0.24,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 0.72,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 0.88,
+   "w": "não",
+   "tam": "p"
+  },
+  {
+   "t": 1.04,
+   "w": "aparecia",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 1.68,
+   "w": "há",
+   "tam": "p"
+  },
+  {
+   "t": 1.92,
+   "w": "um",
+   "tam": "p"
+  },
+  {
+   "t": 2.08,
+   "w": "ano",
+   "tam": "p"
+  },
+  {
+   "t": 2.4,
+   "w": "marcou",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 2.96,
+   "w": "retorno.",
+   "tam": "p"
+  },
+  {
+   "t": 3.78,
+   "w": "Então",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 4.16,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 4.4,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 4.96,
+   "w": "abre",
+   "tam": "p"
+  },
+  {
+   "t": 5.44,
+   "w": "aba",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 5.76,
+   "w": "por",
+   "tam": "p"
+  },
+  {
+   "t": 6.0,
+   "w": "aba",
+   "tam": "p"
+  },
+  {
+   "t": 6.4,
+   "w": "para",
+   "tam": "p"
+  },
+  {
+   "t": 6.56,
+   "w": "lembrar",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 7.04,
+   "w": "dela.",
+   "tam": "p"
+  },
+  {
+   "t": 7.76,
+   "w": "Numa,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 8.24,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 8.32,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 8.48,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 8.56,
+   "w": "paciente",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 9.12,
+   "w": "contou",
+   "tam": "p"
+  },
+  {
+   "t": 9.6,
+   "w": "pelo",
+   "tam": "p"
+  },
+  {
+   "t": 9.84,
+   "w": "WhatsApp.",
+   "tam": "p"
+  },
+  {
+   "t": 10.64,
+   "w": "Na",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 10.8,
+   "w": "outra,",
+   "tam": "p"
+  },
+  {
+   "t": 11.36,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 11.52,
+   "w": "formulário",
+   "tam": "p"
+  },
+  {
+   "t": 12.16,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 12.32,
+   "w": "primeira",
+   "tam": "p"
+  },
+  {
+   "t": 12.72,
+   "w": "consulta.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 13.62,
+   "w": "Em",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 13.76,
+   "w": "mais",
+   "tam": "p"
+  },
+  {
+   "t": 14.0,
+   "w": "uma,",
+   "tam": "p"
+  },
+  {
+   "t": 14.4,
+   "w": "a",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 14.64,
+   "w": "anotação",
+   "tam": "p"
+  },
+  {
+   "t": 15.28,
+   "w": "sobre",
+   "tam": "p"
+  },
+  {
+   "t": 15.52,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 15.68,
+   "w": "intestino.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 16.56,
+   "w": "Cada",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 16.88,
+   "w": "aba",
+   "tam": "x"
+  },
+  {
+   "t": 17.36,
+   "w": "guarda",
+   "tam": "p"
+  },
+  {
+   "t": 17.84,
+   "w": "um",
+   "tam": "p"
+  },
+  {
+   "t": 17.92,
+   "w": "pedaço",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 18.48,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 18.64,
+   "w": "paciente.",
+   "tam": "p"
+  },
+  {
+   "t": 19.44,
+   "w": "Só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 19.68,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 19.84,
+   "w": "nenhuma",
+   "tam": "p"
+  },
+  {
+   "t": 20.4,
+   "w": "conta",
+   "tam": "p"
+  },
+  {
+   "t": 20.88,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 21.04,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 21.2,
+   "w": "mudou",
+   "tam": "x"
+  },
+  {
+   "t": 21.6,
+   "w": "nesse",
+   "tam": "p"
+  },
+  {
+   "t": 21.92,
+   "w": "ano.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 22.32,
+   "w": "E",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 22.48,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 22.56,
+   "w": "plano",
+   "tam": "p"
+  },
+  {
+   "t": 22.96,
+   "w": "novo",
+   "tam": "p"
+  },
+  {
+   "t": 23.28,
+   "w": "vai",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 23.52,
+   "w": "sair",
+   "tam": "p"
+  },
+  {
+   "t": 23.92,
+   "w": "para",
+   "tam": "p"
+  },
+  {
+   "t": 24.04,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 24.16,
+   "w": "paciente",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 24.72,
+   "w": "de",
+   "tam": "p"
+  },
+  {
+   "t": 24.96,
+   "w": "um",
+   "tam": "p"
+  },
+  {
+   "t": 25.28,
+   "w": "ano",
+   "tam": "p"
+  },
+  {
+   "t": 25.52,
+   "w": "atrás.",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 26.68,
+   "w": "Você",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 26.88,
+   "w": "também",
+   "tam": "p"
+  },
+  {
+   "t": 27.28,
+   "w": "tem",
+   "tam": "p"
+  },
+  {
+   "t": 27.6,
+   "w": "esse",
+   "tam": "p"
+  },
+  {
+   "t": 27.84,
+   "w": "problema?",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 28.48,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 28.64,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 28.88,
+   "w": "quer",
+   "tam": "p"
+  },
+  {
+   "t": 29.2,
+   "w": "resolver",
+   "tam": "x"
+  },
+  {
+   "t": 29.84,
+   "w": "isso.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 30.4,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 30.4,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 30.72,
+   "w": "está",
+   "tam": "p"
+  },
+  {
+   "t": 30.88,
+   "w": "chamando",
+   "tam": "p"
+  },
+  {
+   "t": 31.28,
+   "w": "poucas",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 31.68,
+   "w": "nutris",
+   "tam": "p"
+  },
+  {
+   "t": 32.08,
+   "w": "pra",
+   "tam": "p"
+  },
+  {
+   "t": 32.48,
+   "w": "testar",
+   "tam": "p"
+  },
+  {
+   "t": 32.8,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 32.96,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 33.2,
+   "w": "estamos",
+   "tam": "p"
+  },
+  {
+   "t": 33.44,
+   "w": "construindo.",
+   "tam": "p"
+  },
+  {
+   "t": 34.3,
+   "w": "Chama",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 34.48,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 34.56,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 34.8,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 34.96,
+   "w": "direct.",
+   "tam": "x",
+   "tela": true
+  }
+ ],
+ "cta": {
+  "at": 30.25,
+  "palavra": "Quero testar",
+  "modo": "direct"
+ },
+ "linguagem": "aba-por-aba",
+ "vozReal": true,
+ "frases": [
+  "A paciente que não aparecia há um ano marcou retorno.",
+  "Então a nutri abre aba por aba para lembrar dela.",
+  "Numa, o que a paciente contou pelo WhatsApp.",
+  "Na outra, o formulário da primeira consulta.",
+  "Em mais uma, a anotação sobre o intestino.",
+  "Cada aba guarda um pedaço da paciente.",
+  "Só que nenhuma conta o que mudou nesse ano.",
+  "E o plano novo vai sair para a paciente de um ano atrás.",
+  "Você também tem esse problema?",
+  "A gente quer resolver isso.",
+  "A gente está chamando poucas nutris pra testar o que estamos construindo.",
+  "Chama a gente no direct."
+ ],
+ "sons": [
+  {
+   "t": 0.0,
+   "f": "ambiente-59350",
+   "g": -34,
+   "fade": 1.5,
+   "d": 36.56,
+   "por": "fundo de consultório, contínuo e baixo"
+  },
+  {
+   "t": 0.05,
+   "f": "impacto-494833",
+   "g": -12,
+   "fade": 0.08,
+   "por": "a paciente volta depois de um ano"
+  },
+  {
+   "t": 3.88,
+   "f": "riser-327342",
+   "g": -16,
+   "fade": 0.1,
+   "d": 0.7,
+   "por": "as abas se abrem"
+  },
+  {
+   "t": 5.42,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"aba\""
+  },
+  {
+   "t": 7.96,
+   "f": "celular-37619",
+   "g": -15,
+   "fade": 0.08,
+   "por": "aba do WhatsApp"
+  },
+  {
+   "t": 10.44,
+   "f": "transicao-561933",
+   "g": -17,
+   "fade": 0.08,
+   "por": "aba do formulário"
+  },
+  {
+   "t": 13.42,
+   "f": "transicao-383769",
+   "g": -17,
+   "fade": 0.08,
+   "por": "aba da anotação"
+  },
+  {
+   "t": 16.86,
+   "f": "pop-197872",
+   "g": -17,
+   "fade": 0.08,
+   "por": "um pedaço"
+  },
+  {
+   "t": 17.36,
+   "f": "pop-197872",
+   "g": -18,
+   "fade": 0.08,
+   "por": "outro pedaço"
+  },
+  {
+   "t": 19.74,
+   "f": "erro-126627",
+   "g": -19,
+   "fade": 0.08,
+   "por": "o que mudou não está em aba nenhuma"
+  },
+  {
+   "t": 21.18,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"mudou\""
+  },
+  {
+   "t": 23.22,
+   "f": "destaque-487898",
+   "g": -15,
+   "fade": 0.08,
+   "por": "feito com a consulta de um ano atrás"
+  },
+  {
+   "t": 25.5,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"atrás\""
+  },
+  {
+   "t": 27.82,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"problema\""
+  },
+  {
+   "t": 29.18,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"resolver\""
+  },
+  {
+   "t": 30.2,
+   "f": "transicao-487667",
+   "g": -15,
+   "fade": 0.08,
+   "por": "véu do fecho"
+  },
+  {
+   "t": 31.15,
+   "f": "digitacao-101683",
+   "g": -8,
+   "fade": 0.1,
+   "d": 1.15,
+   "por": "digita Quero testar"
+  },
+  {
+   "t": 31.85,
+   "f": "camera-390310",
+   "g": -12,
+   "fade": 0.08,
+   "por": "logo"
+  },
+  {
+   "t": 32.38,
+   "f": "computador-290204",
+   "g": -12,
+   "fade": 0.08,
+   "por": "enviar no direct"
+  }
+ ]
+}

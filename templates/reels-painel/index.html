@@ -257,6 +257,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
 #cta .campo { display: flex; align-items: center; gap: 22px; border: 1.5px solid var(--r-brd); background: var(--r-card); color: var(--r-fg); border-radius: 60px; padding: 28px 34px; font: 500 40px var(--sans); }
 #cta .av { width: 64px; height: 64px; border-radius: 50%; background: var(--r-brd); flex: none; }
 #cta .cur { display: inline-block; width: 3px; height: 44px; background: var(--green-soft); vertical-align: middle; margin-left: 4px; }
+#cta .para { font: 500 30px var(--sans); color: var(--r-fg); opacity: .6; margin: 0 0 18px 34px; }
 #cta .pub { margin-left: auto; color: var(--green-soft); font-size: 34px; opacity: .4; }
 #marca { position: absolute; left: 0; right: 0; top: 1120px; display: flex; justify-content: center; opacity: 0; }
 #marca .logo-lockup { font-size: 64px; }
@@ -436,6 +437,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     x.ws.forEach((w, k) => { const big = w.tam === "g" || w.tam === "x"; if (!cur || cur.big !== big) { cur = { big, ws: [] }; ls.push(cur); } cur.ws.push([w, k]); });
     return ls.map(l => `<div class="ln${l.big ? " big" : ""}">${l.ws.map(([w, k]) => `<span class="w ${w.tam || "p"}" data-k="${k}">${w.w}</span>${w.ico ? `<span class="ico2" data-k="${k}">${ico(w.ico)}</span>` : ""}`).join("")}</div>`).join(""); }
   logo($("#marca"), base, D.tema === "claro" ? "dark" : "light");
+  if (D.cta && D.cta.modo === "direct") { $(".pub").textContent = "Enviar"; const pr = document.createElement("div"); pr.className = "para"; pr.textContent = "Mensagem para @caulyapp"; $("#cta").insertBefore(pr, $("#cta .campo")); }
   await document.fonts.ready;
   L.forEach(o => { o.len = o.p.getTotalLength(); o.p.style.strokeDasharray = o.len; });
   EL.forEach(x => { (x.its || []).forEach(i => { i.len = i.pa.getTotalLength(); i.pa.style.strokeDasharray = i.len; });
