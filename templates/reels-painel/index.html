@@ -445,7 +445,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
   await document.fonts.ready; if (window.WA && WA.ready) await WA.ready();
   L.forEach(o => { o.len = o.p.getTotalLength(); o.p.style.strokeDasharray = o.len; });
   EL.forEach(x => { (x.its || []).forEach(i => { i.len = i.pa.getTotalLength(); i.pa.style.strokeDasharray = i.len; });
-    if (x.o.tipo === "no" && x.o.centro) { x.e.style.left = x.o.x - x.e.offsetWidth / 2 + "px"; x.e.style.top = x.o.y - x.e.offsetHeight / 2 + "px"; } });
+    if ((x.o.tipo === "no" || x.o.tipo === "marca") && x.o.centro) { x.e.style.left = x.o.x - x.e.offsetWidth / 2 + "px"; x.e.style.top = x.o.y - x.e.offsetHeight / 2 + "px"; } });
 
   // ---------- câmera ----------
   const K = D.camera;

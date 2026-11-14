@@ -103,7 +103,7 @@ def montar(nome, corpo, dest, cena, cin=True, ini=0.0, janela_=None):
     F, k = [], 0
     for f in frases: F.append(pal[k]["t"]); k += len(f.split())
     cta = F[-2] - 0.15                                     # o convite entra quando a voz diz "a gente está chamando poucas nutris"
-    cy, topo, base = janela_ or ((1090, 790, 1390) if cin else (900, 250, 1400))   # área útil do Reels: nada legível abaixo de y 1415
+    cy, topo, base = janela_ or ((1060, 790, 1330) if cin else (880, 250, 1330))   # área útil do Reels: nada legível abaixo de y 1415
     fit = janela(topo, base, cy)
     rede, LN, tom, ev = cena(F, fit, pal, frases, telas, cta)
     cam = []
@@ -448,8 +448,8 @@ def dois(F, fit, pal, *_):
     dir_ = DOC(XR, DY, DW, DH, F[0] + 0.1, rd, kicker="Plano 2", titulo="Plano alimentar individual", paciente="Paciente · depois da consulta",
                entregue="Refeito", resumo=["5 refeições"])
     esq["sai"] = dir_["sai"] = F[5] - 0.3
-    sem = R("{ico:file-x} sem o remédio", XL + 70, DY - 38, F[1] + 0.1, sai=F[5] - 0.3)
-    com = R("{ico:pill} com o remédio", XR + 80, DY - 38, F[2] + 0.2, claro=True, sai=F[5] - 0.3)
+    sem = R("{ico:file-x} sem o remédio", XL + DW / 2, DY - 66, F[1] + 0.1, sai=F[5] - 0.3, centro=True)   # Diego 14/11: centrado, logo acima do plano, sem encostar
+    com = R("{ico:pill} com o remédio", XR + DW / 2, DY - 66, F[2] + 0.2, claro=True, sai=F[5] - 0.3, centro=True)
     s1 = {"tipo": "scan", "x": XL, "y": DY, "w": DW, "h": DH, "at": F[1] + 0.2, "dur": 1.1}
     s2 = {"tipo": "scan", "x": XR, "y": DY, "w": DW, "h": DH, "at": F[2] + 0.4, "dur": 1.1}
     s3 = {"tipo": "scan", "x": XR, "y": DY, "w": DW, "h": DH, "at": F[4] + 0.1, "dur": 1.3}
@@ -462,9 +462,9 @@ def dois(F, fit, pal, *_):
           "esqAt": F[5] + 0.6, "dirAt": F[6] + 0.3, "incl": [{"t": 0, "a": 0}, {"t": F[5] + 0.6, "a": -6, "dur": 0.6}, {"t": F[6] + 0.3, "a": 12, "dur": 0.7}]}
     S = DW / 620; yc = lambda k: DY + doc_y(dir_, 0, k) if False else None  # noqa
     y_caf = DY + 34 * S + 123 * S + 58 * S          # topo do café da manhã
-    duas = fit(XL - 10, XR + DW + 10, DY - 60, DY + DH + 10, zmax=1)
-    tom = [(0, duas), (F[1] - 0.2, fit(XL, XL + DW, DY - 60, DY + 330, zmax=1.9)), (F[1] + 1.5, fit(-460, 460, -650, -350, zmax=1.6)),
-           (F[2] - 0.2, fit(XR, XR + DW, DY - 60, DY + 330, zmax=1.9)), (F[3] - 0.1, fit(XR, XR + DW, y_caf - 20, y_caf + 380, zmax=2.0)),
+    duas = fit(XL - 10, XR + DW + 10, DY - 130, DY + DH + 10, zmax=1)
+    tom = [(0, duas), (F[1] - 0.2, fit(XL, XL + DW, DY - 130, DY + 190, zmax=1.9)), (F[1] + 1.5, fit(-460, 460, -650, -350, zmax=1.6)),
+           (F[2] - 0.2, fit(XR, XR + DW, DY - 130, DY + 190, zmax=1.9)), (F[3] - 0.1, fit(XR, XR + DW, y_caf - 20, y_caf + 380, zmax=2.0)),
            (F[3] + 1.2, fit(XR, XR + DW, y_caf + 360, y_caf + 760, zmax=2.0)),
            (F[4] - 0.1, duas), (F[5] - 0.3, fit(-460, 460, DY + 80, DY + 700, zmax=0.95))]
     ev = [(0.05, "impacto-494833", -12, "dois planos lado a lado"), (F[1] + 0.1, "texto-411629", -16, "sem o remédio"),
@@ -569,5 +569,5 @@ if __name__ == "__main__":
         corpo, dest, cena = VIDEOS[n]
         if n == "sardinha": montar(n, corpo, dest, cena, cin=False)
         elif n == "quarenta-dias": montar(n, corpo, dest, cena, ini=1.2)
-        elif n in ("essa-semana-nao-deu", "olhar-ou-escrever"): montar(n, corpo, dest, cena, janela_=(1040, 660, 1400))
+        elif n in ("essa-semana-nao-deu", "olhar-ou-escrever"): montar(n, corpo, dest, cena, janela_=(1000, 670, 1330))
         else: montar(n, corpo, dest, cena)
