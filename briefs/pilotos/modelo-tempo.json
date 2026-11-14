@@ -25,66 +25,79 @@
   {
    "t": 5.1,
    "x": 1150,
-   "y": -102,
-   "z": 1.07
+   "y": -100,
+   "z": 1.077
   },
   {
-   "t": 7.69,
+   "t": 7.29,
    "x": 1150,
-   "y": -102,
-   "z": 1.113,
+   "y": -100,
+   "z": 1.12,
    "curva": "out"
   },
   {
-   "t": 8.24,
-   "x": 2300,
-   "y": -50,
-   "z": 0.824
+   "t": 7.84,
+   "x": 1150,
+   "y": -100,
+   "z": 1.077
+  },
+  {
+   "t": 8.29,
+   "x": 1150,
+   "y": -100,
+   "z": 1.12,
+   "curva": "out"
+  },
+  {
+   "t": 8.84,
+   "x": 1150,
+   "y": -10,
+   "z": 1.122
   },
   {
    "t": 9.28,
-   "x": 2300,
-   "y": -50,
-   "z": 0.857,
+   "x": 1150,
+   "y": -10,
+   "z": 1.167,
    "curva": "out"
   },
   {
    "t": 9.83,
-   "x": 3450,
-   "y": -50,
-   "z": 0.824
+   "x": 1150,
+   "y": -100,
+   "z": 1.077
   },
   {
    "t": 11.18,
-   "x": 3450,
-   "y": -50,
-   "z": 0.857,
+   "x": 1150,
+   "y": -100,
+   "z": 1.12,
    "curva": "out"
   },
   {
    "t": 11.73,
-   "x": 4600,
-   "y": -121,
-   "z": 0.979
+   "x": 2300,
+   "y": -10,
+   "z": 0.824
   },
   {
    "t": 17.56,
-   "x": 4600,
-   "y": -121,
-   "z": 1.018,
+   "x": 2300,
+   "y": -10,
+   "z": 0.857,
    "curva": "out"
   },
   {
    "t": 18.11,
-   "x": 2300,
+   "x": 1150,
    "y": -10,
-   "z": 0.166
+   "z": 0.284
   },
   {
    "t": 18.66,
-   "x": 2300,
+   "x": 1150,
    "y": -10,
-   "z": 0.173,
+   "z": 0.295,
    "curva": "out"
   },
   {
@@ -236,147 +249,184 @@
    "at": 3.35
   },
   {
-   "tipo": "plano",
+   "tipo": "documento",
    "x": 770,
-   "y": -300,
+   "y": -330,
    "w": 760,
-   "ico": "copy",
-   "t": "Plano alimentar",
-   "s": "modelo de outra paciente",
+   "h": 460,
    "at": 4.85,
-   "linhas": [
+   "refeicoes": [
     {
-     "ico": "coffee",
+     "h": "07:30",
      "nome": "Café da manhã",
-     "itens": "pão, ovo, fruta",
-     "ac": true,
+     "ico": "coffee",
+     "kcal": "380 kcal",
      "at": 5.2,
-     "pisca": [
-      [
-       110.93,
-       0
-      ]
-     ],
-     "risca": 22.79
+     "itens": [
+      {
+       "a": "Pão francês",
+       "q": "50 g",
+       "c": "1 unidade",
+       "risca": 22.79,
+       "hl": [
+        10.33,
+        11.93
+       ]
+      },
+      {
+       "a": "Ovo mexido",
+       "q": "100 g",
+       "c": "2 unidades",
+       "risca": 22.94
+      },
+      {
+       "a": "Mamão",
+       "q": "150 g",
+       "c": "1 fatia média",
+       "risca": 23.09
+      }
+     ]
     },
     {
-     "ico": "utensils",
+     "h": "12:30",
      "nome": "Almoço",
-     "itens": "frango 120 g, arroz",
-     "itens2": "frango 150 g, arroz",
-     "vira": 9.139999999999999,
-     "at": 5.5
+     "ico": "utensils",
+     "kcal": "520 kcal",
+     "at": 5.5,
+     "itens": [
+      {
+       "a": "Frango grelhado",
+       "q": "120 g",
+       "c": "1 filé médio",
+       "hl": [
+        8.94,
+        10.03
+       ],
+       "troca": {
+        "t": 9.139999999999999,
+        "q": "150 g",
+        "c": "1 filé grande"
+       }
+      },
+      {
+       "a": "Arroz branco",
+       "q": "120 g",
+       "c": "4 col. sopa",
+       "hl": [
+        10.93,
+        11.93
+       ]
+      }
+     ]
     },
     {
-     "ico": "apple",
+     "h": "16:00",
      "nome": "Lanche",
-     "itens": "iogurte 170 g",
-     "itens2": "iogurte 200 g",
-     "vira": 9.44,
-     "at": 5.8
+     "ico": "apple",
+     "kcal": "180 kcal",
+     "at": 5.8,
+     "itens": [
+      {
+       "a": "Iogurte natural",
+       "q": "170 g",
+       "c": "1 pote",
+       "hl": [
+        9.24,
+        10.03
+       ],
+       "troca": {
+        "t": 9.44,
+        "q": "200 g",
+        "c": "1 pote grande"
+       }
+      }
+     ]
+    }
+   ],
+   "kicker": "Modelo de outra paciente",
+   "titulo": "Plano alimentar",
+   "paciente": "Base copiada de outra paciente",
+   "entregue": "Em ajuste para a paciente nova",
+   "rolar": [
+    {
+     "t": 7.84,
+     "y": 330,
+     "dur": 0.7
+    },
+    {
+     "t": 9.83,
+     "y": 150,
+     "dur": 0.6
+    },
+    {
+     "t": 11.53,
+     "y": 0,
+     "dur": 0.5
     }
    ]
   },
   {
-   "tipo": "heroi",
-   "x": 2300,
-   "y": -170,
-   "tam": 190,
-   "ico": "calculator",
-   "at": 7.989999999999999,
-   "ativo": [
-    [
-     8.639999999999999,
-     10.03
-    ]
-   ]
-  },
-  {
-   "tipo": "marca",
-   "forma": "rotulo",
-   "txt": "frango 120 g {ico:arrow-right} 150 g",
-   "x": 2000,
-   "y": 80,
-   "at": 8.74,
-   "claro": true
-  },
-  {
-   "tipo": "marca",
-   "forma": "rotulo",
-   "txt": "iogurte 170 g {ico:arrow-right} 200 g",
-   "x": 2000,
-   "y": 175,
-   "at": 9.34,
-   "claro": true
-  },
-  {
-   "tipo": "heroi",
-   "x": 3450,
-   "y": -170,
-   "tam": 190,
-   "ico": "scale",
-   "at": 9.58,
-   "ativo": [
-    [
-     10.229999999999999,
-     11.93
-    ]
-   ]
-  },
-  {
-   "tipo": "marca",
-   "forma": "rotulo",
-   "txt": "{ico:check} proteína",
-   "x": 3120,
-   "y": 80,
-   "at": 10.33,
-   "claro": true
-  },
-  {
-   "tipo": "marca",
-   "forma": "rotulo",
-   "txt": "{ico:check} calorias",
-   "x": 3470,
-   "y": 80,
-   "at": 10.78,
-   "claro": true
+   "tipo": "scan",
+   "x": 770,
+   "y": -330,
+   "w": 760,
+   "h": 460,
+   "at": 10.129999999999999,
+   "dur": 1.6
   },
   {
    "tipo": "marca",
    "forma": "rotulo",
    "txt": "{ico:repeat} de novo",
-   "x": 3310,
-   "y": 175,
-   "at": 11.129999999999999
+   "x": 1300,
+   "y": 40,
+   "at": 11.43,
+   "sai": 11.73
   },
   {
    "tipo": "marca",
    "forma": "rotulo",
    "txt": "{ico:send} plano enviado, com {ico:coffee} café da manhã",
-   "x": 4180,
+   "x": 1880,
    "y": -330,
    "at": 11.629999999999999,
    "claro": true
   },
   {
-   "tipo": "conversa",
-   "x": 4200,
-   "y": -190,
-   "w": 800,
-   "t": "A paciente",
-   "at": 12.23,
-   "linhas": [
-    {
-     "de": "nutri",
-     "txt": "Seu plano está pronto",
-     "at": 12.53
+   "tipo": "celular",
+   "x": 1920,
+   "y": -1308,
+   "w": 760,
+   "at": 12.129999999999999,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paciente",
+     "status": "online"
     },
-    {
-     "de": "ela",
-     "txt": "isso não é pra mim",
-     "at": 15.76
-    }
-   ]
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "Seu plano está pronto",
+      "me": true,
+      "h": "17:40",
+      "at": 12.43
+     },
+     {
+      "k": "doc",
+      "nome": "Plano alimentar.pdf",
+      "info": "3 páginas • PDF • 214 kB",
+      "me": true,
+      "h": "17:40",
+      "at": 12.83
+     },
+     {
+      "txt": "isso não é pra mim, eu não tomo café da manhã",
+      "h": "17:52",
+      "at": 15.76
+     }
+    ]
+   }
   }
  ],
  "linhas": [
@@ -396,11 +446,11 @@
     ],
     [
      690,
-     -152.75
+     -44.38709677419354
     ],
     [
-     768,
-     -152.75
+     770,
+     -44.38709677419354
     ]
    ],
    "at": 21.59,

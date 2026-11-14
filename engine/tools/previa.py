@@ -13,9 +13,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 DEPS = ["engine/runtime.js", "engine/base.css", "brand/tokens.css", "brand/logo/cauly-logo-mark.png", "brand/logo/cauly-logo-mark-light.png",
-        "brand/icones/icones.json", "brand/icones/apps.json", "brand/icones/apps-cor.json"]
+        "brand/icones/icones.json", "brand/icones/apps.json", "brand/icones/apps-cor.json",
+        "templates/_shared/whatsapp.js", "templates/_shared/whatsapp.css", "templates/_shared/plano.js", "templates/_shared/plano.css"]
 FONTES = ["dm-serif-display-latin-400-normal.woff2", "plus-jakarta-sans-latin-400-normal.woff2", "plus-jakarta-sans-latin-500-normal.woff2",
-          "plus-jakarta-sans-latin-600-normal.woff2", "plus-jakarta-sans-latin-700-normal.woff2"]
+          "plus-jakarta-sans-latin-600-normal.woff2", "plus-jakarta-sans-latin-700-normal.woff2",
+          "inter-latin-Regular.woff2", "inter-latin-Medium.woff2", "inter-latin-SemiBold.woff2", "inter-latin-Bold.woff2"]
 
 
 def main():

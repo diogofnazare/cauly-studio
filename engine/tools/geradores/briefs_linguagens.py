@@ -38,7 +38,7 @@ def montar(nome, frases, telas, palavra, cena, cin=True, ini=0.0, janela_=None):
     dur = round(max(pal[-1]["t"] + 3.2, cta + 3.6), 2)
     b = {"dur": dur, "poster": F[1] + 1, "tema": "claro" if "--claro" in sys.argv else "escuro", "cy": cy,
          "legendaEstilo": "cinetica" if cin else "nenhuma", "raio": 40, "veu": 0.95, "appsCor": True, "pulsos": "acento",
-         "camera": cam, "cartoes": [], "rede": rede, "linhas": LN, "legenda": legenda(frases, telas, pal) if cin else [],
+         "camera": cam, "cartoes": [], "rede": rede, "video": any(o.get("fundo") for o in rede), "linhas": LN, "legenda": legenda(frases, telas, pal) if cin else [],
          "cta": {"at": cta, "palavra": palavra}, "linguagem": nome}
     S = []
     def som(t, f, g, por, **kw): S.append({"t": round(t, 3), "f": f, "g": g, "fade": kw.pop("fade", 0.08), **kw, "por": por})
@@ -99,49 +99,60 @@ def rotina(F, fit, pal):
 
 # ============ 2b. B-ROLL + FOTO num modelo só (Diego 13/11 20h42): mídia de alta qualidade casada com cada frase ============
 def rotina2(F, fit, pal):
+    """B-roll + foto (Diego 13/11 21h19): só 4 mídias de altíssima qualidade (3 vídeos e 1 foto) alternando com motion
+    dos objetos de verdade (agenda, ficha, plano alimentar). Tudo com 912 px e câmera z=1: a borda esquerda de cada quadro
+    cai em x=84 da tela, a mesma margem da legenda no alto."""
     V, Fo = AC + "video/pexels/rotina/", AC + "foto/pexels/rotina/"
-    W, H, X = 900, 960, -450
-    Y = lambda k: k * 1120
-    m1 = M(V + "consulta-manha.webm", X, Y(0), W, H, -1, kb=[1.0, 1.08], cap="{ico:sun} consulta de manhã", capAt=F[0] + 0.7)
-    m2 = M(V + "pasta-fecha.webm", X, Y(1), W, H, F[1] - 0.3, kb=[1.0, 1.05], )
-    m3 = M(V + "relogio-parede.webm", X, Y(2), W, H, F[2] - 0.3, kb=[1.1, 1.0], cap="{ico:users} uma consulta atrás da outra", capAt=F[2] + 0.8)
-    m4 = M(V + "mao-anota.webm", X, Y(3), W, H, F[3] - 0.3, kb=[1.0, 1.1])
-    m5 = M(Fo + "mesa-noite.jpg", X, Y(4), W, H, F[4] - 0.3, kb=[1.02, 1.12], cap="{ico:moon} 21:00", capAt=F[4] + 0.4)
-    m6 = M(V + "noite-notebook.webm", X, Y(5), W, 760, F[5] - 0.3, kb=[1.0, 1.06])
-    pl = {"tipo": "plano", "x": -400, "y": Y(5) + 860, "w": 800, "ico": "clipboard-pen", "t": "Plano alimentar", "s": "montado de memória", "at": F[5] + 0.9, "linhas": [
-        {"ico": "coffee", "nome": "Café da manhã", "itens": "pão integral, ovo, fruta", "at": F[5] + 1.2},
-        {"ico": "dumbbell", "nome": "Pré-treino", "itens": "não lembra o horário", "cls": "mut", "at": F[5] + 1.6},
-        {"ico": "moon", "nome": "Jantar", "itens": "não lembra", "cls": "mut", "at": F[5] + 2.0, "pisca": [[F[5] + 2.2, F[6] + 0.5]]}]}
-    p0, p1, p2, p3 = caixa(pl)
-    m7 = M(V + "luminaria.webm", X, p3 + 160, W, H, F[6] - 0.3, kb=[1.0, 1.08])
-    y8 = p3 + 160 + 1120
-    m8 = M(Fo + "plano-na-consulta.jpg", X, y8, W, H, F[7] - 0.3, kb=[1.0, 1.0])
-    mk = [R("{ico:moon} o plano fica para a noite", X + 40, Y(1) + 60, F[1] + 0.5, claro=True),
-          R("queixa: cansaço", X + 40, Y(3) + 60, F[3] + 1.6, claro=True), R("objetivo: emagrecer", X + 40, Y(3) + 150, F[3] + 2.2, claro=True),
-          R("jantar: ?", X + 40, Y(4) + 520, F[4] + 1.0, claro=True, pisca=[[F[4] + 1.2, F[5]]]),
-          R("treino: ?", X + 40, Y(4) + 610, F[4] + 1.25, claro=True, pisca=[[F[4] + 1.45, F[5]]]),
-          R("rotina: ?", X + 40, Y(4) + 700, F[4] + 1.5, claro=True, pisca=[[F[4] + 1.7, F[5]]]),
-          C(X + 220, y8 + 360, 420, 480, F[7] + 0.9),
-          R("{ico:sun} o plano sai na consulta", X + 230, y8 + H + 50, F[7] + 1.5)]
-    LN = [{"pts": [[X + 430, y8 + 840], [X + 430, y8 + H + 50]], "at": F[7] + 1.2, "dur": 0.35, "ponto": False}]
-    fm = lambda o, z=1.3: fit(o["x"], o["x"] + o["w"], o["y"], o["y"] + o["h"], zmax=z)
-    tom = [(0, fm(m1)), (F[1] - 0.25, fm(m2)), (F[2] - 0.25, fm(m3)), (F[3] - 0.25, fm(m4)), (F[3] + 1.4, fit(X, X + 600, Y(3), Y(3) + 560, zmax=1.5)),
-           (F[4] - 0.25, fm(m5)), (F[5] - 0.25, fm(m6)), (F[5] + 0.8, fit(-420, 420, Y(5) + 300, p3, zmax=1.3)),
-           (F[6] - 0.25, fm(m7)), (F[7] - 0.25, fm(m8)), (F[7] + 0.8, fit(X + 200, X + 660, y8 + 340, y8 + 860, zmax=1.6)),
-           (F[7] + 1.4, fit(X, X + W, y8, y8 + H + 140, zmax=1.3))]
+    W, H, X = 912, 900, -456
+    q = lambda y0, h: fit(X, X + W, y0, y0 + h, zmax=1, m=4)
+    y = 0
+    m1 = M(V + "consulta-manha.webm", X, y, W, H, -1, kb=[1.0, 1.08], cap="{ico:sun} 08:00 · consulta da paciente", capAt=F[0] + 0.7); y += H + 200
+    ag = {"tipo": "agenda", "x": X, "y": y, "w": W, "ico": "calendar-days", "t": "Hoje", "s": "agenda da nutri", "at": F[1] - 0.3, "linhas": [
+        {"ico": "sun", "txt": "08:00 · a paciente", "ac": True, "at": F[1] - 0.1},
+        *[{"ico": "user", "txt": f"{h} · {c}", "at": F[2] + 0.2 + 0.18 * k} for k, (h, c) in
+          enumerate([("09:30", "consulta"), ("11:00", "retorno"), ("14:00", "consulta"), ("16:30", "retorno"), ("18:00", "consulta")])],
+        {"ico": "moon", "txt": "21:00 · plano da paciente", "cls": "noite", "at": F[1] + 0.6, "pisca": [[F[1] + 0.9, F[2]]]}]}
+    a0, a1, a2, a3 = caixa(ag); y = a3 + 200
+    m4 = M(V + "mao-anota.webm", X, y, W, H, F[3] - 0.3, kb=[1.0, 1.1], cap="{ico:pencil-line} entre uma consulta e outra", capAt=F[3] + 0.5); y4 = y; y += H + 200
+    fi = {"tipo": "ficha", "x": X, "y": y, "w": W, "ico": "clipboard-list", "t": "Ficha", "s": "o essencial", "at": F[4] - 0.3, "linhas": [
+        {"l": "queixa", "v": "cansaço à tarde", "at": F[4] - 0.1},
+        {"l": "objetivo", "v": "emagrecer", "at": F[4] + 0.1},
+        {"l": "jantar", "v": "?", "cls": "mut", "at": F[4] + 0.9, "pisca": [[F[4] + 1.1, F[5]]]},
+        {"l": "treino", "v": "?", "cls": "mut", "at": F[4] + 1.1, "pisca": [[F[4] + 1.3, F[5]]]},
+        {"l": "rotina", "v": "?", "cls": "mut", "at": F[4] + 1.3, "pisca": [[F[4] + 1.5, F[5]]]}]}
+    f0, f1, f2, f3 = caixa(fi); y = f3 + 200
+    m6 = M(V + "noite-notebook.webm", X, y, W, H, F[5] - 0.3, kb=[1.0, 1.06], cap="{ico:moon} 21:00", capAt=F[5] + 0.3); y6 = y; y += H + 200
+    pl = DOC(X, y, W, H, F[5] + 1.2, [
+        {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "380 kcal", "at": F[5] + 1.4, "itens": [
+            {"a": "Pão integral", "q": "50 g", "c": "2 fatias"}, {"a": "Ovo mexido", "q": "100 g", "c": "2 unidades"}]},
+        {"h": "?", "nome": "Pré-treino", "ico": "dumbbell", "kcal": "", "at": F[5] + 1.8, "itens": [
+            {"a": "não lembra o horário", "q": "?", "c": "?", "hl": [F[6] - 0.1, F[7] - 0.3]}]},
+        {"h": "?", "nome": "Jantar", "ico": "moon", "kcal": "", "at": F[5] + 2.2, "itens": [
+            {"a": "não lembra", "q": "?", "c": "?", "hl": [F[6] + 0.2, F[7] - 0.3]}]}],
+        resumo=["montado às 21:00", "de memória"], entregue="Montado à noite, de memória")
+    yp = y; y += H + 200
+    m8 = M(Fo + "plano-na-consulta.jpg", X, y, W, H, F[7] - 0.3, kb=[1.0, 1.0]); y8 = y
+    mk = [R("queixa: cansaço", X + 40, y4 + 60, F[3] + 1.6, claro=True), R("objetivo: emagrecer", X + 40, y4 + 150, F[3] + 2.2, claro=True),
+          C(X + 222, y8 + 360, 426, 470, F[7] + 0.9),
+          R("{ico:sun} o plano sai na consulta", X + 236, y8 + H + 40, F[7] + 1.5)]
+    LN = [{"pts": [[X + 436, y8 + 834], [X + 436, y8 + H + 40]], "at": F[7] + 1.2, "dur": 0.35, "ponto": False}]
+    tom = [(0, q(0, H)), (F[1] - 0.25, q(a2, min(a3 - a2, H))), (F[3] - 0.25, q(y4, H)), (F[4] - 0.25, q(f2, f3 - f2)),
+           (F[5] - 0.25, q(y6, H)), (F[5] + 1.0, q(yp, H)), (F[7] - 0.25, q(y8, H)), (F[7] + 1.3, q(y8 + 60, H))]
     ev = [(0.05, "impacto-494833", -12, "abre na consulta de manhã"),
-          (F[1] - 0.25, "transicao-561933", -16, "corta para a pasta fechando"),
-          (F[1] + 0.5, "impacto-291095", -11, "o plano fica para a noite"),
-          (F[2] - 0.25, "transicao-383769", -16, "o relógio do dia"),
+          (F[1] - 0.25, "transicao-561933", -16, "corta para a agenda"),
+          (F[1] + 0.6, "impacto-291095", -11, "o plano vai para as 21:00"),
+          (F[2] + 0.2, "texto-88047", -17, "a agenda enche"),
+          (F[3] - 0.25, "transicao-383769", -16, "corta para a mão anotando"),
           (F[3] + 1.6, "escrita-84424", -12, "anota o essencial", {"d": 0.9, "fade": 0.15}),
-          (F[4] - 0.25, "transicao-561933", -17, "vira noite"),
-          (F[4] + 1.0, "texto-515668", -15, "o que não foi anotado"),
-          (F[5] + 1.0, "objeto-102967", -13, "monta o plano", {"d": 1.1, "fade": 0.2}),
-          (F[5] + 2.2, "erro-126627", -19, "o jantar não chega"),
-          (F[6] - 0.25, "transicao-376875", -16, "a luminária"),
+          (F[4] - 0.25, "transicao-561933", -17, "a ficha à noite"),
+          (F[4] + 0.9, "texto-515668", -15, "o que não foi anotado"),
+          (F[5] - 0.25, "transicao-376875", -16, "ela no notebook à noite"),
+          (F[5] + 1.3, "objeto-102967", -13, "monta o plano", {"d": 1.1, "fade": 0.2}),
+          (F[6] - 0.1, "erro-126627", -19, "o plano com buracos"),
+          (F[7] - 0.25, "transicao-383769", -16, "corta para a consulta"),
           (F[7] + 0.9, "escrita-84424", -14, "circula o plano na consulta", {"d": 0.5, "fade": 0.1}),
           (F[7] + 1.5, "destaque-487898", -15, "o plano sai no mesmo dia")]
-    return [m1, m2, m3, m4, m5, m6, pl, m7, m8, *mk], LN, tom, ev
+    return [m1, ag, m4, fi, m6, pl, m8, *mk], LN, tom, ev
 
 
 # ============ 3. OBJETO EM CLOSE: Pão ============
@@ -177,6 +188,30 @@ def pao(F, fit, pal):
 
 
 # ============ 3b. CLOSE v2: Pão (Diego 13/11 20h48, ref. DfnQwC2K6EA: scan, duas telas, foco, in/out, círculo, balança) ============
+# ---- assets fiéis (Diego 13/11 21h19): WhatsApp de verdade e plano alimentar de verdade ----
+def CEL(x, y, w, at, msgs, nome="Paciente", status="online", **kw):
+    """Celular com o WhatsApp (templates/_shared/whatsapp.js). Altura real = 892/412 da largura útil."""
+    return {"tipo": "celular", "x": x, "y": y, "w": w, "at": at, "wa": {"tela": "chat", "contato": {"nome": nome, "status": status}, "data": "Hoje", "msgs": msgs, **kw}}
+
+
+def cel_h(w): b = round(w * .021); return round(892 * (w - 2 * b) / 412 + 2 * b)
+
+
+def DOC(x, y, w, h, at, refeicoes, **kw):
+    """Plano alimentar fiel (templates/_shared/plano.js). Desenhado em 620 px e escalado para w."""
+    return {"tipo": "documento", "x": x, "y": y, "w": w, "h": h, "at": at, "refeicoes": refeicoes, **kw}
+
+
+def doc_y(d, r, k=None):
+    """y (no mundo) do centro da refeição r (cabeçalho) ou do item k dela: medidas de plano.css."""
+    S, y = d["w"] / 620, 34 + 123 + (58 if d.get("resumo") else 0)
+    for i, rf in enumerate(d["refeicoes"]):
+        y += 19
+        if i == r: return d["y"] + S * (y + 24 if k is None else y + 48 + 41 * k + 9)
+        y += 48 + 41 * len(rf["itens"]) + (40 if rf.get("sub") else 0) + (56 if rf.get("obs") else 0) + 2
+    return d["y"] + S * y
+
+
 def pao2(F, fit, pal):
     co = {"tipo": "ficha", "x": -440, "y": -1200, "w": 880, "ico": "message-circle", "t": "Consulta", "s": "60 min de conversa", "at": -1, "linhas": [
         {"l": "min 03", "v": "café com leite e pão na chapa", "at": 0.15},
@@ -190,42 +225,54 @@ def pao2(F, fit, pal):
     a0, a1, a2, a3 = caixa(an); ya = linha_y(an, 0)
     div = R("{ico:arrow-down} 60 min viram 1 palavra", -250, c3 + 40, F[1] + 0.4, claro=True, sai=F[2])
     fo1 = {"tipo": "foco", "x": -420, "y": round(ya - 50), "w": 840, "h": 100, "at": F[1] + 1.5, "sai": F[2] + 0.2}
-    cir = C(-440 + 30 + 168 - 30, ya - 42, 150, 84, F[1] + 2.1, sai=F[5] + 0.4)
     ba = {"tipo": "balanca", "x": -300, "y": a3 + 160, "w": 600, "esq": "{ico:scissors} cortar", "dir": "{ico:repeat} trocar", "at": F[2] + 1.2, "esqAt": F[2] + 2.0, "dirAt": F[2] + 2.8,
           "incl": [{"t": 0, "a": 0}, {"t": F[2] + 2.3, "a": -11, "dur": 0.7}, {"t": F[2] + 3.1, "a": 11, "dur": 0.7},
                    {"t": F[2] + 3.9, "a": -6, "dur": 0.6}, {"t": F[2] + 4.5, "a": 4, "dur": 0.6}, {"t": F[3] - 0.1, "a": 0, "dur": 0.5}]}
     b0, b3 = ba["y"], ba["y"] + 720
     q = R("{ico:circle-help} qual dos dois?", -210, b3 - 60, F[2] + 4.2, sai=F[3] + 0.3)
-    cv = {"tipo": "conversa", "x": -420, "y": b3 + 140, "w": 840, "t": "A paciente", "at": F[3] + 0.1, "linhas": [
-        {"de": "nutri", "txt": "Oi, sobre o pão: era para cortar ou só trocar?", "at": F[3] + 0.4}]}
-    v0, v1, v2, v3 = caixa(cv)
-    pl = {"tipo": "plano", "x": -380, "y": v3 + 120, "w": 760, "ico": "clipboard-pen", "t": "Plano alimentar", "s": "esperando resposta", "at": F[3] + 1.0, "linhas": [
-        {"ico": "coffee", "nome": "Café da manhã", "itens": "?", "itens2": "pão na chapa, sem integral", "vira": F[5] + 1.6, "ac": True, "at": F[3] + 1.3, "pisca": [[F[3] + 1.6, F[5] + 1.5]]},
-        {"ico": "moon", "nome": "Jantar", "itens": "", "itens2": "às vezes pão, sem fome", "vira": F[5] + 2.0, "at": F[5] + 1.8}]}
-    p0, p1, p2, p3 = caixa(pl); yp = linha_y(pl, 0)
-    ss = R("{ico:clock} sem resposta", 60, v3 - 20, F[3] + 1.8, claro=True, sai=F[5])
-    fo2 = {"tipo": "foco", "x": -400, "y": round(yp - 50), "w": 800, "h": 100, "at": F[3] + 2.2, "sai": F[4] + 0.1}
+    # WhatsApp de verdade: a nutri pergunta e ninguém responde
+    yc = b3 + 160; hc = cel_h(760)
+    ce = CEL(-380, yc, 760, F[3] - 0.3, [
+        {"txt": "Bom dia! Já te mando o plano", "me": True, "h": "09:12", "lido": True},
+        {"txt": "Obrigada!", "h": "09:13"},
+        {"txt": "Oi! Sobre o pão: era para cortar ou só trocar?", "me": True, "h": "21:14", "at": F[3] + 0.4}], status="visto por último hoje às 18:02")
+    ss = R("{ico:clock} sem resposta", 40, yc + hc - 520, F[3] + 1.6, claro=True, sai=F[5])
+    # plano alimentar de verdade, parado no café da manhã
+    caf = {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "380 kcal", "at": F[3] + 2.0, "itens": [
+        {"a": "Pão", "q": "?", "c": "?", "hl": [F[3] + 2.4, F[5] + 2.6], "troca": {"t": F[5] + 1.6, "a": "Pão francês na chapa", "q": "50 g", "c": "1 unidade"}},
+        {"a": "Café com leite", "q": "200 ml", "c": "1 xícara"}, {"a": "Mamão", "q": "150 g", "c": "1 fatia média"}],
+        "obs": "da consulta: não gosta de integral; sem pão fica com fome", "obsAt": F[5] + 2.0}
+    jan = {"h": "20:00", "nome": "Jantar", "ico": "moon", "kcal": "450 kcal", "at": F[3] + 2.2, "itens": [
+        {"a": "Arroz branco", "q": "100 g", "c": "3 col. sopa"}, {"a": "Frango grelhado", "q": "120 g", "c": "1 filé médio"},
+        {"a": "Pão (às vezes)", "q": "25 g", "c": "meia unidade", "at": F[5] + 2.3, "hl": [F[5] + 2.4, 99]}]}
+    yd = yc + hc + 140
+    pl = DOC(-380, yd, 760, 980, F[3] + 1.8, [caf, jan], resumo=["~1.600 kcal", "5 refeições", "rascunho"], selo={"t": F[5] + 2.9, "txt": "Enviado"})
+    y_pao = doc_y(pl, 0, 0)
+    fo2 = {"tipo": "foco", "x": -380, "y": round(y_pao - 40), "w": 760, "h": 80, "at": F[3] + 2.6, "sai": F[4] + 0.1}
     sc = {"tipo": "scan", "x": c0, "y": c2, "w": c1 - c0, "h": c3 - c2, "at": F[0] + 0.9, "dur": 1.6}
-    LN = [{"pts": [[440, linha_y(co, k)], [490 + 30 * j, linha_y(co, k)], [490 + 30 * j, linha_y(pl, d)], [382, linha_y(pl, d)]], "at": F[5] + 0.15 + 0.2 * j, "dur": 1.1,
-           "cor": "acento", "ponto": False} for j, (k, d) in enumerate([(0, 0), (1, 0), (2, 0), (3, 1), (4, 1)])]
+    LN = [{"pts": [[440, linha_y(co, k)], [490 + 30 * j, linha_y(co, k)], [490 + 30 * j, yy], [382, yy]], "at": F[5] + 0.15 + 0.2 * j, "dur": 1.1,
+           "cor": "acento", "ponto": False} for j, (k, yy) in enumerate([(0, y_pao), (1, y_pao), (2, y_pao), (3, doc_y(pl, 1, 2)), (4, y_pao)])]
     tom = [(0, fit(-440, 440, c2, c2 + 380, zmax=1.5)), (F[0] + 0.8, fit(-440, 440, c2, c3, zmax=1.3)),
            (F[1] - 0.1, fit(-440, 440, c2 + 120, a3, zmax=1)), (F[1] + 1.4, fit(-440, 440, ya - 90, ya + 90, zmax=1.6)),
-           (F[1] + 2.0, fit(-440, 200, ya - 70, ya + 60, zmax=1.9)),
-           (F[2] + 1.0, fit(-470, 470, b0 - 40, b3, zmax=1.3)), (F[3] + 0.2, fit(-420, 420, v2, v3 + 80, zmax=1.6)),
-           (F[3] + 1.1, fit(-420, 420, v2, p3, zmax=1.4)),
-           (F[4] + 0.1, fit(-440, 440, a2, b3, zmax=1)), (F[5] - 0.1, fit(-440, 620, c2, c3, zmax=1.1)), (F[5] + 1.0, fit(-400, 620, p2, p3, zmax=1.4))]
+           (F[1] + 2.0, fit(-440, 200, ya - 70, ya + 60, zmax=2.0)),
+           (F[2] + 1.0, fit(-470, 470, b0 - 40, b3, zmax=1.3)),
+           (F[3] - 0.25, fit(-380, 380, yc + hc - 700, yc + hc - 60, zmax=1.15)), (F[3] + 0.5, fit(-200, 380, yc + hc - 520, yc + hc - 120, zmax=1.55)),
+           (F[3] + 1.8, fit(-380, 380, yd, yd + 640, zmax=1.2)), (F[3] + 2.5, fit(-380, 380, y_pao - 200, y_pao + 200, zmax=1.5)),
+           (F[4] + 0.1, fit(-440, 440, a2, b3, zmax=1)), (F[5] - 0.1, fit(-440, 620, c2, c3, zmax=1.1)), (F[5] + 1.0, fit(-380, 380, yd + 150, doc_y(pl, 1) - 40, zmax=1.3)), (F[5] + 2.2, fit(-380, 380, doc_y(pl, 1) - 60, yd + 980, zmax=1.3)), (F[5] + 2.8, fit(-380, 380, yd, yd + 600, zmax=1.2))]
     ev = [(0.05, "impacto-494833", -12, "abre na consulta de uma hora"),
           (F[0] + 0.9, "riser-415195", -16, "scan da conversa inteira", {"d": 1.6, "fade": 0.2}),
           (F[1] - 0.1, "transicao-561933", -16, "divide: conversa em cima, anotação embaixo"),
           (F[1] + 1.0, "escrita-84424", -12, "uma palavra só", {"d": 0.5, "fade": 0.12}),
           (F[2] + 1.2, "transicao-383769", -16, "entra a balança"),
           (F[2] + 2.3, "objeto-91925", -14, "pesa: cortar"), (F[2] + 3.1, "objeto-91925", -15, "pesa: trocar"),
-          (F[3] + 0.4, "celular-37619", -14, "mensagem enviada"),
-          (F[3] + 1.8, "erro-126627", -20, "sem resposta"),
+          (F[3] + 0.4, "celular-37619", -14, "mensagem enviada no WhatsApp"),
+          (F[3] + 1.6, "erro-126627", -20, "sem resposta"),
+          (F[3] + 2.0, "objeto-336933", -15, "o plano parado no café da manhã"),
           (F[4] + 0.1, "transicao-376875", -15, "volta para o pão e a balança"),
           (F[5] + 0.2, "riser-327342", -16, "a consulta desce até o plano", {"d": 1.0, "fade": 0.15}),
-          (F[5] + 1.6, "destaque-487898", -15, "o plano sai do jeito dela")]
-    return [co, sc, div, an, ba, q, cv, ss, pl, fo1, cir, fo2], LN, tom, ev
+          (F[5] + 1.6, "destaque-487898", -15, "o pão entra do jeito dela"),
+          (F[5] + 2.9, "pop-197872", -16, "plano enviado")]
+    return [co, sc, div, an, ba, q, ce, ss, pl, fo1, fo2], LN, tom, ev
 
 
 # ============ 4. LINHA DO TEMPO: Plano ============
@@ -308,6 +355,8 @@ TROCA = (["Trocar um alimento no plano parece simples.", "Só que a nutri troca 
 
 
 def troca(F, fit, pal):
+    """Tipografia sobre vídeo (Diego 13/11 21h19): 3 paisagens calmas de fundo, uma frase por vez, inteira na tela ou fora dela,
+    letra menor, ícone em vidro fosco embaixo da frase."""
     leg = legenda(TROCA[0], TROCA[1], pal)
     blocos, cur = [], None
     marcas = set(F)
@@ -317,33 +366,39 @@ def troca(F, fit, pal):
         if w.get("tela") or nova_frase: cur["linhas"].append({"ws": []})
         cur["linhas"][-1]["ws"].append({"w": w["w"], "tam": w["tam"], "at": w["t"]})
     blocos = blocos[:7]                                                   # a última frase é o fecho digitado
-    R_, LN, tom, y = [], [], [], -600
-    ICOS = {0: ("arrow-left-right", None), 1: ("wheat", "carrot"), 2: ("scale", None), 3: ("clipboard-list", None), 5: ("arrow-left-right", "check")}
+    A = AC + "video/pexels/aura/"
+    fim = F[7] + 4
+    R_ = [M(A + "ceu.webm", 0, 0, 1080, 1920, -1, fixo=True, fundo=True, kb=[1.0, 1.06], sai=F[2] - 0.3),
+          M(A + "mar.webm", 0, 0, 1080, 1920, F[2] - 0.4, fixo=True, fundo=True, kb=[1.02, 1.08], sai=F[4] - 0.3),
+          M(A + "campo.webm", 0, 0, 1080, 1920, F[4] - 0.4, fixo=True, fundo=True, kb=[1.0, 1.07])]
+    ICOS = {0: ("arrow-left-right", None), 1: ("wheat", "carrot"), 2: ("calculator", "scale"), 3: ("clipboard-list", None), 4: ("message-circle-question", None), 5: ("arrow-left-right", "check")}
     for i, bl in enumerate(blocos):
-        x = -460 if i % 2 == 0 else -400
-        h = sum(180 if any(w["tam"] != "p" for w in ln["ws"]) else 80 for ln in bl["linhas"])
-        R_.append({"tipo": "frase", "x": x, "y": y, "w": 940, "at": F[i] - 0.1, "sai": (F[i + 1] + 0.6) if i + 1 < len(F) else None, "linhas": bl["linhas"]})
-        top = y
-        if i in ICOS:
-            ic, tr = ICOS[i]; hy = y + h + 170
-            R_.append({"tipo": "heroi", "x": 0, "y": hy, "tam": 220, "ico": ic, "at": F[i] + 0.6, **({"troca": {"ico": tr, "t": bl["linhas"][1]["ws"][-1]["at"] + 0.1}} if tr else {}),
-                       "ativo": [[F[i] + 0.6, F[i + 1]]], "sai": F[i + 1] + 0.3})
-            h += 420
-        tom.append((F[i] - 0.25 if i else 0, fit(-470, 480, top - 20, top + h, zmax=1.05)))
-        y += h + 260
-    for o in R_:
-        if o.get("sai") is None: o.pop("sai", None)
+        h = sum(120 if any(w["tam"] != "p" for w in ln["ws"]) else 66 for ln in bl["linhas"])
+        tem_ico = i in ICOS
+        y = round((760 if tem_ico else 820) - h / 2)
+        sai = F[i + 1] - 0.25 if i + 1 < len(blocos) else F[7] - 0.95
+        fr = {"tipo": "frase", "fixo": True, "mini": True, "centro": True, "x": 90, "y": y, "w": 900, "at": F[i] - 0.1, "linhas": bl["linhas"]}
+        if sai: fr["sai"] = sai
+        R_.append(fr)
+        if tem_ico:
+            ic, tr = ICOS[i]
+            he = {"tipo": "heroi", "fixo": True, "vidro": True, "x": 540, "y": y + h + 190, "tam": 170, "ico": ic, "at": F[i] + 0.5, "ativo": [[F[i] + 0.5, F[i + 1] - 0.3]]}
+            if tr: he["troca"] = {"ico": tr, "t": bl["linhas"][-1]["ws"][-1]["at"] + 0.1}
+            if sai: he["sai"] = sai - 0.05
+            R_.append(he)
+    tom = [(0, {"x": 0, "y": 0, "z": 1})]
     ev = [(0.05, "impacto-494833", -12, "abre na frase"),
           (F[1] + 1.2, "transicao-561933", -16, "o arroz vira outra coisa"),
           (F[1] + 2.2, "erro-126627", -19, "a conta muda"),
+          (F[2] - 0.4, "transicao-383769", -18, "o fundo vira mar"),
           (F[2] + 0.1, "texto-411629", -17, "refaz"), (F[2] + 1.0, "texto-411630", -17, "confere"),
           (F[2] + 2.0, "pop-197872", -17, "confere de novo"),
           (F[3] + 1.3, "impacto-291095", -10, "o plano inteiro mexeu"),
-          (F[4] + 0.05, "impacto-302682", -12, "a pergunta"),
+          (F[4] - 0.4, "transicao-376875", -18, "o fundo vira campo"),
           (F[5] + 1.2, "destaque-487898", -15, "trocar é só trocar")]
     for w in leg:
         if w["tam"] == "x" and all(abs(e[0] - w["t"]) > 0.4 for e in ev): ev.append((w["t"] - 0.02, "camera-569825", -15, f'palavra de impacto "{w["w"].strip(".,?")}"'))
-    return R_, LN, tom, ev
+    return R_, [], tom, ev
 
 
 # ============ 4. LINHA DO TEMPO (v2, Diego 13/11 20h42): a semana montada no começo e a história contada dia a dia ============
@@ -376,10 +431,18 @@ def linha_tempo(F, fit, pal):
           "ativo": [[F[0] + 0.3, F[0] + 2.5], [F[3 - 0] + 99, 0]]}
     fala = R("{ico:coffee} não toma café da manhã", X(0) - 330, 130, F[0] + 1.5)
     # terça: o modelo de outra paciente
-    pl = {"tipo": "plano", "x": X(1) - 380, "y": -300, "w": 760, "ico": "copy", "t": "Plano alimentar", "s": "modelo de outra paciente", "at": F[1] - 0.45, "linhas": [
-        {"ico": "coffee", "nome": "Café da manhã", "itens": "pão, ovo, fruta", "ac": True, "at": F[1] - 0.1, "pisca": [[F[4] + 99, 0]], "risca": F[8] + 1.4},
-        {"ico": "utensils", "nome": "Almoço", "itens": "frango 120 g, arroz", "itens2": "frango 150 g, arroz", "vira": F[2] + 0.7, "at": F[1] + 0.2},
-        {"ico": "apple", "nome": "Lanche", "itens": "iogurte 170 g", "itens2": "iogurte 200 g", "vira": F[2] + 1.0, "at": F[1] + 0.5}]}
+    pl = DOC(X(1) - 380, -330, 760, 460, F[1] - 0.45, [
+        {"h": "07:30", "nome": "Café da manhã", "ico": "coffee", "kcal": "380 kcal", "at": F[1] - 0.1, "itens": [
+            {"a": "Pão francês", "q": "50 g", "c": "1 unidade", "risca": F[8] + 1.4, "hl": [F[3] + 0.3, F[3] + 1.9]}, {"a": "Ovo mexido", "q": "100 g", "c": "2 unidades", "risca": F[8] + 1.55},
+            {"a": "Mamão", "q": "150 g", "c": "1 fatia média", "risca": F[8] + 1.7}]},
+        {"h": "12:30", "nome": "Almoço", "ico": "utensils", "kcal": "520 kcal", "at": F[1] + 0.2, "itens": [
+            {"a": "Frango grelhado", "q": "120 g", "c": "1 filé médio", "hl": [F[2] + 0.5, F[3]], "troca": {"t": F[2] + 0.7, "q": "150 g", "c": "1 filé grande"}},
+            {"a": "Arroz branco", "q": "120 g", "c": "4 col. sopa", "hl": [F[3] + 0.9, F[3] + 1.9]}]},
+        {"h": "16:00", "nome": "Lanche", "ico": "apple", "kcal": "180 kcal", "at": F[1] + 0.5, "itens": [
+            {"a": "Iogurte natural", "q": "170 g", "c": "1 pote", "hl": [F[2] + 0.8, F[3]], "troca": {"t": F[2] + 1.0, "q": "200 g", "c": "1 pote grande"}}]}],
+        kicker="Modelo de outra paciente", titulo="Plano alimentar", paciente="Base copiada de outra paciente", entregue="Em ajuste para a paciente nova", rolar=[{"t": F[2] - 0.6, "y": 330, "dur": 0.7}, {"t": F[3] - 0.2, "y": 150, "dur": 0.6}, {"t": F[4] - 0.4, "y": 0, "dur": 0.5}])
+    scn = {"tipo": "scan", "x": X(1) - 380, "y": -330, "w": 760, "h": 460, "at": F[3] + 0.1, "dur": 1.6}
+    refaz = R("{ico:repeat} de novo", X(1) + 150, 40, F[3] + 1.4, sai=F[4] - 0.2)
     # quarta: refaz
     qua = [{"tipo": "heroi", "x": X(2), "y": -170, "tam": 190, "ico": "calculator", "at": F[2] - 0.45, "ativo": [[F[2] + 0.2, F[3]]]},
            R("frango 120 g {ico:arrow-right} 150 g", X(2) - 300, 80, F[2] + 0.3, claro=True), R("iogurte 170 g {ico:arrow-right} 200 g", X(2) - 300, 175, F[2] + 0.9, claro=True)]
@@ -388,15 +451,18 @@ def linha_tempo(F, fit, pal):
            R("{ico:check} proteína", X(3) - 330, 80, F[3] + 0.3, claro=True), R("{ico:check} calorias", X(3) + 20, 80, F[3] + 0.75, claro=True),
            R("{ico:repeat} de novo", X(3) - 140, 175, F[3] + 1.1)]
     # sexta: sai e volta
-    sex = [R("{ico:send} plano enviado, com {ico:coffee} café da manhã", X(4) - 420, -330, F[4] - 0.3, claro=True)]
-    cv = {"tipo": "conversa", "x": X(4) - 400, "y": -190, "w": 800, "t": "A paciente", "at": F[4] + 0.3, "linhas": [
-        {"de": "nutri", "txt": "Seu plano está pronto", "at": F[4] + 0.6}, {"de": "ela", "txt": "isso não é pra mim", "at": F[5] + 1.0}]}
-    yc = linha_y(pl, 0)
-    LN = [{"pts": [[X(0) + 30, 210], [X(0) + 30, 260], [X(1) - 460, 260], [X(1) - 460, yc], [X(1) - 382, yc]], "at": F[8] + 0.2, "dur": 1.0, "cor": "acento", "icone": "coffee"}]
+    sex = [R("{ico:send} plano enviado, com {ico:coffee} café da manhã", X(2) - 420, -330, F[4] - 0.3, claro=True)]
+    hc = cel_h(760)
+    cv = CEL(X(2) - 380, 300 - hc, 760, F[4] + 0.2, [
+        {"txt": "Seu plano está pronto", "me": True, "h": "17:40", "at": F[4] + 0.5},
+        {"k": "doc", "nome": "Plano alimentar.pdf", "info": "3 páginas • PDF • 214 kB", "me": True, "h": "17:40", "at": F[4] + 0.9},
+        {"txt": "isso não é pra mim, eu não tomo café da manhã", "h": "17:52", "at": F[5] + 1.0}])
+    yc = doc_y(pl, 0, 0)
+    LN = [{"pts": [[X(0) + 30, 210], [X(0) + 30, 260], [X(1) - 460, 260], [X(1) - 460, yc], [X(1) - 380, yc]], "at": F[8] + 0.2, "dur": 1.0, "cor": "acento", "icone": "coffee"}]
     cena = lambda k, y0=-360, y1=260, z=1.25: fit(X(k) - 440, X(k) + 440, y0, y1, zmax=z)
-    tom = [(0, cena(0)), (F[1] - 0.2, fit(X(1) - 400, X(1) + 400, -320, caixa(pl)[3], zmax=1.2)), (F[2] - 0.2, cena(2)), (F[3] - 0.2, cena(3)),
-           (F[4] - 0.2, fit(X(4) - 440, X(4) + 440, -360, caixa(cv)[3], zmax=1.2)),
-           (F[6] - 0.1, fit(X(0) - 440, X(4) + 440, -380, 360, zmax=1)), (F[6] + 1.0, cena(0)),
+    tom = [(0, cena(0)), (F[1] - 0.2, fit(X(1) - 380, X(1) + 380, -330, 130, zmax=1.3)), (F[2] - 0.6, fit(X(1) - 380, X(1) + 380, -330, 130, zmax=1.3)), (F[2] + 0.4, fit(X(1) - 380, X(1) + 380, -150, 130, zmax=1.5)), (F[3] - 0.2, fit(X(1) - 380, X(1) + 380, -330, 130, zmax=1.3)),
+           (F[4] - 0.2, fit(X(2) - 380, X(2) + 380, 300 - 620, 300, zmax=1.4)),
+           (F[6] - 0.1, fit(X(0) - 440, X(2) + 440, -380, 360, zmax=1)), (F[6] + 1.0, cena(0)),
            (F[8] - 0.1, fit(X(0) - 380, X(1) + 400, -320, 300, zmax=1))]
     ev = [(0.1, "riser-327342", -15, "a semana corre de segunda a sexta", {"d": 0.8, "fade": 0.1}),
           (0.85, "celular-96623", -13, "isso não é pra mim"),
@@ -410,7 +476,7 @@ def linha_tempo(F, fit, pal):
           (F[6] - 0.1, "transicao-376875", -14, "a semana volta para segunda"),
           (F[8] + 0.3, "destaque-487898", -15, "o que ela contou chega ao plano"),
           (F[8] + 1.4, "escrita-84424", -15, "risca o café da manhã", {"d": 0.5, "fade": 0.1})]
-    return [se, *gancho, he, fala, pl, *qua, *qui, *sex, cv], LN, tom, ev
+    return [se, *gancho, he, fala, pl, scn, refaz, *sex, cv], LN, tom, ev
 
 
 if __name__ == "__main__":

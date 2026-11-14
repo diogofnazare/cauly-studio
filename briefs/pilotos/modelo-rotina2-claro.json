@@ -12,150 +12,105 @@
   {
    "t": 0,
    "x": 0,
-   "y": 447,
-   "z": 0.922
+   "y": 420,
+   "z": 1.0
   },
   {
    "t": 1.97,
    "x": 0,
-   "y": 447,
-   "z": 0.959,
+   "y": 420,
+   "z": 1.04,
    "curva": "out"
   },
   {
    "t": 2.52,
    "x": 0,
-   "y": 1567,
-   "z": 0.922
-  },
-  {
-   "t": 4.49,
-   "x": 0,
-   "y": 1567,
-   "z": 0.959,
-   "curva": "out"
-  },
-  {
-   "t": 5.04,
-   "x": 0,
-   "y": 2687,
-   "z": 0.922
+   "y": 1400,
+   "z": 1.0
   },
   {
    "t": 6.7,
    "x": 0,
-   "y": 2687,
-   "z": 0.959,
+   "y": 1400,
+   "z": 1.04,
    "curva": "out"
   },
   {
    "t": 7.25,
    "x": 0,
-   "y": 3807,
-   "z": 0.922
-  },
-  {
-   "t": 8.35,
-   "x": 0,
-   "y": 3807,
-   "z": 0.959,
-   "curva": "out"
-  },
-  {
-   "t": 8.9,
-   "x": -150,
-   "y": 3618,
-   "z": 1.394
+   "y": 2379,
+   "z": 1.0
   },
   {
    "t": 11.08,
-   "x": -150,
-   "y": 3618,
-   "z": 1.45,
+   "x": 0,
+   "y": 2379,
+   "z": 1.04,
    "curva": "out"
   },
   {
    "t": 11.63,
    "x": 0,
-   "y": 4927,
-   "z": 0.922
+   "y": 3256,
+   "z": 1.0
   },
   {
    "t": 13.91,
    "x": 0,
-   "y": 4927,
-   "z": 0.959,
+   "y": 3256,
+   "z": 1.04,
    "curva": "out"
   },
   {
    "t": 14.46,
    "x": 0,
-   "y": 5949,
-   "z": 0.958
+   "y": 4134,
+   "z": 1.0
   },
   {
-   "t": 14.96,
+   "t": 15.16,
    "x": 0,
-   "y": 5949,
-   "z": 0.996,
+   "y": 4134,
+   "z": 1.04,
    "curva": "out"
   },
   {
-   "t": 15.51,
+   "t": 15.71,
    "x": 0,
-   "y": 6355,
-   "z": 0.908
-  },
-  {
-   "t": 17.98,
-   "x": 0,
-   "y": 6355,
-   "z": 0.944,
-   "curva": "out"
-  },
-  {
-   "t": 18.53,
-   "x": 0,
-   "y": 7483,
-   "z": 0.922
+   "y": 5234,
+   "z": 1.0
   },
   {
    "t": 19.88,
    "x": 0,
-   "y": 7483,
-   "z": 0.959,
+   "y": 5234,
+   "z": 1.04,
    "curva": "out"
   },
   {
    "t": 20.43,
    "x": 0,
-   "y": 8603,
-   "z": 0.922
+   "y": 6334,
+   "z": 1.0
   },
   {
-   "t": 20.93,
+   "t": 21.43,
    "x": 0,
-   "y": 8603,
-   "z": 0.959,
+   "y": 6334,
+   "z": 1.04,
    "curva": "out"
   },
   {
-   "t": 21.48,
-   "x": -20,
-   "y": 8737,
-   "z": 1.6
-  },
-  {
-   "t": 22.08,
+   "t": 21.98,
    "x": 0,
-   "y": 8668,
-   "z": 0.81
+   "y": 6394,
+   "z": 1.0
   },
   {
    "t": 25.44,
    "x": 0,
-   "y": 8668,
-   "z": 0.842,
+   "y": 6394,
+   "z": 1.04,
    "curva": "out"
   }
  ],
@@ -164,120 +119,68 @@
   {
    "tipo": "midia",
    "src": "assets/acervo/video/pexels/rotina/consulta-manha.webm",
-   "x": -450,
+   "x": -456,
    "y": 0,
-   "w": 900,
-   "h": 960,
+   "w": 912,
+   "h": 900,
    "at": -1,
    "kb": [
     1.0,
     1.08
    ],
-   "cap": "{ico:sun} consulta de manhã",
+   "cap": "{ico:sun} 08:00 · consulta da paciente",
    "capAt": 0.95
   },
   {
-   "tipo": "midia",
-   "src": "assets/acervo/video/pexels/rotina/pasta-fecha.webm",
-   "x": -450,
-   "y": 1120,
-   "w": 900,
-   "h": 960,
+   "tipo": "agenda",
+   "x": -456,
+   "y": 1100,
+   "w": 912,
+   "ico": "calendar-days",
+   "t": "Hoje",
+   "s": "agenda da nutri",
    "at": 2.47,
-   "kb": [
-    1.0,
-    1.05
-   ]
-  },
-  {
-   "tipo": "midia",
-   "src": "assets/acervo/video/pexels/rotina/relogio-parede.webm",
-   "x": -450,
-   "y": 2240,
-   "w": 900,
-   "h": 960,
-   "at": 4.99,
-   "kb": [
-    1.1,
-    1.0
-   ],
-   "cap": "{ico:users} uma consulta atrás da outra",
-   "capAt": 6.09
-  },
-  {
-   "tipo": "midia",
-   "src": "assets/acervo/video/pexels/rotina/mao-anota.webm",
-   "x": -450,
-   "y": 3360,
-   "w": 900,
-   "h": 960,
-   "at": 7.2,
-   "kb": [
-    1.0,
-    1.1
-   ]
-  },
-  {
-   "tipo": "midia",
-   "src": "assets/acervo/foto/pexels/rotina/mesa-noite.jpg",
-   "x": -450,
-   "y": 4480,
-   "w": 900,
-   "h": 960,
-   "at": 11.58,
-   "kb": [
-    1.02,
-    1.12
-   ],
-   "cap": "{ico:moon} 21:00",
-   "capAt": 12.280000000000001
-  },
-  {
-   "tipo": "midia",
-   "src": "assets/acervo/video/pexels/rotina/noite-notebook.webm",
-   "x": -450,
-   "y": 5600,
-   "w": 900,
-   "h": 760,
-   "at": 14.41,
-   "kb": [
-    1.0,
-    1.06
-   ]
-  },
-  {
-   "tipo": "plano",
-   "x": -400,
-   "y": 6460,
-   "w": 800,
-   "ico": "clipboard-pen",
-   "t": "Plano alimentar",
-   "s": "montado de memória",
-   "at": 15.610000000000001,
    "linhas": [
     {
-     "ico": "coffee",
-     "nome": "Café da manhã",
-     "itens": "pão integral, ovo, fruta",
-     "at": 15.91
+     "ico": "sun",
+     "txt": "08:00 · a paciente",
+     "ac": true,
+     "at": 2.67
     },
     {
-     "ico": "dumbbell",
-     "nome": "Pré-treino",
-     "itens": "não lembra o horário",
-     "cls": "mut",
-     "at": 16.310000000000002
+     "ico": "user",
+     "txt": "09:30 · consulta",
+     "at": 5.49
+    },
+    {
+     "ico": "user",
+     "txt": "11:00 · retorno",
+     "at": 5.67
+    },
+    {
+     "ico": "user",
+     "txt": "14:00 · consulta",
+     "at": 5.8500000000000005
+    },
+    {
+     "ico": "user",
+     "txt": "16:30 · retorno",
+     "at": 6.03
+    },
+    {
+     "ico": "user",
+     "txt": "18:00 · consulta",
+     "at": 6.21
     },
     {
      "ico": "moon",
-     "nome": "Jantar",
-     "itens": "não lembra",
-     "cls": "mut",
-     "at": 16.71,
+     "txt": "21:00 · plano da paciente",
+     "cls": "noite",
+     "at": 3.37,
      "pisca": [
       [
-       16.91,
-       19.28
+       3.67,
+       5.29
       ]
      ]
     }
@@ -285,24 +188,169 @@
   },
   {
    "tipo": "midia",
-   "src": "assets/acervo/video/pexels/rotina/luminaria.webm",
-   "x": -450,
-   "y": 7035.5,
-   "w": 900,
-   "h": 960,
-   "at": 18.48,
+   "src": "assets/acervo/video/pexels/rotina/mao-anota.webm",
+   "x": -456,
+   "y": 1959,
+   "w": 912,
+   "h": 900,
+   "at": 7.2,
    "kb": [
     1.0,
-    1.08
+    1.1
+   ],
+   "cap": "{ico:pencil-line} entre uma consulta e outra",
+   "capAt": 8.0
+  },
+  {
+   "tipo": "ficha",
+   "x": -456,
+   "y": 3059,
+   "w": 912,
+   "ico": "clipboard-list",
+   "t": "Ficha",
+   "s": "o essencial",
+   "at": 11.58,
+   "linhas": [
+    {
+     "l": "queixa",
+     "v": "cansaço à tarde",
+     "at": 11.780000000000001
+    },
+    {
+     "l": "objetivo",
+     "v": "emagrecer",
+     "at": 11.98
+    },
+    {
+     "l": "jantar",
+     "v": "?",
+     "cls": "mut",
+     "at": 12.780000000000001,
+     "pisca": [
+      [
+       12.98,
+       14.71
+      ]
+     ]
+    },
+    {
+     "l": "treino",
+     "v": "?",
+     "cls": "mut",
+     "at": 12.98,
+     "pisca": [
+      [
+       13.180000000000001,
+       14.71
+      ]
+     ]
+    },
+    {
+     "l": "rotina",
+     "v": "?",
+     "cls": "mut",
+     "at": 13.180000000000001,
+     "pisca": [
+      [
+       13.38,
+       14.71
+      ]
+     ]
+    }
    ]
   },
   {
    "tipo": "midia",
+   "src": "assets/acervo/video/pexels/rotina/noite-notebook.webm",
+   "x": -456,
+   "y": 3714.0,
+   "w": 912,
+   "h": 900,
+   "at": 14.41,
+   "kb": [
+    1.0,
+    1.06
+   ],
+   "cap": "{ico:moon} 21:00",
+   "capAt": 15.010000000000002
+  },
+  {
+   "tipo": "documento",
+   "x": -456,
+   "y": 4814.0,
+   "w": 912,
+   "h": 900,
+   "at": 15.91,
+   "refeicoes": [
+    {
+     "h": "07:30",
+     "nome": "Café da manhã",
+     "ico": "coffee",
+     "kcal": "380 kcal",
+     "at": 16.11,
+     "itens": [
+      {
+       "a": "Pão integral",
+       "q": "50 g",
+       "c": "2 fatias"
+      },
+      {
+       "a": "Ovo mexido",
+       "q": "100 g",
+       "c": "2 unidades"
+      }
+     ]
+    },
+    {
+     "h": "?",
+     "nome": "Pré-treino",
+     "ico": "dumbbell",
+     "kcal": "",
+     "at": 16.51,
+     "itens": [
+      {
+       "a": "não lembra o horário",
+       "q": "?",
+       "c": "?",
+       "hl": [
+        18.68,
+        20.38
+       ]
+      }
+     ]
+    },
+    {
+     "h": "?",
+     "nome": "Jantar",
+     "ico": "moon",
+     "kcal": "",
+     "at": 16.91,
+     "itens": [
+      {
+       "a": "não lembra",
+       "q": "?",
+       "c": "?",
+       "hl": [
+        18.98,
+        20.38
+       ]
+      }
+     ]
+    }
+   ],
+   "resumo": [
+    "montado às 21:00",
+    "de memória"
+   ],
+   "entregue": "Montado à noite, de memória"
+  },
+  {
+   "tipo": "midia",
    "src": "assets/acervo/foto/pexels/rotina/plano-na-consulta.jpg",
-   "x": -450,
-   "y": 8155.5,
-   "w": 900,
-   "h": 960,
+   "x": -456,
+   "y": 5914.0,
+   "w": 912,
+   "h": 900,
    "at": 20.38,
    "kb": [
     1.0,
@@ -312,18 +360,9 @@
   {
    "tipo": "marca",
    "forma": "rotulo",
-   "txt": "{ico:moon} o plano fica para a noite",
-   "x": -410,
-   "y": 1180,
-   "at": 3.27,
-   "claro": true
-  },
-  {
-   "tipo": "marca",
-   "forma": "rotulo",
    "txt": "queixa: cansaço",
-   "x": -410,
-   "y": 3420,
+   "x": -416,
+   "y": 2019,
    "at": 9.1,
    "claro": true
   },
@@ -331,63 +370,18 @@
    "tipo": "marca",
    "forma": "rotulo",
    "txt": "objetivo: emagrecer",
-   "x": -410,
-   "y": 3510,
+   "x": -416,
+   "y": 2109,
    "at": 9.7,
    "claro": true
   },
   {
    "tipo": "marca",
-   "forma": "rotulo",
-   "txt": "jantar: ?",
-   "x": -410,
-   "y": 5000,
-   "at": 12.88,
-   "claro": true,
-   "pisca": [
-    [
-     13.08,
-     14.71
-    ]
-   ]
-  },
-  {
-   "tipo": "marca",
-   "forma": "rotulo",
-   "txt": "treino: ?",
-   "x": -410,
-   "y": 5090,
-   "at": 13.13,
-   "claro": true,
-   "pisca": [
-    [
-     13.33,
-     14.71
-    ]
-   ]
-  },
-  {
-   "tipo": "marca",
-   "forma": "rotulo",
-   "txt": "rotina: ?",
-   "x": -410,
-   "y": 5180,
-   "at": 13.38,
-   "claro": true,
-   "pisca": [
-    [
-     13.58,
-     14.71
-    ]
-   ]
-  },
-  {
-   "tipo": "marca",
    "forma": "circulo",
-   "x": -230,
-   "y": 8515.5,
-   "w": 420,
-   "h": 480,
+   "x": -234,
+   "y": 6274.0,
+   "w": 426,
+   "h": 470,
    "at": 21.58
   },
   {
@@ -395,20 +389,21 @@
    "forma": "rotulo",
    "txt": "{ico:sun} o plano sai na consulta",
    "x": -220,
-   "y": 9165.5,
+   "y": 6854.0,
    "at": 22.18
   }
  ],
+ "video": false,
  "linhas": [
   {
    "pts": [
     [
      -20,
-     8995.5
+     6748.0
     ],
     [
      -20,
-     9165.5
+     6854.0
     ]
    ],
    "at": 21.88,
@@ -875,14 +870,14 @@
    "f": "transicao-561933",
    "g": -16,
    "fade": 0.08,
-   "por": "corta para a pasta fechando"
+   "por": "corta para a agenda"
   },
   {
-   "t": 3.27,
+   "t": 3.37,
    "f": "impacto-291095",
    "g": -11,
    "fade": 0.08,
-   "por": "o plano fica para a noite"
+   "por": "o plano vai para as 21:00"
   },
   {
    "t": 4.61,
@@ -892,11 +887,11 @@
    "por": "legenda: palavra de impacto \"noite\""
   },
   {
-   "t": 5.04,
-   "f": "transicao-383769",
-   "g": -16,
+   "t": 5.49,
+   "f": "texto-88047",
+   "g": -17,
    "fade": 0.08,
-   "por": "o relógio do dia"
+   "por": "a agenda enche"
   },
   {
    "t": 6.82,
@@ -904,6 +899,13 @@
    "g": -15,
    "fade": 0.08,
    "por": "legenda: palavra de impacto \"inteiro\""
+  },
+  {
+   "t": 7.25,
+   "f": "transicao-383769",
+   "g": -16,
+   "fade": 0.08,
+   "por": "corta para a mão anotando"
   },
   {
    "t": 9.1,
@@ -925,10 +927,10 @@
    "f": "transicao-561933",
    "g": -17,
    "fade": 0.08,
-   "por": "vira noite"
+   "por": "a ficha à noite"
   },
   {
-   "t": 12.88,
+   "t": 12.78,
    "f": "texto-515668",
    "g": -15,
    "fade": 0.08,
@@ -942,7 +944,14 @@
    "por": "legenda: palavra de impacto \"não\""
   },
   {
-   "t": 15.71,
+   "t": 14.46,
+   "f": "transicao-376875",
+   "g": -16,
+   "fade": 0.08,
+   "por": "ela no notebook à noite"
+  },
+  {
+   "t": 16.01,
    "f": "objeto-102967",
    "g": -13,
    "fade": 0.2,
@@ -950,18 +959,18 @@
    "por": "monta o plano"
   },
   {
-   "t": 16.91,
+   "t": 16.55,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"lembrar\""
+  },
+  {
+   "t": 18.68,
    "f": "erro-126627",
    "g": -19,
    "fade": 0.08,
-   "por": "o jantar não chega"
-  },
-  {
-   "t": 18.53,
-   "f": "transicao-376875",
-   "g": -16,
-   "fade": 0.08,
-   "por": "a luminária"
+   "por": "o plano com buracos"
   },
   {
    "t": 20.0,
@@ -969,6 +978,13 @@
    "g": -15,
    "fade": 0.08,
    "por": "legenda: palavra de impacto \"isso\""
+  },
+  {
+   "t": 20.43,
+   "f": "transicao-383769",
+   "g": -16,
+   "fade": 0.08,
+   "por": "corta para a consulta"
   },
   {
    "t": 21.58,
