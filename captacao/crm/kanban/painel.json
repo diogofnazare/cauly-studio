@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-13 19:01",
+ "gerado_em": "2026-11-16 14:43",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -9,7 +9,7 @@
    }
   ]
  },
- "hoje": "2026-11-13",
+ "hoje": "2026-11-16",
  "metas": {
   "conversas_dia": 200,
   "calls_semana": 39
@@ -284,7 +284,7 @@
    "dia_semana": "sex",
    "util": 1,
    "futuro": 0,
-   "hoje": 1,
+   "hoje": 0,
    "semana": "2026-11-09",
    "conversas": 202,
    "nao_entregues": 18,
@@ -305,7 +305,7 @@
    "data": "2026-11-14",
    "dia_semana": "sáb",
    "util": 0,
-   "futuro": 1,
+   "futuro": 0,
    "hoje": 0,
    "semana": "2026-11-09",
    "conversas": 0,
@@ -327,7 +327,7 @@
    "data": "2026-11-15",
    "dia_semana": "dom",
    "util": 0,
-   "futuro": 1,
+   "futuro": 0,
    "hoje": 0,
    "semana": "2026-11-09",
    "conversas": 0,
@@ -349,11 +349,11 @@
    "data": "2026-11-16",
    "dia_semana": "seg",
    "util": 1,
-   "futuro": 1,
-   "hoje": 0,
+   "futuro": 0,
+   "hoje": 1,
    "semana": "2026-11-16",
-   "conversas": 0,
-   "nao_entregues": 0,
+   "conversas": 198,
+   "nao_entregues": 17,
    "respostas_coorte": 0,
    "segunda_coorte": 0,
    "respostas2_coorte": 0,
@@ -364,8 +364,8 @@
    "feitas": 0,
    "faltou": 0,
    "desmarcou": 0,
-   "a_confirmar": 0,
-   "marcadas": 9
+   "a_confirmar": 5,
+   "marcadas": 4
   },
   {
    "data": "2026-11-17",
@@ -454,6 +454,72 @@
    "desmarcou": 0,
    "a_confirmar": 0,
    "marcadas": 0
+  },
+  {
+   "data": "2026-11-21",
+   "dia_semana": "sáb",
+   "util": 0,
+   "futuro": 1,
+   "hoje": 0,
+   "semana": "2026-11-16",
+   "conversas": 0,
+   "nao_entregues": 0,
+   "respostas_coorte": 0,
+   "segunda_coorte": 0,
+   "respostas2_coorte": 0,
+   "calls_coorte": 0,
+   "calls_agendadas": 0,
+   "sem_email": 0,
+   "calls_no_dia": 0,
+   "feitas": 0,
+   "faltou": 0,
+   "desmarcou": 0,
+   "a_confirmar": 0,
+   "marcadas": 0
+  },
+  {
+   "data": "2026-11-22",
+   "dia_semana": "dom",
+   "util": 0,
+   "futuro": 1,
+   "hoje": 0,
+   "semana": "2026-11-16",
+   "conversas": 0,
+   "nao_entregues": 0,
+   "respostas_coorte": 0,
+   "segunda_coorte": 0,
+   "respostas2_coorte": 0,
+   "calls_coorte": 0,
+   "calls_agendadas": 0,
+   "sem_email": 0,
+   "calls_no_dia": 0,
+   "feitas": 0,
+   "faltou": 0,
+   "desmarcou": 0,
+   "a_confirmar": 0,
+   "marcadas": 0
+  },
+  {
+   "data": "2026-11-23",
+   "dia_semana": "seg",
+   "util": 1,
+   "futuro": 1,
+   "hoje": 0,
+   "semana": "2026-11-23",
+   "conversas": 0,
+   "nao_entregues": 0,
+   "respostas_coorte": 0,
+   "segunda_coorte": 0,
+   "respostas2_coorte": 0,
+   "calls_coorte": 0,
+   "calls_agendadas": 0,
+   "sem_email": 0,
+   "calls_no_dia": 0,
+   "feitas": 0,
+   "faltou": 0,
+   "desmarcou": 0,
+   "a_confirmar": 0,
+   "marcadas": 0
   }
  ],
  "semanas": [
@@ -480,6 +546,14 @@
    "calls_agendadas": 12,
    "calls_realizadas": 0,
    "dias_uteis": 5
+  },
+  {
+   "semana": "2026-11-16",
+   "fim": "2026-11-22",
+   "conversas": 198,
+   "calls_agendadas": 0,
+   "calls_realizadas": 0,
+   "dias_uteis": 1
   }
  ],
  "calls": [
@@ -664,7 +738,7 @@
    "nome": "Amanda França",
    "call_em": "2026-11-16 10:00",
    "dia": "2026-11-16",
-   "status": "marcada",
+   "status": "a_confirmar",
    "marcada_em": "2026-11-16",
    "estimado": 1,
    "email": "falta",
@@ -675,7 +749,7 @@
    "nome": "Diana Villanova",
    "call_em": "2026-11-16 10:00",
    "dia": "2026-11-16",
-   "status": "marcada",
+   "status": "a_confirmar",
    "marcada_em": "2026-11-11",
    "estimado": 0,
    "email": "confirmado",
@@ -686,7 +760,7 @@
    "nome": "Fred Lucena",
    "call_em": "2026-11-16 10:30",
    "dia": "2026-11-16",
-   "status": "marcada",
+   "status": "a_confirmar",
    "marcada_em": "2026-11-13",
    "estimado": 0,
    "email": "confirmado",
@@ -697,7 +771,7 @@
    "nome": "Verônica Machado",
    "call_em": "2026-11-16 11:45",
    "dia": "2026-11-16",
-   "status": "marcada",
+   "status": "a_confirmar",
    "marcada_em": "2026-11-11",
    "estimado": 0,
    "email": "confirmado",
@@ -708,7 +782,7 @@
    "nome": "Thaís Rute",
    "call_em": "2026-11-16 14:00",
    "dia": "2026-11-16",
-   "status": "marcada",
+   "status": "a_confirmar",
    "marcada_em": "2026-11-12",
    "estimado": 0,
    "email": "confirmado",
@@ -774,7 +848,7 @@
   {
    "ordem": 1,
    "etapa": "Abertura",
-   "n": 1586,
+   "n": 1784,
    "nota": "conversas iniciadas e entregues"
   },
   {
@@ -810,7 +884,7 @@
   {
    "ordem": 7,
    "etapa": "A confirmar",
-   "n": 11,
+   "n": 16,
    "nota": "hora passou e o resultado não foi registrado"
   }
  ]
