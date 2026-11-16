@@ -1,0 +1,16 @@
+giancarlonutri|2026-11-17 14:30|marcada|direct|respondeu "enviado, até amanhã"|2026-11-16|2026-11-16|2026-11-16
+anutrisamanthalopes|2026-11-16 16:00|nao_compareceu|direct|pedimos para remarcar, ela reagiu com coração|anterior|anterior|anterior
+fredlucena_nutri|2026-11-16 10:30|marcada|direct|confirmado às 09h28; o direct não mostra se aconteceu|anterior|anterior|anterior
+dianaanutri|2026-11-16 10:00|marcada|direct|confirmamos às 08h23; o direct não mostra se aconteceu|anterior|anterior|anterior
+thaisrutenutri|2026-11-16 14:00|marcada|direct|confirmamos às 13h44; o direct não mostra se aconteceu|anterior|2026-11-12|anterior
+nutripalomaquintao|2026-11-16 00:00|desmarcou|direct|doente, vai entrar em contato depois|anterior|anterior|anterior
+amandaf_nutri||remarcar|direct|pedimos a disponibilidade dela|2026-11-16|2026-11-14|
+nutrirafa.a|2026-11-17 14:00|proposta|direct|aceitou, pedimos o e-mail|2026-11-16|falta|
+everton.batistanutri|2026-11-17 16:00|proposta|direct|aceitou, falta o e-mail; conflito com guineverduque|2026-11-16|falta|
+guineverduque.nutri|2026-11-17 16:00|proposta|direct|sem resposta; conflito com everton|2026-11-16|falta|
+carolrnutri|2026-11-17 11:30|proposta|direct|aceitou, falta o e-mail|2026-11-16|falta|
+isabelalimaverdenutri|2026-11-17 11:00|proposta|direct|sem resposta|2026-11-16|falta|
+suzianny_nutricionista|2026-11-17 13:00|proposta|direct|aceitou, falta o e-mail|2026-11-16|falta|
+sarasiqueiranutri|2026-11-17 13:30|proposta|direct|perguntou a duração|2026-11-16|falta|
+danieleleite.nutri|2026-11-17 16:30|proposta|direct|aceitou, falta o e-mail; conflito com _bgabrielynutricionista|2026-11-16|falta|
+_bgabrielynutricionista|2026-11-17 16:30|proposta|direct|aceitou, falta o e-mail; conflito com danieleleite|2026-11-16|falta|
