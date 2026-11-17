@@ -1,7 +1,7 @@
 {
  "status": "aguardando_ok_do_diego",
- "fonte": "Pedido do Diego (17/11): abertura > 2ª mensagem padrão > um horário livre da agenda > e-mail > convite. Negativa: agradecer e seguir. Seg-sex 9h-18h, sempre tentar o dia seguinte; exceção pedida por ela = alerta ao Diego. 17/11 21h57: 2ª mensagem = a padrão que já enviamos (com a @monizearabadgi); oferta e respostas no estilo das conversas que viraram call (exportação do direct até 10/11).",
- "regras": "Sem emoji. Exclamação só onde as conversas que deram certo usavam. Estamos desenvolvendo; nunca criamos, temos, concorrente ou preço. No máximo 3 mensagens nossas seguidas sem resposta dela. Mensagens separadas por || saem como balões separados.",
+ "fonte": "Pedido do Diego (16/11 21h57): 2ª mensagem = a padrão em uso (com a @monizearabadgi); oferta e respostas copiadas das conversas reais (captacao/direct-sequencia-real.md). Seg-sex 9h-18h, sempre o dia seguinte; exceção = alerta.",
+ "regras": "Textos copiados das conversas reais do Diego e da Monize, com as exclamações e o coração do padrão dele. No máximo 3 mensagens nossas seguidas sem resposta dela. || separa balões.",
  "agenda": {
   "calendario": "contato@cauly.co",
   "dias": [
@@ -20,19 +20,21 @@
   "titulo_convite": "Cauly <> {nome}"
  },
  "textos": {
-  "segunda": "Muito obrigado pela resposta!||Explicando melhor, estamos escolhendo algumas nutris que usem webdiet para provarem esse recurso que estamos desenvolvendo!\n\nO que esse recurso faz é resumir todo o contexto do paciente juntando as informações que estão espalhadas e também recomenda condutas/prescrições para agilizar a vida da nutri. Sem você precisar sair do Webdiet!||Se você topar conhecer, te proponho uma ligação rápida de 15min onde a @monizearabadgi te apresentará a solução!",
-  "oferta": "Ótimo! Consigo {quando}, são 15 minutinhos por vídeo. Pode ser?",
-  "oferta_outra": "Sem problema! E {quando}, funciona para você?",
-  "oferta_contra": "Nesse horário já tenho outra conversa. Consigo {quando}, pode ser?",
-  "aceita_proposta": "Pode ser, sim! Em qual e-mail posso te mandar o convite do Meet?",
-  "pedir_email": "Fechado! Em qual e-mail posso te mandar o convite do Meet?",
-  "confirmacao": "Enviei o convite para {quando}! Quem vai falar com você é a Monize, uma das fundadoras.",
-  "agradecer": "Muito obrigado pela atenção, {nome}! Se mudar de ideia, é só chamar por aqui.",
-  "dentro": "Não é do WebDiet, funciona junto com ele: você continua usando tudo como já usa. Consigo te mostrar {quando}, são 15 minutinhos. Pode ser?",
-  "como_e": "São 15 minutinhos por vídeo, com a tela aberta, para você ver funcionando. Consigo {quando}, pode ser?",
+  "segunda": "{apelido}, estamos escolhendo alguns nutris que usam o Webdiet para testarem e darem feedback em um produto que construímos. Nosso objetivo é facilitar o cuidado contínuo com o paciente, dando mais contexto durante o atendimento, sem precisar mudar de plataforma!\nSe você se interessar, te proporia 15 min {proximo_dia} pra @monizearabadgi te apresentar exatamente a ideia. O que acha?",
+  "oferta": "Você poderia {quando}?",
+  "oferta_outra": "Tem algum horário que funcione melhor pra você? Pode ser {quando}?",
+  "oferta_contra": "Nesse horário já tenho outra conversa. Pode ser {quando}?",
+  "aceita_proposta": "Pode sim! Pode confirmar o seu email para eu mandar o invite?",
+  "pedir_email": "Pode confirmar o seu email para eu mandar o invite?",
+  "confirmacao": "Enviado no seu email! Nos vemos {quando}.||se possível, entrar na reunião pelo computador será melhor para visualizar as ferramentas que iremos apresentar ❤",
+  "agradecer": "Muito obrigado pela resposta!",
+  "dentro": "Não precisa mudar de plataforma, você continua usando o Webdiet normalmente! Você poderia {quando}?",
+  "como_e": "15 minutinhos! Você poderia {quando}?",
   "lista_de_espera": "Obrigado por contar. Por enquanto estamos testando com quem usa o WebDiet, mas a ideia é funcionar com qualquer software. Separei um guia com as quatro dores que mais aparecem no consultório: {guia}. Se quiser ser avisada quando abrirmos para o seu, é só deixar seu nome aqui: {lista}",
-  "oferta_dia": "Pode sim! Consigo {quando}, pode ser?",
-  "sem_tempo": "Imagino que esteja corrido! São só 15 minutinhos, sem compromisso. Consigo {quando}, pode ser?"
+  "oferta_dia": "Poderia sim! Pode ser {quando}?",
+  "sem_tempo": "Obrigado pela resposta, {nome}! Aguardo o seu retorno",
+  "quem": "Nós somos da Cauly! Você poderia {quando}?",
+  "lembrete": "Oi {nome}! Confirmado hoje às {hora}?"
  },
  "followups": {
   "abertura": {
@@ -119,8 +121,8 @@
     {
      "id": "n1",
      "horas": 1,
-     "texto": "Oi, {nome}! Acho que o dia apertou, acontece. Consigo {quando}, pode ser?",
-     "oferece": true
+     "texto": "{link_meet}||Deve ter havido algum imprevisto - não tem problema! Diz pra gente se podemos remarcar para amanhã!",
+     "oferece": false
     },
     {
      "id": "n2",
@@ -140,8 +142,8 @@
     {
      "id": "d1",
      "dias_uteis": 2,
-     "texto": "Oi, {nome}! Tudo bem? Ficamos de remarcar. Consigo {quando}, funciona para você?",
-     "oferece": true
+     "texto": "Tem algum horário que funcione melhor pra você, {nome}?",
+     "oferece": false
     },
     {
      "id": "fim",

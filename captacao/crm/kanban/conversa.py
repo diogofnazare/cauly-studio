@@ -219,11 +219,11 @@ def falar(dt, agora):
 MARCAS = [  # como reconhecer o nosso último passo pelo texto (vale também para conversas tocadas à mão)
     ("convite", r"enviei o convite|enviei para|enviado|convite enviado|te mandei o convite|marcad[oa] aqui|agendad[oa]|link da chamada"),
     ("fechamento", r"vou parar por aqui|deixo por aqui|paro por aqui|fica o convite em aberto"),
-    ("agradecer", r"obrigad[oa] pela aten[cç][aã]o|obrigad[oa] por responder|bom trabalho por a[ií]|se mudar de ideia"),
+    ("agradecer", r"obrigad[oa] pela resposta|aguardo o seu retorno|obrigad[oa] pela aten[cç][aã]o|obrigad[oa] por responder|bom trabalho por a[ií]|se mudar de ideia"),
     ("pedir_email", r"e-?mail"),
     ("abertura", r"vi que voc[eê] usa|qual software|qual plataforma|separamos|vi seu coment[aá]rio"),
-    ("oferta", r"que horas|qual hor[aá]rio|disponibilidade|consegue (hoje|amanh)|teria (agenda|15|uns)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)\??\s*$|consigo (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|pode ser (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta) [aà]s \d|[aà]s \d{1,2}h"),
-    ("segunda", r"explicando melhor|monizearabadgi|toparia falar|estamos desenvolvendo|funciona junto com o web ?diet|contexto cl[ií]nico|ao lado do perfil|ladinho"),
+    ("oferta", r"voc[eê] poderia|poderia ser|teria disponibilidade|que horas|qual hor[aá]rio|disponibilidade|consegue (hoje|amanh)|teria (agenda|15|uns)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)\??\s*$|consigo (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|pode ser (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta) [aà]s \d|[aà]s \d{1,2}h"),
+    ("segunda", r"estamos escolhendo|te proporia|explicando melhor|monizearabadgi|toparia falar|estamos desenvolvendo|funciona junto com o web ?diet|contexto cl[ií]nico|ao lado do perfil|ladinho"),
 ]
 
 
@@ -267,6 +267,11 @@ def nome_curto(nome):
     n = (nome or "").replace("|", " ").split()
     n = [x for x in n if x.rstrip(".").lower() not in ("dra", "dr", "nutri", "nutricionista")]
     return n[0].capitalize() if n and n[0].isalpha() else ""
+
+
+def segunda_msg(nome, agora):
+    prox = "segunda" if agora.weekday() >= 4 else "amanhã"     # sexta e sábado: "segunda"
+    return T["segunda"].replace("{apelido}", nome or "Então").replace("{proximo_dia}", prox)
 
 
 def preenche(t, nome, quando=""):
@@ -339,10 +344,8 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
             return "HUMANO", "lista_de_espera", "usa outro software: falta o link do guia ou do formulário"
         return "ENVIAR", "lista_de_espera", T["lista_de_espera"].replace("{guia}", L["guia_pdf"]).replace("{lista}", L["lista_de_espera"])
     if tipo == "pergunta" and extra == "sem_tempo":
-        if any(re.search(r"Imagino que esteja corrido", m["t"]) for m in msgs if m["de"] == "nos"):
-            return "ENVIAR", "agradecer", preenche(T["agradecer"], nome)
-        return oferta(h, nome, agora, "sem_tempo")
-    if tipo == "pergunta" and extra in ("preco", "whatsapp", "quem"):
+        return "ENVIAR", "sem_tempo", preenche(T["sem_tempo"], nome)
+    if tipo == "pergunta" and extra in ("preco", "whatsapp"):
         return "HUMANO", passo, f"pergunta de {extra}: fica com o Diego ou a Monize"
     if tipo == "email":
         quando = slot if passo in ("pedir_email", "oferta") and slot else None
@@ -354,11 +357,11 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         return "CONVITE", quando.strftime("%Y-%m-%d %H:%M"), preenche(T["confirmacao"], nome, falar(quando, agora))
     if passo in ("abertura", "nenhum", "fechamento", "agradecer", "outro"):
         if tipo in ("aceita", "webdiet", "outro") or (tipo == "pergunta" and extra == "como_e"):
-            return "ENVIAR", "segunda", T["segunda"]
+            return "ENVIAR", "segunda", segunda_msg(nome, agora)
         if tipo == "pergunta" and extra == "dentro":
             return oferta(h, nome, agora, "dentro")
         if tipo in ("propoe", "propoe_dia"):
-            return "ENVIAR", "segunda", T["segunda"]
+            return "ENVIAR", "segunda", segunda_msg(nome, agora)
         return "HUMANO", passo, "resposta que o motor não entendeu"
     if passo == "segunda":
         if tipo in ("aceita", "webdiet"):
@@ -369,6 +372,8 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
             return oferta(h, nome, agora, "oferta_dia", a_partir=extra if extra and extra.date() > agora.date() else None, turno=turno_de(msgs[-1]["t"]))
     if passo in ("segunda", "oferta", "pedir_email"):
         if tipo == "pergunta" and extra in T:
+            if slot and slot > agora and livre(slot, agora, h):   # mantém o horário que já oferecemos
+                return "ENVIAR", extra, preenche(T[extra], nome, falar(slot, agora))
             return oferta(h, nome, agora, extra)
         if tipo == "propoe":
             if not dentro_da_regra(extra):
@@ -382,7 +387,12 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
                 return "ALERTA", "excecao", "pediu horário fora de seg-sex 9h-18h"
             return oferta(h, nome, agora, "oferta_dia", a_partir=extra if extra and extra.date() > agora.date() else None, turno=turno_de(msgs[-1]["t"]))
         if tipo == "recusa":
-            return oferta(h, nome, agora, "oferta_outra", evitar=slot, a_partir=(slot + timedelta(days=1)) if slot else None)
+            txt = " ".join(m["t"] for m in msgs[-2:]).lower()
+            if re.search(r"semana que vem|pr[oó]xima semana", txt):
+                seg = agora + timedelta(days=7 - agora.weekday())
+                return oferta(h, nome, agora, "oferta_outra", a_partir=seg)
+            base = slot or (agora + timedelta(days=1))   # recusou o dia oferecido (ou o "amanhã" da 2ª mensagem)
+            return oferta(h, nome, agora, "oferta_outra", a_partir=base + timedelta(days=1))
     if passo == "oferta" and tipo in ("aceita", "webdiet") and slot:
         if not livre(slot, agora, h, so_firmes=True):
             return oferta(h, nome, agora, "oferta_contra")
