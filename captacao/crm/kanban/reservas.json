@@ -4,6 +4,11 @@
   "firme": false,
   "h": "sarasiqueiranutri"
  },
+ "2026-11-17 17:00": {
+  "ate": "2026-11-17T13:34-03:00",
+  "firme": true,
+  "h": "nutricionistapatriciapires"
+ },
  "2026-11-18 09:15": {
   "ate": "2026-11-17T13:14-03:00",
   "firme": false,
@@ -29,11 +34,6 @@
   "firme": false,
   "h": "mestrehenriquepersonalnutri"
  },
- "2026-11-18 12:30": {
-  "ate": "2026-11-17T13:14-03:00",
-  "firme": false,
-  "h": "giannarosanutri"
- },
  "2026-11-18 13:00": {
   "ate": "2026-11-17T13:14-03:00",
   "firme": false,
@@ -48,6 +48,11 @@
   "ate": "2026-11-17T13:14-03:00",
   "firme": false,
   "h": "dra.hengrieth.nutri"
+ },
+ "2026-11-18 15:30": {
+  "ate": "2026-11-17T13:46-03:00",
+  "firme": false,
+  "h": "nutri_malucella"
  },
  "2026-11-18 16:00": {
   "ate": "2026-11-17T13:14-03:00",
@@ -120,8 +125,8 @@
   "h": "camila_keller_nutricionista"
  },
  "2026-11-23 15:15": {
-  "ate": "2026-11-17T13:14-03:00",
-  "firme": false,
+  "ate": "2026-11-17T13:47-03:00",
+  "firme": true,
   "h": "felipejatainutri"
  },
  "2026-11-23 15:45": {
