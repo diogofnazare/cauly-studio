@@ -22,7 +22,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(AQUI, "2026-11-12-candidatas-webdiet-v2.csv")
 GRUPOS = {"a": "A: falou do uso do software (forte)", "b": "B: nutri no @, comentou na WebDiet (média)",
           "bl": "B: nutri no @ ou nome, curtiu post da WebDiet (média-fraca)", "c": "C: sem nutri no @, verificar (fraca)",
-          "d": "D: saiu ou está saindo do WebDiet (só perguntas, sem abertura padrão)"}
+          "d": "D: saiu ou está saindo do WebDiet (só perguntas, sem abertura padrão)",
+          "e": "E: nutri clínica, software desconhecido (abertura que pergunta o software)"}
 FORA = {"webdiet.com.br", "caulyapp",
         # parceiros/embaixadores da WebDiet (lista de 03/11) e perfis sem cara de nutri
         "lunanutri", "igorcalebnutri", "thiagomonteiro", "ursulamaas_", "luanlicionutri", "barosendo", "pedroperim",
@@ -64,7 +65,7 @@ def origem(e):
     """De onde veio o contato: comentario, pedido de material (comente a palavra), palestrante do evento, marcacao."""
     t = sem_acento(e["trecho"])
     if "threads" in t:
-        return "post_threads"
+        return "post_threads" + ("_geral" if "geral" in e["fontes"] else "")
     if "nutricao.info" in t or "site webdiet" in t:
         return "site_webdiet"
     if "comente a palavra" in t:
@@ -103,7 +104,9 @@ def main():
     for u, e in pessoas.items():
         nutri = bool(NUTRI.search(u) or NUTRI.search(sem_acento(e["nome"])))
         comentou = "coment" in e["fontes"]
-        if "nutricao.info" in e["trecho"] or "site webdiet" in sem_acento(e["trecho"]):
+        if "geral" in e["fontes"] and not re.search(r"web ?diet", sem_acento(e["trecho"])):
+            g, ordem = "e", 5   # nutri clínica sem sinal de WebDiet (escopo ampliado em 16/11)
+        elif "nutricao.info" in e["trecho"] or "site webdiet" in sem_acento(e["trecho"]):
             g, ordem = "a", 0   # tem site feito pelo WebDiet: usa com certeza
         elif SAIU.search(sem_acento(e["trecho"])):
             g, ordem = "d", 4
