@@ -1,5 +1,5 @@
 {
- "status": "aguardando_ok_do_diego",
+ "status": "aprovado",
  "fonte": "Pedido do Diego (16/11 21h57): 2ª mensagem = a padrão em uso (com a @monizearabadgi); oferta e respostas copiadas das conversas reais (captacao/direct-sequencia-real.md). Seg-sex 9h-18h, sempre o dia seguinte; exceção = alerta.",
  "regras": "Textos copiados das conversas reais do Diego e da Monize, com as exclamações e o coração do padrão dele. No máximo 3 mensagens nossas seguidas sem resposta dela. || separa balões.",
  "agenda": {
@@ -167,7 +167,8 @@
     }
    ]
   },
-  "fechamento": "Oi, {nome}! Vou parar por aqui para não te incomodar. Quando fizer sentido, é só me chamar que a gente te mostra."
+  "fechamento": "Oi, {nome}! Vou parar por aqui para não te incomodar. Quando fizer sentido, é só me chamar que a gente te mostra.",
+  "_aprovacao": "Diego aprovou todos os follow-ups (A-G) em 16/11 22h39."
  },
  "links": {
   "guia_pdf": "",
