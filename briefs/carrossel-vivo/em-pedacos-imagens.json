@@ -1,0 +1,67 @@
+{
+  "fundo": "grao",
+  "handle": "@caulyapp",
+  "_nota": "Carrossel de imagens 'Em pedaços' (17/11/2026): capa noite + modelo 1 com fotos Pexels 2160x2700 novas + fecho sobre foto clara. Postar com música pelo app.",
+  "slides": [
+    {
+      "t": "capa",
+      "estilo": "noite",
+      "titulo": "Ela te contou tudo.\nSó que **em pedaços.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/13570135.jpg",
+      "foco": "40% 60%",
+      "a": "O que ela belisca à noite\n**veio num áudio,**",
+      "b": "três dias depois da consulta.",
+      "veu": {
+        "top": 0.62,
+        "mid": 0.28,
+        "bot": 0.66
+      }
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/14982825.jpg",
+      "foco": "50% 50%",
+      "a": "O remédio novo,\nela contou **já na porta.**",
+      "b": "A rotina ficou anotada\n**na ficha.**",
+      "veu": {
+        "top": 0.62,
+        "mid": 0.28,
+        "bot": 0.66
+      }
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/30706597.jpg",
+      "foco": "60% 40%",
+      "a": "Cada pedaço é verdade.",
+      "b": "Só que eles não se encontram\n**na hora de montar o plano.**",
+      "veu": {
+        "top": 0.62,
+        "mid": 0.28,
+        "bot": 0.66
+      }
+    },
+    {
+      "t": "legenda",
+      "luz": "clara",
+      "foto": "assets/acervo/foto/pexels/7582013.jpg",
+      "foco": "50% 60%",
+      "a": "Você também prescreve\n**juntando pedaços?**",
+      "b": "A gente quer juntar tudo\nantes do plano.\nComenta PEDAÇOS e a gente\nte chama para testar.",
+      "veuClaro": 0.5
+    }
+  ],
+  "legenda": {
+    "texto": "Ela te contou tudo. O lanche da noite veio num áudio, o remédio novo na porta, a rotina ficou na ficha. Cada pedaço é verdade, só que eles não se encontram na hora de montar o plano.\n\nA gente quer juntar esses pedaços antes do plano, e poucas nutris vão testar primeiro. Comenta PEDAÇOS e a gente te chama.",
+    "hashtags": [
+      "#nutricionista",
+      "#nutricaoclinica",
+      "#consultorionutricional",
+      "#anamnese",
+      "#planoalimentar"
+    ]
+  }
+}

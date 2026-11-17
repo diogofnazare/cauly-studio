@@ -491,8 +491,8 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
   const frame = $("#frame"), n = D.slides.length, base = "../../";
   const H = (D.size && D.size[1]) || 1350; if (H > 1350) frame.classList.add("story");
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-  const C = D.luz === "clara" ? "255,255,255" : "0,0,0"; // versão clara: véu branco e texto escuro
-  const veu = (v) => { // véu: uniforme + reforço onde há texto
+  const C0 = D.luz === "clara" ? "255,255,255" : "0,0,0"; // versão clara: véu branco e texto escuro
+  const veu = (v, C = C0) => { // véu: uniforme + reforço onde há texto
     const e = el("div", "veu");
     e.style.background = `linear-gradient(180deg, rgba(${C},${v.top}) 0%, rgba(${C},${v.mid}) 45%, rgba(${C},${v.bot}) 100%)`;
     return e;
@@ -535,7 +535,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     const papel = ["falas", "quiz", "respostas", "tese", "item", "passo", "revista", "cartao", "topico", "pergunta", "numero", "caixas", "frase", "prova", "fim", "recorte", "regua", "objeto", "calendario", "moldura", "barras", "fluxo", "noticia"].includes(t) && !isPhoto;
     const fundo = s.fundo || D.fundo;
     const escuro = papel && (s.escuro ?? D.tema === "escuro");
-    const claro = isPhoto && D.luz === "clara";
+    const claro = isPhoto && (s.luz || D.luz) === "clara";
     const natural = isPhoto && D.luz === "natural";
     const root = el("div", `s t-${t} ${claro ? "claro" : ""} ${natural ? "natural" : ""} ${isPhoto ? "on-photo" : ""} ${papel && !escuro ? fundo : ""} ${escuro ? "escuro" : ""}`);
     if (t === "duas") {
@@ -550,7 +550,8 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     } else if (isPhoto) {
       await photo(root, s.foto, s.foco);
       const V = { capa: { top: .15, mid: .2, bot: .62 }, legenda: { top: .72, mid: .52, bot: .78 }, fototexto: { top: .78, mid: .34, bot: .84 }, arte: { top: .7, mid: .66, bot: .72 }, manchete: { top: .2, mid: .25, bot: .75 }, frase: { top: .55, mid: .55, bot: .6 }, fim: { top: .5, mid: .5, bot: .5 }, anotacao: { top: .72, mid: .3, bot: .78 }, lista: { top: .8, mid: .74, bot: .82 }, linha: { top: .74, mid: .7, bot: .8 } }[t];
-      root.appendChild(veu(s.veu || V));
+      root.appendChild(veu(s.veu || V, (s.luz || D.luz) === "clara" ? "255,255,255" : "0,0,0"));
+      if (s.veuClaro != null) root.style.setProperty("--veu-claro", `rgba(255,255,255,${s.veuClaro})`);
     }
     const add = (cls, html) => { const e = el("div", cls, rich(html)); root.appendChild(e); return e; };
     if (t === "capa" && cv) {
