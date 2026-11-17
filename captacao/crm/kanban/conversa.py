@@ -424,7 +424,8 @@ def seguir(h, nome, passo, slot, msgs, agora):
     if any(passo_nosso(m["t"]) == "fechamento" for m in run):
         return "ENCERRADA", "fechamento", "já mandamos o fechamento"
     if n_dela == 0:
-        fluxo = "abertura"
+        primeira = next((m["t"] for m in msgs if m["de"] == "nos"), "")
+        fluxo = "abertura_software" if re.search(r"qual software|qual plataforma", primeira, re.I) else "abertura_webdiet"
     else:
         fluxo = {"segunda": "segunda", "oferta": "oferta", "pedir_email": "email"}.get(passo_nosso(run[0]["t"]))
         if not fluxo:

@@ -17,7 +17,7 @@ TEXTO = ("Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo algo q
 # Abertura nova (pergunta o software). Fica vazia até o Diego escolher a versão 1, 2 ou 3; enquanto vazia,
 # o grupo E (nutri clínica, software desconhecido) não entra na fila. A e B (já sabemos que usam o WebDiet)
 # continuam com TEXTO; E recebe TEXTO_SOFTWARE e só entra depois que A e B acabarem (pedido do Diego, 16/11).
-TEXTO_SOFTWARE = ""
+TEXTO_SOFTWARE = "Oi, tudo bem? Separamos algo exclusivo para nutricionistas, mas antes preciso saber: qual software você usa hoje para prescrever?"
 HOJE = ""   # dia da fila; definido em montar()
 norm = lambda x: x.strip().lstrip("@").lower()
 

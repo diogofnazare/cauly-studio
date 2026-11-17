@@ -37,8 +37,23 @@
   "lembrete": "Oi {nome}! Confirmado hoje às {hora}?"
  },
  "followups": {
-  "abertura": {
-   "nome": "Só recebeu a abertura",
+  "abertura_webdiet": {
+   "nome": "Só recebeu a abertura (leads A e B, já sabemos que usam o WebDiet)",
+   "passos": [
+    {
+     "id": "w1",
+     "dias_uteis": 2,
+     "texto": "Oi, {nome}! Tudo bem? Passando para saber se ainda faz sentido te mostrar o que estamos desenvolvendo junto com o WebDiet. São só 15 minutinhos, quer ver?"
+    },
+    {
+     "id": "fim",
+     "dias_uteis": 3,
+     "texto": "fechamento"
+    }
+   ]
+  },
+  "abertura_software": {
+   "nome": "Só recebeu a abertura nova (pergunta do software)",
    "passos": [
     {
      "id": "a1",
@@ -158,5 +173,6 @@
   "guia_pdf": "",
   "lista_de_espera": "",
   "_nota": "Preencher quando o Diego subir o PDF no Drive (pasta Materiais Cauly) e publicar o formulário. Sem os dois links, quem usa outro software fica com o Diego."
- }
+ },
+ "abertura_software": "Oi, tudo bem? Separamos algo exclusivo para nutricionistas, mas antes preciso saber: qual software você usa hoje para prescrever?"
 }
