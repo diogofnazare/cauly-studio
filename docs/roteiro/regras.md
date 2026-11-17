@@ -83,7 +83,7 @@ Como converter:
 | Ela gravou a consulta e voltou a digitar. | Você gravou a consulta e voltou a digitar. |
 | A nutri não soube. | Você não ficou sabendo. (a falha é do caminho, não sua) |
 | Estamos construindo isso com poucas nutris. | A gente está construindo isso com poucas nutricionistas. |
-| Manda pra amiga nutri que abre aba por aba. | Manda pra amiga que também abre aba por aba. |
+| Manda pra amiga nutri que vai atender retorno amanhã. | Manda pra amiga que atende retorno amanhã. |
 - **Sem nome de paciente** ("a paciente", "a paciente nova", "a outra"). Sem nome de nutri real na peça.
 - Palavras dela, não nossas: "o que a paciente me contou", nunca "contexto clínico", "fluxo", "otimizar",
   "produtividade", "gestão", "demandas" (`voz-da-nutri.md`, Vocabulário).
@@ -105,11 +105,34 @@ Corte cada ocorrência (lista completa e como consertar: skill `edicao-anti-ia`)
 - Lista de três adjetivos. No máximo uma frase sem verbo e uma lista de três por peça.
 
 ## 6. Fechos (um gesto por peça)
+
+### 6.0 O fio do gesto (Diego, 16/11/2026, 22h49: "muito desconexo o início, meio e fim; esse CTA é ruim com o meio
+e não é o tipo de conteúdo que se envia a alguém")
+O gesto é escolhido **antes** de escrever, pelo tipo de peça, e a peça inteira é construída para chegar nele:
+1. **A capa (ou o gancho) e o CTA são a mesma pergunta ou a mesma palavra.** Se a capa pergunta "quantas abas você
+   abre?", o CTA pede o número. Se a capa diz "Comenta RETORNO", o meio entrega o que justifica pedir RETORNO.
+2. **O meio entrega o que o CTA pede.** Cada slide ou tela é um passo da mesma conta, da mesma cena ou da mesma lista
+   que o CTA retoma. Slide que não serve ao gesto do fim sai.
+3. **Teste de uma linha:** leia só o primeiro e o último slide. O último responde ou devolve a pergunta do primeiro?
+   Se não, a peça está desconexa.
+
+Que gesto cada tipo de peça pede (é o conteúdo que gera o gesto, não o pedido):
+| Tipo de peça | Gesto natural | Por que ela faz | Não pedir |
+|---|---|---|---|
+| Espelho de dor (história, nível 1 e 2) | Comentar com um número, um sim ou uma palavra dela ("quantas abas você abre?") | Ela se reconhece e quer dizer "eu também", com o caso dela | Envio: ninguém manda a dor para a amiga |
+| Espelho de dor com intenção (nível 2+) | Direct, com o que estamos construindo em uma frase | Quer saber se é para ela | Envio |
+| Útil (lista com nome, pergunta pronta, mensagem para a paciente) | Salvar, ou enviar para quem vai usar amanhã | Vai usar; a amiga também | Comentário sem material para mandar |
+| Identidade e humor ("somos nós") | Enviar ou marcar a amiga | Quer que a amiga veja que é igual | Direct |
+| Produto ou intenção | Direct | Quer testar | Envio |
+
+Envio só entra quando a peça **dá alguma coisa à amiga** (útil) ou **fala por ela** (identidade). Peça de dor
+fecha com comentário ou direct.
+
 | Objetivo | Fecho na tela e na legenda | Quando |
 |---|---|---|
 | Direct (conversa) | dor + intenção curta + convite com motivo: "A gente está construindo isso com poucas nutris. Quer testar? Chama no direct." | Peça de dor com público frio; métrica do GTM |
 | Comentário | palavra com motivo: "Comenta RETORNO que a gente te manda as três perguntas." | R4 e peças úteis com material de verdade para mandar |
-| Envio | destinatária específica: "Manda pra amiga que também abre aba por aba antes do retorno." | Espelho e pertencimento |
+| Envio | destinatária que vai usar o que a peça dá: "Manda pra amiga que atende retorno amanhã." | Útil, identidade e humor (seção 6.0); nunca peça de dor |
 | Salvar | "Salva pra usar no próximo retorno." | Útil, lista, roteiro de anamnese |
 
 "Comenta X" sem motivo não entra (Diego, 12/11). Nada de produto, preço, prazo ou vaga em número.

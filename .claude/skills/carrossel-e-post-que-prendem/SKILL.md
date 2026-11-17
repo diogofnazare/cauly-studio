@@ -23,6 +23,11 @@ Leia antes: `docs/roteiro/regras.md`, `docs/roteiro/metodo.md` (seções 3 a 5),
 6. **Um gesto só no último slide**, igual ao da legenda.
 7. **A legenda é outro gancho**, não repete a capa: cena com outras palavras, a palavra de busca na primeira linha.
 
+## Antes da estrutura: o gesto
+Escolha o gesto pelo tipo de peça (`docs/roteiro/regras.md`, seção 6.0) e escreva a capa e o último slide juntos,
+como a mesma pergunta ou a mesma palavra. Só depois escreva o meio, um slide por passo até o gesto. Espelho de dor
+fecha com comentário (número, sim, palavra dela) ou direct, nunca com envio.
+
 ## Escolha a estrutura
 | O conteúdo é... | Estrutura | Modelo |
 |---|---|---|
@@ -39,7 +44,7 @@ Leia antes: `docs/roteiro/regras.md`, `docs/roteiro/metodo.md` (seções 3 a 5),
 | 2 a 4 | A cena anda, um momento por slide, sempre o que você faz e vê | "Você abre o WhatsApp. Depois o PDF do exame." → "Depois o formulário. Depois a anotação da primeira consulta." |
 | 5 | O custo, na paciente ou no cuidado | "A paciente chega em dez minutos. A história dela ainda está em quatro abas." |
 | 6 | A virada: nomear | "Você conhece a consulta antes da consulta." |
-| 7 | Gesto | "Manda pra amiga que abre aba por aba antes do retorno." |
+| 7 | Gesto: devolve a pergunta da capa | "Quantas abas você abre antes de um retorno? Comenta o número." |
 Falha comum: slides que listam dores diferentes em vez de andar a mesma cena.
 
 ### B. Legenda de filme (modelo 2)

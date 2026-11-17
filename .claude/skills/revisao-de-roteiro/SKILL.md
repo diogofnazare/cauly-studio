@@ -55,7 +55,8 @@ Carrossel: uma ideia por slide, número da capa entregue. Sem número sem fonte,
 **8b. Nasce de cena real.** O roteiro cita a linha de `voz-da-nutri.md` de onde veio, e a cena da peça é fiel a ela.
 Cena inventada ou "inspirada" demais: REFAZER.
 
-**8c. Converte.** O gesto do fim é um só, tem motivo, combina com o objetivo do brief e com o nível de consciência
+**8c. Converte.** Fio do gesto (`regras.md`, seção 6.0): a capa e o CTA são a mesma pergunta ou palavra, o meio
+entrega o que o CTA pede, e o gesto é o que o tipo de peça gera (peça de dor não pede envio). O gesto do fim é um só, tem motivo, combina com o objetivo do brief e com o nível de consciência
 (topo de funil não pede compra nem call). Fecho de envio nomeia a destinatária.
 
 **9. A nutri nunca é descuidada.** A culpa é da rotina e de a informação ficar espalhada, nunca da nutri. Ela cuida e
