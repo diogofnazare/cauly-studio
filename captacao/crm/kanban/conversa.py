@@ -338,6 +338,11 @@ def oferta(h, nome, agora, chave, evitar=None, a_partir=None, turno=None, perto=
     if not s:
         return "ALERTA", chave, "agenda sem horário livre nos próximos 3 dias úteis"
     reservar(s, h, agora)
+    if chave == "oferta_dia" and a_partir and s.date() != a_partir.date():   # o dia que ela pediu não deu: não dizer "Poderia sim!"
+        dia = DIAS[a_partir.weekday()].capitalize()
+        if a_partir.date().isoformat() in _carregar(OCUP_ARQ, {}).get("feriados", []):
+            return "ENVIAR", chave, f"{dia} é feriado para a gente. Pode ser {falar(s, agora)}?"
+        return "ENVIAR", chave, f"{dia} não tenho mais horário livre. Pode ser {falar(s, agora)}?"
     return "ENVIAR", chave, preenche(T[chave] if chave in T else chave, nome, falar(s, agora))
 
 
