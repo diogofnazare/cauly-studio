@@ -1,0 +1,68 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "estilo": "noite",
+      "titulo": "Antes de um retorno,\nem **quantos lugares**\nvocê procura o que\na paciente contou?",
+      "fs": 84
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/5473879-jpg.jpg",
+      "foco": "40% 50%",
+      "a": "A paciente **volta amanhã.**",
+      "b": "E você quer chegar lembrando de **tudo o que ela contou.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/30149857-jpg.jpg",
+      "foco": "50% 50%",
+      "a": "Só que o que ela contou ficou em **quatro lugares:**",
+      "b": "o WhatsApp, o formulário, o sistema que você usa e o **seu caderno.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/3847603-jpg.jpg",
+      "foco": "50% 50%",
+      "a": "Então, no **fim do dia,**",
+      "b": "você abre um por um, **procurando.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/pexels/19844043-jpg.jpg",
+      "foco": "35% 50%",
+      "a": "Você **acha tudo.**",
+      "b": "E no próximo retorno dela, começa a procurar **do zero.**"
+    },
+    {
+      "t": "frase",
+      "escuro": true,
+      "titulo": "Ela contou **uma vez.**\nVocê procura nos quatro lugares a cada retorno."
+    },
+    {
+      "t": "fim",
+      "escuro": true,
+      "titulo": "E na sua rotina,\nsão **quantos lugares?**",
+      "cta": "Conta aqui embaixo"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "A paciente volta amanhã, e o que ela contou está no WhatsApp, no formulário, no sistema e no caderno.\n\nEla contou uma vez. A procura recomeça a cada retorno.\n\nNa sua rotina, são quantos lugares? Conta aqui embaixo.",
+    "hashtags": [
+      "#nutricionista",
+      "#consultoriodenutricao",
+      "#nutricaoclinica",
+      "#anamnese",
+      "#rotinadenutricionista"
+    ],
+    "alt": "Carrossel de sete slides. Mesa de trabalho à noite com notebook, celular, caderno e xícara. Texto: o que a paciente contou ficou em quatro lugares, o WhatsApp, o formulário, o sistema e o caderno, e antes de cada retorno a procura recomeça do zero.",
+    "threads": "A paciente volta amanhã. O que ela contou está no WhatsApp, no formulário, no sistema e no caderno.\n\nEla contou uma vez. A procura recomeça a cada retorno.\n\nNa sua rotina, são quantos lugares?",
+    "threads_tag": "Nutricionistas"
+  }
+}
