@@ -60,6 +60,27 @@ Agora sim, o texto. Cada slide ou tela é **uma frase completa**, com verbo, que
 - Leia a peça inteira em voz alta, do primeiro ao último slide, sem parar. Onde você tropeça ou precisa explicar, está
   o furo.
 
+## A costura do fim (custo, virada e gesto)
+Diego, 16/11, 23h03: "funciona até o 5; precisa conectar a saída do 5 com a entrada do 6, e o 6 com o 7". É no fim
+que a peça costuma soltar: a virada vira frase de efeito e o CTA vira um pedido colado. Três regras:
+1. **A virada responde ao "por quê?" que o custo deixou.** O custo termina numa palavra que pede explicação ("monta
+   *de novo*"); a virada começa por essa palavra e dá o motivo ("De novo, porque ela contou tudo uma vez só, e cada
+   parte foi parar num lugar."). Virada que só repete o número ou a capa não vira nada.
+2. **O gesto começa pela última ideia da virada e devolve a pergunta da capa.** "cada parte foi parar num lugar" →
+   "E com as suas pacientes, o que elas contam vai parar em quantos lugares?". Palavra-ponte da virada ("parar",
+   "lugar") + palavra da capa ("quantos lugares") na mesma frase.
+3. **Teste da emenda:** leia em voz alta só os três últimos slides como uma frase só, trocando os pontos por vírgula.
+   Se soar como uma pessoa falando, está costurado. Se precisar de "enfim", "ou seja" ou de uma pausa para mudar de
+   assunto, não está.
+
+4. **O custo não termina em final feliz.** "Você acha tudo" sozinho resolve a dor; o slide precisa dizer o que volta a
+   acontecer ("E no próximo retorno dela, começa a procurar do zero"). Teste do leitor frio, 16/11.
+5. **O gesto não é a capa repetida.** Ele parte do número ou da palavra da virada ("quatro lugares") e pergunta o
+   dela ("E na sua rotina, são quantos lugares?").
+
+A mesma costura vale entre quaisquer dois slides: **a primeira palavra de um slide pega a última ideia do anterior**
+(repetição ou conectivo). Antes de entregar, sublinhe a palavra-ponte de cada passagem; passagem sem ponte é furo.
+
 ## Entrega
 ```
 Frase única: ...
@@ -67,7 +88,8 @@ Pergunta (capa): ...      Gesto (fim): ...
 Corrente:
 | # | ligação | batida | movimento | slide/tela |
 Texto por slide/tela: ...
-Leitura em voz alta: onde tropecei e o que mudei
+Pontes: a palavra que liga cada passagem (slide n → n+1)
+Teste da emenda dos três últimos: passou / o que mudei
 ```
 Depois desta skill, a peça vai para o `leitor-frio` (entende?), o `revisor-de-roteiro` (história) e a
 `leitora-nutri` (persona). A espinha vai junto para o revisor, nunca para a leitora nem para o leitor frio.
