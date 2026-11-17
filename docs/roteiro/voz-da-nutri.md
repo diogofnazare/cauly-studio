@@ -87,6 +87,8 @@ paciente caricata; relógio na cena; IA que pensa por ela.
   "Me conta a última vez que uma paciente te contou algo que mudou o plano depois que ele já estava pronto."
   "O que a sua próxima paciente te contou na consulta passada? Onde isso está agora? Me mostra."
   "Qual foi a última paciente que sumiu? Quando você percebeu?"
+  "Na véspera de um retorno, onde você procura o que a paciente contou? Achou tudo da última vez?" (teste de 17/11)
+  "Onde fica a sua anamnese: no sistema, no caderno, nos dois?"
 
 ## Entradas novas
 Formato: `| Cnn ou Vnn | cena ou fala | dor | origem e data | peso |`. A frente de captação e a de engajamento trazem

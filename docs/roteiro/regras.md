@@ -95,7 +95,13 @@ Lições do primeiro teste com a leitora-nutri (17/11):
 - Fecho de direct é nível 2 em diante; peça de nível 1 fecha com envio ou comentário.
 - Fecho de envio nomeia uma colega reconhecível pela cena ("a amiga que ouve 'não tomo nada'"), não "quem já passou por isso".
 - Nada que sugira preparo na última hora ("ela chega em dez minutos"): a nutri prepara na véspera ou no fim do dia.
-- Exemplo clínico que não está na cena de origem entra como pendência até uma nutri real confirmar.
+- Exemplo clínico que não está na cena de origem entra como pendência até uma nutri real confirmar. Detalhe técnico
+  errado derruba a peça inteira (a leitora notou que mudar o horário do café não obriga a recalcular).
+- Frase esperta que pede segunda leitura sai ("fora de qualquer aba", "nenhum era o plano").
+- A história fecha: se a peça mostra uma busca, diz se ela achou. Custo em condicional ("se...") fica vago.
+- Segunda pessoa ("você abre...") aproxima mais que "a nutri" em peça de espelho.
+- O que ela precisa saber antes de qualquer gesto com a marca: o que é, se troca de sistema, se precisa digitar tudo de
+  novo e quanto custa. Peça que não responde isso fecha com envio, não com direct.
 Métrica que importa: conversa iniciada por nutricionista (meta do GTM: 30 por mês), depois envios por alcance.
 
 ## 7. Processo (todo formato)
