@@ -121,6 +121,9 @@ def ler(txt, agora=None):
     dt, citou = proposta(t, agora)
     if dt and dt.hour + dt.minute:
         return "propoe", dt
+    rec = RECUSA.search(t)
+    if rec and not re.search(DIA_RE, t[rec.end():].lower()):   # "amanhã esse horário não consigo" = recusa, não pedido de dia
+        return "recusa", dt
     if (dt or citou) and not re.search(r"(amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta) n[aã]o", t, re.I):
         return "propoe_dia", dt
     if RECUSA.search(t):
@@ -432,6 +435,8 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
             if re.search(r"semana que vem|pr[oó]xima semana", txt):
                 seg = agora + timedelta(days=7 - agora.weekday())
                 return oferta(h, nome, agora, "oferta_outra", a_partir=seg)
+            if slot and re.search(r"(esse|nesse|este|neste) hor[aá]rio", txt):   # recusou só a hora: outro horário no mesmo dia
+                return oferta(h, nome, agora, "oferta_outra", evitar=slot, a_partir=slot.replace(hour=0, minute=0))
             base = slot or (agora + timedelta(days=1))   # recusou o dia oferecido (ou o "amanhã" da 2ª mensagem)
             return oferta(h, nome, agora, "oferta_outra", a_partir=base + timedelta(days=1))
     if passo == "oferta" and tipo in ("aceita", "webdiet") and slot:
