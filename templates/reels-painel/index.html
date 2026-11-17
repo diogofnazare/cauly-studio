@@ -201,7 +201,9 @@ body:not(.claro) .obj { background: var(--night); }
 #fundo .fdveu { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 60% at 50% 45%, rgba(0,0,0,.52), rgba(0,0,0,.38) 70%), linear-gradient(to bottom, rgba(0,0,0,.35), transparent 40%, rgba(0,0,0,.4)); pointer-events: none; }
 body.vid .frase .x { color: var(--green-soft); }
 .heroi.vidro .tile { background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.38); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 24px 60px rgba(0,0,0,.25); }
-.foco { position: absolute; border-radius: 28px; box-shadow: 0 0 0 6000px var(--r-veu2); pointer-events: none; will-change: opacity; }
+/* foco (Diego 14/11): sem escurecer a tela; o assunto ganha contorno musgo e brilho suave. `veu: true` volta ao escurecimento */
+.foco { position: absolute; border-radius: 28px; box-shadow: 0 0 46px 6px var(--r-glow); pointer-events: none; will-change: opacity; }
+.foco.veu { box-shadow: 0 0 0 6000px var(--r-veu2); }
 .foco .borda { position: absolute; inset: -3px; border-radius: 30px; border: 3px solid var(--r-ac); }
 .scan { position: absolute; overflow: hidden; border-radius: 30px; pointer-events: none; }
 .scan .barra { position: absolute; left: 0; right: 0; height: 160px; background: linear-gradient(to bottom, transparent, var(--r-glow) 85%, var(--r-ac) 98%, transparent); }
@@ -222,7 +224,9 @@ svg.app { display: inline-block; flex: none; }
 #palco { position: absolute; inset: 0; }
 #hud { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
 #hud > * { transform-origin: 50% 50%; }
-body.cin #palco { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px); mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px); }
+/* área útil do Reels (Diego 14/11): a faixa de baixo (y > 1420) fica coberta pela interface do Instagram; o mundo some ali */
+#palco { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 1340px, transparent 1450px); mask-image: linear-gradient(to bottom, #000 0, #000 1340px, transparent 1450px); }
+body.cin #palco { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px, #000 1340px, transparent 1450px); mask-image: linear-gradient(to bottom, transparent 0, transparent 640px, #000 780px, #000 1340px, transparent 1450px); }
 .zona { position: absolute; border-radius: 40px; background: var(--r-card); border: 1.5px solid var(--r-brd); will-change: opacity, transform; }
 .zona .zr { position: absolute; left: 36px; top: 30px; font: 500 28px var(--sans); color: var(--r-mut); letter-spacing: .01em; }
 .zona .zr b { color: var(--r-ac); font-weight: 600; margin-right: 14px; }
@@ -384,7 +388,7 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
         return `<div class="${k}">${ico(r.ico || "user")}<span>${sw(r.txt, r.txt2)}</span>${r.risca ? '<i class="rx"></i>' : ""}</div>`; };
       e = el("div", "obj " + o.tipo, cab + (o.tipo === "conversa" ? `<div class="msgs">${(o.linhas || []).map(linha).join("")}</div>` : (o.linhas || []).map(linha).join("")) + '<div class="gl"></div>', { width: (o.w || 560) + "px" });
       extra.gl = e.querySelector(".gl"); extra.ris = [...e.querySelectorAll(".ri")].map((n, k) => ({ n, r: o.linhas[k] })); }
-    if (o.tipo === "foco") { e = el("div", "foco", '<div class="borda"></div>', { width: o.w + "px", height: o.h + "px" }); }
+    if (o.tipo === "foco") { e = el("div", "foco" + (o.veu ? " veu" : ""), '<div class="borda"></div>', { width: o.w + "px", height: o.h + "px" }); }
     if (o.tipo === "scan") { e = el("div", "scan", '<div class="rastro"></div><div class="barra"></div><i class="cant a"></i><i class="cant b"></i><i class="cant c"></i><i class="cant d"></i>', { width: o.w + "px", height: o.h + "px" }); extra.br = e.querySelector(".barra"); extra.ra = e.querySelector(".rastro"); extra.ct = [...e.querySelectorAll(".cant")]; }
     if (o.tipo === "balanca") { const w = o.w || 760, h = 420;
       e = el("div", "balanca", `<svg width="10" height="10"><path class="poste" d="M ${w / 2} 30 L ${w / 2} ${h} M ${w / 2 - 120} ${h} L ${w / 2 + 120} ${h}"/><circle cx="${w / 2}" cy="30" r="14" fill="currentColor"/><g class="bv"><line class="viga" x1="0" y1="30" x2="${w}" y2="30"/></g><line class="fio fe"/><line class="fio fd"/></svg>
@@ -438,10 +442,10 @@ svg#linhas { position: absolute; left: 0; top: 0; overflow: visible; }
     return ls.map(l => `<div class="ln${l.big ? " big" : ""}">${l.ws.map(([w, k]) => `<span class="w ${w.tam || "p"}" data-k="${k}">${w.w}</span>${w.ico ? `<span class="ico2" data-k="${k}">${ico(w.ico)}</span>` : ""}`).join("")}</div>`).join(""); }
   logo($("#marca"), base, D.tema === "claro" ? "dark" : "light");
   if (D.cta && D.cta.modo === "direct") { $(".pub").textContent = "Enviar"; const pr = document.createElement("div"); pr.className = "para"; pr.textContent = "Mensagem para @caulyapp"; $("#cta").insertBefore(pr, $("#cta .campo")); }
-  await document.fonts.ready;
+  await document.fonts.ready; if (window.WA && WA.ready) await WA.ready();
   L.forEach(o => { o.len = o.p.getTotalLength(); o.p.style.strokeDasharray = o.len; });
   EL.forEach(x => { (x.its || []).forEach(i => { i.len = i.pa.getTotalLength(); i.pa.style.strokeDasharray = i.len; });
-    if (x.o.tipo === "no" && x.o.centro) { x.e.style.left = x.o.x - x.e.offsetWidth / 2 + "px"; x.e.style.top = x.o.y - x.e.offsetHeight / 2 + "px"; } });
+    if ((x.o.tipo === "no" || x.o.tipo === "marca") && x.o.centro) { x.e.style.left = x.o.x - x.e.offsetWidth / 2 + "px"; x.e.style.top = x.o.y - x.e.offsetHeight / 2 + "px"; } });
 
   // ---------- câmera ----------
   const K = D.camera;

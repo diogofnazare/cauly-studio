@@ -146,6 +146,15 @@
   --wa-avatar:   #DFE5E7;  /* avatar sem foto */
   --wa-phone:    #1B1C1E;  /* corpo do celular */
   --wa-phone-edge: #3A3C40;
+  /* agenda do celular (réplica do app de calendário do Android, tema claro), em templates/_shared/whatsapp.js tela "agenda" */
+  --gc-bg:       #FFFFFF;
+  --gc-text:     #1F1F1F;
+  --gc-meta:     #5E5E5E;
+  --gc-line:     #E3E3E3;
+  --gc-accent:   #0B57D0;  /* dia de hoje, linha da hora atual */
+  --gc-fab:      #D3E3FD;
+  --gc-ev:       #039BE5;  /* evento padrão */
+  --gc-ev2:      #7986CB;
   --wa-grp-1:   #1F7AEC; --wa-grp-2: #C4532D; --wa-grp-3: #7F66FF; --wa-grp-4: #027EB5; /* nomes no grupo */
   --wa-lock-1:   #2B3A33; --wa-lock-2: #8FA394; /* papel de parede da tela bloqueada */
 }

@@ -24,3 +24,4 @@ captacao/crm/kanban/ajustes.json
 captacao/crm/kanban/*.tmp
 captacao/crm/kanban/contatos-notion.csv
 captacao/crm/kanban/conversas-local.json
+assets/audio/oito/*.mp3

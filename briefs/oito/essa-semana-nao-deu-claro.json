@@ -2,7 +2,7 @@
  "dur": 38.8,
  "poster": 5.6,
  "tema": "claro",
- "cy": 1100,
+ "cy": 1000,
  "legendaEstilo": "cinetica",
  "raio": 40,
  "veu": 0.95,
@@ -12,79 +12,79 @@
   {
    "t": 0,
    "x": 0,
-   "y": 420,
-   "z": 1.0
+   "y": 450,
+   "z": 0.727
   },
   {
    "t": 0.35,
    "x": 0,
-   "y": 420,
-   "z": 1.04,
+   "y": 450,
+   "z": 0.756,
    "curva": "out"
   },
   {
    "t": 0.9,
    "x": 0,
-   "y": 2450,
-   "z": 1.0
+   "y": 2480,
+   "z": 0.727
   },
   {
    "t": 8.15,
    "x": 0,
-   "y": 2450,
-   "z": 1.04,
+   "y": 2480,
+   "z": 0.756,
    "curva": "out"
   },
   {
    "t": 8.7,
    "x": 0,
-   "y": 3730,
-   "z": 1.0
+   "y": 3760,
+   "z": 0.727
   },
   {
    "t": 10.25,
    "x": 0,
-   "y": 3730,
-   "z": 1.04,
+   "y": 3760,
+   "z": 0.756,
    "curva": "out"
   },
   {
    "t": 10.8,
    "x": 0,
-   "y": 4600,
-   "z": 1.0
+   "y": 4723,
+   "z": 0.727
   },
   {
    "t": 14.37,
    "x": 0,
-   "y": 4600,
-   "z": 1.04,
+   "y": 4723,
+   "z": 0.756,
    "curva": "out"
   },
   {
    "t": 14.92,
    "x": 0,
-   "y": 5780,
-   "z": 1.0
+   "y": 5810,
+   "z": 0.727
   },
   {
    "t": 19.97,
    "x": 0,
-   "y": 5780,
-   "z": 1.04,
+   "y": 5810,
+   "z": 0.756,
    "curva": "out"
   },
   {
    "t": 20.52,
    "x": 0,
-   "y": 7810,
-   "z": 1.0
+   "y": 7840,
+   "z": 0.727
   },
   {
    "t": 32.33,
    "x": 0,
-   "y": 7810,
-   "z": 1.04,
+   "y": 7840,
+   "z": 0.756,
    "curva": "out"
   }
  ],
@@ -114,8 +114,9 @@
    "wa": {
     "tela": "chat",
     "contato": {
-     "nome": "Paciente",
-     "status": "visto por último há 3 dias"
+     "nome": "Camila Rocha",
+     "status": "visto por último há 3 dias",
+     "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-01.jpg"
     },
     "data": "Hoje",
     "msgs": [
@@ -148,40 +149,113 @@
     "tela": "lista",
     "conversas": [
      {
-      "nome": "Paciente nova",
+      "nome": "Fernanda Lima",
       "prev": "Bom dia, posso trocar o lanche?",
       "hora": "09:12",
       "n": 2,
-      "at": 9.3
+      "at": 9.3,
+      "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-02.jpg"
      },
      {
-      "nome": "Retorno de quinta",
-      "prev": "Confirmado",
+      "nome": "Beatriz Souza",
+      "prev": "Confirmado para quinta",
       "hora": "08:40",
       "n": 1,
-      "at": 9.65
+      "at": 9.72,
+      "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-03.jpg"
      },
      {
-      "nome": "Paciente do treino",
-      "prev": "Consegui seguir tudo",
+      "nome": "Patrícia Alves",
+      "prev": "Consegui seguir tudo essa semana",
+      "hora": "08:05",
+      "n": 1,
+      "at": 10.14,
+      "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-04.jpg"
+     },
+     {
+      "nome": "Renata Gomes",
+      "prev": "Mandei a foto do almoço",
       "hora": "ontem",
       "n": 0,
-      "at": 10.0
+      "at": 10.56,
+      "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-05.jpg"
      },
      {
-      "nome": "Paciente gestante",
-      "prev": "foto",
+      "nome": "Luana Martins",
+      "prev": "Obrigada pelo plano",
       "hora": "ontem",
       "n": 0,
-      "at": 10.350000000000001
+      "at": 10.98,
+      "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-06.jpg"
      },
      {
-      "nome": "Paciente",
-      "prev": "Tudo bem, acontece. Quando quiser...",
-      "hora": "21:05"
+      "nome": "Aline Costa",
+      "prev": "Posso tomar café à tarde?",
+      "hora": "ontem",
+      "n": 0,
+      "at": 11.4,
+      "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-07.jpg"
+     },
+     {
+      "nome": "Carla Mendes",
+      "prev": "Segunda eu volto pro treino",
+      "hora": "ontem",
+      "n": 0,
+      "at": 11.82,
+      "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-08.jpg"
+     },
+     {
+      "nome": "Camila Rocha",
+      "prev": "Você: Tudo bem, acontece. Quando quiser...",
+      "hora": "21:05",
+      "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-01.jpg"
+     },
+     {
+      "nome": "Simone Prado",
+      "prev": "Até a próxima consulta",
+      "hora": "segunda"
+     },
+     {
+      "nome": "Juliana Reis",
+      "prev": "Fiz a receita que você mandou",
+      "hora": "segunda"
+     },
+     {
+      "nome": "Tatiane Lopes",
+      "prev": "Combinado",
+      "hora": "domingo"
+     },
+     {
+      "nome": "Márcia Duarte",
+      "prev": "Bom dia",
+      "hora": "domingo"
+     },
+     {
+      "nome": "Vanessa Rios",
+      "prev": "Recebi, obrigada",
+      "hora": "sábado"
+     },
+     {
+      "nome": "Daniela Freitas",
+      "prev": "Vou tentar",
+      "hora": "sábado"
+     },
+     {
+      "nome": "Priscila Nunes",
+      "prev": "Até mais",
+      "hora": "sexta"
      }
     ]
    }
+  },
+  {
+   "tipo": "foco",
+   "x": -450,
+   "y": 4806,
+   "w": 900,
+   "h": 161,
+   "at": 12.44,
+   "sai": 14.82
   },
   {
    "tipo": "midia",
@@ -207,8 +281,9 @@
    "wa": {
     "tela": "chat",
     "contato": {
-     "nome": "Paciente",
-     "status": "visto por último há 3 meses"
+     "nome": "Camila Rocha",
+     "status": "visto por último há 3 meses",
+     "foto": "../../assets/acervo/foto/chatgpt/whatsapp/perfil-01.jpg"
     },
     "data": "Hoje",
     "msgs": [
@@ -638,8 +713,7 @@
   {
    "t": 30.0,
    "w": "problema?",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 30.64,
@@ -665,8 +739,7 @@
   {
    "t": 32.0,
    "w": "isso.",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 32.48,
@@ -692,8 +765,7 @@
   {
    "t": 33.52,
    "w": "poucas",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   },
   {
    "t": 33.89,
@@ -708,13 +780,13 @@
   {
    "t": 34.64,
    "w": "testar",
-   "tam": "p"
+   "tam": "p",
+   "tela": true
   },
   {
    "t": 35.04,
    "w": "o",
-   "tam": "p",
-   "tela": true
+   "tam": "p"
   },
   {
    "t": 35.2,
@@ -755,8 +827,7 @@
   {
    "t": 37.2,
    "w": "direct.",
-   "tam": "x",
-   "tela": true
+   "tam": "x"
   }
  ],
  "cta": {

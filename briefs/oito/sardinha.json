@@ -2,7 +2,7 @@
  "dur": 34.4,
  "poster": 3.9,
  "tema": "escuro",
- "cy": 930,
+ "cy": 880,
  "legendaEstilo": "nenhuma",
  "raio": 40,
  "veu": 0.95,
@@ -690,7 +690,7 @@
    "mini": true,
    "centro": true,
    "x": 90,
-   "y": 727,
+   "y": 760,
    "w": 900,
    "at": 24.22,
    "linhas": [
@@ -715,11 +715,7 @@
        "w": "esse",
        "tam": "p",
        "at": 25.28
-      }
-     ]
-    },
-    {
-     "ws": [
+      },
       {
        "w": "problema?",
        "tam": "x",
@@ -736,7 +732,7 @@
    "mini": true,
    "centro": true,
    "x": 90,
-   "y": 727,
+   "y": 760,
    "w": 900,
    "at": 26.139999999999997,
    "linhas": [
@@ -761,11 +757,7 @@
        "w": "resolver",
        "tam": "x",
        "at": 27.04
-      }
-     ]
-    },
-    {
-     "ws": [
+      },
       {
        "w": "isso.",
        "tam": "p",

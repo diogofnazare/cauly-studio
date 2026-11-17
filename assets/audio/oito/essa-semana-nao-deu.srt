@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:03,940
+A última mensagem da paciente
+foi Essa semana não deu.
+
+2
+00:00:04,600 --> 00:00:08,460
+A Nutri respondeu na hora, com
+carinho, e deixou a porta
+aberta.
+
+3
+00:00:09,000 --> 00:00:13,120
+Só que a paciente não escreveu
+mais, e a conversa foi descendo,
+
+4
+00:00:13,120 --> 00:00:14,700
+embaixo de tantas outras.
+
+5
+00:00:15,220 --> 00:00:18,320
+A paciente desanimou e parou o
+plano em silêncio.
+
+6
+00:00:18,720 --> 00:00:20,380
+E o silêncio não avisa.
+
+7
+00:00:20,820 --> 00:00:24,000
+Quando a Nutri reencontra a
+conversa, meses depois...
+
+8
+00:00:24,160 --> 00:00:26,820
+A última mensagem da paciente
+ainda é:
+
+9
+00:00:26,960 --> 00:00:28,630
+"Essa semana não deu".
+
+10
+00:00:28,720 --> 00:00:30,580
+Você também tem esse problema?
+
+11
+00:00:30,640 --> 00:00:32,370
+A gente quer resolver isso.
+
+12
+00:00:32,480 --> 00:00:35,600
+A gente está chamando poucas
+nutres para testar o que estamos
+
+13
+00:00:35,600 --> 00:00:36,270
+construindo.
+
+14
+00:00:36,320 --> 00:00:37,770
+Chama a gente no direct.

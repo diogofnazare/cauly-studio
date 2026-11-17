@@ -9,6 +9,8 @@
    lista:    conversas: [{ nome, foto, prev, ic: "foto" | "audio" | "doc", hora, n, at }]   (at ausente = já estava lá, na ordem dada)
              toque: [t, índice] destaca a conversa tocada
    story:    story: { nome, foto, src, tempo: "2 min", texto, ty, tat, t0, dur, n, idx }  (story de rede social, sem logo; barra idx enche em [t0, t0+dur])
+   agenda:   dia: { sem: "QUA", n: "24", mes: "Dezembro" }, horas: [8, 18], eventos: [{ h: 9, dur: 1, t, s, cor: 1|2, at }], agora: 13.5,
+             vazio: { h, dur, at, txt, s } (contorno tracejado piscando onde deveria haver um compromisso, com texto opcional)
    bloqueio: relogio: "10:42" | false, dia: "terça-feira, 28 de outubro", notifs: [{ nome, txt, at, app }]
    Mensagem: { at, me, h, de, cor (grupo: nome e cor 1–4 de quem mandou), k: "txt" | "img" | "aud" | "doc" | "stk" | "data", txt, hl, lido }
      img: src "caminho.jpg" (foto real ou gerada) ou pic "rotulo" | "pizza" | "prato" (desenhada) + txt (legenda opcional) · stk: pic "nervoso"
@@ -163,6 +165,22 @@
           set(r.el, { top: y + "px", opacity: r.at < -1e8 ? 1 : p, transform: `translateY(${(1 - p) * -30}px)`, background: `color-mix(in srgb, var(--wa-green) ${f * 14}%, var(--wa-in))`, zIndex: Math.round(10 + r.at) });
           if (r.n) { const b = spring(t, r.at + .12, "pop"); set(r.n, { transform: `scale(${clamp(b, 0, 1.3)})` }); } });
         if (o.toque) { const r = R[o.toque[1]], k = prog(t, o.toque[0], o.toque[0] + .12) * (1 - prog(t, o.toque[0] + .3, o.toque[0] + .6)); if (k > 0) set(r.el, { background: `color-mix(in srgb, var(--wa-icon) ${k * 16}%, var(--wa-in))` }); }
+      };
+    }
+
+    if (tela === "agenda") {
+      // réplica do calendário do Android (visão de dia, tema claro), sem logotipo
+      const d = o.dia || {}, [h0, h1] = o.horas || [8, 18], top = 34 + 64 + 86, RH = Math.min(62, (892 - 24 - top - 8) / (h1 - h0 + 1));
+      const pg = el("div", "gc-pg", `<div class="gc-top"><span class="mn">${svg(24, 24, '<path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')}</span><b>${d.mes || "Dezembro"}</b><span class="car">${svg(14, 14, '<path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none"/>')}</span><span class="r">${I.search}${svg(22, 22, '<rect x="3" y="4.5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h16M7.5 2.5v4M14.5 2.5v4" stroke="currentColor" stroke-width="1.8"/>')}<i class="av"></i></span></div>
+        <div class="gc-day"><div class="dd"><small>${d.sem || "QUA"}</small><b>${d.n || "24"}</b></div></div><div class="gc-grid"></div><div class="gc-fab">${svg(26, 26, '<path d="M13 4v18M4 13h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>')}</div>`);
+      S.appendChild(pg); const g = q(pg, ".gc-grid"); set(g, { top: top + "px" });
+      for (let h = h0; h <= h1; h++) g.appendChild(el("div", "gc-row", `<small>${String(h).padStart(2, "0")}:00</small><i></i>`)), set(g.lastChild, { top: (h - h0) * RH + "px", height: RH + "px" });
+      const ev = (o.eventos || []).map((e) => { const x = el("div", "gc-ev" + (e.cor === 2 ? " c2" : ""), `<b>${e.t}</b>${e.s ? `<small>${e.s}</small>` : ""}`); set(x, { top: (e.h - h0) * RH + 1 + "px", height: (e.dur || 1) * RH - 3 + "px" }); g.appendChild(x); return { e, x }; });
+      let vz = null; if (o.vazio) { vz = el("div", "gc-vz", o.vazio.txt ? `<b>${o.vazio.txt}</b>${o.vazio.s ? `<small>${o.vazio.s}</small>` : ""}` : null); set(vz, { top: (o.vazio.h - h0) * RH + 1 + "px", height: (o.vazio.dur || 1) * RH - 3 + "px" }); g.appendChild(vz); }
+      let nw = null; if (o.agora != null) { nw = el("div", "gc-now", "<i></i>"); set(nw, { top: (o.agora - h0) * RH + "px" }); g.appendChild(nw); }
+      api.update = (t) => {
+        ev.forEach(({ e, x }) => { const p = prog(t, e.at ?? -1e9, (e.at ?? -1e9) + .3, ease.out); set(x, { opacity: p, transform: `scale(${.94 + .06 * p})` }); });
+        if (vz) { const a = o.vazio.at ?? 0, p = prog(t, a, a + .3); set(vz, { opacity: t < a ? 0 : p * (.55 + .45 * (Math.floor((t - a) * 2) % 2 ? 0 : 1)) }); }
       };
     }
 

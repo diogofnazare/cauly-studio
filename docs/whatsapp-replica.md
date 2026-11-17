@@ -55,7 +55,7 @@ Mensagens (`msgs`). O que vale para todas:
 | `k` | O que é | Campos |
 |---|---|---|
 | `txt` (padrão) | texto | `txt` |
-| `img` | foto desenhada | `pic: "rotulo" \| "pizza" \| "prato"`, `txt` (legenda opcional) |
+| `img` | foto que a paciente manda | `src: "../../assets/acervo/foto/chatgpt/whatsapp/<nome>.jpg"` (foto real gerada no ChatGPT, skill `imagem-ia`), `txt` (legenda opcional). **Regra do Diego (14/11/2026): nunca o desenho `pic`; prato, documento ou qualquer foto enviada é sempre foto realista que a paciente de fato mandaria.** |
 | `aud` | áudio | `dur: "4:02"`, `play: [t0, t1]` (toca acelerado e mostra a posição), `vel: "2x"`, `trx: { at, txt }` (transcrição abrindo embaixo) |
 | `doc` | arquivo | `nome`, `info` ("2 páginas • PDF • 182 kB") |
 | `stk` | figurinha | `pic: "nervoso"` |
@@ -76,3 +76,8 @@ ficam só para peças antigas.
 - Foto real em tela cheia com balão de fala de quem pergunta: cena `festa` (`src`, `fala`, `quem`, `tfala`, `fy`).
 - Segundo uso: Reels "Só nutri escuta" (`briefs/2026-10-28-so-nutri-escuta-reels.json`), com tela bloqueada, grupo da família e story.
 - Primeiro uso: Reels "Só quem é nutri entende" v2 (`briefs/2026-10-27-so-quem-e-nutri-reels.json`).
+
+## Contatos e lista (Diego, 14/11/2026)
+- Toda conversa tem nome e foto de perfil (perfis fictícios do ChatGPT em `foto/chatgpt/whatsapp/perfil-*.jpg`).
+- Lista em que uma conversa "desce": as novas chegam por cima até ela ficar na última linha da tela, sem espaço em branco depois.
+- Agenda vazia ou retorno não marcado: `tela: "agenda"` (visão de dia do calendário do Android), com `vazio` no horário que deveria estar marcado.
