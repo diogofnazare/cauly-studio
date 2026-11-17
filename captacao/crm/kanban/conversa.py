@@ -10,7 +10,9 @@ Entrada (rodada.txt), um bloco por conversa, separado por linha em branco:
 Saída, uma linha por conversa:
     @perfil|ACAO|passo|texto ou motivo
     ACAO: ENVIAR (mandar o texto), CONVITE (criar o convite na agenda; o e-mail fica só na conversa),
-          ALERTA (Diego decide), HUMANO (Diego ou Monize), ESPERAR, ENCERRADA.
+          ALERTA (Diego decide), HUMANO (Diego ou Monize), ESPERAR, ENCERRADA,
+          REENVIAR (convite não chegou: pedir à nuvem REENVIAR|@perfil|Nome|horário, trocar {link} pelo link devolvido e mandar).
+    Quem faltou à call não recebe mensagem automática: fica no 1x1 (Diego 17/11).
 
   python conversa.py rodada rodada.txt [--agora "2026-11-17 10:00"]   decide a próxima mensagem de cada conversa
   python conversa.py livres [--agora ...]                               próximos horários livres (agenda + reservas)
@@ -45,6 +47,7 @@ NEG = re.compile(r"n[aã]o tenho interesse|sem interesse|n[aã]o quero|n[aã]o,?
 OUTRO = re.compile(r"dietbox|dietpro|diet ?pro|nutrium|dietsystem|avanutri|nutrisoft|nutricloud|calculadora|planilha|n[aã]o uso (o )?web ?diet|uso outr[oa]|n[aã]o uso nenhum|n[aã]o uso software|fa[cç]o (a m[aã]o|no papel|no word|no excel)", re.I)
 SAINDO = re.compile(r"migra[cç][aã]o|migrando|estou saindo do|vou sair do|trocando de (software|sistema|plataforma)|vou trocar de|mudando de (software|sistema|plataforma)", re.I)
 ADIAR = re.compile(r"f[eé]rias|licen[cç]a|na volta|quando eu voltar|volto (em|no|na|dia|s[oó])|m[eê]s que vem|pr[oó]ximo m[eê]s|em (dezembro|janeiro|fevereiro|mar[cç]o)|depois do (feriado|carnaval|natal|ano novo)", re.I)
+NAO_CHEGOU = re.compile(r"n[aã]o (me )?(chegou|recebi|veio|apareceu|achei|encontrei)|cad[eê] o (convite|link|e-?mail)|n[aã]o t[aá] (chegando|aparecendo)", re.I)
 POR_DIRECT = re.compile(r"(me )?cham[ae] (por|aqui)|por aqui mesmo|pelo (direct|insta|instagram)|aqui no (direct|insta)|n[aã]o (tenho|uso|passo|vou passar) (o )?e-?mail|sem e-?mail|por v[ií]deo aqui", re.I)
 WEBDIET = re.compile(r"web ?diet", re.I)
 NAO_NUTRI = re.compile(r"estudante|ainda (estou|t[oô]) na faculdade|n[aã]o sou nutri|n[aã]o atendo mais", re.I)
@@ -56,7 +59,8 @@ PERGUNTAS = [
     ("whatsapp", r"whats|zap|wpp|meu n[uú]mero|telefone"),
     ("dentro", r"dentro do web ?diet|parceria|[eé] do web ?diet|integra|substitu|trocar de sistema|precis[ao] (sair|trocar)"),
     ("quem", r"s[aã]o novos|quem s[aã]o|com quem (eu )?falo|quem (é|e) voc|[eé] rob[oô]|de onde"),
-    ("como_e", r"o que (seria|[eé])\b|como funciona|como seria|qual (seria )?o app|explica|do que se trata|seria o que|q(uan)?to tempo|leva quanto|dura[cç][aã]o|[eé] online|por v[ií]deo|como [eé] a (call|chamada|reuni)"),
+    ("duracao", r"q(uan)?to tempo|leva quanto|dura[cç][aã]o|quantos minutos|demora muito|[eé] r[aá]pid"),
+    ("como_e", r"o que (seria|[eé])\b|como funciona|como seria|qual (seria )?o app|explica|do que se trata|seria o que|[eé] online|por v[ií]deo|como [eé] a (call|chamada|reuni)"),
 ]
 DIA_RE = r"(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)"
 HORA_RE = r"(?<![\d/])(\d{1,2})\s*(?:h|:|hrs?|horas)\s*(\d{2})?"
@@ -100,6 +104,8 @@ def ler(txt, agora=None):
         return "auto", None
     if EMAIL.search(t):
         return "email", None          # o endereço nunca sai daqui: só o tipo
+    if NAO_CHEGOU.search(t):
+        return "nao_chegou", None
     if POR_DIRECT.search(t):
         return "por_direct", None     # call é sempre pelo Meet com convite: pedir o e-mail
     if SAINDO.search(t):
@@ -231,6 +237,7 @@ def falar(dt, agora):
 # ----------------------------------------------------------------------------- estado da conversa
 MARCAS = [  # como reconhecer o nosso último passo pelo texto (vale também para conversas tocadas à mão)
     ("convite", r"enviei o convite|enviei para|enviado|convite enviado|te mandei o convite|marcad[oa] aqui|agendad[oa]|link da chamada"),
+    ("gostando", r"tem gostado de usar"),
     ("fechamento", r"vou parar por aqui|deixo por aqui|paro por aqui|fica o convite em aberto"),
     ("agradecer", r"obrigad[oa] pela resposta|aguardo o seu retorno|obrigad[oa] pela aten[cç][aã]o|obrigad[oa] por responder|bom trabalho por a[ií]|se mudar de ideia"),
     ("pedir_email", r"e-?mail"),
@@ -350,13 +357,18 @@ def oferta(h, nome, agora, chave, evitar=None, a_partir=None, turno=None, perto=
 
 
 def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
+    if tipo == "nao_chegou" and passo in ("convite", "pedir_email"):
+        # Diego 17/11: a nuvem reenvia o convite e devolve o link do Meet; o PC troca {link} e manda
+        return "REENVIAR", (slot.strftime("%Y-%m-%d %H:%M") if slot else "-"), T["reenvio"]
     if passo in ("convite",):
         return "HUMANO", passo, "call já marcada; ela escreveu de novo"
+    if passo == "gostando":
+        return "HUMANO", passo, "respondeu sobre o software que usa: segue com o Diego"
     if tipo == "por_direct":
         quando = falar(slot, agora) if slot and slot > agora else "a nossa conversa"
         return "ENVIAR", "pedir_email", f"Para eu te mandar o convite com o link da chamada de {quando}, pode me passar o seu e-mail?"
-    if tipo == "saindo":
-        return "HUMANO", passo, "está migrando de software (grupo D)"
+    if tipo == "saindo":   # Diego 17/11: texto aprovado; a resposta dela fica com o Diego
+        return "ENVIAR", "gostando", T["gostando"]
     if tipo == "adiar":
         return "HUMANO", passo, "pediu para falar mais adiante (férias, volta em tal data): responder combinando o retorno"
     if tipo == "negativa":
@@ -366,7 +378,7 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
     if tipo == "outro_software":
         L = FLUXO.get("links", {})
         if not (L.get("guia_pdf") and L.get("lista_de_espera")):
-            return "HUMANO", "lista_de_espera", "usa outro software: falta o link do guia ou do formulário"
+            return "ENVIAR", "gostando", T["gostando"]   # texto aprovado enquanto o guia e o formulário não estão no ar
         return "ENVIAR", "lista_de_espera", T["lista_de_espera"].replace("{guia}", L["guia_pdf"]).replace("{lista}", L["lista_de_espera"])
     if tipo == "pergunta" and extra == "sem_tempo":
         return "ENVIAR", "sem_tempo", preenche(T["sem_tempo"], nome)
@@ -385,7 +397,7 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         reservar(extra, h, agora, firme=True)
         return "ENVIAR", "aceita_proposta", preenche(T["aceita_proposta"], nome, falar(extra, agora))
     if passo in ("abertura", "nenhum", "fechamento", "agradecer", "outro"):
-        if tipo in ("aceita", "webdiet", "outro") or (tipo == "pergunta" and extra == "como_e"):
+        if tipo in ("aceita", "webdiet", "outro") or (tipo == "pergunta" and extra in ("como_e", "duracao")):
             return "ENVIAR", "segunda", segunda_msg(nome, agora)
         if tipo == "pergunta" and extra == "dentro":
             return oferta(h, nome, agora, "dentro")
@@ -442,7 +454,7 @@ def seguir(h, nome, passo, slot, msgs, agora):
         if m["de"] != "nos":
             break
         nossas_seg += 1
-    if passo in ("convite", "agradecer", "fechamento"):
+    if passo in ("convite", "agradecer", "fechamento", "gostando"):
         return "ENCERRADA" if passo != "convite" else "ESPERAR", passo, "nada a fazer"
     try:
         desde = datetime.strptime(msgs[-1]["em"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
