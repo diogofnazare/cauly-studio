@@ -1,422 +1,637 @@
-"""PDF do guia das 4 dores (versão 3, pedido do Diego em 16/11 23h17): páginas brancas, texto preto,
-verdes da marca só nos destaques, telas de WhatsApp, navegador e agenda.
+"""PDF do guia das 4 dores, versão 4 (pedido do Diego em 17/11 20h49: mais gráficos, telas mais fiéis, ícones
+melhores e mais interatividade).
 
-Uso: python3 gerar_pdf.py [--nome Carla]  -> guia.html; depois render.js (Playwright, A4) -> guia-4-dores.pdf
-O nome personaliza a capa, a assinatura das mensagens e a agenda.
+- Gráficos só com números que têm fonte: risco de falta com lembrete (p. 2), curva de quem volta (p. 4),
+  o que fica da consulta (p. 6), lembrança com a pergunta de checagem (p. 7), prazo do novo código (p. 8),
+  horas da semana (p. 9).
+- WhatsApp no padrão do app: barra de status, ilha, cabeçalho com vídeo e ligação, papel de parede, balões com
+  ponta, áudio, "digitando" e barra de mensagem com emoji, clipe, câmera e microfone.
+- Interativo no PDF: índice e cabeçalhos clicáveis, botão "Abrir no WhatsApp" em cada mensagem (wa.me com o texto),
+  campos para preencher e checklist marcável (data-campo -> campos.py), links para a versão web e a lista de espera.
+
+Uso: python3 gerar_pdf.py [--nome Carla] -> guia.html; node render.js tmp.pdf; python3 campos.py tmp.pdf guia-4-dores.pdf
 """
 import re, sys, html as H
 from pathlib import Path
+from urllib.parse import quote
 
 AQUI = Path(__file__).parent
+ICONES = AQUI.parent / "icones"
 NOME = sys.argv[sys.argv.index("--nome") + 1] if "--nome" in sys.argv else ""
 ASSINA = NOME or "[seu nome]"
 FORM = "https://docs.google.com/forms/d/1_MSA_NZD6dfOQrz9hs2GQ_FftaNhvjCLPTIQJ36oo1s/viewform"
 GUIA = "https://claude.ai/artifact/HM1Ms2w2NhDNk4Bnx8nsm3"
+e = H.escape
 
+
+def ic(nome, cls="ic", sw=None):
+    s = (ICONES / f"{nome}.svg").read_text()
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S).strip()
+    s = re.sub(r'class="[^"]*"', f'class="{cls}"', s, count=1)
+    s = re.sub(r'\s(width|height)="24"', "", s)
+    if sw:
+        s = s.replace('stroke-width="2"', f'stroke-width="{sw}"')
+    return re.sub(r"\s+", " ", s)
+
+
+def tile():
+    """Papel de parede do WhatsApp: ícones de comida em traço fino, bem claros."""
+    nomes = ["apple", "coffee", "heart", "salad", "carrot", "utensils", "sun", "moon"]
+    pos = [(4, 4, -12), (40, 10, 10), (20, 34, 0), (56, 40, -8), (6, 62, 14), (38, 66, -4), (62, 4, 6), (24, 4, 20)]
+    g = ""
+    for n, (x, y, r) in zip(nomes, pos):
+        inner = re.sub(r"^.*?>|</svg>$", "", ic(n), count=1, flags=re.S)
+        inner = re.sub(r"</svg>\s*$", "", inner)
+        g += f'<g transform="translate({x} {y}) rotate({r} 6 6) scale(.5)">{inner}</g>'
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{g}</svg>'
+    return "data:image/svg+xml;utf8," + quote(svg)
+
+
+SIG = '<svg viewBox="0 0 18 12" class="sbic"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>'
+BAT = '<svg viewBox="0 0 27 13" class="sbic"><rect x=".6" y=".6" width="22.8" height="11.8" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.4" y="2.4" width="17" height="8.2" rx="2"/><path d="M25 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1s-.6-1.8-1.5-2.1z" opacity=".45"/></svg>'
+WIFI = '<svg viewBox="0 0 16 12" class="sbic"><path d="M8 11.6 5.6 9.1a3.4 3.4 0 0 1 4.8 0zM3.5 7a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1 4.5a10 10 0 0 1 14 0l-1.4 1.4a8 8 0 0 0-11.2 0z"/></svg>'
 TICK = '<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg>'
-BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>'
-SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
 
 CSS = """
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root { --ink:#0E0E0E; --ink-2:#20231E; --muted:#697064; --line:#E2E5DE; --moss:#606A57; --soft:#DDE3D7; --mist:#F4F5F1;
-  --wa-bg:#EFEAE2; --wa-out:#D9FDD3; --wa-time:#667781; --wa-tick:#53BDEB; }
+  --pill:#EDF0E8; --grey:#C9CEC4;
+  --wa-bg:#EFEAE2; --wa-out:#D9FDD3; --wa-time:#667781; --wa-tick:#53BDEB; --wa-green:#00A884; --wa-ico:#54656F; }
 html, body { background:#FFFFFF; color:var(--ink); font-family:var(--sans); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.page { width:210mm; height:297mm; position:relative; overflow:hidden; page-break-after:always; padding:16mm 17mm 18mm; background:#FFFFFF; }
+a { color:inherit; text-decoration:none; }
+.page { width:210mm; height:297mm; position:relative; overflow:hidden; page-break-after:always; padding:15mm 17mm 18mm; background:#FFFFFF; }
 .page:last-child { page-break-after:auto; }
+.ic { width:1em; height:1em; flex:none; }
 .top { display:flex; justify-content:space-between; align-items:center; }
 .lockup { display:flex; align-items:center; gap:2mm; font-family:var(--serif); font-size:13pt; }
 .lockup img { width:5.6mm; height:5.6mm; }
-.kick { font-size:7.4pt; font-weight:700; letter-spacing:1.5pt; text-transform:uppercase; color:var(--moss); }
+.kick { font-size:7.4pt; font-weight:700; letter-spacing:1.5pt; text-transform:uppercase; color:var(--moss); display:inline-flex; align-items:center; gap:1.6mm; }
+.kick .ic { font-size:9pt; }
+.navi { display:flex; gap:1.2mm; }
+.navi a { width:5.4mm; height:5.4mm; border-radius:50%; display:grid; place-items:center; font-size:6.4pt; font-weight:700; color:var(--muted); border:.25mm solid var(--line); }
+.navi a.on { background:var(--moss); border-color:var(--moss); color:#FFFFFF; }
 h1, h2, h3 { font-family:var(--serif); font-weight:400; letter-spacing:-.01em; }
-h2 { font-size:30pt; line-height:1.03; margin-top:6mm; }
+h2 { font-size:29pt; line-height:1.03; margin-top:6mm; }
 h2 em, h1 em { font-style:normal; color:var(--moss); }
-h3 { font-size:14pt; line-height:1.2; }
-.lead { font-size:10.4pt; line-height:1.5; color:var(--ink-2); margin-top:3mm; max-width:150mm; }
+h3 { font-size:13.4pt; line-height:1.2; display:flex; align-items:center; gap:2.4mm; }
+h3 .ic { font-size:11pt; color:var(--moss); }
+.lead { font-size:10.2pt; line-height:1.5; color:var(--ink-2); margin-top:3mm; max-width:156mm; }
 .small { font-size:7.6pt; color:var(--muted); line-height:1.45; }
-.foot { position:absolute; left:17mm; right:17mm; bottom:9mm; display:flex; justify-content:space-between; font-size:7pt; color:var(--muted); }
-.fonte { position:absolute; left:17mm; right:17mm; bottom:14mm; font-size:6.4pt; color:var(--muted); line-height:1.4; }
-.num { display:flex; gap:5mm; align-items:baseline; border-top:.35mm solid var(--ink); padding-top:3.5mm; margin-top:6mm; }
-.num b { font-family:var(--serif); font-weight:400; font-size:34pt; line-height:1; color:var(--moss); flex:none; }
-.num p { font-size:9.4pt; line-height:1.45; color:var(--ink-2); }
-.num small { display:block; font-size:7pt; color:var(--muted); margin-top:1mm; }
-.two { display:grid; grid-template-columns:1fr 80mm; gap:9mm; margin-top:8mm; align-items:start; }
-.passos { display:grid; gap:4.6mm; }
-.passo { display:grid; grid-template-columns:7mm 1fr; gap:3mm; }
-.passo i { font-style:normal; width:7mm; height:7mm; border-radius:50%; background:var(--soft); color:var(--moss); font-weight:700; font-size:8.4pt; display:grid; place-items:center; }
-.passo b { display:block; font-size:10pt; }
-.passo p { font-size:9pt; line-height:1.45; color:var(--ink-2); margin-top:.6mm; }
+.foot { position:absolute; left:17mm; right:17mm; bottom:9mm; display:flex; justify-content:space-between; align-items:center; font-size:7pt; color:var(--muted); }
+.foot a { display:inline-flex; align-items:center; gap:1.2mm; }
+.fonte { position:absolute; left:17mm; right:17mm; bottom:14mm; font-size:6.3pt; color:var(--muted); line-height:1.4; }
+.two { display:grid; grid-template-columns:1fr 78mm; gap:8mm; margin-top:7mm; align-items:start; }
 
-/* WhatsApp */
-.phone { width:76mm; border-radius:11mm; padding:2.4mm; background:#1B1C1A; }
-.screen { border-radius:9mm; overflow:hidden; background:var(--wa-bg); color:#111B21; font-family:"Helvetica Neue", Arial, sans-serif; display:flex; flex-direction:column; }
-.sb { display:flex; justify-content:space-between; padding:3mm 6mm 1mm; font-size:8pt; font-weight:600; background:#FFFFFF; }
-.wh { display:flex; align-items:center; gap:2.4mm; padding:1.4mm 3mm 2.4mm; background:#FFFFFF; border-bottom:.2mm solid #E9EDEF; }
-.wh svg { width:4.4mm; height:4.4mm; color:#54656F; }
-.wh img { width:8.4mm; height:8.4mm; border-radius:50%; object-fit:cover; }
-.wh b { display:block; font-size:9pt; font-weight:600; }
-.wh small { display:block; font-size:7pt; color:var(--wa-time); }
-.chat { padding:3mm 2.4mm; display:flex; flex-direction:column; gap:1.5mm; background-color:var(--wa-bg); background-image:radial-gradient(rgba(0,0,0,.035) .25mm, transparent .3mm); background-size:3.4mm 3.4mm; }
-.dt { align-self:center; background:#FFFFFF; color:var(--wa-time); font-size:6.8pt; padding:.9mm 2.4mm; border-radius:1.8mm; }
-.b { max-width:86%; padding:1.5mm 2mm 1mm 2.2mm; border-radius:1.8mm; font-size:8.1pt; line-height:1.36; box-shadow:0 .2mm .1mm rgba(11,20,26,.13); white-space:pre-wrap; }
-.b.in { align-self:flex-start; background:#FFFFFF; border-top-left-radius:0; }
-.b.out { align-self:flex-end; background:var(--wa-out); border-top-right-radius:0; }
-.b .t { float:right; margin:1.4mm 0 -.4mm 2.4mm; font-size:6.4pt; color:var(--wa-time); display:inline-flex; align-items:center; gap:.6mm; }
+/* cartão de dado + gráfico */
+.dado { display:grid; grid-template-columns:44mm 1fr; gap:6mm; align-items:center; margin-top:6mm; border:.25mm solid var(--line); border-radius:4mm; padding:5mm 6mm; background:linear-gradient(180deg,#FFFFFF, var(--mist)); }
+.dado .big { font-family:var(--serif); font-size:40pt; line-height:.95; color:var(--moss); }
+.dado .big small { display:block; font-family:var(--sans); font-size:8pt; line-height:1.4; color:var(--ink-2); margin-top:2mm; }
+.dado .src { font-size:6.6pt; color:var(--muted); margin-top:2mm; line-height:1.35; }
+.hb { display:grid; gap:3mm; }
+.hb .r { display:grid; grid-template-columns:30mm 1fr; gap:3mm; align-items:center; font-size:8pt; color:var(--ink-2); }
+.hb .bar { height:7mm; border-radius:1.6mm; background:var(--pill); position:relative; overflow:hidden; }
+.hb .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:1.6mm; background:var(--grey); display:flex; align-items:center; justify-content:flex-end; padding-right:2mm; font-style:normal; font-size:8pt; font-weight:700; color:var(--ink); }
+.hb .bar i.m { background:var(--moss); color:#FFFFFF; }
+.hb .ax { display:grid; grid-template-columns:30mm 1fr; gap:3mm; font-size:6.4pt; color:var(--muted); }
+.hb .ax div { display:flex; justify-content:space-between; }
+
+/* passos com ícone */
+.passos { display:grid; gap:4.2mm; }
+.passo { display:grid; grid-template-columns:9mm 1fr; gap:3mm; }
+.bolha { width:9mm; height:9mm; border-radius:2.6mm; background:var(--soft); color:var(--moss); display:grid; place-items:center; position:relative; }
+.bolha .ic { font-size:12pt; }
+.bolha u { position:absolute; top:-1.4mm; right:-1.4mm; width:4.2mm; height:4.2mm; border-radius:50%; background:var(--moss); color:#FFFFFF; font-size:6pt; font-weight:700; display:grid; place-items:center; text-decoration:none; }
+.passo b { display:block; font-size:9.8pt; }
+.passo p { font-size:8.7pt; line-height:1.45; color:var(--ink-2); margin-top:.6mm; }
+
+/* WhatsApp no padrão do app */
+.phone { border-radius:12mm; padding:2.2mm; background:linear-gradient(145deg,#2B2D29,#0F100E 60%,#25271F); box-shadow:0 0 0 .35mm #4A4D45 inset, 0 4mm 9mm rgba(14,14,14,.18); }
+.screen { border-radius:10mm; overflow:hidden; background:var(--wa-bg); color:#111B21; font-family:"Helvetica Neue", Arial, sans-serif; display:flex; flex-direction:column; }
+.sb { display:flex; justify-content:space-between; align-items:center; padding:2.6mm 5.6mm .8mm; font-size:7.8pt; font-weight:600; background:#FFFFFF; position:relative; }
+.sb .isl { position:absolute; left:50%; top:1.6mm; width:19mm; height:5.4mm; margin-left:-9.5mm; border-radius:3mm; background:#000; }
+.sb .sbi { display:flex; gap:1.2mm; align-items:center; }
+.sbic { height:2.5mm; width:auto; fill:#111B21; }
+.wh { display:flex; align-items:center; gap:1.8mm; padding:1.6mm 2.6mm 2.2mm; background:#FFFFFF; border-bottom:.2mm solid #E9EDEF; }
+.wh > .ic { font-size:12pt; color:#111B21; margin-right:-1.4mm; }
+.wh em { font-style:normal; font-size:7.4pt; color:#111B21; min-width:3mm; }
+.wh img { width:8.2mm; height:8.2mm; border-radius:50%; object-fit:cover; }
+.wh .who { flex:1; min-width:0; }
+.wh b { display:block; font-size:8.8pt; font-weight:600; white-space:nowrap; }
+.wh small { display:block; font-size:6.8pt; color:var(--wa-time); }
+.wh small.typ { color:var(--wa-green); }
+.wh .acts { display:flex; gap:3.4mm; color:#111B21; }
+.wh .acts .ic { font-size:10pt; }
+.chat { padding:2.6mm 3mm 2.6mm; display:flex; flex-direction:column; gap:1.3mm; background-color:var(--wa-bg); background-image:url("@@TILE@@"); background-size:22mm 22mm; }
+.dt { align-self:center; background:#FFFFFF; color:var(--wa-time); font-size:6.6pt; padding:.8mm 2.4mm; border-radius:1.8mm; box-shadow:0 .2mm .1mm rgba(11,20,26,.1); margin:.6mm 0; }
+.b { position:relative; max-width:84%; padding:1.4mm 2mm .9mm 2.2mm; border-radius:2mm; font-size:7.9pt; line-height:1.36; box-shadow:0 .2mm .1mm rgba(11,20,26,.13); white-space:pre-wrap; }
+.b.in { align-self:flex-start; background:#FFFFFF; }
+.b.out { align-self:flex-end; background:var(--wa-out); }
+.b.in.p { border-top-left-radius:0; } .b.out.p { border-top-right-radius:0; }
+.b.in.p::before { content:""; position:absolute; top:0; left:-1.6mm; border-top:2mm solid #FFFFFF; border-left:1.8mm solid transparent; }
+.b.out.p::before { content:""; position:absolute; top:0; right:-1.6mm; border-top:2mm solid var(--wa-out); border-right:1.8mm solid transparent; }
+.b .t { float:right; margin:1.4mm 0 -.4mm 2.4mm; font-size:6.2pt; color:var(--wa-time); display:inline-flex; align-items:center; gap:.6mm; }
 .tk { width:3.6mm; height:2.4mm; color:var(--wa-tick); }
-.b.img { padding:.7mm; } .b.img img { display:block; width:46mm; border-radius:1.4mm; }
-.b.img .t { margin:1mm 1mm 0; }
-.auto { align-self:flex-end; font-size:6.4pt; color:var(--wa-time); }
-.ib { display:flex; align-items:center; gap:2mm; padding:2mm 2.4mm 3.4mm; background:#F0F2F5; }
-.ib span { flex:1; background:#FFFFFF; border-radius:5mm; padding:2mm 3.4mm; font-size:8pt; color:var(--wa-time); }
-.ib i { width:8.6mm; height:8.6mm; border-radius:50%; background:#00A884; display:grid; place-items:center; }
-.ib i svg { width:4mm; height:4mm; color:#FFFFFF; }
+.b.img { padding:.7mm; } .b.img img { display:block; width:44mm; border-radius:1.5mm; }
+.b.img .t { position:absolute; right:2mm; bottom:1.6mm; margin:0; color:#FFFFFF; text-shadow:0 0 1mm rgba(0,0,0,.5); }
+.b.aud { display:grid; grid-template-columns:7.4mm 1fr; gap:1.6mm; align-items:center; width:58mm; padding:1.6mm 2mm 1.2mm; }
+.b.aud img { width:7.4mm; height:7.4mm; border-radius:50%; object-fit:cover; }
+.b.aud .pl { display:flex; align-items:center; gap:1.2mm; color:var(--wa-ico); }
+.b.aud .pl .ic { font-size:9pt; fill:var(--wa-ico); }
+.b.aud svg.wave { flex:1; height:5mm; }
+.b.aud .meta { grid-column:2; display:flex; justify-content:space-between; font-size:6.2pt; color:var(--wa-time); margin-top:-.6mm; }
+.b.typ { display:flex; gap:.9mm; padding:2.2mm 2.8mm; }
+.b.typ i { width:1.5mm; height:1.5mm; border-radius:50%; background:#8696A0; }
+.b.typ i:nth-child(2) { opacity:.7; } .b.typ i:nth-child(3) { opacity:.45; }
+.auto { align-self:flex-end; font-size:6.2pt; color:var(--wa-time); display:flex; align-items:center; gap:.8mm; }
+.ib { display:flex; align-items:center; gap:1.6mm; padding:1.8mm 2.2mm 3.4mm; background:#F0F2F5; }
+.ib .fld { flex:1; display:flex; align-items:center; gap:2mm; background:#FFFFFF; border-radius:5mm; padding:1.8mm 2.8mm; font-size:7.8pt; color:var(--wa-time); }
+.ib .fld .ic { font-size:9.6pt; color:var(--wa-ico); }
+.ib .fld u { flex:1; text-decoration:none; }
+.ib > i { width:8.4mm; height:8.4mm; border-radius:50%; background:var(--wa-green); display:grid; place-items:center; color:#FFFFFF; }
+.ib > i .ic { font-size:10pt; }
 
 /* navegador e formulário */
-.browser { border-radius:3mm; overflow:hidden; border:.25mm solid var(--line); margin-top:7mm; }
+.browser { border-radius:3.4mm; overflow:hidden; border:.25mm solid var(--line); margin-top:6mm; box-shadow:0 3mm 8mm rgba(14,14,14,.06); }
 .chrome { display:flex; align-items:center; gap:2.4mm; padding:2.4mm 3mm; background:var(--mist); border-bottom:.25mm solid var(--line); }
 .dots { display:flex; gap:1.4mm; } .dots i { width:2.4mm; height:2.4mm; border-radius:50%; background:#D3D7CF; }
-.url { flex:1; background:#FFFFFF; border:.25mm solid var(--line); border-radius:5mm; padding:1.2mm 3mm; font-size:7.6pt; color:var(--muted); }
-.form { padding:5mm; display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
-.form .ft { grid-column:1 / -1; border:.25mm solid var(--line); border-top:1.4mm solid var(--moss); border-radius:2.4mm; padding:3.4mm 4mm; }
+.url { flex:1; display:flex; align-items:center; gap:1.6mm; background:#FFFFFF; border:.25mm solid var(--line); border-radius:5mm; padding:1.2mm 3mm; font-size:7.6pt; color:var(--muted); }
+.form { padding:4.4mm 5mm 5mm; display:grid; grid-template-columns:1fr 1fr; gap:2.8mm; }
+.form .ft { grid-column:1 / -1; border:.25mm solid var(--line); border-top:1.4mm solid var(--moss); border-radius:2.4mm; padding:3.2mm 4mm; display:grid; grid-template-columns:1fr 40mm; gap:4mm; align-items:center; }
 .form .ft b { font-size:12pt; display:block; }
 .form .ft span { font-size:8pt; color:var(--muted); }
-.q { border:.25mm solid var(--line); border-radius:2.4mm; padding:3mm 3.4mm; font-size:8.4pt; }
-.q label { display:block; font-weight:600; margin-bottom:2mm; }
-.q .line { border-bottom:.25mm solid #C9CEC4; padding-bottom:1mm; color:var(--muted); font-size:8pt; }
-.escala { display:flex; gap:.9mm; }
-.escala span { width:5.2mm; height:5.2mm; border-radius:50%; border:.25mm solid var(--line); font-size:6.8pt; display:grid; place-items:center; }
-.escala span.on { background:var(--moss); color:#FFFFFF; border-color:var(--moss); }
+.prog { font-size:6.8pt; color:var(--muted); }
+.prog div { height:1.6mm; border-radius:1mm; background:var(--pill); margin-top:1mm; overflow:hidden; }
+.prog div i { display:block; height:100%; width:66%; background:var(--moss); border-radius:1mm; }
+.q { border:.25mm solid var(--line); border-radius:2.4mm; padding:2.8mm 3.2mm; font-size:8.2pt; }
+.q label { display:flex; gap:1.4mm; align-items:baseline; font-weight:600; margin-bottom:2mm; }
+.q label u { text-decoration:none; color:var(--moss); }
+.q .line { border-bottom:.25mm solid var(--grey); padding-bottom:1mm; color:var(--ink-2); font-size:7.9pt; }
+.q .chips { display:flex; flex-wrap:wrap; gap:1.2mm; }
+.q .chips span { border:.25mm solid var(--line); border-radius:3mm; padding:.8mm 2.2mm; font-size:7pt; color:var(--ink-2); }
+.q .chips span.on { background:var(--soft); border-color:var(--moss); color:var(--moss); font-weight:600; }
+.q .file { display:flex; align-items:center; gap:2mm; background:var(--mist); border-radius:1.8mm; padding:1.6mm 2.2mm; font-size:7.4pt; }
+.q .file .ic { font-size:10pt; color:var(--moss); }
+.q .file small { margin-left:auto; color:var(--muted); font-size:6.6pt; }
+.slider { position:relative; height:6mm; margin-top:1mm; }
+.slider::before { content:""; position:absolute; left:0; right:0; top:2.4mm; height:1.2mm; border-radius:1mm; background:linear-gradient(90deg,var(--moss) 0 60%, var(--pill) 60% 100%); }
+.slider i { position:absolute; left:60%; top:.9mm; width:4.2mm; height:4.2mm; margin-left:-2.1mm; border-radius:50%; background:#FFFFFF; border:.6mm solid var(--moss); }
+.slider span { position:absolute; top:4.6mm; font-size:6pt; color:var(--muted); }
+.q .area { border:.25mm solid var(--line); border-radius:1.6mm; padding:1.6mm 2mm; color:var(--ink-2); font-size:7.9pt; min-height:9mm; }
+.enviar { grid-column:1 / -1; justify-self:end; display:inline-flex; align-items:center; gap:1.6mm; background:var(--moss); color:#FFFFFF; border-radius:5mm; padding:1.8mm 4mm; font-size:8pt; font-weight:700; }
 
-/* ficha */
-.ficha { margin-top:7mm; display:grid; grid-template-columns:repeat(5,1fr); gap:2.4mm; }
-.ficha div { border-top:.35mm solid var(--ink); padding-top:2mm; font-size:8.4pt; line-height:1.4; }
-.ficha small { display:block; font-size:6.8pt; font-weight:700; letter-spacing:1pt; color:var(--moss); margin-bottom:1mm; }
+/* campos preenchíveis */
+.campo { border:.25mm solid var(--grey); border-radius:2mm; background:#FFFFFF; position:relative; }
+.campo.dash { border-style:dashed; }
+.preencha { display:inline-flex; align-items:center; gap:1.4mm; font-size:6.8pt; font-weight:700; letter-spacing:.8pt; text-transform:uppercase; color:var(--moss); background:var(--pill); border-radius:3mm; padding:.8mm 2.2mm; }
+.preencha .ic { font-size:8pt; }
+.fichab { margin-top:4mm; border:.25mm solid var(--line); border-radius:3.4mm; overflow:hidden; }
+.fichab .fh { display:grid; grid-template-columns:1fr 34mm; gap:3mm; padding:3mm 4mm; background:var(--mist); border-bottom:.25mm solid var(--line); font-size:8pt; align-items:center; }
+.fichab .fh .campo { height:6.4mm; }
+.fichab .fh label { display:flex; align-items:center; gap:2mm; }
+.fichab .fh label .campo { flex:1; }
+.fichab .fg { display:grid; grid-template-columns:repeat(5,1fr); }
+.fichab .fg div { padding:3mm 3mm 3.4mm; border-right:.25mm solid var(--line); }
+.fichab .fg div:last-child { border-right:0; }
+.fichab .fg small { display:flex; align-items:center; gap:1.2mm; font-size:6.6pt; font-weight:700; letter-spacing:.8pt; text-transform:uppercase; color:var(--moss); }
+.fichab .fg p { font-size:7.8pt; line-height:1.35; color:var(--ink-2); margin:1mm 0 2mm; min-height:8mm; }
+.fichab .fg .campo { height:24mm; }
 
 /* retenção */
-.mom { display:grid; gap:2.6mm; }
-.mom div { display:grid; grid-template-columns:15mm 1fr; gap:3mm; border-top:.25mm solid var(--line); padding-top:2.6mm; }
-.mom small { font-size:7pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--moss); padding-top:.6mm; }
-.mom b { display:block; font-size:9.8pt; }
-.mom p { font-size:8.4pt; line-height:1.45; color:var(--ink-2); margin-top:.6mm; }
-.msgs { display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:7mm; }
-.msg { border-radius:3mm; background:var(--wa-bg); padding:3.4mm; }
-.msg .q2 { font-size:7pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--moss); margin-bottom:2mm; }
-.msg .b { max-width:100%; display:block; }
-.msg p { font-size:7.6pt; color:var(--ink-2); margin-top:2mm; line-height:1.4; }
+.curva { margin-top:5mm; border:.25mm solid var(--line); border-radius:4mm; padding:4mm 5mm 3mm; background:linear-gradient(180deg,#FFFFFF, var(--mist)); }
+.curva .hd { display:flex; justify-content:space-between; align-items:baseline; }
+.curva .hd b { font-size:9pt; }
+.curva .hd span { font-size:6.6pt; color:var(--muted); }
+.curva svg { display:block; width:100%; height:auto; margin-top:1mm; }
+.linha { position:relative; display:grid; gap:2.4mm; }
+.linha::before { content:""; position:absolute; left:4.3mm; top:4mm; bottom:4mm; width:.35mm; background:var(--soft); }
+.linha .m { display:grid; grid-template-columns:9mm 1fr; gap:3mm; position:relative; }
+.linha .m .bolha { width:9mm; height:9mm; border-radius:50%; background:#FFFFFF; border:.35mm solid var(--soft); }
+.linha .m.alerta .bolha { background:var(--moss); color:#FFFFFF; border-color:var(--moss); }
+.linha small { font-size:6.8pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--moss); }
+.linha b { display:block; font-size:9.4pt; margin-top:.4mm; }
+.linha p { font-size:8pt; line-height:1.42; color:var(--ink-2); margin-top:.4mm; }
+.msgs { display:grid; grid-template-columns:1fr 1fr; gap:3.6mm; margin-top:6mm; }
+.msg { border-radius:3.4mm; background:var(--wa-bg); background-image:url("@@TILE@@"); background-size:22mm 22mm; padding:3.2mm 3.6mm 3.4mm; display:flex; flex-direction:column; }
+.msg .q2 { display:flex; align-items:center; gap:1.6mm; font-size:6.8pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--moss); margin-bottom:2.2mm; }
+.msg .q2 .bolha { width:6mm; height:6mm; border-radius:1.8mm; background:#FFFFFF; }
+.msg .q2 .bolha .ic { font-size:8.6pt; }
+.msg .b { max-width:96%; display:block; margin-right:1.6mm; }
+.msg p { font-size:7.3pt; color:var(--ink-2); margin-top:2mm; line-height:1.38; flex:1; }
+.wa-btn { margin-top:2.2mm; align-self:flex-start; display:inline-flex; align-items:center; gap:1.4mm; background:var(--wa-green); color:#FFFFFF; border-radius:4mm; padding:1.4mm 3mm; font-size:7.2pt; font-weight:700; }
+.wa-btn .ic { font-size:8.4pt; }
 
 /* atendimento */
-.tempos { display:grid; grid-template-columns:5fr 10fr 20fr 5fr; gap:1.2mm; margin-top:7mm; }
-.tempos div { background:var(--soft); border-radius:2mm; padding:2.6mm 2.4mm; }
-.tempos div.hl { background:var(--moss); color:#FFFFFF; }
-.tempos b { display:block; font-size:9.4pt; } .tempos small { font-size:7.4pt; opacity:.8; }
-.falas { display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:4mm; }
-.fala { border:.25mm solid var(--line); border-radius:3mm; padding:4mm; }
-.fala b { font-size:9.6pt; }
-.fala ol { margin:2mm 0 0 4mm; font-size:8.6pt; line-height:1.5; display:grid; gap:1mm; }
-.fala p { font-size:7.8pt; color:var(--muted); margin-top:2mm; line-height:1.4; }
-.nota { border:.25mm solid var(--line); border-radius:3mm; padding:4mm 4.4mm; }
-.nota small { display:block; font-size:6.8pt; letter-spacing:1pt; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:2mm; }
-.nota p { font-size:9.6pt; line-height:1.5; }
+.waf { display:grid; grid-template-columns:repeat(10, 3.2mm); gap:.7mm; }
+.waf i { width:3.2mm; height:3.2mm; border-radius:.7mm; background:var(--pill); }
+.waf i.er { background:repeating-linear-gradient(135deg,var(--grey) 0 .5mm, var(--pill) .5mm 1mm); }
+.waf i.ok { background:var(--moss); }
+.leg { display:grid; gap:1.6mm; margin-top:2.6mm; font-size:7.4pt; color:var(--ink-2); }
+.leg div { display:flex; align-items:center; gap:1.6mm; }
+.leg i { width:3mm; height:3mm; border-radius:.6mm; flex:none; }
+.trilho { margin-top:6mm; }
+.trilho .bar { display:grid; grid-template-columns:5fr 10fr 20fr 5fr; gap:1mm; }
+.trilho .bar div { border-radius:2mm; padding:2.4mm 2.4mm; background:var(--soft); display:flex; align-items:center; gap:1.6mm; min-width:0; }
+.trilho .bar div .ic { font-size:10pt; color:var(--moss); }
+.trilho .bar div.hl { background:var(--moss); color:#FFFFFF; } .trilho .bar div.hl .ic { color:#FFFFFF; }
+.trilho .bar b { display:block; font-size:8.8pt; } .trilho .bar small { font-size:7pt; opacity:.8; }
+.trilho .ticks { display:grid; grid-template-columns:5fr 10fr 20fr 5fr; font-size:6.4pt; color:var(--muted); margin-top:1mm; }
+.trilho .ticks span:last-child { display:flex; justify-content:space-between; }
+.falas { display:grid; grid-template-columns:1fr 1fr; gap:3.6mm; margin-top:4mm; }
+.fala { border:.25mm solid var(--line); border-radius:3mm; padding:3.6mm 4mm; }
+.fala b { font-size:9.4pt; display:flex; align-items:center; gap:1.8mm; }
+.fala b .ic { color:var(--moss); font-size:10pt; }
+.fala ol { margin:2mm 0 0 4mm; font-size:8.4pt; line-height:1.48; display:grid; gap:1mm; }
+.fala p { font-size:7.5pt; color:var(--muted); margin-top:2mm; line-height:1.4; display:flex; gap:1.4mm; }
+.fala p .ic { font-size:8.6pt; color:var(--moss); margin-top:.2mm; }
+.quote { border-left:1mm solid var(--moss); padding:1.6mm 0 1.6mm 4mm; font-family:var(--serif); font-size:14pt; line-height:1.25; margin-top:6mm; }
+.quote small { display:block; font-family:var(--sans); font-size:7.4pt; color:var(--muted); margin-top:1.4mm; }
+.nota { border:.25mm solid var(--line); border-radius:3mm; padding:4mm 4.4mm; background:#FFFFFF; }
+.nota small { display:flex; align-items:center; gap:1.4mm; font-size:6.8pt; letter-spacing:1pt; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:2mm; }
+.nota p { font-size:9.2pt; line-height:1.48; }
 .nota p + p { margin-top:2mm; }
-.nota .se { color:var(--moss); font-weight:600; }
-.escreva { margin-top:3mm; display:grid; gap:5.2mm; }
-.escreva span { display:block; border-bottom:.3mm solid #C9CEC4; height:6mm; font-size:8.6pt; color:var(--muted); }
-.quote { border-left:1mm solid var(--moss); padding:2mm 0 2mm 4mm; font-family:var(--serif); font-size:15pt; line-height:1.25; margin-top:7mm; }
-.quote small { display:block; font-family:var(--sans); font-size:7.6pt; color:var(--muted); margin-top:1.6mm; }
+.nota .se { color:var(--moss); font-weight:700; }
+.vb { display:flex; gap:6mm; align-items:flex-end; height:34mm; margin-top:4mm; padding-left:2mm; border-bottom:.3mm solid var(--ink); }
+.vb div { width:16mm; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.vb div i { width:100%; border-radius:1.8mm 1.8mm 0 0; background:var(--grey); }
+.vb div.m i { background:var(--moss); }
+.vb div b { font-family:var(--serif); font-weight:400; font-size:15pt; margin-bottom:1mm; }
+.vb div.m b { color:var(--moss); }
+.vbl { display:flex; gap:6mm; padding-left:2mm; font-size:7pt; color:var(--ink-2); margin-top:1.4mm; }
+.vbl span { width:16mm; text-align:center; line-height:1.3; }
+.seentao { display:grid; gap:2.6mm; margin-top:3mm; }
+.seentao .r { display:grid; grid-template-columns:8mm 1fr 13mm 1fr; gap:2mm; align-items:center; font-size:9pt; font-weight:700; color:var(--moss); }
+.seentao .campo { height:9mm; }
+.fecha3 { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-top:3mm; }
+.fecha3 div small { display:flex; align-items:center; gap:1.4mm; font-size:7.6pt; color:var(--ink-2); margin-bottom:1.6mm; line-height:1.3; }
+.fecha3 div small b { width:4.6mm; height:4.6mm; flex:none; border-radius:50%; background:var(--moss); color:#FFFFFF; font-size:6.4pt; display:grid; place-items:center; }
+.fecha3 .campo { height:14mm; }
 
 /* conteúdo */
-.data { font-family:var(--serif); font-size:52pt; line-height:1; color:var(--moss); margin-top:7mm; }
-.regras { display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:6mm; }
-.regras div { border:.25mm solid var(--line); border-radius:3mm; padding:4mm; }
-.regras ul { margin:2mm 0 0 4mm; font-size:8.8pt; line-height:1.5; color:var(--ink-2); }
-.check { display:grid; gap:2mm; margin-top:3mm; }
-.check div { display:flex; gap:3mm; align-items:center; border:.25mm solid var(--line); border-radius:2.4mm; padding:2.6mm 3.4mm; font-size:9pt; }
-.check i { width:4.2mm; height:4.2mm; border:.35mm solid var(--moss); border-radius:1mm; flex:none; }
-.pautas { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm 4mm; margin-top:4mm; }
-.pautas div { border-top:.3mm solid var(--ink); padding-top:2mm; font-size:9pt; line-height:1.35; }
-.pautas small { display:block; font-size:6.6pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--moss); margin-bottom:.6mm; }
+.prazo { margin-top:6mm; border:.25mm solid var(--line); border-radius:4mm; padding:4.4mm 5mm 4mm; background:linear-gradient(180deg,#FFFFFF,var(--mist)); }
+.prazo .hd { display:flex; justify-content:space-between; align-items:flex-end; }
+.prazo .data { font-family:var(--serif); font-size:34pt; line-height:1; color:var(--moss); }
+.prazo .hd span { font-size:8pt; color:var(--ink-2); text-align:right; line-height:1.4; }
+.prazo svg { display:block; width:100%; height:auto; margin-top:3mm; }
+.regras { display:grid; grid-template-columns:1fr 1fr; gap:3.6mm; margin-top:5mm; }
+.regras > div { border:.25mm solid var(--line); border-radius:3mm; padding:3.6mm 4mm; }
+.regras ul { list-style:none; margin-top:2mm; display:grid; gap:1.4mm; font-size:8.5pt; line-height:1.4; color:var(--ink-2); }
+.regras li { display:flex; gap:1.6mm; } .regras li .ic { font-size:9pt; margin-top:.3mm; color:var(--muted); }
+.regras .nao h3 .ic { color:#B84940; }
+.check { display:grid; gap:1.8mm; margin-top:3mm; }
+.check div { display:flex; gap:3mm; align-items:center; border:.25mm solid var(--line); border-radius:2.4mm; padding:2.3mm 3.2mm; font-size:8.6pt; }
+.check .box { width:4.4mm; height:4.4mm; border:.4mm solid var(--moss); border-radius:1.1mm; flex:none; background:#FFFFFF; }
+.tarde { display:grid; gap:2.2mm; margin-top:3mm; }
+.tarde div { display:grid; grid-template-columns:8mm 1fr; gap:2.4mm; align-items:center; font-size:8.4pt; line-height:1.4; color:var(--ink-2); }
+.tarde .bolha { width:8mm; height:8mm; }
+.pautas { display:grid; grid-template-columns:repeat(3,1fr); gap:2.6mm 3.6mm; margin-top:3.4mm; }
+.pautas div { border:.25mm solid var(--line); border-radius:2.6mm; padding:2.4mm 3mm; font-size:8.4pt; line-height:1.35; }
+.pautas small { display:flex; align-items:center; gap:1.2mm; font-size:6.4pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--moss); margin-bottom:.8mm; }
 
 /* agenda */
-.agenda { border:.25mm solid var(--line); border-radius:3mm; overflow:hidden; margin-top:6mm; }
-.ag-top { display:flex; justify-content:space-between; align-items:center; padding:3mm 4mm; border-bottom:.25mm solid var(--line); font-size:9pt; }
-.ag-top b { font-size:11pt; }
-.ag { display:grid; grid-template-columns:9mm repeat(5,1fr); padding-top:2mm; }
-.ag .dh { padding:2mm; font-size:7.4pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--muted); text-align:center; border-bottom:.25mm solid var(--line); }
-.ag .dh span { display:block; font-size:6.6pt; letter-spacing:0; text-transform:none; color:var(--moss); font-weight:600; }
+.agenda { border:.25mm solid var(--line); border-radius:3.4mm; overflow:hidden; margin-top:5mm; }
+.ag-top { display:flex; justify-content:space-between; align-items:center; padding:2.6mm 4mm; border-bottom:.25mm solid var(--line); font-size:8.4pt; background:var(--mist); }
+.ag-top b { font-size:10.4pt; display:flex; align-items:center; gap:1.8mm; } .ag-top b .ic { color:var(--moss); }
+.ag { display:grid; grid-template-columns:9mm repeat(5,1fr); padding-top:1mm; padding-bottom:3mm; }
+.ag .hrs, .ag .col { margin-top:2.4mm; }
+.ag .dh { padding:1.6mm; font-size:7.2pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--muted); text-align:center; border-bottom:.25mm solid var(--line); }
+.ag .dh span { display:block; font-size:6.4pt; letter-spacing:0; text-transform:none; color:var(--moss); font-weight:600; }
 .hrs { position:relative; }
-.hrs span { position:absolute; right:1.4mm; font-size:6.4pt; color:var(--muted); transform:translateY(-50%); }
-.col { position:relative; height:150mm; border-left:.25mm solid var(--line); background:repeating-linear-gradient(180deg, var(--line) 0 .2mm, transparent .2mm 15mm); }
-.ev { position:absolute; left:.8mm; right:.8mm; border-radius:1.4mm; padding:1mm 1.4mm; font-size:6.6pt; line-height:1.25; overflow:hidden; }
-.ev b { display:block; font-size:6.9pt; }
+.hrs span { position:absolute; right:1.4mm; font-size:6.2pt; color:var(--muted); transform:translateY(-50%); }
+.col { position:relative; border-left:.25mm solid var(--line); }
+.ev { position:absolute; left:.8mm; right:.8mm; border-radius:1.4mm; padding:.9mm 1.3mm; font-size:6.3pt; line-height:1.22; overflow:hidden; }
+.ev b { display:block; font-size:6.7pt; }
 .ev.at { background:var(--moss); color:#FFFFFF; }
 .ev.pr { background:var(--soft); border-left:.8mm solid var(--moss); }
-.ev.wa { background:#E7F5EC; border-left:.8mm solid #00A884; }
+.ev.wa { background:#E7F5EC; border-left:.8mm solid var(--wa-green); }
 .ev.ge { background:var(--mist); border-left:.8mm solid #9AA192; }
 .ev.co { background:#FFFFFF; border:.25mm dashed var(--moss); }
 .ev.al { background:repeating-linear-gradient(135deg,#F7F8F5 0 1.4mm,#FFFFFF 1.4mm 2.8mm); color:var(--muted); }
-.resumo { display:flex; gap:5mm; flex-wrap:wrap; padding:3mm 4mm; border-top:.25mm solid var(--line); font-size:8pt; }
-.monte { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin-top:5mm; }
-.monte div { font-size:8.4pt; line-height:1.4; border-top:.3mm solid var(--ink); padding-top:2mm; }
-.monte b { display:block; font-family:var(--serif); font-weight:400; font-size:16pt; color:var(--moss); }
+.semana { display:grid; grid-template-columns:46mm 1fr; gap:7mm; align-items:center; margin-top:5mm; }
+.donut { position:relative; width:46mm; height:46mm; }
+.donut svg { width:100%; height:100%; }
+.donut .c { position:absolute; inset:0; display:grid; place-content:center; text-align:center; }
+.donut .c b { font-family:var(--serif); font-weight:400; font-size:22pt; line-height:1; }
+.donut .c span { font-size:7pt; color:var(--muted); }
+.lg2 { display:grid; grid-template-columns:1fr 1fr; gap:2mm 5mm; }
+.lg2 div { display:grid; grid-template-columns:3.4mm 1fr auto; gap:2mm; align-items:center; font-size:8.4pt; border-bottom:.25mm solid var(--line); padding-bottom:1.4mm; }
+.lg2 i { width:3.4mm; height:3.4mm; border-radius:.8mm; }
+.lg2 b { font-family:var(--serif); font-weight:400; font-size:12pt; }
+.monte { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin-top:4mm; }
+.monte div { font-size:7.8pt; line-height:1.38; display:grid; grid-template-columns:5mm 1fr; gap:1.6mm; align-items:start; }
+.monte b { width:5mm; height:5mm; border-radius:50%; background:var(--moss); color:#FFFFFF; font-size:6.6pt; display:grid; place-items:center; }
 
 /* capa */
-.capa h1 { font-size:54pt; line-height:.98; margin-top:28mm; }
-.capa .lead { font-size:12pt; margin-top:7mm; max-width:140mm; }
-.capa .para { margin-top:10mm; display:inline-block; padding:2.4mm 4mm; border-radius:6mm; background:var(--soft); color:var(--moss); font-size:9pt; font-weight:600; }
-.capa .idx { position:absolute; left:17mm; right:17mm; bottom:34mm; display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; }
-.capa .idx div { border-top:.5mm solid var(--ink); padding-top:3mm; }
-.capa .idx small { display:block; font-size:7pt; font-weight:700; letter-spacing:1pt; color:var(--moss); }
-.capa .idx b { display:block; font-size:11pt; margin-top:1.4mm; }
-.capa .idx span { display:block; font-size:8.2pt; color:var(--muted); margin-top:.8mm; line-height:1.35; }
-.capa .tem { margin-top:10mm; display:grid; grid-template-columns:repeat(3,auto); gap:6mm; justify-content:start; font-size:9pt; color:var(--ink-2); }
-.capa .tem b { font-family:var(--serif); font-weight:400; font-size:22pt; color:var(--moss); display:block; line-height:1; }
-.capa .art { position:absolute; right:17mm; top:62mm; }
+.capa h1 { font-size:52pt; line-height:.98; }
+.capa .lead { font-size:11.6pt; margin-top:6mm; max-width:98mm; }
+.capa .para { margin-top:7mm; display:inline-block; padding:2.4mm 4mm; border-radius:6mm; background:var(--soft); color:var(--moss); font-size:9pt; font-weight:600; }
+.capa .tem { margin-top:8mm; display:grid; grid-template-columns:repeat(3,auto); gap:6mm; justify-content:start; font-size:8.6pt; color:var(--ink-2); }
+.capa .tem div { display:grid; grid-template-columns:auto; }
+.capa .tem b { font-family:var(--serif); font-weight:400; font-size:24pt; color:var(--moss); display:flex; align-items:center; gap:1.6mm; line-height:1; }
+.capa .tem b .ic { font-size:11pt; }
+.capa .art { position:absolute; right:15mm; top:46mm; }
+.capa .idx { position:absolute; left:17mm; right:17mm; bottom:26mm; display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+.capa .idx a { border:.25mm solid var(--line); border-radius:3.4mm; padding:3.4mm 3.4mm 3mm; display:block; background:#FFFFFF; }
+.capa .idx .bolha { width:8mm; height:8mm; }
+.capa .idx small { display:flex; justify-content:space-between; align-items:center; font-size:7pt; font-weight:700; letter-spacing:1pt; color:var(--moss); margin-top:3mm; }
+.capa .idx small .ic { font-size:9pt; }
+.capa .idx b { display:block; font-size:11pt; margin-top:1mm; }
+.capa .idx span { display:block; font-size:7.8pt; color:var(--muted); margin-top:.8mm; line-height:1.35; }
+.capa .dica { position:absolute; left:17mm; bottom:20mm; font-size:7pt; color:var(--muted); display:flex; align-items:center; gap:1.4mm; }
 
 /* fecho */
-.fecho h2 { font-size:34pt; margin-top:40mm; max-width:160mm; }
-.fecho .lead { font-size:11.4pt; max-width:150mm; margin-top:6mm; }
-.fecho .form2 { display:grid; grid-template-columns:42mm 1fr; gap:8mm; align-items:center; margin-top:16mm; border-top:.35mm solid var(--ink); padding-top:8mm; }
-.fecho .qr { width:42mm; height:42mm; }
-.fecho .btn { display:inline-block; margin-top:4mm; background:var(--moss); color:#FFFFFF; font-weight:700; font-size:10.4pt; padding:3mm 6mm; border-radius:8mm; text-decoration:none; }
-.fecho .link2 { margin-top:10mm; font-size:9pt; color:var(--ink-2); }
-.fecho .link2 a { color:var(--moss); font-weight:600; }
+.fecho h2 { font-size:33pt; margin-top:34mm; max-width:165mm; }
+.fecho .lead { font-size:11.2pt; max-width:150mm; margin-top:6mm; }
+.fecho .pilares { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin-top:10mm; }
+.fecho .pilares div { border-top:.35mm solid var(--ink); padding-top:2.4mm; font-size:8.2pt; line-height:1.35; color:var(--ink-2); }
+.fecho .pilares .ic { font-size:12pt; color:var(--moss); display:block; margin-bottom:1.6mm; }
+.fecho .form2 { display:grid; grid-template-columns:44mm 1fr; gap:8mm; align-items:center; margin-top:12mm; border:.25mm solid var(--line); border-radius:4mm; padding:6mm; background:var(--mist); }
+.fecho .qr { width:44mm; height:44mm; background:#FFFFFF; padding:2mm; border-radius:2mm; }
+.fecho .btn { display:inline-flex; align-items:center; gap:2mm; margin-top:4mm; background:var(--moss); color:#FFFFFF; font-weight:700; font-size:10pt; padding:3mm 6mm; border-radius:8mm; }
+.fecho .link2 { margin-top:8mm; font-size:9pt; color:var(--ink-2); display:flex; align-items:center; gap:3mm; border:.25mm solid var(--line); border-radius:4mm; padding:4mm 5mm; }
+.fecho .link2 .bolha { flex:none; }
+.fecho .link2 a { color:var(--moss); font-weight:700; display:inline-flex; align-items:center; gap:1.2mm; }
 """
 
-e = H.escape
 L = '<div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div>'
+SEC = [("Tempo", "clock", 2), ("Retenção", "repeat", 4), ("Atendimento", "stethoscope", 6), ("Conteúdo", "instagram", 8)]
 
 
-def top(tag):
-    return f'<div class="top">{L}<span class="kick">{tag}</span></div>'
+def top(n, nome, icone):
+    navi = "".join(f'<a href="#p{p}" class="{"on" if i + 1 == n else ""}">{i + 1}</a>' for i, (_, _, p) in enumerate(SEC))
+    return f'<div class="top">{L}<div style="display:flex;gap:4mm;align-items:center"><span class="kick">{ic(icone)}0{n} · {nome}</span><span class="navi">{navi}</span></div></div>'
 
 
 def foot(t, n):
-    return f'<div class="foot"><span>{t}</span><span>@@{n}@@</span></div>'
+    return f'<div class="foot"><a href="#p1">{ic("chevron-left")}Índice</a><span>{t} · @@{n}@@</span></div>'
 
 
-def b(cls, txt, t, tick=True):
-    return f'<div class="b {cls}">{e(txt)}<span class="t">{t}{TICK if cls == "out" and tick else ""}</span></div>'
+def b(cls, txt, t, tick=True, ponta=True):
+    return f'<div class="b {cls}{" p" if ponta else ""}">{e(txt)}<span class="t">{t}{TICK if cls == "out" and tick else ""}</span></div>'
 
 
-def phone(foto, nome, inner, status="online"):
-    return f'''<div class="phone"><div class="screen">
-  <div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
-  <div class="wh">{BACK}<img src="{foto}" alt=""><div><b>{nome}</b><small>{status}</small></div></div>
+def audio(foto, dur, t, quem="in"):
+    rng = [3, 6, 9, 5, 11, 7, 13, 8, 5, 10, 14, 9, 6, 12, 7, 4, 9, 11, 6, 3, 7, 10, 5, 8, 4, 6]
+    bars = "".join(f'<rect x="{i * 4}" y="{(16 - h) / 2}" width="2" height="{h}" rx="1" fill="{"#00A884" if i < 9 else "#B7C0C6"}"/>' for i, h in enumerate(rng))
+    return f'''<div class="b {quem} p aud"><img src="{foto}" alt=""><div class="pl">{ic("play", "ic")}<svg class="wave" viewBox="0 0 104 16" preserveAspectRatio="none">{bars}</svg></div>
+      <div class="meta"><span>{dur}</span><span>{t}</span></div></div>'''
+
+
+def phone(foto, nome, inner, status="online", w=76):
+    st = f'<small class="{"typ" if "digitando" in status else ""}">{status}</small>'
+    return f'''<div class="phone" style="width:{w}mm"><div class="screen">
+  <div class="sb"><span>9:41</span><i class="isl"></i><span class="sbi">{SIG}{WIFI}{BAT}</span></div>
+  <div class="wh">{ic("chevron-left")}<em>12</em><img src="{foto}" alt=""><div class="who"><b>{nome}</b>{st}</div><span class="acts">{ic("video")}{ic("phone")}</span></div>
   <div class="chat">{inner}</div>
-  <div class="ib"><span>Mensagem</span><i>{SEND}</i></div></div></div>'''
+  <div class="ib"><span class="fld">{ic("smile")}<u>Mensagem</u>{ic("paperclip")}{ic("camera")}</span><i>{ic("mic")}</i></div></div></div>'''
+
+
+def wa(txt):
+    return "https://wa.me/?text=" + quote(txt)
+
+
+def campo(nome, cls="campo", tipo="texto", dica="", style=""):
+    return f'<div class="{cls}" data-campo="{nome}" data-tipo="{tipo}" data-dica="{e(dica)}" style="{style}"></div>'
 
 
 P = []
 
-# 1 capa
+# 1 capa ------------------------------------------------------------------------------------------
 para = f'<div class="para">Preparado para {e(NOME)}</div>' if NOME else ""
 capa_phone = phone("perfil-2.jpg", "Camila Martins",
     '<div class="dt">Véspera do retorno</div>' +
     b("out", "Oi, Camila. Amanhã às 15h é o nosso retorno. Você se comprometeu a levar o lanche da tarde pronto; traz como foi para a gente olhar junto.", "10:04") +
     b("in", "Levei todos os dias! Só sexta que não deu", "10:21") +
-    '<div class="b in img"><img src="prato.jpg" alt=""><span class="t">10:22</span></div>')
-P.append(f'''<section class="page capa">{L}
+    '<div class="b in img"><img src="prato.jpg" alt=""><span class="t">10:22</span></div>' +
+    audio("perfil-2.jpg", "0:24", "10:23") +
+    '<div class="b in typ"><i></i><i></i><i></i></div>', status="digitando...", w=74)
+idx = "".join(f'''<a href="#p{p}"><span class="bolha">{ic(i)}</span><small>0{n + 1}{ic("arrow-right")}</small><b>{t}</b><span>{d}</span></a>'''
+              for n, ((t, i, p), d) in enumerate(zip(SEC, ["a consulta que cabe na hora", "mensagens que seguram a paciente", "perguntas que fazem ela lembrar", "o que muda em 2027"])))
+P.append(f'''<section class="page capa" id="p1">{L}
   <div style="max-width:100mm">
-  <p class="kick" style="margin-top:22mm">Guia para nutricionistas clínicas</p>
+  <p class="kick" style="margin-top:18mm">Guia para nutricionistas clínicas</p>
   <h1 style="margin-top:5mm">Quatro dores do consultório e o que fazer <em>amanhã</em></h1>
   <p class="lead">Mensagens prontas para copiar, perguntas para a consulta e uma semana montada. Tudo baseado em estudos e no que mais funciona para quem atende.</p>
   {para}
-  <div class="tem"><div><b>9</b>mensagens prontas</div><div><b>11</b>perguntas para a consulta</div><div><b>1</b>semana montada</div></div>
+  <div class="tem"><div><b>{ic("message-circle")}9</b>mensagens prontas</div><div><b>{ic("list-checks")}11</b>perguntas para a consulta</div><div><b>{ic("calendar-days")}1</b>semana montada</div></div>
   </div>
   <div class="art">{capa_phone}</div>
-  <div class="idx">
-    <div><small>01</small><b>Tempo</b><span>a consulta que cabe na hora</span></div>
-    <div><small>02</small><b>Retenção</b><span>mensagens que seguram a paciente</span></div>
-    <div><small>03</small><b>Atendimento</b><span>perguntas que fazem ela lembrar</span></div>
-    <div><small>04</small><b>Conteúdo</b><span>o que muda em 2027</span></div>
-  </div>
+  <div class="idx">{idx}</div>
+  <div class="dica">{ic("mouse-pointer-click")}Toque numa dor para ir direto. Os botões verdes abrem o WhatsApp com a mensagem pronta, e os campos pontilhados você preenche no próprio PDF.</div>
   <div class="foot"><span>Funciona com qualquer software</span><span>cauly.co</span></div>
 </section>''')
 
-# 2 tempo
+# 2 tempo -----------------------------------------------------------------------------------------
 confirma = f"Oi, Mariana, tudo bem? Aqui é {ASSINA}. Confirmando sua consulta de quarta às 15h. Para a gente aproveitar melhor o tempo, me responde este questionário rápido até terça: seu-formulario.com/pre-consulta. Se precisar trocar, tenho quinta às 10h ou sexta às 14h."
 auto = "Oi, obrigada pela mensagem. Eu respondo todas às 13h e às 17h30. Se for algo urgente sobre o seu plano, escreva URGENTE no começo."
 tp = phone("perfil-1.jpg", "Mariana Alves",
     '<div class="dt">Segunda</div>' + b("out", confirma, "10:05") +
     b("in", "Oi! Confirmado sim. Já respondi o questionário", "10:12") +
     '<div class="dt">Hoje</div>' + b("in", "Bom dia, posso trocar a banana do lanche por outra fruta?", "08:47") +
-    b("out", auto, "08:47") + '<div class="auto">resposta automática</div>')
-P.append(f'''<section class="page">{top("01 · Tempo")}
+    b("out", auto, "08:47") + f'<div class="auto">{ic("clock")}resposta automática</div>', w=74)
+passos = [("calendar-check", "Dois dias antes: confirmação com questionário", "Ela responde em três minutos o que mudou, e você chega sabendo por onde começar."),
+          ("repeat", "Duas opções de troca na mesma mensagem", "Quem não pode vir remarca na hora, em vez de sumir no dia."),
+          ("file-text", "Plano a partir de modelo", "Guarde os três planos que você mais monta: quem come fora, quem acorda cedo, quem trabalha em turno. Mude só o que a consulta pediu."),
+          ("message-circle", "WhatsApp em duas janelas", "Resposta automática avisando que você responde às 13h e às 17h30.")]
+ps = "".join(f'<div class="passo"><span class="bolha">{ic(i)}<u>{n + 1}</u></span><div><b>{t}</b><p>{d}</p></div></div>' for n, (i, t, d) in enumerate(passos))
+P.append(f'''<section class="page" id="p2">{top(1, "Tempo", "clock")}
   <h2>A consulta que <em>cabe</em> na hora</h2>
   <p class="lead">O que chega pronto antes da consulta é tempo que você não gasta digitando durante. Nos vídeos de consulta mais vistos do YouTube, o comentário mais curtido é de quem demora demais para atender.</p>
-  <div class="num"><b>24%</b><p>menos faltas com um único lembrete por WhatsApp na véspera, num levantamento com 475 mil consultas.<small>Preprint medRxiv, 2026, Buenos Aires. Dado preliminar.</small></p></div>
+  <div class="dado"><div><div class="big">−24%<small>no risco de falta com um único lembrete por WhatsApp na véspera</small></div><div class="src">475 mil consultas, Buenos Aires. Preprint medRxiv, 2026: dado preliminar.</div></div>
+    <div class="hb">
+      <div class="r"><span>Sem lembrete</span><div class="bar"><i style="width:100%">100</i></div></div>
+      <div class="r"><span>Lembrete na véspera</span><div class="bar"><i class="m" style="width:76%">76</i></div></div>
+      <div class="ax"><span></span><div><span>risco de faltar, em índice (sem lembrete = 100)</span></div></div>
+    </div></div>
   <div class="two">
-    <div class="passos">
-      <div class="passo"><i>1</i><div><b>Dois dias antes: confirmação com questionário</b><p>Ela responde em três minutos o que mudou, e você chega sabendo por onde começar.</p></div></div>
-      <div class="passo"><i>2</i><div><b>Duas opções de troca na mesma mensagem</b><p>Quem não pode vir remarca na hora, em vez de sumir no dia.</p></div></div>
-      <div class="passo"><i>3</i><div><b>Plano a partir de modelo</b><p>Guarde os três planos que você mais monta: quem come fora, quem acorda cedo, quem trabalha em turno. Parta deles, mude só o que a consulta pediu e entregue uma lista de substituição por grupo.</p></div></div>
-      <div class="passo"><i>4</i><div><b>WhatsApp em duas janelas</b><p>Resposta automática avisando que você responde às 13h e às 17h30.</p></div></div>
-    </div>
+    <div class="passos">{ps}</div>
     <div>{tp}</div>
   </div>
   <div class="fonte">Fontes: lembretes reduzem faltas em 61 estudos (BMC Health Services Research, 2023); lembrete por WhatsApp cerca de 24 h antes, risco relativo 0,76 (medRxiv, 2026). Dicas: vídeos de consulta e de plano alimentar com mais views e comentários no YouTube, levantados pela Cauly em 17/11/2026.</div>
   {foot("Tempo", 2)}
 </section>''')
 
-# 3 tempo: formulário e ficha
-esc = "".join(f'<span class="{"on" if i == 6 else ""}">{i}</span>' for i in range(11))
-P.append(f'''<section class="page">{top("01 · Tempo")}
-  <h2>O questionário que ela recebe</h2>
+# 3 tempo: formulário e ficha ---------------------------------------------------------------------
+P.append(f'''<section class="page" id="p3">{top(1, "Tempo", "clock")}
+  <h2>O questionário que ela <em>recebe</em></h2>
   <p class="lead">Seis perguntas, três minutos para ela. Monte no formulário que você já usa e mande o link junto com a confirmação.</p>
-  <div class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">seu-formulario.com/pre-consulta</div></div>
+  <div class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">{ic("external-link")}seu-formulario.com/pre-consulta</div></div>
     <div class="form">
-      <div class="ft"><b>Antes da sua consulta</b><span>Leva três minutos. Assim a consulta rende mais.</span></div>
-      <div class="q"><label>1. O que mudou desde a última consulta?</label><div class="line">Comecei a treinar de manhã e o almoço mudou de horário</div></div>
-      <div class="q"><label>2. O que foi mais fácil de seguir?</label><div class="line">O café da manhã</div></div>
-      <div class="q"><label>3. O que não coube na sua rotina?</label><div class="line">O lanche da tarde no trabalho</div></div>
-      <div class="q"><label>4. Fez algum exame novo? Pode anexar a foto.</label><div class="line">exame-outubro.jpg</div></div>
-      <div class="q"><label>5. De 0 a 10, como está o seu sono?</label><div class="escala">{esc}</div></div>
-      <div class="q"><label>6. O que você quer resolver nesta consulta?</label><div class="line">Parar de chegar morrendo de fome no jantar</div></div>
+      <div class="ft"><div><b>Antes da sua consulta</b><span>Leva três minutos. Assim a consulta rende mais.</span></div><div class="prog">4 de 6 respondidas<div><i></i></div></div></div>
+      <div class="q"><label><u>1</u>O que mudou desde a última consulta?</label><div class="chips"><span class="on">Rotina</span><span>Peso</span><span class="on">Treino</span><span>Sono</span><span>Nada</span></div><div class="line" style="margin-top:1.6mm">Comecei a treinar de manhã e o almoço mudou de horário</div></div>
+      <div class="q"><label><u>2</u>O que foi mais fácil de seguir?</label><div class="line">O café da manhã</div></div>
+      <div class="q"><label><u>3</u>O que não coube na sua rotina?</label><div class="line">O lanche da tarde no trabalho</div></div>
+      <div class="q"><label><u>4</u>Fez algum exame novo? Pode anexar a foto.</label><div class="file">{ic("file-text")}exame-outubro.jpg<small>1,2 MB</small></div></div>
+      <div class="q"><label><u>5</u>De 0 a 10, como está o seu sono?</label><div class="slider"><i></i><span style="left:0">0</span><span style="left:57%">6</span><span style="right:0">10</span></div></div>
+      <div class="q"><label><u>6</u>O que você quer resolver nesta consulta?</label><div class="area">Parar de chegar morrendo de fome no jantar</div></div>
+      <span class="enviar">Enviar respostas{ic("send-horizontal")}</span>
     </div>
   </div>
-  <h3 style="margin-top:12mm">Ficha fechada em 10 minutos</h3>
-  <p class="lead" style="margin-top:2mm">Cinco campos, preenchidos antes de chamar a próxima paciente.</p>
-  <div class="ficha">
-    <div><small>1</small>O que ela contou, com as palavras dela</div>
-    <div><small>2</small>O que mudou: peso, exame, sintoma</div>
-    <div><small>3</small>O que vocês combinaram</div>
-    <div><small>4</small>O que checar no próximo retorno</div>
-    <div><small>5</small>O que ficou pendente com você</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:9mm"><h3>{ic("notebook-pen")}Ficha fechada em 10 minutos</h3><span class="preencha">{ic("pencil")}Preencha aqui</span></div>
+  <p class="lead" style="margin-top:1.6mm">Cinco campos, antes de chamar a próxima paciente. Use esta como modelo ou preencha direto no PDF.</p>
+  <div class="fichab">
+    <div class="fh"><label>Paciente {campo("ficha_paciente", style="flex:1;height:6.4mm")}</label><label>Data {campo("ficha_data", style="flex:1;height:6.4mm")}</label></div>
+    <div class="fg">
+      <div><small>{ic("message-circle")}1</small><p>O que ela contou, com as palavras dela</p>{campo("ficha_contou", "campo dash", "area")}</div>
+      <div><small>{ic("scale")}2</small><p>O que mudou: peso, exame, sintoma</p>{campo("ficha_mudou", "campo dash", "area")}</div>
+      <div><small>{ic("heart")}3</small><p>O que vocês combinaram</p>{campo("ficha_combinado", "campo dash", "area")}</div>
+      <div><small>{ic("calendar-check")}4</small><p>O que checar no próximo retorno</p>{campo("ficha_checar", "campo dash", "area")}</div>
+      <div><small>{ic("clock")}5</small><p>O que ficou pendente com você</p>{campo("ficha_pendente", "campo dash", "area")}</div>
+    </div>
   </div>
   <div class="fonte">O comentário mais curtido do vídeo de passo a passo da consulta (51 mil views) é de quem demora muito para atender; outro diz que o questionário antes da consulta “facilita muito a minha vida”. Pesquisa Cauly no YouTube, 17/11/2026.</div>
   {foot("Tempo", 3)}
 </section>''')
 
-# 4 retenção: momentos + celular
+# 4 retenção: curva + linha do tempo + celular ----------------------------------------------------
+pts = [(70, 100.0, "1ª consulta"), (330, 67.4, "1º retorno"), (590, 17.7, "2º retorno")]
+Y = lambda v: 32 + (100 - v) * 1.2
+p0, p1, p2 = [(x, Y(v)) for x, v, _ in pts]
+linha = f"M{p0[0]},{p0[1]} C{p0[0] + 110},{p0[1]} {p1[0] - 110},{p1[1]} {p1[0]},{p1[1]} C{p1[0] + 110},{p1[1]} {p2[0] - 120},{p2[1]} {p2[0]},{p2[1]}"
+area = linha + f" L{p2[0]},152 L{p0[0]},152 Z"
+marc = "".join(f'<circle cx="{x}" cy="{Y(v)}" r="6" fill="#FFFFFF" stroke="#606A57" stroke-width="3"/>'
+               f'<text x="{x}" y="{Y(v) - 13}" text-anchor="middle" font-family="DM Serif Display" font-size="24" fill="{"#606A57" if v < 50 else "#0E0E0E"}">{str(v).replace(".", ",").replace(",0", "")}%</text>'
+               f'<text x="{x}" y="172" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" fill="#697064">{lb}</text>' for x, v, lb in pts)
+grade = "".join(f'<line x1="40" x2="640" y1="{Y(v)}" y2="{Y(v)}" stroke="#E2E5DE" stroke-width="1"/><text x="34" y="{Y(v) + 4}" text-anchor="end" font-family="Plus Jakarta Sans" font-size="10" fill="#697064">{v}</text>' for v in (0, 50, 100))
+curva = f'''<svg viewBox="0 0 660 182"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#606A57" stop-opacity=".28"/><stop offset="1" stop-color="#606A57" stop-opacity="0"/></linearGradient></defs>
+  {grade}<path d="{area}" fill="url(#ga)"/><path d="{linha}" fill="none" stroke="#606A57" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="430" y="62" width="138" height="44" rx="10" fill="#FFFFFF" stroke="#DDE3D7"/><text x="499" y="81" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" fill="#0E0E0E">82 de cada 100</text><text x="499" y="97" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" fill="#697064">não chegam ao 2º retorno</text>
+  {marc}</svg>'''
 rp = phone("perfil-2.jpg", "Camila Martins",
     '<div class="dt">Dia 1</div>' +
-    b("out", f"Camila, o resumo do que combinamos:\n1) café da manhã com proteína\n2) lanche da tarde pronto na bolsa\n3) jantar até as 20h\nSe algo não couber na semana, me conta que a gente ajusta antes do retorno.", "18:30") +
+    b("out", "Camila, o resumo do que combinamos:\n1) café da manhã com proteína\n2) lanche da tarde pronto na bolsa\n3) jantar até as 20h\nSe algo não couber na semana, me conta que a gente ajusta.", "18:30") +
     '<div class="dt">Dia 7</div>' +
     b("out", "Oi, Camila. Uma semana de plano: o que está sendo mais fácil e o que está pesando?", "10:02") +
-    b("in", "O café da manhã está ótimo. O lanche da tarde eu ainda esqueço", "10:20"))
-P.append(f'''<section class="page">{top("02 · Retenção")}
+    b("in", "O café da manhã está ótimo. O lanche da tarde eu ainda esqueço", "10:20") +
+    audio("perfil-2.jpg", "0:41", "10:21"), w=70)
+MOM = [("calendar-check", "Dia 0", "Retorno marcado antes de sair", "A adesão subiu quando a nutri passou a marcar o próximo encontro na consulta.", False),
+       ("file-text", "Dia 1", "Resumo do combinado", "Por escrito, para ela consultar durante a semana.", False),
+       ("message-circle", "Dia 7", "Check-in da semana", "Uma pergunta aberta rende mais que “tudo certo?”.", False),
+       ("bell-ring", "Dia 13", "Véspera, com o compromisso dela", "Citar o compromisso baixou as faltas de 21,1% para 14,2%.", False),
+       ("triangle-alert", "Dia 30", "Quando ela começa a sumir", "Parou de mandar foto, remarcou duas vezes, só responde “tudo certo”.", True),
+       ("calendar-x", "Dia 45", "Retorno vencido", "Duas opções concretas, sem culpa.", True)]
+mom = "".join(f'<div class="m{" alerta" if a else ""}"><span class="bolha">{ic(i)}</span><div><small>{d}</small><b>{t}</b><p>{p}</p></div></div>' for i, d, t, p, a in MOM)
+P.append(f'''<section class="page" id="p4">{top(2, "Retenção", "repeat")}
   <h2>Os momentos em que ela <em>some</em></h2>
   <p class="lead">Ela costuma desistir entre o primeiro e o terceiro retorno. Para cada momento, uma mensagem curta, pessoal e com data.</p>
-  <div class="num"><b>17,7%</b><p>dos pacientes chegaram ao 2º retorno num ambulatório de nutrição clínica com 872 pacientes. No 1º retorno, foram 67,4%.<small>Estudo brasileiro em ambulatório universitário. É um estudo, não a média do país.</small></p></div>
-  <div class="two">
-    <div class="mom">
-      <div><small>Dia 0</small><span><b>Retorno marcado antes de sair</b><p>A dica mais validada da pesquisa: a adesão subiu quando a nutri passou a marcar o próximo encontro na consulta e explicar que é um processo.</p></span></div>
-      <div><small>Dia 1</small><span><b>Resumo do combinado</b><p>Por escrito, para ela consultar durante a semana.</p></span></div>
-      <div><small>Dia 7</small><span><b>Check-in da semana</b><p>Uma pergunta aberta rende mais que “tudo certo?”.</p></span></div>
-      <div><small>Dia 13</small><span><b>Véspera, com o compromisso dela</b><p>Citar o compromisso reduziu faltas de 21,1% para 14,2% num teste de mensagens.</p></span></div>
-      <div><small>Dia 30</small><span><b>Quando ela começa a sumir</b><p>Parou de mandar foto, remarcou duas vezes, só responde “tudo certo”.</p></span></div>
-      <div><small>Dia 45</small><span><b>Retorno vencido</b><p>Duas opções concretas, sem culpa.</p></span></div>
-    </div>
+  <div class="curva"><div class="hd"><b>De cada 100 pacientes que começam, quantas voltam</b><span>872 pacientes, ambulatório universitário de nutrição clínica</span></div>{curva}</div>
+  <div class="two" style="grid-template-columns:1fr 70mm;margin-top:6mm">
+    <div class="linha">{mom}</div>
     <div>{rp}</div>
   </div>
-  <div class="fonte">Fontes: adesão às consultas de retorno em ambulatório universitário de nutrição clínica (Dialnet); teste A/B de mensagens da Clalit Health Services (PMC7310733); mensagens entre consultas, 2,28 kg a mais de perda de peso que o controle em 12 ensaios (Skinner et al., Obesity Reviews, 2020). Dica do Dia 0: comentário mais curtido do vídeo “O que fazer na consulta de retorno?”, Annie Bello.</div>
+  <div class="fonte">Fontes: adesão às consultas de retorno em ambulatório universitário de nutrição clínica (Dialnet; é um estudo, não a média do país); teste A/B de mensagens da Clalit Health Services (PMC7310733); mensagens entre consultas, 2,28 kg a mais de perda de peso em 12 ensaios (Skinner et al., Obesity Reviews, 2020). Dica do Dia 0: comentário mais curtido do vídeo “O que fazer na consulta de retorno?”, Annie Bello.</div>
   {foot("Retenção", 4)}
 </section>''')
 
-# 5 retenção: mensagens para copiar
+# 5 retenção: mensagens para copiar ---------------------------------------------------------------
 sig = f"\n{ASSINA}"
 MS = [
-  ("Antes de ela sair", "Combinado então: nosso próximo encontro é dia 2, às 15h. É nele que a gente ajusta o que não coube na sua rotina.", "Fale na consulta e mande por escrito logo depois."),
-  ("Dia seguinte", "[Nome], o resumo do que combinamos: 1) [meta 1] 2) [meta 2] 3) [meta 3]. Se algo não couber na semana, me conta que a gente ajusta antes do retorno." + sig, "Até 80% do que é dito na consulta pode ser esquecido."),
-  ("Dia 7", "Oi, [nome]. Uma semana de plano: o que está sendo mais fácil e o que está pesando?", "Se ela mandar foto, responda a foto antes de qualquer outra coisa."),
-  ("Véspera do retorno", "Oi, [nome]. Amanhã às [hora] é o nosso retorno. Você se comprometeu a [meta dela]; traz como foi para a gente olhar junto.", "Use a meta com as palavras que ela usou."),
-  ("Quando ela começa a sumir", "Oi, [nome], lembrei de você porque falamos de [algo que ela contou]. Como estão as coisas? Se a rotina apertou, a gente simplifica o plano para essa fase." + sig, "Cite algo pessoal: a viagem, o filho, o trabalho novo."),
-  ("Retorno vencido", "Oi, [nome]. Seu retorno ficou para trás, e tudo bem. Tenho [opção 1] ou [opção 2] esta semana. Qual fica melhor para você?", "Duas opções são mais fáceis de responder que “quando você pode?”."),
+  ("calendar-check", "Antes de ela sair", "Combinado então: nosso próximo encontro é dia 2, às 15h. É nele que a gente ajusta o que não coube na sua rotina.", "Fale na consulta e mande por escrito logo depois."),
+  ("file-text", "Dia seguinte", "[Nome], o resumo do que combinamos: 1) [meta 1] 2) [meta 2] 3) [meta 3]. Se algo não couber na semana, me conta que a gente ajusta antes do retorno." + sig, "Até 80% do que é dito na consulta pode ser esquecido."),
+  ("message-circle", "Dia 7", "Oi, [nome]. Uma semana de plano: o que está sendo mais fácil e o que está pesando?", "Se ela mandar foto, responda a foto antes de qualquer outra coisa."),
+  ("bell-ring", "Véspera do retorno", "Oi, [nome]. Amanhã às [hora] é o nosso retorno. Você se comprometeu a [meta dela]; traz como foi para a gente olhar junto.", "Use a meta com as palavras que ela usou."),
+  ("heart", "Quando ela começa a sumir", "Oi, [nome], lembrei de você porque falamos de [algo que ela contou]. Como estão as coisas? Se a rotina apertou, a gente simplifica o plano para essa fase." + sig, "Cite algo pessoal: a viagem, o filho, o trabalho novo."),
+  ("calendar-x", "Retorno vencido", "Oi, [nome]. Seu retorno ficou para trás, e tudo bem. Tenho [opção 1] ou [opção 2] esta semana. Qual fica melhor para você?", "Duas opções são mais fáceis de responder que “quando você pode?”."),
 ]
-cards = "".join(f'<div class="msg"><div class="q2">{q}</div>{b("out", m, "10:0" + str(i + 1))}<p>{n}</p></div>' for i, (q, m, n) in enumerate(MS))
-P.append(f'''<section class="page">{top("02 · Retenção")}
+cards = "".join(f'''<div class="msg"><div class="q2"><span class="bolha">{ic(i)}</span>{q}</div>{b("out", m, "10:0" + str(n + 1))}<p>{d}</p>
+  <a class="wa-btn" href="{wa(m)}">{ic("send-horizontal")}Abrir no WhatsApp</a></div>''' for n, (i, q, m, d) in enumerate(MS))
+P.append(f'''<section class="page" id="p5">{top(2, "Retenção", "repeat")}
   <h2>Seis mensagens para <em>copiar</em></h2>
-  <p class="lead">Troque o que está entre colchetes e mande. Mensagens entre consultas ajudaram as pacientes a perder mais peso em 12 ensaios clínicos.</p>
+  <p class="lead">Toque em “Abrir no WhatsApp”: a mensagem abre pronta, você escolhe a paciente e troca o que está entre colchetes. Mensagens entre consultas ajudaram as pacientes a perder mais peso em 12 ensaios clínicos.</p>
   <div class="msgs">{cards}</div>
-  <div class="fonte">Na versão on-line do guia, cada mensagem tem um botão de copiar: {GUIA}</div>
+  <div class="fonte">Skinner et al., Obesity Reviews, 2020. A versão on-line do guia tem botão de copiar em cada mensagem: {GUIA}</div>
   {foot("Retenção", 5)}
 </section>''')
 
-# 6 atendimento
-T = [("Abrir", "5 min", ["Da última vez você me contou que [frase dela]. Como ficou isso?", "O que mudou desde o nosso último encontro?"], "Leia a ficha dela cinco minutos antes de chamar."),
-     ("Revisar", "10 min", ["De 0 a 10, quanto o plano coube na sua semana?", "O que foi mais fácil? O que pesou?", "Exame novo: o que é, o que mudou, o que fazer."], "Ponha o exame novo ao lado do anterior antes da consulta."),
-     ("Ajustar", "20 min", ["Se a gente mudasse uma coisa só hoje, qual seria?", "O que pode dar errado nessa semana? E se acontecer, o que você faz?"], "Anote só as frases dela, com as palavras dela."),
-     ("Fechar", "5 min", ["O que muda a partir de amanhã: uma coisa só.", "O que observar até o retorno.", "A data do próximo encontro, já marcada."], "Termine com a pergunta de checagem.")]
-tempos = "".join(f'<div class="{"hl" if i == 2 else ""}"><b>{t}</b><small>{m}</small></div>' for i, (t, m, _, _) in enumerate(T))
-falas = "".join(f'<div class="fala"><b>{t} · {m}</b><ol>{"".join(f"<li>{e(x)}</li>" for x in l)}</ol><p>{d}</p></div>' for t, m, l, d in T)
-P.append(f'''<section class="page">{top("03 · Atendimento")}
+# 6 atendimento ----------------------------------------------------------------------------------
+waf = "".join(f'<i class="{"ok" if k < 10 else "er" if k < 20 else ""}"></i>' for k in range(100))
+T = [("message-circle", "Abrir", "5 min", ["Da última vez você me contou que [frase dela]. Como ficou isso?", "O que mudou desde o nosso último encontro?"], "Leia a ficha dela cinco minutos antes de chamar."),
+     ("clipboard-check", "Revisar", "10 min", ["De 0 a 10, quanto o plano coube na sua semana?", "O que foi mais fácil? O que pesou?", "Exame novo: o que é, o que mudou, o que fazer."], "Ponha o exame novo ao lado do anterior antes da consulta."),
+     ("pen-line", "Ajustar", "20 min", ["Se a gente mudasse uma coisa só hoje, qual seria?", "O que pode dar errado nessa semana? E se acontecer, o que você faz?"], "Anote só as frases dela, com as palavras dela."),
+     ("circle-check-big", "Fechar", "5 min", ["O que muda a partir de amanhã: uma coisa só.", "O que observar até o retorno.", "A data do próximo encontro, já marcada."], "Termine com a pergunta de checagem.")]
+trilho = "".join(f'<div class="{"hl" if n == 2 else ""}">{ic(i)}<span><b>{t}</b><small>{m}</small></span></div>' for n, (i, t, m, _, _) in enumerate(T))
+falas = "".join(f'<div class="fala"><b>{ic(i)}{t} · {m}</b><ol>{"".join(f"<li>{e(x)}</li>" for x in l)}</ol><p>{ic("lightbulb")}<span>{d}</span></p></div>' for i, t, m, l, d in T)
+P.append(f'''<section class="page" id="p6">{top(3, "Atendimento", "stethoscope")}
   <h2>Perguntas que fazem ela se sentir <em>lembrada</em></h2>
   <p class="lead">Um retorno de 40 minutos em quatro tempos, com o que perguntar em cada um.</p>
-  <div class="num"><b>80%</b><p>do que é dito numa consulta pode ser esquecido logo depois, e quase metade do que fica é lembrado errado.<small>Kessels, 2003, citado pela AHRQ, agência de qualidade em saúde dos EUA.</small></p></div>
-  <div class="tempos">{tempos}</div>
+  <div class="dado" style="grid-template-columns:1fr 64mm"><div><div class="big">80%<small>do que é dito numa consulta pode ser esquecido logo depois, e quase metade do que fica é lembrado errado.</small></div><div class="src">Kessels, 2003, citado pela AHRQ, agência de qualidade em saúde dos EUA.</div></div>
+    <div><div class="waf">{waf}</div><div class="leg"><div><i style="background:var(--moss)"></i>lembra certo</div><div><i style="background:repeating-linear-gradient(135deg,var(--grey) 0 .5mm,var(--pill) .5mm 1mm)"></i>lembra errado</div><div><i style="background:var(--pill)"></i>esquece</div></div></div></div>
+  <div class="trilho"><div class="bar">{trilho}</div><div class="ticks"><span>0</span><span>5 min</span><span>15 min</span><span><span>35 min</span><span>40</span></span></div></div>
   <div class="falas">{falas}</div>
   <div class="quote">“Esqueça o computador. Foque 100% da sua atenção no paciente enquanto ele fala.”<small>Annie Bello, no vídeo de atendimento nutricional com 65 mil views.</small></div>
-  <div class="fonte">Fontes: AHRQ, Teach-Back; Kessels, 2003. Roteiros de consulta mais vistos e comentados no YouTube, levantados pela Cauly em 17/11/2026.</div>
+  <div class="fonte">Fontes: AHRQ, Teach-Back; Kessels, 2003. A grade de 100 quadrados ilustra a proporção descrita no estudo. Roteiros de consulta mais vistos e comentados no YouTube, levantados pela Cauly em 17/11/2026.</div>
   {foot("Atendimento", 6)}
 </section>''')
 
-# 7 atendimento: checagem e se/então
-P.append(f'''<section class="page">{top("03 · Atendimento")}
-  <h2>Antes de encerrar</h2>
+# 7 atendimento: checagem e se/então --------------------------------------------------------------
+se = "".join(f'<div class="r"><span>Se</span>{campo(f"se_{k}", "campo dash")}<span>então</span>{campo(f"entao_{k}", "campo dash")}</div>' for k in range(1, 4))
+f3 = "".join(f'<div><small><b>{k}</b>{t}</small>{campo(f"fecha_{k}", "campo dash", "area")}</div>' for k, t in [(1, "O que muda a partir de amanhã: uma coisa só"), (2, "O que ela vai observar até o retorno"), (3, "A data do próximo encontro, já marcada")])
+P.append(f'''<section class="page" id="p7">{top(3, "Atendimento", "stethoscope")}
+  <h2>Antes de <em>encerrar</em></h2>
   <p class="lead">Duas ferramentas para ela sair lembrando do plano: a pergunta de checagem e um plano “se… então”, escrito por ela.</p>
-  <div class="two" style="grid-template-columns:1fr 1fr">
+  <div class="two" style="grid-template-columns:1fr 1fr;gap:9mm">
     <div>
-      <h3>A pergunta de checagem</h3>
-      <div class="msg" style="margin-top:4mm">{b("out", "Para eu ter certeza de que expliquei bem: como você vai fazer no almoço do trabalho a partir de amanhã?", "15:38")}</div>
-      <div class="num" style="margin-top:6mm"><b>82%</b><p>de lembrança quando a paciente repete o plano com as palavras dela, contra 69% sem a pergunta.<small>Estudo EM-TeBa, International Journal of Emergency Medicine, 2020.</small></p></div>
+      <h3>{ic("message-circle")}A pergunta de checagem</h3>
+      <div class="msg" style="margin-top:3.4mm">{b("out", "Para eu ter certeza de que expliquei bem: como você vai fazer no almoço do trabalho a partir de amanhã?", "15:38")}</div>
+      <div class="vb"><div><b>69%</b><i style="height:69%"></i></div><div class="m"><b>82%</b><i style="height:82%"></i></div></div>
+      <div class="vbl"><span>sem a pergunta</span><span>com a pergunta</span></div>
+      <p class="small" style="margin-top:2mm">Lembrança do plano quando a paciente repete com as palavras dela. Estudo EM-TeBa, 2020.</p>
     </div>
     <div>
-      <h3>Plano “se… então”</h3>
-      <div class="nota" style="margin-top:4mm"><small>Resumo da consulta · Mariana</small>
+      <h3>{ic("repeat")}Plano “se… então”</h3>
+      <div class="nota" style="margin-top:3.4mm"><small>{ic("notebook-pen")}Resumo da consulta · Mariana</small>
         <p><span class="se">Se</span> eu chegar com fome depois das 19h, <span class="se">então</span> como o lanche que deixei pronto antes de sair.</p>
         <p><span class="se">Se</span> esquecer a marmita, <span class="se">então</span> peço prato feito com arroz, feijão, proteína e salada.</p>
         <p><span class="se">Se</span> tiver almoço de família no domingo, <span class="se">então</span> começo pelo prato de salada.</p>
       </div>
-      <p class="small" style="margin-top:3mm">Planos simples e específicos funcionam melhor que planos complexos, numa análise de 70 intervenções.</p>
+      <p class="small" style="margin-top:2.4mm">Planos simples e específicos funcionam melhor que planos complexos, numa análise de 70 intervenções.</p>
     </div>
   </div>
-  <h3 style="margin-top:12mm">Escreva com ela</h3>
-  <div class="escreva">
-    <span>Se ………………………………………………………… então ……………………………………………………………</span>
-    <span>Se ………………………………………………………… então ……………………………………………………………</span>
-    <span>Se ………………………………………………………… então ……………………………………………………………</span>
-  </div>
-  <h3 style="margin-top:12mm">Fechamento em três linhas</h3>
-  <div class="ficha" style="grid-template-columns:repeat(3,1fr)">
-    <div><small>1</small>O que muda a partir de amanhã: uma coisa só</div>
-    <div><small>2</small>O que ela vai observar até o retorno</div>
-    <div><small>3</small>A data do próximo encontro, já marcada</div>
-  </div>
-  <div class="fonte">Fontes: EM-TeBa (2020); Carrero et al., 2019, planos “se… então” para alimentação saudável (70 intervenções); Adriaanse et al., 2011.</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:9mm"><h3>{ic("pen-line")}Escreva com ela</h3><span class="preencha">{ic("pencil")}Preencha aqui</span></div>
+  <div class="seentao">{se}</div>
+  <h3 style="margin-top:8mm">{ic("circle-check-big")}Fechamento em três linhas</h3>
+  <div class="fecha3">{f3}</div>
+  <div class="fonte">Fontes: EM-TeBa, International Journal of Emergency Medicine (2020); Carrero et al., 2019, planos “se… então” para alimentação saudável (70 intervenções); Adriaanse et al., 2011.</div>
   {foot("Atendimento", 7)}
 </section>''')
 
-# 8 conteúdo
-P.append(f'''<section class="page">{top("04 · Conteúdo")}
+# 8 conteúdo -------------------------------------------------------------------------------------
+meses = [("nov", 0), ("dez", 1), ("jan", 2), ("fev", 3)]
+x0, x1 = 20, 640
+X = lambda m: x0 + (x1 - x0) * m / 3
+xv = X(2 + 22 / 31)
+mt = "".join(f'<line x1="{X(m)}" x2="{X(m)}" y1="30" y2="44" stroke="#C9CEC4"/><text x="{X(m) + 4}" y="58" font-family="Plus Jakarta Sans" font-size="11" fill="#697064">{n} {"2026" if m < 2 else "2027"}</text>' for n, m in meses)
+prazo = f'''<svg viewBox="0 0 660 66"><rect x="{x0}" y="32" width="{x1 - x0}" height="10" rx="5" fill="#EDF0E8"/>
+  <rect x="{x0}" y="32" width="{xv - x0}" height="10" rx="5" fill="#606A57" opacity=".85"/>{mt}
+  <circle cx="{xv}" cy="37" r="9" fill="#FFFFFF" stroke="#606A57" stroke-width="3"/><text x="{xv}" y="20" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" fill="#606A57">entra em vigor</text></svg>'''
+chk = "".join(f'<div>{campo(f"post_{k}", "box", "check")}{t}</div>' for k, t in enumerate(["O post ensina algo que ela pode usar hoje", "Não aparece paciente nem dado dela", "Não promete resultado", "Marca ou parceria está declarada", "Se usou IA, isso está claro"], 1))
+P.append(f'''<section class="page" id="p8">{top(4, "Conteúdo", "instagram")}
   <h2>O que muda no Instagram em <em>2027</em></h2>
   <p class="lead">O novo Código de Ética e de Conduta dos nutricionistas (Resolução CFN 856/2026) entra em vigor depois do adiamento da Resolução CFN 858/2026. Dá tempo de ajustar o perfil com calma.</p>
-  <div class="data">23 jan 2027</div>
+  <div class="prazo"><div class="hd"><div class="data">23 jan 2027</div><span>o perfil passa a valer<br>como consultório para as regras</span></div>{prazo}</div>
   <div class="regras">
-    <div><h3>Não poste</h3><ul><li>Antes e depois de paciente</li><li>Promessa de resultado, como “perca 5 kg em 30 dias”</li><li>Imagem ou dados de quem você atende sem autorização</li></ul></div>
-    <div><h3>Pede mais cuidado</h3><ul><li>Parceria ou marca declarada em todo post</li><li>Conteúdo feito com IA: o novo código tem uma seção sobre isso</li><li>O perfil vale como consultório para as regras</li></ul></div>
+    <div class="nao"><h3>{ic("circle-x")}Não poste</h3><ul><li>{ic("circle-x")}Antes e depois de paciente</li><li>{ic("circle-x")}Promessa de resultado, como “perca 5 kg em 30 dias”</li><li>{ic("circle-x")}Imagem ou dados de quem você atende sem autorização</li></ul></div>
+    <div><h3>{ic("triangle-alert")}Pede mais cuidado</h3><ul><li>{ic("triangle-alert")}Parceria ou marca declarada em todo post</li><li>{ic("triangle-alert")}Conteúdo feito com IA: o novo código tem uma seção sobre isso</li><li>{ic("triangle-alert")}O perfil vale como consultório para as regras</li></ul></div>
   </div>
-  <div class="two" style="grid-template-columns:1fr 1fr; margin-top:9mm">
-    <div><h3>Antes de publicar</h3><div class="check">
-      <div><i></i>O post ensina algo que ela pode usar hoje</div><div><i></i>Não aparece paciente nem dado dela</div>
-      <div><i></i>Não promete resultado</div><div><i></i>Marca ou parceria está declarada</div><div><i></i>Se usou IA, isso está claro</div></div></div>
-    <div><h3>Uma tarde por semana</h3><div class="mom" style="margin-top:3mm">
-      <div><small>Semana</small><span><p>Anote as perguntas que as pacientes repetem.</p></span></div>
-      <div><small>Tarde</small><span><p>Escolha três e grave tudo em sequência. Edite e agende de uma vez.</p></span></div>
-      <div><small>Formato</small><span><p>Carrossel para quem salva; Reels para chegar em quem ainda não te segue.</p></span></div></div></div>
+  <div class="two" style="grid-template-columns:1fr 1fr;margin-top:7mm;gap:7mm">
+    <div><div style="display:flex;justify-content:space-between;align-items:center"><h3>{ic("list-checks")}Antes de publicar</h3><span class="preencha">{ic("pencil")}Marque</span></div><div class="check">{chk}</div></div>
+    <div><h3>{ic("camera")}Uma tarde por semana</h3><div class="tarde">
+      <div><span class="bolha">{ic("notebook-pen")}</span>Durante a semana, anote as perguntas que as pacientes repetem.</div>
+      <div><span class="bolha">{ic("camera")}</span>Numa tarde, escolha três e grave tudo em sequência. Edite e agende de uma vez.</div>
+      <div><span class="bolha">{ic("sparkles")}</span>Carrossel para quem salva; Reels para chegar em quem ainda não te segue.</div></div></div>
   </div>
-  <h3 style="margin-top:9mm">Seis pautas tiradas do próprio consultório</h3>
+  <h3 style="margin-top:7mm">{ic("lightbulb")}Seis pautas tiradas do próprio consultório</h3>
   <div class="pautas">
-    <div><small>Carrossel</small>O que eu pergunto antes de montar o seu plano</div><div><small>Reels</small>Por que eu peço seus exames antigos</div>
-    <div><small>Carrossel</small>O que acontece entre uma consulta e outra</div><div><small>Reels</small>Como ler um rótulo em 10 segundos</div>
-    <div><small>Carrossel</small>O que fazer quando a semana sai do plano</div><div><small>Reels</small>A dúvida da semana no consultório</div>
+    <div><small>{ic("file-text")}Carrossel</small>O que eu pergunto antes de montar o seu plano</div><div><small>{ic("play")}Reels</small>Por que eu peço seus exames antigos</div>
+    <div><small>{ic("file-text")}Carrossel</small>O que acontece entre uma consulta e outra</div><div><small>{ic("play")}Reels</small>Como ler um rótulo em 10 segundos</div>
+    <div><small>{ic("file-text")}Carrossel</small>O que fazer quando a semana sai do plano</div><div><small>{ic("play")}Reels</small>A dúvida da semana no consultório</div>
   </div>
   <div class="fonte">Resumo a partir do CFN (Código de Ética e de Conduta do Nutricionista; Resoluções 856/2026 e 858/2026), Exame e Metrópoles (2026). O texto oficial em cfn.org.br é o que vale. Engajamento: Socialinsider, benchmarks do Instagram 2026.</div>
   {foot("Conteúdo", 8)}
 </section>''')
 
-# 9 semana (por último, a pedido do Diego)
-H0, PX = 8, 15  # mm por hora
+# 9 semana --------------------------------------------------------------------------------------
+H0, PX = 8, 11.6  # mm por hora
 
 
 def ev(c, h0, h1, t, s=""):
@@ -427,49 +642,63 @@ DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex"]
 AT = [False, True, False, True, False]
 cols = []
 for i, a in enumerate(AT):
-    x = ev("al", 12, 13.25, "Almoço") + ev("wa", 13.25, 13.75, "WhatsApp") + ev("wa", 17.5, 18, "WhatsApp", "confirmar " + DIAS[i + 1].lower() if i < 4 else "fechar a semana")
+    x = ev("al", 12, 13.25, "Almoço") + ev("wa", 13.25, 13.75, "WhatsApp") + ev("wa", 17.5, 18, "WhatsApp")
     if a:
         x += ev("at", 8, 12, "Consultas", "4 · 50 min + ficha") + ev("at", 14, 17, "Consultas", "3 · 50 min + ficha") + ev("ge", 17, 17.5, "Fichas")
     elif i == 0:
-        x += ev("ge", 8, 10, "Gestão", "agenda, cobranças, e-mails") + ev("co", 10, 12, "Gravar conteúdo", "os posts da semana") + ev("co", 14, 16, "Editar conteúdo", "cortar, legendar, agendar") + ev("ge", 16, 17.5, "Comentários e directs")
+        x += ev("ge", 8, 10, "Gestão", "agenda, cobranças") + ev("co", 10, 12, "Gravar conteúdo", "os posts da semana") + ev("co", 14, 16, "Editar conteúdo", "cortar, legendar, agendar") + ev("ge", 16, 17.5, "Comentários e directs")
     elif i == 4:
-        x += ev("pr", 8, 11, "Montar os planos", "das pacientes de quinta") + ev("pr", 11, 12, "Enviar os planos") + ev("ge", 14, 17.5, "Retenção e fechamento", "quem está sumindo, recibos, próxima semana")
+        x += ev("pr", 8, 11, "Montar os planos", "de quinta") + ev("pr", 11, 12, "Enviar os planos") + ev("ge", 14, 17.5, "Retenção e fechamento", "quem está sumindo, recibos")
     else:
-        x += ev("pr", 8, 11, "Montar os planos", "das pacientes de terça") + ev("pr", 11, 12, "Enviar os planos", "com um áudio curto") + ev("pr", 14, 17.5, "Planos e ajustes", "retornos da semana")
-    cols.append(f'<div class="col">{x}</div>')
+        x += ev("pr", 8, 11, "Montar os planos", "de terça") + ev("pr", 11, 12, "Enviar os planos", "com um áudio curto") + ev("pr", 14, 17.5, "Planos e ajustes", "retornos da semana")
+    cols.append(f'<div class="col" style="height:{10 * PX}mm;background:repeating-linear-gradient(180deg,var(--line) 0 .2mm,transparent .2mm {PX}mm)">{x}</div>')
 hrs = "".join(f'<span style="top:{(h - H0) * PX}mm">{h}h</span>' for h in range(8, 19))
 sub = ["gestão", "atende", "planos", "atende", "planos"]
 dh = "".join(f'<div class="dh">{d}<span>{s}</span></div>' for d, s in zip(DIAS, sub))
 titulo_ag = f"Agenda da semana · {e(NOME)}" if NOME else "Agenda da semana"
-P.append(f'''<section class="page">{top("Para fechar · Sua semana")}
+HR = [("Atender", 14, "#606A57"), ("Planos", 11.5, "#DDE3D7"), ("Gestão e retenção", 8, "#9AA192"), ("WhatsApp", 7.5, "#00A884"), ("Conteúdo", 4, "#C9CEC4")]
+tot = sum(h for _, h, _ in HR)
+ac, arcs = 0, ""
+R, C = 40, 2 * 3.14159265 * 40
+for _, h, c in HR:
+    dl = C * h / tot
+    arcs += f'<circle cx="50" cy="50" r="{R}" fill="none" stroke="{c}" stroke-width="16" stroke-dasharray="{dl - 1.2:.2f} {C:.2f}" stroke-dashoffset="{-ac:.2f}" transform="rotate(-90 50 50)"/>'
+    ac += dl
+lg = "".join(f'<div><i style="background:{c}"></i><span>{n}</span><b>{str(h).replace(".", ",")}h</b></div>' for n, h, c in HR)
+P.append(f'''<section class="page" id="p9">{top(4, "Sua semana", "calendar-days")}
   <h2>As quatro dores numa <em>semana só</em></h2>
   <p class="lead">Exemplo para quem atende terça e quinta: os planos no dia seguinte a cada atendimento, o WhatsApp em duas janelas e uma manhã para conteúdo.</p>
-  <div class="agenda"><div class="ag-top"><b>{titulo_ag}</b><span>consultas de 50 min + 10 min de ficha</span></div>
+  <div class="agenda"><div class="ag-top"><b>{ic("calendar-days")}{titulo_ag}</b><span>consultas de 50 min + 10 min de ficha</span></div>
     <div class="ag"><div class="dh"></div>{dh}<div class="hrs">{hrs}</div>{"".join(cols)}</div>
-    <div class="resumo"><span>Atender <b>14h</b></span><span>Planos <b>11,5h</b></span><span>Gestão e retenção <b>8h</b></span><span>WhatsApp <b>7,5h</b></span><span>Conteúdo <b>4h</b></span></div>
+  </div>
+  <div class="semana">
+    <div class="donut"><svg viewBox="0 0 100 100">{arcs}</svg><div class="c"><b>{str(tot).replace(".0", "")}h</b><span>na semana</span></div></div>
+    <div><h3 style="font-size:11pt">Para onde vão as horas</h3><div class="lg2" style="margin-top:2.6mm">{lg}</div></div>
   </div>
   <div class="monte">
     <div><b>1</b>Marque os dias em que você atende</div><div><b>2</b>No dia seguinte a cada um, um bloco para os planos</div>
     <div><b>3</b>Almoço e duas janelas fixas de WhatsApp</div><div><b>4</b>Gestão, retenção e conteúdo no que sobrar</div>
   </div>
-  {foot("Sua semana", 9)}
+  <div class="foot"><a href="#p1">{ic("chevron-left")}Índice</a><span><a href="{GUIA}" style="color:var(--moss);font-weight:700">Monte a sua com os seus dias na versão interativa {ic("external-link")}</a> · @@9@@</span></div>
 </section>''')
 
-# 10 fecho
+# 10 fecho --------------------------------------------------------------------------------------
 qr = re.sub(r"<\?xml.*?\?>", "", (AQUI / "qr.svg").read_text()).replace("<svg ", '<svg style="width:100%;height:100%" ', 1)
-P.append(f'''<section class="page fecho">{L}
+pil = "".join(f'<div>{ic(i)}{t}</div>' for i, t in [("clock", "O que mudou chega antes da consulta"), ("repeat", "O combinado não se perde entre um retorno e outro"), ("stethoscope", "A frase dela está na tela na hora de prescrever"), ("sparkles", "Junto com o software que você já usa")])
+P.append(f'''<section class="page fecho" id="p10">{L}
   <h2>As quatro dores têm uma coisa em comum: o contexto da paciente <em>na hora certa</em>.</h2>
   <p class="lead">A gente está desenvolvendo uma camada que deixa esse contexto pronto antes de cada consulta, junto com o software que você já usa. Um grupo pequeno de nutricionistas está testando.</p>
+  <div class="pilares">{pil}</div>
   <div class="form2"><div class="qr">{qr}</div>
     <div><h3>Entre na lista de espera</h3><p class="small" style="font-size:9pt; margin-top:2mm">Leva um minuto. Aponte a câmera para o código ou toque no botão. A gente avisa quando abrir para o seu software.</p>
-      <a class="btn" href="{FORM}">Entrar na lista de espera</a></div></div>
-  <p class="link2">Este guia também tem uma versão interativa, com botão de copiar em cada mensagem e a sua semana montada com os seus dias: <a href="{GUIA}">abrir o guia interativo</a>.</p>
-  <div class="foot"><span>Funciona com qualquer software</span><span>cauly.co</span></div>
+      <a class="btn" href="{FORM}">Entrar na lista de espera{ic("arrow-right")}</a></div></div>
+  <div class="link2"><span class="bolha">{ic("mouse-pointer-click")}</span><span>Este guia também tem uma versão interativa, com botão de copiar em cada mensagem e a sua semana montada com os seus dias. <a href="{GUIA}">Abrir o guia interativo{ic("external-link")}</a></span></div>
+  <div class="foot"><a href="#p1">{ic("chevron-left")}Índice</a><span>cauly.co</span></div>
 </section>''')
 
 TOT = len(P)
 P = [re.sub(r"@@(\d+)@@", lambda m: f"{int(m.group(1)):02d} / {TOT:02d}", p) for p in P]
 doc = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Quatro dores do consultório · Cauly</title>
-<link rel="stylesheet" href="../../../brand/tokens.css"><style>{CSS}</style></head><body>{"".join(P)}</body></html>'''
+<link rel="stylesheet" href="../../../brand/tokens.css"><style>{CSS.replace("@@TILE@@", tile())}</style></head><body>{"".join(P)}</body></html>'''
 (AQUI / "guia.html").write_text(doc)
 print("ok", TOT, "páginas", NOME or "(sem nome)")
