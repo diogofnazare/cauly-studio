@@ -15,7 +15,8 @@ CAND = os.path.join(AQUI, "2026-11-04-candidatas-webdiet.csv")
 TEXTO = ("Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo algo que funciona junto com ele "
          "e mostra o contexto clínico da paciente ao lado do perfil dela. Quer ver?")
 # Abertura nova (pergunta o software). Fica vazia até o Diego escolher a versão 1, 2 ou 3; enquanto vazia,
-# o grupo E (nutri clínica, software desconhecido) não entra na fila. Quando preenchida, vale para A, B e E.
+# o grupo E (nutri clínica, software desconhecido) não entra na fila. A e B (já sabemos que usam o WebDiet)
+# continuam com TEXTO; E recebe TEXTO_SOFTWARE e só entra depois que A e B acabarem (pedido do Diego, 16/11).
 TEXTO_SOFTWARE = ""
 HOJE = ""   # dia da fila; definido em montar()
 norm = lambda x: x.strip().lstrip("@").lower()
@@ -60,7 +61,9 @@ def candidatas(usados):
                 continue
             vistos.add(h)
             (privados if "privado" in r.get("verificacao", "").lower() else abertos).append(r)
-    return abertos + privados
+    todos = abertos + privados
+    todos.sort(key=lambda r: r.get("grupo", "")[:1] == "E")   # E (abertura nova) só depois de acabar A e B
+    return todos
 
 
 def montar(dia, n=200, bloco=100):
@@ -82,7 +85,7 @@ def montar(dia, n=200, bloco=100):
         w.writerow(["ordem", "instagram", "link_perfil", "comentario", "mensagem", "status", "enviado_em", "bloco"])
         for i, r in enumerate(pega):
             h = norm(r["instagram"])
-            w.writerow([ini + i, "@" + h, f"https://www.instagram.com/{h}/", r.get("trecho_comentario", ""), TEXTO_SOFTWARE or TEXTO, "aguardando_aprovacao",
+            w.writerow([ini + i, "@" + h, f"https://www.instagram.com/{h}/", r.get("trecho_comentario", ""), (TEXTO_SOFTWARE if r.get("grupo", "")[:1] == "E" else TEXTO), "aguardando_aprovacao",
                         "", "manha" if i < bloco else "tarde"])
     resto = len(cand) - len(pega)
     print(os.path.basename(nome), f"{len(pega)} perfis ({min(bloco, len(pega))} manhã, {max(0, len(pega) - bloco)} tarde).",
