@@ -55,13 +55,15 @@
     }
   ],
   "legenda": {
-    "texto": "Ela te contou tudo. O lanche da noite veio num áudio, o remédio novo na porta, a rotina ficou na ficha. Cada pedaço é verdade, só que eles não se encontram na hora de montar o plano.\n\nA gente quer juntar esses pedaços antes do plano, e poucas nutris vão testar primeiro. Comenta PEDAÇOS e a gente te chama.",
+    "densidade": "enxuta",
+    "instagram": "Ela te contou tudo. Só que em pedaços.\n\nO lanche da noite veio num áudio, três dias depois da consulta. O remédio novo, ela contou já na porta. A rotina ficou anotada na ficha. Cada pedaço é verdade, só que eles não se encontram na hora de montar o plano, e aí o plano sai sem metade do que ela contou.\n\nA gente quer juntar esses pedaços antes do plano, e poucas nutris vão testar primeiro. Comenta PEDAÇOS e a gente te chama.",
     "hashtags": [
       "#nutricionista",
       "#nutricaoclinica",
       "#consultorionutricional",
       "#anamnese",
       "#planoalimentar"
-    ]
+    ],
+    "alt": "Carrossel de cinco imagens. Capa escura com a frase Ela te contou tudo, só que em pedaços. Depois, uma mão segurando um celular, uma mulher saindo por uma porta para a luz do sol e uma nutricionista escrevendo no caderno à noite sob a luminária, cada uma com um pedaço da história. No fim, um caderno aberto numa mesa clara com o convite para comentar PEDAÇOS."
   }
 }
