@@ -36,9 +36,9 @@ Leia antes: `docs/roteiro/regras.md`, `docs/roteiro/metodo.md` (seções 3 a 5),
 | Slide | Função | Exemplo (cena C01) |
 |---|---|---|
 | 1 | Gancho: a cena no instante em que começa | "A paciente que não aparecia há um ano marcou retorno." |
-| 2 a 4 | A cena anda, um momento por slide, sempre o que ela faz e vê | "Ela abre o WhatsApp. Depois o PDF do exame." → "Depois o formulário. Depois a anotação da primeira consulta." |
+| 2 a 4 | A cena anda, um momento por slide, sempre o que você faz e vê | "Você abre o WhatsApp. Depois o PDF do exame." → "Depois o formulário. Depois a anotação da primeira consulta." |
 | 5 | O custo, na paciente ou no cuidado | "A paciente chega em dez minutos. A história dela ainda está em quatro abas." |
-| 6 | A virada: nomear | "Toda nutri conhece a consulta antes da consulta." |
+| 6 | A virada: nomear | "Você conhece a consulta antes da consulta." |
 | 7 | Gesto | "Manda pra amiga que abre aba por aba antes do retorno." |
 Falha comum: slides que listam dores diferentes em vez de andar a mesma cena.
 

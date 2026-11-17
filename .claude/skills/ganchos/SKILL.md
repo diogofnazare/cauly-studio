@@ -55,7 +55,7 @@ Exemplo com C03 (questionário volta com "não tomo nada"; a medicação aparece
 | 3. O instante | Qual é o segundo em que algo muda? | "Na consulta, ela lembrou do remédio de manhã." | 1, 17 |
 | 4. A tensão | Que duas coisas verdadeiras brigam aqui? (`persona-profunda.md`, seção 4) | "O plano estava certo. Com o que ela sabia." | 5, 12 |
 | 5. A pergunta de memória | Que pergunta ela responde de cabeça, com um caso dela? | "Quantas pacientes escreveram 'não tomo nada' este mês?" | 11 |
-| 6. O retrato | Qual nutri exata vive isso? (`persona-profunda.md`, seção 1) | "Toda nutri que manda questionário antes da primeira consulta." | 15 |
+| 6. O retrato | Qual nutri exata vive isso? (`persona-profunda.md`, seção 1) | "Você que manda questionário antes da primeira consulta." | 15 |
 | 7. O custo na paciente | O que a paciente perde se ninguém perceber? | "O plano saiu com o café no horário do remédio." | 4, 10 |
 
 As lentes 3 e 4 costumam dar os ganchos mais fortes; a 6 é a que mais faz enviar. Se uma lente não rende nada, a cena
@@ -72,7 +72,8 @@ Os três primeiros são obrigatórios; falhou, reescreva antes de seguir.
 - [ ] O texto na tela afia a fala, não repete palavra por palavra.
 - [ ] Nasce de uma linha de `voz-da-nutri.md`, citada.
 - [ ] Uma nutri da persona diria isso, ou reconheceria a cena como dela.
-- [ ] A nutri não aparece descuidada; a paciente não é caricata.
+- [ ] Fala com "você" e nunca diz "a nutri" ou "toda nutri" (`regras.md`, seção 4).
+- [ ] "Você" nunca é sujeito de verbo de descuido; a paciente não é caricata.
 - [ ] Nenhum item da lista de proibidos de `regras.md`, seção 5.
 
 ## Anti-padrões
@@ -93,7 +94,7 @@ Os três primeiros são obrigatórios; falhou, reescreva antes de seguir.
 - Troque o abstrato pela palavra dela (`voz-da-nutri.md`, Vocabulário).
 - Ponha o objeto na frente: "O questionário..." em vez de "Quando a paciente responde o questionário...".
 - Diga a crença comum e quebre na frase seguinte (tipo 5 ou 12).
-- Nomeie a nutri exata: "Toda nutri que já atendeu um retorno depois de um ano...".
+- Chame a nutri exata pelo "você": "Se você já atendeu um retorno depois de um ano...".
 - Número só com fonte. Número de cena ("um ano", "três meses") vem da cena real, não inventado para soar preciso.
 
 Se três melhorias deixam o gancho morno, o tipo está errado: volte ao passo 3.

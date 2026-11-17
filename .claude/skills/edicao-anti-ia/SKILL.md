@@ -18,6 +18,9 @@ Pedido para mexer numa frase = mexa só naquela frase.
    frase, sem termo nosso ("contexto clínico", "fluxo").
 2. **Voz.** Soa como gente falando, do começo ao fim? Leia em voz alta. Não começa conversa e termina corporativo.
    Registro de `docs/roteiro/regras.md`, seção 4.
+   Tom (16/11): fala com "você", a Cauly é "a gente". Troque todo "a nutri", "ela" (nutricionista), "toda nutri",
+   "nutricionistas" por "você"; "a Cauly"/"nós da empresa" por "a gente". Confira que "você" nunca é sujeito de
+   esquecer, errar ou não perceber (`regras.md`, seção 4).
 3. **E daí?** Cada frase responde "e daí para ela?". Frase que só informa e não move a história ou o custo, sai.
 4. **Prova.** Toda afirmação é cena real (`voz-da-nutri.md`) ou tem fonte. Sem prova: suavize ou corte.
    Nunca invente número ou detalhe para parecer preciso; marque `[FALTA: ...]`.
@@ -32,7 +35,7 @@ Pedido para mexer numa frase = mexa só naquela frase.
 |---|---|---|
 | Revelação por contraste | "Não é falta de organização. É excesso de lugar." | Diga a segunda parte direto, com o motivo: "A informação está em cinco lugares." |
 | Lista de negações | "Sem caderno, sem aba, sem esquecer." | Diga o que acontece |
-| Frase que se arrasta | "Ela abre o plano, revisa tudo, garantindo que nada falte." | Termine na afirmação; o benefício ganha frase própria |
+| Frase que se arrasta | "Você abre o plano, revisa tudo, garantindo que nada falte." | Termine na afirmação; o benefício ganha frase própria |
 | Pergunta respondida | "O resultado? Um plano incompleto." | Apague a pergunta |
 | Revelação com dois-pontos | "O pior: ela nem percebe." | Frase normal |
 | Frase pronta | "No mundo de hoje", "a verdade é que", "e tá tudo bem", "imagine se" | Corte e comece pela cena |

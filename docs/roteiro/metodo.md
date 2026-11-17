@@ -68,7 +68,7 @@ antes do plano, um jeito de anotar o retorno, uma mensagem para a paciente que s
 ### Post estático (1 tela)
 | Parte | Conteúdo |
 |---|---|
-| Frase principal | Movimentos 1 e 4 juntos, até 12 palavras: a cena e o nome da dor. Ex.: "A paciente voltou depois de um ano. A nutri abriu aba por aba." |
+| Frase principal | Movimentos 1 e 4 juntos, até 12 palavras: a cena e o nome da dor. Ex.: "A paciente voltou depois de um ano. Você abriu aba por aba." |
 | Apoio (opcional) | Uma linha que dá o custo |
 | Legenda | Carrega os movimentos 2, 3 e 5 (densidade `enxuta`, `docs/legendas.md`) |
 

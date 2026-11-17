@@ -78,7 +78,8 @@ Pendências: autorização de fala, número sem fonte, mídia que falta, conteú
 - Gancho é cena ou fala que dói na primeira frase, nunca manchete. Diz a nutri ou o consultório nos 3 primeiros segundos.
 - Tudo que o gancho abre, o roteiro paga, e o fim volta à cena do começo (Reels "Dez anos", 07/11).
 - Uma cena, um momento. Dores encadeadas, nunca lista de dores soltas.
-- Paciente comum; nutri cuidadosa; o vilão é o caminho da informação.
+- Fala com "você"; a Cauly é "a gente"; nunca "a nutri" ou "toda nutri" no texto (Diego, 16/11).
+- Paciente comum; você (a nutri) cuidadosa; o vilão é o caminho da informação.
 - Sem nome de paciente; com duas pacientes, rótulos fixos ("a paciente nova", "a outra").
 - Sem relógio, sem consolo, sem motivacional, sem "trabalhe menos".
 - Metáfora só se fechar no fim e se a nutri estiver na mesma frase.
@@ -86,5 +87,4 @@ Pendências: autorização de fala, número sem fonte, mídia que falta, conteú
 - Mostrar uma versão, a melhor, com no máximo um gancho alternativo. Iterar seis vezes com o Diego é perda de tempo dele.
 
 ## Narração por IA
-Fora do padrão desde 17/11/2026. Só entra quando o Diego pedir para uma peça específica; nesse caso, narrador em terceira
-pessoa (Will, ElevenLabs) e as regras de `docs/narracao.md`. Voz humana (Diego ou nutri convidada) é o formato R3.
+Fora do padrão desde 17/11/2026. Só entra quando o Diego pedir para uma peça específica; nesse caso, narrador falando com "você" (tom de 16/11, `regras.md`, seção 4) (Will, ElevenLabs) e as regras de `docs/narracao.md`. Voz humana (Diego ou nutri convidada) é o formato R3.

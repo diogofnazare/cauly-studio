@@ -57,15 +57,39 @@ Regras de todo Reels:
   e tem dono. Pacotes de edição com memes ficam fora da peça.
 
 ## 4. Voz do texto
-- **Quem fala:** um observador próximo, em terceira pessoa ("ela abre aba por aba"), ou a segunda pessoa direta
-  ("você abre aba por aba") quando a peça é espelho. Nunca a nutri confessando descuido.
-- O fundador fala em primeira pessoa só em R3 e no pilar "gente construindo".
+**Tom: "você" e "a gente" (Diego, 16/11/2026, 22h41: "sempre falamos 'nutri...'; quero que seja mais no âmbito de
+você/nós, para criar uma conexão maior com quem assiste").** Vale para tela, legenda, capa, fecho e fala do R3.
+- **Quem assiste é "você".** A cena acontece com ela: "Você anotou o retorno na data certa." Nada de "a nutri",
+  "ela" (para a nutricionista), "toda nutri", "nutricionistas" no texto da peça.
+- **A Cauly é "a gente".** Quem fala é gente do time que ouviu, conversou e está construindo: "A gente ouviu isso
+  em quase toda conversa." "A gente está construindo isso com poucas nutricionistas." Nunca "a Cauly" em terceira
+  pessoa no texto (a marca aparece só na logo do fim).
+- **"Nós" de quem atende só na boca de quem atende:** a nutricionista da Cauly ou uma nutri convidada, em R3.
+  O time não finge ser nutricionista.
+- **Pertencimento sem rótulo:** em vez de "Toda nutri que já...", "Se você já...", "Você que manda questionário
+  antes da consulta...", "Quem atende retorno sabe..." (este último só quando "você" não couber).
+- **"Você" sem acusar.** A cena acontece com você; a falha é do caminho da informação. Pode: "Você anotou. A página
+  virou." Nunca: "Você esqueceu", "você errou", "você não percebeu". Verbo de descuido nunca tem "você" como sujeito.
+- **A paciente continua "a paciente"** (terceira pessoa, sem nome). Com "você" e "ela", "ela" é sempre a paciente.
+- **Onde "nutri" ainda aparece:** na destinatária do envio, porque é outra pessoa ("Manda pra amiga que..."; sem
+  "nutri" se a cena já diz quem é), em hashtag e na palavra de busca da legenda (nutricionista). Em nenhum outro lugar.
+- O fundador fala em primeira pessoa ("eu") só em R3 e no pilar "gente construindo".
+
+Como converter:
+| Antes | Agora |
+|---|---|
+| A nutri abre aba por aba antes do retorno. | Você abre aba por aba antes do retorno. |
+| Toda nutri que já atendeu um retorno depois de um ano... | Se você já atendeu um retorno depois de um ano... |
+| Ela gravou a consulta e voltou a digitar. | Você gravou a consulta e voltou a digitar. |
+| A nutri não soube. | Você não ficou sabendo. (a falha é do caminho, não sua) |
+| Estamos construindo isso com poucas nutris. | A gente está construindo isso com poucas nutricionistas. |
+| Manda pra amiga nutri que abre aba por aba. | Manda pra amiga que também abre aba por aba. |
 - **Sem nome de paciente** ("a paciente", "a paciente nova", "a outra"). Sem nome de nutri real na peça.
 - Palavras dela, não nossas: "o que a paciente me contou", nunca "contexto clínico", "fluxo", "otimizar",
   "produtividade", "gestão", "demandas" (`voz-da-nutri.md`, Vocabulário).
 - Frase completa, curta, que se diz em voz alta. "Pra", "tá", "né" só em fala de personagem.
 - Sem relógio ("às 21h"), sem consolo, sem motivacional, sem "trabalhe menos".
-- A nutri é boa e cuidadosa; o vilão é o caminho que a informação faz. A paciente é comum, nunca caricata.
+- Você (a nutri) é boa e cuidadosa; o vilão é o caminho que a informação faz. A paciente é comum, nunca caricata.
 - Sem emoji, sem exclamação, sem itálico, sem travessão. Número só com fonte, escrita na legenda.
 
 ## 5. Proibido (soa como IA)
@@ -85,7 +109,7 @@ Corte cada ocorrência (lista completa e como consertar: skill `edicao-anti-ia`)
 |---|---|---|
 | Direct (conversa) | dor + intenção curta + convite com motivo: "A gente está construindo isso com poucas nutris. Quer testar? Chama no direct." | Peça de dor com público frio; métrica do GTM |
 | Comentário | palavra com motivo: "Comenta RETORNO que a gente te manda as três perguntas." | R4 e peças úteis com material de verdade para mandar |
-| Envio | destinatária específica: "Manda pra amiga nutri que abre aba por aba antes do retorno." | Espelho e pertencimento |
+| Envio | destinatária específica: "Manda pra amiga que também abre aba por aba antes do retorno." | Espelho e pertencimento |
 | Salvar | "Salva pra usar no próximo retorno." | Útil, lista, roteiro de anamnese |
 
 "Comenta X" sem motivo não entra (Diego, 12/11). Nada de produto, preço, prazo ou vaga em número.
@@ -101,13 +125,12 @@ Lições do primeiro teste com a leitora-nutri (17/11):
   errado derruba a peça inteira (a leitora notou que mudar o horário do café não obriga a recalcular).
 - Frase esperta que pede segunda leitura sai ("fora de qualquer aba", "nenhum era o plano").
 - A história fecha: se a peça mostra uma busca, diz se ela achou. Custo em condicional ("se...") fica vago.
-- Segunda pessoa ("você abre...") aproxima mais que "a nutri" em peça de espelho.
 - O que ela precisa saber antes de qualquer gesto com a marca: o que é, se troca de sistema, se precisa digitar tudo de
   novo e quanto custa. Peça que não responde isso fecha com envio, não com direct.
 Lições do teste com o painel de três retratos (17/11, `docs/roteiro/testes/2026-11-17-teste-persona.md`):
 - O gancho que toca o trabalho dela (o plano que ela montou) parou as três leitoras; o que só nomeia a falha, não.
 - O mecanismo da cena (onde ela anota, se liga ou manda mensagem) não se inventa: errado, vira culpa dela.
-- "A nutri" em terceira pessoa soa como reportagem na peça de espelho; prefira "você".
+- "A nutri" em terceira pessoa soa como reportagem (virou regra do tom, seção 4).
 - Fecho de envio que recorta demais ("que anota no papel") soa como indireta para a amiga.
 Métrica que importa: conversa iniciada por nutricionista (meta do GTM: 30 por mês), depois envios por alcance.
 

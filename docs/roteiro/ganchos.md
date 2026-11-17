@@ -17,7 +17,7 @@ Como escrever e checar: skill `ganchos`. Teses completas: doc "20 teses de ganch
 | 11 | Pergunta | Pergunta que ela responde de cabeça com um número ou um sim | 1 e 2 |
 | 12 | Crença desafiada | Uma crença comum da profissão, desmontada com uma cena | 3 |
 | 13 | Valor prático | Promete uma coisa que ela usa amanhã | 2 e 3 |
-| 15 | Pertencimento | "Toda nutri que já..." (o Diego gosta muito) | 1 |
+| 15 | Pertencimento | "Se você já..." / "Você que..." (era "Toda nutri que já...", trocado pelo tom você/a gente em 16/11) | 1 |
 | 17 | Pico e fim | O pior momento logo antes do fecho; só com edição muito bem casada | 2 |
 | 18 | Narrador observa | Alguém de fora descreve, com empatia | 1 e 2 |
 | 19 | Voz de outra nutri | Uma frase real de nutri, com autorização | 1 a 3 |
@@ -35,19 +35,19 @@ segundos; marca no gancho; "ninguém te conta isso".
 |---|---|---|---|
 | A intolerância estava anotada. Só não estava na frente dela na hora de prescrever. | 1 | A | C04 |
 | A paciente que não aparecia há um ano marcou retorno. | 2 | A, C | C01 |
-| Toda nutri conhece a consulta antes da consulta. | 3 | A | C02, C18 |
+| Você conhece a consulta antes da consulta. | 3 | A | C02, C18 |
 | A consulta é a cada três meses. O que a paciente contou precisa durar três meses. | 4 | A, C | C09 |
 | A IA sugeriu sardinha no café da manhã. A conta estava certa. | 5 | A | C11 |
 | O questionário dizia "não tomo nada". | 1 | A | C03 |
 | Mesma paciente. Um plano feito com o questionário, outro depois que ela falou do remédio. | 10 | A | C03 |
 | Quantas abas você abre antes de um retorno? | 11 | A | C01, V02 |
-| Gravar a consulta parece resolver. Ela gravou, leu a transcrição e voltou a digitar. | 12 | A | C06 |
+| Gravar a consulta parece resolver. Você gravou, leu a transcrição e voltou a digitar. | 12 | A | C06 |
 | Três perguntas que fazem a medicação aparecer antes do plano. | 13 | A | C03 (as perguntas precisam vir de nutri real) |
-| Toda nutri que já atendeu um retorno depois de um ano sabe o que é abrir aba por aba. | 15 | A, C | C01 |
-| Ela não esqueceu a paciente. Só não sabia em qual aba estava a intolerância. | 18 | A | C04 |
+| Se você já atendeu um retorno depois de um ano, sabe o que é abrir aba por aba. | 15 | A, C | C01 |
+| Você não esqueceu a paciente. A intolerância estava em outra aba. | 18 | A | C04 |
 | O retorno era em quarenta dias. Caiu no esquecimento. | 4 | C | C07, V03 |
 | Ela não desistiu da dieta. Desanimou numa terça e ninguém viu. | 18 | C | C10, V04 |
-| Ela quer olhar para a paciente. A consulta pede que ela digite. | 5 | A | C05 |
+| Você quer olhar para a paciente. A consulta pede que você digite. | 5 | A | C05 |
 
 ## 3. Já usados em peças (não repetir a mesma frase)
 | Gancho | Peça | Data |

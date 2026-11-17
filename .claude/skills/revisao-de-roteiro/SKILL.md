@@ -60,7 +60,8 @@ Cena inventada ou "inspirada" demais: REFAZER.
 
 **9. A nutri nunca é descuidada.** A culpa é da rotina e de a informação ficar espalhada, nunca da nutri. Ela cuida e
 mesmo assim perde (Diego reprovou "fingiu que lembrava", "prometeu pra amanhã e mandou na sexta"). Paciente comum, nada
-caricato (nada de plantão de madrugada, paciente impossível). Pronome sempre com dono claro.
+caricato (nada de plantão de madrugada, paciente impossível). Pronome sempre com dono claro. Tom de 16/11: a peça fala com "você" e a Cauly é "a gente"; "a nutri" ou "toda nutri"
+no texto é furo, e "você" como sujeito de descuido ("você esqueceu") é furo grave (`regras.md`, seção 4).
 
 **10. Escopo e regras.** Uma das três dores como dona, nada de plataforma fora do pilar produto, sem emoji, sem
 exclamação, nenhum item da lista "soa como IA" de `regras.md`, seção 5.

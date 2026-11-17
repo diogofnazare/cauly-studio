@@ -42,7 +42,7 @@ estrutura de tempo) e a skill `ganchos`. Visual e som: `docs/padrao-uau.md`, se�
 ## Estruturas que geram envio (escolha uma)
 | Estrutura | Como fica na Cauly | Fecho |
 |---|---|---|
-| Favor para alguém específico | A peça é útil para uma colega que vive aquilo ("as três perguntas que fazem a medicação aparecer antes do plano") | "Manda pra amiga nutri que monta o plano antes de saber do remédio." |
+| Favor para alguém específico | A peça é útil para uma colega que vive aquilo ("as três perguntas que fazem a medicação aparecer antes do plano") | "Manda pra amiga que também monta o plano antes de saber do remédio." |
 | Isso é você | Espelho de uma cena que toda nutri reconhece numa colega ("aba por aba antes do retorno") | "Manda pra amiga que abre aba por aba." |
 | Validação | Confirma um incômodo que a colega sente e acha que é só dela ("ela não esqueceu, a informação estava longe") | "Manda pra quem acha que é falta de organização." |
 | Lista com nome | Útil curto com nome que se repete na conversa | "Salva" ou "Comenta RETORNO que a gente manda" |

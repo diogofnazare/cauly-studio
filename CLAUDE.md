@@ -14,7 +14,8 @@ de exames ou de outros temas. A Cauly aparece só na logo do fim e no convite. R
 
 ## Roteiro (Diego, 17/11/2026: vale acima de qualquer guia de copy antigo)
 Todo post, carrossel e Reels segue o método de cinco movimentos (parar, reconhecer, custo, virada, gesto) e nasce de
-uma fala ou cena real de nutricionista. **Reels não são mais focados em narração de IA**: formatos R1 a R5 (texto que
+uma fala ou cena real de nutricionista. **Tom (Diego, 16/11): fala com "você" e a Cauly é "a gente"; nunca "a nutri"
+ou "toda nutri" no texto da peça** (`docs/roteiro/regras.md`, seção 4). **Reels não são mais focados em narração de IA**: formatos R1 a R5 (texto que
 conta, cena encenada, voz de gente, útil com nome, produto na tela). Leia antes de escrever:
 `docs/roteiro/regras.md`, `docs/roteiro/metodo.md`, `docs/roteiro/voz-da-nutri.md`, `docs/roteiro/persona-profunda.md`
 (três retratos da nutri, linha do tempo da paciente, tensões) e `docs/roteiro/retencao.md` (como prender).

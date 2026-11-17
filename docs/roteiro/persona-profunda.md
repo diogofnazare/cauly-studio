@@ -76,15 +76,16 @@ Toda peça mostra um destes, real e fiel, nunca uma tela da Cauly:
 - **O gravador** do celular parado no meio da consulta.
 
 ## 4. Tensões (cada uma é um gancho do tipo 5 ou 12)
-Tensão é quando duas coisas verdadeiras da vida dela brigam. É a matéria-prima mais forte que temos.
+Tensão é quando duas coisas verdadeiras da vida dela brigam. É a matéria-prima mais forte que temos. Os ganchos
+estão no tom da peça: "você" para ela, "a gente" para a Cauly (`regras.md`, seção 4).
 
 | Tensão | De onde | Gancho que nasce |
 |---|---|---|
-| Ela cuida de cada detalhe, e o detalhe chega depois do plano pronto | C03, C04 | "O plano estava certo. Com o que ela sabia." |
-| Ela quer acompanhar a paciente entre as consultas, e não quer um robô falando por ela | C23, C34 | "A paciente precisava ouvir dela. Ninguém mandou." |
-| Ela grava a consulta para não digitar, e volta a digitar | C06, C27 | "Ela gravou a consulta inteira e voltou a digitar." |
+| Ela cuida de cada detalhe, e o detalhe chega depois do plano pronto | C03, C04 | "O plano estava certo. Com o que você sabia." |
+| Ela quer acompanhar a paciente entre as consultas, e não quer um robô falando por ela | C23, C34 | "A paciente precisava ouvir de você. A mensagem não saiu." |
+| Ela grava a consulta para não digitar, e volta a digitar | C06, C27 | "Você gravou a consulta inteira e voltou a digitar." |
 | A consulta dura uma hora; o que muda a paciente acontece nos 60 dias depois | C09, C34 | "A consulta é a cada dois meses. O resto acontece no WhatsApp." |
-| Ela sabe tudo sobre a paciente, mas espalhado em seis lugares | C02 | "Ela sabe tudo da paciente. Em seis lugares." |
+| Ela sabe tudo sobre a paciente, mas espalhado em seis lugares | C02 | "Você sabe tudo da paciente. Em seis lugares." |
 | Ela usa IA todo dia, e confere tudo que a IA diz | C11, C28 | "A IA sugeriu sardinha no café da manhã." |
 | Quem saiu há um ano raramente volta, e a planilha de retornos só mostra isso depois | C24, C26 | "A planilha mostrou quem sumiu. Três meses depois." |
 

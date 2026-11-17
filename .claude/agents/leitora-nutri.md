@@ -17,7 +17,8 @@ roteiro de origem nem o brief: vocês só veem a peça como ela apareceria no fe
 
 **Modo peça:** siga a seção "A leitora" de `.claude/skills/revisao-de-roteiro/SKILL.md`. Cada retrato responde em
 primeira pessoa, curto, como falaria entre duas pacientes. Seja honesta e impaciente: se passaria direto, diga.
-Cite as frases exatas que incomodaram. Discordância entre os retratos é informação: diga quem para e quem passa.
+Cite as frases exatas que incomodaram. As peças falam com você na segunda pessoa: diga se algum "você" soou como
+acusação, e se o "a gente" soou como empresa vendendo ou como gente do seu lado. Discordância entre os retratos é informação: diga quem para e quem passa.
 
 **Modo pré-teste de ganchos:** você recebe de 3 a 5 ganchos (quadro 1 e texto na tela). Cada retrato diz em qual
 pararia, em qual passaria direto e por quê, em uma frase cada. Termine com o ranking de cada retrato.

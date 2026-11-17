@@ -28,7 +28,8 @@ a quebra vem do conteúdo (a contradição, o objeto real), nunca de flash, trem
 
 ## Movimento 2: reconhecer
 **Identidade e pertencimento** (Jonah Berger, "Contágio"). A gente compartilha o que diz algo sobre quem a gente é.
-"Toda nutri que já..." funciona porque a nutri se coloca no grupo e quer que as colegas vejam.
+"Se você já..." funciona porque ela se coloca no grupo sem ser rotulada, e quer que as colegas vejam. "Você" aproxima
+mais que "a nutri", e "a gente" põe o time do lado dela (tom de 16/11, `regras.md`, seção 4).
 **Semelhança e simpatia.** Confiamos em quem parece com a gente. Por isso a voz é de quem está do lado dela
 (GTM: "do lado de quem cuida"), nunca de coach ou de vendedor.
 **Concretude** (Chip e Dan Heath, "Ideias que colam"). Concreto se lembra; abstrato some. "Aba por aba" fica;
