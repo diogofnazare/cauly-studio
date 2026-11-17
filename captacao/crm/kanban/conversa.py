@@ -43,6 +43,8 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 AUTO = re.compile(r"resposta autom[aá]tica|mensagem autom[aá]tica|retornarei|em breve (te )?retorn|obrigad[ao] pelo contato|no momento n[aã]o estou", re.I)
 NEG = re.compile(r"n[aã]o tenho interesse|sem interesse|n[aã]o quero|n[aã]o,? obrigad|n[aã]o me interessa|n[aã]o preciso|dispenso|n[aã]o tenho tempo pra isso|n[aã]o faz sentido", re.I)
 OUTRO = re.compile(r"dietbox|dietpro|diet ?pro|nutrium|dietsystem|avanutri|nutrisoft|nutricloud|calculadora|planilha|n[aã]o uso (o )?web ?diet|uso outr[oa]|n[aã]o uso nenhum|n[aã]o uso software|fa[cç]o (a m[aã]o|no papel|no word|no excel)", re.I)
+SAINDO = re.compile(r"migra[cç][aã]o|migrando|estou saindo do|vou sair do|trocando de (software|sistema|plataforma)|vou trocar de|mudando de (software|sistema|plataforma)", re.I)
+ADIAR = re.compile(r"f[eé]rias|licen[cç]a|na volta|quando eu voltar|volto (em|no|na|dia|s[oó])|m[eê]s que vem|pr[oó]ximo m[eê]s|em (dezembro|janeiro|fevereiro|mar[cç]o)|depois do (feriado|carnaval|natal|ano novo)", re.I)
 WEBDIET = re.compile(r"web ?diet", re.I)
 NAO_NUTRI = re.compile(r"estudante|ainda (estou|t[oô]) na faculdade|n[aã]o sou nutri|n[aã]o atendo mais", re.I)
 RECUSA = re.compile(r"n[aã]o (posso|consigo|d[aá]|vou conseguir)|esse hor[aá]rio n[aã]o|outro hor[aá]rio|tenho (paciente|consulta|atendimento)|estarei atendendo|amanh[aã] n[aã]o|ocupad", re.I)
@@ -97,6 +99,10 @@ def ler(txt, agora=None):
         return "auto", None
     if EMAIL.search(t):
         return "email", None          # o endereço nunca sai daqui: só o tipo
+    if SAINDO.search(t):
+        return "saindo", None         # grupo D: decisão do Diego
+    if ADIAR.search(t) and not NEG.search(t):
+        return "adiar", None
     if NEG.search(t):
         return "negativa", None
     if NAO_NUTRI.search(t):
@@ -338,6 +344,10 @@ def oferta(h, nome, agora, chave, evitar=None, a_partir=None, turno=None, perto=
 def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
     if passo in ("convite",):
         return "HUMANO", passo, "call já marcada; ela escreveu de novo"
+    if tipo == "saindo":
+        return "HUMANO", passo, "está migrando de software (grupo D)"
+    if tipo == "adiar":
+        return "HUMANO", passo, "pediu para falar mais adiante (férias, volta em tal data): responder combinando o retorno"
     if tipo == "negativa":
         return "ENVIAR", "agradecer", preenche(T["agradecer"], nome)
     if tipo == "nao_nutri":
