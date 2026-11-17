@@ -359,6 +359,10 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
             return "ALERTA", "convite", f"mandou o e-mail para {falar(quando, agora)}, mas o horário não está mais livre"
         reservar(quando, h, agora, firme=True)
         return "CONVITE", quando.strftime("%Y-%m-%d %H:%M"), preenche(T["confirmacao"], nome, falar(quando, agora))
+    if tipo == "propoe" and extra and dentro_da_regra(extra) and livre(extra, agora, h, so_firmes=True):
+        # Diego 17/11: ela pediu um horário que está livre na grade do calendário = a gente marca, em qualquer passo
+        reservar(extra, h, agora, firme=True)
+        return "ENVIAR", "aceita_proposta", preenche(T["aceita_proposta"], nome, falar(extra, agora))
     if passo in ("abertura", "nenhum", "fechamento", "agradecer", "outro"):
         if tipo in ("aceita", "webdiet", "outro") or (tipo == "pergunta" and extra == "como_e"):
             return "ENVIAR", "segunda", segunda_msg(nome, agora)
