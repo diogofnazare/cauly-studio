@@ -87,6 +87,15 @@ Corte cada ocorrência (lista completa e como consertar: skill `edicao-anti-ia`)
 | Salvar | "Salva pra usar no próximo retorno." | Útil, lista, roteiro de anamnese |
 
 "Comenta X" sem motivo não entra (Diego, 12/11). Nada de produto, preço, prazo ou vaga em número.
+
+Lições do primeiro teste com a leitora-nutri (17/11):
+- **Fecho de direct diz em uma frase o que estamos construindo**, como intenção e sem tela: "um lugar só para o que a
+  paciente conta, junto do sistema que você já usa". Antes do sim ela precisa entender o que é e saber que não troca
+  de sistema (`persona.json`, "antes_do_sim"). "Construindo isso" sem dono não serve.
+- Fecho de direct é nível 2 em diante; peça de nível 1 fecha com envio ou comentário.
+- Fecho de envio nomeia uma colega reconhecível pela cena ("a amiga que ouve 'não tomo nada'"), não "quem já passou por isso".
+- Nada que sugira preparo na última hora ("ela chega em dez minutos"): a nutri prepara na véspera ou no fim do dia.
+- Exemplo clínico que não está na cena de origem entra como pendência até uma nutri real confirmar.
 Métrica que importa: conversa iniciada por nutricionista (meta do GTM: 30 por mês), depois envios por alcance.
 
 ## 7. Processo (todo formato)
