@@ -1,0 +1,350 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Quatro dores do consultório · Cauly</title>
+<link rel="stylesheet" href="../../../brand/tokens.css"><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --ink:#0E0E0E; --ink-2:#20231E; --muted:#697064; --line:#E2E5DE; --moss:#606A57; --soft:#DDE3D7; --mist:#F4F5F1;
+  --wa-bg:#EFEAE2; --wa-out:#D9FDD3; --wa-time:#667781; --wa-tick:#53BDEB; }
+html, body { background:#FFFFFF; color:var(--ink); font-family:var(--sans); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.page { width:210mm; height:297mm; position:relative; overflow:hidden; page-break-after:always; padding:16mm 17mm 18mm; background:#FFFFFF; }
+.page:last-child { page-break-after:auto; }
+.top { display:flex; justify-content:space-between; align-items:center; }
+.lockup { display:flex; align-items:center; gap:2mm; font-family:var(--serif); font-size:13pt; }
+.lockup img { width:5.6mm; height:5.6mm; }
+.kick { font-size:7.4pt; font-weight:700; letter-spacing:1.5pt; text-transform:uppercase; color:var(--moss); }
+h1, h2, h3 { font-family:var(--serif); font-weight:400; letter-spacing:-.01em; }
+h2 { font-size:30pt; line-height:1.03; margin-top:6mm; }
+h2 em, h1 em { font-style:normal; color:var(--moss); }
+h3 { font-size:14pt; line-height:1.2; }
+.lead { font-size:10.4pt; line-height:1.5; color:var(--ink-2); margin-top:3mm; max-width:150mm; }
+.small { font-size:7.6pt; color:var(--muted); line-height:1.45; }
+.foot { position:absolute; left:17mm; right:17mm; bottom:9mm; display:flex; justify-content:space-between; font-size:7pt; color:var(--muted); }
+.fonte { position:absolute; left:17mm; right:17mm; bottom:14mm; font-size:6.4pt; color:var(--muted); line-height:1.4; }
+.num { display:flex; gap:5mm; align-items:baseline; border-top:.35mm solid var(--ink); padding-top:3.5mm; margin-top:6mm; }
+.num b { font-family:var(--serif); font-weight:400; font-size:34pt; line-height:1; color:var(--moss); flex:none; }
+.num p { font-size:9.4pt; line-height:1.45; color:var(--ink-2); }
+.num small { display:block; font-size:7pt; color:var(--muted); margin-top:1mm; }
+.two { display:grid; grid-template-columns:1fr 80mm; gap:9mm; margin-top:8mm; align-items:start; }
+.passos { display:grid; gap:4.6mm; }
+.passo { display:grid; grid-template-columns:7mm 1fr; gap:3mm; }
+.passo i { font-style:normal; width:7mm; height:7mm; border-radius:50%; background:var(--soft); color:var(--moss); font-weight:700; font-size:8.4pt; display:grid; place-items:center; }
+.passo b { display:block; font-size:10pt; }
+.passo p { font-size:9pt; line-height:1.45; color:var(--ink-2); margin-top:.6mm; }
+
+/* WhatsApp */
+.phone { width:76mm; border-radius:11mm; padding:2.4mm; background:#1B1C1A; }
+.screen { border-radius:9mm; overflow:hidden; background:var(--wa-bg); color:#111B21; font-family:"Helvetica Neue", Arial, sans-serif; display:flex; flex-direction:column; }
+.sb { display:flex; justify-content:space-between; padding:3mm 6mm 1mm; font-size:8pt; font-weight:600; background:#FFFFFF; }
+.wh { display:flex; align-items:center; gap:2.4mm; padding:1.4mm 3mm 2.4mm; background:#FFFFFF; border-bottom:.2mm solid #E9EDEF; }
+.wh svg { width:4.4mm; height:4.4mm; color:#54656F; }
+.wh img { width:8.4mm; height:8.4mm; border-radius:50%; object-fit:cover; }
+.wh b { display:block; font-size:9pt; font-weight:600; }
+.wh small { display:block; font-size:7pt; color:var(--wa-time); }
+.chat { padding:3mm 2.4mm; display:flex; flex-direction:column; gap:1.5mm; background-color:var(--wa-bg); background-image:radial-gradient(rgba(0,0,0,.035) .25mm, transparent .3mm); background-size:3.4mm 3.4mm; }
+.dt { align-self:center; background:#FFFFFF; color:var(--wa-time); font-size:6.8pt; padding:.9mm 2.4mm; border-radius:1.8mm; }
+.b { max-width:86%; padding:1.5mm 2mm 1mm 2.2mm; border-radius:1.8mm; font-size:8.1pt; line-height:1.36; box-shadow:0 .2mm .1mm rgba(11,20,26,.13); white-space:pre-wrap; }
+.b.in { align-self:flex-start; background:#FFFFFF; border-top-left-radius:0; }
+.b.out { align-self:flex-end; background:var(--wa-out); border-top-right-radius:0; }
+.b .t { float:right; margin:1.4mm 0 -.4mm 2.4mm; font-size:6.4pt; color:var(--wa-time); display:inline-flex; align-items:center; gap:.6mm; }
+.tk { width:3.6mm; height:2.4mm; color:var(--wa-tick); }
+.b.img { padding:.7mm; } .b.img img { display:block; width:46mm; border-radius:1.4mm; }
+.b.img .t { margin:1mm 1mm 0; }
+.auto { align-self:flex-end; font-size:6.4pt; color:var(--wa-time); }
+.ib { display:flex; align-items:center; gap:2mm; padding:2mm 2.4mm 3.4mm; background:#F0F2F5; }
+.ib span { flex:1; background:#FFFFFF; border-radius:5mm; padding:2mm 3.4mm; font-size:8pt; color:var(--wa-time); }
+.ib i { width:8.6mm; height:8.6mm; border-radius:50%; background:#00A884; display:grid; place-items:center; }
+.ib i svg { width:4mm; height:4mm; color:#FFFFFF; }
+
+/* navegador e formulário */
+.browser { border-radius:3mm; overflow:hidden; border:.25mm solid var(--line); margin-top:7mm; }
+.chrome { display:flex; align-items:center; gap:2.4mm; padding:2.4mm 3mm; background:var(--mist); border-bottom:.25mm solid var(--line); }
+.dots { display:flex; gap:1.4mm; } .dots i { width:2.4mm; height:2.4mm; border-radius:50%; background:#D3D7CF; }
+.url { flex:1; background:#FFFFFF; border:.25mm solid var(--line); border-radius:5mm; padding:1.2mm 3mm; font-size:7.6pt; color:var(--muted); }
+.form { padding:5mm; display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+.form .ft { grid-column:1 / -1; border:.25mm solid var(--line); border-top:1.4mm solid var(--moss); border-radius:2.4mm; padding:3.4mm 4mm; }
+.form .ft b { font-size:12pt; display:block; }
+.form .ft span { font-size:8pt; color:var(--muted); }
+.q { border:.25mm solid var(--line); border-radius:2.4mm; padding:3mm 3.4mm; font-size:8.4pt; }
+.q label { display:block; font-weight:600; margin-bottom:2mm; }
+.q .line { border-bottom:.25mm solid #C9CEC4; padding-bottom:1mm; color:var(--muted); font-size:8pt; }
+.escala { display:flex; gap:.9mm; }
+.escala span { width:5.2mm; height:5.2mm; border-radius:50%; border:.25mm solid var(--line); font-size:6.8pt; display:grid; place-items:center; }
+.escala span.on { background:var(--moss); color:#FFFFFF; border-color:var(--moss); }
+
+/* ficha */
+.ficha { margin-top:7mm; display:grid; grid-template-columns:repeat(5,1fr); gap:2.4mm; }
+.ficha div { border-top:.35mm solid var(--ink); padding-top:2mm; font-size:8.4pt; line-height:1.4; }
+.ficha small { display:block; font-size:6.8pt; font-weight:700; letter-spacing:1pt; color:var(--moss); margin-bottom:1mm; }
+
+/* retenção */
+.mom { display:grid; gap:2.6mm; }
+.mom div { display:grid; grid-template-columns:15mm 1fr; gap:3mm; border-top:.25mm solid var(--line); padding-top:2.6mm; }
+.mom small { font-size:7pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--moss); padding-top:.6mm; }
+.mom b { display:block; font-size:9.8pt; }
+.mom p { font-size:8.4pt; line-height:1.45; color:var(--ink-2); margin-top:.6mm; }
+.msgs { display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:7mm; }
+.msg { border-radius:3mm; background:var(--wa-bg); padding:3.4mm; }
+.msg .q2 { font-size:7pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--moss); margin-bottom:2mm; }
+.msg .b { max-width:100%; display:block; }
+.msg p { font-size:7.6pt; color:var(--ink-2); margin-top:2mm; line-height:1.4; }
+
+/* atendimento */
+.tempos { display:grid; grid-template-columns:5fr 10fr 20fr 5fr; gap:1.2mm; margin-top:7mm; }
+.tempos div { background:var(--soft); border-radius:2mm; padding:2.6mm 2.4mm; }
+.tempos div.hl { background:var(--moss); color:#FFFFFF; }
+.tempos b { display:block; font-size:9.4pt; } .tempos small { font-size:7.4pt; opacity:.8; }
+.falas { display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:4mm; }
+.fala { border:.25mm solid var(--line); border-radius:3mm; padding:4mm; }
+.fala b { font-size:9.6pt; }
+.fala ol { margin:2mm 0 0 4mm; font-size:8.6pt; line-height:1.5; display:grid; gap:1mm; }
+.fala p { font-size:7.8pt; color:var(--muted); margin-top:2mm; line-height:1.4; }
+.nota { border:.25mm solid var(--line); border-radius:3mm; padding:4mm 4.4mm; }
+.nota small { display:block; font-size:6.8pt; letter-spacing:1pt; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:2mm; }
+.nota p { font-size:9.6pt; line-height:1.5; }
+.nota p + p { margin-top:2mm; }
+.nota .se { color:var(--moss); font-weight:600; }
+.escreva { margin-top:3mm; display:grid; gap:5.2mm; }
+.escreva span { display:block; border-bottom:.3mm solid #C9CEC4; height:6mm; font-size:8.6pt; color:var(--muted); }
+.quote { border-left:1mm solid var(--moss); padding:2mm 0 2mm 4mm; font-family:var(--serif); font-size:15pt; line-height:1.25; margin-top:7mm; }
+.quote small { display:block; font-family:var(--sans); font-size:7.6pt; color:var(--muted); margin-top:1.6mm; }
+
+/* conteúdo */
+.data { font-family:var(--serif); font-size:52pt; line-height:1; color:var(--moss); margin-top:7mm; }
+.regras { display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:6mm; }
+.regras div { border:.25mm solid var(--line); border-radius:3mm; padding:4mm; }
+.regras ul { margin:2mm 0 0 4mm; font-size:8.8pt; line-height:1.5; color:var(--ink-2); }
+.check { display:grid; gap:2mm; margin-top:3mm; }
+.check div { display:flex; gap:3mm; align-items:center; border:.25mm solid var(--line); border-radius:2.4mm; padding:2.6mm 3.4mm; font-size:9pt; }
+.check i { width:4.2mm; height:4.2mm; border:.35mm solid var(--moss); border-radius:1mm; flex:none; }
+.pautas { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm 4mm; margin-top:4mm; }
+.pautas div { border-top:.3mm solid var(--ink); padding-top:2mm; font-size:9pt; line-height:1.35; }
+.pautas small { display:block; font-size:6.6pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--moss); margin-bottom:.6mm; }
+
+/* agenda */
+.agenda { border:.25mm solid var(--line); border-radius:3mm; overflow:hidden; margin-top:6mm; }
+.ag-top { display:flex; justify-content:space-between; align-items:center; padding:3mm 4mm; border-bottom:.25mm solid var(--line); font-size:9pt; }
+.ag-top b { font-size:11pt; }
+.ag { display:grid; grid-template-columns:9mm repeat(5,1fr); padding-top:2mm; }
+.ag .dh { padding:2mm; font-size:7.4pt; font-weight:700; letter-spacing:1pt; text-transform:uppercase; color:var(--muted); text-align:center; border-bottom:.25mm solid var(--line); }
+.ag .dh span { display:block; font-size:6.6pt; letter-spacing:0; text-transform:none; color:var(--moss); font-weight:600; }
+.hrs { position:relative; }
+.hrs span { position:absolute; right:1.4mm; font-size:6.4pt; color:var(--muted); transform:translateY(-50%); }
+.col { position:relative; height:150mm; border-left:.25mm solid var(--line); background:repeating-linear-gradient(180deg, var(--line) 0 .2mm, transparent .2mm 15mm); }
+.ev { position:absolute; left:.8mm; right:.8mm; border-radius:1.4mm; padding:1mm 1.4mm; font-size:6.6pt; line-height:1.25; overflow:hidden; }
+.ev b { display:block; font-size:6.9pt; }
+.ev.at { background:var(--moss); color:#FFFFFF; }
+.ev.pr { background:var(--soft); border-left:.8mm solid var(--moss); }
+.ev.wa { background:#E7F5EC; border-left:.8mm solid #00A884; }
+.ev.ge { background:var(--mist); border-left:.8mm solid #9AA192; }
+.ev.co { background:#FFFFFF; border:.25mm dashed var(--moss); }
+.ev.al { background:repeating-linear-gradient(135deg,#F7F8F5 0 1.4mm,#FFFFFF 1.4mm 2.8mm); color:var(--muted); }
+.resumo { display:flex; gap:5mm; flex-wrap:wrap; padding:3mm 4mm; border-top:.25mm solid var(--line); font-size:8pt; }
+.monte { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin-top:5mm; }
+.monte div { font-size:8.4pt; line-height:1.4; border-top:.3mm solid var(--ink); padding-top:2mm; }
+.monte b { display:block; font-family:var(--serif); font-weight:400; font-size:16pt; color:var(--moss); }
+
+/* capa */
+.capa h1 { font-size:54pt; line-height:.98; margin-top:28mm; }
+.capa .lead { font-size:12pt; margin-top:7mm; max-width:140mm; }
+.capa .para { margin-top:10mm; display:inline-block; padding:2.4mm 4mm; border-radius:6mm; background:var(--soft); color:var(--moss); font-size:9pt; font-weight:600; }
+.capa .idx { position:absolute; left:17mm; right:17mm; bottom:34mm; display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; }
+.capa .idx div { border-top:.5mm solid var(--ink); padding-top:3mm; }
+.capa .idx small { display:block; font-size:7pt; font-weight:700; letter-spacing:1pt; color:var(--moss); }
+.capa .idx b { display:block; font-size:11pt; margin-top:1.4mm; }
+.capa .idx span { display:block; font-size:8.2pt; color:var(--muted); margin-top:.8mm; line-height:1.35; }
+.capa .tem { margin-top:10mm; display:grid; grid-template-columns:repeat(3,auto); gap:6mm; justify-content:start; font-size:9pt; color:var(--ink-2); }
+.capa .tem b { font-family:var(--serif); font-weight:400; font-size:22pt; color:var(--moss); display:block; line-height:1; }
+.capa .art { position:absolute; right:17mm; top:62mm; }
+
+/* fecho */
+.fecho h2 { font-size:34pt; margin-top:40mm; max-width:160mm; }
+.fecho .lead { font-size:11.4pt; max-width:150mm; margin-top:6mm; }
+.fecho .form2 { display:grid; grid-template-columns:42mm 1fr; gap:8mm; align-items:center; margin-top:16mm; border-top:.35mm solid var(--ink); padding-top:8mm; }
+.fecho .qr { width:42mm; height:42mm; }
+.fecho .btn { display:inline-block; margin-top:4mm; background:var(--moss); color:#FFFFFF; font-weight:700; font-size:10.4pt; padding:3mm 6mm; border-radius:8mm; text-decoration:none; }
+.fecho .link2 { margin-top:10mm; font-size:9pt; color:var(--ink-2); }
+.fecho .link2 a { color:var(--moss); font-weight:600; }
+</style></head><body><section class="page capa"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div>
+  <div style="max-width:100mm">
+  <p class="kick" style="margin-top:22mm">Guia para nutricionistas clínicas</p>
+  <h1 style="margin-top:5mm">Quatro dores do consultório e o que fazer <em>amanhã</em></h1>
+  <p class="lead">Mensagens prontas para copiar, perguntas para a consulta e uma semana montada. Tudo baseado em estudos e no que mais funciona para quem atende.</p>
+  
+  <div class="tem"><div><b>9</b>mensagens prontas</div><div><b>11</b>perguntas para a consulta</div><div><b>1</b>semana montada</div></div>
+  </div>
+  <div class="art"><div class="phone"><div class="screen">
+  <div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+  <div class="wh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><img src="perfil-2.jpg" alt=""><div><b>Camila Martins</b><small>online</small></div></div>
+  <div class="chat"><div class="dt">Véspera do retorno</div><div class="b out">Oi, Camila. Amanhã às 15h é o nosso retorno. Você se comprometeu a levar o lanche da tarde pronto; traz como foi para a gente olhar junto.<span class="t">10:04<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><div class="b in">Levei todos os dias! Só sexta que não deu<span class="t">10:21</span></div><div class="b in img"><img src="prato.jpg" alt=""><span class="t">10:22</span></div></div>
+  <div class="ib"><span>Mensagem</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></div></div></div></div>
+  <div class="idx">
+    <div><small>01</small><b>Tempo</b><span>a consulta que cabe na hora</span></div>
+    <div><small>02</small><b>Retenção</b><span>mensagens que seguram a paciente</span></div>
+    <div><small>03</small><b>Atendimento</b><span>perguntas que fazem ela lembrar</span></div>
+    <div><small>04</small><b>Conteúdo</b><span>o que muda em 2027</span></div>
+  </div>
+  <div class="foot"><span>Funciona com qualquer software</span><span>cauly.co</span></div>
+</section><section class="page"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><span class="kick">01 · Tempo</span></div>
+  <h2>A consulta que <em>cabe</em> na hora</h2>
+  <p class="lead">O que chega pronto antes da consulta é tempo que você não gasta digitando durante. Nos vídeos de consulta mais vistos do YouTube, o comentário mais curtido é de quem demora demais para atender.</p>
+  <div class="num"><b>24%</b><p>menos faltas com um único lembrete por WhatsApp na véspera, num levantamento com 475 mil consultas.<small>Preprint medRxiv, 2026, Buenos Aires. Dado preliminar.</small></p></div>
+  <div class="two">
+    <div class="passos">
+      <div class="passo"><i>1</i><div><b>Dois dias antes: confirmação com questionário</b><p>Ela responde em três minutos o que mudou, e você chega sabendo por onde começar.</p></div></div>
+      <div class="passo"><i>2</i><div><b>Duas opções de troca na mesma mensagem</b><p>Quem não pode vir remarca na hora, em vez de sumir no dia.</p></div></div>
+      <div class="passo"><i>3</i><div><b>Plano a partir de modelo</b><p>Guarde os três planos que você mais monta: quem come fora, quem acorda cedo, quem trabalha em turno. Parta deles, mude só o que a consulta pediu e entregue uma lista de substituição por grupo.</p></div></div>
+      <div class="passo"><i>4</i><div><b>WhatsApp em duas janelas</b><p>Resposta automática avisando que você responde às 13h e às 17h30.</p></div></div>
+    </div>
+    <div><div class="phone"><div class="screen">
+  <div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+  <div class="wh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><img src="perfil-1.jpg" alt=""><div><b>Mariana Alves</b><small>online</small></div></div>
+  <div class="chat"><div class="dt">Segunda</div><div class="b out">Oi, Mariana, tudo bem? Aqui é [seu nome]. Confirmando sua consulta de quarta às 15h. Para a gente aproveitar melhor o tempo, me responde este questionário rápido até terça: seu-formulario.com/pre-consulta. Se precisar trocar, tenho quinta às 10h ou sexta às 14h.<span class="t">10:05<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><div class="b in">Oi! Confirmado sim. Já respondi o questionário<span class="t">10:12</span></div><div class="dt">Hoje</div><div class="b in">Bom dia, posso trocar a banana do lanche por outra fruta?<span class="t">08:47</span></div><div class="b out">Oi, obrigada pela mensagem. Eu respondo todas às 13h e às 17h30. Se for algo urgente sobre o seu plano, escreva URGENTE no começo.<span class="t">08:47<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><div class="auto">resposta automática</div></div>
+  <div class="ib"><span>Mensagem</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></div></div></div></div>
+  </div>
+  <div class="fonte">Fontes: lembretes reduzem faltas em 61 estudos (BMC Health Services Research, 2023); lembrete por WhatsApp cerca de 24 h antes, risco relativo 0,76 (medRxiv, 2026). Dicas: vídeos de consulta e de plano alimentar com mais views e comentários no YouTube, levantados pela Cauly em 17/11/2026.</div>
+  <div class="foot"><span>Tempo</span><span>02 / 10</span></div>
+</section><section class="page"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><span class="kick">01 · Tempo</span></div>
+  <h2>O questionário que ela recebe</h2>
+  <p class="lead">Seis perguntas, três minutos para ela. Monte no formulário que você já usa e mande o link junto com a confirmação.</p>
+  <div class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">seu-formulario.com/pre-consulta</div></div>
+    <div class="form">
+      <div class="ft"><b>Antes da sua consulta</b><span>Leva três minutos. Assim a consulta rende mais.</span></div>
+      <div class="q"><label>1. O que mudou desde a última consulta?</label><div class="line">Comecei a treinar de manhã e o almoço mudou de horário</div></div>
+      <div class="q"><label>2. O que foi mais fácil de seguir?</label><div class="line">O café da manhã</div></div>
+      <div class="q"><label>3. O que não coube na sua rotina?</label><div class="line">O lanche da tarde no trabalho</div></div>
+      <div class="q"><label>4. Fez algum exame novo? Pode anexar a foto.</label><div class="line">exame-outubro.jpg</div></div>
+      <div class="q"><label>5. De 0 a 10, como está o seu sono?</label><div class="escala"><span class="">0</span><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="on">6</span><span class="">7</span><span class="">8</span><span class="">9</span><span class="">10</span></div></div>
+      <div class="q"><label>6. O que você quer resolver nesta consulta?</label><div class="line">Parar de chegar morrendo de fome no jantar</div></div>
+    </div>
+  </div>
+  <h3 style="margin-top:12mm">Ficha fechada em 10 minutos</h3>
+  <p class="lead" style="margin-top:2mm">Cinco campos, preenchidos antes de chamar a próxima paciente.</p>
+  <div class="ficha">
+    <div><small>1</small>O que ela contou, com as palavras dela</div>
+    <div><small>2</small>O que mudou: peso, exame, sintoma</div>
+    <div><small>3</small>O que vocês combinaram</div>
+    <div><small>4</small>O que checar no próximo retorno</div>
+    <div><small>5</small>O que ficou pendente com você</div>
+  </div>
+  <div class="fonte">O comentário mais curtido do vídeo de passo a passo da consulta (51 mil views) é de quem demora muito para atender; outro diz que o questionário antes da consulta “facilita muito a minha vida”. Pesquisa Cauly no YouTube, 17/11/2026.</div>
+  <div class="foot"><span>Tempo</span><span>03 / 10</span></div>
+</section><section class="page"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><span class="kick">02 · Retenção</span></div>
+  <h2>Os momentos em que ela <em>some</em></h2>
+  <p class="lead">Ela costuma desistir entre o primeiro e o terceiro retorno. Para cada momento, uma mensagem curta, pessoal e com data.</p>
+  <div class="num"><b>17,7%</b><p>dos pacientes chegaram ao 2º retorno num ambulatório de nutrição clínica com 872 pacientes. No 1º retorno, foram 67,4%.<small>Estudo brasileiro em ambulatório universitário. É um estudo, não a média do país.</small></p></div>
+  <div class="two">
+    <div class="mom">
+      <div><small>Dia 0</small><span><b>Retorno marcado antes de sair</b><p>A dica mais validada da pesquisa: a adesão subiu quando a nutri passou a marcar o próximo encontro na consulta e explicar que é um processo.</p></span></div>
+      <div><small>Dia 1</small><span><b>Resumo do combinado</b><p>Por escrito, para ela consultar durante a semana.</p></span></div>
+      <div><small>Dia 7</small><span><b>Check-in da semana</b><p>Uma pergunta aberta rende mais que “tudo certo?”.</p></span></div>
+      <div><small>Dia 13</small><span><b>Véspera, com o compromisso dela</b><p>Citar o compromisso reduziu faltas de 21,1% para 14,2% num teste de mensagens.</p></span></div>
+      <div><small>Dia 30</small><span><b>Quando ela começa a sumir</b><p>Parou de mandar foto, remarcou duas vezes, só responde “tudo certo”.</p></span></div>
+      <div><small>Dia 45</small><span><b>Retorno vencido</b><p>Duas opções concretas, sem culpa.</p></span></div>
+    </div>
+    <div><div class="phone"><div class="screen">
+  <div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+  <div class="wh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><img src="perfil-2.jpg" alt=""><div><b>Camila Martins</b><small>online</small></div></div>
+  <div class="chat"><div class="dt">Dia 1</div><div class="b out">Camila, o resumo do que combinamos:
+1) café da manhã com proteína
+2) lanche da tarde pronto na bolsa
+3) jantar até as 20h
+Se algo não couber na semana, me conta que a gente ajusta antes do retorno.<span class="t">18:30<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><div class="dt">Dia 7</div><div class="b out">Oi, Camila. Uma semana de plano: o que está sendo mais fácil e o que está pesando?<span class="t">10:02<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><div class="b in">O café da manhã está ótimo. O lanche da tarde eu ainda esqueço<span class="t">10:20</span></div></div>
+  <div class="ib"><span>Mensagem</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></div></div></div></div>
+  </div>
+  <div class="fonte">Fontes: adesão às consultas de retorno em ambulatório universitário de nutrição clínica (Dialnet); teste A/B de mensagens da Clalit Health Services (PMC7310733); mensagens entre consultas, 2,28 kg a mais de perda de peso que o controle em 12 ensaios (Skinner et al., Obesity Reviews, 2020). Dica do Dia 0: comentário mais curtido do vídeo “O que fazer na consulta de retorno?”, Annie Bello.</div>
+  <div class="foot"><span>Retenção</span><span>04 / 10</span></div>
+</section><section class="page"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><span class="kick">02 · Retenção</span></div>
+  <h2>Seis mensagens para <em>copiar</em></h2>
+  <p class="lead">Troque o que está entre colchetes e mande. Mensagens entre consultas ajudaram as pacientes a perder mais peso em 12 ensaios clínicos.</p>
+  <div class="msgs"><div class="msg"><div class="q2">Antes de ela sair</div><div class="b out">Combinado então: nosso próximo encontro é dia 2, às 15h. É nele que a gente ajusta o que não coube na sua rotina.<span class="t">10:01<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><p>Fale na consulta e mande por escrito logo depois.</p></div><div class="msg"><div class="q2">Dia seguinte</div><div class="b out">[Nome], o resumo do que combinamos: 1) [meta 1] 2) [meta 2] 3) [meta 3]. Se algo não couber na semana, me conta que a gente ajusta antes do retorno.
+[seu nome]<span class="t">10:02<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><p>Até 80% do que é dito na consulta pode ser esquecido.</p></div><div class="msg"><div class="q2">Dia 7</div><div class="b out">Oi, [nome]. Uma semana de plano: o que está sendo mais fácil e o que está pesando?<span class="t">10:03<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><p>Se ela mandar foto, responda a foto antes de qualquer outra coisa.</p></div><div class="msg"><div class="q2">Véspera do retorno</div><div class="b out">Oi, [nome]. Amanhã às [hora] é o nosso retorno. Você se comprometeu a [meta dela]; traz como foi para a gente olhar junto.<span class="t">10:04<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><p>Use a meta com as palavras que ela usou.</p></div><div class="msg"><div class="q2">Quando ela começa a sumir</div><div class="b out">Oi, [nome], lembrei de você porque falamos de [algo que ela contou]. Como estão as coisas? Se a rotina apertou, a gente simplifica o plano para essa fase.
+[seu nome]<span class="t">10:05<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><p>Cite algo pessoal: a viagem, o filho, o trabalho novo.</p></div><div class="msg"><div class="q2">Retorno vencido</div><div class="b out">Oi, [nome]. Seu retorno ficou para trás, e tudo bem. Tenho [opção 1] ou [opção 2] esta semana. Qual fica melhor para você?<span class="t">10:06<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div><p>Duas opções são mais fáceis de responder que “quando você pode?”.</p></div></div>
+  <div class="fonte">Na versão on-line do guia, cada mensagem tem um botão de copiar: https://claude.ai/artifact/HM1Ms2w2NhDNk4Bnx8nsm3</div>
+  <div class="foot"><span>Retenção</span><span>05 / 10</span></div>
+</section><section class="page"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><span class="kick">03 · Atendimento</span></div>
+  <h2>Perguntas que fazem ela se sentir <em>lembrada</em></h2>
+  <p class="lead">Um retorno de 40 minutos em quatro tempos, com o que perguntar em cada um.</p>
+  <div class="num"><b>80%</b><p>do que é dito numa consulta pode ser esquecido logo depois, e quase metade do que fica é lembrado errado.<small>Kessels, 2003, citado pela AHRQ, agência de qualidade em saúde dos EUA.</small></p></div>
+  <div class="tempos"><div class=""><b>Abrir</b><small>5 min</small></div><div class=""><b>Revisar</b><small>10 min</small></div><div class="hl"><b>Ajustar</b><small>20 min</small></div><div class=""><b>Fechar</b><small>5 min</small></div></div>
+  <div class="falas"><div class="fala"><b>Abrir · 5 min</b><ol><li>Da última vez você me contou que [frase dela]. Como ficou isso?</li><li>O que mudou desde o nosso último encontro?</li></ol><p>Leia a ficha dela cinco minutos antes de chamar.</p></div><div class="fala"><b>Revisar · 10 min</b><ol><li>De 0 a 10, quanto o plano coube na sua semana?</li><li>O que foi mais fácil? O que pesou?</li><li>Exame novo: o que é, o que mudou, o que fazer.</li></ol><p>Ponha o exame novo ao lado do anterior antes da consulta.</p></div><div class="fala"><b>Ajustar · 20 min</b><ol><li>Se a gente mudasse uma coisa só hoje, qual seria?</li><li>O que pode dar errado nessa semana? E se acontecer, o que você faz?</li></ol><p>Anote só as frases dela, com as palavras dela.</p></div><div class="fala"><b>Fechar · 5 min</b><ol><li>O que muda a partir de amanhã: uma coisa só.</li><li>O que observar até o retorno.</li><li>A data do próximo encontro, já marcada.</li></ol><p>Termine com a pergunta de checagem.</p></div></div>
+  <div class="quote">“Esqueça o computador. Foque 100% da sua atenção no paciente enquanto ele fala.”<small>Annie Bello, no vídeo de atendimento nutricional com 65 mil views.</small></div>
+  <div class="fonte">Fontes: AHRQ, Teach-Back; Kessels, 2003. Roteiros de consulta mais vistos e comentados no YouTube, levantados pela Cauly em 17/11/2026.</div>
+  <div class="foot"><span>Atendimento</span><span>06 / 10</span></div>
+</section><section class="page"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><span class="kick">03 · Atendimento</span></div>
+  <h2>Antes de encerrar</h2>
+  <p class="lead">Duas ferramentas para ela sair lembrando do plano: a pergunta de checagem e um plano “se… então”, escrito por ela.</p>
+  <div class="two" style="grid-template-columns:1fr 1fr">
+    <div>
+      <h3>A pergunta de checagem</h3>
+      <div class="msg" style="margin-top:4mm"><div class="b out">Para eu ter certeza de que expliquei bem: como você vai fazer no almoço do trabalho a partir de amanhã?<span class="t">15:38<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg></span></div></div>
+      <div class="num" style="margin-top:6mm"><b>82%</b><p>de lembrança quando a paciente repete o plano com as palavras dela, contra 69% sem a pergunta.<small>Estudo EM-TeBa, International Journal of Emergency Medicine, 2020.</small></p></div>
+    </div>
+    <div>
+      <h3>Plano “se… então”</h3>
+      <div class="nota" style="margin-top:4mm"><small>Resumo da consulta · Mariana</small>
+        <p><span class="se">Se</span> eu chegar com fome depois das 19h, <span class="se">então</span> como o lanche que deixei pronto antes de sair.</p>
+        <p><span class="se">Se</span> esquecer a marmita, <span class="se">então</span> peço prato feito com arroz, feijão, proteína e salada.</p>
+        <p><span class="se">Se</span> tiver almoço de família no domingo, <span class="se">então</span> começo pelo prato de salada.</p>
+      </div>
+      <p class="small" style="margin-top:3mm">Planos simples e específicos funcionam melhor que planos complexos, numa análise de 70 intervenções.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:12mm">Escreva com ela</h3>
+  <div class="escreva">
+    <span>Se ………………………………………………………… então ……………………………………………………………</span>
+    <span>Se ………………………………………………………… então ……………………………………………………………</span>
+    <span>Se ………………………………………………………… então ……………………………………………………………</span>
+  </div>
+  <h3 style="margin-top:12mm">Fechamento em três linhas</h3>
+  <div class="ficha" style="grid-template-columns:repeat(3,1fr)">
+    <div><small>1</small>O que muda a partir de amanhã: uma coisa só</div>
+    <div><small>2</small>O que ela vai observar até o retorno</div>
+    <div><small>3</small>A data do próximo encontro, já marcada</div>
+  </div>
+  <div class="fonte">Fontes: EM-TeBa (2020); Carrero et al., 2019, planos “se… então” para alimentação saudável (70 intervenções); Adriaanse et al., 2011.</div>
+  <div class="foot"><span>Atendimento</span><span>07 / 10</span></div>
+</section><section class="page"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><span class="kick">04 · Conteúdo</span></div>
+  <h2>O que muda no Instagram em <em>2027</em></h2>
+  <p class="lead">O novo Código de Ética e de Conduta dos nutricionistas (Resolução CFN 856/2026) entra em vigor depois do adiamento da Resolução CFN 858/2026. Dá tempo de ajustar o perfil com calma.</p>
+  <div class="data">23 jan 2027</div>
+  <div class="regras">
+    <div><h3>Não poste</h3><ul><li>Antes e depois de paciente</li><li>Promessa de resultado, como “perca 5 kg em 30 dias”</li><li>Imagem ou dados de quem você atende sem autorização</li></ul></div>
+    <div><h3>Pede mais cuidado</h3><ul><li>Parceria ou marca declarada em todo post</li><li>Conteúdo feito com IA: o novo código tem uma seção sobre isso</li><li>O perfil vale como consultório para as regras</li></ul></div>
+  </div>
+  <div class="two" style="grid-template-columns:1fr 1fr; margin-top:9mm">
+    <div><h3>Antes de publicar</h3><div class="check">
+      <div><i></i>O post ensina algo que ela pode usar hoje</div><div><i></i>Não aparece paciente nem dado dela</div>
+      <div><i></i>Não promete resultado</div><div><i></i>Marca ou parceria está declarada</div><div><i></i>Se usou IA, isso está claro</div></div></div>
+    <div><h3>Uma tarde por semana</h3><div class="mom" style="margin-top:3mm">
+      <div><small>Semana</small><span><p>Anote as perguntas que as pacientes repetem.</p></span></div>
+      <div><small>Tarde</small><span><p>Escolha três e grave tudo em sequência. Edite e agende de uma vez.</p></span></div>
+      <div><small>Formato</small><span><p>Carrossel para quem salva; Reels para chegar em quem ainda não te segue.</p></span></div></div></div>
+  </div>
+  <h3 style="margin-top:9mm">Seis pautas tiradas do próprio consultório</h3>
+  <div class="pautas">
+    <div><small>Carrossel</small>O que eu pergunto antes de montar o seu plano</div><div><small>Reels</small>Por que eu peço seus exames antigos</div>
+    <div><small>Carrossel</small>O que acontece entre uma consulta e outra</div><div><small>Reels</small>Como ler um rótulo em 10 segundos</div>
+    <div><small>Carrossel</small>O que fazer quando a semana sai do plano</div><div><small>Reels</small>A dúvida da semana no consultório</div>
+  </div>
+  <div class="fonte">Resumo a partir do CFN (Código de Ética e de Conduta do Nutricionista; Resoluções 856/2026 e 858/2026), Exame e Metrópoles (2026). O texto oficial em cfn.org.br é o que vale. Engajamento: Socialinsider, benchmarks do Instagram 2026.</div>
+  <div class="foot"><span>Conteúdo</span><span>08 / 10</span></div>
+</section><section class="page"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><span class="kick">Para fechar · Sua semana</span></div>
+  <h2>As quatro dores numa <em>semana só</em></h2>
+  <p class="lead">Exemplo para quem atende terça e quinta: os planos no dia seguinte a cada atendimento, o WhatsApp em duas janelas e uma manhã para conteúdo.</p>
+  <div class="agenda"><div class="ag-top"><b>Agenda da semana</b><span>consultas de 50 min + 10 min de ficha</span></div>
+    <div class="ag"><div class="dh"></div><div class="dh">Seg<span>gestão</span></div><div class="dh">Ter<span>atende</span></div><div class="dh">Qua<span>planos</span></div><div class="dh">Qui<span>atende</span></div><div class="dh">Sex<span>planos</span></div><div class="hrs"><span style="top:0mm">8h</span><span style="top:15mm">9h</span><span style="top:30mm">10h</span><span style="top:45mm">11h</span><span style="top:60mm">12h</span><span style="top:75mm">13h</span><span style="top:90mm">14h</span><span style="top:105mm">15h</span><span style="top:120mm">16h</span><span style="top:135mm">17h</span><span style="top:150mm">18h</span></div><div class="col"><div class="ev al" style="top:60.3mm;height:17.9mm"><b>Almoço</b></div><div class="ev wa" style="top:79.0mm;height:6.7mm"><b>WhatsApp</b></div><div class="ev wa" style="top:142.8mm;height:6.7mm"><b>WhatsApp</b>confirmar ter</div><div class="ev ge" style="top:0.3mm;height:29.2mm"><b>Gestão</b>agenda, cobranças, e-mails</div><div class="ev co" style="top:30.3mm;height:29.2mm"><b>Gravar conteúdo</b>os posts da semana</div><div class="ev co" style="top:90.3mm;height:29.2mm"><b>Editar conteúdo</b>cortar, legendar, agendar</div><div class="ev ge" style="top:120.3mm;height:21.7mm"><b>Comentários e directs</b></div></div><div class="col"><div class="ev al" style="top:60.3mm;height:17.9mm"><b>Almoço</b></div><div class="ev wa" style="top:79.0mm;height:6.7mm"><b>WhatsApp</b></div><div class="ev wa" style="top:142.8mm;height:6.7mm"><b>WhatsApp</b>confirmar qua</div><div class="ev at" style="top:0.3mm;height:59.2mm"><b>Consultas</b>4 · 50 min + ficha</div><div class="ev at" style="top:90.3mm;height:44.2mm"><b>Consultas</b>3 · 50 min + ficha</div><div class="ev ge" style="top:135.3mm;height:6.7mm"><b>Fichas</b></div></div><div class="col"><div class="ev al" style="top:60.3mm;height:17.9mm"><b>Almoço</b></div><div class="ev wa" style="top:79.0mm;height:6.7mm"><b>WhatsApp</b></div><div class="ev wa" style="top:142.8mm;height:6.7mm"><b>WhatsApp</b>confirmar qui</div><div class="ev pr" style="top:0.3mm;height:44.2mm"><b>Montar os planos</b>das pacientes de terça</div><div class="ev pr" style="top:45.3mm;height:14.2mm"><b>Enviar os planos</b>com um áudio curto</div><div class="ev pr" style="top:90.3mm;height:51.7mm"><b>Planos e ajustes</b>retornos da semana</div></div><div class="col"><div class="ev al" style="top:60.3mm;height:17.9mm"><b>Almoço</b></div><div class="ev wa" style="top:79.0mm;height:6.7mm"><b>WhatsApp</b></div><div class="ev wa" style="top:142.8mm;height:6.7mm"><b>WhatsApp</b>confirmar sex</div><div class="ev at" style="top:0.3mm;height:59.2mm"><b>Consultas</b>4 · 50 min + ficha</div><div class="ev at" style="top:90.3mm;height:44.2mm"><b>Consultas</b>3 · 50 min + ficha</div><div class="ev ge" style="top:135.3mm;height:6.7mm"><b>Fichas</b></div></div><div class="col"><div class="ev al" style="top:60.3mm;height:17.9mm"><b>Almoço</b></div><div class="ev wa" style="top:79.0mm;height:6.7mm"><b>WhatsApp</b></div><div class="ev wa" style="top:142.8mm;height:6.7mm"><b>WhatsApp</b>fechar a semana</div><div class="ev pr" style="top:0.3mm;height:44.2mm"><b>Montar os planos</b>das pacientes de quinta</div><div class="ev pr" style="top:45.3mm;height:14.2mm"><b>Enviar os planos</b></div><div class="ev ge" style="top:90.3mm;height:51.7mm"><b>Retenção e fechamento</b>quem está sumindo, recibos, próxima semana</div></div></div>
+    <div class="resumo"><span>Atender <b>14h</b></span><span>Planos <b>11,5h</b></span><span>Gestão e retenção <b>8h</b></span><span>WhatsApp <b>7,5h</b></span><span>Conteúdo <b>4h</b></span></div>
+  </div>
+  <div class="monte">
+    <div><b>1</b>Marque os dias em que você atende</div><div><b>2</b>No dia seguinte a cada um, um bloco para os planos</div>
+    <div><b>3</b>Almoço e duas janelas fixas de WhatsApp</div><div><b>4</b>Gestão, retenção e conteúdo no que sobrar</div>
+  </div>
+  <div class="foot"><span>Sua semana</span><span>09 / 10</span></div>
+</section><section class="page fecho"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div>
+  <h2>As quatro dores têm uma coisa em comum: o contexto da paciente <em>na hora certa</em>.</h2>
+  <p class="lead">A gente está desenvolvendo uma camada que deixa esse contexto pronto antes de cada consulta, junto com o software que você já usa. Um grupo pequeno de nutricionistas está testando.</p>
+  <div class="form2"><div class="qr"><svg style="width:100%;height:100%" width="41mm" height="41mm" version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM9,0H10V1H9zM10,0H11V1H10zM11,0H12V1H11zM16,0H17V1H16zM21,0H22V1H21zM22,0H23V1H22zM26,0H27V1H26zM27,0H28V1H27zM29,0H30V1H29zM30,0H31V1H30zM34,0H35V1H34zM35,0H36V1H35zM36,0H37V1H36zM37,0H38V1H37zM38,0H39V1H38zM39,0H40V1H39zM40,0H41V1H40zM0,1H1V2H0zM6,1H7V2H6zM8,1H9V2H8zM9,1H10V2H9zM13,1H14V2H13zM15,1H16V2H15zM16,1H17V2H16zM17,1H18V2H17zM20,1H21V2H20zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM30,1H31V2H30zM34,1H35V2H34zM40,1H41V2H40zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM8,2H9V3H8zM10,2H11V3H10zM14,2H15V3H14zM16,2H17V3H16zM17,2H18V3H17zM18,2H19V3H18zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM23,2H24V3H23zM25,2H26V3H25zM27,2H28V3H27zM28,2H29V3H28zM31,2H32V3H31zM32,2H33V3H32zM34,2H35V3H34zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM40,2H41V3H40zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM8,3H9V4H8zM11,3H12V4H11zM12,3H13V4H12zM14,3H15V4H14zM15,3H16V4H15zM16,3H17V4H16zM19,3H20V4H19zM22,3H23V4H22zM28,3H29V4H28zM30,3H31V4H30zM34,3H35V4H34zM36,3H37V4H36zM37,3H38V4H37zM38,3H39V4H38zM40,3H41V4H40zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM10,4H11V5H10zM12,4H13V5H12zM15,4H16V5H15zM17,4H18V5H17zM18,4H19V5H18zM19,4H20V5H19zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM27,4H28V5H27zM28,4H29V5H28zM32,4H33V5H32zM34,4H35V5H34zM36,4H37V5H36zM37,4H38V5H37zM38,4H39V5H38zM40,4H41V5H40zM0,5H1V6H0zM6,5H7V6H6zM9,5H10V6H9zM11,5H12V6H11zM12,5H13V6H12zM13,5H14V6H13zM14,5H15V6H14zM15,5H16V6H15zM17,5H18V6H17zM22,5H23V6H22zM25,5H26V6H25zM26,5H27V6H26zM32,5H33V6H32zM34,5H35V6H34zM40,5H41V6H40zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM20,6H21V7H20zM22,6H23V7H22zM24,6H25V7H24zM26,6H27V7H26zM28,6H29V7H28zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM37,6H38V7H37zM38,6H39V7H38zM39,6H40V7H39zM40,6H41V7H40zM8,7H9V8H8zM9,7H10V8H9zM10,7H11V8H10zM13,7H14V8H13zM14,7H15V8H14zM16,7H17V8H16zM22,7H23V8H22zM23,7H24V8H23zM26,7H27V8H26zM27,7H28V8H27zM30,7H31V8H30zM32,7H33V8H32zM0,8H1V9H0zM6,8H7V9H6zM8,8H9V9H8zM9,8H10V9H9zM10,8H11V9H10zM16,8H17V9H16zM17,8H18V9H17zM19,8H20V9H19zM23,8H24V9H23zM24,8H25V9H24zM25,8H26V9H25zM26,8H27V9H26zM29,8H30V9H29zM31,8H32V9H31zM33,8H34V9H33zM34,8H35V9H34zM37,8H38V9H37zM38,8H39V9H38zM39,8H40V9H39zM1,9H2V10H1zM3,9H4V10H3zM4,9H5V10H4zM5,9H6V10H5zM7,9H8V10H7zM8,9H9V10H8zM9,9H10V10H9zM10,9H11V10H10zM12,9H13V10H12zM16,9H17V10H16zM18,9H19V10H18zM19,9H20V10H19zM20,9H21V10H20zM22,9H23V10H22zM23,9H24V10H23zM26,9H27V10H26zM27,9H28V10H27zM30,9H31V10H30zM31,9H32V10H31zM35,9H36V10H35zM36,9H37V10H36zM0,10H1V11H0zM1,10H2V11H1zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM10,10H11V11H10zM11,10H12V11H11zM12,10H13V11H12zM14,10H15V11H14zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM20,10H21V11H20zM21,10H22V11H21zM24,10H25V11H24zM26,10H27V11H26zM27,10H28V11H27zM29,10H30V11H29zM30,10H31V11H30zM32,10H33V11H32zM34,10H35V11H34zM36,10H37V11H36zM0,11H1V12H0zM1,11H2V12H1zM2,11H3V12H2zM4,11H5V12H4zM5,11H6V12H5zM8,11H9V12H8zM10,11H11V12H10zM11,11H12V12H11zM15,11H16V12H15zM16,11H17V12H16zM20,11H21V12H20zM22,11H23V12H22zM27,11H28V12H27zM28,11H29V12H28zM31,11H32V12H31zM32,11H33V12H32zM33,11H34V12H33zM35,11H36V12H35zM36,11H37V12H36zM37,11H38V12H37zM39,11H40V12H39zM40,11H41V12H40zM0,12H1V13H0zM2,12H3V13H2zM4,12H5V13H4zM6,12H7V13H6zM10,12H11V13H10zM11,12H12V13H11zM13,12H14V13H13zM14,12H15V13H14zM15,12H16V13H15zM16,12H17V13H16zM18,12H19V13H18zM24,12H25V13H24zM26,12H27V13H26zM29,12H30V13H29zM32,12H33V13H32zM33,12H34V13H33zM34,12H35V13H34zM35,12H36V13H35zM40,12H41V13H40zM1,13H2V14H1zM2,13H3V14H2zM3,13H4V14H3zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM15,13H16V14H15zM21,13H22V14H21zM22,13H23V14H22zM25,13H26V14H25zM26,13H27V14H26zM29,13H30V14H29zM30,13H31V14H30zM32,13H33V14H32zM36,13H37V14H36zM37,13H38V14H37zM38,13H39V14H38zM39,13H40V14H39zM2,14H3V15H2zM4,14H5V15H4zM6,14H7V15H6zM7,14H8V15H7zM11,14H12V15H11zM12,14H13V15H12zM14,14H15V15H14zM16,14H17V15H16zM17,14H18V15H17zM20,14H21V15H20zM22,14H23V15H22zM23,14H24V15H23zM24,14H25V15H24zM27,14H28V15H27zM28,14H29V15H28zM29,14H30V15H29zM30,14H31V15H30zM31,14H32V15H31zM33,14H34V15H33zM36,14H37V15H36zM37,14H38V15H37zM0,15H1V16H0zM1,15H2V16H1zM3,15H4V16H3zM4,15H5V16H4zM7,15H8V16H7zM10,15H11V16H10zM11,15H12V16H11zM15,15H16V16H15zM18,15H19V16H18zM20,15H21V16H20zM23,15H24V16H23zM28,15H29V16H28zM30,15H31V16H30zM31,15H32V16H31zM33,15H34V16H33zM35,15H36V16H35zM36,15H37V16H36zM37,15H38V16H37zM38,15H39V16H38zM39,15H40V16H39zM40,15H41V16H40zM0,16H1V17H0zM5,16H6V17H5zM6,16H7V17H6zM9,16H10V17H9zM11,16H12V17H11zM12,16H13V17H12zM14,16H15V17H14zM17,16H18V17H17zM22,16H23V17H22zM23,16H24V17H23zM26,16H27V17H26zM27,16H28V17H27zM28,16H29V17H28zM31,16H32V17H31zM32,16H33V17H32zM33,16H34V17H33zM35,16H36V17H35zM37,16H38V17H37zM38,16H39V17H38zM39,16H40V17H39zM0,17H1V18H0zM1,17H2V18H1zM2,17H3V18H2zM3,17H4V18H3zM5,17H6V18H5zM7,17H8V18H7zM8,17H9V18H8zM13,17H14V18H13zM14,17H15V18H14zM16,17H17V18H16zM18,17H19V18H18zM19,17H20V18H19zM21,17H22V18H21zM23,17H24V18H23zM24,17H25V18H24zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM30,17H31V18H30zM31,17H32V18H31zM32,17H33V18H32zM33,17H34V18H33zM34,17H35V18H34zM35,17H36V18H35zM36,17H37V18H36zM37,17H38V18H37zM38,17H39V18H38zM40,17H41V18H40zM0,18H1V19H0zM1,18H2V19H1zM6,18H7V19H6zM7,18H8V19H7zM11,18H12V19H11zM12,18H13V19H12zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM23,18H24V19H23zM25,18H26V19H25zM26,18H27V19H26zM27,18H28V19H27zM28,18H29V19H28zM31,18H32V19H31zM32,18H33V19H32zM35,18H36V19H35zM36,18H37V19H36zM40,18H41V19H40zM0,19H1V20H0zM1,19H2V20H1zM7,19H8V20H7zM11,19H12V20H11zM13,19H14V20H13zM19,19H20V20H19zM21,19H22V20H21zM23,19H24V20H23zM24,19H25V20H24zM26,19H27V20H26zM29,19H30V20H29zM30,19H31V20H30zM33,19H34V20H33zM34,19H35V20H34zM36,19H37V20H36zM37,19H38V20H37zM40,19H41V20H40zM1,20H2V21H1zM2,20H3V21H2zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM8,20H9V21H8zM10,20H11V21H10zM11,20H12V21H11zM12,20H13V21H12zM16,20H17V21H16zM18,20H19V21H18zM21,20H22V21H21zM22,20H23V21H22zM24,20H25V21H24zM27,20H28V21H27zM28,20H29V21H28zM31,20H32V21H31zM33,20H34V21H33zM39,20H40V21H39zM0,21H1V22H0zM1,21H2V22H1zM2,21H3V22H2zM4,21H5V22H4zM7,21H8V22H7zM8,21H9V22H8zM9,21H10V22H9zM10,21H11V22H10zM11,21H12V22H11zM14,21H15V22H14zM19,21H20V22H19zM21,21H22V22H21zM22,21H23V22H22zM25,21H26V22H25zM29,21H30V22H29zM30,21H31V22H30zM33,21H34V22H33zM35,21H36V22H35zM36,21H37V22H36zM37,21H38V22H37zM38,21H39V22H38zM2,22H3V23H2zM3,22H4V23H3zM5,22H6V23H5zM6,22H7V23H6zM7,22H8V23H7zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM12,22H13V23H12zM16,22H17V23H16zM17,22H18V23H17zM20,22H21V23H20zM22,22H23V23H22zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM27,22H28V23H27zM29,22H30V23H29zM32,22H33V23H32zM33,22H34V23H33zM38,22H39V23H38zM0,23H1V24H0zM2,23H3V24H2zM3,23H4V24H3zM11,23H12V24H11zM12,23H13V24H12zM13,23H14V24H13zM14,23H15V24H14zM16,23H17V24H16zM18,23H19V24H18zM23,23H24V24H23zM26,23H27V24H26zM27,23H28V24H27zM28,23H29V24H28zM31,23H32V24H31zM32,23H33V24H32zM33,23H34V24H33zM36,23H37V24H36zM37,23H38V24H37zM39,23H40V24H39zM3,24H4V25H3zM5,24H6V25H5zM6,24H7V25H6zM9,24H10V25H9zM12,24H13V25H12zM15,24H16V25H15zM20,24H21V25H20zM23,24H24V25H23zM24,24H25V25H24zM28,24H29V25H28zM32,24H33V25H32zM34,24H35V25H34zM37,24H38V25H37zM40,24H41V25H40zM1,25H2V26H1zM4,25H5V26H4zM7,25H8V26H7zM15,25H16V26H15zM18,25H19V26H18zM19,25H20V26H19zM20,25H21V26H20zM23,25H24V26H23zM27,25H28V26H27zM30,25H31V26H30zM31,25H32V26H31zM35,25H36V26H35zM36,25H37V26H36zM37,25H38V26H37zM39,25H40V26H39zM40,25H41V26H40zM1,26H2V27H1zM2,26H3V27H2zM6,26H7V27H6zM11,26H12V27H11zM12,26H13V27H12zM13,26H14V27H13zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM20,26H21V27H20zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM30,26H31V27H30zM32,26H33V27H32zM34,26H35V27H34zM0,27H1V28H0zM1,27H2V28H1zM2,27H3V28H2zM5,27H6V28H5zM8,27H9V28H8zM10,27H11V28H10zM12,27H13V28H12zM13,27H14V28H13zM14,27H15V28H14zM15,27H16V28H15zM18,27H19V28H18zM19,27H20V28H19zM22,27H23V28H22zM23,27H24V28H23zM26,27H27V28H26zM27,27H28V28H27zM28,27H29V28H28zM31,27H32V28H31zM35,27H36V28H35zM36,27H37V28H36zM37,27H38V28H37zM38,27H39V28H38zM39,27H40V28H39zM40,27H41V28H40zM1,28H2V29H1zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM11,28H12V29H11zM12,28H13V29H12zM15,28H16V29H15zM19,28H20V29H19zM22,28H23V29H22zM25,28H26V29H25zM26,28H27V29H26zM27,28H28V29H27zM31,28H32V29H31zM32,28H33V29H32zM34,28H35V29H34zM37,28H38V29H37zM38,28H39V29H38zM0,29H1V30H0zM2,29H3V30H2zM3,29H4V30H3zM13,29H14V30H13zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM20,29H21V30H20zM21,29H22V30H21zM22,29H23V30H22zM24,29H25V30H24zM28,29H29V30H28zM35,29H36V30H35zM36,29H37V30H36zM39,29H40V30H39zM0,30H1V31H0zM1,30H2V31H1zM2,30H3V31H2zM3,30H4V31H3zM6,30H7V31H6zM7,30H8V31H7zM8,30H9V31H8zM10,30H11V31H10zM12,30H13V31H12zM16,30H17V31H16zM17,30H18V31H17zM18,30H19V31H18zM20,30H21V31H20zM23,30H24V31H23zM25,30H26V31H25zM26,30H27V31H26zM28,30H29V31H28zM30,30H31V31H30zM31,30H32V31H31zM33,30H34V31H33zM40,30H41V31H40zM0,31H1V32H0zM3,31H4V32H3zM5,31H6V32H5zM8,31H9V32H8zM10,31H11V32H10zM11,31H12V32H11zM12,31H13V32H12zM13,31H14V32H13zM14,31H15V32H14zM15,31H16V32H15zM16,31H17V32H16zM19,31H20V32H19zM20,31H21V32H20zM22,31H23V32H22zM24,31H25V32H24zM26,31H27V32H26zM27,31H28V32H27zM28,31H29V32H28zM34,31H35V32H34zM35,31H36V32H35zM39,31H40V32H39zM40,31H41V32H40zM0,32H1V33H0zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM9,32H10V33H9zM10,32H11V33H10zM13,32H14V33H13zM16,32H17V33H16zM17,32H18V33H17zM19,32H20V33H19zM20,32H21V33H20zM26,32H27V33H26zM28,32H29V33H28zM32,32H33V33H32zM33,32H34V33H33zM34,32H35V33H34zM35,32H36V33H35zM36,32H37V33H36zM38,32H39V33H38zM8,33H9V34H8zM9,33H10V34H9zM10,33H11V34H10zM12,33H13V34H12zM14,33H15V34H14zM15,33H16V34H15zM16,33H17V34H16zM17,33H18V34H17zM18,33H19V34H18zM19,33H20V34H19zM23,33H24V34H23zM24,33H25V34H24zM25,33H26V34H25zM26,33H27V34H26zM30,33H31V34H30zM32,33H33V34H32zM36,33H37V34H36zM37,33H38V34H37zM38,33H39V34H38zM39,33H40V34H39zM0,34H1V35H0zM1,34H2V35H1zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM12,34H13V35H12zM13,34H14V35H13zM14,34H15V35H14zM15,34H16V35H15zM17,34H18V35H17zM20,34H21V35H20zM21,34H22V35H21zM24,34H25V35H24zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM34,34H35V35H34zM36,34H37V35H36zM38,34H39V35H38zM0,35H1V36H0zM6,35H7V36H6zM9,35H10V36H9zM10,35H11V36H10zM15,35H16V36H15zM17,35H18V36H17zM18,35H19V36H18zM22,35H23V36H22zM23,35H24V36H23zM24,35H25V36H24zM25,35H26V36H25zM28,35H29V36H28zM31,35H32V36H31zM32,35H33V36H32zM36,35H37V36H36zM37,35H38V36H37zM39,35H40V36H39zM40,35H41V36H40zM0,36H1V37H0zM2,36H3V37H2zM3,36H4V37H3zM4,36H5V37H4zM6,36H7V37H6zM9,36H10V37H9zM10,36H11V37H10zM12,36H13V37H12zM15,36H16V37H15zM16,36H17V37H16zM17,36H18V37H17zM19,36H20V37H19zM21,36H22V37H21zM22,36H23V37H22zM24,36H25V37H24zM25,36H26V37H25zM28,36H29V37H28zM29,36H30V37H29zM30,36H31V37H30zM31,36H32V37H31zM32,36H33V37H32zM33,36H34V37H33zM34,36H35V37H34zM35,36H36V37H35zM36,36H37V37H36zM37,36H38V37H37zM0,37H1V38H0zM2,37H3V38H2zM3,37H4V38H3zM4,37H5V38H4zM6,37H7V38H6zM9,37H10V38H9zM10,37H11V38H10zM11,37H12V38H11zM12,37H13V38H12zM13,37H14V38H13zM15,37H16V38H15zM18,37H19V38H18zM19,37H20V38H19zM22,37H23V38H22zM23,37H24V38H23zM25,37H26V38H25zM28,37H29V38H28zM32,37H33V38H32zM35,37H36V38H35zM37,37H38V38H37zM38,37H39V38H38zM39,37H40V38H39zM0,38H1V39H0zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM6,38H7V39H6zM9,38H10V39H9zM10,38H11V39H10zM13,38H14V39H13zM14,38H15V39H14zM17,38H18V39H17zM18,38H19V39H18zM24,38H25V39H24zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM29,38H30V39H29zM30,38H31V39H30zM31,38H32V39H31zM32,38H33V39H32zM33,38H34V39H33zM34,38H35V39H34zM35,38H36V39H35zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38zM0,39H1V40H0zM6,39H7V40H6zM10,39H11V40H10zM12,39H13V40H12zM13,39H14V40H13zM14,39H15V40H14zM16,39H17V40H16zM17,39H18V40H17zM19,39H20V40H19zM20,39H21V40H20zM27,39H28V40H27zM31,39H32V40H31zM32,39H33V40H32zM34,39H35V40H34zM36,39H37V40H36zM37,39H38V40H37zM38,39H39V40H38zM40,39H41V40H40zM0,40H1V41H0zM1,40H2V41H1zM2,40H3V41H2zM3,40H4V41H3zM4,40H5V41H4zM5,40H6V41H5zM6,40H7V41H6zM8,40H9V41H8zM9,40H10V41H9zM10,40H11V41H10zM11,40H12V41H11zM16,40H17V41H16zM17,40H18V41H17zM18,40H19V41H18zM19,40H20V41H19zM22,40H23V41H22zM24,40H25V41H24zM25,40H26V41H25zM26,40H27V41H26zM28,40H29V41H28zM29,40H30V41H29zM31,40H32V41H31zM35,40H36V41H35zM36,40H37V41H36zM37,40H38V41H37zM38,40H39V41H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+    <div><h3>Entre na lista de espera</h3><p class="small" style="font-size:9pt; margin-top:2mm">Leva um minuto. Aponte a câmera para o código ou toque no botão. A gente avisa quando abrir para o seu software.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/1_MSA_NZD6dfOQrz9hs2GQ_FftaNhvjCLPTIQJ36oo1s/viewform">Entrar na lista de espera</a></div></div>
+  <p class="link2">Este guia também tem uma versão interativa, com botão de copiar em cada mensagem e a sua semana montada com os seus dias: <a href="https://claude.ai/artifact/HM1Ms2w2NhDNk4Bnx8nsm3">abrir o guia interativo</a>.</p>
+  <div class="foot"><span>Funciona com qualquer software</span><span>cauly.co</span></div>
+</section></body></html>
