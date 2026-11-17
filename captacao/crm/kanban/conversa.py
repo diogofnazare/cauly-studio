@@ -18,7 +18,8 @@ Saída, uma linha por conversa:
 
 Agenda: agenda-ocupada.json (só início e fim dos eventos do calendário contato@cauly.co, sem nomes nem e-mails),
 atualizado a cada rodada pela sessão da nuvem pelo conector do Google Calendar. Horário oferecido fica reservado
-por 24 h em reservas.json para não ser oferecido a duas pessoas ao mesmo tempo (o conflito de 16/11).
+por algumas horas em reservas.json (reserva_horas). Oferta sem aceite pode ir para até ofertas_por_horario pessoas;
+horário aceito (firme) bloqueia de vez. Assim as ofertas não lotam os próximos 3 dias úteis (Diego 17/11).
 """
 import hashlib, json, os, re, sys
 from datetime import datetime, timedelta, timezone
@@ -164,13 +165,16 @@ def livre(dt, agora, h=None, so_firmes=False):
     if any(dt < b and a < dt + dur for a, b in ocupados()):
         return False
     folga = timedelta(minutes=AG["folga_min"])
+    ofertas = 0   # horários só oferecidos (sem aceite): até AG["ofertas_por_horario"] pessoas no mesmo horário (Diego 17/11: maximizar marcações)
     for k, v in reservas(agora).items():
         if v["h"] == h or (so_firmes and not v.get("firme")):
             continue
         r = datetime.strptime(k, "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
         if dt < r + dur + folga and r - folga < dt + dur:
-            return False
-    return True
+            if v.get("firme"):
+                return False
+            ofertas += 1
+    return ofertas < AG.get("ofertas_por_horario", 1)
 
 
 def dentro_da_regra(dt):
