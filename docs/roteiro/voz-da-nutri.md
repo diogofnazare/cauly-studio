@@ -10,6 +10,9 @@ Regras do banco:
 - Origem sempre: call (síntese da Monize, 4 a 13/11, confidencial), direct, comentário público, Threads, Reels de nutri.
 - Peso: quantas fontes diferentes repetem a mesma coisa. Uma fala isolada é pista; três fontes são padrão.
 
+Segunda carga (17/11/2026, C21 a C38 e V20 a V28): síntese das 25 calls de 4 a 13/11 (Monize) e as 141
+conversas do direct, relidas inteiras. Retratos, linha do tempo e tensões: `docs/roteiro/persona-profunda.md`.
+
 Fontes da primeira carga (17/11/2026): dossiê do público (https://claude.ai/artifact/CoesYtNguWQGqHMm4F33oT),
 `captacao/crm/kanban/persona.json` (141 conversas do direct, cerca de 400 comentários públicos), síntese das calls.
 
@@ -38,6 +41,24 @@ Fontes da primeira carga (17/11/2026): dossiê do público (https://claude.ai/ar
 | C18 | Ela prepara o retorno de memória, muitas vezes no fim do dia | A | plano de GTM (gatilho da cliente ideal) | médio |
 | C19 | A referência de exame que ela usa vale mais que a do laboratório (B12, vitamina D) | A | call | baixo (exames fora do escopo de Reels) |
 | C20 | Atende sozinha, de agenda cheia, responde o direct entre um atendimento e outro | contexto | directs | alto |
+| C21 | Recebe dezenas de respostas de check-in de pacientes por semana e copia uma por uma no ChatGPT para resumir | C | call (esportiva, cerca de 40 por semana) | médio: 5 calls falam de acompanhamento que dá trabalho |
+| C22 | A paciente abandonou o app separado de check-in; o acompanhamento só funciona onde ela já está, no WhatsApp | C | call (estética, 10 anos) | médio |
+| C23 | A mensagem para a paciente tem que sair dela, com o jeito dela; ninguém quer robô falando com a paciente | C, crença | calls (4 nutris e uma médica) | alto |
+| C24 | Controla os retornos numa agenda de papel, numa planilha ou de memória | C | calls (síntese, "como contornam hoje") | alto |
+| C25 | O plano de acompanhamento de seis meses termina e ninguém renova; ela percebe quando já passou | C | calls | médio |
+| C26 | Quem saiu há um ano raramente volta; segurar a paciente durante o tratamento funciona melhor do que resgatar depois | C | teste de reativação contado em call (cerca de 70 contatadas, 10 responderam, 4 marcaram) | médio (dado interno, citar a fonte se for para a legenda) |
+| C27 | A gravação do sistema corta no meio da consulta (uma contou 10 minutos, outra cerca de 2) e ela volta a anotar | A | calls (2) | médio. Nunca nomear o sistema |
+| C28 | A IA já inventou referência que não existe e sugeriu dose acima do limite; ela confere tudo o que a IA diz | A, crença | call (nutri desde 2002) | médio |
+| C29 | O exame chega em PDF e ela transcreve à mão o que importa, ou não transcreve | A | calls (3) | baixo (exames fora de Reels) |
+| C30 | A secretária não pode ver o que a paciente não contou a ela | contexto | call (sócia nutricionista) | baixo |
+| C31 | Atende um ou dois dias por semana, de 10 a 30 pacientes por mês; o resto da semana é WhatsApp, estudo e o resto da vida | contexto | calls (metade atende 20 ou menos por mês) | alto |
+| C32 | Dezembro e fim de mês são fracos; janeiro é o pico de pacientes | contexto, calendário | calls (5) | médio |
+| C33 | Ela vive no WhatsApp: pede para a conversa ir para lá porque não vê as notificações do Instagram | contexto | direct | médio |
+| C34 | O que ela mais quer saber é como a paciente está entre as consultas; a consulta acontece a cada dois ou três meses | C | calls (síntese: "o feedback semanal vale mais que a consulta") | alto |
+| C35 | Quem tem experiência monta o plano em menos de 30 minutos; quem sofre é a iniciante e o caso complexo | B | call | médio: confirma que B sozinha é fraca |
+| C36 | Reclama do preço do sistema que usa, mas não quer migrar; tem medo de depender de mais uma ferramenta que sobe de preço | objeção | calls (2) e comentários | alto |
+| C37 | Monta o plano no formato da rotina de cada paciente, com diário de rotina | crença (orgulho) | direct | baixo |
+| C38 | Quer olhar para a paciente em vez de olhar para a tela enquanto ela fala | A | calls (5) | alto (reforça C05) |
 
 ## Falas literais (como chegaram)
 | Id | Fala | Dor | Origem | Na tela? |
@@ -61,6 +82,15 @@ Fontes da primeira carga (17/11/2026): dossiê do público (https://claude.ai/ar
 | V17 | "Nutrição vai muito além de montar um plano" | crença | comentário | não |
 | V18 | "Eu q cuido" | contexto | direct | não |
 | V19 | "estava em atendimento hoje" / "só depois de 17:30" | contexto | directs | não |
+| V20 | "hoje não faria muita diferença" (quem atende pouco e prescreve rápido) | objeção | call | não |
+| V21 | "duplicar plano" (sobre IA que monta o plano alimentar) | crença | call | não |
+| V22 | "Mas qual o objetivo? Apenas resumir anamnese?" | objeção | direct | não |
+| V23 | "Final de ano é bem tumultuado p mudanças" | objeção, calendário | direct | não |
+| V24 | "envia lá no WhatsApp, pq não vejo as notificações aqui" | contexto | direct | não |
+| V25 | "que não existe na nutrição como na medicina" (evolução do prontuário) | A | call | só com autorização |
+| V26 | "Eu ajusto pelo [sistema] ou por você?" | objeção (confusão) | call | não |
+| V27 | "estou saindo dos atendimentos e indo pro meu treino, já atrasada" | contexto | direct | não |
+| V28 | "aba por aba" para quem não volta há um ano (reforço de V02) | A, C | call (11 anos, duas clínicas) | como vocabulário, sim |
 
 ## O que ela sente
 - **Orgulho de personalizar.** Defende contra IA genérica e modelo pronto. Dor que ameaça a personalização dói mais. (V16, V17)
@@ -68,6 +98,10 @@ Fontes da primeira carga (17/11/2026): dossiê do público (https://claude.ai/ar
 - **Cuidado que ninguém vê.** Lembra detalhes da paciente e isso não aparece no papel. (feedback do Diego, outubro)
 - **Desconfiança de novidade.** Empresa nova, IA genérica, mais um custo. (persona.json, objeções)
 - **Medo de parecer despreparada no retorno.** (inferência, confirmar em call)
+- **Querer que o cuidado continue entre as consultas, sem virar robô.** Quer mandar a mensagem certa na hora certa,
+  e quer que saia dela. (C23, C34)
+- **Desconfiança da IA por experiência, não por preconceito.** Já viu fonte inventada e dose errada. (C11, C28)
+- **Cansaço de pagar caro.** Raiva do aumento de preço e medo de depender de mais uma ferramenta. (C36)
 
 ## Vocabulário
 **Ela usa:** anamnese, retorno, equivalentes, substituições, plano, prescrever, atendimento, "minha paciente",

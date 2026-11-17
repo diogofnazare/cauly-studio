@@ -18,7 +18,8 @@ Todo roteiro começa respondendo, em uma linha cada:
 | Objetivo | direct, comentário, envio, salvar | Define o fecho e o que a peça precisa entregar |
 | Nível de consciência | 1 a 4 (seção 2) | Define o gancho e o quanto se fala de solução |
 
-E mais: **cena de origem** (id de `voz-da-nutri.md`) e **palavra-fio** (a palavra que aparece no gancho, na virada e
+E mais: **retrato dono** e **momento da linha do tempo** (`docs/roteiro/persona-profunda.md`), **laço principal**
+(`docs/roteiro/retencao.md`), **cena de origem** (id de `voz-da-nutri.md`) e **palavra-fio** (a palavra que aparece no gancho, na virada e
 no fecho: "aba", "retorno", "o que ela contou").
 
 ## 2. Em que ponto a nutri está (níveis de consciência, Eugene Schwartz)
@@ -41,6 +42,9 @@ Os cinco movimentos são os mesmos no post, no carrossel e no Reels; muda só o 
 | 3. Sentir o custo | "E isso me custa..." | Aversão à perda: perder pesa mais que ganhar | O custo cai na paciente ou no cuidado (o plano sai sem a informação, o retorno não acontece), não só no cansaço |
 | 4. Virar | "Então é isso" | Efeito Zeigarnik (o laço aberto pede fechamento); dar nome ao que era difuso | Uma frase curta que nomeia a dor ou derruba uma crença. Paga o que o gancho abriu. Respiro antes |
 | 5. Gesto | "Quero / vou mandar pra ela" | Regra do pico e do fim; reciprocidade (útil); compromisso pequeno | Um gesto só, com motivo e com a destinatária certa (`regras.md`, seção 6) |
+
+O que faz ela passar de um movimento para o outro (laços, escada de especificidade, re-gancho, volta ao quadro 1)
+está em `docs/roteiro/retencao.md`.
 
 Teste rápido do padrão: leia só o movimento 1 e o 4. O 4 responde o 1? Se não, a peça tem dois assuntos.
 

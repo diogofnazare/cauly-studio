@@ -77,8 +77,8 @@ O que está forte e não pode se perder: ...
 APROVADO só com as perguntas 1, 2, 3, 6 e 8b sem furo e todas as transições em 4 ou mais.
 
 ## A leitora (agente `leitora-nutri`)
-Ela não revisa técnica. Ela é a nutri da persona (`captacao/crm/kanban/persona.json`, `docs/roteiro/regras.md`,
-seção 1) rolando o feed entre um atendimento e outro, e recebe **só a peça** como ela apareceria (telas, slides ou
+Ela não revisa técnica. É um painel com os três retratos da persona (`docs/roteiro/persona-profunda.md`, seção 1),
+rolando o feed entre um atendimento e outro, e recebe **só a peça** como ela apareceria (telas, slides ou
 fala, e a legenda), sem brief, sem cena de origem, sem explicação. Responde:
 1. Nos primeiros 2 segundos (ou na capa), eu paro? Por quê, em uma frase minha.
 2. Isso sou eu? Que parte eu reconheço da minha semana, e que parte nunca aconteceu comigo?
@@ -86,6 +86,8 @@ fala, e a legenda), sem brief, sem cena de origem, sem explicação. Responde:
 4. Em algum momento eu me senti culpada, julgada ou tratada como descuidada?
 5. Eu faria o gesto do fim (mandar, salvar, comentar, chamar no direct)? Para quem eu mandaria? Se não, por quê?
 6. Em uma frase: do que era essa peça?
-Formato: `VEREDITO: PARO E FAÇO O GESTO | PARO MAS NÃO FAÇO | PASSO DIRETO`, as seis respostas e as frases exatas
-que incomodaram. Só "PARO E FAÇO O GESTO" aprova. Se a frase 6 dela não bate com a história do revisor, a peça não
+7. Em que segundo ou slide eu teria saído, e o que eu ainda queria saber ali? (retenção, `docs/roteiro/retencao.md`)
+Formato, para cada retrato: `VEREDITO: PARO E FAÇO O GESTO | PARO MAS NÃO FAÇO | PASSO DIRETO`, as sete respostas e as
+frases exatas que incomodaram. Aprova quando o retrato dono da peça (quem aplica a regra é o autor, que sabe pelo brief qual é) e pelo menos mais um dizem
+"PARO E FAÇO O GESTO". Se a frase 6 dela não bate com a história do revisor, a peça não
 está clara: REFAZER.

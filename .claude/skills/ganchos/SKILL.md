@@ -32,13 +32,34 @@ Leia antes: `docs/roteiro/regras.md`, `docs/roteiro/ganchos.md` (tipos, banco, r
    e diga o que deduziu.
 2. **Cena de origem:** escolha 1 ou 2 linhas de `voz-da-nutri.md` (Cnn, Vnn). Uma cena forte rende vários ganchos.
 3. **Escolha 3 ou 4 tipos** da tabela de aprovados que combinem com o nível (`ganchos.md`, seção 1).
-4. **Escreva 8 a 10 ganchos.** Para cada um: texto na tela (até 8 palavras), fala (se houver voz, até 12 palavras),
+4. **Gire a cena pelas sete lentes** (abaixo): pelo menos um gancho de cada uma de cinco lentes diferentes.
+   Escreva 8 a 10 ganchos. Para cada um: texto na tela (até 8 palavras), fala (se houver voz, até 12 palavras),
    quadro 1 (o objeto e o movimento), som do quadro 1, tipo, cena de origem.
 5. **Passe cada um no checklist** abaixo e dê nota de 1 a 5 em quatro critérios: reconhecimento ("sou eu"),
    tensão, clareza em 2 s, força visual.
-6. **Escolha um** e guarde o segundo melhor de outro tipo como alternativo para teste (Trial Reels ou outra peça).
-7. **Modo crítica** (quando já existe um gancho): diga qual camada está fraca, qual anti-padrão aparece, e reescreva
+6. **Pré-teste com o painel:** leve os 5 melhores (só quadro 1 e texto na tela, sem explicação) para o agente
+   `leitora-nutri` em modo pré-teste. Ela responde como os três retratos de `docs/roteiro/persona-profunda.md`
+   em qual pararia e por quê. Vence o gancho que para o retrato dono da peça e mais um.
+7. **Escolha um** e guarde o segundo melhor de outro tipo como alternativo para teste (Trial Reels ou outra peça).
+8. **Modo crítica** (quando já existe um gancho): diga qual camada está fraca, qual anti-padrão aparece, e reescreva
    três versões. Não só aponte.
+
+## As sete lentes (como tirar ganchos de uma cena)
+Uma cena real rende ganchos muito diferentes conforme o ângulo. Gire a mesma cena por estas lentes antes de escolher.
+Exemplo com C03 (questionário volta com "não tomo nada"; a medicação aparece na consulta):
+
+| Lente | Pergunta que você faz à cena | Exemplo | Tipos aprovados |
+|---|---|---|---|
+| 1. A fala | Qual frase da cena alguém disse em voz alta? | "Não tomo nada." | 2, 19 |
+| 2. O objeto | Que objeto da vida dela está no centro? | O questionário pré-consulta com a linha da medicação em branco | 2, 18 |
+| 3. O instante | Qual é o segundo em que algo muda? | "Na consulta, ela lembrou do remédio de manhã." | 1, 17 |
+| 4. A tensão | Que duas coisas verdadeiras brigam aqui? (`persona-profunda.md`, seção 4) | "O plano estava certo. Com o que ela sabia." | 5, 12 |
+| 5. A pergunta de memória | Que pergunta ela responde de cabeça, com um caso dela? | "Quantas pacientes escreveram 'não tomo nada' este mês?" | 11 |
+| 6. O retrato | Qual nutri exata vive isso? (`persona-profunda.md`, seção 1) | "Toda nutri que manda questionário antes da primeira consulta." | 15 |
+| 7. O custo na paciente | O que a paciente perde se ninguém perceber? | "O plano saiu com o café no horário do remédio." | 4, 10 |
+
+As lentes 3 e 4 costumam dar os ganchos mais fortes; a 6 é a que mais faz enviar. Se uma lente não rende nada, a cena
+não tem aquele ângulo: não force.
 
 ## Checklist (passa ou não passa)
 Os três primeiros são obrigatórios; falhou, reescreva antes de seguir.
@@ -80,7 +101,8 @@ Se três melhorias deixam o gancho morno, o tipo está errado: volte ao passo 3.
 ## Formato da entrega
 ```
 Cena de origem: C01 (+ V02)
-| # | Tipo | Texto na tela | Fala (se houver) | Quadro 1 | Som | Notas (rec/tensão/clareza/visual) |
+| # | Lente | Tipo | Texto na tela | Fala (se houver) | Quadro 1 | Som | Notas (rec/tensão/clareza/visual) |
+Pré-teste do painel: retrato 1 ..., retrato 2 ..., retrato 3 ...
 Escolhido: #n, porque ...
 Alternativo para teste: #m (tipo diferente)
 ```

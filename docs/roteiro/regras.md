@@ -8,8 +8,9 @@ psicologicamente e que converte nas redes. Não vamos mais fazer vídeos focados
 `docs/estudo-dor-e-mercado.md`) ficam como histórico e consulta. Onde disserem outra coisa, vale este.
 Escopo de temas: `docs/escopo-dores.md` (três dores). Padrão visual: `docs/padrao-uau.md`.
 
-O roteirista lê só três arquivos antes de escrever: **este**, `docs/roteiro/metodo.md` (o padrão psicológico e as
-estruturas por formato) e `docs/roteiro/voz-da-nutri.md` (as falas reais).
+O roteirista lê cinco arquivos antes de escrever: **este**, `docs/roteiro/metodo.md` (o padrão psicológico e as
+estruturas por formato), `docs/roteiro/voz-da-nutri.md` (as falas reais), `docs/roteiro/persona-profunda.md` (os três
+retratos, a linha do tempo da paciente e as tensões) e `docs/roteiro/retencao.md` (como prender do gancho ao gesto).
 
 ---
 
@@ -17,7 +18,8 @@ estruturas por formato) e `docs/roteiro/voz-da-nutri.md` (as falas reais).
 Nutricionista clínica autônoma, formada há menos de 10 anos (foco em 2 a 4 anos de consultório), atende em consultório,
 online ou híbrido, usa o WebDiet, faz 8 ou mais consultas por semana e acompanha a paciente por meses, com retornos.
 Atende sozinha, de agenda cheia, e tem orgulho de personalizar. Não é estudante.
-Detalhe com fontes: `captacao/crm/kanban/persona.json` e `docs/gtm/README.md`.
+Detalhe com fontes: `captacao/crm/kanban/persona.json` e `docs/gtm/README.md`. Três retratos reais dela (a cheia, a
+sozinha de quatro anos, a recém-formada): `docs/roteiro/persona-profunda.md`. Toda peça diz para qual retrato fala.
 
 Teste de toda frase: **uma nutri dessas diria "sou eu" ou "eu falo assim"?** Se a resposta é "talvez", reescreva.
 
@@ -105,11 +107,17 @@ Lições do primeiro teste com a leitora-nutri (17/11):
 Métrica que importa: conversa iniciada por nutricionista (meta do GTM: 30 por mês), depois envios por alcance.
 
 ## 7. Processo (todo formato)
-1. Brief com os cinco campos (`metodo.md`, seção 1): dor, pilar, tipo, objetivo, nível de consciência.
+1. Brief com os cinco campos (`metodo.md`, seção 1): dor, pilar, tipo, objetivo, nível de consciência; mais o retrato
+   dono e o momento da linha do tempo (`persona-profunda.md`).
 2. **Cena de origem tirada de `voz-da-nutri.md`**, citada pelo id. Sem cena real, sem roteiro.
-3. Ganchos: skill `ganchos` (8 a 10 ganchos, nota, escolhe 1 e guarda 1 alternativo para teste).
+3. Ganchos: skill `ganchos` (cena nas sete lentes, 8 a 10 ganchos, pré-teste dos 5 melhores com o painel de leitoras,
+   escolhe 1 e guarda 1 alternativo para teste). Laço principal declarado (`retencao.md`).
 4. Texto corrido inteiro, com palavra-fio, antes de cortar em telas, slides ou batidas (fluidez, Diego 29/10).
+   Depois do corte, o mapa de laços (`retencao.md`, seção 3).
 5. Skill `edicao-anti-ia`.
-6. Revisores em conversas separadas: `revisor-de-roteiro` (história) e `leitora-nutri` (a persona lê). Só segue com os dois aprovando.
+6. Revisores em conversas separadas: `revisor-de-roteiro` (história) e `leitora-nutri` (o painel dos três retratos lê).
+   Só segue com os dois aprovando; o painel aprova com o retrato dono e mais um.
 7. Brief, storyboard ou contact sheet, render, revisão de quadros, entrega.
-8. 48 horas depois de publicar: números no registro de ganchos (`docs/roteiro/ganchos.md`, seção Testados).
+8. 48 horas depois de publicar: números e leitura da curva de retenção no registro de ganchos
+   (`docs/roteiro/ganchos.md`, seção Testados; como ler: `retencao.md`, seção 10).
+9. Toda call com nutricionista traz uma cena nova (`docs/roteiro/entrevista-de-cenas.md`) para o banco.

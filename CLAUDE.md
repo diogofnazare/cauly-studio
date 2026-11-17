@@ -15,11 +15,13 @@ de exames ou de outros temas. A Cauly aparece só na logo do fim e no convite. R
 ## Roteiro (Diego, 17/11/2026: vale acima de qualquer guia de copy antigo)
 Todo post, carrossel e Reels segue o método de cinco movimentos (parar, reconhecer, custo, virada, gesto) e nasce de
 uma fala ou cena real de nutricionista. **Reels não são mais focados em narração de IA**: formatos R1 a R5 (texto que
-conta, cena encenada, voz de gente, útil com nome, produto na tela). Leia só três arquivos antes de escrever:
-`docs/roteiro/regras.md`, `docs/roteiro/metodo.md`, `docs/roteiro/voz-da-nutri.md`.
+conta, cena encenada, voz de gente, útil com nome, produto na tela). Leia antes de escrever:
+`docs/roteiro/regras.md`, `docs/roteiro/metodo.md`, `docs/roteiro/voz-da-nutri.md`, `docs/roteiro/persona-profunda.md`
+(três retratos da nutri, linha do tempo da paciente, tensões) e `docs/roteiro/retencao.md` (como prender).
 Skills: `roteiro` (orquestra), `ganchos`, `reels-que-convertem`, `carrossel-e-post-que-prendem`,
-`psicologia-de-conteudo`, `edicao-anti-ia`, `voz-da-nutri`. Revisão: agentes `revisor-de-roteiro` e `leitora-nutri`,
-cada um em conversa separada, os dois aprovando. Números 48 h depois: `docs/roteiro/ganchos.md`, seção Testados.
+`psicologia-de-conteudo`, `edicao-anti-ia`, `voz-da-nutri`. Revisão: agentes `revisor-de-roteiro` e `leitora-nutri`
+(painel com os três retratos), cada um em conversa separada, os dois aprovando. Calls com nutri: cinco minutos de
+`docs/roteiro/entrevista-de-cenas.md` para trazer uma cena nova. Números 48 h depois: `docs/roteiro/ganchos.md`, seção Testados.
 
 ## Antes de qualquer peça (obrigatório)
 00. Peças institucionais (quem somos, por que surgimos, big dream, destaques, bio, material de early adopter) seguem
