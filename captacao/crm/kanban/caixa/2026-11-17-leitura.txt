@@ -1,0 +1,77 @@
+giancarlonutri|Gian Carlo|9|8|ela|2026-11-17|call_feita|call de hoje 14h30 feita; depois pedimos o WhatsApp e ele mandou o número
+nutrirafa.a|Rafaela Cristina|8|5|ela|2026-11-17|call_feita|mandou o e-mail, convite enviado para hoje 14h; escreveu "Entrando" às 14h
+sabrinatoledonutri|Sabrina Toledo|4|3|ela|2026-11-17|call_hoje|respondeu "Sim" à confirmação de hoje 15h (marcada em 10/11); resultado não aparece no direct
+isabelalimaverdenutri|Isabela Limaverde|7|6|ela|2026-11-17|call_hoje|respondeu "Sim" à confirmação de hoje 15h30; resultado não aparece no direct
+everton.batistanutri|Everton Batista|7|3|nos|2026-11-17|call_hoje|"Fechado" para hoje 16h; confirmação do dia enviada às 13h39; resultado não aparece no direct
+danieleleite.nutri|Daniele Leite|8|3|nos|2026-11-17|call_hoje|respondeu "Sim" à confirmação de hoje 16h30; link mandado às 16h18
+laiscordeironutri|Laís Cordeiro|8|5|ela|2026-11-17|call_marcada|aceitou o S1, mandou o e-mail; convite para 18/11 16h; respondeu "Perfeito. Combinado!"
+leodiet|Leonardo Batista|8|8|ela|2026-11-17|call_marcada|aceitou 18/11 11h, mandou o e-mail, convite reenviado; confirmou "Chegou"
+nutri_malucella|Maria Luiza Cella|6|4|nos|2026-11-17|call_marcada|recusou 18/11 15h30, propôs sexta 27/11 16h30, mandou o e-mail; convite enviado
+nutrilevitorello|Letícia Vitorello|8|5|ela|2026-11-17|call_marcada|confirmada por engano para hoje; ela tinha marcado quarta 18/11 10h30; corrigido, respondeu "até amanhã"
+amandaf_nutri|Amanda França|6|5|ela|2026-11-16|call_marcada|call quarta 18/11 10h, convite enviado em 16/11; respondeu "Ok"
+nutricionistapatriciapires|Patrícia Pires|5|4|nos|2026-11-17|horario_aceito|aceitou hoje 17h (às 8h19); pedimos o e-mail duas vezes, sem resposta
+felipejatainutri|Felipe Jatai|4|2|nos|2026-11-17|horario_aceito|aceitou o S1 de segunda 23/11 15h15; pedimos o e-mail
+mariagmnutri|Maria Gabriela|3|7|nos|2026-11-17|negociando|uso o WebDiet, topou; oferecemos quarta 18/11 10h45
+nutri.anamacedo|Ana Macedo|3|3|nos|2026-11-17|negociando|topou; recusou 18/11 11h ("amanhã posso mais tarde"); oferecemos 18/11 15h15
+nutricaocomvanessa|Vanessa Rosestolato|3|3|nos|2026-11-17|negociando|perguntou o propósito; explicamos e oferecemos 18/11 11h30
+cintiaestrellanutri|Cíntia Estrella|3|3|nos|2026-11-17|negociando|não pode 18/11, pediu sexta (feriado); oferecemos segunda 23/11 11h45
+nutri.hellencarla|Hellen Carla|4|2|nos|2026-11-17|negociando|só consegue depois das 15h30; pedimos o e-mail; horário ainda não fechado
+guineverduque.nutri|Guinever Duque|4|5|nos|2026-11-17|negociando|recusou quinta 13h (em atendimento), pediu o mais tarde; oferecemos segunda 23/11 17h45
+sarasiqueiranutri|Sara Siqueira|5|4|nos|2026-11-17|negociando|perguntou a duração; oferecemos hoje 13h30, sem resposta
+carolrnutri|Carol Rocha|5|2|nos|2026-11-17|negociando|não respondeu a 11h30 de hoje; O1 oferecendo 18/11 11h, sem resposta
+_bgabrielynutricionista|Bruna Gabriely|4|2|nos|2026-11-17|negociando|não respondeu a 16h30 de hoje; O1 oferecendo 18/11 13h30, sem resposta
+suzianny_nutricionista|Suzianny|4|2|nos|2026-11-17|negociando|não respondeu a 13h de hoje; O1 oferecendo 18/11 17h45, sem resposta
+isabellalauris.nutri|Isabella Lauris|3|1|nos|2026-11-17|sem_resposta_s1|recebeu a 2ª em 16/11 e o S1 (18/11 17h15) hoje
+karine.fernnandes|Karine Fernandes|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (18/11 11h30) hoje
+elainecristina_nutri|Elaine Cristina Rosa|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (18/11 13h) hoje
+dra.hengrieth.nutri|Hengrieth Bianchi|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (18/11 15h15) hoje
+higorbrenner_nutri|Higor Brenner|3|2|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (18/11 16h45) hoje
+ideanutri|Andréa Waisenberg|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (18/11 9h15) hoje
+mestrehenriquepersonalnutri|Henrique Santiago|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (18/11 12h) hoje
+fabienemotta.nutri|Fabiene Motta|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (19/11 15h45) hoje
+nutriemanuelleoliveira|Emanuelle Oliveira|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (19/11 12h15) hoje
+nutri_andrenatividade|André Natividade|4|2|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (19/11 17h15) hoje
+nutri.mayarasena|Mayara Sena|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (19/11 17h45) hoje
+vanessaibbanutri|Vanessa Ibba|3|2|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (19/11 11h45) hoje
+alinematsen_nutri|Aline Matsen|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (19/11 16h45) hoje
+fran.bercosta.nutricionista|Francielle Bernardo|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11 (chamada de "Fred"), S1 (19/11 13h30) hoje
+tamarakarczeski.nutri|Tamara Karczeski|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (19/11 16h15) hoje
+camila_keller_nutricionista|Camila Keller|3|1|nos|2026-11-17|sem_resposta_s1|2ª em 16/11, S1 (segunda 23/11 13h15) hoje
+febuscarati|Fernanda Buscarati|3|1|nos|2026-11-17|segunda_enviada|perguntou "o que seria?"; 2ª mensagem enviada às 8h12 (por vocês)
+jardannisilva_nutri|Jardanni Silva|2|1|nos|2026-11-17|segunda_enviada|disse "Sim"; 2ª mensagem enviada às 8h18 (por vocês)
+luzianezanettenutri|Luziane Zanette|3|2|nos|2026-11-17|segunda_enviada|abertura de hoje; perguntou "como assim?"; 2ª mensagem e resposta "Nós somos um software..."
+karenpassosnutri|Karen Passos|2|2|nos|2026-11-17|segunda_enviada|abertura de 16/11; perguntou como funciona; 2ª mensagem enviada
+marcelamedeirosnutri_|Marcela Medeiros|2|1|nos|2026-11-17|segunda_enviada|abertura de hoje; disse "Sim"; 2ª mensagem enviada
+nutribrisa|Brisa Rodrigues|2|1|nos|2026-11-17|segunda_enviada|abertura de hoje; "Ok! Pode mostrar!"; 2ª mensagem enviada
+nutri.isapolastri|Isa Polastri|2|1|nos|2026-11-17|segunda_enviada|abertura de hoje; "Sim"; 2ª mensagem enviada
+nutricaroluchoa|Carol Uchôa|2|1|nos|2026-11-17|segunda_enviada|abertura de hoje; "Quero"; 2ª mensagem enviada
+nutri.brunacastelani|Bruna Castelani|2|3|nos|2026-11-17|segunda_enviada|abertura de hoje; "Ok, pode ser"; 2ª mensagem enviada
+nutri.florarosen|Flora Rosenthal|2|1|nos|2026-11-17|segunda_enviada|abertura de hoje; "Oi! Pode ser"; 2ª mensagem enviada
+nutriamandazardini|Amanda Zardini|2|1|nos|2026-11-17|segunda_enviada|abertura de hoje; "pode mostrar sim"; 2ª mensagem enviada
+mari_caiado|Mariana Caiado|2|2|nos|2026-11-17|segunda_enviada|abertura de hoje; "Sim"; 2ª mensagem enviada
+milenifernandesrosa|Mileni Fernandes Rosa|2|1|nos|2026-11-17|segunda_enviada|abertura de hoje; "o que seria?"; 2ª mensagem enviada
+gabriellamoreiranutri|Gabriella Moreira|2|1|nos|2026-11-17|segunda_enviada|abertura de 16/11; "Como funciona?"; 2ª mensagem enviada
+nutri.rosanaportugal|Rosana Portugal|2|3|nos|2026-11-17|segunda_enviada|abertura de hoje; "Sim, como funciona?"; 2ª mensagem enviada
+nutricao100terrorismo|Raiza Linhares|2|1|nos|2026-11-17|segunda_enviada|abertura de hoje; "Oi, sim!"; 2ª mensagem enviada às 17h35
+nutfonseca|Luana Fonseca|2|1|nos|2026-11-17|segunda_enviada|abertura de hoje; resposta genérica "como posso te ajudar"; 2ª mensagem enviada
+kyannenascimento_nutri|Kyanne Nascimento|1|1|ela|2026-11-17|respondeu_abertura|abertura de 11/11; respondeu "Olá" às 18h30 (depois do horário); sem resposta nossa
+bellanutrii|Gabriella Nascimento|1|1|ela|2026-11-17|respondeu_abertura|abertura de 16/11; "Sim faço uso" às 18h24 (depois do horário); sem resposta nossa
+nutri_atruji|Andrea Trujillano|2|1|nos|2026-11-17|adiar|quer ver, mas está de férias; volta em meados de dezembro; respondemos "te chamo em dezembro"
+giannarosanutri|Gianna Rosa|4|3|nos|2026-11-17|adiar|de férias até dezembro; respondemos "te chamo em dezembro"
+giselevieiranutrionco|Gisele Vieira|4|6|ela|2026-11-17|humano|quer entender antes e pede informativo por aqui ou por e-mail; fica com o Diego
+carlacoelho.nutri|Carla Coelho|1|2|ela|2026-11-17|saindo|usa o WebDiet, mas está migrando para outro software; fica com o Diego
+nutri.francielejacob|Franciele Jacob|1|1|ela|2026-11-17|humano|resposta automática pedindo para falar pelo WhatsApp; fica com o Diego
+nutri.annacarol|Anna Carol|2|1|nos|2026-11-17|nao_usa_webdiet|"nem uso Webdiet"; agradecemos
+nutri.eltz|Júlia Eltz|3|2|ela|2026-11-17|outro_software|vocês perguntaram se gosta da plataforma; ela disse "Sim"
+katianutrir|Katia Nobre|2|1|nos|2026-11-16|sem_interesse|não atende mais; agradecemos
+mirelybezerranutri|Mirely Bezerra|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutri.amandalira|Amanda Lira|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutri.jessikacordeiro|Jéssika Cordeiro|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutricamilacastro|Camila Castro|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutricamila_gienessini|Camila Gienessini|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutriarianaferrari|Ariana Ferrari|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutrialinyednayara|Aliny Ednayara|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutri_leticiamaia|Letícia Maia|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutricarolinapiraja|Carolina Pirajá|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutri.juduarte|Juliana Duarte|1|1|ela|2026-11-17|nao_pode_receber|abertura de hoje voltou
+nutri.liceane|Liceane Almeida|1|1|ela|2026-11-17|nao_pode_receber|provável: aparece junto dos bounces, conversa não abriu na leitura; conferir
