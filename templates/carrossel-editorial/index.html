@@ -30,6 +30,9 @@ html, body { margin: 0; }
 .s.papel { background: var(--papel); }
 .s.escuro { background: var(--night); color: var(--paper); }
 .ph { position: absolute; inset: 0; background: var(--night) center/cover no-repeat; }
+video.ph { width: 100%; height: 100%; object-fit: cover; display: block; }
+.t-capa.cv .accent.pc::after { display: none; }
+.accent .peca { position: absolute; bottom: .08em; height: .045em; border-radius: 2px; background: currentColor; }
 .ph.miss { background: linear-gradient(160deg, var(--ink-2), var(--night)); }
 .ph.miss::after { content: attr(data-src); position: absolute; left: 20px; bottom: 16px; font: 500 16px var(--sans); color: rgba(255,255,255,.45); }
 .veu { position: absolute; inset: 0; }
@@ -494,8 +497,16 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     e.style.background = `linear-gradient(180deg, rgba(${C},${v.top}) 0%, rgba(${C},${v.mid}) 45%, rgba(${C},${v.bot}) 100%)`;
     return e;
   };
+  // ?vivo=N: renderiza só o slide N (0 = capa) como vídeo em loop; duração em "dur" do slide (padrão 7 s)
+  const VIVO = new URLSearchParams(location.search).get("vivo"), VIDS = [];
   const exists = async (src) => { try { const r = await fetch(base + src, { method: "HEAD" }); return r.ok; } catch { return false; } };
   const photo = async (host, src, focus) => {
+    if (src && /\.(webm|mp4)$/.test(src)) { // slide vivo: vídeo no lugar da foto, com fusão no fim para o loop não pular
+      const mk = () => { const v = document.createElement("video"); v.className = "ph vid"; v.src = base + src; v.muted = true; v.preload = "auto"; v.playsInline = true; if (focus) v.style.objectPosition = focus; return v; };
+      const a = mk(), b = mk(); b.style.opacity = 0; host.appendChild(a); host.appendChild(b);
+      await Promise.all([a, b].map((v) => new Promise((r) => { if (v.readyState >= 1) r(); else { v.addEventListener("loadedmetadata", r, { once: true }); setTimeout(r, 5000); } })));
+      VIDS.push({ host, a, b }); return;
+    }
     const p = el("div", "ph"); if (focus) p.style.backgroundPosition = focus;
     if (src && await exists(src)) p.style.backgroundImage = `url("${base}${src}")`; else { p.classList.add("miss"); p.dataset.src = src || "sem foto"; }
     host.appendChild(p);
@@ -625,6 +636,27 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
   const show = (i) => { cur = i; S.forEach((r, k) => r.classList.toggle("show", k === i)); const r = S[i];
     const photoish = r.classList.contains("on-photo") || r.classList.contains("escuro");
     Cauly.grain(g, i, photoish ? 0.05 : (r.classList.contains("grao") ? 0.06 : 0.035)); g.style.mixBlendMode = photoish ? "screen" : "multiply"; };
+  if (VIVO != null) {
+    const iv = +VIVO, sv = D.slides[iv], T = sv.dur || 7, FUS = .6, inV = VIDS.filter((x) => S[iv].contains(x.host));
+    show(iv);
+    // traço do destaque em pedaços que se juntam (capa): os pedaços chegam, ficam inteiros e se soltam no fim do loop
+    const acc = [...S[iv].querySelectorAll(".accent")], PEC = [];
+    if (sv.pedacos) acc.forEach((a) => { a.classList.add("pc"); const off = [-.34, .22, -.12, .4];
+      for (let k = 0; k < 4; k++) { const e = el("span", "peca"); e.style.left = (2 + k * 24) + "%"; a.appendChild(e); PEC.push({ e, k, off: off[k] }); } });
+    const seekVivo = async (t) => {
+      const pend = [];
+      for (const { a, b } of inV) { const d = a.duration || 10, f0 = Math.min(sv.de || 1, Math.max(FUS, d - T - .1));
+        const ta = f0 + t, tb = f0 - FUS + (t - (T - FUS)), fb = t > T - FUS ? Cauly.ease.inOut(Cauly.prog(t, T - FUS, T)) : 0;
+        for (const [v, tg] of [[a, ta], [b, Math.max(0, tb)]]) if (Math.abs(v.currentTime - tg) > .001) { pend.push(new Promise((r) => { v.addEventListener("seeked", r, { once: true }); setTimeout(r, 3000); })); v.currentTime = tg; }
+        b.style.opacity = fb.toFixed(3); }
+      const j = Cauly.ease.inOut(Cauly.prog(t, .25, 1.35)) * (1 - Cauly.ease.inOut(Cauly.prog(t, T - .9, T - .05)));
+      PEC.forEach(({ e, k, off }) => { const m = 1 - j; e.style.transform = `translate(${(off * 100 * m).toFixed(1)}%, ${((k % 2 ? -.12 : .1) * m).toFixed(3)}em) rotate(${((k % 2 ? 3 : -4) * m).toFixed(2)}deg)`;
+        e.style.width = (24 + 1.5 * j) + "%"; e.style.opacity = (.55 + .45 * j).toFixed(3); });
+      await Promise.all(pend);
+    };
+    await Cauly.stage({ width: 1080, height: H, duration: T, fps: 30, seek: seekVivo });
+    return;
+  }
   await Cauly.stage({ width: 1080, height: H, slides: n, seek: () => show(cur), showSlide: show });
 })();
 </script>
