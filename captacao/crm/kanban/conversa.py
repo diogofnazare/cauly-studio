@@ -1,0 +1,429 @@
+"""Motor da conversa no direct depois da abertura (pedido do Diego, 17/11).
+
+Fluxo: abertura > 2ª mensagem padrão > um horário livre da agenda (sempre o próximo dia útil) > e-mail > convite.
+Negativa = agradecer e encerrar. Pedido fora de seg-sex 9h-18h = alerta ao Diego. Textos em fluxo-conversa.json.
+
+Entrada (rodada.txt), um bloco por conversa, separado por linha em branco:
+    @perfil|Nome
+    nos|AAAA-MM-DD HH:MM|texto
+    ela|AAAA-MM-DD HH:MM|texto
+Saída, uma linha por conversa:
+    @perfil|ACAO|passo|texto ou motivo
+    ACAO: ENVIAR (mandar o texto), CONVITE (criar o convite na agenda; o e-mail fica só na conversa),
+          ALERTA (Diego decide), HUMANO (Diego ou Monize), ESPERAR, ENCERRADA.
+
+  python conversa.py rodada rodada.txt [--agora "2026-11-17 10:00"]   decide a próxima mensagem de cada conversa
+  python conversa.py livres [--agora ...]                               próximos horários livres (agenda + reservas)
+  python conversa.py teste "texto dela" [passo]                          como o motor lê uma resposta
+
+Agenda: agenda-ocupada.json (só início e fim dos eventos do calendário contato@cauly.co, sem nomes nem e-mails),
+atualizado a cada rodada pela sessão da nuvem pelo conector do Google Calendar. Horário oferecido fica reservado
+por 24 h em reservas.json para não ser oferecido a duas pessoas ao mesmo tempo (o conflito de 16/11).
+"""
+import hashlib, json, os, re, sys
+from datetime import datetime, timedelta, timezone
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+try:
+    from zoneinfo import ZoneInfo
+    BRT = ZoneInfo("America/Sao_Paulo")
+except Exception:
+    BRT = timezone(timedelta(hours=-3))
+
+FLUXO = json.load(open(os.path.join(AQUI, "fluxo-conversa.json"), encoding="utf-8"))
+OCUP_ARQ = os.path.join(AQUI, "agenda-ocupada.json")
+RESERVAS_ARQ = os.path.join(AQUI, "reservas.json")
+AG = FLUXO["agenda"]
+T = FLUXO["textos"]
+DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+
+# ----------------------------------------------------------------------------- leitura da mensagem dela
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
+AUTO = re.compile(r"resposta autom[aá]tica|mensagem autom[aá]tica|retornarei|em breve (te )?retorn|obrigad[ao] pelo contato|no momento n[aã]o estou", re.I)
+NEG = re.compile(r"n[aã]o tenho interesse|sem interesse|n[aã]o quero|n[aã]o,? obrigad|n[aã]o me interessa|n[aã]o preciso|dispenso|n[aã]o tenho tempo pra isso|n[aã]o faz sentido", re.I)
+OUTRO = re.compile(r"dietbox|dietpro|diet ?pro|nutrium|dietsystem|avanutri|nutrisoft|nutricloud|calculadora|planilha|n[aã]o uso (o )?web ?diet|uso outr[oa]|n[aã]o uso nenhum|n[aã]o uso software|fa[cç]o (a m[aã]o|no papel|no word|no excel)", re.I)
+WEBDIET = re.compile(r"web ?diet", re.I)
+NAO_NUTRI = re.compile(r"estudante|ainda (estou|t[oô]) na faculdade|n[aã]o sou nutri|n[aã]o atendo mais", re.I)
+RECUSA = re.compile(r"n[aã]o (posso|consigo|d[aá]|vou conseguir)|esse hor[aá]rio n[aã]o|outro hor[aá]rio|tenho (paciente|consulta|atendimento)|estarei atendendo|amanh[aã] n[aã]o|ocupad", re.I)
+ACEITA = re.compile(r"^\W*(sim|s|pode( ser)?|pode sim|claro|ok|okay|combinado|fechado|perfeito|[oó]timo|beleza|bora|topo|quero|quero sim|vamos|consigo|d[aá] sim|pode marcar|marcado|show|tranquilo|certo|isso)\b", re.I)
+PERGUNTAS = [
+    ("preco", r"quanto (custa|é|e|fica)|valor|pre[cç]o|mensalidade|assinatura|pago|gr[aá]tis|gratuito"),
+    ("whatsapp", r"whats|zap|wpp|meu n[uú]mero|telefone"),
+    ("dentro", r"dentro do web ?diet|parceria|[eé] do web ?diet|integra|substitu|trocar de sistema|precis[ao] (sair|trocar)"),
+    ("quem", r"s[aã]o novos|quem s[aã]o|com quem (eu )?falo|quem (é|e) voc|[eé] rob[oô]|de onde"),
+    ("como_e", r"o que (seria|[eé])\b|como funciona|como seria|qual (seria )?o app|explica|do que se trata|seria o que|quanto tempo|dura[cç][aã]o|[eé] online|por v[ií]deo|como [eé] a (call|chamada|reuni)"),
+]
+DIA_RE = r"(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)"
+HORA_RE = r"(?<![\d/])(\d{1,2})\s*(?:h|:|hrs?|horas)\s*(\d{2})?"
+
+
+def proposta(txt, agora):
+    """'quinta às 14h', 'amanhã 10:30', 'pode ser 16h?' -> (datetime | None, citou_dia_ou_turno)."""
+    t = txt.lower()
+    md, mh = re.search(DIA_RE, t), re.search(HORA_RE, t)
+    turno = re.search(r"de manh[aã]|pela manh[aã]|[aà] tarde|pela tarde|[aà] noite|fim de semana|s[aá]bado|domingo", t)
+    if not md and not mh:
+        return None, bool(turno)
+    d = agora.date()
+    if md:
+        w = md.group(1).replace("ç", "c").replace("ã", "a").replace("á", "a")
+        if w.startswith("amanh"):
+            d += timedelta(days=1)
+        elif w != "hoje":
+            alvo = ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"].index(w)
+            d += timedelta(days=(alvo - d.weekday()) % 7 or 7)
+    if not mh:
+        return datetime(d.year, d.month, d.day, tzinfo=BRT), True
+    h, m = int(mh.group(1)), int(mh.group(2) or 0)
+    if h < 7:
+        h += 12
+    if h > 23 or m > 59:
+        return None, True
+    if not md and datetime(d.year, d.month, d.day, h, m, tzinfo=BRT) <= agora:
+        d += timedelta(days=1)
+    return datetime(d.year, d.month, d.day, h, m, tzinfo=BRT), True
+
+
+def ler(txt, agora=None):
+    """Classifica a mensagem dela. Devolve (tipo, extra)."""
+    agora = agora or datetime.now(BRT)
+    t = (txt or "").strip()
+    if not t:
+        return "vazia", None
+    if AUTO.search(t):
+        return "auto", None
+    if EMAIL.search(t):
+        return "email", None          # o endereço nunca sai daqui: só o tipo
+    if NEG.search(t):
+        return "negativa", None
+    if NAO_NUTRI.search(t):
+        return "nao_nutri", None
+    if OUTRO.search(t):
+        return "outro_software", None
+    dt, citou = proposta(t, agora)
+    if dt and dt.hour + dt.minute:
+        return "propoe", dt
+    if RECUSA.search(t):
+        return "recusa", dt
+    for k, rx in PERGUNTAS:
+        if re.search(rx, t, re.I):
+            return "pergunta", k
+    if dt or citou:
+        return "propoe_dia", dt
+    if WEBDIET.search(t):
+        return "webdiet", None
+    if ACEITA.search(t) or re.search(r"\b(sim|claro|pode ser|quero|tenho interesse|me mostra|gostaria)\b", t, re.I):
+        return "aceita", None
+    return "outro", None
+
+
+# ----------------------------------------------------------------------------- agenda
+def _carregar(arq, padrao):
+    try:
+        return json.load(open(arq, encoding="utf-8"))
+    except (OSError, ValueError):
+        return padrao
+
+
+def ocupados():
+    """Intervalos ocupados: eventos da agenda (com a folga) + reservas ativas."""
+    occ = []
+    folga = timedelta(minutes=AG["folga_min"])
+    for a, b in _carregar(OCUP_ARQ, {"eventos": []}).get("eventos", []):
+        ini, fim = datetime.fromisoformat(a), datetime.fromisoformat(b)
+        ini = ini if ini.tzinfo else ini.replace(tzinfo=BRT)
+        fim = fim if fim.tzinfo else fim.replace(tzinfo=BRT)
+        occ.append((ini - folga, fim + folga))
+    return occ
+
+
+def reservas(agora):
+    rs = _carregar(RESERVAS_ARQ, {})
+    return {k: v for k, v in rs.items() if v.get("firme") or datetime.fromisoformat(v["ate"]) > agora}
+
+
+def reservar(slot, h, agora, firme=False):
+    rs = reservas(agora)
+    for k in [k for k, v in rs.items() if v["h"] == h and not v.get("firme")]:
+        del rs[k]
+    rs[slot.strftime("%Y-%m-%d %H:%M")] = {"h": h, "ate": (agora + timedelta(hours=AG["reserva_horas"])).isoformat(timespec="minutes"), "firme": firme}
+    json.dump(rs, open(RESERVAS_ARQ, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+
+
+def livre(dt, agora, h=None, so_firmes=False):
+    """O horário cabe na regra (seg-sex 9h-18h), na agenda e nas reservas de outras pessoas?"""
+    dur = timedelta(minutes=AG["duracao_min"])
+    if dt.weekday() not in AG["dias"] or dt.date().isoformat() in _carregar(OCUP_ARQ, {}).get("feriados", []):
+        return False
+    m = dt.hour * 60 + dt.minute
+    h0, h1 = [int(x[:2]) * 60 + int(x[3:]) for x in (AG["inicio"], AG["fim"])]
+    if m < h0 or m + AG["duracao_min"] > h1 or dt < agora + timedelta(hours=2):
+        return False
+    if any(dt < b and a < dt + dur for a, b in ocupados()):
+        return False
+    folga = timedelta(minutes=AG["folga_min"])
+    for k, v in reservas(agora).items():
+        if v["h"] == h or (so_firmes and not v.get("firme")):
+            continue
+        r = datetime.strptime(k, "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+        if dt < r + dur + folga and r - folga < dt + dur:
+            return False
+    return True
+
+
+def dentro_da_regra(dt):
+    m = dt.hour * 60 + dt.minute
+    return dt.weekday() in AG["dias"] and 9 * 60 <= m and m + AG["duracao_min"] <= 18 * 60
+
+
+def livres(agora, h=None, dias=5, a_partir=None):
+    out, d = [], (a_partir or (agora + timedelta(days=1))).date()
+    passo = timedelta(minutes=AG["grade_min"])
+    while len({x.date() for x in out}) < dias and d < agora.date() + timedelta(days=21):
+        if d.weekday() in AG["dias"]:
+            dt = datetime(d.year, d.month, d.day, 9, tzinfo=BRT)
+            while dt.hour < 18:
+                if livre(dt, agora, h):
+                    out.append(dt)
+                dt += passo
+        d += timedelta(days=1)
+    return out
+
+
+def escolher(agora, h, evitar=None, a_partir=None):
+    """Um horário: o próximo dia útil com vaga (amanhã primeiro), variando a hora pelo @ para espalhar as calls."""
+    cand = [x for x in livres(agora, h, dias=3, a_partir=a_partir) if not evitar or x.date() != evitar.date() or abs((x - evitar).total_seconds()) > 3600]
+    if not cand:
+        return None
+    dia = min(x.date() for x in cand)
+    no_dia = [x for x in cand if x.date() == dia]
+    n = int(hashlib.md5(h.encode()).hexdigest(), 16)
+    return no_dia[n % len(no_dia)]
+
+
+def falar(dt, agora):
+    dia = "hoje" if dt.date() == agora.date() else "amanhã" if dt.date() == agora.date() + timedelta(days=1) else DIAS[dt.weekday()]
+    return f"{dia} às {dt.hour}h" + (f"{dt.minute:02d}" if dt.minute else "")
+
+
+# ----------------------------------------------------------------------------- estado da conversa
+MARCAS = [  # como reconhecer o nosso último passo pelo texto (vale também para conversas tocadas à mão)
+    ("convite", r"convite enviado|te mandei o convite|marcad[oa]|agendad[oa]|link da chamada"),
+    ("fechamento", r"vou parar por aqui|deixo por aqui|paro por aqui|fica o convite em aberto"),
+    ("agradecer", r"obrigad[oa] por responder|bom trabalho por a[ií]"),
+    ("pedir_email", r"(seu|teu) e-?mail"),
+    ("oferta", r"consigo (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|pode ser (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta) [aà]s \d"),
+    ("segunda", r"estamos desenvolvendo|funciona junto com o web ?diet|contexto cl[ií]nico|ao lado do perfil|ladinho"),
+    ("abertura", r"qual software|qual plataforma|vi que voc[eê] usa|separamos"),
+]
+
+
+def _quando(m, agora):
+    """Referência para "amanhã"/"quinta" numa mensagem: a hora em que ela foi escrita."""
+    try:
+        return datetime.strptime(m["em"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+    except (ValueError, KeyError, TypeError):
+        return agora
+
+
+def passo_nosso(txt):
+    for k, rx in MARCAS:
+        if re.search(rx, txt or "", re.I):
+            return k
+    return "outro"
+
+
+def horario_citado(txt, agora):
+    dt, _ = proposta(txt or "", agora)
+    return dt if dt and dt.hour else None
+
+
+def ler_rodada(arq):
+    convs, cur = [], None
+    for linha in open(arq, encoding="utf-8"):
+        linha = linha.rstrip("\n")
+        if not linha.strip():
+            continue
+        if linha.startswith("@"):
+            h, _, nome = linha[1:].partition("|")
+            cur = {"h": h.strip().lower(), "nome": nome.strip(), "msgs": []}
+            convs.append(cur)
+        elif cur is not None:
+            de, em, t = (linha.split("|", 2) + ["", ""])[:3]
+            cur["msgs"].append({"de": "nos" if de.strip() in ("nos", "nós", "nossa") else "ela", "em": em.strip(), "t": t.strip()})
+    return convs
+
+
+def nome_curto(nome):
+    n = (nome or "").replace("|", " ").split()
+    n = [x for x in n if x.rstrip(".").lower() not in ("dra", "dr", "nutri", "nutricionista")]
+    return n[0].capitalize() if n and n[0].isalpha() else ""
+
+
+def preenche(t, nome, quando=""):
+    if not nome:
+        t = t.replace("Oi, {nome}, tudo bem?", "Oi, tudo bem?").replace("Oi, {nome}.", "Oi.").replace("Oi, {nome}, ", "Oi, ").replace(", {nome}.", ".").replace(", {nome}", "")
+    return t.replace("{nome}", nome).replace("{quando}", quando)
+
+
+def _dias_uteis(de, ate):
+    n, d = 0, de.date()
+    while d < ate.date():
+        d += timedelta(days=1)
+        if d.weekday() < 5:
+            n += 1
+    return n
+
+
+def decidir(conv, agora):
+    """Próxima ação para uma conversa. Devolve (acao, passo, texto_ou_motivo)."""
+    h, nome = conv["h"], nome_curto(conv.get("nome"))
+    msgs = [m for m in conv["msgs"] if m["t"]]
+    if not msgs:
+        return "ESPERAR", "-", "conversa vazia"
+    nossas = [m for m in msgs if m["de"] == "nos"]
+    ult_nossa = nossas[-1] if nossas else None
+    passo = passo_nosso(ult_nossa["t"]) if ult_nossa else "nenhum"
+    slot = horario_citado(ult_nossa["t"], _quando(ult_nossa, agora)) if ult_nossa else None
+    if msgs[-1]["de"] == "ela":
+        dela = [m["t"] for m in msgs[msgs.index(ult_nossa) + 1:]] if ult_nossa else [m["t"] for m in msgs]
+        tipo, extra = ler(" ".join(dela), _quando(msgs[-1], agora))
+        if tipo == "propoe" and slot and not re.search(DIA_RE, " ".join(dela).lower()):
+            extra = extra.replace(year=slot.year, month=slot.month, day=slot.day)   # "pode ser às 17h?" = no dia que oferecemos
+        if tipo == "auto":
+            return "ESPERAR", passo, "resposta automática"
+        return responder(h, nome, passo, slot, tipo, extra, agora, msgs)
+    return seguir(h, nome, passo, slot, msgs, agora)
+
+
+def oferta(h, nome, agora, chave, evitar=None, a_partir=None):
+    s = escolher(agora, h, evitar=evitar, a_partir=a_partir)
+    if not s:
+        return "ALERTA", chave, "agenda sem horário livre nos próximos 3 dias úteis"
+    reservar(s, h, agora)
+    return "ENVIAR", chave, preenche(T[chave] if chave in T else chave, nome, falar(s, agora))
+
+
+def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
+    if passo in ("convite",):
+        return "HUMANO", passo, "call já marcada; ela escreveu de novo"
+    if tipo == "negativa":
+        return "ENVIAR", "agradecer", preenche(T["agradecer"], nome)
+    if tipo == "nao_nutri":
+        return "ENVIAR", "agradecer", preenche(T["agradecer"], nome)
+    if tipo == "outro_software":
+        return "HUMANO", "lista_de_espera", "usa outro software: vai para a lista de espera com o material (texto em aprovação)"
+    if tipo == "pergunta" and extra in ("preco", "whatsapp", "quem"):
+        return "HUMANO", passo, f"pergunta de {extra}: fica com o Diego ou a Monize"
+    if tipo == "email":
+        quando = slot if passo in ("pedir_email", "oferta") and slot else None
+        if not quando:
+            return "HUMANO", passo, "mandou o e-mail, mas não achei o horário combinado"
+        if not livre(quando, agora, h, so_firmes=True):   # quem confirma primeiro fica com o horário
+            return "ALERTA", "convite", f"mandou o e-mail para {falar(quando, agora)}, mas o horário não está mais livre"
+        reservar(quando, h, agora, firme=True)
+        return "CONVITE", quando.strftime("%Y-%m-%d %H:%M"), preenche(T["confirmacao"], nome, falar(quando, agora))
+    if passo in ("abertura", "nenhum", "fechamento", "agradecer", "outro"):
+        if tipo in ("aceita", "webdiet") or (tipo == "pergunta" and extra == "como_e"):
+            return "ENVIAR", "segunda", T["segunda"]
+        if tipo == "pergunta" and extra == "dentro":
+            return oferta(h, nome, agora, "dentro")
+        if tipo in ("propoe", "propoe_dia"):
+            return "ENVIAR", "segunda", T["segunda"]
+        return "HUMANO", passo, "resposta que o motor não entendeu"
+    if passo == "segunda":
+        if tipo in ("aceita", "webdiet"):
+            return oferta(h, nome, agora, "oferta")
+        if tipo == "pergunta":
+            return oferta(h, nome, agora, extra if extra in T else "como_e")
+    if passo in ("segunda", "oferta", "pedir_email"):
+        if tipo == "propoe":
+            if not dentro_da_regra(extra):
+                return "ALERTA", "excecao", f"pediu {falar(extra, agora)}, fora de seg-sex 9h-18h"
+            if livre(extra, agora, h, so_firmes=True):
+                reservar(extra, h, agora)
+                return "ENVIAR", "aceita_proposta", preenche(T["aceita_proposta"], nome, falar(extra, agora))
+            return oferta(h, nome, agora, "oferta_contra", a_partir=extra if extra.date() > agora.date() else None)
+        if tipo == "propoe_dia":
+            if extra and extra.weekday() >= 5 or re.search(r"noite|s[aá]bado|domingo|fim de semana", " ".join(m["t"] for m in msgs[-2:]), re.I):
+                return "ALERTA", "excecao", "pediu horário fora de seg-sex 9h-18h"
+            return oferta(h, nome, agora, "oferta_outra", a_partir=extra if extra and extra.date() > agora.date() else None)
+        if tipo == "recusa":
+            return oferta(h, nome, agora, "oferta_outra", evitar=slot, a_partir=(slot + timedelta(days=1)) if slot else None)
+    if passo == "oferta" and tipo in ("aceita", "webdiet") and slot:
+        if not livre(slot, agora, h, so_firmes=True):
+            return oferta(h, nome, agora, "oferta_contra")
+        reservar(slot, h, agora)
+        return "ENVIAR", "pedir_email", preenche(T["pedir_email"], nome, falar(slot, agora))
+    if passo == "pedir_email" and tipo == "aceita":
+        return "ESPERAR", passo, "confirmou, mas ainda sem e-mail"
+    return "HUMANO", passo, f"resposta ({tipo}) fora do roteiro"
+
+
+def seguir(h, nome, passo, slot, msgs, agora):
+    """Ela não respondeu: follow-up conforme o ponto em que parou."""
+    F = FLUXO["followups"]
+    nossas_seg = 0
+    for m in reversed(msgs):
+        if m["de"] != "nos":
+            break
+        nossas_seg += 1
+    if passo in ("convite", "agradecer", "fechamento"):
+        return "ENCERRADA" if passo != "convite" else "ESPERAR", passo, "nada a fazer"
+    try:
+        desde = datetime.strptime(msgs[-1]["em"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+    except ValueError:
+        return "ESPERAR", passo, "sem data da última mensagem"
+    n_dela = sum(1 for m in msgs if m["de"] == "ela")
+    run = msgs[len(msgs) - nossas_seg:]           # nossas mensagens desde a última dela
+    if any(passo_nosso(m["t"]) == "fechamento" for m in run):
+        return "ENCERRADA", "fechamento", "já mandamos o fechamento"
+    if n_dela == 0:
+        fluxo = "abertura"
+    else:
+        fluxo = {"segunda": "segunda", "oferta": "oferta", "pedir_email": "email"}.get(passo_nosso(run[0]["t"]))
+        if not fluxo:
+            return "HUMANO", passo, "conversa parada fora do roteiro"
+    ja = nossas_seg - 1
+    passos = F[fluxo]["passos"]
+    if ja >= len(passos):
+        return "ENCERRADA", fluxo, "fim dos follow-ups"
+    p = passos[max(0, ja)]
+    if "dias_uteis" in p and _dias_uteis(desde, agora) < p["dias_uteis"]:
+        return "ESPERAR", f"{fluxo}:{p['id']}", f"vence em {p['dias_uteis'] - _dias_uteis(desde, agora)} dia(s) útil(eis)"
+    if "horas" in p and agora - desde < timedelta(hours=p["horas"]):
+        return "ESPERAR", f"{fluxo}:{p['id']}", "aguardando algumas horas"
+    if p.get("depois_do_horario") and slot and slot > agora:
+        return "ESPERAR", f"{fluxo}:{p['id']}", "horário ainda não passou"
+    if fluxo == "email" and p["id"] == "e1" and slot and slot <= agora:
+        p = passos[1]
+    if p["texto"] == "fechamento":
+        return "ENVIAR", f"{fluxo}:fim", preenche(F["fechamento"], nome)
+    if p.get("oferece"):
+        a, _, t = oferta(h, nome, agora, p["texto"])
+        return a, f"{fluxo}:{p['id']}", t
+    return "ENVIAR", f"{fluxo}:{p['id']}", preenche(p["texto"], nome, falar(slot, agora) if slot else "")
+
+
+def _agora():
+    if "--agora" in sys.argv:
+        return datetime.strptime(sys.argv[sys.argv.index("--agora") + 1], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+    return datetime.now(BRT)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    agora = _agora()
+    if cmd == "rodada":
+        if agora.weekday() >= 5 or not 9 <= agora.hour < 18:
+            print("# fora de seg-sex 9h-18h: nada sai agora", file=sys.stderr)
+        for conv in ler_rodada(sys.argv[2]):
+            a, p, t = decidir(conv, agora)
+            print(f"@{conv['h']}|{a}|{p}|{t}")
+    elif cmd == "livres":
+        for x in livres(agora)[:40]:
+            print(x.strftime("%a %d/%m %H:%M"), "-", falar(x, agora))
+    elif cmd == "teste":
+        print(ler(sys.argv[2], agora))
+    else:
+        print(__doc__)

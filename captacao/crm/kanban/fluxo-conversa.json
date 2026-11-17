@@ -1,0 +1,77 @@
+{
+ "status": "aguardando_ok_do_diego",
+ "fonte": "Pedido do Diego (17/11): abertura > 2ª mensagem padrão > um horário livre da agenda > e-mail > convite. Negativa: agradecer e seguir. Seg-sex 9h-18h, sempre tentar o dia seguinte; exceção pedida por ela = alerta ao Diego.",
+ "regras": "Sem emoji, sem exclamação. Estamos desenvolvendo, funciona junto com o WebDiet. Nunca: dentro do WebDiet, criamos, temos, nome do fundador, concorrente, preço. No máximo 3 mensagens nossas seguidas sem resposta dela.",
+ "agenda": {
+  "calendario": "contato@cauly.co",
+  "dias": [0, 1, 2, 3, 4],
+  "inicio": "09:00",
+  "fim": "18:00",
+  "duracao_min": 15,
+  "folga_min": 15,
+  "grade_min": 15,
+  "reserva_horas": 24,
+  "titulo_convite": "Cauly <> {nome}"
+ },
+ "textos": {
+  "segunda": "Estamos desenvolvendo algo que funciona junto com o WebDiet: guarda o que cada paciente contou nas consultas e mostra esse contexto ao lado do perfil dela, na hora de prescrever. Posso te mostrar em uma chamada rápida de 15 minutos?",
+  "oferta": "Ótimo. Consigo {quando}, são 15 minutos por vídeo. Pode ser?",
+  "oferta_outra": "Sem problema. E {quando}, funciona para você?",
+  "oferta_contra": "Nesse horário já tenho outra conversa. Consigo {quando}, pode ser?",
+  "aceita_proposta": "Combinado, {quando}. Qual é o seu e-mail para eu te mandar o convite?",
+  "pedir_email": "Perfeito. Qual é o seu e-mail para eu te mandar o convite de {quando}?",
+  "confirmacao": "Pronto, convite enviado para {quando}. O link da chamada está no e-mail. Até lá.",
+  "agradecer": "Obrigado por responder, {nome}. Bom trabalho por aí.",
+  "dentro": "Não é do WebDiet. Funciona junto com ele, e você continua usando o WebDiet normalmente. Consigo te mostrar {quando}, são 15 minutos. Pode ser?",
+  "como_e": "São 15 minutos por vídeo, com a tela aberta, para você ver funcionando. Consigo {quando}, pode ser?"
+ },
+ "followups": {
+  "abertura": {
+   "nome": "Só recebeu a abertura",
+   "passos": [
+    {"id": "a1", "dias_uteis": 2, "texto": "Oi, {nome}, tudo bem? Só para eu saber se o que separamos serve para você: qual software você usa hoje para prescrever?"},
+    {"id": "a2", "dias_uteis": 4, "texto": "Oi, {nome}. Vou parar por aqui para não te incomodar. Se quiser receber o material, é só me dizer qual software você usa."}
+   ]
+  },
+  "segunda": {
+   "nome": "Parou depois da 2ª mensagem",
+   "passos": [
+    {"id": "s1", "dias_uteis": 1, "texto": "Oi, {nome}, consigo te mostrar {quando}, são 15 minutos. Pode ser?", "oferece": true},
+    {"id": "s2", "dias_uteis": 2, "texto": "Oi, {nome}, se a semana estiver corrida, me diz o melhor dia que eu encaixo os 15 minutos."},
+    {"id": "fim", "dias_uteis": 3, "texto": "fechamento"}
+   ]
+  },
+  "oferta": {
+   "nome": "Parou depois da oferta de horário",
+   "passos": [
+    {"id": "o1", "dias_uteis": 1, "texto": "Oi, {nome}, o horário que te passei já foi. Consigo {quando}, funciona?", "oferece": true},
+    {"id": "o2", "dias_uteis": 2, "texto": "Oi, {nome}, se a semana estiver corrida, me diz o melhor dia que eu encaixo os 15 minutos."},
+    {"id": "fim", "dias_uteis": 3, "texto": "fechamento"}
+   ]
+  },
+  "email": {
+   "nome": "Aceitou o horário e não mandou o e-mail",
+   "passos": [
+    {"id": "e1", "horas": 3, "texto": "Oi, {nome}, para garantir {quando}, qual é o seu e-mail para o convite?"},
+    {"id": "e2", "depois_do_horario": true, "texto": "Oi, {nome}, acabamos não fechando o convite. Consigo {quando}; se puder, me manda seu e-mail que eu já envio.", "oferece": true},
+    {"id": "fim", "dias_uteis": 2, "texto": "fechamento"}
+   ]
+  },
+  "nao_compareceu": {
+   "nome": "Não apareceu na call",
+   "passos": [
+    {"id": "n1", "horas": 1, "texto": "Oi, {nome}, acho que o dia apertou, sem problema. Consigo {quando}, pode ser?", "oferece": true},
+    {"id": "n2", "dias_uteis": 2, "texto": "Oi, {nome}, ainda quero te mostrar, são 15 minutos. Me diz o melhor dia que eu encaixo."},
+    {"id": "fim", "dias_uteis": 3, "texto": "fechamento"}
+   ]
+  },
+  "desmarcou": {
+   "nome": "Desmarcou",
+   "passos": [
+    {"id": "d1", "dias_uteis": 2, "texto": "Oi, {nome}, tudo bem? Ficamos de remarcar. Consigo {quando}, funciona?", "oferece": true},
+    {"id": "fim", "dias_uteis": 3, "texto": "fechamento"}
+   ]
+  },
+  "fechamento": "Oi, {nome}. Vou parar por aqui para não te incomodar. Quando fizer sentido, é só responder esta mensagem que eu te mostro."
+ }
+}
