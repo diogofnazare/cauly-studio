@@ -29,7 +29,9 @@ FORA = {"webdiet.com.br", "caulyapp",
         "lunanutri", "igorcalebnutri", "thiagomonteiro", "ursulamaas_", "luanlicionutri", "barosendo", "pedroperim",
         "taymaranutri", "barbara.oliveiranutri", "daurmarina", "annavvitoria", "anarocino", "laisgmota", "radha.nutri"}
 # saiu ou está saindo do WebDiet: não recebe a abertura "vi que você usa o WebDiet" (regra do Diego: só perguntas)
-SAIU = re.compile(r"migrei|mudei|sai do|saindo|troquei|deixei de usar|transicao|tchau|nao me adaptei|detestei|usava|agora estou em outro|ja era|vou migrar|mudando do|pretendo mudar|ja usei|^usei|comecei no webdiet mas")
+SAIU = re.compile(r"migrei|mudei|sai do|saindo|troquei|deixei de usar|transicao|tchau|nao me adaptei|detestei|usava|agora estou em outro|ja era|vou migrar|mudando do|pretendo mudar|ja usei|^usei|comecei no webdiet mas|\bsair\b|\bsai\b|migrar|migrou|parar de usar|procurando outro|pesquisando outr|outras opcoes|livrei")
+# frases de quem segue no WebDiet apesar de palavras como "troquei" ou "nao me adaptei"
+FICA = re.compile(r"nunca troquei|tem meu coracao|ja era fa|migrar os pacientes do 2.0")
 NUTRI = re.compile(r"nutri|crn|dietist")
 USO = re.compile(r"web ?diet|\bapp\b|aplicativo|software|plataforma|sistema|plano|paciente|consult|assin|uso|utilizo|atendimento")
 LOJA = re.compile(r"store|loja|shop|suplement|marmita|fit_?food")
@@ -108,7 +110,7 @@ def main():
             g, ordem = "e", 5   # nutri clínica sem sinal de WebDiet (escopo ampliado em 16/11)
         elif "nutricao.info" in e["trecho"] or "site webdiet" in sem_acento(e["trecho"]):
             g, ordem = "a", 0   # tem site feito pelo WebDiet: usa com certeza
-        elif SAIU.search(sem_acento(e["trecho"])):
+        elif SAIU.search(sem_acento(e["trecho"])) and not FICA.search(sem_acento(e["trecho"])):
             g, ordem = "d", 4
         elif (comentou or "tag" in e["fontes"]) and USO.search(sem_acento(e["trecho"])):
             g, ordem = "a", 0
