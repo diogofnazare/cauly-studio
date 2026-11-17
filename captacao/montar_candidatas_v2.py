@@ -63,6 +63,8 @@ def ja_usados():
 def origem(e):
     """De onde veio o contato: comentario, pedido de material (comente a palavra), palestrante do evento, marcacao."""
     t = sem_acento(e["trecho"])
+    if "threads" in t:
+        return "post_threads"
     if "nutricao.info" in t or "site webdiet" in t:
         return "site_webdiet"
     if "comente a palavra" in t:
@@ -117,7 +119,7 @@ def main():
             continue   # só curtiu e não tem sinal de nutri: fica de fora
         linhas.append((ordem + (10 if e["priv"] else 0), u, [
             "@" + u, GRUPOS[g], "sim" if NUTRI.search(u) else "não", e["trecho"],
-            f"https://www.instagram.com/p/{e['code']}/" if e["code"] else "", f"https://www.instagram.com/{u}/",
+            (f"https://www.threads.com/@{u}/post/{e['code']}" if "threads" in sem_acento(e["trecho"]) else f"https://www.instagram.com/p/{e['code']}/") if e["code"] else "", f"https://www.instagram.com/{u}/",
             "a verificar" + (" (privado)" if e["priv"] else ""), "não enviado", origem(e)]))
     linhas.sort(key=lambda x: (x[0], x[1]))
     with open(SAIDA, "w", newline="", encoding="utf-8") as f:
