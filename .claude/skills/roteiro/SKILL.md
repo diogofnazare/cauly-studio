@@ -25,40 +25,43 @@ Consulta quando precisar: `docs/roteiro/ganchos.md`, `docs/escopo-dores.md`, `do
 | Por que funciona / fecho / teste de honestidade | `psicologia-de-conteudo` |
 | Edição final do texto | `edicao-anti-ia` |
 | Falta cena real | `voz-da-nutri` |
-| Revisão | agentes `revisor-de-roteiro` e `leitora-nutri` (skill `revisao-de-roteiro`) |
+| Lógica antes do texto | `espinha-da-historia` |
+| Revisão | agentes `leitor-frio`, `revisor-de-roteiro` e `leitora-nutri` (skill `revisao-de-roteiro`) |
 
-## Passo a passo
-1. **Brief em cinco campos** (`metodo.md`, seção 1): dor, pilar, tipo (história ou útil), objetivo (direct, comentário,
-   envio, salvar), nível de consciência. Mais o formato: estático, carrossel (estrutura A a E) ou Reels (R1 a R5).
-   Se o pedido não diz, escolha e diga o que escolheu. Mais dois campos: **retrato dono** (1, 2 ou 3 de
-   `persona-profunda.md`) e **momento da linha do tempo** (1 a 10).
-2. **Cena de origem:** uma linha de `voz-da-nutri.md` (Cnn ou Vnn). Sem cena que sirva, pare e rode a skill
-   `voz-da-nutri` (modo 3) ou peça ao Diego. Nunca invente a cena.
-3. **Palavra-fio:** a palavra que volta no gancho, na virada e no gesto ("aba", "retorno", "não tomo nada").
-4. **Ganchos** pela skill `ganchos`: a cena girada nas sete lentes, 8 a 10 ganchos, pré-teste dos 5 melhores com o
-   painel (`leitora-nutri`, modo pré-teste), escolhe um e guarda um alternativo de outro tipo.
-4b. **Laço principal:** a pergunta que o gancho abre e a tela onde ela é paga (`retencao.md`, seção 2).
-5. **Texto corrido** da peça inteira, como alguém contaria a cena de uma vez (regra de fluidez, Diego 29/10):
-   - cada frase pega algo da anterior por conectivo (mas, aí, só que, porque, por isso, e quando) ou palavra repetida;
-   - teste do "e aí?": a frase seguinte responde a pergunta que a anterior deixou;
-   - teste da troca: se duas frases trocam de lugar sem perda, não estão ligadas;
-   - nota de 1 a 5 em cada transição; só segue com todas em 4 ou mais.
-6. **Corte em telas, slides ou batidas** pela estrutura do formato (`metodo.md`, seção 5). Sem voz: até 8 palavras por
-   tela. O corte cai onde a frase respira.
-6b. **Mapa de laços** (`retencao.md`, seção 3): para cada tela, o que ela já sabe e o que ainda quer saber. Coluna vazia
-   antes da virada é tela a cortar ou reescrever. Confira a escada de especificidade, o micro-pagamento cedo e o
-   re-gancho no meio.
-7. **Fecho** com um gesto só (`regras.md`, seção 6) e a legenda (`docs/legendas.md`).
-8. **Edição** pela skill `edicao-anti-ia`.
-9. **Teste de honestidade** (`psicologia-de-conteudo`, fim).
-10. **Revisão:** `revisor-de-roteiro` e `leitora-nutri`, cada um em conversa separada, sem ver este processo nem a defesa
-    do autor. Corrija e repita até os dois aprovarem (no máximo três rodadas; na terceira sem aprovação, mostre ao Diego
-    as duas melhores versões e os furos que sobraram).
-11. Só então brief JSON, storyboard (vídeo) ou render.
+## Passo a passo (três etapas, nesta ordem)
+Reorganizado em 16/11/2026 (Diego: "as coisas estão muito mal conectadas"). A lógica vem antes das palavras.
+
+### Etapa 1. O que vamos contar (sem texto final)
+1. **Brief:** dor, pilar, tipo (história ou útil), nível de consciência, formato (estático, carrossel A a E, Reels R1
+   a R5), retrato dono (`persona-profunda.md`) e momento da linha do tempo. Se o pedido não diz, escolha e diga.
+2. **Cena de origem:** uma linha de `voz-da-nutri.md` (Cnn ou Vnn). Sem cena que sirva, pare e rode `voz-da-nutri`
+   ou peça ao Diego. Nunca invente a cena nem o mecanismo dela.
+3. **Gesto** escolhido pelo tipo de peça (`regras.md`, seção 6.0). Peça de dor: comentário ou direct, nunca envio.
+4. **Espinha** pela skill `espinha-da-historia`: frase única, pergunta da capa e gesto lado a lado, corrente
+   "mas / por isso" com uma batida por slide ou tela. Só segue quando a corrente passa nos testes do "e aí?", da troca
+   e do dono.
+
+### Etapa 2. Como vamos dizer
+5. **Gancho** pela skill `ganchos`: a primeira batida da espinha girada nas sete lentes; os 5 melhores vão ao painel
+   (`leitora-nutri`, modo pré-teste). O gancho escolhido tem que abrir a mesma pergunta que o gesto devolve.
+6. **Texto** batida por batida, cada uma uma frase completa que se diz em voz alta (`espinha-da-historia`, passo 5).
+   Reels sem voz: até 8 palavras por tela. Tom "você / a gente" (`regras.md`, seção 4).
+7. **Retenção:** mapa de laços (`retencao.md`, seção 3); coluna "ainda quer saber" vazia antes da virada é batida a cortar.
+8. **Edição** pela skill `edicao-anti-ia` e legenda (`docs/legendas.md`) com o mesmo gesto da peça.
+
+### Etapa 3. Prova (cada um em conversa separada, sem ver a defesa do autor)
+9. **`leitor-frio`**: entende de primeira? Reconta slide a slide e marca onde a ligação é "e depois". Só passa com
+   `ENTENDI DE PRIMEIRA`.
+10. **`revisor-de-roteiro`** (história; recebe a espinha) e **`leitora-nutri`** (painel; recebe só a peça).
+11. Corrija e repita até os três aprovarem, no máximo três rodadas. Na terceira sem aprovação, mostre ao Diego a melhor
+    versão e os furos que sobraram. Mostre ao Diego **uma** versão.
+12. Só então brief JSON, storyboard (vídeo) ou render.
 
 ## Entrega (sempre neste formato)
 ```
 Brief: dor · pilar · tipo · objetivo · nível · formato/estrutura · retrato dono · momento da linha
+Frase única: ...      Pergunta da capa: ...      Gesto do fim: ...
+Corrente: | # | ligação (mas / por isso) | batida | slide/tela |
 Cena de origem: Cnn/Vnn (frase da linha)   Palavra-fio: ...
 Gancho escolhido: ... (lente, tipo, notas, pré-teste do painel)   Alternativo para teste: ...
 Laço principal: "pergunta" → pago na tela/slide n
@@ -70,7 +73,7 @@ Peça:
   Estático: frase principal · apoio · imagem
 Fecho: ...
 Legenda: primeira linha · corpo · gesto · até 5 hashtags · texto alternativo
-Parecer dos revisores: história (resumo) · painel (veredito de cada retrato)
+Parecer: leitor frio (entendeu?) · história (resumo) · painel (veredito de cada retrato)
 Pendências: autorização de fala, número sem fonte, mídia que falta, conteúdo técnico a confirmar
 ```
 

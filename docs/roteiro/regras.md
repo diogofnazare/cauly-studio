@@ -158,17 +158,13 @@ Lições do teste com o painel de três retratos (17/11, `docs/roteiro/testes/20
 Métrica que importa: conversa iniciada por nutricionista (meta do GTM: 30 por mês), depois envios por alcance.
 
 ## 7. Processo (todo formato)
-1. Brief com os cinco campos (`metodo.md`, seção 1): dor, pilar, tipo, objetivo, nível de consciência; mais o retrato
-   dono e o momento da linha do tempo (`persona-profunda.md`).
-2. **Cena de origem tirada de `voz-da-nutri.md`**, citada pelo id. Sem cena real, sem roteiro.
-3. Ganchos: skill `ganchos` (cena nas sete lentes, 8 a 10 ganchos, pré-teste dos 5 melhores com o painel de leitoras,
-   escolhe 1 e guarda 1 alternativo para teste). Laço principal declarado (`retencao.md`).
-4. Texto corrido inteiro, com palavra-fio, antes de cortar em telas, slides ou batidas (fluidez, Diego 29/10).
-   Depois do corte, o mapa de laços (`retencao.md`, seção 3).
-5. Skill `edicao-anti-ia`.
-6. Revisores em conversas separadas: `revisor-de-roteiro` (história) e `leitora-nutri` (o painel dos três retratos lê).
-   Só segue com os dois aprovando; o painel aprova com o retrato dono e mais um.
-7. Brief, storyboard ou contact sheet, render, revisão de quadros, entrega.
-8. 48 horas depois de publicar: números e leitura da curva de retenção no registro de ganchos
-   (`docs/roteiro/ganchos.md`, seção Testados; como ler: `retencao.md`, seção 10).
-9. Toda call com nutricionista traz uma cena nova (`docs/roteiro/entrevista-de-cenas.md`) para o banco.
+Detalhe na skill `roteiro`. Em três etapas:
+1. **O que vamos contar:** brief, cena real de `voz-da-nutri.md`, gesto escolhido pelo tipo de peça (seção 6.0) e a
+   espinha (skill `espinha-da-historia`: frase única, pergunta e gesto lado a lado, corrente "mas / por isso", uma
+   batida por slide). Nenhum texto final antes disso.
+2. **Como vamos dizer:** gancho (skill `ganchos`, com pré-teste do painel), texto batida por batida em frases
+   completas, mapa de laços (`retencao.md`), `edicao-anti-ia`, legenda.
+3. **Prova:** `leitor-frio` (entende de primeira?), `revisor-de-roteiro` (história) e `leitora-nutri` (painel dos
+   três retratos), cada um em conversa separada. Só segue com os três aprovando.
+Depois: brief, storyboard ou render, entrega. 48 horas depois de publicar, números e curva no registro
+(`ganchos.md`, seção Testados; `retencao.md`, seção 10). Toda call traz uma cena nova (`entrevista-de-cenas.md`).

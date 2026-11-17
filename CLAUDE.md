@@ -19,9 +19,9 @@ ou "toda nutri" no texto da peça** (`docs/roteiro/regras.md`, seção 4). **Ree
 conta, cena encenada, voz de gente, útil com nome, produto na tela). Leia antes de escrever:
 `docs/roteiro/regras.md`, `docs/roteiro/metodo.md`, `docs/roteiro/voz-da-nutri.md`, `docs/roteiro/persona-profunda.md`
 (três retratos da nutri, linha do tempo da paciente, tensões) e `docs/roteiro/retencao.md` (como prender).
-Skills: `roteiro` (orquestra), `ganchos`, `reels-que-convertem`, `carrossel-e-post-que-prendem`,
-`psicologia-de-conteudo`, `edicao-anti-ia`, `voz-da-nutri`. Revisão: agentes `revisor-de-roteiro` e `leitora-nutri`
-(painel com os três retratos), cada um em conversa separada, os dois aprovando. Calls com nutri: cinco minutos de
+Skills: `roteiro` (orquestra, em três etapas), `espinha-da-historia` (a lógica antes do texto), `ganchos`, `reels-que-convertem`, `carrossel-e-post-que-prendem`,
+`psicologia-de-conteudo`, `edicao-anti-ia`, `voz-da-nutri`. Revisão: agentes `leitor-frio` (entende?), `revisor-de-roteiro` e `leitora-nutri`
+(painel com os três retratos), cada um em conversa separada, os três aprovando. Calls com nutri: cinco minutos de
 `docs/roteiro/entrevista-de-cenas.md` para trazer uma cena nova. Números 48 h depois: `docs/roteiro/ganchos.md`, seção Testados.
 
 ## Antes de qualquer peça (obrigatório)
