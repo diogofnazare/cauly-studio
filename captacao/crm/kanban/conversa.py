@@ -312,7 +312,10 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
     if tipo == "nao_nutri":
         return "ENVIAR", "agradecer", preenche(T["agradecer"], nome)
     if tipo == "outro_software":
-        return "HUMANO", "lista_de_espera", "usa outro software: vai para a lista de espera com o material (texto em aprovação)"
+        L = FLUXO.get("links", {})
+        if not (L.get("guia_pdf") and L.get("lista_de_espera")):
+            return "HUMANO", "lista_de_espera", "usa outro software: falta o link do guia ou do formulário"
+        return "ENVIAR", "lista_de_espera", T["lista_de_espera"].replace("{guia}", L["guia_pdf"]).replace("{lista}", L["lista_de_espera"])
     if tipo == "pergunta" and extra in ("preco", "whatsapp", "quem"):
         return "HUMANO", passo, f"pergunta de {extra}: fica com o Diego ou a Monize"
     if tipo == "email":
