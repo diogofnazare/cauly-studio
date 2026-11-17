@@ -104,6 +104,11 @@ Lições do primeiro teste com a leitora-nutri (17/11):
 - Segunda pessoa ("você abre...") aproxima mais que "a nutri" em peça de espelho.
 - O que ela precisa saber antes de qualquer gesto com a marca: o que é, se troca de sistema, se precisa digitar tudo de
   novo e quanto custa. Peça que não responde isso fecha com envio, não com direct.
+Lições do teste com o painel de três retratos (17/11, `docs/roteiro/testes/2026-11-17-teste-persona.md`):
+- O gancho que toca o trabalho dela (o plano que ela montou) parou as três leitoras; o que só nomeia a falha, não.
+- O mecanismo da cena (onde ela anota, se liga ou manda mensagem) não se inventa: errado, vira culpa dela.
+- "A nutri" em terceira pessoa soa como reportagem na peça de espelho; prefira "você".
+- Fecho de envio que recorta demais ("que anota no papel") soa como indireta para a amiga.
 Métrica que importa: conversa iniciada por nutricionista (meta do GTM: 30 por mês), depois envios por alcance.
 
 ## 7. Processo (todo formato)

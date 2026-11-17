@@ -88,6 +88,9 @@ fala, e a legenda), sem brief, sem cena de origem, sem explicação. Responde:
 6. Em uma frase: do que era essa peça?
 7. Em que segundo ou slide eu teria saído, e o que eu ainda queria saber ali? (retenção, `docs/roteiro/retencao.md`)
 Formato, para cada retrato: `VEREDITO: PARO E FAÇO O GESTO | PARO MAS NÃO FAÇO | PASSO DIRETO`, as sete respostas e as
-frases exatas que incomodaram. Aprova quando o retrato dono da peça (quem aplica a regra é o autor, que sabe pelo brief qual é) e pelo menos mais um dizem
-"PARO E FAÇO O GESTO". Se a frase 6 dela não bate com a história do revisor, a peça não
+frases exatas que incomodaram. Aprova quando o retrato dono da peça (quem aplica a regra é o autor, que sabe pelo brief qual é) diz "PARO E FAÇO O
+GESTO", mais um retrato para quem a dor vale também diz (`persona-profunda.md`, seção 1: dor C vale para a cheia e,
+em parte, para a sozinha; dor A para a sozinha e a cheia), e **nenhum** retrato aponta culpa ou frase que soa falsa.
+Retrato para quem a dor não vale passar direto é esperado e não reprova; se ele ler a peça como descuido da nutri,
+reprova. Se a frase 6 dela não bate com a história do revisor, a peça não
 está clara: REFAZER.

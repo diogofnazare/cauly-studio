@@ -21,6 +21,7 @@ Cada uma está ligada a um ponto da linha do tempo de `docs/roteiro/persona-prof
 | 2 | "Quem é a sua próxima paciente de retorno? O que ela te contou na consulta passada? Onde isso está agora? Me mostra." | 7 | Onde fica o que a paciente contou |
 | 3 | "Na véspera do último retorno, por onde você começou a procurar? Achou tudo?" | 7 | Se ela acha, e o que fica de fora |
 | 4 | "Qual foi a última paciente que sumiu? Quando você percebeu? O que você fez?" | 8 | O retorno que não acontece, contado inteiro |
+| 4b | "Quando a paciente não marca o retorno na saída, onde você anota que precisa chamar ela? Me mostra a última." | 8 | Mecanismo real do retorno (teste de 17/11) |
 | 5 | "Quando uma paciente some, você manda mensagem? Me lê a última que você mandou." | 8 | As palavras dela para a paciente (C23) |
 | 6 | "Onde fica a sua anamnese: no sistema, no caderno, nos dois? Me mostra a última." | 3 | Onde fisicamente mora a anamnese |
 | 7 | "Qual foi a última vez que você teve que refazer o plano na frente da paciente?" | 3 e 5 | Retrabalho com a paciente presente |

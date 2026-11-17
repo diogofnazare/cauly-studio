@@ -57,7 +57,8 @@ Proibido fazer o re-gancho com fórmula: "mas não é só isso", "e o pior?", "e
   parada com texto longo é onde a curva cai. (Prática de edição, não estatística: confirmar na curva do Insights.)
 - **Som de acontecimento** marca cada degrau (mensagem chegando, folha virando, obturador no texto), só da
   biblioteca aprovada.
-- **Respiro antes da virada:** meio segundo de silêncio e tela limpa. É o único lugar onde parar prende.
+- **Respiro antes da virada:** meio segundo de silêncio com um objeto parado na tela (a agenda fechada, o plano).
+  Tela totalmente vazia parece vídeo travado e faz rolar (painel, 17/11).
 - **O fim volta ao quadro 1** (o mesmo objeto, a mesma palavra-fio). Quem assiste de novo emenda sem perceber, e a
   volta conta como tempo assistido.
 
