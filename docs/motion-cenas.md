@@ -1,9 +1,8 @@
 # Cenas de motion (templates/reels-dinamico)
 
-> **Escopo em vigor desde 02/11/2026: `docs/escopo-dores.md`.** Todo conteúdo trata só de duas dores (sem o contexto
-> clínico da paciente na hora de prescrever; a prescrição demora demais). Nada de tela da plataforma, exames ou outros temas.
-> Fecho padrão: "Você também tem esse problema? A gente quer resolver isso." + convite para testar no direct.
-> Onde este arquivo disser outra coisa, vale o escopo.
+> **Desde 17/11/2026 as regras de roteiro e copy em vigor estão em `docs/roteiro/regras.md`** (método em
+> `docs/roteiro/metodo.md`, falas reais em `docs/roteiro/voz-da-nutri.md`). Este arquivo continua valendo como catálogo de cenas.
+> Onde disser outra coisa (duas dores, narração por IA, nomes de paciente, outro fecho), vale `docs/roteiro/regras.md`.
 
 Regra de uso: **vídeo do Pexels para clima, motion desenhado em código para contar a história.** Motion próprio é
 pilar do estilo (decisão de 25/10/2026, detalhes em `docs/reels-modelos.md`): b-roll em no máximo um terço das batidas,

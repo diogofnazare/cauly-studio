@@ -1,6 +1,6 @@
 ---
 name: revisao-de-roteiro
-description: Revisa um roteiro de Reels ou carrossel da Cauly como uma segunda pessoa, antes da voz e da edição. Checa se gancho, meio e fim contam uma história só, se tudo que o gancho abre é pago e se cada frase puxa a seguinte. Use sempre depois da skill roteiro e antes de gerar voz.
+description: Revisa um roteiro de Reels, carrossel ou post da Cauly como uma segunda pessoa, antes de qualquer brief, voz ou render. Dois papéis em conversas separadas: o revisor de história (gancho pago, fio único, transições) e a leitora-nutri (uma nutricionista da persona reage como se visse no feed). Use sempre depois da skill roteiro.
 ---
 
 # Revisão de roteiro (papel do revisor)
@@ -17,7 +17,12 @@ do nome da filha dela?". O revisor existe para pegar isso antes da gravação.
    aprovação, mostrar ao Diego as duas melhores versões e os furos que sobraram.
 4. Só com APROVADO: gerar voz, montar brief e editar. Mostrar ao Diego o roteiro junto com o parecer do revisor.
 
-Leia antes: `docs/escopo-dores.md`, a seção 4b de `docs/guia-de-copy.md` (fluidez) e as lições da skill `roteiro`.
+Leia antes: `docs/roteiro/regras.md` (vence tudo), `docs/roteiro/metodo.md` (cinco movimentos e estruturas),
+`docs/roteiro/voz-da-nutri.md` e as lições da skill `roteiro`.
+
+**Atualizado em 17/11/2026:** a revisão passou a ter dois papéis, cada um num subagente novo, sem ver o processo do
+autor: o `revisor-de-roteiro` (perguntas abaixo) e a `leitora-nutri` (seção "A leitora", no fim). Os dois precisam
+aprovar. Vale para Reels (R1 a R5), carrossel e estático.
 
 ## As perguntas (todas precisam passar)
 **1. Fio único.** Escreva em uma frase a história do vídeo (quem, o que aconteceu, o que custou). Se não cabe em uma
@@ -41,17 +46,24 @@ a troca não serve, a paciente repete a história), não só num sentimento da n
 **6. O fim fecha o círculo.** A virada e o desejo final retomam a cena e a palavra do gancho (a mesma pessoa, o mesmo
 detalhe). Final que serviria para qualquer outro vídeo é genérico: REFAZER.
 
-**7. Uma cena, um tempo.** Uma paciente com nome, um momento. Saltos de tempo só se a fala marcar ("meses atrás").
+**7. Uma cena, um tempo.** Uma paciente (sem nome), um momento. Saltos de tempo só se a fala marcar ("meses atrás").
 
-**8. Falável e no tamanho.** 20 a 40 s (75 a 100 palavras), frases completas e naturais, sem palavra que trava na voz,
-sem número sem fonte, sem tema fora do escopo (só se o Diego pediu, e então ligado ao fio). Quem fala cada frase
-(Will narra, Roberta é a nutri) faz sentido.
+**8. Cabe e se lê.** Reels de 20 a 30 s (40 no máximo). Sem voz: até 8 palavras por tela, uma ideia por tela, e a
+sequência de telas conta a história sozinha. Com voz humana (R3): frases completas que se dizem sem tropeçar.
+Carrossel: uma ideia por slide, número da capa entregue. Sem número sem fonte, sem tema fora do escopo.
+
+**8b. Nasce de cena real.** O roteiro cita a linha de `voz-da-nutri.md` de onde veio, e a cena da peça é fiel a ela.
+Cena inventada ou "inspirada" demais: REFAZER.
+
+**8c. Converte.** O gesto do fim é um só, tem motivo, combina com o objetivo do brief e com o nível de consciência
+(topo de funil não pede compra nem call). Fecho de envio nomeia a destinatária.
 
 **9. A nutri nunca é descuidada.** A culpa é da rotina e de a informação ficar espalhada, nunca da nutri. Ela cuida e
 mesmo assim perde (Diego reprovou "fingiu que lembrava", "prometeu pra amanhã e mandou na sexta"). Paciente comum, nada
 caricato (nada de plantão de madrugada, paciente impossível). Pronome sempre com dono claro.
 
-**10. Escopo e regras.** Só as duas dores, nada de plataforma, sem emoji, sem exclamação, fecho padrão de convite.
+**10. Escopo e regras.** Uma das três dores como dona, nada de plataforma fora do pilar produto, sem emoji, sem
+exclamação, nenhum item da lista "soa como IA" de `regras.md`, seção 5.
 
 ## Formato da resposta
 ```
@@ -62,4 +74,18 @@ Transições: frase A → frase B: nota, motivo (só as abaixo de 4, mais a meno
 Furos (do mais grave ao menor): "frase exata" → problema → correção sugerida
 O que está forte e não pode se perder: ...
 ```
-APROVADO só com as perguntas 1, 2, 3 e 6 sem furo e todas as transições em 4 ou mais.
+APROVADO só com as perguntas 1, 2, 3, 6 e 8b sem furo e todas as transições em 4 ou mais.
+
+## A leitora (agente `leitora-nutri`)
+Ela não revisa técnica. Ela é a nutri da persona (`captacao/crm/kanban/persona.json`, `docs/roteiro/regras.md`,
+seção 1) rolando o feed entre um atendimento e outro, e recebe **só a peça** como ela apareceria (telas, slides ou
+fala, e a legenda), sem brief, sem cena de origem, sem explicação. Responde:
+1. Nos primeiros 2 segundos (ou na capa), eu paro? Por quê, em uma frase minha.
+2. Isso sou eu? Que parte eu reconheço da minha semana, e que parte nunca aconteceu comigo?
+3. Que palavra ou frase eu nunca diria, ou soou como propaganda, coach ou robô?
+4. Em algum momento eu me senti culpada, julgada ou tratada como descuidada?
+5. Eu faria o gesto do fim (mandar, salvar, comentar, chamar no direct)? Para quem eu mandaria? Se não, por quê?
+6. Em uma frase: do que era essa peça?
+Formato: `VEREDITO: PARO E FAÇO O GESTO | PARO MAS NÃO FAÇO | PASSO DIRETO`, as seis respostas e as frases exatas
+que incomodaram. Só "PARO E FAÇO O GESTO" aprova. Se a frase 6 dela não bate com a história do revisor, a peça não
+está clara: REFAZER.

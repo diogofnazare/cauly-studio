@@ -1,9 +1,8 @@
 
 
-> **Escopo em vigor desde 02/11/2026: `docs/escopo-dores.md`.** Todo conteúdo trata só de duas dores (sem o contexto
-> clínico da paciente na hora de prescrever; a prescrição demora demais). Nada de tela da plataforma, exames ou outros temas.
-> Fecho padrão: "Você também tem esse problema? A gente quer resolver isso." + convite para testar no direct.
-> Onde este arquivo disser outra coisa, vale o escopo.
+> **Desde 17/11/2026 as regras de roteiro e copy em vigor estão em `docs/roteiro/regras.md`** (método em
+> `docs/roteiro/metodo.md`, falas reais em `docs/roteiro/voz-da-nutri.md`). Este arquivo continua valendo para peças do pilar produto.
+> Onde disser outra coisa (duas dores, narração por IA, nomes de paciente, outro fecho), vale `docs/roteiro/regras.md`.
 ## Cena `tela` no Reels (31/10/2026)
 
 Para mostrar a Cauly dentro de um Reels, use a cena `tela` do `templates/reels-dinamico` com `"theme": "light"`.

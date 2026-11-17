@@ -1,0 +1,100 @@
+# Regras de roteiro em vigor (fonte única)
+
+Versão de 17/11/2026, pedida pelo Diego: "roteirização de posts, carrosséis e Reels seguindo um padrão que funciona
+psicologicamente e que converte nas redes. Não vamos mais fazer vídeos focados apenas em narração com IA."
+
+**Este arquivo vale acima de qualquer outro guia de copy ou roteiro do repositório.** Os guias antigos
+(`docs/guia-de-copy.md`, `docs/ganchos.md`, `docs/reels-retencao.md`, `docs/reels-modelos.md`, `docs/pauta-reels.md`,
+`docs/estudo-dor-e-mercado.md`) ficam como histórico e consulta. Onde disserem outra coisa, vale este.
+Escopo de temas: `docs/escopo-dores.md` (três dores). Padrão visual: `docs/padrao-uau.md`.
+
+O roteirista lê só três arquivos antes de escrever: **este**, `docs/roteiro/metodo.md` (o padrão psicológico e as
+estruturas por formato) e `docs/roteiro/voz-da-nutri.md` (as falas reais).
+
+---
+
+## 1. Para quem
+Nutricionista clínica autônoma, formada há menos de 10 anos (foco em 2 a 4 anos de consultório), atende em consultório,
+online ou híbrido, usa o WebDiet, faz 8 ou mais consultas por semana e acompanha a paciente por meses, com retornos.
+Atende sozinha, de agenda cheia, e tem orgulho de personalizar. Não é estudante.
+Detalhe com fontes: `captacao/crm/kanban/persona.json` e `docs/gtm/README.md`.
+
+Teste de toda frase: **uma nutri dessas diria "sou eu" ou "eu falo assim"?** Se a resposta é "talvez", reescreva.
+
+## 2. Sobre o que
+Uma das três dores é dona de cada peça (`docs/escopo-dores.md`):
+
+| Dor | A frase dela | Peso hoje (calls de 4 a 13/11) |
+|---|---|---|
+| A. O que a paciente contou não está na frente dela na hora de prescrever | "Tenho que escrever sempre", "abrir aba por aba" | Aparece em quase todas as calls: dor principal |
+| C. A paciente some entre uma consulta e outra | "cai no esquecimento", "desanimam e param" | A mais citada (cerca de 13 de 25 calls) |
+| B. A prescrição demora | "passo a tarde fazendo o plano alimentar" | Fraca sozinha; forte em caso complexo e ligada à A |
+
+Pilares do GTM (peso no mês): educativo 40%, dia a dia 25%, gente construindo 20%, produto 15%.
+Fora: precificação, financeiro, agenda, concorrente (nunca nomeado), preço e planos da Cauly.
+
+## 3. Formatos de Reels (sem narração de IA como padrão)
+Desde 17/11/2026 a narração por voz sintética deixa de ser o padrão. Ela só entra com ok do Diego para uma peça específica.
+Os Reels saem num destes cinco formatos (detalhe em `docs/roteiro/metodo.md`, seção 5):
+
+| Formato | O que conta a história | Voz | Template de partida |
+|---|---|---|---|
+| R1. Texto que conta | Frases curtas na tela, no tempo de leitura, sobre o painel e os objetos | Nenhuma; música em alta posta no app | `reels-painel`, `reels-tipografia` |
+| R2. Cena encenada | Objetos reais da nutri se mexendo: WhatsApp fiel, ficha, plano, questionário | Nenhuma ou áudio de WhatsApp da cena | `reels-painel`, `reels-historia` |
+| R3. Voz de gente | O Diego (fundador) ou uma nutri convidada fala, gravando no celular | Voz humana real, tratada no kit de edição | `reels-broll`, `editar-video` |
+| R4. Útil com nome | Uma lista curta com nome que se repete ("as três perguntas do retorno") | Nenhuma ou voz humana | `reels-painel`, `carrossel-video` |
+| R5. Produto na tela | A tela real da Cauly fazendo uma coisa só (pilar produto) | Nenhuma ou voz humana | `motion-app` |
+
+Regras de todo Reels:
+- **20 a 30 s**, 40 no máximo. Texto na tela segue a régua de leitura (`engine/tools/tempo_leitura.py`): 0,2 s por palavra.
+- Sem voz, o texto é o roteiro: **no máximo 8 palavras por tela**, uma ideia por tela, e cada tela puxa a próxima.
+- Gancho com movimento e texto já no primeiro quadro; funciona sem som.
+- Som por acontecimento da história, só da biblioteca aprovada (`docs/padrao-uau.md`, seção 6, Som).
+- Música em alta é colocada pelo Diego no app ao postar; nunca baixada para dentro da edição.
+- Nada de meme, cena de TV ou trecho de vídeo de terceiros: derruba a distribuição por falta de originalidade
+  e tem dono. Pacotes de edição com memes ficam fora da peça.
+
+## 4. Voz do texto
+- **Quem fala:** um observador próximo, em terceira pessoa ("ela abre aba por aba"), ou a segunda pessoa direta
+  ("você abre aba por aba") quando a peça é espelho. Nunca a nutri confessando descuido.
+- O fundador fala em primeira pessoa só em R3 e no pilar "gente construindo".
+- **Sem nome de paciente** ("a paciente", "a paciente nova", "a outra"). Sem nome de nutri real na peça.
+- Palavras dela, não nossas: "o que a paciente me contou", nunca "contexto clínico", "fluxo", "otimizar",
+  "produtividade", "gestão", "demandas" (`voz-da-nutri.md`, Vocabulário).
+- Frase completa, curta, que se diz em voz alta. "Pra", "tá", "né" só em fala de personagem.
+- Sem relógio ("às 21h"), sem consolo, sem motivacional, sem "trabalhe menos".
+- A nutri é boa e cuidadosa; o vilão é o caminho que a informação faz. A paciente é comum, nunca caricata.
+- Sem emoji, sem exclamação, sem itálico, sem travessão. Número só com fonte, escrita na legenda.
+
+## 5. Proibido (soa como IA)
+Corte cada ocorrência (lista completa e como consertar: skill `edicao-anti-ia`):
+- "Não é X, é Y." / "Não porque X. Porque Y." Diga Y direto, com o motivo.
+- "Sem X, sem Y, sem Z." Diga o que acontece.
+- Pergunta que se responde sozinha ("O resultado? ...") e revelação com dois-pontos ("O melhor: ...").
+- Frase que termina e continua com vírgula repetindo a ideia.
+- Ordem ou sermão: "você deve", "pare de", "o erro que toda nutri comete".
+- Palavras de enfeite: ressignificar, jornada, potencializar, transformar, revolucionário, inovador, incrível,
+  "no mundo de hoje", "a verdade é que", "e tá tudo bem".
+- Engajamento oco no fim: "Concorda?", "Leia de novo", "Pensa nisso".
+- Lista de três adjetivos. No máximo uma frase sem verbo e uma lista de três por peça.
+
+## 6. Fechos (um gesto por peça)
+| Objetivo | Fecho na tela e na legenda | Quando |
+|---|---|---|
+| Direct (conversa) | dor + intenção curta + convite com motivo: "A gente está construindo isso com poucas nutris. Quer testar? Chama no direct." | Peça de dor com público frio; métrica do GTM |
+| Comentário | palavra com motivo: "Comenta RETORNO que a gente te manda as três perguntas." | R4 e peças úteis com material de verdade para mandar |
+| Envio | destinatária específica: "Manda pra amiga nutri que abre aba por aba antes do retorno." | Espelho e pertencimento |
+| Salvar | "Salva pra usar no próximo retorno." | Útil, lista, roteiro de anamnese |
+
+"Comenta X" sem motivo não entra (Diego, 12/11). Nada de produto, preço, prazo ou vaga em número.
+Métrica que importa: conversa iniciada por nutricionista (meta do GTM: 30 por mês), depois envios por alcance.
+
+## 7. Processo (todo formato)
+1. Brief com os cinco campos (`metodo.md`, seção 1): dor, pilar, tipo, objetivo, nível de consciência.
+2. **Cena de origem tirada de `voz-da-nutri.md`**, citada pelo id. Sem cena real, sem roteiro.
+3. Ganchos: skill `ganchos` (8 a 10 ganchos, nota, escolhe 1 e guarda 1 alternativo para teste).
+4. Texto corrido inteiro, com palavra-fio, antes de cortar em telas, slides ou batidas (fluidez, Diego 29/10).
+5. Skill `edicao-anti-ia`.
+6. Revisores em conversas separadas: `revisor-de-roteiro` (história) e `leitora-nutri` (a persona lê). Só segue com os dois aprovando.
+7. Brief, storyboard ou contact sheet, render, revisão de quadros, entrega.
+8. 48 horas depois de publicar: números no registro de ganchos (`docs/roteiro/ganchos.md`, seção Testados).

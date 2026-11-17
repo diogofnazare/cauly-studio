@@ -70,6 +70,10 @@ Cada formato tem modelo fixo e separado (seções 6 e 7). Variação vem do tema
 
 ## 5. Roteiro
 
+> **17/11/2026:** roteiro agora segue `docs/roteiro/` (regras, método de cinco movimentos e banco de falas reais) e as
+> skills `roteiro`, `ganchos`, `reels-que-convertem` e `carrossel-e-post-que-prendem`. Narração de IA saiu do padrão:
+> os Reels usam os formatos R1 a R5 de `docs/roteiro/regras.md`. Onde esta seção disser outra coisa, vale `docs/roteiro/`.
+
 ### Dois tipos, e só dois
 1. **História:** uma paciente ou uma consulta. Uma cena concreta, uma virada, uma consequência.
 2. **Útil:** ensina uma coisa que a nutri aplica amanhã (uma pergunta de anamnese, um jeito de ler exame, uma mensagem

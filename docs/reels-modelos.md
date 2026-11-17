@@ -1,9 +1,8 @@
 # Reels: os 5 modelos
 
-> **Escopo em vigor desde 02/11/2026: `docs/escopo-dores.md`.** Todo conteúdo trata só de duas dores (sem o contexto
-> clínico da paciente na hora de prescrever; a prescrição demora demais). Nada de tela da plataforma, exames ou outros temas.
-> Fecho padrão: "Você também tem esse problema? A gente quer resolver isso." + convite para testar no direct.
-> Onde este arquivo disser outra coisa, vale o escopo.
+> **Desde 17/11/2026 as regras de roteiro e copy em vigor estão em `docs/roteiro/regras.md`** (método em
+> `docs/roteiro/metodo.md`, falas reais em `docs/roteiro/voz-da-nutri.md`). Este arquivo fica como histórico e consulta.
+> Onde disser outra coisa (duas dores, narração por IA, nomes de paciente, outro fecho), vale `docs/roteiro/regras.md`.
 
 Estudo completo: doc "Estudo de Reels · Cauly". Todos: 9:16, 30–60 s, **sem rosto**, voz do fundador nos narrados,
 legenda palavra a palavra gerada da voz, texto na tela só na área segura (y 240–1400, fora da coluna de botões; ver `docs/area-segura.md` e conferir com `engine/tools/area_segura.py`). Motion feito em código conta a dor; imagem pronta só de apoio (ver "Motion 2" em `docs/motion-cenas.md`).

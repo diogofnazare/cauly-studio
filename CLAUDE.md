@@ -5,21 +5,27 @@ plataforma e vídeos narrados) **em código**, com uma única identidade. Funcio
 qualquer agente que leia este arquivo / `AGENTS.md`.
 
 ## Escopo do conteúdo (Diego, 02/11/2026: vale acima de tudo abaixo)
-Todo conteúdo, e principalmente os **Reels narrados de topo de funil**, fala só de três dores da nutricionista (a 3ª entrou em 14/11, pelas calls):
+Todo conteúdo, e principalmente os **Reels de topo de funil**, fala só de três dores da nutricionista (a 3ª entrou em 14/11, pelas calls):
 1. **Não ter o contexto clínico da paciente na hora de prescrever** (o que ela contou ficou no caderno, no WhatsApp, na memória).
 2. **A prescrição demora demais** (modelo de outra paciente, troca, refaz quantidade, confere, refaz de novo).
 3. **A paciente some entre uma consulta e outra** (retorno esquecido, plano que não renova, paciente que desanima e para).
 A nutricionista é a protagonista; a dor é a história. **Nunca** falar da plataforma (telas, demo, recursos, "na Cauly"),
-de exames ou de outros temas. A Cauly aparece só na logo do fim e no convite. Fecho: "Você também tem esse problema?
-A gente quer resolver isso." + convite para poucas nutris testarem, pelo direct. Voz: ElevenLabs (Carla, Fernanda)
-gerada pelo Chrome do Diego, ou a voz dele. Regras, pauta e exemplos: `docs/escopo-dores.md`.
+de exames ou de outros temas. A Cauly aparece só na logo do fim e no convite. Regras, pauta e exemplos: `docs/escopo-dores.md`.
+
+## Roteiro (Diego, 17/11/2026: vale acima de qualquer guia de copy antigo)
+Todo post, carrossel e Reels segue o método de cinco movimentos (parar, reconhecer, custo, virada, gesto) e nasce de
+uma fala ou cena real de nutricionista. **Reels não são mais focados em narração de IA**: formatos R1 a R5 (texto que
+conta, cena encenada, voz de gente, útil com nome, produto na tela). Leia só três arquivos antes de escrever:
+`docs/roteiro/regras.md`, `docs/roteiro/metodo.md`, `docs/roteiro/voz-da-nutri.md`.
+Skills: `roteiro` (orquestra), `ganchos`, `reels-que-convertem`, `carrossel-e-post-que-prendem`,
+`psicologia-de-conteudo`, `edicao-anti-ia`, `voz-da-nutri`. Revisão: agentes `revisor-de-roteiro` e `leitora-nutri`,
+cada um em conversa separada, os dois aprovando. Números 48 h depois: `docs/roteiro/ganchos.md`, seção Testados.
 
 ## Antes de qualquer peça (obrigatório)
 00. Peças institucionais (quem somos, por que surgimos, big dream, destaques, bio, material de early adopter) seguem
    `docs/tese.md`: a Cauly é **uma camada de inteligência no dia a dia da nutricionista**, não um software nem um serviço.
    Stories de destaque: modelos 1, 2 e 6 do `templates/carrossel-editorial` com `"size": [1080, 1920]` (área segura de story).
-0. Leia `docs/escopo-dores.md`: desde 02/11/2026 todo conteúdo trata só de duas dores (contexto clínico na hora de
-   prescrever; prescrição que demora). Nada de plataforma, exames ou outros temas. Ele vence qualquer guia antigo.
+0. Leia `docs/roteiro/regras.md` (roteiro e copy) e `docs/escopo-dores.md` (as três dores). Eles vencem qualquer guia antigo.
 0b. Copy falada e texto na tela seguem `docs/copy-padrao.md` (bloco padrão, um marca-texto, recuo único); confira com
    `python engine/tools/copy_lint.py briefs/X.json`. Reels das dores: variação clean em `templates/reels-quadro`
    (folha quadriculada, só papel e caneta, nada que lembre tela de sistema).
@@ -37,7 +43,7 @@ gerada pelo Chrome do Diego, ou a voz dele. Regras, pauta e exemplos: `docs/esco
 | Vídeo narrado com b-roll | `templates/video-narrado` | MP4 9:16 + áudio | `video-narrado` |
 
 ## Fluxo padrão
-pauta → roteiro (skill `roteiro`) → **revisão por outra pessoa** (agente `revisor-de-roteiro`, até APROVADO) → brief JSON em `briefs/` (com o bloco `legenda`) → **mostrar o plano ao usuário** (copy, peça e legenda) → **vídeo: storyboard** (skill `storyboard`) → render →
+pauta → roteiro (skill `roteiro`) → **revisão por outras pessoas** (agentes `revisor-de-roteiro` e `leitora-nutri`, até os dois aprovarem) → brief JSON em `briefs/` (com o bloco `legenda`) → **mostrar o plano ao usuário** (copy, peça e legenda) → **vídeo: storyboard** (skill `storyboard`) → render →
 `revisao-de-frames` → corrigir → `legenda.py checar` → entregar em `out/` a peça e `out/X-legenda.md`.
 
 ## Comandos
