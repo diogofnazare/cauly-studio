@@ -47,11 +47,12 @@ NAO_NUTRI = re.compile(r"estudante|ainda (estou|t[oô]) na faculdade|n[aã]o sou
 RECUSA = re.compile(r"n[aã]o (posso|consigo|d[aá]|vou conseguir)|esse hor[aá]rio n[aã]o|outro hor[aá]rio|tenho (paciente|consulta|atendimento)|estarei atendendo|amanh[aã] n[aã]o|ocupad", re.I)
 ACEITA = re.compile(r"^\W*(sim|s|pode( ser)?|pode sim|claro|ok|okay|combinado|fechado|perfeito|[oó]timo|beleza|bora|topo|quero|quero sim|vamos|consigo|d[aá] sim|pode marcar|marcado|show|tranquilo|certo|isso)\b", re.I)
 PERGUNTAS = [
+    ("sem_tempo", r"mais pra frente|mais para frente|sem tempo|corrid|tumultuad|agenda (est[aá] )?(cheia|apertada)|essa semana n[aã]o|n[aã]o consigo agora|depois eu vejo|ano que vem"),
     ("preco", r"quanto (custa|é|e|fica)|valor|pre[cç]o|mensalidade|assinatura|pago|gr[aá]tis|gratuito"),
     ("whatsapp", r"whats|zap|wpp|meu n[uú]mero|telefone"),
     ("dentro", r"dentro do web ?diet|parceria|[eé] do web ?diet|integra|substitu|trocar de sistema|precis[ao] (sair|trocar)"),
     ("quem", r"s[aã]o novos|quem s[aã]o|com quem (eu )?falo|quem (é|e) voc|[eé] rob[oô]|de onde"),
-    ("como_e", r"o que (seria|[eé])\b|como funciona|como seria|qual (seria )?o app|explica|do que se trata|seria o que|quanto tempo|dura[cç][aã]o|[eé] online|por v[ií]deo|como [eé] a (call|chamada|reuni)"),
+    ("como_e", r"o que (seria|[eé])\b|como funciona|como seria|qual (seria )?o app|explica|do que se trata|seria o que|q(uan)?to tempo|leva quanto|dura[cç][aã]o|[eé] online|por v[ií]deo|como [eé] a (call|chamada|reuni)"),
 ]
 DIA_RE = r"(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)"
 HORA_RE = r"(?<![\d/])(\d{1,2})\s*(?:h|:|hrs?|horas)\s*(\d{2})?"
@@ -60,7 +61,8 @@ HORA_RE = r"(?<![\d/])(\d{1,2})\s*(?:h|:|hrs?|horas)\s*(\d{2})?"
 def proposta(txt, agora):
     """'quinta às 14h', 'amanhã 10:30', 'pode ser 16h?' -> (datetime | None, citou_dia_ou_turno)."""
     t = txt.lower()
-    md, mh = re.search(DIA_RE, t), re.search(HORA_RE, t)
+    dias_citados = [m for m in re.finditer(DIA_RE, t) if not re.match(r"\s*(eu )?n[aã]o", t[m.end():])]
+    md, mh = (dias_citados[-1] if dias_citados else None), re.search(HORA_RE, t)   # "hoje não, pode ser amanhã" = amanhã
     turno = re.search(r"de manh[aã]|pela manh[aã]|[aà] tarde|pela tarde|[aà] noite|fim de semana|s[aá]bado|domingo", t)
     if not md and not mh:
         return None, bool(turno)
@@ -103,13 +105,13 @@ def ler(txt, agora=None):
     dt, citou = proposta(t, agora)
     if dt and dt.hour + dt.minute:
         return "propoe", dt
+    if (dt or citou) and not re.search(r"(amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta) n[aã]o", t, re.I):
+        return "propoe_dia", dt
     if RECUSA.search(t):
         return "recusa", dt
     for k, rx in PERGUNTAS:
         if re.search(rx, t, re.I):
             return "pergunta", k
-    if dt or citou:
-        return "propoe_dia", dt
     if WEBDIET.search(t):
         return "webdiet", None
     if ACEITA.search(t) or re.search(r"\b(sim|claro|pode ser|quero|tenho interesse|me mostra|gostaria)\b", t, re.I):
@@ -190,9 +192,16 @@ def livres(agora, h=None, dias=5, a_partir=None):
     return out
 
 
-def escolher(agora, h, evitar=None, a_partir=None):
-    """Um horário: o próximo dia útil com vaga (amanhã primeiro), variando a hora pelo @ para espalhar as calls."""
+def escolher(agora, h, evitar=None, a_partir=None, turno=None, perto=None):
+    """Um horário: o próximo dia útil com vaga (amanhã primeiro), variando a hora pelo @ para espalhar as calls.
+    turno = "manha"/"tarde" quando ela pediu; perto = horário que ela pediu e está ocupado (pega o livre mais próximo)."""
     cand = [x for x in livres(agora, h, dias=3, a_partir=a_partir) if not evitar or x.date() != evitar.date() or abs((x - evitar).total_seconds()) > 3600]
+    if turno:
+        cand = [x for x in cand if (x.hour < 12) == (turno == "manha")] or cand
+    if perto:
+        mesmo = [x for x in cand if x.date() == perto.date()]
+        if mesmo:
+            return min(mesmo, key=lambda x: abs((x - perto).total_seconds()))
     if not cand:
         return None
     dia = min(x.date() for x in cand)
@@ -208,13 +217,13 @@ def falar(dt, agora):
 
 # ----------------------------------------------------------------------------- estado da conversa
 MARCAS = [  # como reconhecer o nosso último passo pelo texto (vale também para conversas tocadas à mão)
-    ("convite", r"convite enviado|te mandei o convite|marcad[oa]|agendad[oa]|link da chamada"),
+    ("convite", r"enviei o convite|enviei para|enviado|convite enviado|te mandei o convite|marcad[oa] aqui|agendad[oa]|link da chamada"),
     ("fechamento", r"vou parar por aqui|deixo por aqui|paro por aqui|fica o convite em aberto"),
-    ("agradecer", r"obrigad[oa] por responder|bom trabalho por a[ií]"),
-    ("pedir_email", r"(seu|teu) e-?mail"),
-    ("oferta", r"consigo (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|pode ser (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta) [aà]s \d"),
-    ("segunda", r"estamos desenvolvendo|funciona junto com o web ?diet|contexto cl[ií]nico|ao lado do perfil|ladinho"),
-    ("abertura", r"qual software|qual plataforma|vi que voc[eê] usa|separamos"),
+    ("agradecer", r"obrigad[oa] pela aten[cç][aã]o|obrigad[oa] por responder|bom trabalho por a[ií]|se mudar de ideia"),
+    ("pedir_email", r"e-?mail"),
+    ("abertura", r"vi que voc[eê] usa|qual software|qual plataforma|separamos|vi seu coment[aá]rio"),
+    ("oferta", r"que horas|qual hor[aá]rio|disponibilidade|consegue (hoje|amanh)|teria (agenda|15|uns)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)\??\s*$|consigo (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|pode ser (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta) [aà]s \d|[aà]s \d{1,2}h"),
+    ("segunda", r"explicando melhor|monizearabadgi|toparia falar|estamos desenvolvendo|funciona junto com o web ?diet|contexto cl[ií]nico|ao lado do perfil|ladinho"),
 ]
 
 
@@ -262,7 +271,7 @@ def nome_curto(nome):
 
 def preenche(t, nome, quando=""):
     if not nome:
-        t = t.replace("Oi, {nome}, tudo bem?", "Oi, tudo bem?").replace("Oi, {nome}.", "Oi.").replace("Oi, {nome}, ", "Oi, ").replace(", {nome}.", ".").replace(", {nome}", "")
+        t = t.replace("Oi, {nome}! ", "Oi! ").replace("Oi, {nome}, tudo bem?", "Oi, tudo bem?").replace("Oi, {nome}.", "Oi.").replace("Oi, {nome}, ", "Oi, ").replace(", {nome}.", ".").replace(", {nome}!", "!").replace(", {nome}", "")
     return t.replace("{nome}", nome).replace("{quando}", quando)
 
 
@@ -283,8 +292,16 @@ def decidir(conv, agora):
         return "ESPERAR", "-", "conversa vazia"
     nossas = [m for m in msgs if m["de"] == "nos"]
     ult_nossa = nossas[-1] if nossas else None
-    passo = passo_nosso(ult_nossa["t"]) if ult_nossa else "nenhum"
-    slot = horario_citado(ult_nossa["t"], _quando(ult_nossa, agora)) if ult_nossa else None
+    passo, slot = "nenhum", None
+    for m in reversed(nossas):                    # o passo mais recente que reconhecemos (pula "tudo bem também" etc.)
+        p = passo_nosso(m["t"])
+        if p != "outro":
+            passo = p
+            break
+    for m in reversed(nossas):                    # o último horário que citamos
+        slot = horario_citado(m["t"], _quando(m, agora))
+        if slot:
+            break
     if msgs[-1]["de"] == "ela":
         dela = [m["t"] for m in msgs[msgs.index(ult_nossa) + 1:]] if ult_nossa else [m["t"] for m in msgs]
         tipo, extra = ler(" ".join(dela), _quando(msgs[-1], agora))
@@ -296,8 +313,13 @@ def decidir(conv, agora):
     return seguir(h, nome, passo, slot, msgs, agora)
 
 
-def oferta(h, nome, agora, chave, evitar=None, a_partir=None):
-    s = escolher(agora, h, evitar=evitar, a_partir=a_partir)
+def turno_de(txt):
+    t = (txt or "").lower()
+    return "manha" if re.search(r"(?<!a)manh[aã]", t) else "tarde" if re.search(r"tarde|ap[oó]s o almo[cç]o|depois do almo[cç]o", t) else None
+
+
+def oferta(h, nome, agora, chave, evitar=None, a_partir=None, turno=None, perto=None):
+    s = escolher(agora, h, evitar=evitar, a_partir=a_partir, turno=turno, perto=perto)
     if not s:
         return "ALERTA", chave, "agenda sem horário livre nos próximos 3 dias úteis"
     reservar(s, h, agora)
@@ -316,6 +338,10 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         if not (L.get("guia_pdf") and L.get("lista_de_espera")):
             return "HUMANO", "lista_de_espera", "usa outro software: falta o link do guia ou do formulário"
         return "ENVIAR", "lista_de_espera", T["lista_de_espera"].replace("{guia}", L["guia_pdf"]).replace("{lista}", L["lista_de_espera"])
+    if tipo == "pergunta" and extra == "sem_tempo":
+        if any(re.search(r"Imagino que esteja corrido", m["t"]) for m in msgs if m["de"] == "nos"):
+            return "ENVIAR", "agradecer", preenche(T["agradecer"], nome)
+        return oferta(h, nome, agora, "sem_tempo")
     if tipo == "pergunta" and extra in ("preco", "whatsapp", "quem"):
         return "HUMANO", passo, f"pergunta de {extra}: fica com o Diego ou a Monize"
     if tipo == "email":
@@ -327,7 +353,7 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         reservar(quando, h, agora, firme=True)
         return "CONVITE", quando.strftime("%Y-%m-%d %H:%M"), preenche(T["confirmacao"], nome, falar(quando, agora))
     if passo in ("abertura", "nenhum", "fechamento", "agradecer", "outro"):
-        if tipo in ("aceita", "webdiet") or (tipo == "pergunta" and extra == "como_e"):
+        if tipo in ("aceita", "webdiet", "outro") or (tipo == "pergunta" and extra == "como_e"):
             return "ENVIAR", "segunda", T["segunda"]
         if tipo == "pergunta" and extra == "dentro":
             return oferta(h, nome, agora, "dentro")
@@ -339,18 +365,22 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
             return oferta(h, nome, agora, "oferta")
         if tipo == "pergunta":
             return oferta(h, nome, agora, extra if extra in T else "como_e")
+        if tipo == "propoe_dia":
+            return oferta(h, nome, agora, "oferta_dia", a_partir=extra if extra and extra.date() > agora.date() else None, turno=turno_de(msgs[-1]["t"]))
     if passo in ("segunda", "oferta", "pedir_email"):
+        if tipo == "pergunta" and extra in T:
+            return oferta(h, nome, agora, extra)
         if tipo == "propoe":
             if not dentro_da_regra(extra):
                 return "ALERTA", "excecao", f"pediu {falar(extra, agora)}, fora de seg-sex 9h-18h"
             if livre(extra, agora, h, so_firmes=True):
                 reservar(extra, h, agora)
                 return "ENVIAR", "aceita_proposta", preenche(T["aceita_proposta"], nome, falar(extra, agora))
-            return oferta(h, nome, agora, "oferta_contra", a_partir=extra if extra.date() > agora.date() else None)
+            return oferta(h, nome, agora, "oferta_contra", a_partir=extra if extra.date() > agora.date() else None, perto=extra)
         if tipo == "propoe_dia":
             if extra and extra.weekday() >= 5 or re.search(r"noite|s[aá]bado|domingo|fim de semana", " ".join(m["t"] for m in msgs[-2:]), re.I):
                 return "ALERTA", "excecao", "pediu horário fora de seg-sex 9h-18h"
-            return oferta(h, nome, agora, "oferta_outra", a_partir=extra if extra and extra.date() > agora.date() else None)
+            return oferta(h, nome, agora, "oferta_dia", a_partir=extra if extra and extra.date() > agora.date() else None, turno=turno_de(msgs[-1]["t"]))
         if tipo == "recusa":
             return oferta(h, nome, agora, "oferta_outra", evitar=slot, a_partir=(slot + timedelta(days=1)) if slot else None)
     if passo == "oferta" and tipo in ("aceita", "webdiet") and slot:
@@ -358,6 +388,8 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
             return oferta(h, nome, agora, "oferta_contra")
         reservar(slot, h, agora)
         return "ENVIAR", "pedir_email", preenche(T["pedir_email"], nome, falar(slot, agora))
+    if passo == "oferta" and tipo in ("aceita", "webdiet") and not slot:
+        return oferta(h, nome, agora, "oferta")
     if passo == "pedir_email" and tipo == "aceita":
         return "ESPERAR", passo, "confirmou, mas ainda sem e-mail"
     return "HUMANO", passo, f"resposta ({tipo}) fora do roteiro"
@@ -422,7 +454,7 @@ if __name__ == "__main__":
             print("# fora de seg-sex 9h-18h: nada sai agora", file=sys.stderr)
         for conv in ler_rodada(sys.argv[2]):
             a, p, t = decidir(conv, agora)
-            print(f"@{conv['h']}|{a}|{p}|{t}")
+            print(f"@{conv['h']}|{a}|{p}|" + t.replace("\n", "\\n"))
     elif cmd == "livres":
         for x in livres(agora)[:40]:
             print(x.strftime("%a %d/%m %H:%M"), "-", falar(x, agora))
