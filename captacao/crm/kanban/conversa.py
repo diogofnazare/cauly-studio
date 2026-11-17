@@ -61,7 +61,7 @@ HORA_RE = r"(?<![\d/])(\d{1,2})\s*(?:h|:|hrs?|horas)\s*(\d{2})?"
 
 def proposta(txt, agora):
     """'quinta às 14h', 'amanhã 10:30', 'pode ser 16h?' -> (datetime | None, citou_dia_ou_turno)."""
-    t = txt.lower()
+    t = re.sub(r"\b(bo[am]\s+(dia|tarde|terde|noite)|boa\s+semana)\b", " ", txt.lower())   # saudação não é pedido de turno
     dias_citados = [m for m in re.finditer(DIA_RE, t) if not re.match(r"\s*(eu )?n[aã]o", t[m.end():])]
     md, mh = (dias_citados[-1] if dias_citados else None), re.search(HORA_RE, t)   # "hoje não, pode ser amanhã" = amanhã
     turno = re.search(r"de manh[aã]|pela manh[aã]|[aà] tarde|pela tarde|[aà] noite|fim de semana|s[aá]bado|domingo", t)
@@ -323,7 +323,7 @@ def decidir(conv, agora):
 
 
 def turno_de(txt):
-    t = (txt or "").lower()
+    t = re.sub(r"\bbo[am]\s+(dia|tarde|terde|noite)\b", " ", (txt or "").lower())
     return "manha" if re.search(r"(?<!a)manh[aã]", t) else "tarde" if re.search(r"tarde|ap[oó]s o almo[cç]o|depois do almo[cç]o", t) else None
 
 
