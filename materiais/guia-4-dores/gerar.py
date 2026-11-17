@@ -316,7 +316,7 @@ P.append(f'''<section class="page capa">
   <div class="foto" style="background-image:url('{foto_capa}')"></div>
   {LL}
   <div class="txt">
-    <div class="kick">Guia para nutricionistas clínicas</div>
+    <div class="kick">Guia para nutricionistas clínicas · com mensagens e perguntas prontas para copiar</div>
     <h1>Quatro dores do consultório e o que fazer <span>amanhã</span></h1>
     <div class="chips">
       <div class="chip">{ic("clock")}<b>Tempo</b><small>uma semana em que tudo cabe</small></div>
@@ -473,6 +473,145 @@ P.append(f'''<section class="page final">{LL}
       <div class="passos3"><span>{ic("camera")}Toque ou aponte a câmera</span><span>{ic("file-text")}Preencha em 1 min</span><span>{ic("send")}A gente te avisa</span></div></div>
   </div>
 </section>''')
+
+# ---------- v2: páginas "Na prática" (pesquisa 17/11: captacao/pesquisa/2026-11-17-dicas-nutri.md, v2-plano.md) ----------
+CSS_KIT = """
+.stat { display:grid; grid-template-columns: 50mm 1fr; gap: 6mm; align-items:center; margin-top: 6mm; padding: 4.5mm 0; border-top: .3mm solid var(--ink); border-bottom: .25mm solid var(--border); }
+.stat > b { font-family: var(--serif); font-weight: 400; font-size: 38pt; line-height: 1; color: var(--moss); }
+.stat p { font-size: 9.6pt; line-height: 1.45; }
+.stat small { display:block; font-size: 6.8pt; color: var(--muted); margin-top: 1.4mm; line-height: 1.35; }
+.cards { display:grid; grid-template-columns: 1fr 1fr; gap: 3.6mm; margin-top: 5mm; }
+.card { border: .25mm solid var(--border); border-radius: 2.6mm; padding: 3.6mm 3.8mm; }
+.card.full { grid-column: 1 / -1; }
+.card .q { display:flex; align-items:center; gap: 1.6mm; font-size: 6.8pt; font-weight: 700; letter-spacing: 1.1pt; text-transform: uppercase; color: var(--moss); }
+.card .q .ic { width: 3.6mm; height: 3.6mm; }
+.card h3 { font-size: 10.2pt; font-weight: 600; margin: 1.4mm 0 2mm; line-height: 1.25; }
+.card .msg { background: var(--green-soft); border-radius: 2mm; padding: 2.6mm 3mm; font-size: 8.3pt; line-height: 1.45; }
+.card .msg + .msg { margin-top: 1.6mm; }
+.card p.n { font-size: 7.6pt; color: var(--ink-2); line-height: 1.4; margin-top: 1.8mm; }
+.card ol, .card ul { font-size: 8.3pt; line-height: 1.5; padding-left: 4.2mm; }
+.card li + li { margin-top: .6mm; }
+.cols2 { columns: 2; column-gap: 6mm; }
+.fontes { position:absolute; left: 18mm; right: 18mm; bottom: 15.5mm; font-size: 6.2pt; color: var(--muted); line-height: 1.35; }
+"""
+
+def card(icone, quando, titulo, corpo, full=False, nota=""):
+    n = f'<p class="n">{nota}</p>' if nota else ""
+    return f'<div class="card{" full" if full else ""}"><div class="q">{ic(icone)}{quando}</div><h3>{titulo}</h3>{corpo}{n}</div>'
+
+def msg(*ts):
+    return "".join(f'<div class="msg">{t}</div>' for t in ts)
+
+def ol(*its):
+    return "<ol>" + "".join(f"<li>{i}</li>" for i in its) + "</ol>"
+
+def ul(*its):
+    return "<ul>" + "".join(f"<li>{i}</li>" for i in its) + "</ul>"
+
+def kit(icone, tag, titulo, sub, numero, texto, fonte_num, cards, fontes):
+    return f'''<section class="page">{top(icone, tag)}
+  <h2>{titulo}</h2>
+  <p class="sub">{sub}</p>
+  <div class="stat"><b>{numero}</b><p>{texto}<small>{fonte_num}</small></p></div>
+  <div class="cards">{"".join(cards)}</div>
+  <div class="fontes">{fontes}</div>
+  {foot(tag.split(" · ")[1], 0)}
+</section>'''
+
+K_TEMPO = kit("clock", "01 · Tempo · Na prática", "A consulta que cabe na hora",
+  "O que chega pronto antes da consulta é tempo que você não gasta digitando durante.",
+  "24%", "menos faltas com um único lembrete por WhatsApp na véspera, num levantamento de 475 mil consultas.",
+  "Preprint medRxiv, 2026, Buenos Aires. Dado preliminar.",
+  [card("calendar-check", "2 dias antes", "Confirmação com questionário",
+        msg("Oi, [nome], tudo bem? Confirmando sua consulta de [dia] às [hora]. Para a gente aproveitar melhor o tempo, me responde este questionário rápido até [véspera]: [link]. Se precisar trocar, tenho [opção 1] ou [opção 2]."),
+        nota="Já mande duas opções de troca: quem não pode vir remarca em vez de sumir."),
+   card("clipboard-pen", "Questionário de pré-consulta", "Seis perguntas, 3 minutos para ela",
+        ol("O que mudou desde a última consulta?", "O que foi mais fácil de seguir?", "O que não coube na sua rotina?",
+           "Fez algum exame novo? Pode mandar foto.", "De 0 a 10: sono, intestino e disposição.", "O que você quer resolver nesta consulta?")),
+   card("repeat", "Na hora de prescrever", "Plano a partir de modelo",
+        ul("Salve 3 modelos que você mais usa (quem come fora, quem acorda cedo, quem trabalha em turno).",
+           "Parta do modelo e ajuste só o que mudou desde a última consulta.",
+           "Entregue junto uma lista de substituição por grupo: ela troca sem precisar te chamar."),
+        nota="Os vídeos de plano com mais views falam de velocidade, não de técnica: a dor é o tempo de digitar."),
+   card("message-square-text", "Mensagem automática do WhatsApp", "Duas janelas por dia",
+        msg("Oi, obrigada pela mensagem. Eu respondo todas às 13h e às 17h30. Se for algo urgente sobre o seu plano, escreva URGENTE no começo."),
+        nota="Ative como resposta automática do WhatsApp Business."),
+   card("notebook-pen", "10 minutos depois de cada consulta", "Ficha fechada antes da próxima paciente",
+        '<div class="cols2">' + ol("O que ela contou, com as palavras dela", "O que mudou (peso, exame, sintoma)", "O que combinamos",
+           "O que checar no próximo retorno", "O que ficou pendente comigo") + "</div>", full=True)],
+  "Fontes: lembretes reduzem faltas em 61 estudos (BMC Health Serv Res, 2023); WhatsApp ~24 h antes, risco relativo 0,76 (medRxiv, 2026). Dicas mais vistas e comentadas no YouTube por nutricionistas em 17/11/2026: pesquisa Cauly.")
+
+K_RET = kit("heart-handshake", "02 · Retenção · Na prática", "Seis mensagens que seguram a paciente",
+  "Uma para cada momento em que ela costuma sumir. Copie, troque o que está entre colchetes e mande.",
+  "17,7%", "dos pacientes chegaram ao 2º retorno num ambulatório de nutrição clínica com 872 pacientes (67,4% foram ao 1º).",
+  "Estudo brasileiro em ambulatório universitário (Dialnet). Um estudo, não a média do país.",
+  [card("calendar-clock", "Antes de ela sair", "Retorno marcado na consulta",
+        msg("Combinado então: nosso próximo encontro é [dia] às [hora]. É nele que a gente ajusta o que não coube na sua rotina."),
+        nota="A dica mais validada nos comentários: a adesão subiu quando a nutri passou a marcar o retorno antes de a paciente sair."),
+   card("file-text", "Dia seguinte", "Resumo do combinado",
+        msg("[Nome], o resumo do que combinamos: 1) [meta 1] 2) [meta 2] 3) [meta 3]. Se algo não couber na semana, me conta que a gente ajusta antes do retorno.")),
+   card("message-circle", "Dia 7", "Check-in da semana",
+        msg("Oi, [nome]. Uma semana de plano: o que está sendo mais fácil e o que está pesando?")),
+   card("target", "Véspera do retorno", "Lembrete com o compromisso dela",
+        msg("Oi, [nome]. Amanhã às [hora] é o nosso retorno. Você se comprometeu a [meta dela]; traz como foi para a gente olhar junto."),
+        nota="Lembrete que cita o compromisso reduziu faltas de 21,1% para 14,2% num teste de mensagens de um serviço de saúde."),
+   card("refresh-ccw", "Quando ela começa a sumir", "Mensagem pessoal",
+        msg("Oi, [nome], lembrei de você porque falamos de [algo que ela contou]. Como estão as coisas? Se a rotina apertou, a gente simplifica o plano para essa fase."),
+        nota="Sinais: parou de mandar foto, remarcou duas vezes, só responde “tudo certo”."),
+   card("calendar-check", "Retorno vencido", "Remarcar sem culpa",
+        msg("Oi, [nome]. Seu retorno ficou para trás, e tudo bem. Tenho [opção 1] ou [opção 2] esta semana. Qual fica melhor para você?"))],
+  "Fontes: Dialnet (adesão ao retorno, ambulatório universitário); UFRN (61% não voltaram após a 1ª consulta, pacientes de risco cardiovascular); Clalit Health Services, teste A/B de mensagens (PMC7310733); mensagens entre consultas: −2,28 kg a mais que o controle em 12 ensaios (Skinner, Obesity Reviews, 2020).")
+
+K_AT = kit("stethoscope", "03 · Atendimento · Na prática", "Perguntas que fazem ela se sentir lembrada",
+  "O plano só funciona se ela sair lembrando dele. Estas frases cabem em qualquer consulta.",
+  "até 80%", "do que é dito numa consulta é esquecido logo depois, e quase metade do que fica é lembrado errado.",
+  "Kessels, 2003, citado pela AHRQ (agência de qualidade em saúde dos EUA).",
+  [card("messages-square", "Abertura do retorno", "Três perguntas para começar",
+        ol("Da última vez você me contou que [frase dela]. Como ficou isso?", "De 0 a 10, quanto o plano coube na sua semana?",
+           "Se a gente mudasse uma coisa só hoje, qual seria?")),
+   card("user-round-check", "Durante", "Escuta sem tela",
+        ul("Leia a ficha dela 5 minutos antes de chamar.", "Na consulta, anote só as frases dela.", "Olhe para ela, não para o computador."),
+        nota="“Esqueça o computador. Foque 100% da sua atenção no paciente enquanto ele fala.” Annie Bello, vídeo com 65 mil views."),
+   card("repeat", "Antes de encerrar", "A pergunta de checagem",
+        msg("Para eu ter certeza de que expliquei bem: como você vai fazer no almoço do trabalho a partir de amanhã?"),
+        nota="Quando a paciente repete o plano com as palavras dela, a lembrança subiu de 69% para 82% (EM-TeBa, 2020)."),
+   card("flag", "Plano “se... então”", "Ela escreve, você só ajusta",
+        msg("Se eu chegar com fome depois das 19h, então como o lanche que deixei pronto.",
+            "Se esquecer a marmita, então peço prato feito: arroz, feijão, proteína e salada."),
+        nota="Planos simples e específicos funcionam melhor que planos complexos (meta-análise com 70 intervenções)."),
+   card("list-checks", "Fechamento em três linhas", "O que ela leva para casa", ol("O que muda a partir de amanhã (uma coisa só).", "O que ela vai observar até o retorno.", "A data do próximo encontro, já marcada."), full=True)],
+  "Fontes: AHRQ, Teach-Back; EM-TeBa (Int J Emerg Med, 2020); Carrero et al., 2019 (planos “se... então”, 70 intervenções); Adriaanse et al., 2011; vídeos de consulta mais vistos no YouTube (pesquisa Cauly, 17/11/2026).")
+
+K_CONT = kit("camera", "04 · Conteúdo · Na prática", "O que muda no Instagram em 2027",
+  "O novo Código de Ética dos nutricionistas tem data para valer. Vale ajustar o perfil antes.",
+  "23/01", "de 2027 é quando entra em vigor o novo Código de Ética e de Conduta (Resolução CFN 856/2026), com regras sobre divulgação de resultados, conflito de interesse e inteligência artificial.",
+  "Vigência adiada pela Resolução CFN 858/2026. Confira o texto oficial em cfn.org.br.",
+  [card("message-circle-off", "Não poste", "O que já é vedado",
+        ul("Fotos de antes e depois de paciente.", "Promessa de resultado (“perca 5 kg em 30 dias”).", "Dados ou imagem de quem você atende sem autorização."),
+        nota="A vedação ao antes e depois já existe no código atual, segundo o CFN."),
+   card("sparkles", "Novo", "O que pede mais cuidado",
+        ul("Parceria ou marca: declarar de forma clara em todo post.", "Conteúdo feito com IA: o novo código dedica uma seção a isso.", "Ambiente virtual vale como consultório para as regras."),
+        nota="Resumo da imprensa e de portais de nutrição; o texto oficial manda."),
+   card("list-checks", "Antes de publicar", "Cinco perguntas",
+        ol("Ensina algo que ela pode usar hoje?", "Identifica alguma paciente?", "Promete resultado?", "Tem marca? Está declarada?", "Usou IA? Está claro?")),
+   card("video", "Uma tarde por semana", "Produção em lote",
+        ol("Anote as perguntas que as pacientes repetem na semana.", "Escolha três.", "Grave as três em sequência.", "Edite e agende tudo de uma vez."),
+        nota="Carrossel para quem salva (maior engajamento por post); Reels para chegar em quem não te segue."),
+   card("lightbulb", "Seis pautas que continuam permitidas", "Tiradas do próprio consultório",
+        '<div class="cols2">' + ul("O que eu pergunto antes de montar o seu plano", "Por que eu peço seus exames antigos",
+           "O que acontece entre uma consulta e outra", "Como ler um rótulo em 10 segundos",
+           "O que fazer quando a semana sai do plano", "A dúvida da semana no consultório") + "</div>", full=True)],
+  "Fontes: CFN, Código de Ética e de Conduta do Nutricionista; Resoluções CFN 856/2026 e 858/2026; Exame e Metrópoles (2026); Socialinsider, benchmarks Instagram 2026 (carrossel 0,55% x Reels 0,52% de engajamento).")
+
+CSS = CSS + CSS_KIT
+# ordem: capa, tempo, kit, retenção, kit, atendimento, kit, conteúdo, kit, final
+P = [P[0], P[1], K_TEMPO, P[2], K_RET, P[3], K_AT, P[4], K_CONT, P[5]]
+_n = [0]
+def _pg(m):
+    _n[0] += 1
+    return m.group(0)
+TOT = len(P)
+P = [re.sub(r"\d\d / 06|00 / 06", f"{i+1:02d} / {TOT:02d}", p) for i, p in enumerate(P)]
 
 html = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Quatro dores do consultório · Cauly</title>
 <link rel="stylesheet" href="../../brand/tokens.css"><style>{CSS}</style></head><body>{"".join(P)}</body></html>'''
