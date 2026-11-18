@@ -458,6 +458,22 @@ h3 { gap:0; }
 .tarde div { grid-template-columns:3.4mm 1fr; align-items:start; }
 .tarde .bolha { width:1.5mm; height:1.5mm; margin-top:1.4mm; }
 .link2 .bolha { display:none; }
+
+/* checagem: barras horizontais com a pergunta */
+.hb { margin-top:3mm; border:.3mm solid var(--line, #E2E5DE); border-radius:3mm; padding:3.2mm 4mm 3mm; }
+.hb h4 { font-family:var(--serif); font-weight:400; font-size:11pt; line-height:1.2; }
+.hbr { margin-top:2.4mm; }
+.hbr span { display:block; font-size:8.2pt; color:var(--ink-2); line-height:1.3; }
+.hbr div { display:flex; align-items:center; gap:2mm; margin-top:1.2mm; }
+.hbr i { display:block; height:4mm; border-radius:1.2mm; background:#D8D5CC; }
+.hbr b { font-family:var(--serif); font-weight:400; font-size:13pt; color:var(--ink); }
+.hbr.on i { background:var(--moss); }
+.hbr.on b { color:var(--moss); }
+.hbn { display:grid; grid-template-columns:auto 1fr; gap:3mm; align-items:center; margin-top:2.6mm; padding-top:2.4mm; border-top:.25mm solid #E2E5DE; }
+.hbn > b { font-family:var(--serif); font-weight:400; font-size:19pt; line-height:1; color:var(--ink); }
+.hbn p { font-size:8.4pt; line-height:1.4; color:var(--ink-2); }
+.hb .src { display:block; margin-top:1.6mm; font-size:6.6pt; color:var(--muted); }
+.fecho.preto { background:#0E0E0E; }
 /* capa como livro */
 .capa { position:relative; padding:0; display:block; background:#0E0E0E; color:#FFFFFF; overflow:hidden; }
 .capa .cfoto { position:absolute; left:0; right:0; bottom:0; top:auto; width:100%; height:66%; object-fit:cover; object-position:50% 40%; margin:0; filter:contrast(1.05); }
@@ -814,16 +830,12 @@ P.append(f'''<section class="page" id="p7">{top(3, "Atendimento", "stethoscope")
   <div class="two" style="grid-template-columns:1fr 1fr;gap:9mm">
     <div>
       <h3>{ic("message-circle")}A pergunta de checagem</h3>
-      <div class="msg" style="margin-top:3.4mm">{b("out", "Para eu ter certeza de que expliquei bem: como você vai fazer no almoço do trabalho a partir de amanhã?", "15:38")}</div>
-      <svg viewBox="0 0 290 150" class="cs" style="margin-top:4mm">
-        <line x1="0" x2="250" y1="120" y2="120" stroke="#20231E" stroke-width="1"/>
-        <line x1="0" x2="250" y1="{120 - 82}" y2="{120 - 82}" stroke="#E2E5DE" stroke-dasharray="3 3"/><line x1="0" x2="250" y1="{120 - 69}" y2="{120 - 69}" stroke="#E2E5DE" stroke-dasharray="3 3"/>
-        <rect x="20" y="{120 - 69}" width="62" height="69" rx="4" fill="#D8D5CC"/><text x="51" y="{120 - 69 - 7}" text-anchor="middle" class="vl" style="font-size:20px">69%</text>
-        <rect x="112" y="{120 - 82}" width="62" height="82" rx="4" fill="#606A57"/><text x="143" y="{120 - 82 - 7}" text-anchor="middle" class="vl m" style="font-size:20px">82%</text>
-        <path d="M196 {120 - 69}v-13" stroke="#606A57" stroke-width="1.4" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#606A57"/></marker></defs>
-        <text x="204" y="{120 - 72}" class="dl">+13</text><text x="204" y="{120 - 60}" class="ax">pontos</text>
-        <text x="51" y="136" text-anchor="middle" class="lb">sem a pergunta</text><text x="143" y="136" text-anchor="middle" class="lb">com a pergunta</text></svg>
-      <p class="small" style="margin-top:1mm"><b style="color:var(--ink)">Pedir para ela repetir com as palavras dela sobe a lembrança do plano de 69% para 82%.</b> Estudo EM-TeBa, 2020.</p>
+      <div class="msg" style="margin-top:2.6mm">{b("out", "Para eu ter certeza de que expliquei bem: como você vai fazer no almoço do trabalho a partir de amanhã?", "15:38")}</div>
+      <div class="hb"><h4>Quanto do plano ela lembra ao sair da consulta</h4>
+        <div class="hbr"><span>Você explica o plano</span><div><i style="width:69%"></i><b>69%</b></div></div>
+        <div class="hbr on"><span>Você explica e ela repete com as palavras dela</span><div><i style="width:82%"></i><b>82%</b></div></div>
+        <div class="hbn"><b>+13</b><p>pontos de lembrança com <strong>uma pergunta</strong> no fim da consulta, sem aumentar o tempo de atendimento.</p></div>
+        <span class="src">EM-TeBa, International Journal of Emergency Medicine, 2020.</span></div>
     </div>
     <div>
       <h3>{ic("repeat")}Plano “se… então”</h3>
@@ -833,13 +845,13 @@ P.append(f'''<section class="page" id="p7">{top(3, "Atendimento", "stethoscope")
         <p><span class="se">Se</span> tiver almoço de família no domingo, <span class="se">então</span> começo pelo prato de salada.</p>
       </div>
       <p class="small" style="margin-top:2.4mm">Planos simples e específicos funcionam melhor que planos complexos, numa análise de 70 intervenções.</p>
+  <div class="dica2" style="margin-top:5mm"><small>{ic("lightbulb")}Leve para a ficha</small><p>Copie as três linhas do fechamento para a ficha dela. No próximo retorno, a primeira pergunta é sobre a linha 1, com as palavras que ela usou. É isso que faz ela se sentir lembrada.</p></div>
     </div>
   </div>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:9mm"><h3>{ic("pen-line")}Como escrever um bom “se… então”</h3></div>
   <div class="se3">{se}</div>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:8mm"><h3>{ic("circle-check-big")}Fechamento em três linhas</h3><span class="preencha">Exemplo</span></div>
   <div class="fecha3">{f3}</div>
-  <div class="dica2"><small>{ic("lightbulb")}Leve para a ficha</small><p>Copie as três linhas do fechamento para a ficha dela. No próximo retorno, a primeira pergunta é sobre a linha 1, com as palavras que ela usou. É isso que faz ela se sentir lembrada.</p></div>
   {foot("Atendimento", 7)}
 </section>''')
 
@@ -958,7 +970,7 @@ REFS = ["Lembretes e faltas em consultas: revisão de 61 estudos. <em>BMC Health
         "Adriaanse et al. Planos de implementação e comportamento alimentar, 2011.",
         "Conselho Federal de Nutricionistas. Resoluções CFN 856/2026 e 858/2026 (Código de Ética e de Conduta do Nutricionista). Texto oficial em cfn.org.br."]
 refs = "".join(f"<li>{r}</li>" for r in REFS)
-P.append(f'''<section class="page refs" id="p15b">{L}
+_refs = (f'''<section class="page refs" id="p15b">{L}
   <h2>Referências</h2>
   <ol class="rl">{refs}</ol>
   <div class="mais"><h3>Notas</h3><p>A grade de 100 quadrados da página 8 ilustra a proporção descrita por Kessels; não é uma medição nova. Os exemplos de conversa usam nomes fictícios. A versão on-line deste guia tem botão de copiar em cada mensagem: {GUIA}</p></div>
@@ -978,6 +990,8 @@ P.append(f'''<section class="page fecho" id="p10">{L.replace("logo.png", "logo-c
   <div class="link2"><span class="bolha">{ic("mouse-pointer-click")}</span><span>Este guia também tem uma versão interativa, com botão de copiar em cada mensagem e a sua semana montada com os seus dias. <a href="{GUIA}">Abrir o guia interativo{ic("external-link")}</a></span></div>
   <div class="foot"><a href="#p1">{ic("chevron-left")}Início</a><span>cauly.co</span></div>
 </section>''')
+
+P.append(P[-1].replace('class="page fecho"', 'class="page fecho preto"', 1))
 
 TOT = len(P)
 P = [re.sub(r'id="p\d+b?"', f'id="p{i + 1}"', p.replace("@@PG@@", f"{i + 1:02d} / {TOT:02d}"), count=1) for i, p in enumerate(P)]
