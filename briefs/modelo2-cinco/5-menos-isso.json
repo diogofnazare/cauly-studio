@@ -8,13 +8,13 @@
   {
    "t": "capa",
    "estilo": "noite",
-   "titulo": "O questionário perguntou tudo.\nMenos **isso.**"
+   "titulo": "“No trabalho.”\nO trabalho dela\n**era o carro.**"
   },
   {
    "t": "duas",
    "fotoA": "assets/fotos/pexels/8844891-2160.jpg",
    "focoA": "50% 35%",
-   "a": "“Respondi tudo direitinho.”",
+   "a": "“Respondi o questionário direitinho.”",
    "fotoB": "assets/fotos/pexels/8844570-2160.jpg",
    "focoB": "60% 40%",
    "b": "Vi. Obrigada."
@@ -23,7 +23,7 @@
    "t": "duas",
    "fotoA": "assets/fotos/pexels/8844571-2160.jpg",
    "focoA": "60% 45%",
-   "a": "“Só não tinha onde falar que eu almoço no carro.”",
+   "a": "“Onde eu almoço? Respondi ‘no trabalho’. Meu trabalho é o carro.”",
    "fotoB": "assets/fotos/pexels/8844553-2160.jpg",
    "focoB": "60% 35%",
    "b": "No carro?"
@@ -32,10 +32,10 @@
    "t": "duas",
    "fotoA": "assets/fotos/pexels/4084276-2160.jpg",
    "focoA": "40% 50%",
-   "a": "“Todo dia. Entre um trabalho e outro.”",
+   "a": "“Todo dia, entre uma visita e outra.”",
    "fotoB": "assets/fotos/pexels/8844387-2160.jpg",
    "focoB": "50% 50%",
-   "b": "Nenhuma refeição do plano cabe num carro."
+   "b": "O almoço do plano pede prato, mesa e micro-ondas."
   },
   {
    "t": "duas",
@@ -44,7 +44,7 @@
    "a": "",
    "fotoB": "assets/fotos/pexels/8844379-2160.jpg",
    "focoB": "50% 55%",
-   "b": "Ela não escondeu nada. Ninguém perguntou."
+   "b": "Ela não escondeu nada. A resposta só não cabia na pergunta."
   },
   {
    "t": "duas",
@@ -53,19 +53,19 @@
    "a": "",
    "fotoB": "assets/fotos/pexels/8844564-2160.jpg",
    "focoB": "50% 50%",
-   "b": "O almoço do plano começa de novo."
+   "b": "Refaço o almoço do plano inteiro."
   },
   {
    "t": "fim",
    "foto": "assets/fotos/pexels/8844563-2160.jpg",
    "foco": "50% 45%",
-   "titulo": "O que ela nunca contou porque **ninguém perguntou?**",
+   "titulo": "Qual resposta da sua paciente **não cabia na pergunta?**",
    "cta": "Conta aqui embaixo"
   }
  ],
  "legenda": {
-  "densidade": "enxuta",
-  "instagram": "Ela respondeu o questionário inteiro, com cuidado. Só que ele não perguntava onde ela come, e era isso que mudava o almoço.\n\nO que a sua paciente nunca contou porque ninguém perguntou? Conta aqui.",
+  "densidade": "explicativa",
+  "instagram": "“No trabalho.” O trabalho dela era o carro.\n\nEla respondeu o questionário inteiro, com cuidado. Onde almoça? No trabalho. Só que o trabalho dela é o carro, e era isso que mudava o almoço do plano.\n\nQual resposta da sua paciente não cabia na pergunta? Conta aqui.",
   "hashtags": [
    "#nutricionista",
    "#anamnese",
@@ -73,6 +73,6 @@
    "#nutricaoclinica",
    "#planoalimentar"
   ],
-  "alt": "Carrossel em sete slides com legendas de filme. Capa: O questionário perguntou tudo. Menos isso. A paciente respondeu tudo, mas não havia onde dizer que almoça no carro, todo dia, entre um trabalho e outro. Nenhuma refeição do plano cabia ali, e o almoço precisa ser refeito. Fecha com: o que ela nunca contou porque ninguém perguntou?"
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: No trabalho. O trabalho dela era o carro. A paciente respondeu no questionário que almoça no trabalho, mas trabalha no carro, entre uma visita e outra. O almoço do plano pedia prato, mesa e micro-ondas, e precisa ser refeito. Fecha com: qual resposta da sua paciente não cabia na pergunta?"
  }
 }

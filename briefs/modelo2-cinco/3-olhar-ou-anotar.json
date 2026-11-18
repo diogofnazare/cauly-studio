@@ -17,7 +17,7 @@
    "a": "“Posso ser sincera? Eu como escondido.”",
    "fotoB": "assets/fotos/pexels/6255636-2160.jpg",
    "focoB": "60% 35%",
-   "b": "Pode, claro."
+   "b": "Pode."
   },
   {
    "t": "duas",
@@ -26,7 +26,7 @@
    "a": "“Desde que meu pai ficou doente...”",
    "fotoB": "assets/fotos/pexels/6255878-2160.jpg",
    "focoB": "60% 40%",
-   "b": "Continua."
+   "b": "Pode continuar."
   },
   {
    "t": "duas",
@@ -53,7 +53,7 @@
    "a": "",
    "fotoB": "assets/fotos/pexels/31296628-jpg.jpg",
    "focoB": "50% 60%",
-   "b": "O mais importante da consulta ficou só comigo."
+   "b": "Na hora do plano, “eu como escondido” estava só na minha memória."
   },
   {
    "t": "fim",
@@ -64,8 +64,8 @@
   }
  ],
  "legenda": {
-  "densidade": "enxuta",
-  "instagram": "Tem consulta em que a paciente conta o que nunca contou para ninguém, e escrever naquela hora parece errado. Você escolhe olhar para ela, e o que ela contou fica só na sua memória até a hora do plano.\n\nE você, olha ou anota? Conta aqui.",
+  "densidade": "explicativa",
+  "instagram": "Ou você olha para ela, ou anota.\n\nTem consulta em que a paciente conta o que nunca contou para ninguém, e escrever naquela hora parece errado. Você escolhe olhar para ela, e o que ela contou fica só na sua memória até a hora do plano.\n\nE você, olha ou anota? Conta aqui.",
   "hashtags": [
    "#nutricionista",
    "#anamnese",
@@ -73,6 +73,6 @@
    "#nutricaoclinica",
    "#planoalimentar"
   ],
-  "alt": "Carrossel em sete slides com legendas de filme. Capa: Ou você olha para ela, ou anota. A paciente conta, emocionada, que come escondido desde que o pai ficou doente e que ninguém sabe disso. A nutricionista escolhe não escrever, ouve tudo e à noite, diante do plano, percebe que o mais importante ficou só na memória. Fecha com: na sua consulta, você olha ou anota?"
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: Ou você olha para ela, ou anota. A paciente conta, emocionada, que come escondido desde que o pai ficou doente e que ninguém sabe disso. Você escolhe não escrever e ouve tudo. Na hora do plano, isso estava só na sua memória. Fecha com: na sua consulta, você olha ou anota?"
  }
 }

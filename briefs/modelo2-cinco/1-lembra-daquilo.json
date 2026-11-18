@@ -14,10 +14,10 @@
    "t": "duas",
    "fotoA": "assets/fotos/pexels/8560032-2160.jpg",
    "focoA": "50% 30%",
-   "a": "“E aí, lembrou de mim?”",
+   "a": "“Voltei. Tudo bem?”",
    "fotoB": "assets/fotos/pexels/8560027-2160.jpg",
    "focoB": "60% 35%",
-   "b": "Claro. Senta aí."
+   "b": "Tudo. Senta aí."
   },
   {
    "t": "duas",
@@ -26,7 +26,7 @@
    "a": "“Então, aquilo piorou.”",
    "fotoB": "assets/fotos/pexels/8560025-2160.jpg",
    "focoB": "60% 35%",
-   "b": "Piorou?"
+   "b": "Piorou? Me conta de novo, do começo."
   },
   {
    "t": "duas",
@@ -35,7 +35,7 @@
    "a": "",
    "fotoB": "assets/fotos/pexels/8560650-2160.jpg",
    "focoB": "40% 45%",
-   "b": "Aquilo o quê?"
+   "b": "Ela contou em março. Ficou no caderno de março."
   },
   {
    "t": "duas",
@@ -44,7 +44,7 @@
    "a": "“A ansiedade. Eu como de noite quando fico assim.”",
    "fotoB": "assets/fotos/pexels/8560653-2160.jpg",
    "focoB": "50% 40%",
-   "b": "Isso. Você tinha me contado."
+   "b": "A ansiedade. Estava lá, em março."
   },
   {
    "t": "duas",
@@ -53,19 +53,19 @@
    "a": "",
    "fotoB": "assets/fotos/pexels/8560658-2160.jpg",
    "focoB": "60% 35%",
-   "b": "Ela contou em março. Hoje precisou contar de novo."
+   "b": "Hoje ela precisou contar tudo de novo."
   },
   {
    "t": "fim",
    "foto": "assets/fotos/pexels/8560025-2160.jpg",
    "foco": "50% 45%",
-   "titulo": "O que ela te contou na última consulta, você acha **em quanto tempo?**",
+   "titulo": "Quando ela pergunta “lembra daquilo?”, **onde está a resposta?**",
    "cta": "Conta aqui embaixo"
   }
  ],
  "legenda": {
-  "densidade": "enxuta",
-  "instagram": "Ela chega lembrando de tudo o que contou, e espera que você também lembre. A informação existia, só não estava na sua frente quando ela perguntou.\n\nO que ela te contou da última vez, você acha em quanto tempo? Conta aqui.",
+  "densidade": "explicativa",
+  "instagram": "“Lembra daquilo que eu te falei em março?”\n\nEla chega lembrando de tudo o que contou, e espera que você também lembre. A resposta existia, só não estava na sua frente quando ela perguntou.\n\nQuando ela pergunta “lembra daquilo?”, onde está a resposta? No caderno, no WhatsApp, na memória? Conta aqui.",
   "hashtags": [
    "#nutricionista",
    "#anamnese",
@@ -73,6 +73,6 @@
    "#nutricaoclinica",
    "#planoalimentar"
   ],
-  "alt": "Carrossel em sete slides com legendas de filme. Capa: Lembra daquilo que eu te falei em março? A paciente volta ao consultório e diz que aquilo piorou; a nutricionista precisa perguntar o que era. Era a ansiedade e o comer à noite, que ela já tinha contado em março. Fecha com a pergunta: o que ela te contou na última consulta, você acha em quanto tempo?"
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: Lembra daquilo que eu te falei em março? A paciente volta e diz que aquilo piorou. A resposta tinha ficado no caderno de março, e ela precisa contar tudo de novo: era a ansiedade e o comer à noite. Fecha com: quando ela pergunta lembra daquilo, onde está a resposta?"
  }
 }

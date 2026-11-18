@@ -55,7 +55,10 @@ def lint(path):
         txt = L.get("instagram", "")
         geral("legenda", txt + " " + L.get("primeiro_comentario", ""), marca=False)
         if re.search(r"\b(plataforma|sistema|exames?)\b", txt, re.I): err("legenda", "fala de plataforma ou exame")
-        if "Você também tem esse problema?" not in txt or "direct" not in txt: err("legenda", "sem o fecho padrão (pergunta + convite no direct)")
+        # Fecho (docs/roteiro/regras.md seção 6, 17/11/2026): peça de dor fecha com direct OU com comentário.
+        direct = "direct" in txt.lower()
+        comentario = re.search(r"\b(conta aqui|comenta|nos coment[aá]rios)", txt, re.I)
+        if not (direct or comentario): err("legenda", "sem fecho: convite no direct ou pedido de comentário (regras.md seção 6)")
         tags = L.get("hashtags", [])
         if len(tags) > 5: err("legenda", f"{len(tags)} hashtags (máximo 5)")
         if TAGS_RUINS & set(t.lower() for t in tags): err("legenda", "hashtag proibida")

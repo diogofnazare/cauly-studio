@@ -32,7 +32,7 @@
    "t": "duas",
    "fotoA": "assets/fotos/pexels/3769750-2160.jpg",
    "focoA": "60% 40%",
-   "a": "“Nada. Acho que esqueci de falar.”",
+   "a": "“Nada. Esqueci de te falar na consulta.”",
    "fotoB": "assets/fotos/pexels/15319046-2160.jpg",
    "focoB": "50% 55%",
    "b": "O plano começa justamente pelo café."
@@ -44,7 +44,7 @@
    "a": "",
    "fotoB": "assets/fotos/pexels/15319040-2160.jpg",
    "focoB": "50% 90%",
-   "b": "Ela tinha falado? Ou não tinha?"
+   "b": "Na consulta ela disse “tomo um cafezinho”. Era só o cafezinho."
   },
   {
    "t": "duas",
@@ -53,19 +53,19 @@
    "a": "",
    "fotoB": "assets/fotos/pexels/15319016-2160.jpg",
    "focoB": "50% 55%",
-   "b": "Agora o dia inteiro dela muda."
+   "b": "O que estava no café passa para o almoço e o lanche da tarde."
   },
   {
    "t": "fim",
    "foto": "assets/fotos/pexels/15319019-2160.jpg",
    "foco": "50% 45%",
-   "titulo": "Quantas vezes o plano já tinha ido **quando ela lembrou?**",
+   "titulo": "Quantas vezes ela lembrou depois que o plano **já tinha ido?**",
    "cta": "Conta aqui embaixo"
   }
  ],
  "legenda": {
-  "densidade": "enxuta",
-  "instagram": "O plano estava pronto, mandado, elogiado. Aí veio a mensagem: \"eu não consigo comer de manhã\". E a pergunta que fica é se ela tinha falado na consulta.\n\nQuantas vezes o plano já tinha ido quando ela lembrou? Conta aqui.",
+  "densidade": "explicativa",
+  "instagram": "O plano já tinha ido. Aí ela lembrou.\n\nO plano estava pronto, mandado, elogiado. Aí veio a mensagem: \"eu não consigo comer de manhã\". Na consulta ela tinha dito \"tomo um cafezinho\". Era só o cafezinho.\n\nQuantas vezes ela lembrou depois que o plano já tinha ido? Conta aqui.",
   "hashtags": [
    "#nutricionista",
    "#anamnese",
@@ -73,6 +73,6 @@
    "#nutricaoclinica",
    "#planoalimentar"
   ],
-  "alt": "Carrossel em sete slides com legendas de filme. Capa: O plano já tinha ido. Aí ela lembrou. A paciente recebe o plano, elogia e depois manda pelo WhatsApp, no ônibus, que não consegue comer de manhã; o plano começava pelo café. Fica a dúvida se ela tinha falado na consulta. Fecha com: quantas vezes o plano já tinha ido quando ela lembrou?"
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: O plano já tinha ido. Aí ela lembrou. A paciente elogia o plano e depois manda pelo WhatsApp, no ônibus, que não consegue comer de manhã. Na consulta ela tinha dito que tomava um cafezinho, e era só isso. O que estava no café passa para o almoço e o lanche da tarde. Fecha com: quantas vezes ela lembrou depois que o plano já tinha ido?"
  }
 }
