@@ -16,6 +16,7 @@ Leia antes: `docs/roteiro/regras.md`, `docs/roteiro/metodo.md` (seções 3 a 5),
 ## Regras que valem para todo carrossel
 1. **O slide 1 é a capa e compete sozinho no feed.** Escreva para funcionar mesmo que ninguém deslize. Capa nova
    (Diego, 12/11): só tipografia, estilo papel ou noite, destaque sublinhado (`docs/padrao-uau.md`, seção 7).
+1b. **Capa = gancho de no máximo 3 linhas** (Diego, 17/11/2026, 21h19: "ganchos muito grandes não prendem"). Até 12 palavras, uma ideia, sem explicar a história; o resto fica para os slides. O template marca em vermelho a capa com mais de 3 linhas e o `copy_lint.py` acusa linhas e palavras.
 2. **Uma ideia por slide.** Se um slide pede duas frases de explicação, vire dois slides.
 3. **A última frase de um slide pede o próximo.** Conectivo, pergunta aberta ou frase pela metade.
 4. **Número prometido na capa é número entregue.** "Três perguntas" são três. Nunca encher para dar número maior.

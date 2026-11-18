@@ -11,7 +11,7 @@ consulta gravada e transcrita (Reels "Como ela disse mesmo?", 26/10).
 
 | Slide | Em cima (paciente, branco) | Embaixo (você, amarelo) | Fotos |
 |---|---|---|---|
-| 1 capa | Ela contou na saída, quase sem querer. Era o que **mudava o plano inteiro**. | | Capa tipográfica noite |
+| 1 capa | "Nem sei se importa." **Importava.** (3 linhas) | | Capa tipográfica noite. Alternativa: "O mais importante ela contou **na saída**." |
 | 2 | "Ah, e uma coisa que eu nem sei se importa..." | Fala. | Paciente ainda sentada, pegando a bolsa · você com o caderno no colo; o notebook ao lado com a luz de gravação acesa (só na foto) |
 | 3 (à noite) | "...nem sei se importa..." (lembrança, foto desfocada) | Ela falou alguma coisa no final. Era importante. O que era? | A paciente do slide 2, desfocada · você no notebook, o plano aberto, a mão parada |
 | 4 | (sem fala) | No caderno só tem "rim" e "remédio". Remédio de quê? | O caderno com a anotação rápida · você folheando |

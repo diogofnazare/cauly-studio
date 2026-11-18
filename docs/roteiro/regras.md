@@ -95,6 +95,9 @@ Como converter:
   paciente; deixa o roteiro engessado. A ação aparece na foto; a fala é a resposta natural ("Claro. O quê?").
 - Sem emoji, sem exclamação, sem itálico, sem travessão. Número só com fonte, escrita na legenda.
 
+### Capa e gancho
+- **Capa = gancho de no máximo 3 linhas** (Diego, 17/11/2026, 21h19: "ganchos muito grandes não prendem"). Até 12 palavras, uma ideia, sem explicar a história; o resto fica para os slides. O template marca em vermelho a capa com mais de 3 linhas e o `copy_lint.py` acusa linhas e palavras.
+
 ## 5. Proibido (soa como IA)
 Corte cada ocorrência (lista completa e como consertar: skill `edicao-anti-ia`):
 - "Não é X, é Y." / "Não porque X. Porque Y." Diga Y direto, com o motivo.

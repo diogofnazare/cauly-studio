@@ -41,6 +41,13 @@ def lint(path):
         # anotações à mão e rótulos de objeto: só o que a nutri escreveria no papel
         for s in re.findall(r'"(?:t|titulo|rotulo|frag|palavra|msg)": "([^"]+)"', json.dumps(b.get("obj", {}), ensure_ascii=False)):
             geral(f"batida {i + 1} anotação", s)
+    # capa de carrossel: gancho de no máximo 3 linhas e 12 palavras (Diego, 17/11/2026)
+    for i, sl in enumerate(B.get("slides", [])):
+        if sl.get("t") in ("capa", "manchete") and sl.get("titulo"):
+            tt = re.sub(r"<br\s*/?>", "\n", sl["titulo"]); ls = [l for l in tt.split("\n") if l.strip()]
+            pal = len(re.sub(r"[*=]", "", tt).split())
+            if len(ls) > 3: err(f"slide {i + 1} capa", f"{len(ls)} linhas (máximo 3)")
+            if pal > 12: err(f"slide {i + 1} capa", f"{pal} palavras (máximo 12): gancho curto prende mais")
     for k, v in enumerate(B.get("vo", [])): geral(f"fala {k + 1}", v["text"])
     L = B.get("legenda")
     if not L: err("legenda", "brief sem legenda (docs/legendas.md)")

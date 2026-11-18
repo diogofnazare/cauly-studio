@@ -59,6 +59,8 @@ html, body { margin: 0; }
 .t-capa.cv.c-noite, .t-capa.cv.c-metade, .t-capa.cv.c-foto { color: var(--paper); }
 .t-capa.cv.c-noite .foot, .t-capa.cv.c-metade .foot, .t-capa.cv.c-noite .foot *, .t-capa.cv.c-metade .foot * { color: var(--paper); }
 .t-capa.cv .accent::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: .08em; height: .045em; border-radius: 2px; background: currentColor; }
+.t-capa.cv.excede .titulo { outline: 6px dashed #d33; outline-offset: 12px; }
+.t-capa.cv .aviso-capa { position: absolute; left: var(--m); top: 60px; font: 700 28px/1 var(--sans); color: #fff; background: #d33; padding: 10px 16px; }
 .t-capa.cv.c-papel { background: radial-gradient(ellipse 70% 55% at 50% 48%, var(--surface) 0%, var(--paper) 100%); }
 .t-capa.cv.c-papel .titulo { color: var(--ink); }
 .t-capa.cv.c-papel .accent { color: var(--moss); }
@@ -623,6 +625,10 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
   const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; frame.appendChild(g);
   let cur = 0;
   const show = (i) => { cur = i; S.forEach((r, k) => r.classList.toggle("show", k === i)); const r = S[i];
+    // Capa = gancho de no máximo 3 linhas (Diego, 17/11/2026): mais que isso sai marcado em vermelho na contact sheet.
+    const tt = r.classList.contains("cv") && r.querySelector(".titulo");
+    if (tt && !r.querySelector(".aviso-capa")) { const nl = Math.round(tt.getBoundingClientRect().height / parseFloat(getComputedStyle(tt).lineHeight));
+      if (nl > 3) { r.classList.add("excede"); r.appendChild(el("div", "aviso-capa", `capa com ${nl} linhas: máximo 3`)); console.warn(`capa com ${nl} linhas (máximo 3)`); } }
     const photoish = r.classList.contains("on-photo") || r.classList.contains("escuro");
     Cauly.grain(g, i, photoish ? 0.05 : (r.classList.contains("grao") ? 0.06 : 0.035)); g.style.mixBlendMode = photoish ? "screen" : "multiply"; };
   await Cauly.stage({ width: 1080, height: H, slides: n, seek: () => show(cur), showSlide: show });

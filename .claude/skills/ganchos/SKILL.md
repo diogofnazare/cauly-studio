@@ -27,6 +27,9 @@ Leia antes: `docs/roteiro/regras.md`, `docs/roteiro/ganchos.md` (tipos, banco, r
 6. **Se o gancho não sai, a ideia é fraca.** Volte para a cena, não para o dicionário.
 7. **Padrão, não profecia.** Gancho aumenta a chance. Nunca prometer que vai viralizar.
 
+
+**Tamanho (vale para capa de carrossel e texto do primeiro quadro do Reels):** **Capa = gancho de no máximo 3 linhas** (Diego, 17/11/2026, 21h19: "ganchos muito grandes não prendem"). Até 12 palavras, uma ideia, sem explicar a história; o resto fica para os slides. O template marca em vermelho a capa com mais de 3 linhas e o `copy_lint.py` acusa linhas e palavras.
+
 ## Passo a passo
 1. **Brief:** dor, nível de consciência, objetivo, formato (`docs/roteiro/metodo.md`, seções 1 e 2). Se faltar, deduza
    e diga o que deduziu.

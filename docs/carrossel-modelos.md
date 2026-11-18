@@ -47,6 +47,7 @@ Enquanto não houver modelo novo, use o **1** (um item por cena) ou o **6** (qua
 Não recrie o layout de lista dos antigos 3 e 4.
 
 ## Regras que valem para todos
+- **Capa = gancho de no máximo 3 linhas** (Diego, 17/11/2026, 21h19: "ganchos muito grandes não prendem"). Até 12 palavras, uma ideia, sem explicar a história; o resto fica para os slides. O template marca em vermelho a capa com mais de 3 linhas e o `copy_lint.py` acusa linhas e palavras.
 - Rodapé com `@caulyapp` e seta. Sem marca nem contador de slides no topo; o topo só aparece com etiqueta obrigatória (ex.: "Na Cauly · dados fictícios").
 - Fontes: DM Serif Display para títulos, Plus Jakarta Sans para o resto, **sem itálico** (nem na capa nem no fim). Cores só de `brand/tokens.css`.
 - Nada de etiqueta verde em caixa no topo.
