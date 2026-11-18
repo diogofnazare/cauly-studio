@@ -16,7 +16,7 @@
     "duracao_min": 15,
     "folga_min": 15,
     "grade_min": 15,
-    "reserva_horas": 2,
+    "reserva_horas": 1,
     "ofertas_por_horario": 2,
     "titulo_convite": "Cauly <> {nome}"
   },

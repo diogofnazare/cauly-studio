@@ -220,16 +220,13 @@ def escolher(agora, h, evitar=None, a_partir=None, turno=None, perto=None):
     cand = [x for x in livres(agora, h, dias=3, a_partir=a_partir) if not evitar or x.date() != evitar.date() or abs((x - evitar).total_seconds()) > 3600]
     if turno:
         cand = [x for x in cand if (x.hour < 12) == (turno == "manha")] or cand
-    if perto:
-        mesmo = [x for x in cand if x.date() == perto.date()]
-        if mesmo:
-            return min(mesmo, key=lambda x: abs((x - perto).total_seconds()))
+    if perto:   # Diego 18/11 12h32: o horário que ela pediu está ocupado = o livre mais próximo dele
+        perto_cand = [x for x in livres(agora, h, dias=3, a_partir=perto.replace(hour=0, minute=0)) if x >= agora] or cand
+        if perto_cand:
+            return min(perto_cand, key=lambda x: abs((x - perto).total_seconds()))
     if not cand:
         return None
-    dia = min(x.date() for x in cand)
-    no_dia = [x for x in cand if x.date() == dia]
-    n = int(hashlib.md5(h.encode()).hexdigest(), 16)
-    return no_dia[n % len(no_dia)]
+    return min(cand)   # Diego 18/11 12h32: sempre o horário livre mais cedo (sem sortear hora pelo @)
 
 
 def falar(dt, agora):
