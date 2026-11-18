@@ -360,20 +360,18 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .capa .para { margin-top:5mm; font-size:9pt; color:var(--moss); font-weight:700; }
 .capa .cfoto { display:block; width:100%; flex:1; min-height:0; object-fit:cover; object-position:center 35%; margin-top:14mm; }
 
-/* sumário: como num artigo, com as fontes da marca */
-.sumario h2 { margin-top:18mm; font-size:30pt; }
-.slist { margin-top:7mm; }
-.srow { display:grid; grid-template-columns:11mm auto 1fr 8mm; gap:2mm; align-items:baseline; color:var(--ink); }
-.srow.c { margin-top:5.6mm; padding-bottom:1.6mm; font-family:var(--serif); font-size:15pt; line-height:1.2; }
+/* sumário: como num artigo, com as fontes da marca; números da direita todos iguais e alinhados */
+.sumario h2 { margin-top:16mm; font-size:30pt; }
+.slist { margin-top:6mm; }
+.srow { display:grid; grid-template-columns:11mm auto 1fr 7mm; column-gap:2mm; align-items:baseline; color:var(--ink); }
+.srow .sp { text-align:right; font-family:var(--sans); font-size:9.6pt; font-weight:600; color:var(--ink); }
+.srow i { border-bottom:.3mm dotted var(--border); margin-bottom:.9mm; }
+.srow.c { margin-top:4.2mm; padding-bottom:1mm; }
 .srow.c:first-child { margin-top:0; }
-.srow.c .sn, .srow.c .sp { font-family:var(--serif); }
-.srow.s { padding:1.3mm 0 1.3mm 11mm; font-family:var(--sans); font-size:9.6pt; font-weight:600; line-height:1.35; }
+.srow.c .sn, .srow.c .st { font-family:var(--serif); font-size:14pt; line-height:1.2; }
+.srow.s { padding:.9mm 0; font-family:var(--sans); font-size:9.4pt; font-weight:600; line-height:1.3; }
 .srow.s .sn { font-weight:500; color:var(--muted); }
-.srow.s .st small { display:block; font-weight:400; font-size:7.8pt; color:var(--muted); margin-top:.6mm; }
-.srow.s i { align-self:start; margin-top:3.4mm; }
-.srow.s .sp { align-self:start; }
-.srow i { border-bottom:.3mm dotted var(--border); margin-bottom:1mm; }
-.srow .sp { text-align:right; }
+.srow.s small { grid-column:2 / 4; font-weight:400; font-size:7.6pt; color:var(--muted); margin-top:.4mm; }
 
 /* texto corrido */
 .mais { margin-top:8mm; border-top:.3mm solid var(--ink); padding-top:4.4mm; max-width:176mm; }
@@ -382,8 +380,9 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .texto { margin-top:4mm; max-width:164mm; }
 .texto p { font-size:10pt; line-height:1.62; color:var(--ink-2); }
 .texto p + p { margin-top:2.6mm; }
-.passos.g2 { grid-template-columns:1fr 1fr; gap:5mm 8mm; margin-top:3.4mm; }
-.linha.g2 { grid-template-columns:1fr 1fr; gap:3.4mm 8mm; margin-top:3.4mm; }
+.passos.g2 { grid-template-columns:1fr 1fr; gap:6mm 9mm; margin-top:4.4mm; }
+.linha.g2 { grid-template-columns:1fr 1fr; gap:4.6mm 9mm; margin-top:4.4mm; }
+.linha.g2 b { font-size:10pt; } .linha.g2 p { font-size:8.6pt; }
 .linha.g2::before { display:none; }
 .tx4 { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:4mm; }
 .tx4 b { font-size:8.6pt; display:block; }
@@ -516,7 +515,7 @@ SUM = [("1", "Tempo", 3, [
        ("", "Lista de espera", 15, [])]
 linhas = "".join(
     f'<a class="srow c" href="#p{pg}"><span class="sn">{n}</span><span class="st">{t}</span><i></i><span class="sp">{pg}</span></a>'
-    + "".join(f'<a class="srow s" href="#p{pg2}"><span class="sn">{n2}</span><span class="st">{t2}<small>{d2}</small></span><i></i><span class="sp">{pg2}</span></a>' for n2, t2, pg2, d2 in sub)
+    + "".join(f'<a class="srow s" href="#p{pg2}"><span class="sn">{n2}</span><span class="st">{t2}</span><i></i><span class="sp">{pg2}</span><small>{d2}</small></a>' for n2, t2, pg2, d2 in sub)
     for n, t, pg, sub in SUM)
 P.append(f'''<section class="page sumario" id="p2">{L}
   <h2>Sumário</h2>
@@ -550,7 +549,8 @@ P.append(f'''<section class="page" id="p2">{top(1, "Tempo", "clock")}
       <line x1="250.8" x2="250.8" y1="30" y2="116" stroke="#606A57" stroke-dasharray="2 2"/>
       <rect x="252" y="30" width="78" height="26" fill="#606A57" opacity=".14"/><text x="291" y="47" text-anchor="middle" class="dl">−24%</text>
     </svg></div>
-  <h3 style="margin-top:7mm">{ic("list-checks")}Quatro mudanças que devolvem tempo</h3>
+  <div class="texto" style="margin-top:5mm"><p>A primeira mudança é a mais simples: confirmar a consulta pelo WhatsApp na véspera. Só isso já tira uma parte das faltas, e a mesma mensagem pode levar o questionário. As outras três cuidam do tempo dentro e depois da consulta.</p></div>
+  <h3 style="margin-top:9mm">{ic("list-checks")}Quatro mudanças que devolvem tempo</h3>
   <div class="passos g2">{ps}</div>
   <div class="fonte">Fontes: lembretes reduzem faltas em 61 estudos (BMC Health Services Research, 2023); lembrete por WhatsApp cerca de 24 h antes, risco relativo 0,76 (medRxiv, 2026). Vídeos de consulta com mais views e comentários no YouTube, levantados pela Cauly em 17/11/2026.</div>
   {foot("Tempo", 2)}
@@ -572,7 +572,7 @@ P.append(f'''<section class="page" id="p2b">{top(1, "Tempo", "clock")}
       <div class="dica2"><small>{ic("lightbulb")}Comece por aqui</small><p>Se for mudar uma coisa só nesta semana, mude a confirmação. Ela leva cinco minutos para montar e serve para todas as pacientes. Os planos a partir de modelo e as duas janelas de WhatsApp você encaixa aos poucos.</p></div></div>
     <div>{tp}</div>
   </div>
-  <div class="mais"><h3>Se ela não responder</h3><p>Sem resposta até a véspera, mande só o lembrete curto, com o dia e o horário. Muita gente lê e esquece de responder, e o lembrete curto é o que ela vê na hora certa.</p></div>
+  <div class="mais"><h3>Se ela não responder</h3><p>Sem resposta até a véspera, mande só o lembrete curto, com o dia e o horário. Muita gente lê e esquece de responder, e o lembrete curto é o que ela vê na hora certa.</p><p>Se mesmo assim não houver confirmação, um áudio de 15 segundos no dia costuma resolver. E o questionário não se perde: nos primeiros cinco minutos da consulta, você faz as seis perguntas em voz alta.</p></div>
   {foot("Tempo", 3)}
 </section>''')
 
@@ -643,8 +643,10 @@ P.append(f'''<section class="page" id="p4">{top(2, "Retenção", "repeat")}
     <p>Num ambulatório universitário com 872 pacientes, 82 de cada 100 não chegaram ao segundo retorno. É um estudo só, não a média do país, mas o desenho da curva é o que quase todo consultório reconhece: a maior queda vem entre o primeiro e o segundo retorno.</p>
   </div>
   <div class="chart c1"><div class="ct" style="display:block"><h4>De cada 100 pacientes, <em>82</em> não chegam ao segundo retorno.</h4></div>{curva}</div>
+  <div class="texto" style="margin-top:4mm"><p>A boa notícia é que esses momentos têm data. Dá para saber quando ela costuma sumir e chegar antes, com uma mensagem curta e pessoal. Os dois primeiros acontecem ainda no consultório e no dia seguinte; os dois últimos, quando o sumiço já começou.</p></div>
   <h3 style="margin-top:6mm">{ic("calendar-days")}Seis momentos para chegar antes</h3>
   <div class="linha g2">{mom}</div>
+  <div class="dica2" style="margin-top:5mm"><small>{ic("lightbulb")}Na prática</small><p>Quando marcar o retorno, já anote na agenda as datas do dia 1, do dia 7 e da véspera. Assim as mensagens saem no dia certo, sem depender de você lembrar no meio da semana.</p></div>
   <div class="fonte">Fontes: adesão às consultas de retorno em ambulatório universitário de nutrição clínica (Dialnet; é um estudo, não a média do país); teste A/B de mensagens da Clalit Health Services (PMC7310733). Dica do Dia 0: comentário mais curtido do vídeo “O que fazer na consulta de retorno?”, Annie Bello.</div>
   {foot("Retenção", 4)}
 </section>''')
