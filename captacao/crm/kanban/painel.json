@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-17 22:55",
+ "gerado_em": "2026-11-17 22:56",
  "fonte": {
   "direct_ate": "2026-11-10 21:29",
   "email_sem_confirmacao": [
@@ -374,9 +374,9 @@
    "futuro": 0,
    "hoje": 1,
    "semana": "2026-11-16",
-   "conversas": 210,
-   "nao_entregues": 0,
-   "respostas_coorte": 32,
+   "conversas": 199,
+   "nao_entregues": 11,
+   "respostas_coorte": 21,
    "segunda_coorte": 20,
    "respostas2_coorte": 9,
    "calls_coorte": 1,
@@ -436,7 +436,7 @@
   {
    "data": "2026-11-20",
    "dia_semana": "sex",
-   "util": 1,
+   "util": 0,
    "futuro": 1,
    "hoje": 0,
    "semana": "2026-11-16",
@@ -638,7 +638,7 @@
   {
    "semana": "2026-11-16",
    "fim": "2026-11-22",
-   "conversas": 408,
+   "conversas": 397,
    "calls_agendadas": 10,
    "calls_realizadas": 2,
    "dias_uteis": 2
@@ -1167,13 +1167,13 @@
   {
    "ordem": 1,
    "etapa": "Abertura",
-   "n": 1994,
+   "n": 1983,
    "nota": "conversas iniciadas e entregues"
   },
   {
    "ordem": 2,
    "etapa": "Resposta",
-   "n": 262,
+   "n": 251,
    "nota": "responderam à 1ª mensagem"
   },
   {

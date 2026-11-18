@@ -30,6 +30,7 @@ SAIDA = os.path.join(C.AQUI, "painel.json")
 SAIDA_DET = os.path.join(C.AQUI, "painel", "detalhe.json")   # tem mensagens: fora do git (.gitignore)
 CONVERSAS = os.environ.get("DIRECT_CONVERSAS", "/mnt/project-files/captacao/direct-conversas.json")
 INICIO = date(2026, 11, 1)   # o painel começa aqui (pedido do Diego, 10/11)
+FERIADOS = {date(2026, 11, 20)}   # Consciência Negra: sem envios (pedido do Diego)
 DIAS_PT = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 
 
@@ -261,7 +262,7 @@ def montar():
     while d <= fim:
         do_dia = [r for r in calls if r["dia"] == d.isoformat()]
         conta = lambda st: sum(1 for r in do_dia if r["status"] == st)
-        dias.append({"data": d.isoformat(), "dia_semana": DIAS_PT[d.weekday()], "util": int(d.weekday() < 5),
+        dias.append({"data": d.isoformat(), "dia_semana": DIAS_PT[d.weekday()], "util": int(d.weekday() < 5 and d not in FERIADOS),
                      "futuro": int(d > hoje), "hoje": int(d == hoje),
                      "semana": semana(d).isoformat(),
                      "conversas": conversas.get(d, 0), "nao_entregues": nao_ent.get(d, 0),

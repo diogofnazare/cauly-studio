@@ -687,6 +687,8 @@ def montar(db_dir=None):
 
 def classificar(n_nossas, n_dela, ultima, sinais):
     s = set(sinais)
+    if "nao_pode_receber" in s and n_nossas <= 1:
+        return "nao_entregue"         # o aviso do Instagram conta como mensagem dela, mas é a abertura que voltou
     if "reuniao_feita" in s:
         return "reuniao_feita"
     if "reuniao_marcada" in s:
