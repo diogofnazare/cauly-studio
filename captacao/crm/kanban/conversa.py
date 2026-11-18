@@ -221,7 +221,7 @@ def escolher(agora, h, evitar=None, a_partir=None, turno=None, perto=None):
     turno = "manha"/"tarde" quando ela pediu; perto = horário que ela pediu e está ocupado (pega o livre mais próximo)."""
     cand = [x for x in livres(agora, h, dias=3, a_partir=a_partir) if not evitar or x.date() != evitar.date() or abs((x - evitar).total_seconds()) > 3600]
     if turno:
-        cand = [x for x in cand if (x.hour < 12) == (turno == "manha")] or cand
+        cand = [x for x in cand if (x.hour < 12 if turno == "manha" else x.hour >= 13)] or cand   # tarde = a partir das 13h (18/11)
     if perto:   # Diego 18/11 12h32: o horário que ela pediu está ocupado = o livre mais próximo dele
         perto_cand = [x for x in livres(agora, h, dias=3, a_partir=perto.replace(hour=0, minute=0)) if x >= agora] or cand
         if perto_cand:
