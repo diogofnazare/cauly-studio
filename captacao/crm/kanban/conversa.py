@@ -44,7 +44,7 @@ DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 AUTO = re.compile(r"resposta autom[aá]tica|mensagem autom[aá]tica|retornarei|em breve (te )?retorn|obrigad[ao] pelo contato|no momento n[aã]o estou", re.I)
 NEG = re.compile(r"n[aã]o tenho interesse|sem interesse|n[aã]o quero|n[aã]o,? obrigad|n[aã]o me interessa|n[aã]o preciso|dispenso|n[aã]o tenho tempo pra isso|n[aã]o faz sentido", re.I)
-OUTRO = re.compile(r"dietbox|dietpro|diet ?pro|nutrium|dietsystem|avanutri|nutrisoft|nutricloud|calculadora|planilha|n[aã]o uso (o )?web ?diet|uso outr[oa]|n[aã]o uso nenhum|n[aã]o uso software|fa[cç]o (a m[aã]o|no papel|no word|no excel)", re.I)
+OUTRO = re.compile(r"dietbox|dietpro|diet ?pro|nutrium|dietsystem|avanutri|nutrisoft|nutricloud|numax|nutrabem|calculadora|planilha|excel|\bword\b|no papel|nenhum software|n[aã]o uso nenhum|n[aã]o uso (o )?web ?diet|uso outr[oa]|n[aã]o uso nenhum|n[aã]o uso software|fa[cç]o (a m[aã]o|no papel|no word|no excel)", re.I)
 SAINDO = re.compile(r"migra[cç][aã]o|migrando|estou saindo do|vou sair do|trocando de (software|sistema|plataforma)|vou trocar de|mudando de (software|sistema|plataforma)", re.I)
 ADIAR = re.compile(r"f[eé]rias|licen[cç]a|na volta|quando eu voltar|volto (em|no|na|dia|s[oó])|m[eê]s que vem|pr[oó]ximo m[eê]s|em (dezembro|janeiro|fevereiro|mar[cç]o)|depois do (feriado|carnaval|natal|ano novo)", re.I)
 NAO_CHEGOU = re.compile(r"n[aã]o (me )?(chegou|recebi|veio|apareceu|achei|encontrei)|cad[eê] o (convite|link|e-?mail)|n[aã]o t[aá] (chegando|aparecendo)", re.I)
@@ -239,6 +239,7 @@ def falar(dt, agora):
 
 # ----------------------------------------------------------------------------- estado da conversa
 MARCAS = [  # como reconhecer o nosso último passo pelo texto (vale também para conversas tocadas à mão)
+    ("lista_de_espera", r"separei um guia|avisada quando abrirmos|deixar seu nome aqui"),
     ("convite", r"enviei o convite|enviei para|enviado|convite enviado|te mandei o convite|marcad[oa] aqui|agendad[oa]|link da chamada"),
     ("gostando", r"tem gostado de usar"),
     ("fechamento", r"vou parar por aqui|deixo por aqui|paro por aqui|fica o convite em aberto"),
@@ -248,6 +249,44 @@ MARCAS = [  # como reconhecer o nosso último passo pelo texto (vale também par
     ("oferta", r"voc[eê] poderia|poderia ser|teria disponibilidade|que horas|qual hor[aá]rio|disponibilidade|consegue (hoje|amanh)|teria (agenda|15|uns)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)\??\s*$|consigo (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|pode ser (hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta)|(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta) [aà]s \d|[aà]s \d{1,2}h"),
     ("segunda", r"estamos escolhendo|te proporia|explicando melhor|monizearabadgi|toparia falar|estamos desenvolvendo|funciona junto com o web ?diet|contexto cl[ií]nico|ao lado do perfil|ladinho"),
 ]
+
+
+# ----------------------------------------------------------------------------- quem escreveu: motor ou pessoa
+INICIO_MOTOR = datetime(2026, 11, 17, tzinfo=BRT)   # antes disso as mensagens eram de modelos antigos
+
+
+def _norm(t):
+    return re.sub(r"\s+", " ", (t or "").replace("\\n", " ").replace("❤", "")).strip().lower()
+
+
+def _padroes():
+    """Todos os textos que o motor ou a fila do dia mandam, com as variáveis viradas em curinga."""
+    F = FLUXO["followups"]
+    txts = list(T.values()) + [F["fechamento"], FLUXO.get("abertura_software", "")]
+    txts += [p["texto"] for k, v in F.items() if isinstance(v, dict) for p in v.get("passos", []) if p["texto"] != "fechamento"]
+    txts += ["Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo algo que funciona junto com ele e mostra o contexto clínico da paciente ao lado do perfil dela. Quer ver?",
+             "Para eu te mandar o convite com o link da chamada de {quando}, pode me passar o seu e-mail?",
+             "{dia} não tenho mais horário livre. Pode ser {quando}?", "{dia} é feriado para a gente. Pode ser {quando}?"]
+    out = []
+    for t in txts:
+        for b in t.split("||"):
+            b = _norm(b)
+            if not b:
+                continue
+            rx = re.escape(b)
+            rx = re.sub(r"\\\{[a-z_]+\\\}", ".{0,200}?", rx)
+            rx = rx.replace("oi,\\ .{0,200}?!", "oi(,\\ .{0,200}?)?!")
+            out.append(re.compile("^" + rx + "$"))
+    return out
+
+
+PADROES = _padroes()
+
+
+def eh_modelo(txt):
+    t = _norm(txt)
+    t2 = re.sub(r"^(oi|olá)[,!]?\s*[^!,.?]{0,30}[!,.]\s*", "", t)   # tolera nome a mais ou a menos no "Oi, Nome!"
+    return any(p.match(t) or p.match(t2) for p in PADROES)
 
 
 def _quando(m, agora):
@@ -330,6 +369,10 @@ def decidir(conv, agora):
         slot = horario_citado(m["t"], _quando(m, agora))
         if slot:
             break
+    if ult_nossa and _quando(ult_nossa, agora) >= INICIO_MOTOR and not eh_modelo(ult_nossa["t"]):
+        # Diego 17/11 14h27 e 18/11: a última mensagem nossa foi escrita à mão (Diego ou Monize). A conversa é deles:
+        # o motor não responde nem faz follow-up, para não duplicar nem contradizer o que a pessoa combinou.
+        return "HUMANO", passo, "a última mensagem nossa foi escrita à mão: a conversa fica com quem escreveu"
     if msgs[-1]["de"] == "ela":
         dela = [m["t"] for m in msgs[msgs.index(ult_nossa) + 1:]] if ult_nossa else [m["t"] for m in msgs]
         tipo, extra = ler(" ".join(dela), _quando(msgs[-1], agora))
@@ -382,6 +425,26 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         L = FLUXO.get("links", {})
         if not (L.get("guia_pdf") and L.get("lista_de_espera")):
             return "ENVIAR", "gostando", T["gostando"]   # texto aprovado enquanto o guia e o formulário não estão no ar
+        return "ENVIAR", "lista_de_espera", T["lista_de_espera"].replace("{guia}", L["guia_pdf"]).replace("{lista}", L["lista_de_espera"])
+    ult = max((i for i, m in enumerate(msgs) if m["de"] == "nos"), default=-1)
+    dela = " ".join(m["t"] for m in msgs[ult + 1:])
+    if passo == "lista_de_espera":   # já recebeu o guia e o formulário
+        if WEBDIET.search(dela):
+            return "ENVIAR", "segunda", segunda_msg(nome, agora)
+        if tipo == "pergunta" or "?" in dela:
+            return "HUMANO", passo, "recebeu o guia e fez uma pergunta"
+        return "ENCERRADA", passo, "recebeu o guia e respondeu; nada a mandar"
+    primeira = next((m["t"] for m in msgs if m["de"] == "nos"), "")
+    if passo in ("abertura", "nenhum") and re.search(r"qual software|qual plataforma", primeira, re.I) and tipo not in ("propoe", "propoe_dia", "email"):
+        # lista fria (Diego 18/11): só quem diz que usa o WebDiet recebe a 2ª mensagem; quem cita outro software (ou nenhum)
+        # recebe o guia e a lista de espera; pergunta ou resposta que não diz o software fica com o Diego
+        if WEBDIET.search(dela):
+            return "ENVIAR", "segunda", segunda_msg(nome, agora)
+        if tipo in ("pergunta", "aceita") or "?" in dela:
+            return "HUMANO", passo, "respondeu à pergunta do software sem dizer qual usa"
+        L = FLUXO.get("links", {})
+        if not (L.get("guia_pdf") and L.get("lista_de_espera")):
+            return "ENVIAR", "gostando", T["gostando"]
         return "ENVIAR", "lista_de_espera", T["lista_de_espera"].replace("{guia}", L["guia_pdf"]).replace("{lista}", L["lista_de_espera"])
     if tipo == "pergunta" and extra == "sem_tempo":
         return "ENVIAR", "sem_tempo", preenche(T["sem_tempo"], nome)
@@ -459,7 +522,7 @@ def seguir(h, nome, passo, slot, msgs, agora):
         if m["de"] != "nos":
             break
         nossas_seg += 1
-    if passo in ("convite", "agradecer", "fechamento", "gostando"):
+    if passo in ("convite", "agradecer", "fechamento", "gostando", "lista_de_espera"):
         return "ENCERRADA" if passo != "convite" else "ESPERAR", passo, "nada a fazer"
     try:
         desde = datetime.strptime(msgs[-1]["em"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
