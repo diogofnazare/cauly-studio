@@ -31,7 +31,7 @@
     "agradecer": "Muito obrigado pela resposta!",
     "dentro": "Não precisa mudar de plataforma, você continua usando o Webdiet normalmente! Você poderia {quando}?",
     "como_e": "São só 15 minutinhos! Você poderia {quando}?",
-    "lista_de_espera": "Obrigado por contar. Por enquanto estamos testando com quem usa o WebDiet, mas a ideia é funcionar com qualquer software. Separei um guia com as quatro dores que mais aparecem no consultório: {guia}. Se quiser ser avisada quando abrirmos para o seu, é só deixar seu nome aqui: {lista}",
+    "lista_de_espera": "Muito obrigado pela resposta! Desenvolvemos um guia para ajudar em algumas das dores mais comuns das nutricionistas, e estamos desenvolvendo uma tecnologia para resolver parte desses problemas: {guia}||Se você se interessar e quiser participar no futuro, é só se inscrever pelo formulário no final do guia, pelo QR Code ou pelo botão.",
     "oferta_dia": "Poderia sim! Pode ser {quando}?",
     "sem_tempo": "Obrigado pela resposta, {nome}! Aguardo o seu retorno",
     "quem": "Nós somos da Cauly! Você poderia {quando}?",
@@ -159,5 +159,6 @@
     "_nota": "18/11: PDF no Drive (pasta Materiais Cauly, contato@cauly.co) e formulário da lista de espera. Antes do primeiro envio: formulário publicado e PDF com 'qualquer pessoa com o link'."
   },
   "abertura_software": "Oi, tudo bem? Separamos algo exclusivo para nutricionistas, mas antes preciso saber: qual software você usa hoje para prescrever?",
-  "_nao_compareceu": "Desligado pelo Diego em 17/11: quem faltou à call é tratado no 1x1 (HUMANO), sem mensagem automática."
+  "_nao_compareceu": "Desligado pelo Diego em 17/11: quem faltou à call é tratado no 1x1 (HUMANO), sem mensagem automática.",
+  "_lista_de_espera_ok": "Texto do Diego, 18/11 02h04Z: só o link do guia; o formulário está no fim do PDF (QR Code e botão)."
 }
