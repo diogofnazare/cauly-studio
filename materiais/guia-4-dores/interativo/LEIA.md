@@ -1,4 +1,4 @@
-# Guia das 4 dores, versão PDF interativa (v8: sumário escuro, preto e branco como base, verde só no destaque, grifos nos títulos)
+# Guia das 4 dores, versão PDF interativa (v9: grifo verde arredondado, sem fundos pretos, sumário de artigo)
 
 ```
 python3 gerar_pdf.py                         # monta guia.html
