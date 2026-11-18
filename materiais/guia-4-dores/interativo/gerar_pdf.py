@@ -55,9 +55,9 @@ TICK = '<svg class="tk" viewBox="0 0 16 11" fill="none" stroke="currentColor" st
 CSS = """
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --ink:#0E0E0E; --ink-2:#20231E; --muted:#697064; --line:#E2E5DE; --moss:#606A57; --soft:#DDE3D7; --mist:#F4F5F1;
-  --pill:#EDF0E8; --grey:#C9CEC4;
-  --wa-bg:#EFEAE2; --wa-out:#D9FDD3; --wa-time:#667781; --wa-tick:#53BDEB; --wa-green:#00A884; --wa-ico:#54656F; }
+:root { --ink:#000000; --ink-2:#20231E; --muted:#697064; --line:#E2E5DE; --border:#D8D5CC; --moss:#606A57; --soft:#DDE3D7; --mist:#F4F5F1;
+  --pill:#EDF0E8; --grey:#D8D5CC; --night:#0E0E0E;
+  --wa-bg:#F4F5F1; --wa-out:#DDE3D7; --wa-time:#697064; --wa-tick:#606A57; --wa-green:#606A57; --wa-ico:#697064; }
 html, body { background:#FFFFFF; color:var(--ink); font-family:var(--sans); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 a { color:inherit; text-decoration:none; }
 .page { width:210mm; height:297mm; position:relative; overflow:hidden; page-break-after:always; padding:15mm 17mm 18mm; background:#FFFFFF; }
@@ -96,6 +96,37 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .hb .ax { display:grid; grid-template-columns:30mm 1fr; gap:3mm; font-size:6.4pt; color:var(--muted); }
 .hb .ax div { display:flex; justify-content:space-between; }
 
+/* gráficos: frase principal à esquerda, número em destaque igual ao do gráfico */
+.chart { margin-top:6mm; border:.25mm solid var(--line); border-radius:4mm; padding:5mm 6mm; background:#FFFFFF; display:grid; gap:7mm; align-items:center; }
+.chart.c2 { grid-template-columns:58mm 1fr; }
+.chart.c1 { grid-template-columns:1fr; gap:2mm; }
+.chart.c1 .ct { display:grid; grid-template-columns:1fr 74mm; gap:8mm; align-items:end; }
+.chart.c1 .ct p { margin-top:0; }
+.chart .ct h4 { font-family:var(--serif); font-weight:400; font-size:17pt; line-height:1.12; }
+.chart .ct h4 em { font-style:normal; color:var(--moss); }
+.chart .ct p { font-size:8.2pt; line-height:1.42; color:var(--ink-2); margin-top:2.4mm; }
+.chart .ct .src { display:block; font-size:6.6pt; color:var(--muted); margin-top:2.4mm; line-height:1.35; }
+.cs { display:block; width:100%; height:auto; overflow:visible; }
+.cs .lb { font-family:"Plus Jakarta Sans"; font-size:10.5px; fill:#20231E; }
+.cs .vl { font-family:"DM Serif Display"; font-size:17px; fill:#20231E; }
+.cs .vl.m { fill:#606A57; }
+.cs .dl { font-family:"Plus Jakarta Sans"; font-size:11px; font-weight:700; fill:#606A57; }
+.cs .ax { font-family:"Plus Jakarta Sans"; font-size:9.5px; fill:#697064; }
+
+.dica2 { margin-top:6mm; border-left:1mm solid var(--moss); background:var(--mist); border-radius:0 3mm 3mm 0; padding:3.6mm 4.4mm; }
+.dica2 small { display:flex; align-items:center; gap:1.4mm; font-size:7pt; font-weight:700; letter-spacing:1.2pt; text-transform:uppercase; color:var(--moss); }
+.dica2 p { font-size:8.8pt; line-height:1.48; color:var(--ink-2); margin-top:1.6mm; }
+
+.porque { margin-top:6mm; display:grid; grid-template-columns:58mm 1fr; gap:8mm; border-top:.35mm solid var(--ink); padding-top:5mm; }
+.porque .pk b { font-family:var(--serif); font-weight:400; font-size:36pt; line-height:1; color:var(--moss); }
+.porque .pk p { font-size:8.6pt; line-height:1.45; color:var(--ink-2); margin-top:2mm; }
+.porque h4 { font-family:var(--serif); font-weight:400; font-size:14pt; margin-bottom:2.6mm; }
+.porque .pr > div { display:grid; grid-template-columns:9mm 1fr; gap:3mm; align-items:center; margin-top:2mm; }
+.porque .pr p { font-size:8.8pt; line-height:1.42; color:var(--ink-2); }
+
+.dh4 { font-family:var(--serif); font-weight:400; font-size:14pt; line-height:1.18; }
+.dh4 em { font-style:normal; color:var(--moss); }
+
 /* passos com ícone */
 .passos { display:grid; gap:4.2mm; }
 .passo { display:grid; grid-template-columns:9mm 1fr; gap:3mm; }
@@ -107,20 +138,20 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 
 /* WhatsApp no padrão do app */
 .phone { border-radius:12mm; padding:2.2mm; background:linear-gradient(145deg,#2B2D29,#0F100E 60%,#25271F); box-shadow:0 0 0 .35mm #4A4D45 inset, 0 4mm 9mm rgba(14,14,14,.18); }
-.screen { border-radius:10mm; overflow:hidden; background:var(--wa-bg); color:#111B21; font-family:"Helvetica Neue", Arial, sans-serif; display:flex; flex-direction:column; }
+.screen { border-radius:10mm; overflow:hidden; background:var(--wa-bg); color:#20231E; font-family:"Helvetica Neue", Arial, sans-serif; display:flex; flex-direction:column; }
 .sb { display:flex; justify-content:space-between; align-items:center; padding:2.6mm 5.6mm .8mm; font-size:7.8pt; font-weight:600; background:#FFFFFF; position:relative; }
 .sb .isl { position:absolute; left:50%; top:1.6mm; width:19mm; height:5.4mm; margin-left:-9.5mm; border-radius:3mm; background:#000; }
 .sb .sbi { display:flex; gap:1.2mm; align-items:center; }
-.sbic { height:2.5mm; width:auto; fill:#111B21; }
-.wh { display:flex; align-items:center; gap:1.8mm; padding:1.6mm 2.6mm 2.2mm; background:#FFFFFF; border-bottom:.2mm solid #E9EDEF; }
-.wh > .ic { font-size:12pt; color:#111B21; margin-right:-1.4mm; }
-.wh em { font-style:normal; font-size:7.4pt; color:#111B21; min-width:3mm; }
+.sbic { height:2.5mm; width:auto; fill:#20231E; }
+.wh { display:flex; align-items:center; gap:1.8mm; padding:1.6mm 2.6mm 2.2mm; background:#FFFFFF; border-bottom:.2mm solid #E2E5DE; }
+.wh > .ic { font-size:12pt; color:#20231E; margin-right:-1.4mm; }
+.wh em { font-style:normal; font-size:7.4pt; color:#20231E; min-width:3mm; }
 .wh img { width:8.2mm; height:8.2mm; border-radius:50%; object-fit:cover; }
 .wh .who { flex:1; min-width:0; }
 .wh b { display:block; font-size:8.8pt; font-weight:600; white-space:nowrap; }
 .wh small { display:block; font-size:6.8pt; color:var(--wa-time); }
 .wh small.typ { color:var(--wa-green); }
-.wh .acts { display:flex; gap:3.4mm; color:#111B21; }
+.wh .acts { display:flex; gap:3.4mm; color:#20231E; }
 .wh .acts .ic { font-size:10pt; }
 .chat { padding:2.6mm 3mm 2.6mm; display:flex; flex-direction:column; gap:1.3mm; background-color:var(--wa-bg); background-image:url("@@TILE@@"); background-size:22mm 22mm; }
 .dt { align-self:center; background:#FFFFFF; color:var(--wa-time); font-size:6.6pt; padding:.8mm 2.4mm; border-radius:1.8mm; box-shadow:0 .2mm .1mm rgba(11,20,26,.1); margin:.6mm 0; }
@@ -141,10 +172,10 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .b.aud svg.wave { flex:1; height:5mm; }
 .b.aud .meta { grid-column:2; display:flex; justify-content:space-between; font-size:6.2pt; color:var(--wa-time); margin-top:-.6mm; }
 .b.typ { display:flex; gap:.9mm; padding:2.2mm 2.8mm; }
-.b.typ i { width:1.5mm; height:1.5mm; border-radius:50%; background:#8696A0; }
+.b.typ i { width:1.5mm; height:1.5mm; border-radius:50%; background:#697064; }
 .b.typ i:nth-child(2) { opacity:.7; } .b.typ i:nth-child(3) { opacity:.45; }
 .auto { align-self:flex-end; font-size:6.2pt; color:var(--wa-time); display:flex; align-items:center; gap:.8mm; }
-.ib { display:flex; align-items:center; gap:1.6mm; padding:1.8mm 2.2mm 3.4mm; background:#F0F2F5; }
+.ib { display:flex; align-items:center; gap:1.6mm; padding:1.8mm 2.2mm 3.4mm; background:#F4F5F1; }
 .ib .fld { flex:1; display:flex; align-items:center; gap:2mm; background:#FFFFFF; border-radius:5mm; padding:1.8mm 2.8mm; font-size:7.8pt; color:var(--wa-time); }
 .ib .fld .ic { font-size:9.6pt; color:var(--wa-ico); }
 .ib .fld u { flex:1; text-decoration:none; }
@@ -154,7 +185,7 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 /* navegador e formulário */
 .browser { border-radius:3.4mm; overflow:hidden; border:.25mm solid var(--line); margin-top:6mm; box-shadow:0 3mm 8mm rgba(14,14,14,.06); }
 .chrome { display:flex; align-items:center; gap:2.4mm; padding:2.4mm 3mm; background:var(--mist); border-bottom:.25mm solid var(--line); }
-.dots { display:flex; gap:1.4mm; } .dots i { width:2.4mm; height:2.4mm; border-radius:50%; background:#D3D7CF; }
+.dots { display:flex; gap:1.4mm; } .dots i { width:2.4mm; height:2.4mm; border-radius:50%; background:#D8D5CC; }
 .url { flex:1; display:flex; align-items:center; gap:1.6mm; background:#FFFFFF; border:.25mm solid var(--line); border-radius:5mm; padding:1.2mm 3mm; font-size:7.6pt; color:var(--muted); }
 .form { padding:4.4mm 5mm 5mm; display:grid; grid-template-columns:1fr 1fr; gap:2.8mm; }
 .form .ft { grid-column:1 / -1; border:.25mm solid var(--line); border-top:1.4mm solid var(--moss); border-radius:2.4mm; padding:3.2mm 4mm; display:grid; grid-template-columns:1fr 40mm; gap:4mm; align-items:center; }
@@ -263,7 +294,7 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .seentao .r { display:grid; grid-template-columns:8mm 1fr 13mm 1fr; gap:2mm; align-items:center; font-size:9pt; font-weight:700; color:var(--moss); }
 .seentao .campo { height:9mm; }
 .fecha3 { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-top:3mm; }
-.fecha3 div small { display:flex; align-items:center; gap:1.4mm; font-size:7.6pt; color:var(--ink-2); margin-bottom:1.6mm; line-height:1.3; }
+.fecha3 div small { min-height:7.6mm; display:flex; align-items:center; gap:1.4mm; font-size:7.6pt; color:var(--ink-2); margin-bottom:1.6mm; line-height:1.3; }
 .fecha3 div small b { width:4.6mm; height:4.6mm; flex:none; border-radius:50%; background:var(--moss); color:#FFFFFF; font-size:6.4pt; display:grid; place-items:center; }
 .fecha3 .campo { height:14mm; }
 
@@ -277,7 +308,7 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .regras > div { border:.25mm solid var(--line); border-radius:3mm; padding:3.6mm 4mm; }
 .regras ul { list-style:none; margin-top:2mm; display:grid; gap:1.4mm; font-size:8.5pt; line-height:1.4; color:var(--ink-2); }
 .regras li { display:flex; gap:1.6mm; } .regras li .ic { font-size:9pt; margin-top:.3mm; color:var(--muted); }
-.regras .nao h3 .ic { color:#B84940; }
+.regras .nao h3 .ic { color:var(--ink); }
 .check { display:grid; gap:1.8mm; margin-top:3mm; }
 .check div { display:flex; gap:3mm; align-items:center; border:.25mm solid var(--line); border-radius:2.4mm; padding:2.3mm 3.2mm; font-size:8.6pt; }
 .check .box { width:4.4mm; height:4.4mm; border:.4mm solid var(--moss); border-radius:1.1mm; flex:none; background:#FFFFFF; }
@@ -302,11 +333,11 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .ev { position:absolute; left:.8mm; right:.8mm; border-radius:1.4mm; padding:.9mm 1.3mm; font-size:6.3pt; line-height:1.22; overflow:hidden; }
 .ev b { display:block; font-size:6.7pt; }
 .ev.at { background:var(--moss); color:#FFFFFF; }
-.ev.pr { background:var(--soft); border-left:.8mm solid var(--moss); }
-.ev.wa { background:#E7F5EC; border-left:.8mm solid var(--wa-green); }
-.ev.ge { background:var(--mist); border-left:.8mm solid #9AA192; }
-.ev.co { background:#FFFFFF; border:.25mm dashed var(--moss); }
-.ev.al { background:repeating-linear-gradient(135deg,#F7F8F5 0 1.4mm,#FFFFFF 1.4mm 2.8mm); color:var(--muted); }
+.ev.pr { background:var(--soft); }
+.ev.wa { background:#20231E; color:#FFFFFF; }
+.ev.ge { background:#697064; color:#FFFFFF; }
+.ev.co { background:var(--border); }
+.ev.al { background:repeating-linear-gradient(135deg,#F4F5F1 0 1.4mm,#FFFFFF 1.4mm 2.8mm); color:var(--muted); }
 .semana { display:grid; grid-template-columns:46mm 1fr; gap:7mm; align-items:center; margin-top:5mm; }
 .donut { position:relative; width:46mm; height:46mm; }
 .donut svg { width:100%; height:100%; }
@@ -322,39 +353,58 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .monte b { width:5mm; height:5mm; border-radius:50%; background:var(--moss); color:#FFFFFF; font-size:6.6pt; display:grid; place-items:center; }
 
 /* capa */
-.capa h1 { font-size:52pt; line-height:.98; }
-.capa .lead { font-size:11.6pt; margin-top:6mm; max-width:98mm; }
-.capa .para { margin-top:7mm; display:inline-block; padding:2.4mm 4mm; border-radius:6mm; background:var(--soft); color:var(--moss); font-size:9pt; font-weight:600; }
-.capa .tem { margin-top:8mm; display:grid; grid-template-columns:repeat(3,auto); gap:6mm; justify-content:start; font-size:8.6pt; color:var(--ink-2); }
-.capa .tem div { display:grid; grid-template-columns:auto; }
-.capa .tem b { font-family:var(--serif); font-weight:400; font-size:24pt; color:var(--moss); display:flex; align-items:center; gap:1.6mm; line-height:1; }
-.capa .tem b .ic { font-size:11pt; }
-.capa .art { position:absolute; right:15mm; top:46mm; }
-.capa .idx { position:absolute; left:17mm; right:17mm; bottom:26mm; display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
-.capa .idx a { border:.25mm solid var(--line); border-radius:3.4mm; padding:3.4mm 3.4mm 3mm; display:block; background:#FFFFFF; }
-.capa .idx .bolha { width:8mm; height:8mm; }
-.capa .idx small { display:flex; justify-content:space-between; align-items:center; font-size:7pt; font-weight:700; letter-spacing:1pt; color:var(--moss); margin-top:3mm; }
-.capa .idx small .ic { font-size:9pt; }
-.capa .idx b { display:block; font-size:11pt; margin-top:1mm; }
-.capa .idx span { display:block; font-size:7.8pt; color:var(--muted); margin-top:.8mm; line-height:1.35; }
-.capa .dica { position:absolute; left:17mm; bottom:20mm; font-size:7pt; color:var(--muted); display:flex; align-items:center; gap:1.4mm; }
+.capa { display:flex; flex-direction:column; padding-top:15mm; }
+.capa h1 { font-size:52pt; line-height:1.02; letter-spacing:-.02em; margin-top:38mm; max-width:172mm; }
+.capa .cvis { margin-top:20mm; }
+.capa .cgr { display:block; width:100%; height:auto; }
+.capa .cleg { display:flex; justify-content:space-between; margin-top:4mm; font-size:9pt; color:var(--ink-2); }
+.capa .cleg span { display:flex; align-items:center; gap:2mm; }
+.capa .cleg b { font-family:var(--serif); font-weight:400; font-size:16pt; color:var(--ink); }
+.capa .cleg i { width:3.4mm; height:3.4mm; border-radius:50%; display:inline-block; }
+.capa .cleg i.s { background:var(--moss); } .capa .cleg i.o { border:.3mm solid var(--muted); }
+.capa .cbase { margin-top:auto; margin-bottom:12mm; border-top:.35mm solid var(--ink); padding-top:6mm; display:grid; grid-template-columns:1fr 62mm; gap:4mm 10mm; align-items:end; }
+.capa .cbase h2 { font-size:24pt; margin:0; grid-column:1 / -1; }
+.capa .cbase p { font-size:10.4pt; line-height:1.5; color:var(--ink-2); }
+.capa .cbase .para { grid-column:1; font-size:8.6pt; color:var(--moss); font-weight:700; }
+.capa .cgo { justify-self:end; display:inline-flex; align-items:center; gap:2mm; background:var(--ink); color:#FFFFFF; font-weight:700; font-size:9.4pt; padding:3mm 5.4mm; border-radius:8mm; }
+
+/* sumário */
+.sumario h2 { margin-top:16mm; font-size:34pt; }
+.slist { margin-top:8mm; border-top:.35mm solid var(--ink); }
+.srow { display:grid; grid-template-columns:22mm 1fr 24mm; gap:4mm; padding:5.2mm 0; border-bottom:.25mm solid var(--line); align-items:start; }
+.srow .sn { font-family:var(--serif); font-size:30pt; line-height:.9; color:var(--moss); }
+.srow small { display:flex; align-items:center; gap:1.6mm; font-size:7pt; font-weight:700; letter-spacing:1.4pt; text-transform:uppercase; color:var(--muted); }
+.srow b { display:block; font-family:var(--serif); font-weight:400; font-size:16pt; line-height:1.15; margin-top:1.2mm; }
+.srow p { font-size:9pt; line-height:1.45; color:var(--ink-2); margin-top:1.4mm; max-width:120mm; }
+.srow .sl { display:flex; flex-wrap:wrap; gap:1.4mm; margin-top:2.4mm; }
+.srow .sl span { font-size:7.2pt; font-weight:600; color:var(--moss); background:var(--soft); border-radius:3mm; padding:.8mm 2.4mm; }
+.srow .sp { justify-self:end; display:flex; align-items:center; gap:1.4mm; font-size:8pt; font-weight:700; color:var(--ink); margin-top:2mm; }
+.uso { margin-top:8mm; display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
+.uso > b { grid-column:1 / -1; font-size:7.4pt; letter-spacing:1.4pt; text-transform:uppercase; color:var(--muted); }
+.uso div { display:grid; grid-template-columns:9mm 1fr; gap:2.6mm; align-items:start; }
+.uso p { font-size:8.2pt; line-height:1.42; color:var(--ink-2); }
 
 /* fecho */
-.fecho h2 { font-size:33pt; margin-top:34mm; max-width:165mm; }
-.fecho .lead { font-size:11.2pt; max-width:150mm; margin-top:6mm; }
-.fecho .pilares { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin-top:10mm; }
-.fecho .pilares div { border-top:.35mm solid var(--ink); padding-top:2.4mm; font-size:8.2pt; line-height:1.35; color:var(--ink-2); }
-.fecho .pilares .ic { font-size:12pt; color:var(--moss); display:block; margin-bottom:1.6mm; }
-.fecho .form2 { display:grid; grid-template-columns:44mm 1fr; gap:8mm; align-items:center; margin-top:12mm; border:.25mm solid var(--line); border-radius:4mm; padding:6mm; background:var(--mist); }
-.fecho .qr { width:44mm; height:44mm; background:#FFFFFF; padding:2mm; border-radius:2mm; }
-.fecho .btn { display:inline-flex; align-items:center; gap:2mm; margin-top:4mm; background:var(--moss); color:#FFFFFF; font-weight:700; font-size:10pt; padding:3mm 6mm; border-radius:8mm; }
-.fecho .link2 { margin-top:8mm; font-size:9pt; color:var(--ink-2); display:flex; align-items:center; gap:3mm; border:.25mm solid var(--line); border-radius:4mm; padding:4mm 5mm; }
+.fecho { background:var(--night); color:#FFFFFF; display:flex; flex-direction:column; }
+.fecho .lockup span { color:#FFFFFF; }
+.fecho h2 { font-size:34pt; margin-top:30mm; max-width:170mm; color:#FFFFFF; }
+.fecho h2 em { color:var(--soft); }
+.fecho .lead { font-size:11.4pt; max-width:150mm; margin-top:6mm; color:#D8D5CC; }
+.fecho .pilares { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:12mm; }
+.fecho .pilares div { border-top:.35mm solid rgba(255,255,255,.5); padding-top:3mm; font-size:8.8pt; line-height:1.4; color:#FFFFFF; }
+.fecho .pilares .ic { font-size:13pt; color:var(--soft); display:block; margin-bottom:2mm; }
+.fecho .form2 { display:grid; grid-template-columns:46mm 1fr; gap:9mm; align-items:center; margin-top:auto; border-radius:4mm; padding:7mm; background:#FFFFFF; color:var(--ink); }
+.fecho .form2 h3 { font-size:18pt; }
+.fecho .qr { width:46mm; height:46mm; background:#FFFFFF; border-radius:2mm; }
+.fecho .btn { display:inline-flex; align-items:center; gap:2mm; margin-top:4mm; background:var(--ink); color:#FFFFFF; font-weight:700; font-size:10pt; padding:3mm 6mm; border-radius:8mm; }
+.fecho .link2 { margin:5mm 0 14mm; font-size:9pt; color:#D8D5CC; display:flex; align-items:center; gap:3mm; border:.25mm solid rgba(255,255,255,.25); border-radius:4mm; padding:4mm 5mm; }
 .fecho .link2 .bolha { flex:none; }
-.fecho .link2 a { color:var(--moss); font-weight:700; display:inline-flex; align-items:center; gap:1.2mm; }
+.fecho .link2 a { color:#FFFFFF; font-weight:700; display:inline-flex; align-items:center; gap:1.2mm; }
+.fecho .foot { color:#D8D5CC; }
 """
 
 L = '<div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div>'
-SEC = [("Tempo", "clock", 2), ("Retenção", "repeat", 4), ("Atendimento", "stethoscope", 6), ("Conteúdo", "instagram", 8)]
+SEC = [("Tempo", "clock", 3), ("Retenção", "repeat", 5), ("Atendimento", "stethoscope", 7), ("Conteúdo", "instagram", 9)]
 
 
 def top(n, nome, icone):
@@ -363,7 +413,7 @@ def top(n, nome, icone):
 
 
 def foot(t, n):
-    return f'<div class="foot"><a href="#p1">{ic("chevron-left")}Índice</a><span>{t} · @@{n}@@</span></div>'
+    return f'<div class="foot"><a href="#p2">{ic("chevron-left")}Sumário</a><span>{t} · @@PG@@</span></div>'
 
 
 def b(cls, txt, t, tick=True, ponta=True):
@@ -372,7 +422,7 @@ def b(cls, txt, t, tick=True, ponta=True):
 
 def audio(foto, dur, t, quem="in"):
     rng = [3, 6, 9, 5, 11, 7, 13, 8, 5, 10, 14, 9, 6, 12, 7, 4, 9, 11, 6, 3, 7, 10, 5, 8, 4, 6]
-    bars = "".join(f'<rect x="{i * 4}" y="{(16 - h) / 2}" width="2" height="{h}" rx="1" fill="{"#00A884" if i < 9 else "#B7C0C6"}"/>' for i, h in enumerate(rng))
+    bars = "".join(f'<rect x="{i * 4}" y="{(16 - h) / 2}" width="2" height="{h}" rx="1" fill="{"#606A57" if i < 9 else "#D8D5CC"}"/>' for i, h in enumerate(rng))
     return f'''<div class="b {quem} p aud"><img src="{foto}" alt=""><div class="pl">{ic("play", "ic")}<svg class="wave" viewBox="0 0 104 16" preserveAspectRatio="none">{bars}</svg></div>
       <div class="meta"><span>{dur}</span><span>{t}</span></div></div>'''
 
@@ -396,29 +446,58 @@ def campo(nome, cls="campo", tipo="texto", dica="", style=""):
 
 P = []
 
-# 1 capa ------------------------------------------------------------------------------------------
-para = f'<div class="para">Preparado para {e(NOME)}</div>' if NOME else ""
-capa_phone = phone("perfil-2.jpg", "Camila Martins",
-    '<div class="dt">Véspera do retorno</div>' +
-    b("out", "Oi, Camila. Amanhã às 15h é o nosso retorno. Você se comprometeu a levar o lanche da tarde pronto; traz como foi para a gente olhar junto.", "10:04") +
-    b("in", "Levei todos os dias! Só sexta que não deu", "10:21") +
-    '<div class="b in img"><img src="prato.jpg" alt=""><span class="t">10:22</span></div>' +
-    audio("perfil-2.jpg", "0:24", "10:23") +
-    '<div class="b in typ"><i></i><i></i><i></i></div>', status="digitando...", w=74)
-idx = "".join(f'''<a href="#p{p}"><span class="bolha">{ic(i)}</span><small>0{n + 1}{ic("arrow-right")}</small><b>{t}</b><span>{d}</span></a>'''
-              for n, ((t, i, p), d) in enumerate(zip(SEC, ["a consulta que cabe na hora", "mensagens que seguram a paciente", "perguntas que fazem ela lembrar", "o que muda em 2027"])))
-P.append(f'''<section class="page capa" id="p1">{L}
-  <div style="max-width:100mm">
-  <p class="kick" style="margin-top:18mm">Guia para nutricionistas clínicas</p>
-  <h1 style="margin-top:5mm">Quatro dores do consultório e o que fazer <em>amanhã</em></h1>
-  <p class="lead">Mensagens prontas para copiar, perguntas para a consulta e uma semana montada. Tudo baseado em estudos e no que mais funciona para quem atende.</p>
-  {para}
-  <div class="tem"><div><b>{ic("message-circle")}9</b>mensagens prontas</div><div><b>{ic("list-checks")}11</b>perguntas para a consulta</div><div><b>{ic("calendar-days")}1</b>semana montada</div></div>
+# 1 capa: gancho com um número e uma grade de 100 pacientes ------------------------------------------
+dots = ""
+for k in range(100):
+    c, r = divmod(k, 5)
+    x, y = 6 + c * 10, 6 + r * 10
+    if k < 18:
+        dots += f'<circle cx="{x}" cy="{y}" r="3.6" fill="#606A57"/>'
+    else:
+        op = 1 - (c - 3) / 19 * .82
+        dots += f'<circle cx="{x}" cy="{y}" r="3.3" fill="none" stroke="#697064" stroke-width=".55" opacity="{op:.2f}"/>'
+grade_capa = f'<svg viewBox="0 0 200 52" class="cgr">{dots}</svg>'
+para = f'<p class="para">Preparado para {e(NOME)}</p>' if NOME else ""
+P.append(f'''<section class="page capa" id="p1">
+  <div class="top">{L}<span class="kick" style="color:var(--muted)">Guia para nutricionistas clínicas</span></div>
+  <h1><em>82 de cada 100</em> pacientes não chegam ao segundo retorno.</h1>
+  <div class="cvis">{grade_capa}
+    <div class="cleg"><span><i class="s"></i><b>18</b> voltam</span><span><b>82</b> somem no caminho<i class="o"></i></span></div></div>
+  <div class="cbase">
+    <h2>Onde ela some, e o que dizer <em>antes</em>.</h2>
+    <p>Quatro dores do consultório, com mensagens prontas, perguntas para a consulta e uma semana montada.</p>
+    {para}
+    <a class="cgo" href="#p2">Ver o sumário{ic("arrow-right")}</a>
   </div>
-  <div class="art">{capa_phone}</div>
-  <div class="idx">{idx}</div>
-  <div class="dica">{ic("mouse-pointer-click")}Toque numa dor para ir direto. Os botões verdes abrem o WhatsApp com a mensagem pronta, e os campos pontilhados você preenche no próprio PDF.</div>
-  <div class="foot"><span>Funciona com qualquer software</span><span>cauly.co</span></div>
+  <div class="foot"><span>Fonte do número: 872 pacientes de um ambulatório universitário de nutrição clínica (Dialnet).</span><span>cauly.co</span></div>
+</section>''')
+
+# 2 sumário --------------------------------------------------------------------------------------
+SUM = [("Tempo", "clock", 3, "A consulta que cabe na hora",
+        "Você passa a consulta digitando, atrasa a próxima e fecha a ficha à noite.",
+        ["confirmação com questionário", "6 perguntas prontas", "ficha de 5 campos"]),
+       ("Retenção", "repeat", 5, "Os momentos em que ela some",
+        "Ela desiste entre o primeiro e o terceiro retorno, e você só percebe quando a agenda abre um buraco.",
+        ["6 momentos com data", "6 mensagens para enviar"]),
+       ("Atendimento", "stethoscope", 7, "Perguntas que fazem ela se sentir lembrada",
+        "Ela sai da consulta e esquece a maior parte do que vocês combinaram.",
+        ["roteiro de 40 minutos", "pergunta de checagem", "plano “se… então”"]),
+       ("Conteúdo e semana", "instagram", 9, "O que muda no Instagram em 2027",
+        "O perfil passa a valer como consultório, e na semana não sobra tempo para gravar.",
+        ["checklist do novo código", "6 pautas", "semana montada"])]
+linhas = "".join(f'''<a class="srow" href="#p{p}"><span class="sn">0{n + 1}</span>
+  <div><small>{ic(i)}{t}</small><b>{tt}</b><p>{d}</p><div class="sl">{"".join(f"<span>{x}</span>" for x in lv)}</div></div>
+  <span class="sp">pág. {p:02d}{ic("arrow-right")}</span></a>''' for n, (t, i, p, tt, d, lv) in enumerate(SUM))
+P.append(f'''<section class="page sumario" id="p2">{L}
+  <h2>O que você vai encontrar</h2>
+  <p class="lead">Um capítulo para cada dor. Em todos, a mesma ordem: o que os estudos mostram, o que fazer na próxima consulta e o material pronto para usar no mesmo dia.</p>
+  <div class="slist">{linhas}</div>
+  <div class="uso"><b>Como usar este PDF</b>
+    <div><span class="bolha">{ic("mouse-pointer-click")}</span><p>Toque num capítulo para ir direto. O link “Sumário” no rodapé de cada página volta para cá.</p></div>
+    <div><span class="bolha">{ic("send-horizontal")}</span><p>Os botões “Abrir no WhatsApp” abrem a mensagem pronta para você escolher a paciente.</p></div>
+    <div><span class="bolha">{ic("pencil")}</span><p>Os campos tracejados aceitam texto e as caixas aceitam marcação, no próprio arquivo.</p></div>
+  </div>
+  {foot("Sumário", 2)}
 </section>''')
 
 # 2 tempo -----------------------------------------------------------------------------------------
@@ -437,14 +516,16 @@ ps = "".join(f'<div class="passo"><span class="bolha">{ic(i)}<u>{n + 1}</u></spa
 P.append(f'''<section class="page" id="p2">{top(1, "Tempo", "clock")}
   <h2>A consulta que <em>cabe</em> na hora</h2>
   <p class="lead">O que chega pronto antes da consulta é tempo que você não gasta digitando durante. Nos vídeos de consulta mais vistos do YouTube, o comentário mais curtido é de quem demora demais para atender.</p>
-  <div class="dado"><div><div class="big">−24%<small>no risco de falta com um único lembrete por WhatsApp na véspera</small></div><div class="src">475 mil consultas, Buenos Aires. Preprint medRxiv, 2026: dado preliminar.</div></div>
-    <div class="hb">
-      <div class="r"><span>Sem lembrete</span><div class="bar"><i style="width:100%">100</i></div></div>
-      <div class="r"><span>Lembrete na véspera</span><div class="bar"><i class="m" style="width:76%">76</i></div></div>
-      <div class="ax"><span></span><div><span>risco de faltar, em índice (sem lembrete = 100)</span></div></div>
-    </div></div>
+  <div class="chart c2"><div class="ct"><h4>Um lembrete na véspera tira <em>1 em cada 4</em> faltas.</h4><p>Risco de faltar à consulta, em índice: sem lembrete = 100.</p><span class="src">475 mil consultas em Buenos Aires. Preprint medRxiv, 2026, dado preliminar.</span></div>
+    <svg viewBox="0 0 400 128" class="cs">
+      <text x="0" y="22" class="lb">Sem lembrete</text><rect x="0" y="30" width="330" height="26" rx="5" fill="#D8D5CC"/><text x="338" y="48" class="vl">100</text>
+      <text x="0" y="82" class="lb">Lembrete por WhatsApp na véspera</text><rect x="0" y="90" width="250.8" height="26" rx="5" fill="#606A57"/><text x="258.8" y="108" class="vl m">76</text>
+      <line x1="250.8" x2="250.8" y1="30" y2="116" stroke="#606A57" stroke-dasharray="2 2"/>
+      <rect x="252" y="30" width="78" height="26" fill="#606A57" opacity=".14"/><text x="291" y="47" text-anchor="middle" class="dl">−24%</text>
+    </svg></div>
   <div class="two">
-    <div class="passos">{ps}</div>
+    <div><div class="passos">{ps}</div>
+      <div class="dica2"><small>{ic("lightbulb")}Comece por aqui</small><p>Se for mudar uma coisa só nesta semana, mude a confirmação. Ela leva cinco minutos para montar, reduz falta e ainda traz o questionário respondido. As outras três você encaixa aos poucos.</p></div></div>
     <div>{tp}</div>
   </div>
   <div class="fonte">Fontes: lembretes reduzem faltas em 61 estudos (BMC Health Services Research, 2023); lembrete por WhatsApp cerca de 24 h antes, risco relativo 0,76 (medRxiv, 2026). Dicas: vídeos de consulta e de plano alimentar com mais views e comentários no YouTube, levantados pela Cauly em 17/11/2026.</div>
@@ -494,8 +575,8 @@ marc = "".join(f'<circle cx="{x}" cy="{Y(v)}" r="6" fill="#FFFFFF" stroke="#606A
                f'<text x="{x}" y="172" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" fill="#697064">{lb}</text>' for x, v, lb in pts)
 grade = "".join(f'<line x1="40" x2="640" y1="{Y(v)}" y2="{Y(v)}" stroke="#E2E5DE" stroke-width="1"/><text x="34" y="{Y(v) + 4}" text-anchor="end" font-family="Plus Jakarta Sans" font-size="10" fill="#697064">{v}</text>' for v in (0, 50, 100))
 curva = f'''<svg viewBox="0 0 660 182"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#606A57" stop-opacity=".28"/><stop offset="1" stop-color="#606A57" stop-opacity="0"/></linearGradient></defs>
+  <rect x="{p1[0]}" y="22" width="{p2[0] - p1[0]}" height="130" fill="#DDE3D7" opacity=".5"/><text x="{(p1[0] + p2[0]) / 2}" y="40" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" letter-spacing="1.4" fill="#606A57">ONDE ELA SOME</text>
   {grade}<path d="{area}" fill="url(#ga)"/><path d="{linha}" fill="none" stroke="#606A57" stroke-width="3.5" stroke-linecap="round"/>
-  <rect x="430" y="62" width="138" height="44" rx="10" fill="#FFFFFF" stroke="#DDE3D7"/><text x="499" y="81" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" fill="#0E0E0E">82 de cada 100</text><text x="499" y="97" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" fill="#697064">não chegam ao 2º retorno</text>
   {marc}</svg>'''
 rp = phone("perfil-2.jpg", "Camila Martins",
     '<div class="dt">Dia 1</div>' +
@@ -514,8 +595,8 @@ mom = "".join(f'<div class="m{" alerta" if a else ""}"><span class="bolha">{ic(i
 P.append(f'''<section class="page" id="p4">{top(2, "Retenção", "repeat")}
   <h2>Os momentos em que ela <em>some</em></h2>
   <p class="lead">Ela costuma desistir entre o primeiro e o terceiro retorno. Para cada momento, uma mensagem curta, pessoal e com data.</p>
-  <div class="curva"><div class="hd"><b>De cada 100 pacientes que começam, quantas voltam</b><span>872 pacientes, ambulatório universitário de nutrição clínica</span></div>{curva}</div>
-  <div class="two" style="grid-template-columns:1fr 70mm;margin-top:6mm">
+  <div class="chart c1"><div class="ct"><h4><em>82 de cada 100</em> não chegam ao segundo retorno.</h4><div><p>De cada 100 pacientes que começam, quantas voltam a cada consulta. A maior queda é entre o primeiro e o segundo retorno.</p><span class="src">872 pacientes, ambulatório universitário de nutrição clínica.</span></div></div>{curva}</div>
+  <div class="two" style="grid-template-columns:1fr 70mm;margin-top:4mm">
     <div class="linha">{mom}</div>
     <div>{rp}</div>
   </div>
@@ -537,14 +618,32 @@ cards = "".join(f'''<div class="msg"><div class="q2"><span class="bolha">{ic(i)}
   <a class="wa-btn" href="{wa(m)}">{ic("send-horizontal")}Abrir no WhatsApp</a></div>''' for n, (i, q, m, d) in enumerate(MS))
 P.append(f'''<section class="page" id="p5">{top(2, "Retenção", "repeat")}
   <h2>Seis mensagens para <em>copiar</em></h2>
-  <p class="lead">Toque em “Abrir no WhatsApp”: a mensagem abre pronta, você escolhe a paciente e troca o que está entre colchetes. Mensagens entre consultas ajudaram as pacientes a perder mais peso em 12 ensaios clínicos.</p>
+  <p class="lead">Uma para cada momento da página anterior. Toque em “Abrir no WhatsApp”: a mensagem abre pronta, você escolhe a paciente e troca o que está entre colchetes.</p>
   <div class="msgs">{cards}</div>
+  <div class="porque">
+    <div class="pk"><b>+2,28 kg</b><p>de perda de peso a mais quando a paciente recebeu mensagens entre as consultas, na média de 12 ensaios clínicos.</p></div>
+    <div class="pr"><h4>Por que essas seis funcionam</h4>
+      <div><span class="bolha">{ic("message-circle")}</span><p><b>Curtas.</b> Cabem na tela sem rolar, e ela responde no mesmo minuto.</p></div>
+      <div><span class="bolha">{ic("heart")}</span><p><b>Pessoais.</b> Usam o nome e uma frase dela. Ela percebe que você lembrou.</p></div>
+      <div><span class="bolha">{ic("calendar-check")}</span><p><b>Com data.</b> Dizem qual é o próximo passo e quando ele acontece.</p></div></div>
+  </div>
   <div class="fonte">Skinner et al., Obesity Reviews, 2020. A versão on-line do guia tem botão de copiar em cada mensagem: {GUIA}</div>
   {foot("Retenção", 5)}
 </section>''')
 
 # 6 atendimento ----------------------------------------------------------------------------------
-waf = "".join(f'<i class="{"ok" if k < 10 else "er" if k < 20 else ""}"></i>' for k in range(100))
+def _q(k):
+    x, y = (k % 10) * 12, (k // 10) * 12
+    if k < 10:
+        return f'<rect x="{x}" y="{y}" width="10" height="10" rx="2" fill="#606A57"/>'
+    if k < 20:
+        return f'<rect x="{x}" y="{y}" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#606A57" stroke-width="1.2"/><path d="M{x + 2.5} {y + 7.5}l5-5" stroke="#606A57" stroke-width="1.2"/>'
+    return f'<rect x="{x}" y="{y}" width="10" height="10" rx="2" fill="#E2E5DE"/>'
+waf = f'''<svg viewBox="0 0 320 118" class="cs">{"".join(_q(k) for k in range(100))}
+  <g transform="translate(136 6)"><rect width="10" height="10" rx="2" fill="#606A57"/><text x="16" y="9" class="vl" style="font-size:15px">10</text><text x="40" y="9" class="lb">lembra certo</text></g>
+  <g transform="translate(136 30)"><rect width="10" height="10" rx="2" fill="#FFFFFF" stroke="#606A57" stroke-width="1.2"/><path d="M2.5 7.5l5-5" stroke="#606A57" stroke-width="1.2"/><text x="16" y="9" class="vl" style="font-size:15px">10</text><text x="40" y="9" class="lb">lembra errado</text></g>
+  <g transform="translate(136 54)"><rect width="10" height="10" rx="2" fill="#E2E5DE"/><text x="16" y="9" class="vl" style="font-size:15px">80</text><text x="40" y="9" class="lb">esquece logo depois</text></g>
+  <text x="136" y="104" class="ax">cada quadrado: 1 de cada 100 coisas</text><text x="136" y="116" class="ax">ditas na consulta</text></svg>'''
 T = [("message-circle", "Abrir", "5 min", ["Da última vez você me contou que [frase dela]. Como ficou isso?", "O que mudou desde o nosso último encontro?"], "Leia a ficha dela cinco minutos antes de chamar."),
      ("clipboard-check", "Revisar", "10 min", ["De 0 a 10, quanto o plano coube na sua semana?", "O que foi mais fácil? O que pesou?", "Exame novo: o que é, o que mudou, o que fazer."], "Ponha o exame novo ao lado do anterior antes da consulta."),
      ("pen-line", "Ajustar", "20 min", ["Se a gente mudasse uma coisa só hoje, qual seria?", "O que pode dar errado nessa semana? E se acontecer, o que você faz?"], "Anote só as frases dela, com as palavras dela."),
@@ -554,8 +653,8 @@ falas = "".join(f'<div class="fala"><b>{ic(i)}{t} · {m}</b><ol>{"".join(f"<li>{
 P.append(f'''<section class="page" id="p6">{top(3, "Atendimento", "stethoscope")}
   <h2>Perguntas que fazem ela se sentir <em>lembrada</em></h2>
   <p class="lead">Um retorno de 40 minutos em quatro tempos, com o que perguntar em cada um.</p>
-  <div class="dado" style="grid-template-columns:1fr 64mm"><div><div class="big">80%<small>do que é dito numa consulta pode ser esquecido logo depois, e quase metade do que fica é lembrado errado.</small></div><div class="src">Kessels, 2003, citado pela AHRQ, agência de qualidade em saúde dos EUA.</div></div>
-    <div><div class="waf">{waf}</div><div class="leg"><div><i style="background:var(--moss)"></i>lembra certo</div><div><i style="background:repeating-linear-gradient(135deg,var(--grey) 0 .5mm,var(--pill) .5mm 1mm)"></i>lembra errado</div><div><i style="background:var(--pill)"></i>esquece</div></div></div></div>
+  <div class="chart c2"><div class="ct"><h4>Só <em>1 em cada 10</em> coisas ditas na consulta ela lembra do jeito certo.</h4><p>Até 80% do que é dito pode ser esquecido logo depois, e quase metade do que fica é lembrado errado. Por isso as perguntas abaixo fazem ela falar, e não só ouvir.</p><span class="src">Kessels, 2003, citado pela AHRQ, agência de qualidade em saúde dos EUA.</span></div>
+    {waf}</div>
   <div class="trilho"><div class="bar">{trilho}</div><div class="ticks"><span>0</span><span>5 min</span><span>15 min</span><span><span>35 min</span><span>40</span></span></div></div>
   <div class="falas">{falas}</div>
   <div class="quote">“Esqueça o computador. Foque 100% da sua atenção no paciente enquanto ele fala.”<small>Annie Bello, no vídeo de atendimento nutricional com 65 mil views.</small></div>
@@ -573,9 +672,15 @@ P.append(f'''<section class="page" id="p7">{top(3, "Atendimento", "stethoscope")
     <div>
       <h3>{ic("message-circle")}A pergunta de checagem</h3>
       <div class="msg" style="margin-top:3.4mm">{b("out", "Para eu ter certeza de que expliquei bem: como você vai fazer no almoço do trabalho a partir de amanhã?", "15:38")}</div>
-      <div class="vb"><div><b>69%</b><i style="height:69%"></i></div><div class="m"><b>82%</b><i style="height:82%"></i></div></div>
-      <div class="vbl"><span>sem a pergunta</span><span>com a pergunta</span></div>
-      <p class="small" style="margin-top:2mm">Lembrança do plano quando a paciente repete com as palavras dela. Estudo EM-TeBa, 2020.</p>
+      <svg viewBox="0 0 290 150" class="cs" style="margin-top:4mm">
+        <line x1="0" x2="250" y1="120" y2="120" stroke="#20231E" stroke-width="1"/>
+        <line x1="0" x2="250" y1="{120 - 82}" y2="{120 - 82}" stroke="#E2E5DE" stroke-dasharray="3 3"/><line x1="0" x2="250" y1="{120 - 69}" y2="{120 - 69}" stroke="#E2E5DE" stroke-dasharray="3 3"/>
+        <rect x="20" y="{120 - 69}" width="62" height="69" rx="4" fill="#D8D5CC"/><text x="51" y="{120 - 69 - 7}" text-anchor="middle" class="vl" style="font-size:20px">69%</text>
+        <rect x="112" y="{120 - 82}" width="62" height="82" rx="4" fill="#606A57"/><text x="143" y="{120 - 82 - 7}" text-anchor="middle" class="vl m" style="font-size:20px">82%</text>
+        <path d="M196 {120 - 69}v-13" stroke="#606A57" stroke-width="1.4" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#606A57"/></marker></defs>
+        <text x="204" y="{120 - 72}" class="dl">+13</text><text x="204" y="{120 - 60}" class="ax">pontos</text>
+        <text x="51" y="136" text-anchor="middle" class="lb">sem a pergunta</text><text x="143" y="136" text-anchor="middle" class="lb">com a pergunta</text></svg>
+      <p class="small" style="margin-top:1mm"><b style="color:var(--ink)">Pedir para ela repetir com as palavras dela sobe a lembrança do plano de 69% para 82%.</b> Estudo EM-TeBa, 2020.</p>
     </div>
     <div>
       <h3>{ic("repeat")}Plano “se… então”</h3>
@@ -591,6 +696,7 @@ P.append(f'''<section class="page" id="p7">{top(3, "Atendimento", "stethoscope")
   <div class="seentao">{se}</div>
   <h3 style="margin-top:8mm">{ic("circle-check-big")}Fechamento em três linhas</h3>
   <div class="fecha3">{f3}</div>
+  <div class="dica2"><small>{ic("lightbulb")}Leve para a ficha</small><p>Copie as três linhas do fechamento para a ficha dela. No próximo retorno, a primeira pergunta é sobre a linha 1, com as palavras que ela usou. É isso que faz ela se sentir lembrada.</p></div>
   <div class="fonte">Fontes: EM-TeBa, International Journal of Emergency Medicine (2020); Carrero et al., 2019, planos “se… então” para alimentação saudável (70 intervenções); Adriaanse et al., 2011.</div>
   {foot("Atendimento", 7)}
 </section>''')
@@ -600,7 +706,7 @@ meses = [("nov", 0), ("dez", 1), ("jan", 2), ("fev", 3)]
 x0, x1 = 20, 640
 X = lambda m: x0 + (x1 - x0) * m / 3
 xv = X(2 + 22 / 31)
-mt = "".join(f'<line x1="{X(m)}" x2="{X(m)}" y1="30" y2="44" stroke="#C9CEC4"/><text x="{X(m) + 4}" y="58" font-family="Plus Jakarta Sans" font-size="11" fill="#697064">{n} {"2026" if m < 2 else "2027"}</text>' for n, m in meses)
+mt = "".join(f'<line x1="{X(m)}" x2="{X(m)}" y1="30" y2="44" stroke="#D8D5CC"/><text x="{X(m) + 4}" y="58" font-family="Plus Jakarta Sans" font-size="11" fill="#697064">{n} {"2026" if m < 2 else "2027"}</text>' for n, m in meses)
 prazo = f'''<svg viewBox="0 0 660 66"><rect x="{x0}" y="32" width="{x1 - x0}" height="10" rx="5" fill="#EDF0E8"/>
   <rect x="{x0}" y="32" width="{xv - x0}" height="10" rx="5" fill="#606A57" opacity=".85"/>{mt}
   <circle cx="{xv}" cy="37" r="9" fill="#FFFFFF" stroke="#606A57" stroke-width="3"/><text x="{xv}" y="20" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" fill="#606A57">entra em vigor</text></svg>'''
@@ -656,7 +762,7 @@ hrs = "".join(f'<span style="top:{(h - H0) * PX}mm">{h}h</span>' for h in range(
 sub = ["gestão", "atende", "planos", "atende", "planos"]
 dh = "".join(f'<div class="dh">{d}<span>{s}</span></div>' for d, s in zip(DIAS, sub))
 titulo_ag = f"Agenda da semana · {e(NOME)}" if NOME else "Agenda da semana"
-HR = [("Atender", 14, "#606A57"), ("Planos", 11.5, "#DDE3D7"), ("Gestão e retenção", 8, "#9AA192"), ("WhatsApp", 7.5, "#00A884"), ("Conteúdo", 4, "#C9CEC4")]
+HR = [("Atender", 14, "#606A57"), ("Planos", 11.5, "#DDE3D7"), ("Gestão e retenção", 8, "#697064"), ("WhatsApp", 7.5, "#20231E"), ("Conteúdo", 4, "#D8D5CC")]
 tot = sum(h for _, h, _ in HR)
 ac, arcs = 0, ""
 R, C = 40, 2 * 3.14159265 * 40
@@ -673,19 +779,19 @@ P.append(f'''<section class="page" id="p9">{top(4, "Sua semana", "calendar-days"
   </div>
   <div class="semana">
     <div class="donut"><svg viewBox="0 0 100 100">{arcs}</svg><div class="c"><b>{str(tot).replace(".0", "")}h</b><span>na semana</span></div></div>
-    <div><h3 style="font-size:11pt">Para onde vão as horas</h3><div class="lg2" style="margin-top:2.6mm">{lg}</div></div>
+    <div><h4 class="dh4">Das 45 horas, <em>14 são de consulta</em>. As outras 31 fazem a consulta funcionar.</h4><div class="lg2" style="margin-top:2.6mm">{lg}</div></div>
   </div>
   <div class="monte">
     <div><b>1</b>Marque os dias em que você atende</div><div><b>2</b>No dia seguinte a cada um, um bloco para os planos</div>
     <div><b>3</b>Almoço e duas janelas fixas de WhatsApp</div><div><b>4</b>Gestão, retenção e conteúdo no que sobrar</div>
   </div>
-  <div class="foot"><a href="#p1">{ic("chevron-left")}Índice</a><span><a href="{GUIA}" style="color:var(--moss);font-weight:700">Monte a sua com os seus dias na versão interativa {ic("external-link")}</a> · @@9@@</span></div>
+  <div class="foot"><a href="#p2">{ic("chevron-left")}Sumário</a><span><a href="{GUIA}" style="color:var(--moss);font-weight:700">Monte a sua com os seus dias na versão interativa {ic("external-link")}</a> · @@PG@@</span></div>
 </section>''')
 
 # 10 fecho --------------------------------------------------------------------------------------
 qr = re.sub(r"<\?xml.*?\?>", "", (AQUI / "qr.svg").read_text()).replace("<svg ", '<svg style="width:100%;height:100%" ', 1)
 pil = "".join(f'<div>{ic(i)}{t}</div>' for i, t in [("clock", "O que mudou chega antes da consulta"), ("repeat", "O combinado não se perde entre um retorno e outro"), ("stethoscope", "A frase dela está na tela na hora de prescrever"), ("sparkles", "Junto com o software que você já usa")])
-P.append(f'''<section class="page fecho" id="p10">{L}
+P.append(f'''<section class="page fecho" id="p10">{L.replace("logo.png", "logo-claro.png")}
   <h2>As quatro dores têm uma coisa em comum: o contexto da paciente <em>na hora certa</em>.</h2>
   <p class="lead">A gente está desenvolvendo uma camada que deixa esse contexto pronto antes de cada consulta, junto com o software que você já usa. Um grupo pequeno de nutricionistas está testando.</p>
   <div class="pilares">{pil}</div>
@@ -693,11 +799,11 @@ P.append(f'''<section class="page fecho" id="p10">{L}
     <div><h3>Entre na lista de espera</h3><p class="small" style="font-size:9pt; margin-top:2mm">Leva um minuto. Aponte a câmera para o código ou toque no botão. A gente avisa quando abrir para o seu software.</p>
       <a class="btn" href="{FORM}">Entrar na lista de espera{ic("arrow-right")}</a></div></div>
   <div class="link2"><span class="bolha">{ic("mouse-pointer-click")}</span><span>Este guia também tem uma versão interativa, com botão de copiar em cada mensagem e a sua semana montada com os seus dias. <a href="{GUIA}">Abrir o guia interativo{ic("external-link")}</a></span></div>
-  <div class="foot"><a href="#p1">{ic("chevron-left")}Índice</a><span>cauly.co</span></div>
+  <div class="foot"><a href="#p2">{ic("chevron-left")}Sumário</a><span>cauly.co</span></div>
 </section>''')
 
 TOT = len(P)
-P = [re.sub(r"@@(\d+)@@", lambda m: f"{int(m.group(1)):02d} / {TOT:02d}", p) for p in P]
+P = [re.sub(r'id="p\d+"', f'id="p{i + 1}"', p.replace("@@PG@@", f"{i + 1:02d} / {TOT:02d}"), count=1) for i, p in enumerate(P)]
 doc = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Quatro dores do consultório · Cauly</title>
 <link rel="stylesheet" href="../../../brand/tokens.css"><style>{CSS.replace("@@TILE@@", tile())}</style></head><body>{"".join(P)}</body></html>'''
 (AQUI / "guia.html").write_text(doc)
