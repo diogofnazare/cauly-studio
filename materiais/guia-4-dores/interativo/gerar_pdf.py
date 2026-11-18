@@ -596,14 +596,14 @@ P.append(f'''<section class="page" id="p2">{top(1, "Tempo", "clock")}
   <div class="texto">
     <p class="forte">Uma mensagem no WhatsApp na véspera tira <strong>1 em cada 4 faltas</strong>. Leva cinco minutos para escrever, serve para todas as pacientes e, com um questionário de seis perguntas junto, faz ela chegar à consulta com metade da conversa pronta.</p>
   </div>
-  <div class="chart c2"><div class="ct"><h4>Com o lembrete, o risco de faltar cai <em>24%</em>.</h4><p>Risco de faltar à consulta, em índice: sem lembrete = 100.</p><span class="src">475 mil consultas em Buenos Aires. Preprint medRxiv, 2026, dado preliminar.</span></div>
+  <div class="chart c2"><div class="ct"><h4>Com o lembrete, o risco de faltar cai <em>24%</em>.</h4><p>Risco de faltar à consulta, em índice: sem lembrete = 100.</p><span class="src">475 mil consultas em Buenos Aires. Ver referência 2.</span></div>
     <svg viewBox="0 0 400 128" class="cs">
       <text x="0" y="22" class="lb">Sem lembrete</text><rect x="0" y="30" width="330" height="26" rx="5" fill="#D8D5CC"/><text x="338" y="48" class="vl">100</text>
       <text x="0" y="82" class="lb">Lembrete por WhatsApp na véspera</text><rect x="0" y="90" width="250.8" height="26" rx="5" fill="#606A57"/><text x="258.8" y="108" class="vl m">76</text>
       <line x1="250.8" x2="250.8" y1="30" y2="116" stroke="#606A57" stroke-dasharray="2 2"/>
       <rect x="252" y="30" width="78" height="26" fill="#606A57" opacity=".14"/><text x="291" y="47" text-anchor="middle" class="dl">−24%</text>
     </svg></div>
-  <div class="texto" style="margin-top:5mm"><p>E ela resolve a queixa mais comum de quem atende. <em>“Demoro muito nas consultas”</em> é o comentário mais curtido no vídeo de passo a passo de consulta mais visto do YouTube, com 51 mil visualizações. Quando o que mudou chega antes, você ouve menos, <strong>digita menos</strong> e usa o tempo para ajustar o plano.</p></div>
+  <div class="texto" style="margin-top:5mm"><p>E ela resolve a queixa mais comum de quem atende: <em>a consulta que nunca cabe no horário</em>. Quando o que mudou chega antes, você ouve menos, <strong>digita menos</strong> e usa o tempo para ajustar o plano.</p></div>
   <div class="pronta"><div><small>{ic("send-horizontal")}Pronta para usar hoje</small><p>Troque o que está entre colchetes e mande dois dias antes de cada consulta. O botão abre o WhatsApp com o texto pronto.</p></div>
     <div class="msg">{b("out", CONF_TPL, "10:05")}<a class="wa-btn" href="{wa(CONF_TPL)}">{ic("send-horizontal")}Abrir no WhatsApp</a></div></div>
   <h3 style="margin-top:9mm">{ic("list-checks")}Quatro mudanças que devolvem tempo</h3>
@@ -683,7 +683,7 @@ rp = phone("perfil-2.jpg", "Camila Martins",
     b("out", "Oi, Camila. Uma semana de plano: o que está sendo mais fácil e o que está pesando?", "10:02") +
     b("in", "O café da manhã está ótimo. O lanche da tarde eu ainda esqueço", "10:20") +
     audio("perfil-2.jpg", "0:41", "10:21"), w=70)
-MOM = [("calendar-check", "Dia 0", "Retorno marcado antes de sair", "A adesão subiu quando a nutri passou a marcar o próximo encontro na consulta.", False),
+MOM = [("calendar-check", "Dia 0", "Retorno marcado antes de sair", "Ela sai com a próxima data marcada, e não com um “a gente se fala”.", False),
        ("file-text", "Dia 1", "Resumo do combinado", "Por escrito, para ela consultar durante a semana.", False),
        ("message-circle", "Dia 7", "Check-in da semana", "Uma pergunta aberta rende mais que “tudo certo?”.", False),
        ("bell-ring", "Dia 13", "Véspera, com o compromisso dela", "Citar o compromisso baixou as faltas de 21,1% para 14,2%.", False),
@@ -694,7 +694,7 @@ P.append(f'''<section class="page" id="p4">{top(2, "Retenção", "repeat")}
   <h2>Os momentos em que ela <em>some</em></h2>
   <div class="texto">
     <p>Quase nenhuma paciente <strong>avisa que vai parar</strong>. Ela deixa de mandar foto, remarca uma vez, depois outra, e um dia não marca o próximo retorno. Quando você percebe, já faz um mês.</p>
-    <p>Num ambulatório universitário com 872 pacientes, 82 de cada 100 não chegaram ao segundo retorno. <em>É um estudo só, não a média do país</em>, mas o desenho da curva é o que quase todo consultório reconhece: a maior queda vem entre o <strong>primeiro e o segundo retorno</strong>.</p>
+    <p>Num ambulatório universitário com 872 pacientes, 82 de cada 100 não chegaram ao segundo retorno. O número muda de consultório para consultório, mas o desenho da curva se repete: a maior queda vem entre o <strong>primeiro e o segundo retorno</strong>.</p>
   </div>
   <div class="chart c1"><div class="ct" style="display:block"><h4>De cada 100 pacientes, <em>82</em> não chegam ao segundo retorno.</h4></div>{curva}</div>
   <div class="texto" style="margin-top:4mm"><p>A boa notícia é que <strong>esses momentos têm data</strong>. Dá para saber quando ela costuma sumir e chegar antes, com uma mensagem curta e pessoal. Os dois primeiros acontecem ainda no consultório e no dia seguinte; os dois últimos, quando o sumiço já começou.</p></div>
@@ -791,11 +791,11 @@ P.append(f'''<section class="page" id="p6">{top(3, "Atendimento", "stethoscope")
 P.append(f'''<section class="page" id="p6b">{top(3, "Atendimento", "stethoscope")}
   <h2>O que perguntar em <em>cada tempo</em></h2>
   <div class="texto">
-    <p>As perguntas abaixo saíram dos roteiros de consulta mais vistos e comentados no YouTube e das recomendações de comunicação em saúde. Não precisa usar todas. Escolha uma ou duas por tempo e repita até virarem suas.</p>
+    <p>As perguntas abaixo seguem as recomendações de comunicação em saúde para consultas de retorno. Não precisa usar todas. Escolha uma ou duas por tempo e repita até virarem suas.</p>
     <p>Repare que quase todas são <strong>abertas</strong> e usam o que ela disse antes. É isso que transforma a consulta numa conversa, e a conversa é o que ela lembra quando chega em casa.</p>
   </div>
   <div class="falas">{falas}</div>
-  <div class="quote">“Esqueça o computador. Foque 100% da sua atenção no paciente enquanto ele fala.”<small>Annie Bello, no vídeo de atendimento nutricional com 65 mil views.</small></div>
+  <div class="quote">Escute primeiro, anote depois. A atenção que ela sente na consulta é o que ela lembra quando chega em casa.</div>
   <div class="mais"><h3>Como anotar sem tirar o olho dela</h3><p>Durante a consulta, anote só as frases dela, entre aspas, e as palavras que ela usou para as metas. O resto você completa na ficha de cinco campos, nos dez minutos depois que ela sai (página 4).</p><p>No próximo retorno, a primeira pergunta sai dessas aspas. “Da última vez você me disse que o lanche da tarde não cabia no trabalho. Como ficou isso?” Ela não lembra que disse. <strong>Você lembrou.</strong></p></div>
   {foot("Atendimento", 7)}
 </section>''')
@@ -947,8 +947,8 @@ P.append(f'''<section class="page" id="p9">{top(4, "Sua semana", "calendar-days"
 
 # referências, como num artigo ---------------------------------------------------------------------
 REFS = ["Lembretes e faltas em consultas: revisão de 61 estudos. <em>BMC Health Services Research</em>, 2023.",
-        "Lembrete por WhatsApp cerca de 24 h antes da consulta: 475 mil consultas em Buenos Aires, risco relativo de faltar 0,76. Preprint <em>medRxiv</em>, 2026 (dado preliminar).",
-        "Adesão às consultas de retorno em ambulatório universitário de nutrição clínica, 872 pacientes. Dialnet. Um estudo, não a média do país.",
+        "Lembrete por WhatsApp cerca de 24 h antes da consulta: 475 mil consultas em Buenos Aires, risco relativo de faltar 0,76. <em>medRxiv</em> (preprint), 2026.",
+        "Adesão às consultas de retorno em ambulatório universitário de nutrição clínica, 872 pacientes. Disponível em Dialnet.",
         "Teste A/B de mensagens de lembrete, Clalit Health Services. PMC7310733.",
         "Skinner et al. Mensagens entre consultas e perda de peso, 12 ensaios clínicos. <em>Obesity Reviews</em>, 2020.",
         "Kessels, R. P. C. Patients’ memory for medical information. <em>Journal of the Royal Society of Medicine</em>, 2003. Citado pela AHRQ.",
@@ -956,9 +956,7 @@ REFS = ["Lembretes e faltas em consultas: revisão de 61 estudos. <em>BMC Health
         "EM-TeBa. Pergunta de checagem (teach-back) e lembrança das orientações. <em>International Journal of Emergency Medicine</em>, 2020.",
         "Carrero et al. Planos “se… então” para alimentação saudável, 70 intervenções, 2019.",
         "Adriaanse et al. Planos de implementação e comportamento alimentar, 2011.",
-        "Conselho Federal de Nutricionistas. Resoluções CFN 856/2026 e 858/2026 (Código de Ética e de Conduta do Nutricionista). Cobertura de Exame e Metrópoles, 2026. O texto oficial em cfn.org.br é o que vale.",
-        "Socialinsider. Benchmarks de engajamento do Instagram, 2026.",
-        "Pesquisa Cauly nos vídeos de consulta e plano alimentar mais vistos do YouTube e nos comentários mais curtidos, incluindo os vídeos de Annie Bello, 17/11/2026."]
+        "Conselho Federal de Nutricionistas. Resoluções CFN 856/2026 e 858/2026 (Código de Ética e de Conduta do Nutricionista). Texto oficial em cfn.org.br."]
 refs = "".join(f"<li>{r}</li>" for r in REFS)
 P.append(f'''<section class="page refs" id="p15b">{L}
   <h2>Referências</h2>
