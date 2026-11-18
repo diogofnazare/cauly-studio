@@ -239,7 +239,7 @@ def falar(dt, agora):
 
 # ----------------------------------------------------------------------------- estado da conversa
 MARCAS = [  # como reconhecer o nosso último passo pelo texto (vale também para conversas tocadas à mão)
-    ("lista_de_espera", r"separei um guia|avisada quando abrirmos|deixar seu nome aqui|desenvolvemos um guia|formul[aá]rio no final do guia"),
+    ("lista_de_espera", r"separei um guia|avisada quando abrirmos|deixar seu nome aqui|desenvolvemos um guia|formul[aá]rio no final do guia|no final do guia tem o formul|separei este material"),
     ("convite", r"enviei o convite|enviei para|enviado|convite enviado|te mandei o convite|marcad[oa] aqui|agendad[oa]|link da chamada"),
     ("gostando", r"tem gostado de usar"),
     ("fechamento", r"vou parar por aqui|deixo por aqui|paro por aqui|fica o convite em aberto"),
