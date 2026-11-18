@@ -914,7 +914,7 @@ def ev(c, h0, h1, t, s=""):
 
 
 DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex"]
-AT = [False, True, False, True, False]
+AT = [False, True, True, True, False]
 cols = []
 for i, a in enumerate(AT):
     x = ev("al", 12, 13.25, "Almoço") + ev("wa", 13.25, 13.75, "WhatsApp") + ev("wa", 17.5, 18, "WhatsApp")
@@ -923,15 +923,15 @@ for i, a in enumerate(AT):
     elif i == 0:
         x += ev("ge", 8, 10, "Gestão", "agenda, cobranças") + ev("co", 10, 12, "Gravar conteúdo", "os posts da semana") + ev("co", 14, 16, "Editar conteúdo", "cortar, legendar, agendar") + ev("ge", 16, 17.5, "Comentários e directs")
     elif i == 4:
-        x += ev("pr", 8, 11, "Montar os planos", "de quinta") + ev("pr", 11, 12, "Enviar os planos") + ev("ge", 14, 17.5, "Retenção e fechamento", "quem está sumindo, recibos")
+        x += ev("pr", 8, 12, "Montar os planos", "todos os atendimentos da semana") + ev("pr", 14, 16, "Revisar e enviar os planos", "com um áudio curto") + ev("ge", 16, 17.5, "Retenção e fechamento", "quem está sumindo, recibos")
     else:
         x += ev("pr", 8, 11, "Montar os planos", "de terça") + ev("pr", 11, 12, "Enviar os planos", "com um áudio curto") + ev("pr", 14, 17.5, "Planos e ajustes", "retornos da semana")
     cols.append(f'<div class="col" style="height:{10 * PX}mm;background:repeating-linear-gradient(180deg,var(--line) 0 .2mm,transparent .2mm {PX}mm)">{x}</div>')
 hrs = "".join(f'<span style="top:{(h - H0) * PX}mm">{h}h</span>' for h in range(8, 19))
-sub = ["gestão", "atende", "planos", "atende", "planos"]
+sub = ["gestão", "atende", "atende", "atende", "planos"]
 dh = "".join(f'<div class="dh">{d}<span>{s}</span></div>' for d, s in zip(DIAS, sub))
 titulo_ag = f"Agenda da semana · {e(NOME)}" if NOME else "Agenda da semana"
-HR = [("Atender", 14, "#606A57"), ("Planos", 11.5, "#DDE3D7"), ("Gestão e retenção", 8, "#697064"), ("WhatsApp", 7.5, "#D8D5CC"), ("Conteúdo", 4, "#EDF0E8")]
+HR = [("Atender", 21, "#606A57"), ("Gestão e retenção", 6.5, "#697064"), ("Planos", 6, "#DDE3D7"), ("WhatsApp", 5, "#D8D5CC"), ("Conteúdo", 4, "#EDF0E8")]
 tot = sum(h for _, h, _ in HR)
 ac, arcs = 0, ""
 R, C = 40, 2 * 3.14159265 * 40
@@ -942,16 +942,16 @@ for _, h, c in HR:
 lg = "".join(f'<div><i style="background:{c}"></i><span>{n}</span><b>{str(h).replace(".", ",")}h</b></div>' for n, h, c in HR)
 P.append(f'''<section class="page" id="p9">{top(4, "Sua semana", "calendar-days")}
   <h2>As quatro dores numa <em>semana só</em></h2>
-  <p class="lead">Juntando os quatro capítulos, esta é uma semana possível para quem atende terça e quinta. Os planos ficam para o dia seguinte a cada atendimento, o WhatsApp tem duas janelas por dia e o conteúdo ganha uma manhã só dele.</p>
+  <p class="lead">Juntando os quatro capítulos, esta é uma semana possível para quem atende de terça a quinta. Os planos da semana inteira ficam para a sexta, num bloco só, o WhatsApp tem duas janelas por dia e a segunda fica para gestão e conteúdo.</p>
   <div class="agenda"><div class="ag-top"><b>{ic("calendar-days")}{titulo_ag}</b><span>consultas de 50 min + 10 min de ficha</span></div>
     <div class="ag"><div class="dh"></div>{dh}<div class="hrs">{hrs}</div>{"".join(cols)}</div>
   </div>
   <div class="semana">
-    <div class="donut"><svg viewBox="0 0 100 100">{arcs}</svg><div class="c"><b>{str(tot).replace(".0", "")}h</b><span>na semana</span></div></div>
-    <div><h4 class="dh4">Das 45 horas, <em>14 são de consulta</em>. As outras 31 fazem a consulta funcionar.</h4><div class="lg2" style="margin-top:2.6mm">{lg}</div></div>
+    <div class="donut"><svg viewBox="0 0 100 100">{arcs}</svg><div class="c"><b>{str(tot).replace(".0", "").replace(".", ",")}h</b><span>na semana</span></div></div>
+    <div><h4 class="dh4">Das 42,5 horas, <em>metade é consulta</em>. A outra metade faz a consulta funcionar.</h4><div class="lg2" style="margin-top:2.6mm">{lg}</div></div>
   </div>
   <div class="monte">
-    <div><b>1</b>Marque os dias em que você atende</div><div><b>2</b>No dia seguinte a cada um, um bloco para os planos</div>
+    <div><b>1</b>Marque os dias em que você atende</div><div><b>2</b>Um dia só para montar e enviar os planos</div>
     <div><b>3</b>Almoço e duas janelas fixas de WhatsApp</div><div><b>4</b>Gestão, retenção e conteúdo no que sobrar</div>
   </div>
   <div class="foot"><a href="#p1">{ic("chevron-left")}Início</a><span><a href="{GUIA}" style="color:var(--moss);font-weight:700">Monte a sua com os seus dias na versão interativa {ic("external-link")}</a> · @@PG@@</span></div>
@@ -980,7 +980,7 @@ _refs = (f'''<section class="page refs" id="p15b">{L}
 # 10 fecho --------------------------------------------------------------------------------------
 qr = re.sub(r"<\?xml.*?\?>", "", (AQUI / "qr.svg").read_text()).replace("<svg ", '<svg style="width:100%;height:100%" ', 1)
 pil = "".join(f'<div>{ic(i)}{t}</div>' for i, t in [("clock", "O que mudou chega antes da consulta"), ("repeat", "O combinado não se perde entre um retorno e outro"), ("stethoscope", "A frase dela está na tela na hora de prescrever"), ("sparkles", "Junto com o software que você já usa")])
-P.append(f'''<section class="page fecho" id="p10">{L.replace("logo.png", "logo-claro.png")}
+P.append(f'''<section class="page fecho preto" id="p10">{L.replace("logo.png", "logo-claro.png")}
   <h2>As quatro dores têm uma coisa em comum: o contexto da paciente <em>na hora certa</em>.</h2>
   <p class="lead">A gente está desenvolvendo uma camada que deixa esse contexto pronto antes de cada consulta, junto com o software que você já usa. Um grupo pequeno de nutricionistas está testando.</p>
   <div class="pilares">{pil}</div>
@@ -990,8 +990,6 @@ P.append(f'''<section class="page fecho" id="p10">{L.replace("logo.png", "logo-c
   <div class="link2"><span class="bolha">{ic("mouse-pointer-click")}</span><span>Este guia também tem uma versão interativa, com botão de copiar em cada mensagem e a sua semana montada com os seus dias. <a href="{GUIA}">Abrir o guia interativo{ic("external-link")}</a></span></div>
   <div class="foot"><a href="#p1">{ic("chevron-left")}Início</a><span>cauly.co</span></div>
 </section>''')
-
-P.append(P[-1].replace('class="page fecho"', 'class="page fecho preto"', 1))
 
 TOT = len(P)
 P = [re.sub(r'id="p\d+b?"', f'id="p{i + 1}"', p.replace("@@PG@@", f"{i + 1:02d} / {TOT:02d}"), count=1) for i, p in enumerate(P)]
