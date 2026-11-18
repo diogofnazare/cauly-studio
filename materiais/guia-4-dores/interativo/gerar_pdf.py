@@ -19,7 +19,7 @@ AQUI = Path(__file__).parent
 ICONES = AQUI.parent / "icones"
 NOME = sys.argv[sys.argv.index("--nome") + 1] if "--nome" in sys.argv else ""
 ASSINA = NOME or "[seu nome]"
-FORM = "https://docs.google.com/forms/d/1_MSA_NZD6dfOQrz9hs2GQ_FftaNhvjCLPTIQJ36oo1s/viewform"
+FORM = "https://docs.google.com/forms/d/e/1FAIpQLScqlmkkF1D8UuJVKxBmPZtAdtnCvqKcDfRP0cEjgrCEPLHtiw/viewform"
 GUIA = "https://claude.ai/artifact/HM1Ms2w2NhDNk4Bnx8nsm3"
 e = H.escape
 

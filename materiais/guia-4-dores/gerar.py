@@ -469,7 +469,7 @@ P.append(f'''<section class="page final">{LL}
   <p class="sub">Estamos desenvolvendo uma camada que deixa esse contexto pronto antes de cada consulta, junto com o software que você já usa.</p>
   <div class="form"><div class="qr">{qr}</div>
     <div><b>Entre na lista de espera</b><p>Um grupo pequeno de nutricionistas está testando. Deixe seu nome e o software que você usa.</p>
-      <a class="btn" href="https://docs.google.com/forms/d/1_MSA_NZD6dfOQrz9hs2GQ_FftaNhvjCLPTIQJ36oo1s/viewform">Entrar na lista de espera</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScqlmkkF1D8UuJVKxBmPZtAdtnCvqKcDfRP0cEjgrCEPLHtiw/viewform">Entrar na lista de espera</a>
       <div class="passos3"><span>{ic("camera")}Toque ou aponte a câmera</span><span>{ic("file-text")}Preencha em 1 min</span><span>{ic("send")}A gente te avisa</span></div></div>
   </div>
 </section>''')
