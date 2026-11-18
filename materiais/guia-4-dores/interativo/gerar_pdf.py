@@ -441,6 +441,21 @@ h2 { line-height:1.16; }
 .ev.at { background:var(--moss); color:#FFFFFF; } .ev.wa { background:var(--border); color:var(--ink); } .ev.pr { background:var(--soft); color:var(--ink); } .ev.co { background:var(--pill); } .ev.ge { background:#697064; color:#FFFFFF; }
 .fecho h2 { line-height:1.16; }
 h2 em, .capa h1 em { display:inline-block; font-style:normal; color:#FFFFFF; background:var(--moss); line-height:1; padding:.04em .16em .1em; border-radius:.14em; }
+/* capa como livro */
+.capa { position:relative; padding:0; display:block; background:#0E0E0E; color:#FFFFFF; overflow:hidden; }
+.capa .cfoto { position:absolute; left:0; right:0; bottom:0; top:auto; width:100%; height:66%; object-fit:cover; object-position:50% 40%; margin:0; filter:contrast(1.05); }
+.capa .cvela { position:absolute; inset:0; background:linear-gradient(180deg, #0E0E0E 0%, #0E0E0E 34%, rgba(14,14,14,.55) 42%, rgba(14,14,14,0) 52%, rgba(14,14,14,0) 70%, rgba(14,14,14,.8) 88%, #0E0E0E 100%); }
+.capa .ctop { position:absolute; left:18mm; right:18mm; top:15mm; padding:0; display:flex; justify-content:space-between; align-items:center; }
+.capa .ctop .lockup, .capa .ctop .lockup span { color:#FFFFFF; }
+.capa .ctag { font-size:7.6pt; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:rgba(255,255,255,.78); }
+.capa .cmeio { position:absolute; left:18mm; right:18mm; top:38mm; }
+.capa h1 { color:#FFFFFF; font-size:48pt; line-height:1.04; letter-spacing:-.02em; margin:0; max-width:174mm; }
+.capa .csub { font-family:var(--serif); font-size:17pt; line-height:1.3; color:rgba(255,255,255,.9); margin-top:7mm; max-width:176mm; }
+.capa .para { color:#FFFFFF; opacity:.8; }
+.capa .cbase { position:absolute; left:18mm; right:18mm; bottom:16mm; display:grid; grid-template-columns:repeat(3,1fr); gap:8mm; }
+.capa .cbase b { display:block; font-family:var(--serif); font-weight:400; font-size:34pt; line-height:1; color:#FFFFFF; }
+.capa .cbase span { display:block; margin-top:2.4mm; font-size:9.4pt; line-height:1.4; color:rgba(255,255,255,.82); max-width:46mm; }
+
 
 /* fecho */
 .fecho { background:var(--moss); color:#FFFFFF; display:flex; flex-direction:column; }
@@ -510,12 +525,19 @@ P = []
 # 1 capa: título com gancho e foto ------------------------------------------------------------------
 para = f'<p class="para">Preparado para {e(NOME)}</p>' if NOME else ""
 P.append(f'''<section class="page capa" id="p1">
-  <div class="ctop">{L}
+  <img class="cfoto" src="capa.jpg" alt="">
+  <div class="cvela"></div>
+  <div class="ctop">{L.replace("logo.png", "logo-claro.png")}<span class="ctag">Guia prático para nutricionistas</span></div>
+  <div class="cmeio">
     <h1><em>82 de cada 100</em> pacientes não chegam ao segundo retorno.</h1>
-    <p class="csub">O que fazer para ela voltar, com o tempo que você já tem: mensagens prontas para o WhatsApp, as perguntas certas para a consulta e uma semana montada para caber tudo.</p>
+    <p class="csub">Como trazer a paciente de volta sem aumentar a sua jornada.</p>
     {para}
   </div>
-  <img class="cfoto" src="capa.jpg" alt="">
+  <div class="cbase">
+    <div><b>6</b><span>mensagens prontas para o WhatsApp</span></div>
+    <div><b>10</b><span>perguntas que fazem ela se sentir lembrada</span></div>
+    <div><b>1</b><span>semana montada para caber tudo</span></div>
+  </div>
 </section>''')
 
 # 2 sumário ------------------------------------------------------------------------------------------
