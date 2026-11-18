@@ -35,3 +35,7 @@ ganha sempre (6 de 6); "contou, mas não chegou" sem dizer onde ganha. Perdem: d
 tireoide, vitamina, leite, rim: 0 de 7), paciente que desanima ou some (quase todos), pensamento da nutri entre aspas
 (0 de 4), uma palavra só ("Ela sumiu"), perguntas sobre "quantas" ou "quem foi a última".
 Rodada 3: só variações das seis famílias vencedoras, com três testes do limite cobrança x culpa.
+
+## Encerrado na rodada 2 (17/11/2026)
+Diego: "vamos manter só até a rodada 2". A rodada 3 (rodada-3.html) foi gerada mas não votada. Os padrões das rodadas 1 e 2
+viraram os ganchos dos cinco roteiros em docs/roteiro/testes/2026-11-17-cinco-carrosseis-modelo-2.md.
