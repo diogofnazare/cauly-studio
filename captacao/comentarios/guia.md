@@ -86,7 +86,13 @@ trazer esse contexto pra tela" + direct à disposição.
 **Voz do plano:** cena específica no lugar de adjetivo; colega, nunca coach; sóbria, sem urgência e sem promessa clínica.
 Nunca falar de preço, plano, limite de pacientes ou concorrente em comentário.
 
-## Rodada de 200 interações (plano de 10/11)
+## Rotina diária desde 18/11 (Diego): 50 interações em Reels
+- 50 Reels diferentes por dia, relevantes pelo filtro, um comentário por Reel (ou resposta a uma nutri dentro dele), sem curtir.
+- 3 blocos (cerca de 17 cada): 10h-11h, 15h-16h, 20h-21h BRT, fora dos horários de disparo do direct; 1 interação a cada 2-3 minutos.
+- Antes de cada bloco, abrir um Reel de teste: erro, 429 ou aviso para o dia todo.
+- Faz parte do canal do Instagram junto com 200 leads quentes e 100 frios por dia (thread de captação).
+
+## Rodada de 200 interações (plano de 10/11, substituído pela rotina de 18/11)
 - 4 blocos de 50, cerca de 1 interação a cada 2-3 minutos: 9h-11h, 13h30-15h30, 16h-18h, 19h-21h (BRT).
 - Mistura: ~130 comentários em posts/Reels/carrosséis e ~70 respostas a comentários de nutris.
 - Meta de qualidade: pelo menos 70% das interações em perfis da persona (prioridades 1 a 3).
