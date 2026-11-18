@@ -1,0 +1,55 @@
+{
+ "rotulo": "A paciente que para",
+ "example": true,
+ "slides": [
+  {
+   "t": "capa",
+   "titulo": "Ela parou no dia 12.\nVocê fica sabendo\n[[em que dia?]]"
+  },
+  {
+   "t": "cena",
+   "cinza": "Dia 1.",
+   "texto": "Ela sai da consulta animada, com o plano na mão e o retorno combinado para daqui a dois meses.",
+   "foto": "assets/acervo/foto/pexels/6280542-2160.jpg",
+   "foco": "55% 40%"
+  },
+  {
+   "t": "cena",
+   "cinza": "Dia 12.",
+   "texto": "A semana aperta, ela sai do plano uma vez, depois outra, e desanima.",
+   "foto": "assets/acervo/foto/pexels/12903142-2160.jpg",
+   "foco": "45% 50%"
+  },
+  {
+   "t": "cena",
+   "cinza": "Dia 30.",
+   "texto": "No seu WhatsApp, a conversa continua parada em “obrigada, vou seguir certinho”.",
+   "objeto": "whatsapp"
+  },
+  {
+   "t": "cena",
+   "cinza": "Dia 60.",
+   "texto": "O dia de marcar o retorno chega e passa. Ela não chama, e nada na sua agenda avisa.",
+   "foto": "assets/acervo/foto/pexels/5614280-2160.jpg",
+   "foco": "60% 60%"
+  },
+  {
+   "t": "custo",
+   "cinza": "Dia 90.",
+   "texto": "Você fica sabendo quando abre a planilha de retornos.",
+   "de": 12,
+   "ate": 90,
+   "total": 90,
+   "rotulo": "78 dias"
+  },
+  {
+   "t": "fim",
+   "titulo": "Na sua rotina, em que dia você costuma ficar sabendo?",
+   "cta": "Comenta o dia."
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ]
+}
