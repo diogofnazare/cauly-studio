@@ -272,7 +272,7 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .fala { border:.25mm solid var(--line); border-radius:3mm; padding:3.6mm 4mm; }
 .fala b { font-size:9.4pt; display:flex; align-items:center; gap:1.8mm; }
 .fala b .ic { color:var(--moss); font-size:10pt; }
-.fala ol { margin:2mm 0 0 4mm; font-size:8.4pt; line-height:1.48; display:grid; gap:1mm; }
+.fala ol { margin:2.4mm 0 0 4mm; font-size:9.2pt; line-height:1.5; display:grid; gap:1mm; }
 .fala p { font-size:7.5pt; color:var(--muted); margin-top:2mm; line-height:1.4; display:flex; gap:1.4mm; }
 .fala p .ic { font-size:8.6pt; color:var(--moss); margin-top:.2mm; }
 .quote { border-left:1mm solid var(--moss); padding:1.6mm 0 1.6mm 4mm; font-family:var(--serif); font-size:14pt; line-height:1.25; margin-top:6mm; }
@@ -352,15 +352,13 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .monte div { font-size:7.8pt; line-height:1.38; display:grid; grid-template-columns:5mm 1fr; gap:1.6mm; align-items:start; }
 .monte b { width:5mm; height:5mm; border-radius:50%; background:var(--moss); color:#FFFFFF; font-size:6.6pt; display:grid; place-items:center; }
 
-/* capa de livro */
-.capa { display:flex; flex-direction:column; padding:15mm 20mm 16mm; }
-.capa .chead { display:flex; justify-content:space-between; align-items:center; border-bottom:.3mm solid var(--ink); padding-bottom:4mm; }
-.capa .chead > span { font-size:7.6pt; letter-spacing:1.4pt; text-transform:uppercase; color:var(--muted); font-weight:600; }
-.capa .cbody { margin-top:auto; margin-bottom:auto; }
-.capa h1 { font-size:58pt; line-height:1; letter-spacing:-.02em; margin-top:5mm; max-width:160mm; }
-.capa .csub { font-family:var(--serif); font-size:22pt; line-height:1.2; color:var(--moss); margin-top:5mm; max-width:150mm; }
-.capa .para { margin-top:8mm; font-size:9pt; color:var(--muted); font-weight:600; }
-.capa .cfoot { display:flex; justify-content:space-between; border-top:.3mm solid var(--ink); padding-top:4mm; font-size:7.6pt; letter-spacing:1.4pt; text-transform:uppercase; color:var(--muted); font-weight:600; }
+/* capa */
+.capa { padding:0; display:flex; flex-direction:column; }
+.capa .ctop { padding:15mm 18mm 0; }
+.capa h1 { font-size:46pt; line-height:1.03; letter-spacing:-.02em; margin-top:22mm; max-width:172mm; }
+.capa .csub { font-size:12pt; line-height:1.5; color:var(--ink-2); margin-top:6mm; max-width:120mm; }
+.capa .para { margin-top:5mm; font-size:9pt; color:var(--moss); font-weight:700; }
+.capa .cfoto { display:block; width:100%; flex:1; min-height:0; object-fit:cover; object-position:center 35%; margin-top:14mm; }
 
 /* sumário */
 .sumario h2 { margin-top:34mm; font-size:40pt; }
@@ -450,17 +448,15 @@ def campo(nome, cls="campo", tipo="texto", dica="", style=""):
 
 P = []
 
-# 1 capa: como um livro, título claro e cabeçalho -----------------------------------------------------
+# 1 capa: título com gancho e foto ------------------------------------------------------------------
 para = f'<p class="para">Preparado para {e(NOME)}</p>' if NOME else ""
 P.append(f'''<section class="page capa" id="p1">
-  <div class="chead">{L}<span>Guia para nutricionistas clínicas · 2026</span></div>
-  <div class="cbody">
-    <p class="kick">Um guia da Cauly</p>
-    <h1>Quatro dores do consultório</h1>
-    <p class="csub">e o que fazer a partir da próxima consulta</p>
+  <div class="ctop">{L}
+    <h1><em>82 de cada 100</em> pacientes não chegam ao segundo retorno.</h1>
+    <p class="csub">Quatro dores do consultório e o que fazer a partir da próxima consulta.</p>
     {para}
   </div>
-  <div class="cfoot"><span>Tempo</span><span>Retenção</span><span>Atendimento</span><span>Conteúdo</span></div>
+  <img class="cfoto" src="capa.jpg" alt="">
 </section>''')
 
 # 2 sumário ------------------------------------------------------------------------------------------
@@ -494,7 +490,6 @@ P.append(f'''<section class="page" id="p2">{top(1, "Tempo", "clock")}
   <div class="texto">
     <p>A consulta de retorno tem 40 ou 50 minutos, e boa parte deles vai embora em coisas que poderiam ter chegado antes: o que mudou na rotina, o exame novo, a dúvida que ela guardou a semana inteira. Quando tudo isso aparece só na hora, você ouve, digita e monta o plano ao mesmo tempo, e a consulta atrasa a próxima.</p>
     <p>Nos vídeos de consulta mais vistos do YouTube, o comentário mais curtido é de quem demora demais para atender. A saída não é correr. É fazer a paciente chegar com metade da conversa já feita, e você chegar sabendo por onde começar.</p>
-    <p>A primeira mudança é a mais simples: confirmar a consulta pelo WhatsApp na véspera. Só isso já tira uma parte das faltas, e a mesma mensagem pode levar o questionário.</p>
   </div>
   <div class="chart c2"><div class="ct"><h4>Um lembrete na véspera tira <em>1 em cada 4</em> faltas.</h4><p>Risco de faltar à consulta, em índice: sem lembrete = 100.</p><span class="src">475 mil consultas em Buenos Aires. Preprint medRxiv, 2026, dado preliminar.</span></div>
     <svg viewBox="0 0 400 128" class="cs">
@@ -525,7 +520,7 @@ P.append(f'''<section class="page" id="p2b">{top(1, "Tempo", "clock")}
       <div class="dica2"><small>{ic("lightbulb")}Comece por aqui</small><p>Se for mudar uma coisa só nesta semana, mude a confirmação. Ela leva cinco minutos para montar e serve para todas as pacientes. Os planos a partir de modelo e as duas janelas de WhatsApp você encaixa aos poucos.</p></div></div>
     <div>{tp}</div>
   </div>
-  <div class="mais"><h3>Se ela não responder</h3><p>Sem resposta até a véspera, mande só o lembrete curto, com o dia e o horário. Muita gente lê e esquece de responder, e o lembrete curto é o que ela vê na hora certa.</p><p>Se mesmo assim não houver confirmação, um áudio de 15 segundos no dia costuma resolver. E o questionário não se perde: nos primeiros cinco minutos da consulta, você faz as seis perguntas em voz alta.</p></div>
+  <div class="mais"><h3>Se ela não responder</h3><p>Sem resposta até a véspera, mande só o lembrete curto, com o dia e o horário. Muita gente lê e esquece de responder, e o lembrete curto é o que ela vê na hora certa.</p></div>
   {foot("Tempo", 3)}
 </section>''')
 
@@ -569,10 +564,10 @@ linha = f"M{p0[0]},{p0[1]} C{p0[0] + 110},{p0[1]} {p1[0] - 110},{p1[1]} {p1[0]},
 area = linha + f" L{p2[0]},152 L{p0[0]},152 Z"
 marc = "".join(f'<circle cx="{x}" cy="{Y(v)}" r="6" fill="#FFFFFF" stroke="#606A57" stroke-width="3"/>'
                f'<text x="{x}" y="{Y(v) - 13}" text-anchor="middle" font-family="DM Serif Display" font-size="24" fill="{"#606A57" if v < 50 else "#0E0E0E"}">{str(v).replace(".", ",").replace(",0", "")}%</text>'
-               f'<text x="{x}" y="172" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" fill="#697064">{lb}</text>' for x, v, lb in pts)
-grade = "".join(f'<line x1="40" x2="640" y1="{Y(v)}" y2="{Y(v)}" stroke="#E2E5DE" stroke-width="1"/><text x="34" y="{Y(v) + 4}" text-anchor="end" font-family="Plus Jakarta Sans" font-size="10" fill="#697064">{v}</text>' for v in (0, 50, 100))
+               f'<text x="{x}" y="172" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" fill="#697064">{lb}</text>' for x, v, lb in pts)
+grade = f'<line x1="40" x2="640" y1="{Y(0)}" y2="{Y(0)}" stroke="#D8D5CC" stroke-width="1"/>'
 curva = f'''<svg viewBox="0 0 660 182"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#606A57" stop-opacity=".28"/><stop offset="1" stop-color="#606A57" stop-opacity="0"/></linearGradient></defs>
-  <rect x="{p1[0]}" y="22" width="{p2[0] - p1[0]}" height="130" fill="#DDE3D7" opacity=".5"/><text x="{(p1[0] + p2[0]) / 2}" y="40" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" letter-spacing="1.4" fill="#606A57">ONDE ELA SOME</text>
+  <rect x="{p1[0]}" y="22" width="{p2[0] - p1[0]}" height="130" fill="#DDE3D7" opacity=".5"/>
   {grade}<path d="{area}" fill="url(#ga)"/><path d="{linha}" fill="none" stroke="#606A57" stroke-width="3.5" stroke-linecap="round"/>
   {marc}</svg>'''
 rp = phone("perfil-2.jpg", "Camila Martins",
@@ -594,9 +589,8 @@ P.append(f'''<section class="page" id="p4">{top(2, "Retenção", "repeat")}
   <div class="texto">
     <p>Quase nenhuma paciente avisa que vai parar. Ela deixa de mandar foto, remarca uma vez, depois outra, e um dia não marca o próximo retorno. Quando você percebe, já faz um mês.</p>
     <p>Num ambulatório universitário com 872 pacientes, 82 de cada 100 não chegaram ao segundo retorno. É um estudo só, não a média do país, mas o desenho da curva é o que quase todo consultório reconhece: a maior queda vem entre o primeiro e o segundo retorno.</p>
-    <p>A boa notícia é que esses momentos têm data. Dá para saber quando ela costuma sumir e chegar antes, com uma mensagem curta e pessoal.</p>
   </div>
-  <div class="chart c1"><div class="ct"><h4><em>82 de cada 100</em> não chegam ao segundo retorno.</h4><div><p>De cada 100 pacientes que começam, quantas voltam a cada consulta.</p><span class="src">872 pacientes, ambulatório universitário de nutrição clínica.</span></div></div>{curva}</div>
+  <div class="chart c1"><div class="ct" style="display:block"><h4>De cada 100 pacientes, <em>82</em> não chegam ao segundo retorno.</h4></div>{curva}</div>
   <h3 style="margin-top:6mm">{ic("calendar-days")}Seis momentos para chegar antes</h3>
   <div class="linha g2">{mom}</div>
   <div class="fonte">Fontes: adesão às consultas de retorno em ambulatório universitário de nutrição clínica (Dialnet; é um estudo, não a média do país); teste A/B de mensagens da Clalit Health Services (PMC7310733). Dica do Dia 0: comentário mais curtido do vídeo “O que fazer na consulta de retorno?”, Annie Bello.</div>
@@ -618,7 +612,7 @@ P.append(f'''<section class="page" id="p4b">{top(2, "Retenção", "repeat")}
     <div class="passos">{rpt}</div>
     <div>{rp}</div>
   </div>
-  <div class="mais"><h3>Se ela não responde ao check-in</h3><p>Uma semana sem resposta ainda não é sumiço. Espere mais três ou quatro dias e mande uma mensagem que cite algo pessoal: a viagem, o filho, o trabalho novo. É a mensagem “Quando ela começa a sumir”, na próxima página.</p><p>O que não funciona é cobrar o plano. Ela já sabe que saiu do roteiro, e a cobrança é o que faz ela adiar a resposta de novo.</p></div>
+  <div class="mais"><h3>Se ela não responde ao check-in</h3><p>Uma semana sem resposta ainda não é sumiço. Espere mais três ou quatro dias e mande uma mensagem que cite algo pessoal: a viagem, o filho, o trabalho novo. É a mensagem “Quando ela começa a sumir”, na próxima página.</p></div>
   <div class="fonte">Fontes: Kessels, 2003, citado pela AHRQ; mensagens entre consultas, 2,28 kg a mais de perda de peso em 12 ensaios (Skinner et al., Obesity Reviews, 2020).</div>
   {foot("Retenção", 5)}
 </section>''')
@@ -679,14 +673,13 @@ P.append(f'''<section class="page" id="p6">{top(3, "Atendimento", "stethoscope")
   <div class="texto">
     <p>A paciente não volta só pelo plano. Ela volta quando sente que você lembra dela: da viagem que ia fazer, do lanche que não cabia no trabalho, da frase que ela disse na última consulta.</p>
     <p>O problema é que a memória dela também falha. Boa parte do que é dito numa consulta se perde logo depois, e parte do que fica é lembrado errado. Por isso a consulta precisa de perguntas que façam ela falar, e não só ouvir.</p>
-    <p>Abaixo, um retorno de 40 minutos em quatro tempos. Na próxima página estão as perguntas de cada um.</p>
   </div>
   <div class="chart c2"><div class="ct"><h4>Só <em>1 em cada 10</em> coisas ditas na consulta ela lembra do jeito certo.</h4><p>Até 80% do que é dito pode ser esquecido logo depois, e quase metade do que fica é lembrado errado.</p><span class="src">Kessels, 2003, citado pela AHRQ, agência de qualidade em saúde dos EUA.</span></div>
     {waf}</div>
   <h3 style="margin-top:7mm">{ic("clock")}Um retorno de 40 minutos</h3>
   <div class="trilho" style="margin-top:3mm"><div class="bar">{trilho}</div><div class="ticks"><span>0</span><span>5 min</span><span>15 min</span><span><span>35 min</span><span>40</span></span></div></div>
   <div class="tx4">{txt}</div>
-  <div class="mais"><h3>Por que essa divisão</h3><p>O tempo maior fica no Ajustar porque é ali que a consulta muda a semana dela. Abrir e Revisar existem para que esses 20 minutos comecem do ponto certo, e Fechar garante que ela saia com uma coisa só para fazer amanhã.</p><p>Se a consulta atrasar, corte do Revisar, nunca do Fechar. Uma revisão mais curta ela nem percebe. Sair sem saber o que fazer amanhã, ela percebe na primeira refeição.</p></div>
+  <div class="mais"><h3>Por que essa divisão</h3><p>O tempo maior fica no Ajustar porque é ali que a consulta muda a semana dela. Abrir e Revisar existem para que esses 20 minutos comecem do ponto certo, e Fechar garante que ela saia com uma coisa só para fazer amanhã.</p></div>
   <div class="fonte">Fontes: AHRQ, Teach-Back; Kessels, 2003. A grade de 100 quadrados ilustra a proporção descrita no estudo.</div>
   {foot("Atendimento", 6)}
 </section>''')
@@ -767,7 +760,7 @@ P.append(f'''<section class="page" id="p8">{top(4, "Conteúdo", "instagram")}
     <div class="nao"><h3>{ic("circle-x")}Não poste</h3><ul><li>{ic("circle-x")}Antes e depois de paciente</li><li>{ic("circle-x")}Promessa de resultado, como “perca 5 kg em 30 dias”</li><li>{ic("circle-x")}Imagem ou dados de quem você atende sem autorização</li></ul></div>
     <div><h3>{ic("triangle-alert")}Pede mais cuidado</h3><ul><li>{ic("triangle-alert")}Parceria ou marca declarada em todo post</li><li>{ic("triangle-alert")}Conteúdo feito com IA: o novo código tem uma seção sobre isso</li><li>{ic("triangle-alert")}O perfil vale como consultório para as regras</li></ul></div>
   </div>
-  <div class="mais"><h3>O que fazer até janeiro</h3><p>Comece pelos posts fixados e pelos destaques, que são o que alguém vê primeiro no perfil. Tire antes e depois e depoimentos com resultado em número. Nos posts com marca, deixe a parceria clara na legenda, não só na marcação.</p><p>Se alguma paciente aparece no perfil, guarde a autorização por escrito. E, se você usa IA para escrever ou criar imagens, diga isso no post. Uma tarde basta para revisar tudo.</p></div>
+  <div class="mais" style="margin-top:7mm"><h3>O que fazer até janeiro</h3><p>Comece pelos posts fixados e pelos destaques, que são o que alguém vê primeiro no perfil. Tire antes e depois e depoimentos com resultado em número. Nos posts com marca, deixe a parceria clara na legenda, não só na marcação.</p><p>Se alguma paciente aparece no perfil, guarde a autorização por escrito. E, se você usa IA para escrever ou criar imagens, diga isso no post. Uma tarde basta para revisar tudo.</p></div>
   <div class="fonte">Resumo a partir do CFN (Código de Ética e de Conduta do Nutricionista; Resoluções 856/2026 e 858/2026), Exame e Metrópoles (2026). O texto oficial em cfn.org.br é o que vale.</div>
   {foot("Conteúdo", 8)}
 </section>''')
@@ -785,13 +778,13 @@ P.append(f'''<section class="page" id="p8b">{top(4, "Conteúdo", "instagram")}
       <div><span class="bolha">{ic("camera")}</span>Numa tarde, escolha três e grave tudo em sequência. Edite e agende de uma vez.</div>
       <div><span class="bolha">{ic("sparkles")}</span>Carrossel para quem salva; Reels para chegar em quem ainda não te segue.</div></div></div>
   </div>
-  <h3 style="margin-top:8mm">{ic("lightbulb")}Seis pautas tiradas do próprio consultório</h3>
+  <h3 style="margin-top:7mm">{ic("lightbulb")}Seis pautas tiradas do próprio consultório</h3>
   <div class="pautas">
     <div><small>{ic("file-text")}Carrossel</small>O que eu pergunto antes de montar o seu plano</div><div><small>{ic("play")}Reels</small>Por que eu peço seus exames antigos</div>
     <div><small>{ic("file-text")}Carrossel</small>O que acontece entre uma consulta e outra</div><div><small>{ic("play")}Reels</small>Como ler um rótulo em 10 segundos</div>
     <div><small>{ic("file-text")}Carrossel</small>O que fazer quando a semana sai do plano</div><div><small>{ic("play")}Reels</small>A dúvida da semana no consultório</div>
   </div>
-  <div class="mais"><h3>De pergunta a post</h3><p>Pegue a pergunta exatamente como a paciente fez e use como título. Responda como você responderia na consulta, em três ou quatro frases, e termine com o que a pessoa pode fazer hoje.</p><p>Uma pergunta rende um carrossel de cinco telas ou um Reels de 30 segundos. Três por semana, gravadas na mesma tarde, mantêm o perfil ativo sem tomar o seu horário de atendimento.</p></div>
+  <div class="mais" style="margin-top:7mm"><h3>De pergunta a post</h3><p>Pegue a pergunta exatamente como a paciente fez e use como título. Responda como você responderia na consulta, em três ou quatro frases, e termine com o que a pessoa pode fazer hoje.</p><p>Uma pergunta rende um carrossel de cinco telas ou um Reels de 30 segundos. Três por semana, gravadas na mesma tarde, mantêm o perfil ativo sem tomar o seu horário de atendimento.</p></div>
   <div class="fonte">Engajamento: Socialinsider, benchmarks do Instagram 2026.</div>
   {foot("Conteúdo", 9)}
 </section>''')
