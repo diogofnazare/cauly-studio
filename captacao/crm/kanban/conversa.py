@@ -269,7 +269,9 @@ def _padroes():
              "{dia} não tenho mais horário livre. Pode ser {quando}?", "{dia} é feriado para a gente. Pode ser {quando}?"]
     out = []
     for t in txts:
-        for b in t.split("||"):
+        # cada balão (||) e também cada linha de um balão: o PC às vezes manda um texto de 2 linhas em 2 balões (18/11)
+        partes = [b for x in t.split("||") for b in [x] + (x.split("\n") if "\n" in x else [])]
+        for b in partes:
             b = _norm(b)
             if not b:
                 continue
