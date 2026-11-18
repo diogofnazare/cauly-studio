@@ -39,7 +39,7 @@
     "duracao": "São só 15 minutinhos! Você poderia {quando}?",
     "gostando": "Muito obrigado pela resposta! Tem gostado de usar a plataforma?",
     "reenvio": "Acabei de reenviar! Confere também no spam, por favor. Segue o link da chamada também: {link}",
-    "reativacao_outro": "Oi, {nome}! Tudo bem? Entrei em contato com você há um tempo para falar sobre algo que estávamos desenvolvendo. Vi que você usa outra plataforma, mas separei este material para você também: um guia com as dores mais comuns do consultório e o que fazer em cada uma: {guia}||No final do guia tem um formulário, pelo QR Code ou pelo botão. Se inscrevendo por lá, você também vai poder testar o que estamos desenvolvendo."
+    "reativacao_outro": "Oi, {nome}! Tudo bem? Entrei em contato com você há um tempo para falar sobre algo que estávamos desenvolvendo. Vi que você usa outra plataforma, mas separei este material para você também: um guia com as dores mais comuns do consultório e o que fazer em cada uma: {guia}||No final do guia tem um formulário, pelo QR Code ou pelo botão. É só demonstrar seu interesse por lá que você entra na nossa lista de espera e, assim que tivermos algo disponível para você, a gente te avisa."
   },
   "followups": {
     "abertura_webdiet": {
