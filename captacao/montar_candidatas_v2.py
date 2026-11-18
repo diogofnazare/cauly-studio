@@ -29,7 +29,7 @@ FORA = {"webdiet.com.br", "caulyapp",
         "lunanutri", "igorcalebnutri", "thiagomonteiro", "ursulamaas_", "luanlicionutri", "barosendo", "pedroperim",
         "taymaranutri", "barbara.oliveiranutri", "daurmarina", "annavvitoria", "anarocino", "laisgmota", "radha.nutri"}
 # saiu ou está saindo do WebDiet: não recebe a abertura "vi que você usa o WebDiet" (regra do Diego: só perguntas)
-SAIU = re.compile(r"migrei|mudei|sai do|saindo|troquei|deixei de usar|transicao|tchau|nao me adaptei|detestei|usava|agora estou em outro|ja era|vou migrar|mudando do|pretendo mudar|ja usei|^usei|comecei no webdiet mas|\bsair\b|\bsai\b|migrar|migrou|parar de usar|procurando outro|pesquisando outr|outras opcoes|livrei")
+SAIU = re.compile(r"migrei|mudei|sai do|saindo|troquei|deixei de usar|transicao|tchau|nao me adaptei|detestei|usava|agora estou em outro|ja era|vou migrar|mudando do|pretendo mudar|ja usei|^usei|comecei no webdiet mas|\bsair\b|\bsai\b|migrar|migrou|parar de usar|procurando outro|pesquisando outr|outras opcoes|livrei|saiu do webdiet|desisti|cancelei|abandonar|nunca mais volto|nao vou mais renovar|me recuso a pagar")
 # frases de quem segue no WebDiet apesar de palavras como "troquei" ou "nao me adaptei"
 FICA = re.compile(r"nunca troquei|tem meu coracao|ja era fa|migrar os pacientes do 2.0")
 NUTRI = re.compile(r"nutri|crn|dietist")
@@ -101,7 +101,7 @@ def main():
             e["fontes"].add(fonte.strip())
             # trecho de quem cita o WebDiet vence o trecho "geral" (mesma pessoa vista em rodadas diferentes)
             vira_coment = fonte.strip() == "coment" and "coment" not in fonte_ant and "geral" in fonte_ant
-            if trecho.strip() and (not e["trecho"] or vira_coment or (USO.search(sem_acento(trecho)) and not USO.search(sem_acento(e["trecho"])))):
+            if trecho.strip() and (not e["trecho"] or vira_coment or (fonte.strip() == "coment" and SAIU.search(sem_acento(trecho)) and not SAIU.search(sem_acento(e["trecho"]))) or (USO.search(sem_acento(trecho)) and not USO.search(sem_acento(e["trecho"])))):
                 e["trecho"], e["code"] = trecho.strip(), code.strip()
             elif not e["code"]:
                 e["code"] = code.strip()
