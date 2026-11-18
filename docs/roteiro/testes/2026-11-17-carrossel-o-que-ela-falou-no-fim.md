@@ -12,7 +12,7 @@ consulta gravada e transcrita (Reels "Como ela disse mesmo?", 26/10).
 | Slide | Em cima (paciente, branco) | Embaixo (você, amarelo) | Fotos |
 |---|---|---|---|
 | 1 capa | Ela falou no último minuto, de passagem. Era a coisa mais **importante da consulta**. | | Capa tipográfica noite |
-| 2 | "Ah, antes de eu ir, esqueci de te falar uma coisa..." | Fala, tô anotando. | Paciente ainda sentada, pegando a bolsa · você anotando rápido no caderno; o notebook ao lado com a luz de gravação acesa |
+| 2 | "Ah, antes de eu ir, esqueci de te falar uma coisa..." | Claro. O quê? | Paciente ainda sentada, pegando a bolsa · você anotando rápido no caderno; o notebook ao lado com a luz de gravação acesa |
 | 3 (à noite) | "Esqueci de te falar uma coisa..." (lembrança, foto desfocada) | Ela falou uma coisa importante no fim. O que era? | A paciente do slide 2, desfocada · você no notebook, o plano aberto, a mão parada |
 | 4 | (sem fala) | No caderno: "rim, remédio". Que remédio? | O caderno com a anotação rápida · você folheando |
 | 5 | "Ano passado tive pedra no rim. Tomo citrato até hoje." | Achei. Ainda bem que a consulta estava gravada. | A transcrição na tela, a fala dela marcada · você soltando o ar |

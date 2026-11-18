@@ -90,6 +90,9 @@ Como converter:
 - Frase completa, curta, que se diz em voz alta. "Pra", "tá", "né" só em fala de personagem.
 - Sem relógio ("às 21h"), sem consolo, sem motivacional, sem "trabalhe menos".
 - Você (a nutri) é boa e cuidadosa; o vilão é o caminho que a informação faz. A paciente é comum, nunca caricata.
+- **Nada de fala que narra o que a nutri está fazendo** (Diego, 17/11/2026, 21h05): "tô anotando", "tô prestando
+  atenção", "tô gravando", "tô transcrevendo", "eu só vou te ouvir", "tô olhando pra você". Ninguém diz isso para a
+  paciente; deixa o roteiro engessado. A ação aparece na foto; a fala é a resposta natural ("Claro. O quê?").
 - Sem emoji, sem exclamação, sem itálico, sem travessão. Número só com fonte, escrita na legenda.
 
 ## 5. Proibido (soa como IA)
