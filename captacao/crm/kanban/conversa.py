@@ -169,7 +169,8 @@ def reservar(slot, h, agora, firme=False):
     rs = reservas(agora)
     for k in [k for k, v in rs.items() if v["h"] == h and not v.get("firme")]:
         del rs[k]
-    rs[slot.strftime("%Y-%m-%d %H:%M")] = {"h": h, "ate": (agora + timedelta(hours=AG["reserva_horas"])).isoformat(timespec="minutes"), "firme": firme}
+    rs[slot.strftime("%Y-%m-%d %H:%M") + "|" + h] = {  # chave por horário E pessoa: duas ofertas no mesmo horário não se sobrescrevem
+       "h": h, "ate": (agora + timedelta(hours=AG["reserva_horas"])).isoformat(timespec="minutes"), "firme": firme}
     json.dump(rs, open(RESERVAS_ARQ, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
 
 
@@ -189,7 +190,7 @@ def livre(dt, agora, h=None, so_firmes=False):
     for k, v in reservas(agora).items():
         if v["h"] == h or (so_firmes and not v.get("firme")):
             continue
-        r = datetime.strptime(k, "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+        r = datetime.strptime(k.split("|")[0], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
         if dt < r + dur + folga and r - folga < dt + dur:
             if v.get("firme"):
                 return False
