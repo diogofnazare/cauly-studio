@@ -1,4 +1,4 @@
-# Carrossel "O que ela falou no fim" (modelo 2, legenda amarela), versão 5
+# Carrossel "O que ela falou no fim" (modelo 2, legenda amarela), versão 6 (falas naturais, pedido do Diego 21h15)
 
 Pedido do Diego (17/11, 21h02): reprovou a "gravação que para"; quer a história em que a gravação salva. A nutri
 chega em casa, lembra que a paciente falou algo muito importante, não lembra o quê, só tem o caderno; abre a
@@ -11,17 +11,17 @@ consulta gravada e transcrita (Reels "Como ela disse mesmo?", 26/10).
 
 | Slide | Em cima (paciente, branco) | Embaixo (você, amarelo) | Fotos |
 |---|---|---|---|
-| 1 capa | Ela falou no último minuto, de passagem. Era a coisa mais **importante da consulta**. | | Capa tipográfica noite |
-| 2 | "Ah, antes de eu ir, esqueci de te falar uma coisa..." | Claro. O quê? | Paciente ainda sentada, pegando a bolsa · você anotando rápido no caderno; o notebook ao lado com a luz de gravação acesa |
-| 3 (à noite) | "Esqueci de te falar uma coisa..." (lembrança, foto desfocada) | Ela falou uma coisa importante no fim. O que era? | A paciente do slide 2, desfocada · você no notebook, o plano aberto, a mão parada |
-| 4 | (sem fala) | No caderno: "rim, remédio". Que remédio? | O caderno com a anotação rápida · você folheando |
-| 5 | "Ano passado tive pedra no rim. Tomo citrato até hoje." | Achei. Ainda bem que a consulta estava gravada. | A transcrição na tela, a fala dela marcada · você soltando o ar |
-| 6 | (sem fala) | A água, o sódio e a proteína do plano partem disso. | O plano alimentar aberto, a garrafa de água na mesa · você voltando a montar |
-| 7 fim | O que a sua paciente fala no último minuto fica guardado onde? É o que a gente está testando com poucas nutricionistas: a consulta gravada e transcrita, junto do sistema que você já usa. | Quer testar? Chama no direct. | Foto da mesa, mesma família de cor |
+| 1 capa | Ela contou na saída, quase sem querer. Era o que **mudava o plano inteiro**. | | Capa tipográfica noite |
+| 2 | "Ah, e uma coisa que eu nem sei se importa..." | Fala. | Paciente ainda sentada, pegando a bolsa · você com o caderno no colo; o notebook ao lado com a luz de gravação acesa (só na foto) |
+| 3 (à noite) | "...nem sei se importa..." (lembrança, foto desfocada) | Ela falou alguma coisa no final. Era importante. O que era? | A paciente do slide 2, desfocada · você no notebook, o plano aberto, a mão parada |
+| 4 | (sem fala) | No caderno só tem "rim" e "remédio". Remédio de quê? | O caderno com a anotação rápida · você folheando |
+| 5 | "Tive pedra no rim ano passado. Ainda tomo citrato." | Era isso. Ainda bem que tava gravado. | A transcrição na tela, a fala dela marcada · você soltando o ar |
+| 6 | (sem fala) | Muda a água, o sódio, a proteína. Muda o plano todo. | O plano alimentar aberto, a garrafa de água na mesa · você voltando a montar |
+| 7 fim | O que a sua paciente conta na saída fica guardado onde? A gente está testando isso com poucas nutricionistas: a consulta gravada e transcrita, junto do sistema que você já usa. | Quer entrar? Chama no direct. | Foto da mesa, mesma família de cor |
 
 Legenda:
-> Tem paciente que guarda o mais importante para o último minuto, já pegando a bolsa. No caderno fica "rim, remédio", e à noite, na hora do plano, a palavra solta não basta.
-> A gente está testando com poucas nutricionistas a consulta gravada e transcrita, junto do sistema que você já usa, para o que ela conta no fim não ficar só no caderno. Quer testar? Chama no direct.
+> Tem paciente que deixa o mais importante para a saída, já pegando a bolsa, com um "nem sei se importa". No caderno fica "rim" e "remédio", e à noite, na hora do plano, isso não basta.
+> A gente está testando com poucas nutricionistas a consulta gravada e transcrita, junto do sistema que você já usa. Quer entrar? Chama no direct.
 > #nutricionista #anamnese #consultoriodenutricao #nutricaoclinica #planoalimentar
 
 Prova (leitor frio e painel, v4): as três leitoras param na capa; a sozinha mandaria para a amiga ("isso é a gente").
