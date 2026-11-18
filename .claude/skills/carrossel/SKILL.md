@@ -5,7 +5,7 @@ description: Cria carrosséis da Cauly (1080×1350) a partir dos 3 modelos edito
 
 # Carrossel (padrão aprovado em 24/10/2026)
 
-Leia antes: skill `cauly-marca` e `docs/carrossel-modelos.md` (regras de cada modelo).
+Leia antes: skill `cauly-marca` e `docs/carrossel-modelos.md` (regras de cada modelo). História que anda no tempo (o custo é uma distância entre dois momentos): modelo **linha contínua**, `docs/carrossel-futuro.md` (Diego, 18/11).
 Template único: `templates/carrossel-editorial`. Os modelos em uso (1, 2 e 6) estão em `briefs/modelos/`. Os 3, 4 e 5 saíram em 25/10/2026 (`briefs/modelos/pausados/`): não usar.
 O template antigo `templates/carrossel` não é mais usado para feed.
 

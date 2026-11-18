@@ -228,6 +228,10 @@ Figo não é referência de carrossel. Os carrosséis continuam nos modelos que 
 - **Modelo 1**: texto alinhado à esquerda em cima e à direita embaixo, sobre foto.
 - Guia dos modelos: `docs/carrossel-modelos.md`. Exemplos: `briefs/2026-11-11-as-antigas-sumiam.json`.
 
+### Carrossel linha contínua (modelo futuro, aprovado em 18/11/2026)
+Modelo novo, mais interativo: noite, sem foto, a linha do tempo atravessa os slides e cada deslize avança o tempo.
+Para histórias que andam no tempo e cujo custo é uma distância. Guia: `docs/carrossel-futuro.md`.
+
 ### Capa do carrossel (nova)
 Só tipografia, na mesma linguagem da capa dos Reels (`templates/capa-podcast`):
 - Fundo **papel** (estilo A) ou **noite** (estilo B), alternando entre posts no feed.

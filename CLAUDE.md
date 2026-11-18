@@ -41,6 +41,7 @@ Skills: `roteiro` (orquestra, em três etapas), `espinha-da-historia` (a lógica
 |---|---|---|---|
 | Post estático | `templates/post-estatico` | PNG 1080×1350 | `post-estatico` |
 | Carrossel | `templates/carrossel-editorial` (modelos 1, 2 e 6 em `briefs/modelos/`, guia em `docs/carrossel-modelos.md`) | PNGs 1080×1350 | `carrossel` |
+| Carrossel linha contínua (modelo futuro, 18/11) | `templates/carrossel-futuro` (`"direcao": "linha"`, guia `docs/carrossel-futuro.md`) | PNGs 2160×2700 | `carrossel` |
 | Post animado | `templates/post-animado` | MP4 4:5 ou 9:16 | `post-animado` |
 | Motion no app | `templates/motion-app` | MP4 9:16 | `motion-app` |
 | Vídeo narrado com b-roll | `templates/video-narrado` | MP4 9:16 + áudio | `video-narrado` |
