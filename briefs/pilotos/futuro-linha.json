@@ -1,0 +1,77 @@
+{
+ "direcao": "linha",
+ "parou": 12,
+ "fim": 90,
+ "example": true,
+ "slides": [
+  {
+   "t": "capa",
+   "titulo": "A paciente parou o plano no dia 12.\nVocê fica sabendo **em que dia?**"
+  },
+  {
+   "t": "dia",
+   "dia": 1,
+   "texto": "Ela sai da consulta animada, com o plano na mão e o retorno combinado para daqui a dois meses.",
+   "foto": "assets/acervo/foto/pexels/6567418-2160.jpg",
+   "foco": "40% 30%",
+   "notaN": "0",
+   "nota": "dias sem mensagem dela"
+  },
+  {
+   "t": "dia",
+   "dia": 12,
+   "texto": "A semana aperta, ela sai do plano uma vez, depois outra, e **desanima.**",
+   "foto": "assets/acervo/foto/pexels/12911278-2160.jpg",
+   "foco": "50% 35%",
+   "notaN": "11",
+   "nota": "dias sem mensagem dela"
+  },
+  {
+   "t": "dia",
+   "dia": 30,
+   "texto": "No seu WhatsApp, a conversa com ela continua parada na última mensagem: “obrigada, vou seguir certinho”.",
+   "objeto": "whatsapp",
+   "notaN": "29",
+   "nota": "dias sem mensagem dela"
+  },
+  {
+   "t": "dia",
+   "dia": 60,
+   "texto": "O dia de marcar o retorno chega e passa. Ela não chama, e nada na sua agenda avisa.",
+   "foto": "assets/acervo/foto/pexels/5614280-2160.jpg",
+   "foco": "50% 60%",
+   "notaN": "59",
+   "nota": "dias sem mensagem dela"
+  },
+  {
+   "t": "dia",
+   "dia": 90,
+   "texto": "Você fica sabendo quando abre a planilha de retornos. Ela tinha parado **78 dias antes.**",
+   "foto": "assets/acervo/foto/pexels/30215684-2160.jpg",
+   "foco": "50% 45%",
+   "notaN": "89",
+   "nota": "dias sem mensagem dela"
+  },
+  {
+   "t": "fim",
+   "titulo": "Na sua rotina,\nem que dia você\ncostuma **ficar sabendo?**",
+   "cta": "Comenta o dia."
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Ela sai da consulta animada, para no dia 12 e não avisa. O WhatsApp fica parado na última mensagem e o retorno combinado passa.\n\nOs dias são de uma cena de exemplo, contada por nutricionistas nas nossas conversas.\n\nNa sua rotina, em que dia você costuma ficar sabendo? Comenta o dia.",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoclinica",
+   "#consultoriodenutricao",
+   "#acompanhamentonutricional",
+   "#rotinadenutricionista"
+  ],
+  "alt": "Carrossel de sete slides em forma de linha do tempo: dia 1, a paciente sai animada; dia 12, desanima e para; dia 30, o WhatsApp parado na última mensagem; dia 60, o retorno passa; dia 90, você fica sabendo pela planilha de retornos, 78 dias depois."
+ }
+}

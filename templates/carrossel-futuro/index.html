@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Carrossel futuro (piloto)</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/whatsapp.css">
+<style>
+/* CARROSSEL FUTURO — piloto de modelo novo (18/11/2026), três direções sobre o mesmo roteiro em linha do tempo.
+   "direcao": "linha"  noite, painel contínuo: a linha do tempo atravessa todos os slides (deslizar = avançar dias)
+              "janela" papel, foto 2160 numa janela arredondada + barra de progresso tipo player; texto em área própria
+              "objeto" noite, o mesmo WhatsApp parado em todos os slides; o contador de silêncio cresce
+   Slides: { t: "capa", titulo } · { t: "dia", dia, texto, foto?, foco?, nota? } · { t: "fim", titulo, cta }
+   Brief: { direcao, parou: 12, fim: 90, wa: {...}, slides: [...] }. Render em --scale 2 (2160×2700). */
+:root { --m: 96px; }
+html, body { margin: 0; }
+#frame { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--night); }
+.s { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+.s.show { visibility: visible; }
+.s:not(.show) * { visibility: hidden !important; }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
+.sans { font-family: var(--sans); }
+.cap { font: 600 20px var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: 54px; display: flex; justify-content: space-between; align-items: center; font: 500 18px var(--sans); letter-spacing: .04em; }
+.foot .seta { font: 300 46px/1 var(--sans); }
+.logo-lockup { display: inline-flex; align-items: center; gap: .3em; font-size: 40px; }
+.logo-lockup .logo-mark { height: 1.05em; }
+.logo-lockup .logo-type { font-family: var(--serif); }
+
+/* ---------- direção LINHA (noite, painel contínuo) ---------- */
+.linha { color: var(--paper); background: var(--night); }
+.linha .pano { position: absolute; top: 0; height: 1350px; }
+.linha .grid { position: absolute; inset: 0; background-image:
+   linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+   background-size: 54px 54px; }
+.linha .glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(96,106,87,.30), rgba(96,106,87,0)); }
+.linha .lbl { position: absolute; top: 132px; left: var(--m); color: rgba(255,255,255,.55); }
+.linha .num { position: absolute; left: calc(var(--m) - 12px); top: 150px; font-size: 360px; line-height: .9; color: var(--paper); }
+.linha .copy { position: absolute; left: var(--m); width: 820px; top: 600px; font: 500 46px/1.32 var(--sans); letter-spacing: -.01em; color: rgba(255,255,255,.92); }
+.linha .accent, .objeto .accent { color: var(--paper); text-decoration: underline; text-decoration-color: var(--green-soft); text-decoration-thickness: .09em; text-underline-offset: .14em; }
+.linha .ttl { position: absolute; left: var(--m); width: 880px; top: 250px; font-size: 96px; line-height: 1.04; }
+.linha .foot, .objeto .foot { color: rgba(255,255,255,.7); }
+.tl-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.tl-t { font: 600 19px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+
+/* ---------- direção JANELA (papel, foto em janela) ---------- */
+.janela { color: var(--ink); background: var(--paper); }
+.janela .win { position: absolute; left: 60px; right: 60px; top: 60px; height: 740px; border-radius: 36px; overflow: hidden; background: var(--surface) center/cover no-repeat; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.janela .row { position: absolute; left: var(--m); right: var(--m); top: 846px; display: flex; justify-content: space-between; color: var(--muted); }
+.janela .row b { color: var(--moss); font-weight: 600; }
+.janela .copy { position: absolute; left: var(--m); width: 888px; top: 950px; font-size: 54px; line-height: 1.16; }
+.janela .copy .accent, .janela .ttl .accent { color: var(--moss); }
+.janela .ttl { position: absolute; left: var(--m); width: 888px; top: 360px; font-size: 104px; line-height: 1.02; }
+.janela .ttl .accent { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .12em; }
+.janela .foot { color: var(--muted); }
+.janela .foot .seta { color: var(--moss); }
+
+/* ---------- direção OBJETO (noite, WhatsApp parado) ---------- */
+.objeto { color: var(--paper); background: radial-gradient(120% 80% at 78% 55%, var(--ink-2), var(--night) 62%); }
+.objeto .lbl { position: absolute; left: var(--m); top: 150px; color: rgba(255,255,255,.55); }
+.objeto .num { position: absolute; left: calc(var(--m) - 8px); top: 176px; font-size: 230px; line-height: .9; }
+.objeto .copy { position: absolute; left: var(--m); width: 380px; top: 470px; font-size: 46px; line-height: 1.18; }
+.objeto .ttl { position: absolute; left: var(--m); width: 430px; top: 230px; font-size: 66px; line-height: 1.04; }
+.objeto .nota { position: absolute; left: var(--m); width: 380px; color: rgba(255,255,255,.6); }
+.objeto .nota b { display: block; font: 400 120px/1 var(--serif); color: var(--green-soft) !important; letter-spacing: -.01em; text-transform: none; color: var(--paper); margin-bottom: 14px; }
+.objeto .wa-phone { box-shadow: 0 0 0 2px var(--wa-phone-edge), 0 80px 160px rgba(0,0,0,.7), 0 0 120px rgba(96,106,87,.18); }
+
+/* ---------- fim (todas) ---------- */
+.fim .centro { position: absolute; left: var(--m); right: var(--m); top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.fim .q { font-size: 92px; line-height: 1.05; }
+.fim .cta { margin-top: 56px; font: 600 30px var(--sans); letter-spacing: .02em; }
+.fim .lgw { position: absolute; left: var(--m); bottom: 120px; }
+.linha.fim .cta, .objeto.fim .cta { color: var(--paper); }
+.janela.fim .cta { color: var(--moss); }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script src="../../engine/runtime.js"></script>
+<script src="../_shared/whatsapp.js"></script>
+<script>
+const DEFAULTS = { direcao: "linha", handle: "@caulyapp", parou: 12, fim: 90, slides: [] };
+(async () => {
+  const D = await Cauly.loadData(Object.assign({}, DEFAULTS, { direcao: Cauly.params.get("direcao") || undefined }));
+  if (Cauly.params.get("direcao")) D.direcao = Cauly.params.get("direcao");
+  const { $, logo } = Cauly, base = "../../", W = 1080, H = 1350;
+  const frame = $("#frame"), n = D.slides.length, dir = D.direcao;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const rich = (x) => String(x || "").replace(/\*\*([\s\S]+?)\*\*/g, '<span class="accent">$1</span>').replace(/\n/g, "<br>");
+  const NS = "http://www.w3.org/2000/svg";
+  const sv = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+  const pad = (d) => String(d).padStart(2, "0");
+  const dias = D.slides.filter((s) => s.t === "dia").map((s) => s.dia);
+  const foot = (root, i, seta = true) => root.appendChild(el("div", "foot", `<span>${D.handle}</span>${seta && i < n - 1 ? '<span class="seta">→</span>' : ""}`));
+
+  /* ================= LINHA: um painel de n × 1080 cortado em slides ================= */
+  // posição x de cada dia no painel: o nó do slide k fica em k*1080 + NX; entre dois marcos, escala linear
+  const NX = 870, TY = 1062;
+  const xs = []; D.slides.forEach((s, k) => { if (s.t === "dia") xs.push([s.dia, k * W + NX]); });
+  const X = (d) => { if (d <= xs[0][0]) return xs[0][1] - (xs[0][0] - d) * 60; for (let j = 1; j < xs.length; j++) if (d <= xs[j][0]) { const [d0, x0] = xs[j - 1], [d1, x1] = xs[j]; return x0 + (d - d0) / (d1 - d0) * (x1 - x0); } const [dl, xl] = xs[xs.length - 1]; return xl + (d - dl) * 8; };
+  function painel() {
+    const P = el("div", "pano"); P.style.width = n * W + "px";
+    P.appendChild(el("div", "grid"));
+    const g = el("div", "glow"); Object.assign(g.style, { left: X(D.parou) - 700 + "px", top: TY - 700 + "px", width: X(D.fim) - X(D.parou) + 1400 + "px", height: "1400px" }); P.appendChild(g);
+    const s = sv("svg", { class: "tl-svg", width: n * W, height: H, viewBox: `0 0 ${n * W} ${H}` }); P.appendChild(s);
+    const df = sv("defs", {}, s); const lg = sv("linearGradient", { id: "entra", gradientUnits: "userSpaceOnUse", x1: 560, x2: X(1), y1: 0, y2: 0 }, df);
+    sv("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 0 }, lg); sv("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": .9 }, lg);
+    const x0 = 560, xa = X(1), xp = X(D.parou), xf = X(D.fim), xe = (n - 1) * W + 540;
+    // capa: a linha chega pela direita e convida a deslizar
+    sv("line", { x1: x0, y1: TY, x2: xa, y2: TY, stroke: "url(#entra)", "stroke-width": 2 }, s);
+    // até o dia em que ela para: linha cheia
+    sv("line", { x1: xa, y1: TY, x2: xp, y2: TY, stroke: "#fff", "stroke-opacity": .9, "stroke-width": 2 }, s);
+    // depois: tracejada, o silêncio
+    sv("line", { x1: xp, y1: TY, x2: xe, y2: TY, stroke: "#fff", "stroke-opacity": .38, "stroke-width": 2, "stroke-dasharray": "2 10", "stroke-linecap": "round" }, s);
+    // um traço por dia: o tempo vai ficando denso
+    for (let d = 1; d <= D.fim + 12; d++) { const x = X(d); if (x > xe - 20) break; sv("line", { x1: x, y1: TY + 14, x2: x, y2: TY + 28, stroke: "#fff", "stroke-opacity": d <= D.parou ? .45 : .22, "stroke-width": 1.5 }, s); }
+    // faixa musgo: do dia em que ela para até o dia em que você fica sabendo
+    const yb = TY - 64;
+    sv("line", { x1: xp, y1: yb, x2: xf, y2: yb, stroke: "var(--green-soft)", "stroke-width": 3, "stroke-linecap": "round", opacity: .9 }, s);
+    [xp, xf].forEach((x) => sv("line", { x1: x, y1: yb - 14, x2: x, y2: yb + 14, stroke: "var(--green-soft)", "stroke-width": 3, "stroke-linecap": "round" }, s));
+    const t1 = sv("text", { x: xp - 22, y: yb + 7, class: "tl-t", fill: "var(--green-soft)", "text-anchor": "end" }, s); t1.textContent = "ela para aqui";
+    const t2 = sv("text", { x: xf - 22, y: yb - 22, class: "tl-t", fill: "var(--green-soft)", "text-anchor": "end" }, s); t2.textContent = `${D.fim - D.parou} dias`;
+    // nós
+    xs.forEach(([d, x]) => { const hot = d === D.parou || d === D.fim;
+      sv("circle", { cx: x, cy: TY, r: 26, fill: hot ? "var(--moss)" : "#fff", opacity: .18 }, s);
+      sv("circle", { cx: x, cy: TY, r: 9, fill: hot ? "var(--green-soft)" : "#fff" }, s);
+      const t = sv("text", { x, y: TY + 72, class: "tl-t", fill: "#fff", "fill-opacity": .6, "text-anchor": "middle" }, s); t.textContent = "dia " + d; });
+    // fim: o seu dia, nó vazio
+    sv("circle", { cx: xe, cy: TY, r: 30, fill: "none", stroke: "var(--green-soft)", "stroke-width": 2 }, s);
+    sv("circle", { cx: xe, cy: TY, r: 54, fill: "none", stroke: "var(--green-soft)", "stroke-width": 1, opacity: .35 }, s);
+    const q = sv("text", { x: xe, y: TY + 12, fill: "var(--green-soft)", "text-anchor": "middle", style: "font: 400 36px var(--serif)" }, s); q.textContent = "?";
+    const tq = sv("text", { x: xe, y: TY + 112, class: "tl-t", fill: "var(--green-soft)", "text-anchor": "middle" }, s); tq.textContent = "o seu dia";
+    return P;
+  }
+
+  /* ================= JANELA: barra de progresso tipo player ================= */
+  function barra(root, d) {
+    const L = 96, R = W - 96, Y = 906, w = R - L, px = (v) => L + Math.min(1, v / D.fim) * w;
+    const s = sv("svg", { class: "tl-svg", width: W, height: H }); root.appendChild(s);
+    sv("line", { x1: L, y1: Y, x2: R, y2: Y, stroke: "var(--border)", "stroke-width": 4, "stroke-linecap": "round" }, s);
+    sv("line", { x1: L, y1: Y, x2: px(Math.min(d, D.parou)), y2: Y, stroke: "var(--moss)", "stroke-width": 4, "stroke-linecap": "round" }, s);
+    if (d > D.parou) sv("line", { x1: px(D.parou), y1: Y, x2: px(d), y2: Y, stroke: "var(--moss)", "stroke-width": 4, "stroke-dasharray": "1 11", "stroke-linecap": "round" }, s);
+    dias.forEach((m) => sv("circle", { cx: px(m), cy: Y, r: 4, fill: m <= d ? "var(--moss)" : "var(--border)" }, s));
+    if (d >= D.parou) { sv("line", { x1: px(D.parou), y1: Y - 16, x2: px(D.parou), y2: Y + 16, stroke: "var(--moss)", "stroke-width": 2 }, s); }
+    sv("circle", { cx: px(d), cy: Y, r: 15, fill: "var(--paper)", stroke: "var(--moss)", "stroke-width": 4 }, s);
+  }
+
+  /* ================= OBJETO: o mesmo WhatsApp ================= */
+  const waOpts = Object.assign({ tela: "chat", hora: false, contato: { nome: "Paciente", status: "" }, msgs: [
+    { at: 0, me: true, h: "", txt: "Qualquer dúvida sobre o plano, me chama por aqui." },
+    { at: 0.1, h: "", txt: "obrigada, vou seguir certinho" } ] }, D.wa || {});
+  function celular(root, s) {
+    const ph = WA.phone(root, Object.assign({}, waOpts, { w: 480, x: W - 480 - 72, y: 170 }));
+    ph.update(6);
+    return ph;
+  }
+  function callout(root, ph, s, d) {
+    // linha fina da última mensagem dela até a nota, na coluna da esquerda, sem cruzar o texto
+    const fr = frame.getBoundingClientRect(), bs = ph.el.querySelectorAll(".wa-b, .wa-bub, [class*='wa-m']");
+    let b = null; ph.el.querySelectorAll("*").forEach((e) => { if (e.textContent.trim() === "obrigada, vou seguir certinho" && e.children.length < 3) b = e; });
+    const r = (b || ph.el).getBoundingClientRect(), k = 1 / (fr.width / W);
+    const bx = (r.left - fr.left) * k, by = (r.top - fr.top + r.height / 2) * k;
+    const nota = el("div", "nota cap", `<b>${s.notaN || ""}</b>${s.nota || ""}`); nota.style.top = "960px"; root.appendChild(nota);
+    const sg = sv("svg", { class: "tl-svg", width: W, height: H }); root.appendChild(sg);
+    const nx = 96 + 388, ny = 1010;
+    sv("path", { d: `M${bx - 26} ${by} H${nx + 30} V${ny} H${nx}`, fill: "none", stroke: "var(--green-soft)", "stroke-width": 1.5, opacity: .9 }, sg);
+    sv("circle", { cx: bx - 24, cy: by, r: 6, fill: "var(--green-soft)" }, sg);
+    sv("circle", { cx: bx - 24, cy: by, r: 16, fill: "none", stroke: "var(--green-soft)", "stroke-width": 1, opacity: .5 }, sg);
+  }
+
+  /* ================= slides ================= */
+  const S = [], later = [];
+  const pano = dir === "linha" ? painel() : null;
+  D.slides.forEach((s, i) => {
+    const root = el("div", `s ${dir} t-${s.t}${s.t === "fim" ? " fim" : ""}`);
+    if (dir === "linha") { const p = i === 0 ? pano : pano.cloneNode(true); p.style.left = -i * W + "px"; root.appendChild(p); }
+    if (s.t === "capa") {
+      root.appendChild(el("div", "ttl serif", rich(s.titulo)));
+      if (dir === "janela") barra(root, 0);
+      if (dir === "objeto") { const t = root.lastChild; t.style.top = "300px"; }
+    }
+    if (s.t === "dia") {
+      if (dir === "linha") { root.appendChild(el("div", "lbl cap", "Dia")); root.appendChild(el("div", "num serif", pad(s.dia))); root.appendChild(el("div", "copy", rich(s.texto))); }
+      if (dir === "janela") { const w = el("div", "win"); if (s.foto) w.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) w.style.backgroundPosition = s.foco; root.appendChild(w);
+        if (s.objeto === "whatsapp") { w.style.background = "linear-gradient(160deg, var(--surface), var(--border))"; { const ph = WA.phone(w, Object.assign({}, waOpts, { w: 460, x: (W - 120 - 460) / 2, y: 0 })); ph.el.style.top = (740 - ph.h - 34) + "px"; later.push(() => { root.classList.add("show"); ph.update(6); root.classList.remove("show"); }); } }
+        root.appendChild(el("div", "row cap", `<span><b>Dia ${s.dia}</b></span><span>${D.fim} dias</span>`)); barra(root, s.dia); root.appendChild(el("div", "copy serif", rich(s.texto))); }
+      if (dir === "objeto") { root.appendChild(el("div", "lbl cap", "Dia")); root.appendChild(el("div", "num serif", pad(s.dia))); root.appendChild(el("div", "copy serif", rich(s.texto))); }
+    }
+    if (s.t === "fim") {
+      const c = el("div", "centro"); c.appendChild(el("div", "q serif", rich(s.titulo))); if (s.cta) c.appendChild(el("div", "cta", s.cta)); root.appendChild(c);
+      if (dir === "linha") c.style.justifyContent = "flex-start", c.style.paddingTop = "230px";
+      const lg = el("div", "lgw"); logo(lg, base, dir === "janela" ? "dark" : "light"); root.appendChild(lg);
+      if (dir === "janela") { barra(root, D.fim); lg.style.bottom = "110px"; c.style.justifyContent = "flex-start"; c.style.paddingTop = "250px"; }
+    }
+    if (s.t !== "fim") foot(root, i);
+    frame.appendChild(root); S.push({ root, s });
+  });
+  later.forEach((f) => f());
+  // objeto: celular e notas depois que tudo existe (medidas reais)
+  if (dir === "objeto") S.forEach(({ root, s }) => { if (s.t === "fim") return; root.classList.add("show"); const ph = celular(root, s); if (s.t === "dia" && s.nota) callout(root, ph, s, s.dia); root.classList.remove("show"); });
+  let cur = 0;
+  const show = (i) => { cur = i; S.forEach(({ root }, k) => root.classList.toggle("show", k === i)); };
+  await Cauly.stage({ width: W, height: H, slides: n, seek: () => show(cur), showSlide: show });
+})();
+</script>
+</body>
+</html>
