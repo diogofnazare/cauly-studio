@@ -39,7 +39,8 @@
     "duracao": "São só 15 minutinhos! Você poderia {quando}?",
     "gostando": "Muito obrigado pela resposta! Tem gostado de usar a plataforma?",
     "reenvio": "Acabei de reenviar! Confere também no spam, por favor. Segue o link da chamada também: {link}",
-    "reativacao_outro": "Oi, {nome}! Tudo bem? Entrei em contato com você há um tempo para falar sobre algo que estávamos desenvolvendo. Vi que você usa outra plataforma, mas separei este material para você também: um guia com as dores mais comuns do consultório e o que fazer em cada uma: {guia}||No final do guia tem um formulário, pelo QR Code ou pelo botão. É só demonstrar seu interesse por lá que você entra na nossa lista de espera e, assim que tivermos algo disponível para você, a gente te avisa."
+    "reativacao_outro": "Oi, {nome}! Tudo bem? Entrei em contato com você há um tempo para falar sobre algo que estávamos desenvolvendo. Vi que você usa outra plataforma, mas separei este material para você também: um guia com as dores mais comuns do consultório e o que fazer em cada uma: {guia}||No final do guia tem um formulário, pelo QR Code ou pelo botão. É só demonstrar seu interesse por lá que você entra na nossa lista de espera e, assim que tivermos algo disponível para você, a gente te avisa.",
+    "o_que_e": "Ao lado do perfil da paciente, você vê todo o contexto clínico dela: o histórico, o que ela contou nas consultas e o que mudou desde a última vez, sem precisar procurar. Te mostro em 15 minutinhos: você poderia {quando}?"
   },
   "followups": {
     "abertura_webdiet": {
@@ -162,5 +163,6 @@
   "abertura_software": "Oi, tudo bem? Separamos algo exclusivo para nutricionistas, mas antes preciso saber: qual software você usa hoje para prescrever?",
   "_nao_compareceu": "Desligado pelo Diego em 17/11: quem faltou à call é tratado no 1x1 (HUMANO), sem mensagem automática.",
   "_lista_de_espera_ok": "Texto do Diego, 18/11 02h04Z: só o link do guia; o formulário está no fim do PDF (QR Code e botão).",
-  "_reativacao_outro": "Diego, 18/11 02h07Z: enviar uma vez a quem já disse que usa outro software (fila captacao/2026-11-18-retomada-outro-software.csv)."
+  "_reativacao_outro": "Diego, 18/11 02h07Z: enviar uma vez a quem já disse que usa outro software (fila captacao/2026-11-18-retomada-outro-software.csv).",
+  "_o_que_e": "Aprovado pelo Diego em 18/11 11h04 para a pergunta 'o que é o produto'."
 }
