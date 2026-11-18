@@ -360,16 +360,20 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .capa .para { margin-top:5mm; font-size:9pt; color:var(--moss); font-weight:700; }
 .capa .cfoto { display:block; width:100%; flex:1; min-height:0; object-fit:cover; object-position:center 35%; margin-top:14mm; }
 
-/* sumário: como num artigo */
-.sumario h2 { margin-top:24mm; font-size:26pt; }
-.slist { margin-top:9mm; border-top:.3mm solid var(--ink); padding-top:3mm; }
-.srow { display:grid; grid-template-columns:10mm auto 1fr 8mm; gap:2mm; align-items:baseline; padding:2.2mm 0; font-size:10pt; color:var(--ink); }
-.srow.c { margin-top:3.4mm; font-weight:700; }
-.srow.s { padding-left:10mm; grid-template-columns:10mm auto 1fr 8mm; color:var(--ink-2); font-size:9.6pt; }
-.srow .sn { color:var(--ink); }
-.srow i { border-bottom:.3mm dotted var(--border); margin-bottom:.8mm; }
+/* sumário: como num artigo, com as fontes da marca */
+.sumario h2 { margin-top:18mm; font-size:30pt; }
+.slist { margin-top:7mm; }
+.srow { display:grid; grid-template-columns:11mm auto 1fr 8mm; gap:2mm; align-items:baseline; color:var(--ink); }
+.srow.c { margin-top:5.6mm; padding-bottom:1.6mm; font-family:var(--serif); font-size:15pt; line-height:1.2; }
+.srow.c:first-child { margin-top:0; }
+.srow.c .sn, .srow.c .sp { font-family:var(--serif); }
+.srow.s { padding:1.3mm 0 1.3mm 11mm; font-family:var(--sans); font-size:9.6pt; font-weight:600; line-height:1.35; }
+.srow.s .sn { font-weight:500; color:var(--muted); }
+.srow.s .st small { display:block; font-weight:400; font-size:7.8pt; color:var(--muted); margin-top:.6mm; }
+.srow.s i { align-self:start; margin-top:3.4mm; }
+.srow.s .sp { align-self:start; }
+.srow i { border-bottom:.3mm dotted var(--border); margin-bottom:1mm; }
 .srow .sp { text-align:right; }
-.sumario .snota { margin-top:10mm; font-size:8.4pt; color:var(--muted); }
 
 /* texto corrido */
 .mais { margin-top:8mm; border-top:.3mm solid var(--ink); padding-top:4.4mm; max-width:176mm; }
@@ -492,19 +496,31 @@ P.append(f'''<section class="page capa" id="p1">
 </section>''')
 
 # 2 sumário ------------------------------------------------------------------------------------------
-SUM = [("1", "Tempo: a consulta que cabe na hora", 3, [("1.1", "A mensagem que confirma e adianta", 4), ("1.2", "O questionário que ela recebe", 5)]),
-       ("2", "Retenção: os momentos em que ela some", 6, [("2.1", "A primeira semana depois da consulta", 7), ("2.2", "Seis mensagens para copiar", 8)]),
-       ("3", "Atendimento: perguntas que fazem ela se sentir lembrada", 9, [("3.1", "O que perguntar em cada tempo", 10), ("3.2", "Antes de encerrar", 11)]),
-       ("4", "Conteúdo: o que muda no Instagram em 2027", 12, [("4.1", "Conteúdo que sai do consultório", 13)]),
-       ("5", "As quatro dores numa semana só", 14, []),
+SUM = [("1", "Tempo", 3, [
+           ("1.1", "A consulta que cabe na hora", 3, "Um lembrete na véspera tira 1 em cada 4 faltas · Quatro mudanças que devolvem tempo"),
+           ("1.2", "A mensagem que confirma e adianta", 4, "Cada parte da mensagem e por que ela está ali · Se ela não responder"),
+           ("1.3", "O questionário que ela recebe", 5, "Seis perguntas em três minutos · Ficha fechada em 10 minutos, para preencher")]),
+       ("2", "Retenção", 6, [
+           ("2.1", "Os momentos em que ela some", 6, "A curva de quem volta · Seis momentos para chegar antes"),
+           ("2.2", "A primeira semana depois da consulta", 7, "O resumo do dia 1 e o check-in do dia 7 · Se ela não responde"),
+           ("2.3", "Seis mensagens para copiar", 8, "Uma mensagem por momento, com botão para o WhatsApp · Por que funcionam")]),
+       ("3", "Atendimento", 9, [
+           ("3.1", "Perguntas que fazem ela se sentir lembrada", 9, "O que fica de uma consulta · Um retorno de 40 minutos em quatro tempos"),
+           ("3.2", "O que perguntar em cada tempo", 10, "Abrir, revisar, ajustar e fechar · Como anotar sem tirar o olho dela"),
+           ("3.3", "Antes de encerrar", 11, "A pergunta de checagem · Plano “se… então” · Fechamento em três linhas")]),
+       ("4", "Conteúdo", 12, [
+           ("4.1", "O que muda no Instagram em 2027", 12, "O novo Código de Ética · O que não postar e o que pede cuidado · O que fazer até janeiro"),
+           ("4.2", "Conteúdo que sai do consultório", 13, "Checklist antes de publicar · Uma tarde por semana · Seis pautas · De pergunta a post")]),
+       ("5", "Sua semana", 14, [
+           ("5.1", "As quatro dores numa semana só", 14, "Agenda de segunda a sexta · Para onde vão as 45 horas")]),
        ("", "Lista de espera", 15, [])]
-def _l(n, t, pg, cls):
-    return f'<a class="srow {cls}" href="#p{pg}"><span class="sn">{n}</span><span class="st">{t}</span><i></i><span class="sp">{pg}</span></a>'
-linhas = "".join(_l(n, t, pg, "c") + "".join(_l(n2, t2, pg2, "s") for n2, t2, pg2 in sub) for n, t, pg, sub in SUM)
+linhas = "".join(
+    f'<a class="srow c" href="#p{pg}"><span class="sn">{n}</span><span class="st">{t}</span><i></i><span class="sp">{pg}</span></a>'
+    + "".join(f'<a class="srow s" href="#p{pg2}"><span class="sn">{n2}</span><span class="st">{t2}<small>{d2}</small></span><i></i><span class="sp">{pg2}</span></a>' for n2, t2, pg2, d2 in sub)
+    for n, t, pg, sub in SUM)
 P.append(f'''<section class="page sumario" id="p2">{L}
   <h2>Sumário</h2>
   <div class="slist">{linhas}</div>
-  <p class="snota">Toque num capítulo para ir direto. Em cada página, o link “Sumário” no rodapé volta para cá.</p>
   {foot("Sumário", 2)}
 </section>''')
 
