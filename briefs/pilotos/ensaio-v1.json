@@ -1,0 +1,109 @@
+{
+ "serie": "A paciente que para",
+ "example": true,
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "papel",
+   "titulo": "A paciente parou no dia 12.\nVocê fica sabendo\n[[em que dia?]]"
+  },
+  {
+   "t": "lado",
+   "lado": "esq",
+   "cinza": "Dia 1.",
+   "texto": "Ela sai da consulta com o plano na mão.",
+   "apoio": "O retorno fica de ela marcar daqui a dois meses.",
+   "foto": "assets/acervo/foto/pexels/8478401-2160.jpg",
+   "foco": "50% 40%",
+   "trilho": "dia 1 · consulta"
+  },
+  {
+   "t": "frase",
+   "texto": "A semana aperta {{assets/acervo/foto/pexels/6823398-2160.jpg|50% 70%}}.\nEla sai do plano {{assets/acervo/foto/pexels/4061622-2160.jpg|50% 50%}}\numa vez, depois outra.",
+   "cinza": "Dia 12.",
+   "apoio": "E desanima.",
+   "trilho": "dia 12 · ela para",
+   "para": true
+  },
+  {
+   "t": "objeto",
+   "cinza": "Dia 30.",
+   "texto": "A conversa ainda está parada aqui.",
+   "trilho": "dia 30 · 18 dias sem notícia"
+  },
+  {
+   "t": "faixas",
+   "fotos": [
+    [
+     "assets/acervo/foto/pexels/5824550-2160.jpg",
+     "50% 55%"
+    ],
+    [
+     "assets/acervo/foto/pexels/11989314-2160.jpg",
+     "50% 45%"
+    ],
+    [
+     "assets/acervo/foto/pexels/6999652-2160.jpg",
+     "40% 75%"
+    ]
+   ],
+   "cinza": "Dia 60.",
+   "texto": "O dia de marcar o retorno passa. Ela não marca, e nada avisa.",
+   "trilho": "dia 60 · 48 dias sem notícia"
+  },
+  {
+   "t": "caso",
+   "cinza": "Dia 90.",
+   "texto": "No fechamento do mês, o nome dela aparece na planilha de retornos.",
+   "numero": "78",
+   "unidade": "dias",
+   "legenda": "entre ela parar e a notícia chegar a você",
+   "trilho": "dia 90 · você fica sabendo",
+   "linhas": [
+    [
+     "dia 1",
+     "Consulta, plano na mão"
+    ],
+    [
+     "dia 12",
+     "Ela sai do plano e para",
+     true
+    ],
+    [
+     "dia 30",
+     "WhatsApp parado desde o dia 1"
+    ],
+    [
+     "dia 60",
+     "O retorno não é marcado"
+    ],
+    [
+     "dia 90",
+     "O nome aparece na planilha"
+    ]
+   ]
+  },
+  {
+   "t": "fim",
+   "cinza": "E na sua rotina,",
+   "texto": "em que dia você fica sabendo?",
+   "cta": "Comenta o dia."
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Retorno de nutricionista: a paciente para o plano e a notícia demora a chegar.\n\nEla sai da consulta com o plano na mão e fica de marcar o retorno dali a dois meses. No dia 12, a semana aperta e ela desanima. A conversa no WhatsApp continua parada no \"obrigada, vou seguir certinho\".\n\nO dia de marcar o retorno passa. Ela não marca, e nada avisa. No fechamento do mês, o nome dela aparece na planilha de retornos, 78 dias depois de ela ter parado.\n\nOs dias deste carrossel são de uma cena de exemplo, montada a partir do que nutricionistas contam nas conversas com a gente.\n\nE na sua rotina, em que dia você fica sabendo? Comenta o dia.",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoclinica",
+   "#consultoriodenutricao",
+   "#acompanhamentonutricional",
+   "#rotinadenutricionista"
+  ],
+  "alt": "Carrossel de sete slides em preto e branco. Capa: a paciente parou no dia 12, você fica sabendo em que dia? Depois: dia 1, ela sai da consulta pela porta, com o plano na mão; dia 12, a semana aperta e ela sai do plano; dia 30, o WhatsApp parado no obrigada, vou seguir certinho; dia 60, o retorno passa; dia 90, uma ficha com o número 78 e a linha do tempo. Uma linha fina atravessa os slides com os dias. Fim: em que dia você fica sabendo? Comenta o dia."
+ }
+}

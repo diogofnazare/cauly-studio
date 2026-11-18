@@ -1,0 +1,7 @@
+1 {'titulo': 'A paciente parou no dia 12.\nVocê fica sabendo\n[[em que dia?]]'}
+2 {'cinza': 'Dia 1.', 'texto': 'Ela sai da consulta com o plano na mão.', 'apoio': 'O retorno fica de ela marcar daqui a dois meses.', 'trilho': 'dia 1 · consulta'}
+3 {'texto': 'A semana aperta {{assets/acervo/foto/pexels/6823398-2160.jpg|50% 70%}}.\nEla sai do plano {{assets/acervo/foto/pexels/4061622-2160.jpg|50% 50%}}\numa vez, depois outra.', 'cinza': 'Dia 12.', 'apoio': 'E desanima.', 'trilho': 'dia 12 · ela para'}
+4 {'cinza': 'Dia 30.', 'texto': 'A conversa parou aqui.', 'trilho': 'dia 30 · 18 dias sem notícia'}
+5 {'cinza': 'Dia 60.', 'texto': 'O dia de marcar o retorno passa. Ela não marca, e nada avisa.', 'trilho': 'dia 60 · 48 dias'}
+6 {'cinza': 'Dia 90.', 'texto': 'No fechamento do mês, o nome dela aparece na planilha.', 'numero': '78', 'unidade': 'dias', 'legenda': 'entre ela parar e você saber', 'trilho': 'dia 90 · você fica sabendo', 'linhas': [['dia 1', 'Consulta, plano na mão'], ['dia 12', 'Ela sai do plano e para', True], ['dia 30', 'Última mensagem no WhatsApp'], ['dia 60', 'O retorno não é marcado'], ['dia 90', 'O nome aparece na planilha']]}
+7 {'cinza': 'E na sua rotina,', 'texto': 'em que dia isso aparece?', 'cta': 'Comenta o dia.'}
