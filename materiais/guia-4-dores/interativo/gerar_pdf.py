@@ -360,17 +360,18 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .capa .para { margin-top:5mm; font-size:9pt; color:var(--moss); font-weight:700; }
 .capa .cfoto { display:block; width:100%; flex:1; min-height:0; object-fit:cover; object-position:center 35%; margin-top:14mm; }
 
-/* sumário */
-.sumario h2 { margin-top:34mm; font-size:40pt; }
-.slist { margin-top:14mm; }
-.srow { display:grid; grid-template-columns:14mm auto 1fr 10mm; gap:4mm; align-items:baseline; padding:5.4mm 0; border-bottom:.25mm solid var(--line); }
-.srow:first-child { border-top:.3mm solid var(--ink); }
-.srow .sn { font-size:8pt; font-weight:700; color:var(--muted); letter-spacing:1pt; }
-.srow .st { font-family:var(--serif); font-size:17pt; line-height:1.15; }
-.srow .st small { display:block; font-family:var(--sans); font-size:6.8pt; font-weight:700; letter-spacing:1.4pt; text-transform:uppercase; color:var(--moss); margin-bottom:1mm; }
-.srow i { border-bottom:.3mm dotted var(--border); align-self:end; margin-bottom:1.6mm; }
-.srow .sp { text-align:right; font-family:var(--serif); font-size:15pt; }
-.snota { margin-top:8mm; font-size:8.4pt; color:var(--muted); }
+/* sumário: página escura */
+.sumario { background:var(--night); color:#FFFFFF; display:flex; flex-direction:column; }
+.sumario h2 { margin-top:26mm; font-size:44pt; color:#FFFFFF; }
+.slist { margin-top:12mm; flex:1; display:flex; flex-direction:column; margin-bottom:16mm; }
+.srow { flex:1; display:grid; grid-template-columns:30mm 1fr 8mm; gap:4mm; align-items:center; border-top:.25mm solid rgba(255,255,255,.22); }
+.srow:last-child { border-bottom:.25mm solid rgba(255,255,255,.22); }
+.srow .sp { font-family:var(--serif); font-size:34pt; line-height:1; color:#FFFFFF; }
+.srow .st { font-family:var(--serif); font-size:20pt; line-height:1.15; color:#FFFFFF; }
+.srow .st small { display:block; font-family:var(--sans); font-size:7.2pt; font-weight:700; letter-spacing:1.6pt; text-transform:uppercase; color:#A9AEA4; margin-bottom:1.6mm; }
+.srow .sa { color:#FFFFFF; font-size:13pt; justify-self:end; }
+.sumario .snota { position:absolute; left:17mm; bottom:20mm; font-size:8pt; color:#A9AEA4; }
+.sumario .foot { color:#A9AEA4; }
 
 /* texto corrido */
 .mais { margin-top:8mm; border-top:.3mm solid var(--ink); padding-top:4.4mm; max-width:176mm; }
@@ -386,11 +387,42 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .tx4 b { font-size:8.6pt; display:block; }
 .tx4 p { font-size:8.2pt; line-height:1.45; color:var(--ink-2); margin-top:1mm; }
 
+/* paleta: preto e branco como base, verde só no destaque */
+.kick, .linha small, .fichab .fg small, .msg .q2, .pautas small, .dica2 small, .nota small, .trilho .bar small { color:var(--muted); }
+.kick { color:var(--ink-2); }
+.preencha { background:var(--mist); color:var(--ink); }
+.bolha, .msg .q2 .bolha { background:var(--mist); color:var(--ink); }
+.bolha u, .monte b, .fecha3 div small b { background:var(--ink); }
+.navi a.on { background:var(--ink); border-color:var(--ink); }
+.wa-btn, .enviar { background:var(--ink); }
+h3 .ic, .fala b .ic, .fala p .ic, .trilho .bar div .ic, .q .file .ic, .ag-top b .ic, .regras li .ic { color:var(--ink); }
+.trilho .bar div { background:var(--mist); }
+.trilho .bar div.hl { background:var(--ink); color:#FFFFFF; } .trilho .bar div.hl .ic { color:#FFFFFF; }
+.dica2, .quote { border-left-color:var(--ink); }
+.linha .m .bolha { border-color:var(--line); }
+.linha .m.alerta .bolha { background:var(--ink); border-color:var(--ink); color:#FFFFFF; }
+.check .box { border-color:var(--ink); }
+.q label u, .nota .se { color:var(--ink); }
+.q .chips span.on { background:var(--ink); color:#FFFFFF; border-color:var(--ink); }
+.prog div i { background:var(--ink); }
+.slider::before { background:linear-gradient(90deg,var(--ink) 0 60%, var(--pill) 60% 100%); } .slider i { border-color:var(--ink); }
+.form .ft { border-top-color:var(--ink); }
+.prazo .data, .porque .pk b { color:var(--ink); }
+.dh4 em, .chart .ct h4 em { color:var(--moss); }
+.chart.c1 .ct h4 { font-size:13pt; }
+/* grifo: fundo preto e letra branca nos títulos; verde só na capa */
+h2 { line-height:1.16; }
+.trilho .bar div.hl small { color:#FFFFFF; opacity:.75; }
+.ev.at { background:var(--ink); } .ev.wa { background:var(--moss); } .ev.pr { background:var(--border); } .ev.co { background:var(--pill); }
+.fecho h2 { line-height:1.16; }
+h2 em { background:var(--ink); color:#FFFFFF; padding:0 .14em .04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.capa h1 em { color:#FFFFFF; background:var(--moss); padding:0 .12em .04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+
 /* fecho */
 .fecho { background:var(--night); color:#FFFFFF; display:flex; flex-direction:column; }
 .fecho .lockup span { color:#FFFFFF; }
 .fecho h2 { font-size:34pt; margin-top:30mm; max-width:170mm; color:#FFFFFF; }
-.fecho h2 em { color:var(--soft); }
+.fecho h2 em { color:#FFFFFF; background:var(--moss); padding:0 .12em .04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 .fecho .lead { font-size:11.4pt; max-width:150mm; margin-top:6mm; color:#D8D5CC; }
 .fecho .pilares { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:12mm; }
 .fecho .pilares div { border-top:.35mm solid rgba(255,255,255,.5); padding-top:3mm; font-size:8.8pt; line-height:1.4; color:#FFFFFF; }
@@ -463,9 +495,9 @@ P.append(f'''<section class="page capa" id="p1">
 SUM = [("Tempo", "A consulta que cabe na hora", 3), ("Retenção", "Os momentos em que ela some", 6),
        ("Atendimento", "Perguntas que fazem ela se sentir lembrada", 9), ("Conteúdo", "O que muda no Instagram em 2027", 12),
        ("Sua semana", "As quatro dores numa semana só", 14)]
-linhas = "".join(f'<a class="srow" href="#p{pg}"><span class="sn">{n + 1:02d}</span><span class="st"><small>{c}</small>{t}</span><i></i><span class="sp">{pg:02d}</span></a>'
+linhas = "".join(f'<a class="srow" href="#p{pg}"><span class="sp">{pg:02d}</span><span class="st"><small>{n + 1:02d} · {c}</small>{t}</span><span class="sa">{ic("arrow-right")}</span></a>'
                  for n, (c, t, pg) in enumerate(SUM))
-P.append(f'''<section class="page sumario" id="p2">{L}
+P.append(f'''<section class="page sumario" id="p2">{L.replace("logo.png", "logo-claro.png")}
   <h2>Sumário</h2>
   <div class="slist">{linhas}</div>
   <p class="snota">Toque num capítulo para ir direto. Em cada página, o link “Sumário” no rodapé volta para cá.</p>
@@ -815,7 +847,7 @@ hrs = "".join(f'<span style="top:{(h - H0) * PX}mm">{h}h</span>' for h in range(
 sub = ["gestão", "atende", "planos", "atende", "planos"]
 dh = "".join(f'<div class="dh">{d}<span>{s}</span></div>' for d, s in zip(DIAS, sub))
 titulo_ag = f"Agenda da semana · {e(NOME)}" if NOME else "Agenda da semana"
-HR = [("Atender", 14, "#606A57"), ("Planos", 11.5, "#DDE3D7"), ("Gestão e retenção", 8, "#697064"), ("WhatsApp", 7.5, "#20231E"), ("Conteúdo", 4, "#D8D5CC")]
+HR = [("Atender", 14, "#000000"), ("Planos", 11.5, "#D8D5CC"), ("Gestão e retenção", 8, "#697064"), ("WhatsApp", 7.5, "#606A57"), ("Conteúdo", 4, "#EDF0E8")]
 tot = sum(h for _, h, _ in HR)
 ac, arcs = 0, ""
 R, C = 40, 2 * 3.14159265 * 40
@@ -826,7 +858,7 @@ for _, h, c in HR:
 lg = "".join(f'<div><i style="background:{c}"></i><span>{n}</span><b>{str(h).replace(".", ",")}h</b></div>' for n, h, c in HR)
 P.append(f'''<section class="page" id="p9">{top(4, "Sua semana", "calendar-days")}
   <h2>As quatro dores numa <em>semana só</em></h2>
-  <p class="lead">Exemplo para quem atende terça e quinta: os planos no dia seguinte a cada atendimento, o WhatsApp em duas janelas e uma manhã para conteúdo.</p>
+  <p class="lead">Juntando os quatro capítulos, esta é uma semana possível para quem atende terça e quinta. Os planos ficam para o dia seguinte a cada atendimento, o WhatsApp tem duas janelas por dia e o conteúdo ganha uma manhã só dele.</p>
   <div class="agenda"><div class="ag-top"><b>{ic("calendar-days")}{titulo_ag}</b><span>consultas de 50 min + 10 min de ficha</span></div>
     <div class="ag"><div class="dh"></div>{dh}<div class="hrs">{hrs}</div>{"".join(cols)}</div>
   </div>

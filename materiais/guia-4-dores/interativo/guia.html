@@ -307,17 +307,18 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .capa .para { margin-top:5mm; font-size:9pt; color:var(--moss); font-weight:700; }
 .capa .cfoto { display:block; width:100%; flex:1; min-height:0; object-fit:cover; object-position:center 35%; margin-top:14mm; }
 
-/* sumário */
-.sumario h2 { margin-top:34mm; font-size:40pt; }
-.slist { margin-top:14mm; }
-.srow { display:grid; grid-template-columns:14mm auto 1fr 10mm; gap:4mm; align-items:baseline; padding:5.4mm 0; border-bottom:.25mm solid var(--line); }
-.srow:first-child { border-top:.3mm solid var(--ink); }
-.srow .sn { font-size:8pt; font-weight:700; color:var(--muted); letter-spacing:1pt; }
-.srow .st { font-family:var(--serif); font-size:17pt; line-height:1.15; }
-.srow .st small { display:block; font-family:var(--sans); font-size:6.8pt; font-weight:700; letter-spacing:1.4pt; text-transform:uppercase; color:var(--moss); margin-bottom:1mm; }
-.srow i { border-bottom:.3mm dotted var(--border); align-self:end; margin-bottom:1.6mm; }
-.srow .sp { text-align:right; font-family:var(--serif); font-size:15pt; }
-.snota { margin-top:8mm; font-size:8.4pt; color:var(--muted); }
+/* sumário: página escura */
+.sumario { background:var(--night); color:#FFFFFF; display:flex; flex-direction:column; }
+.sumario h2 { margin-top:26mm; font-size:44pt; color:#FFFFFF; }
+.slist { margin-top:12mm; flex:1; display:flex; flex-direction:column; margin-bottom:16mm; }
+.srow { flex:1; display:grid; grid-template-columns:30mm 1fr 8mm; gap:4mm; align-items:center; border-top:.25mm solid rgba(255,255,255,.22); }
+.srow:last-child { border-bottom:.25mm solid rgba(255,255,255,.22); }
+.srow .sp { font-family:var(--serif); font-size:34pt; line-height:1; color:#FFFFFF; }
+.srow .st { font-family:var(--serif); font-size:20pt; line-height:1.15; color:#FFFFFF; }
+.srow .st small { display:block; font-family:var(--sans); font-size:7.2pt; font-weight:700; letter-spacing:1.6pt; text-transform:uppercase; color:#A9AEA4; margin-bottom:1.6mm; }
+.srow .sa { color:#FFFFFF; font-size:13pt; justify-self:end; }
+.sumario .snota { position:absolute; left:17mm; bottom:20mm; font-size:8pt; color:#A9AEA4; }
+.sumario .foot { color:#A9AEA4; }
 
 /* texto corrido */
 .mais { margin-top:8mm; border-top:.3mm solid var(--ink); padding-top:4.4mm; max-width:176mm; }
@@ -333,11 +334,42 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .tx4 b { font-size:8.6pt; display:block; }
 .tx4 p { font-size:8.2pt; line-height:1.45; color:var(--ink-2); margin-top:1mm; }
 
+/* paleta: preto e branco como base, verde só no destaque */
+.kick, .linha small, .fichab .fg small, .msg .q2, .pautas small, .dica2 small, .nota small, .trilho .bar small { color:var(--muted); }
+.kick { color:var(--ink-2); }
+.preencha { background:var(--mist); color:var(--ink); }
+.bolha, .msg .q2 .bolha { background:var(--mist); color:var(--ink); }
+.bolha u, .monte b, .fecha3 div small b { background:var(--ink); }
+.navi a.on { background:var(--ink); border-color:var(--ink); }
+.wa-btn, .enviar { background:var(--ink); }
+h3 .ic, .fala b .ic, .fala p .ic, .trilho .bar div .ic, .q .file .ic, .ag-top b .ic, .regras li .ic { color:var(--ink); }
+.trilho .bar div { background:var(--mist); }
+.trilho .bar div.hl { background:var(--ink); color:#FFFFFF; } .trilho .bar div.hl .ic { color:#FFFFFF; }
+.dica2, .quote { border-left-color:var(--ink); }
+.linha .m .bolha { border-color:var(--line); }
+.linha .m.alerta .bolha { background:var(--ink); border-color:var(--ink); color:#FFFFFF; }
+.check .box { border-color:var(--ink); }
+.q label u, .nota .se { color:var(--ink); }
+.q .chips span.on { background:var(--ink); color:#FFFFFF; border-color:var(--ink); }
+.prog div i { background:var(--ink); }
+.slider::before { background:linear-gradient(90deg,var(--ink) 0 60%, var(--pill) 60% 100%); } .slider i { border-color:var(--ink); }
+.form .ft { border-top-color:var(--ink); }
+.prazo .data, .porque .pk b { color:var(--ink); }
+.dh4 em, .chart .ct h4 em { color:var(--moss); }
+.chart.c1 .ct h4 { font-size:13pt; }
+/* grifo: fundo preto e letra branca nos títulos; verde só na capa */
+h2 { line-height:1.16; }
+.trilho .bar div.hl small { color:#FFFFFF; opacity:.75; }
+.ev.at { background:var(--ink); } .ev.wa { background:var(--moss); } .ev.pr { background:var(--border); } .ev.co { background:var(--pill); }
+.fecho h2 { line-height:1.16; }
+h2 em { background:var(--ink); color:#FFFFFF; padding:0 .14em .04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.capa h1 em { color:#FFFFFF; background:var(--moss); padding:0 .12em .04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+
 /* fecho */
 .fecho { background:var(--night); color:#FFFFFF; display:flex; flex-direction:column; }
 .fecho .lockup span { color:#FFFFFF; }
 .fecho h2 { font-size:34pt; margin-top:30mm; max-width:170mm; color:#FFFFFF; }
-.fecho h2 em { color:var(--soft); }
+.fecho h2 em { color:#FFFFFF; background:var(--moss); padding:0 .12em .04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 .fecho .lead { font-size:11.4pt; max-width:150mm; margin-top:6mm; color:#D8D5CC; }
 .fecho .pilares { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:12mm; }
 .fecho .pilares div { border-top:.35mm solid rgba(255,255,255,.5); padding-top:3mm; font-size:8.8pt; line-height:1.4; color:#FFFFFF; }
@@ -357,9 +389,9 @@ h3 .ic { font-size:11pt; color:var(--moss); }
     
   </div>
   <img class="cfoto" src="capa.jpg" alt="">
-</section><section class="page sumario" id="p2"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div>
+</section><section class="page sumario" id="p2"><div class="lockup"><img src="logo-claro.png" alt=""><span>Cauly</span></div>
   <h2>Sumário</h2>
-  <div class="slist"><a class="srow" href="#p3"><span class="sn">01</span><span class="st"><small>Tempo</small>A consulta que cabe na hora</span><i></i><span class="sp">03</span></a><a class="srow" href="#p6"><span class="sn">02</span><span class="st"><small>Retenção</small>Os momentos em que ela some</span><i></i><span class="sp">06</span></a><a class="srow" href="#p9"><span class="sn">03</span><span class="st"><small>Atendimento</small>Perguntas que fazem ela se sentir lembrada</span><i></i><span class="sp">09</span></a><a class="srow" href="#p12"><span class="sn">04</span><span class="st"><small>Conteúdo</small>O que muda no Instagram em 2027</span><i></i><span class="sp">12</span></a><a class="srow" href="#p14"><span class="sn">05</span><span class="st"><small>Sua semana</small>As quatro dores numa semana só</span><i></i><span class="sp">14</span></a></div>
+  <div class="slist"><a class="srow" href="#p3"><span class="sp">03</span><span class="st"><small>01 · Tempo</small>A consulta que cabe na hora</span><span class="sa"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a><a class="srow" href="#p6"><span class="sp">06</span><span class="st"><small>02 · Retenção</small>Os momentos em que ela some</span><span class="sa"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a><a class="srow" href="#p9"><span class="sp">09</span><span class="st"><small>03 · Atendimento</small>Perguntas que fazem ela se sentir lembrada</span><span class="sa"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a><a class="srow" href="#p12"><span class="sp">12</span><span class="st"><small>04 · Conteúdo</small>O que muda no Instagram em 2027</span><span class="sa"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a><a class="srow" href="#p14"><span class="sp">14</span><span class="st"><small>05 · Sua semana</small>As quatro dores numa semana só</span><span class="sa"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a></div>
   <p class="snota">Toque num capítulo para ir direto. Em cada página, o link “Sumário” no rodapé volta para cá.</p>
   <div class="foot"><a href="#p2"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 18-6-6 6-6" /> </svg>Sumário</a><span>Sumário · 02 / 15</span></div>
 </section><section class="page" id="p3"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><div style="display:flex;gap:4mm;align-items:center"><span class="kick"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg>01 · Tempo</span><span class="navi"><a href="#p3" class="on">1</a><a href="#p6" class="">2</a><a href="#p9" class="">3</a><a href="#p12" class="">4</a></span></div></div>
@@ -587,13 +619,13 @@ Se algo não couber na semana, me conta que a gente ajusta.<span class="t">18:30
   <div class="foot"><a href="#p2"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 18-6-6 6-6" /> </svg>Sumário</a><span>Conteúdo · 13 / 15</span></div>
 </section><section class="page" id="p14"><div class="top"><div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div><div style="display:flex;gap:4mm;align-items:center"><span class="kick"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg>04 · Sua semana</span><span class="navi"><a href="#p3" class="">1</a><a href="#p6" class="">2</a><a href="#p9" class="">3</a><a href="#p12" class="on">4</a></span></div></div>
   <h2>As quatro dores numa <em>semana só</em></h2>
-  <p class="lead">Exemplo para quem atende terça e quinta: os planos no dia seguinte a cada atendimento, o WhatsApp em duas janelas e uma manhã para conteúdo.</p>
+  <p class="lead">Juntando os quatro capítulos, esta é uma semana possível para quem atende terça e quinta. Os planos ficam para o dia seguinte a cada atendimento, o WhatsApp tem duas janelas por dia e o conteúdo ganha uma manhã só dele.</p>
   <div class="agenda"><div class="ag-top"><b><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg>Agenda da semana</b><span>consultas de 50 min + 10 min de ficha</span></div>
     <div class="ag"><div class="dh"></div><div class="dh">Seg<span>gestão</span></div><div class="dh">Ter<span>atende</span></div><div class="dh">Qua<span>planos</span></div><div class="dh">Qui<span>atende</span></div><div class="dh">Sex<span>planos</span></div><div class="hrs"><span style="top:0.0mm">8h</span><span style="top:11.6mm">9h</span><span style="top:23.2mm">10h</span><span style="top:34.8mm">11h</span><span style="top:46.4mm">12h</span><span style="top:58.0mm">13h</span><span style="top:69.6mm">14h</span><span style="top:81.2mm">15h</span><span style="top:92.8mm">16h</span><span style="top:104.39999999999999mm">17h</span><span style="top:116.0mm">18h</span></div><div class="col" style="height:116.0mm;background:repeating-linear-gradient(180deg,var(--line) 0 .2mm,transparent .2mm 11.6mm)"><div class="ev al" style="top:46.7mm;height:13.7mm"><b>Almoço</b></div><div class="ev wa" style="top:61.2mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev wa" style="top:110.5mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev ge" style="top:0.3mm;height:22.4mm"><b>Gestão</b>agenda, cobranças</div><div class="ev co" style="top:23.5mm;height:22.4mm"><b>Gravar conteúdo</b>os posts da semana</div><div class="ev co" style="top:69.9mm;height:22.4mm"><b>Editar conteúdo</b>cortar, legendar, agendar</div><div class="ev ge" style="top:93.1mm;height:16.6mm"><b>Comentários e directs</b></div></div><div class="col" style="height:116.0mm;background:repeating-linear-gradient(180deg,var(--line) 0 .2mm,transparent .2mm 11.6mm)"><div class="ev al" style="top:46.7mm;height:13.7mm"><b>Almoço</b></div><div class="ev wa" style="top:61.2mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev wa" style="top:110.5mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev at" style="top:0.3mm;height:45.6mm"><b>Consultas</b>4 · 50 min + ficha</div><div class="ev at" style="top:69.9mm;height:34.0mm"><b>Consultas</b>3 · 50 min + ficha</div><div class="ev ge" style="top:104.7mm;height:5.0mm"><b>Fichas</b></div></div><div class="col" style="height:116.0mm;background:repeating-linear-gradient(180deg,var(--line) 0 .2mm,transparent .2mm 11.6mm)"><div class="ev al" style="top:46.7mm;height:13.7mm"><b>Almoço</b></div><div class="ev wa" style="top:61.2mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev wa" style="top:110.5mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev pr" style="top:0.3mm;height:34.0mm"><b>Montar os planos</b>de terça</div><div class="ev pr" style="top:35.1mm;height:10.8mm"><b>Enviar os planos</b>com um áudio curto</div><div class="ev pr" style="top:69.9mm;height:39.8mm"><b>Planos e ajustes</b>retornos da semana</div></div><div class="col" style="height:116.0mm;background:repeating-linear-gradient(180deg,var(--line) 0 .2mm,transparent .2mm 11.6mm)"><div class="ev al" style="top:46.7mm;height:13.7mm"><b>Almoço</b></div><div class="ev wa" style="top:61.2mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev wa" style="top:110.5mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev at" style="top:0.3mm;height:45.6mm"><b>Consultas</b>4 · 50 min + ficha</div><div class="ev at" style="top:69.9mm;height:34.0mm"><b>Consultas</b>3 · 50 min + ficha</div><div class="ev ge" style="top:104.7mm;height:5.0mm"><b>Fichas</b></div></div><div class="col" style="height:116.0mm;background:repeating-linear-gradient(180deg,var(--line) 0 .2mm,transparent .2mm 11.6mm)"><div class="ev al" style="top:46.7mm;height:13.7mm"><b>Almoço</b></div><div class="ev wa" style="top:61.2mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev wa" style="top:110.5mm;height:5.0mm"><b>WhatsApp</b></div><div class="ev pr" style="top:0.3mm;height:34.0mm"><b>Montar os planos</b>de quinta</div><div class="ev pr" style="top:35.1mm;height:10.8mm"><b>Enviar os planos</b></div><div class="ev ge" style="top:69.9mm;height:39.8mm"><b>Retenção e fechamento</b>quem está sumindo, recibos</div></div></div>
   </div>
   <div class="semana">
-    <div class="donut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#606A57" stroke-width="16" stroke-dasharray="76.99 251.33" stroke-dashoffset="0.00" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#DDE3D7" stroke-width="16" stroke-dasharray="63.03 251.33" stroke-dashoffset="-78.19" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#697064" stroke-width="16" stroke-dasharray="43.48 251.33" stroke-dashoffset="-142.42" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#20231E" stroke-width="16" stroke-dasharray="40.69 251.33" stroke-dashoffset="-187.10" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#D8D5CC" stroke-width="16" stroke-dasharray="21.14 251.33" stroke-dashoffset="-228.99" transform="rotate(-90 50 50)"/></svg><div class="c"><b>45h</b><span>na semana</span></div></div>
-    <div><h4 class="dh4">Das 45 horas, <em>14 são de consulta</em>. As outras 31 fazem a consulta funcionar.</h4><div class="lg2" style="margin-top:2.6mm"><div><i style="background:#606A57"></i><span>Atender</span><b>14h</b></div><div><i style="background:#DDE3D7"></i><span>Planos</span><b>11,5h</b></div><div><i style="background:#697064"></i><span>Gestão e retenção</span><b>8h</b></div><div><i style="background:#20231E"></i><span>WhatsApp</span><b>7,5h</b></div><div><i style="background:#D8D5CC"></i><span>Conteúdo</span><b>4h</b></div></div></div>
+    <div class="donut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#000000" stroke-width="16" stroke-dasharray="76.99 251.33" stroke-dashoffset="0.00" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#D8D5CC" stroke-width="16" stroke-dasharray="63.03 251.33" stroke-dashoffset="-78.19" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#697064" stroke-width="16" stroke-dasharray="43.48 251.33" stroke-dashoffset="-142.42" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#606A57" stroke-width="16" stroke-dasharray="40.69 251.33" stroke-dashoffset="-187.10" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#EDF0E8" stroke-width="16" stroke-dasharray="21.14 251.33" stroke-dashoffset="-228.99" transform="rotate(-90 50 50)"/></svg><div class="c"><b>45h</b><span>na semana</span></div></div>
+    <div><h4 class="dh4">Das 45 horas, <em>14 são de consulta</em>. As outras 31 fazem a consulta funcionar.</h4><div class="lg2" style="margin-top:2.6mm"><div><i style="background:#000000"></i><span>Atender</span><b>14h</b></div><div><i style="background:#D8D5CC"></i><span>Planos</span><b>11,5h</b></div><div><i style="background:#697064"></i><span>Gestão e retenção</span><b>8h</b></div><div><i style="background:#606A57"></i><span>WhatsApp</span><b>7,5h</b></div><div><i style="background:#EDF0E8"></i><span>Conteúdo</span><b>4h</b></div></div></div>
   </div>
   <div class="monte">
     <div><b>1</b>Marque os dias em que você atende</div><div><b>2</b>No dia seguinte a cada um, um bloco para os planos</div>
