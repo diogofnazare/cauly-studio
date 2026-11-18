@@ -441,6 +441,23 @@ h2 { line-height:1.16; }
 .ev.at { background:var(--moss); color:#FFFFFF; } .ev.wa { background:var(--border); color:var(--ink); } .ev.pr { background:var(--soft); color:var(--ink); } .ev.co { background:var(--pill); } .ev.ge { background:#697064; color:#FFFFFF; }
 .fecho h2 { line-height:1.16; }
 h2 em, .capa h1 em { display:inline-block; font-style:normal; color:#FFFFFF; background:var(--moss); line-height:1; padding:.04em .16em .1em; border-radius:.14em; }
+
+/* menos ícones: só ficam nas réplicas (WhatsApp, formulário), nos gráficos e nos botões */
+.page .ic { display:none !important; }
+.phone .ic, .browser .ic, .wa-btn .ic, .fecho .btn .ic, .enviar .ic, .foot .ic { display:revert !important; }
+.passo { grid-template-columns:3.4mm 1fr; gap:2mm; }
+.bolha { width:1.5mm; height:1.5mm; border-radius:50%; background:var(--ink); margin-top:1.7mm; }
+.bolha:has(u) { width:auto; height:auto; background:none; border-radius:0; margin-top:0; }
+.bolha u { position:static; width:auto; height:auto; background:none; color:var(--ink); font-family:var(--serif); font-size:12pt; font-weight:400; line-height:1; display:block; }
+.passo:has(.bolha u) { grid-template-columns:5mm 1fr; }
+.linha .m .bolha { width:3mm; height:3mm; margin-top:0; border-radius:50%; background:#FFFFFF; border:.35mm solid var(--ink); }
+.linha .m.alerta .bolha { background:var(--moss); border-color:var(--moss); }
+.msg .q2 .bolha { display:none; }
+h3 { gap:0; }
+.bolha:has(u) { display:block; }
+.tarde div { grid-template-columns:3.4mm 1fr; align-items:start; }
+.tarde .bolha { width:1.5mm; height:1.5mm; margin-top:1.4mm; }
+.link2 .bolha { display:none; }
 /* capa como livro */
 .capa { position:relative; padding:0; display:block; background:#0E0E0E; color:#FFFFFF; overflow:hidden; }
 .capa .cfoto { position:absolute; left:0; right:0; bottom:0; top:auto; width:100%; height:66%; object-fit:cover; object-position:50% 40%; margin:0; filter:contrast(1.05); }
@@ -532,11 +549,6 @@ P.append(f'''<section class="page capa" id="p1">
     <h1><em>82 de cada 100</em> pacientes não chegam ao segundo retorno.</h1>
     <p class="csub">Como trazer a paciente de volta sem aumentar a sua jornada.</p>
     {para}
-  </div>
-  <div class="cbase">
-    <div><b>6</b><span>mensagens prontas para o WhatsApp</span></div>
-    <div><b>10</b><span>perguntas que fazem ela se sentir lembrada</span></div>
-    <div><b>1</b><span>semana montada para caber tudo</span></div>
   </div>
 </section>''')
 
