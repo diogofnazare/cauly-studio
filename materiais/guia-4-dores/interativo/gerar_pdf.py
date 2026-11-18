@@ -474,6 +474,7 @@ h3 { gap:0; }
 .hbn p { font-size:8.4pt; line-height:1.4; color:var(--ink-2); }
 .hb .src { display:block; margin-top:1.6mm; font-size:6.6pt; color:var(--muted); }
 .fecho.preto { background:#0E0E0E; }
+.fecho .form2 { margin-bottom:16mm; }
 /* capa como livro */
 .capa { position:relative; padding:0; display:block; background:#0E0E0E; color:#FFFFFF; overflow:hidden; }
 .capa .cfoto { position:absolute; left:0; right:0; bottom:0; top:auto; width:100%; height:66%; object-fit:cover; object-position:50% 40%; margin:0; filter:contrast(1.05); }
@@ -612,7 +613,7 @@ P.append(f'''<section class="page" id="p2">{top(1, "Tempo", "clock")}
   <div class="texto">
     <p class="forte">Uma mensagem no WhatsApp na véspera tira <strong>1 em cada 4 faltas</strong>. Leva cinco minutos para escrever, serve para todas as pacientes e, com um questionário de seis perguntas junto, faz ela chegar à consulta com metade da conversa pronta.</p>
   </div>
-  <div class="chart c2"><div class="ct"><h4>Com o lembrete, o risco de faltar cai <em>24%</em>.</h4><p>Risco de faltar à consulta, em índice: sem lembrete = 100.</p><span class="src">475 mil consultas em Buenos Aires. Ver referência 2.</span></div>
+  <div class="chart c2"><div class="ct"><h4>Com o lembrete, o risco de faltar cai <em>24%</em>.</h4><p>Risco de faltar à consulta, em índice: sem lembrete = 100.</p><span class="src">475 mil consultas analisadas. medRxiv, 2026.</span></div>
     <svg viewBox="0 0 400 128" class="cs">
       <text x="0" y="22" class="lb">Sem lembrete</text><rect x="0" y="30" width="330" height="26" rx="5" fill="#D8D5CC"/><text x="338" y="48" class="vl">100</text>
       <text x="0" y="82" class="lb">Lembrete por WhatsApp na véspera</text><rect x="0" y="90" width="250.8" height="26" rx="5" fill="#606A57"/><text x="258.8" y="108" class="vl m">76</text>
@@ -742,7 +743,7 @@ P.append(f'''<section class="page" id="p4b">{top(2, "Retenção", "repeat")}
 # 5 retenção: mensagens para copiar ---------------------------------------------------------------
 sig = f"\n{ASSINA}"
 MS = [
-  ("calendar-check", "Antes de ela sair", "Combinado então: nosso próximo encontro é dia 2, às 15h. É nele que a gente ajusta o que não coube na sua rotina.", "Fale na consulta e mande por escrito logo depois."),
+  ("calendar-check", "Antes de ela sair", "Combinado então: nosso próximo encontro é dia [dia], às [hora]. É nele que a gente ajusta o que não coube na sua rotina.", "Fale na consulta e mande por escrito logo depois."),
   ("file-text", "Dia seguinte", "[Nome], o resumo do que combinamos: 1) [meta 1] 2) [meta 2] 3) [meta 3]. Se algo não couber na semana, me conta que a gente ajusta antes do retorno." + sig, "Até 80% do que é dito na consulta pode ser esquecido."),
   ("message-circle", "Dia 7", "Oi, [nome]. Uma semana de plano: o que está sendo mais fácil e o que está pesando?", "Se ela mandar foto, responda a foto antes de qualquer outra coisa."),
   ("bell-ring", "Véspera do retorno", "Oi, [nome]. Amanhã às [hora] é o nosso retorno. Você se comprometeu a [meta dela]; traz como foi para a gente olhar junto.", "Use a meta com as palavras que ela usou."),
@@ -819,7 +820,7 @@ P.append(f'''<section class="page" id="p6b">{top(3, "Atendimento", "stethoscope"
 # 7 atendimento: checagem e se/então --------------------------------------------------------------
 SE = [("Uma situação concreta", "“Se eu chegar depois das 19h” funciona. “Se eu tiver fome” é vago demais para ela reconhecer na hora."),
       ("Uma ação só, que ela já sabe fazer", "“Como o lanche que deixei pronto.” Nada que dependa de comprar, cozinhar ou decidir no momento."),
-      ("Com as palavras dela", "Ela escreve, ou dita e você anota do jeito que ela falou. Plano escrito pela nutri vira regra; escrito por ela vira combinado.")]
+      ("Com as palavras dela", "Ela escreve, ou dita e você anota do jeito que ela falou. Plano escrito por você vira regra; escrito por ela vira combinado.")]
 se = "".join(f'<div><b>{t}</b><p>{d}</p></div>' for t, d in SE)
 f3 = "".join(f'<div><small><b>{k}</b>{t}</small><div class="ex">{x}</div></div>' for k, t, x in [(1, "O que muda a partir de amanhã: uma coisa só", "Levar o lanche da tarde pronto na bolsa."), (2, "O que ela vai observar até o retorno", "A fome na hora do jantar, de 0 a 10."), (3, "A data do próximo encontro, já marcada", "Quarta, 3 de dezembro, às 15h.")])
 P.append(f'''<section class="page" id="p7">{top(3, "Atendimento", "stethoscope")}
@@ -954,7 +955,7 @@ P.append(f'''<section class="page" id="p9">{top(4, "Sua semana", "calendar-days"
     <div><b>1</b>Marque os dias em que você atende</div><div><b>2</b>Um dia só para montar e enviar os planos</div>
     <div><b>3</b>Almoço e duas janelas fixas de WhatsApp</div><div><b>4</b>Gestão, retenção e conteúdo no que sobrar</div>
   </div>
-  <div class="foot"><a href="#p1">{ic("chevron-left")}Início</a><span><a href="{GUIA}" style="color:var(--moss);font-weight:700">Monte a sua com os seus dias na versão interativa {ic("external-link")}</a> · @@PG@@</span></div>
+  <div class="foot"><a href="#p1">{ic("chevron-left")}Início</a><span>Sua semana · @@PG@@</span></div>
 </section>''')
 
 # referências, como num artigo ---------------------------------------------------------------------
@@ -987,7 +988,6 @@ P.append(f'''<section class="page fecho preto" id="p10">{L.replace("logo.png", "
   <div class="form2"><div class="qr">{qr}</div>
     <div><h3>Entre na lista de espera</h3><p class="small" style="font-size:9pt; margin-top:2mm">Leva um minuto. Aponte a câmera para o código ou toque no botão. A gente avisa quando abrir para o seu software.</p>
       <a class="btn" href="{FORM}">Entrar na lista de espera{ic("arrow-right")}</a></div></div>
-  <div class="link2"><span class="bolha">{ic("mouse-pointer-click")}</span><span>Este guia também tem uma versão interativa, com botão de copiar em cada mensagem e a sua semana montada com os seus dias. <a href="{GUIA}">Abrir o guia interativo{ic("external-link")}</a></span></div>
   <div class="foot"><a href="#p1">{ic("chevron-left")}Início</a><span>cauly.co</span></div>
 </section>''')
 

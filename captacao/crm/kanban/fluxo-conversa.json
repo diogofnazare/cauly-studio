@@ -155,8 +155,8 @@
   },
   "links": {
     "guia_pdf": "",
-    "lista_de_espera": "",
-    "_nota": "Preencher quando o Diego subir o PDF no Drive (pasta Materiais Cauly) e publicar o formulário. Sem os dois links, quem usa outro software fica com o Diego."
+    "lista_de_espera": "https://docs.google.com/forms/d/1_MSA_NZD6dfOQrz9hs2GQ_FftaNhvjCLPTIQJ36oo1s/viewform",
+    "_nota": "Formulário da lista de espera preenchido em 18/11. Falta o link do PDF no Drive (Cauly - Guia 82 de cada 100.pdf); sem ele, quem usa outro software recebe o texto 'gostando'."
   },
   "abertura_software": "Oi, tudo bem? Separamos algo exclusivo para nutricionistas, mas antes preciso saber: qual software você usa hoje para prescrever?",
   "_nao_compareceu": "Desligado pelo Diego em 17/11: quem faltou à call é tratado no 1x1 (HUMANO), sem mensagem automática."

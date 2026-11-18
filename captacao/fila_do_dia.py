@@ -1,6 +1,9 @@
 """Monta a fila de novas abordagens do dia (meta: 160 enviadas; a fila leva 200 para cobrir ~20% de pulos).
 
-  python fila_do_dia.py [AAAA-MM-DD] [--n 200] [--bloco 100]
+  python fila_do_dia.py [AAAA-MM-DD] [--n 200] [--bloco 100]          # lista quente (A e B, usam o WebDiet)
+  python fila_do_dia.py [AAAA-MM-DD] --fria [--n 200] [--bloco 100]   # lista fria (E): abertura que pergunta o software
+
+Desde 18/11 (Diego): 200 quentes + 200 frias por dia útil, em filas separadas.
 
 Pega as próximas candidatas do grupo B (mesma ordem das rodadas 701-1001) que ainda não estão em nenhuma
 fila, em brutos/excluidas.txt ou no CRM. Grava AAAA-MM-DD-fila-INICIO-FIM.csv com a coluna bloco
@@ -43,7 +46,7 @@ def ja_usados():
     return usados, ultima
 
 
-def candidatas(usados):
+def candidatas(usados, fria=False):
     """Lista de 04/11 (só grupo B) e depois as listas novas (*candidatas-webdiet-v*.csv, da thread de leads):
     grupo A primeiro, depois os B; grupo C fica de fora; privados ("a verificar (privado)") vão para o fim."""
     vistos, abertos, privados = set(usados), [], []
@@ -63,22 +66,26 @@ def candidatas(usados):
             (privados if "privado" in r.get("verificacao", "").lower() else abertos).append(r)
     todos = abertos + privados
     todos.sort(key=lambda r: r.get("grupo", "")[:1] == "E")   # E (abertura nova) só depois de acabar A e B
-    return todos
+    if fria:
+        return [r for r in todos if r.get("grupo", "")[:1] == "E"]
+    return [r for r in todos if r.get("grupo", "")[:1] != "E"]
 
 
-def montar(dia, n=200, bloco=100):
+def montar(dia, n=200, bloco=100, fria=False):
     if dia.weekday() >= 5:
         sys.exit(f"{dia} é fim de semana: sem fila (o Diego não quer disparo no sábado ou domingo).")
     global HOJE
     HOJE = dia.isoformat()
     usados, ultima = ja_usados()
-    cand = candidatas(usados)
+    cand = candidatas(usados, fria)
     pega = cand[:n]
     if not pega:
         sys.exit("Acabaram as candidatas: é preciso uma nova coleta de perfis (thread Ampliar lista de leads WebDiet).")
     ini = ultima + 1
-    nome = os.path.join(AQUI, f"{dia.isoformat()}-fila-{ini}-{ini + len(pega) - 1}.csv")
-    if glob.glob(os.path.join(AQUI, f"{dia.isoformat()}-fila-*.csv")) and "--extra" not in sys.argv:
+    tipo = "fila-fria" if fria else "fila"
+    nome = os.path.join(AQUI, f"{dia.isoformat()}-{tipo}-{ini}-{ini + len(pega) - 1}.csv")
+    existe = [x for x in glob.glob(os.path.join(AQUI, f"{dia.isoformat()}-fila-*.csv")) if ("-fila-fria-" in x) == fria]
+    if existe and "--extra" not in sys.argv:
         sys.exit(f"Já existe fila para {dia}.")
     with open(nome, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
@@ -98,4 +105,4 @@ if __name__ == "__main__":
     dia = date.fromisoformat(a[0]) if a else date.today()
     n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 200
     b = int(sys.argv[sys.argv.index("--bloco") + 1]) if "--bloco" in sys.argv else 100
-    montar(dia, n, b)
+    montar(dia, n, b, "--fria" in sys.argv)
