@@ -1,4 +1,4 @@
-# Guia das 4 dores, versão PDF interativa (v5: capa com gancho, sumário, gráficos com a frase principal, só cores do brand book)
+# Guia das 4 dores, versão PDF interativa (v6: capa de livro, sumário enxuto, capítulos com texto corrido, 15 páginas)
 
 ```
 python3 gerar_pdf.py                         # monta guia.html

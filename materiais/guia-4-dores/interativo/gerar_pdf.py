@@ -352,37 +352,41 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .monte div { font-size:7.8pt; line-height:1.38; display:grid; grid-template-columns:5mm 1fr; gap:1.6mm; align-items:start; }
 .monte b { width:5mm; height:5mm; border-radius:50%; background:var(--moss); color:#FFFFFF; font-size:6.6pt; display:grid; place-items:center; }
 
-/* capa */
-.capa { display:flex; flex-direction:column; padding-top:15mm; }
-.capa h1 { font-size:52pt; line-height:1.02; letter-spacing:-.02em; margin-top:38mm; max-width:172mm; }
-.capa .cvis { margin-top:20mm; }
-.capa .cgr { display:block; width:100%; height:auto; }
-.capa .cleg { display:flex; justify-content:space-between; margin-top:4mm; font-size:9pt; color:var(--ink-2); }
-.capa .cleg span { display:flex; align-items:center; gap:2mm; }
-.capa .cleg b { font-family:var(--serif); font-weight:400; font-size:16pt; color:var(--ink); }
-.capa .cleg i { width:3.4mm; height:3.4mm; border-radius:50%; display:inline-block; }
-.capa .cleg i.s { background:var(--moss); } .capa .cleg i.o { border:.3mm solid var(--muted); }
-.capa .cbase { margin-top:auto; margin-bottom:12mm; border-top:.35mm solid var(--ink); padding-top:6mm; display:grid; grid-template-columns:1fr 62mm; gap:4mm 10mm; align-items:end; }
-.capa .cbase h2 { font-size:24pt; margin:0; grid-column:1 / -1; }
-.capa .cbase p { font-size:10.4pt; line-height:1.5; color:var(--ink-2); }
-.capa .cbase .para { grid-column:1; font-size:8.6pt; color:var(--moss); font-weight:700; }
-.capa .cgo { justify-self:end; display:inline-flex; align-items:center; gap:2mm; background:var(--ink); color:#FFFFFF; font-weight:700; font-size:9.4pt; padding:3mm 5.4mm; border-radius:8mm; }
+/* capa de livro */
+.capa { display:flex; flex-direction:column; padding:15mm 20mm 16mm; }
+.capa .chead { display:flex; justify-content:space-between; align-items:center; border-bottom:.3mm solid var(--ink); padding-bottom:4mm; }
+.capa .chead > span { font-size:7.6pt; letter-spacing:1.4pt; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.capa .cbody { margin-top:auto; margin-bottom:auto; }
+.capa h1 { font-size:58pt; line-height:1; letter-spacing:-.02em; margin-top:5mm; max-width:160mm; }
+.capa .csub { font-family:var(--serif); font-size:22pt; line-height:1.2; color:var(--moss); margin-top:5mm; max-width:150mm; }
+.capa .para { margin-top:8mm; font-size:9pt; color:var(--muted); font-weight:600; }
+.capa .cfoot { display:flex; justify-content:space-between; border-top:.3mm solid var(--ink); padding-top:4mm; font-size:7.6pt; letter-spacing:1.4pt; text-transform:uppercase; color:var(--muted); font-weight:600; }
 
 /* sumário */
-.sumario h2 { margin-top:16mm; font-size:34pt; }
-.slist { margin-top:8mm; border-top:.35mm solid var(--ink); }
-.srow { display:grid; grid-template-columns:22mm 1fr 24mm; gap:4mm; padding:5.2mm 0; border-bottom:.25mm solid var(--line); align-items:start; }
-.srow .sn { font-family:var(--serif); font-size:30pt; line-height:.9; color:var(--moss); }
-.srow small { display:flex; align-items:center; gap:1.6mm; font-size:7pt; font-weight:700; letter-spacing:1.4pt; text-transform:uppercase; color:var(--muted); }
-.srow b { display:block; font-family:var(--serif); font-weight:400; font-size:16pt; line-height:1.15; margin-top:1.2mm; }
-.srow p { font-size:9pt; line-height:1.45; color:var(--ink-2); margin-top:1.4mm; max-width:120mm; }
-.srow .sl { display:flex; flex-wrap:wrap; gap:1.4mm; margin-top:2.4mm; }
-.srow .sl span { font-size:7.2pt; font-weight:600; color:var(--moss); background:var(--soft); border-radius:3mm; padding:.8mm 2.4mm; }
-.srow .sp { justify-self:end; display:flex; align-items:center; gap:1.4mm; font-size:8pt; font-weight:700; color:var(--ink); margin-top:2mm; }
-.uso { margin-top:8mm; display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
-.uso > b { grid-column:1 / -1; font-size:7.4pt; letter-spacing:1.4pt; text-transform:uppercase; color:var(--muted); }
-.uso div { display:grid; grid-template-columns:9mm 1fr; gap:2.6mm; align-items:start; }
-.uso p { font-size:8.2pt; line-height:1.42; color:var(--ink-2); }
+.sumario h2 { margin-top:34mm; font-size:40pt; }
+.slist { margin-top:14mm; }
+.srow { display:grid; grid-template-columns:14mm auto 1fr 10mm; gap:4mm; align-items:baseline; padding:5.4mm 0; border-bottom:.25mm solid var(--line); }
+.srow:first-child { border-top:.3mm solid var(--ink); }
+.srow .sn { font-size:8pt; font-weight:700; color:var(--muted); letter-spacing:1pt; }
+.srow .st { font-family:var(--serif); font-size:17pt; line-height:1.15; }
+.srow .st small { display:block; font-family:var(--sans); font-size:6.8pt; font-weight:700; letter-spacing:1.4pt; text-transform:uppercase; color:var(--moss); margin-bottom:1mm; }
+.srow i { border-bottom:.3mm dotted var(--border); align-self:end; margin-bottom:1.6mm; }
+.srow .sp { text-align:right; font-family:var(--serif); font-size:15pt; }
+.snota { margin-top:8mm; font-size:8.4pt; color:var(--muted); }
+
+/* texto corrido */
+.mais { margin-top:8mm; border-top:.3mm solid var(--ink); padding-top:4.4mm; max-width:176mm; }
+.mais h3 { font-size:14pt; }
+.mais p { font-size:10pt; line-height:1.62; color:var(--ink-2); margin-top:2.4mm; }
+.texto { margin-top:4mm; max-width:164mm; }
+.texto p { font-size:10pt; line-height:1.62; color:var(--ink-2); }
+.texto p + p { margin-top:2.6mm; }
+.passos.g2 { grid-template-columns:1fr 1fr; gap:5mm 8mm; margin-top:3.4mm; }
+.linha.g2 { grid-template-columns:1fr 1fr; gap:3.4mm 8mm; margin-top:3.4mm; }
+.linha.g2::before { display:none; }
+.tx4 { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:4mm; }
+.tx4 b { font-size:8.6pt; display:block; }
+.tx4 p { font-size:8.2pt; line-height:1.45; color:var(--ink-2); margin-top:1mm; }
 
 /* fecho */
 .fecho { background:var(--night); color:#FFFFFF; display:flex; flex-direction:column; }
@@ -404,7 +408,7 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 """
 
 L = '<div class="lockup"><img src="logo.png" alt=""><span>Cauly</span></div>'
-SEC = [("Tempo", "clock", 3), ("Retenção", "repeat", 5), ("Atendimento", "stethoscope", 7), ("Conteúdo", "instagram", 9)]
+SEC = [("Tempo", "clock", 3), ("Retenção", "repeat", 6), ("Atendimento", "stethoscope", 9), ("Conteúdo", "instagram", 12)]
 
 
 def top(n, nome, icone):
@@ -446,57 +450,29 @@ def campo(nome, cls="campo", tipo="texto", dica="", style=""):
 
 P = []
 
-# 1 capa: gancho com um número e uma grade de 100 pacientes ------------------------------------------
-dots = ""
-for k in range(100):
-    c, r = divmod(k, 5)
-    x, y = 6 + c * 10, 6 + r * 10
-    if k < 18:
-        dots += f'<circle cx="{x}" cy="{y}" r="3.6" fill="#606A57"/>'
-    else:
-        op = 1 - (c - 3) / 19 * .82
-        dots += f'<circle cx="{x}" cy="{y}" r="3.3" fill="none" stroke="#697064" stroke-width=".55" opacity="{op:.2f}"/>'
-grade_capa = f'<svg viewBox="0 0 200 52" class="cgr">{dots}</svg>'
+# 1 capa: como um livro, título claro e cabeçalho -----------------------------------------------------
 para = f'<p class="para">Preparado para {e(NOME)}</p>' if NOME else ""
 P.append(f'''<section class="page capa" id="p1">
-  <div class="top">{L}<span class="kick" style="color:var(--muted)">Guia para nutricionistas clínicas</span></div>
-  <h1><em>82 de cada 100</em> pacientes não chegam ao segundo retorno.</h1>
-  <div class="cvis">{grade_capa}
-    <div class="cleg"><span><i class="s"></i><b>18</b> voltam</span><span><b>82</b> somem no caminho<i class="o"></i></span></div></div>
-  <div class="cbase">
-    <h2>Onde ela some, e o que dizer <em>antes</em>.</h2>
-    <p>Quatro dores do consultório, com mensagens prontas, perguntas para a consulta e uma semana montada.</p>
+  <div class="chead">{L}<span>Guia para nutricionistas clínicas · 2026</span></div>
+  <div class="cbody">
+    <p class="kick">Um guia da Cauly</p>
+    <h1>Quatro dores do consultório</h1>
+    <p class="csub">e o que fazer a partir da próxima consulta</p>
     {para}
-    <a class="cgo" href="#p2">Ver o sumário{ic("arrow-right")}</a>
   </div>
-  <div class="foot"><span>Fonte do número: 872 pacientes de um ambulatório universitário de nutrição clínica (Dialnet).</span><span>cauly.co</span></div>
+  <div class="cfoot"><span>Tempo</span><span>Retenção</span><span>Atendimento</span><span>Conteúdo</span></div>
 </section>''')
 
-# 2 sumário --------------------------------------------------------------------------------------
-SUM = [("Tempo", "clock", 3, "A consulta que cabe na hora",
-        "Você passa a consulta digitando, atrasa a próxima e fecha a ficha à noite.",
-        ["confirmação com questionário", "6 perguntas prontas", "ficha de 5 campos"]),
-       ("Retenção", "repeat", 5, "Os momentos em que ela some",
-        "Ela desiste entre o primeiro e o terceiro retorno, e você só percebe quando a agenda abre um buraco.",
-        ["6 momentos com data", "6 mensagens para enviar"]),
-       ("Atendimento", "stethoscope", 7, "Perguntas que fazem ela se sentir lembrada",
-        "Ela sai da consulta e esquece a maior parte do que vocês combinaram.",
-        ["roteiro de 40 minutos", "pergunta de checagem", "plano “se… então”"]),
-       ("Conteúdo e semana", "instagram", 9, "O que muda no Instagram em 2027",
-        "O perfil passa a valer como consultório, e na semana não sobra tempo para gravar.",
-        ["checklist do novo código", "6 pautas", "semana montada"])]
-linhas = "".join(f'''<a class="srow" href="#p{p}"><span class="sn">0{n + 1}</span>
-  <div><small>{ic(i)}{t}</small><b>{tt}</b><p>{d}</p><div class="sl">{"".join(f"<span>{x}</span>" for x in lv)}</div></div>
-  <span class="sp">pág. {p:02d}{ic("arrow-right")}</span></a>''' for n, (t, i, p, tt, d, lv) in enumerate(SUM))
+# 2 sumário ------------------------------------------------------------------------------------------
+SUM = [("Tempo", "A consulta que cabe na hora", 3), ("Retenção", "Os momentos em que ela some", 6),
+       ("Atendimento", "Perguntas que fazem ela se sentir lembrada", 9), ("Conteúdo", "O que muda no Instagram em 2027", 12),
+       ("Sua semana", "As quatro dores numa semana só", 14)]
+linhas = "".join(f'<a class="srow" href="#p{pg}"><span class="sn">{n + 1:02d}</span><span class="st"><small>{c}</small>{t}</span><i></i><span class="sp">{pg:02d}</span></a>'
+                 for n, (c, t, pg) in enumerate(SUM))
 P.append(f'''<section class="page sumario" id="p2">{L}
-  <h2>O que você vai encontrar</h2>
-  <p class="lead">Um capítulo para cada dor. Em todos, a mesma ordem: o que os estudos mostram, o que fazer na próxima consulta e o material pronto para usar no mesmo dia.</p>
+  <h2>Sumário</h2>
   <div class="slist">{linhas}</div>
-  <div class="uso"><b>Como usar este PDF</b>
-    <div><span class="bolha">{ic("mouse-pointer-click")}</span><p>Toque num capítulo para ir direto. O link “Sumário” no rodapé de cada página volta para cá.</p></div>
-    <div><span class="bolha">{ic("send-horizontal")}</span><p>Os botões “Abrir no WhatsApp” abrem a mensagem pronta para você escolher a paciente.</p></div>
-    <div><span class="bolha">{ic("pencil")}</span><p>Os campos tracejados aceitam texto e as caixas aceitam marcação, no próprio arquivo.</p></div>
-  </div>
+  <p class="snota">Toque num capítulo para ir direto. Em cada página, o link “Sumário” no rodapé volta para cá.</p>
   {foot("Sumário", 2)}
 </section>''')
 
@@ -515,7 +491,11 @@ passos = [("calendar-check", "Dois dias antes: confirmação com questionário",
 ps = "".join(f'<div class="passo"><span class="bolha">{ic(i)}<u>{n + 1}</u></span><div><b>{t}</b><p>{d}</p></div></div>' for n, (i, t, d) in enumerate(passos))
 P.append(f'''<section class="page" id="p2">{top(1, "Tempo", "clock")}
   <h2>A consulta que <em>cabe</em> na hora</h2>
-  <p class="lead">O que chega pronto antes da consulta é tempo que você não gasta digitando durante. Nos vídeos de consulta mais vistos do YouTube, o comentário mais curtido é de quem demora demais para atender.</p>
+  <div class="texto">
+    <p>A consulta de retorno tem 40 ou 50 minutos, e boa parte deles vai embora em coisas que poderiam ter chegado antes: o que mudou na rotina, o exame novo, a dúvida que ela guardou a semana inteira. Quando tudo isso aparece só na hora, você ouve, digita e monta o plano ao mesmo tempo, e a consulta atrasa a próxima.</p>
+    <p>Nos vídeos de consulta mais vistos do YouTube, o comentário mais curtido é de quem demora demais para atender. A saída não é correr. É fazer a paciente chegar com metade da conversa já feita, e você chegar sabendo por onde começar.</p>
+    <p>A primeira mudança é a mais simples: confirmar a consulta pelo WhatsApp na véspera. Só isso já tira uma parte das faltas, e a mesma mensagem pode levar o questionário.</p>
+  </div>
   <div class="chart c2"><div class="ct"><h4>Um lembrete na véspera tira <em>1 em cada 4</em> faltas.</h4><p>Risco de faltar à consulta, em índice: sem lembrete = 100.</p><span class="src">475 mil consultas em Buenos Aires. Preprint medRxiv, 2026, dado preliminar.</span></div>
     <svg viewBox="0 0 400 128" class="cs">
       <text x="0" y="22" class="lb">Sem lembrete</text><rect x="0" y="30" width="330" height="26" rx="5" fill="#D8D5CC"/><text x="338" y="48" class="vl">100</text>
@@ -523,13 +503,30 @@ P.append(f'''<section class="page" id="p2">{top(1, "Tempo", "clock")}
       <line x1="250.8" x2="250.8" y1="30" y2="116" stroke="#606A57" stroke-dasharray="2 2"/>
       <rect x="252" y="30" width="78" height="26" fill="#606A57" opacity=".14"/><text x="291" y="47" text-anchor="middle" class="dl">−24%</text>
     </svg></div>
-  <div class="two">
-    <div><div class="passos">{ps}</div>
-      <div class="dica2"><small>{ic("lightbulb")}Comece por aqui</small><p>Se for mudar uma coisa só nesta semana, mude a confirmação. Ela leva cinco minutos para montar, reduz falta e ainda traz o questionário respondido. As outras três você encaixa aos poucos.</p></div></div>
+  <h3 style="margin-top:7mm">{ic("list-checks")}Quatro mudanças que devolvem tempo</h3>
+  <div class="passos g2">{ps}</div>
+  <div class="fonte">Fontes: lembretes reduzem faltas em 61 estudos (BMC Health Services Research, 2023); lembrete por WhatsApp cerca de 24 h antes, risco relativo 0,76 (medRxiv, 2026). Vídeos de consulta com mais views e comentários no YouTube, levantados pela Cauly em 17/11/2026.</div>
+  {foot("Tempo", 2)}
+</section>''')
+
+PARTES = [("calendar-check", "Dois dias antes", "Dá tempo de ela responder o questionário e de você ler antes de chamar. Na véspera, o lembrete curto já resolve."),
+          ("user-round-check", "Nome dela e o seu", "A mensagem abre como conversa, não como aviso de sistema. Ela responde mais quando sabe que é você."),
+          ("file-text", "O link do questionário", "Seis perguntas, três minutos. É o que faz ela chegar com a conversa começada."),
+          ("repeat", "Duas opções de troca", "Quem não pode vir remarca ali mesmo. Sem as opções, ela tende a não responder e faltar."),
+          ("clock", "Resposta automática", "Fora das duas janelas do dia, ela sabe quando você responde, e você não para a consulta para olhar o celular.")]
+partes = "".join(f'<div class="passo"><span class="bolha">{ic(i)}</span><div><b>{t}</b><p>{d}</p></div></div>' for i, t, d in PARTES)
+P.append(f'''<section class="page" id="p2b">{top(1, "Tempo", "clock")}
+  <h2>A mensagem que <em>confirma</em> e adianta</h2>
+  <div class="texto">
+    <p>Esta é a mensagem que faz o trabalho mais pesado do capítulo. Ela confirma a consulta, traz o questionário e já oferece outro horário, tudo de uma vez. Abaixo, cada parte e o motivo de ela estar ali.</p>
+  </div>
+  <div class="two" style="grid-template-columns:1fr 74mm;margin-top:6mm">
+    <div><div class="passos">{partes}</div>
+      <div class="dica2"><small>{ic("lightbulb")}Comece por aqui</small><p>Se for mudar uma coisa só nesta semana, mude a confirmação. Ela leva cinco minutos para montar e serve para todas as pacientes. Os planos a partir de modelo e as duas janelas de WhatsApp você encaixa aos poucos.</p></div></div>
     <div>{tp}</div>
   </div>
-  <div class="fonte">Fontes: lembretes reduzem faltas em 61 estudos (BMC Health Services Research, 2023); lembrete por WhatsApp cerca de 24 h antes, risco relativo 0,76 (medRxiv, 2026). Dicas: vídeos de consulta e de plano alimentar com mais views e comentários no YouTube, levantados pela Cauly em 17/11/2026.</div>
-  {foot("Tempo", 2)}
+  <div class="mais"><h3>Se ela não responder</h3><p>Sem resposta até a véspera, mande só o lembrete curto, com o dia e o horário. Muita gente lê e esquece de responder, e o lembrete curto é o que ela vê na hora certa.</p><p>Se mesmo assim não houver confirmação, um áudio de 15 segundos no dia costuma resolver. E o questionário não se perde: nos primeiros cinco minutos da consulta, você faz as seis perguntas em voz alta.</p></div>
+  {foot("Tempo", 3)}
 </section>''')
 
 # 3 tempo: formulário e ficha ---------------------------------------------------------------------
@@ -594,14 +591,36 @@ MOM = [("calendar-check", "Dia 0", "Retorno marcado antes de sair", "A adesão s
 mom = "".join(f'<div class="m{" alerta" if a else ""}"><span class="bolha">{ic(i)}</span><div><small>{d}</small><b>{t}</b><p>{p}</p></div></div>' for i, d, t, p, a in MOM)
 P.append(f'''<section class="page" id="p4">{top(2, "Retenção", "repeat")}
   <h2>Os momentos em que ela <em>some</em></h2>
-  <p class="lead">Ela costuma desistir entre o primeiro e o terceiro retorno. Para cada momento, uma mensagem curta, pessoal e com data.</p>
-  <div class="chart c1"><div class="ct"><h4><em>82 de cada 100</em> não chegam ao segundo retorno.</h4><div><p>De cada 100 pacientes que começam, quantas voltam a cada consulta. A maior queda é entre o primeiro e o segundo retorno.</p><span class="src">872 pacientes, ambulatório universitário de nutrição clínica.</span></div></div>{curva}</div>
-  <div class="two" style="grid-template-columns:1fr 70mm;margin-top:4mm">
-    <div class="linha">{mom}</div>
+  <div class="texto">
+    <p>Quase nenhuma paciente avisa que vai parar. Ela deixa de mandar foto, remarca uma vez, depois outra, e um dia não marca o próximo retorno. Quando você percebe, já faz um mês.</p>
+    <p>Num ambulatório universitário com 872 pacientes, 82 de cada 100 não chegaram ao segundo retorno. É um estudo só, não a média do país, mas o desenho da curva é o que quase todo consultório reconhece: a maior queda vem entre o primeiro e o segundo retorno.</p>
+    <p>A boa notícia é que esses momentos têm data. Dá para saber quando ela costuma sumir e chegar antes, com uma mensagem curta e pessoal.</p>
+  </div>
+  <div class="chart c1"><div class="ct"><h4><em>82 de cada 100</em> não chegam ao segundo retorno.</h4><div><p>De cada 100 pacientes que começam, quantas voltam a cada consulta.</p><span class="src">872 pacientes, ambulatório universitário de nutrição clínica.</span></div></div>{curva}</div>
+  <h3 style="margin-top:6mm">{ic("calendar-days")}Seis momentos para chegar antes</h3>
+  <div class="linha g2">{mom}</div>
+  <div class="fonte">Fontes: adesão às consultas de retorno em ambulatório universitário de nutrição clínica (Dialnet; é um estudo, não a média do país); teste A/B de mensagens da Clalit Health Services (PMC7310733). Dica do Dia 0: comentário mais curtido do vídeo “O que fazer na consulta de retorno?”, Annie Bello.</div>
+  {foot("Retenção", 4)}
+</section>''')
+
+RP = [("file-text", "Dia 1: o resumo por escrito", "Até 80% do que é dito na consulta pode ser esquecido. O resumo vira a referência dela durante a semana, e você não precisa repetir tudo no retorno."),
+      ("list-checks", "Três metas, não dez", "Numeradas e com as palavras que ela usou. Ela lembra melhor de três coisas concretas do que de um plano inteiro."),
+      ("message-circle", "Dia 7: uma pergunta aberta", "“Tudo certo?” recebe “tudo”. Perguntar o que está fácil e o que está pesando traz a resposta que você precisa para ajustar."),
+      ("heart", "Quando ela responde", "Responda primeiro ao que ela mandou: a foto, o áudio, a dificuldade. A orientação vem depois. É isso que faz ela continuar mandando.")]
+rpt = "".join(f'<div class="passo"><span class="bolha">{ic(i)}</span><div><b>{t}</b><p>{d}</p></div></div>' for i, t, d in RP)
+P.append(f'''<section class="page" id="p4b">{top(2, "Retenção", "repeat")}
+  <h2>A primeira semana <em>depois</em> da consulta</h2>
+  <div class="texto">
+    <p>Os dias logo depois da consulta decidem se ela volta. É quando o plano encontra a rotina de verdade e as primeiras dificuldades aparecem. Duas mensagens fazem diferença aqui: o resumo no dia seguinte e uma pergunta no sétimo dia.</p>
+    <p>Mensagens entre as consultas ajudaram as pacientes a perder, em média, 2,28 kg a mais em 12 ensaios clínicos. O que conta não é a frequência, é a mensagem ser dela e não de um modelo genérico.</p>
+  </div>
+  <div class="two" style="grid-template-columns:1fr 74mm;margin-top:6mm">
+    <div class="passos">{rpt}</div>
     <div>{rp}</div>
   </div>
-  <div class="fonte">Fontes: adesão às consultas de retorno em ambulatório universitário de nutrição clínica (Dialnet; é um estudo, não a média do país); teste A/B de mensagens da Clalit Health Services (PMC7310733); mensagens entre consultas, 2,28 kg a mais de perda de peso em 12 ensaios (Skinner et al., Obesity Reviews, 2020). Dica do Dia 0: comentário mais curtido do vídeo “O que fazer na consulta de retorno?”, Annie Bello.</div>
-  {foot("Retenção", 4)}
+  <div class="mais"><h3>Se ela não responde ao check-in</h3><p>Uma semana sem resposta ainda não é sumiço. Espere mais três ou quatro dias e mande uma mensagem que cite algo pessoal: a viagem, o filho, o trabalho novo. É a mensagem “Quando ela começa a sumir”, na próxima página.</p><p>O que não funciona é cobrar o plano. Ela já sabe que saiu do roteiro, e a cobrança é o que faz ela adiar a resposta de novo.</p></div>
+  <div class="fonte">Fontes: Kessels, 2003, citado pela AHRQ; mensagens entre consultas, 2,28 kg a mais de perda de peso em 12 ensaios (Skinner et al., Obesity Reviews, 2020).</div>
+  {foot("Retenção", 5)}
 </section>''')
 
 # 5 retenção: mensagens para copiar ---------------------------------------------------------------
@@ -618,7 +637,7 @@ cards = "".join(f'''<div class="msg"><div class="q2"><span class="bolha">{ic(i)}
   <a class="wa-btn" href="{wa(m)}">{ic("send-horizontal")}Abrir no WhatsApp</a></div>''' for n, (i, q, m, d) in enumerate(MS))
 P.append(f'''<section class="page" id="p5">{top(2, "Retenção", "repeat")}
   <h2>Seis mensagens para <em>copiar</em></h2>
-  <p class="lead">Uma para cada momento da página anterior. Toque em “Abrir no WhatsApp”: a mensagem abre pronta, você escolhe a paciente e troca o que está entre colchetes.</p>
+  <p class="lead">Uma para cada um dos seis momentos deste capítulo. Toque em “Abrir no WhatsApp”: a mensagem abre pronta, você escolhe a paciente e troca o que está entre colchetes.</p>
   <div class="msgs">{cards}</div>
   <div class="porque">
     <div class="pk"><b>+2,28 kg</b><p>de perda de peso a mais quando a paciente recebeu mensagens entre as consultas, na média de 12 ensaios clínicos.</p></div>
@@ -650,16 +669,39 @@ T = [("message-circle", "Abrir", "5 min", ["Da última vez você me contou que [
      ("circle-check-big", "Fechar", "5 min", ["O que muda a partir de amanhã: uma coisa só.", "O que observar até o retorno.", "A data do próximo encontro, já marcada."], "Termine com a pergunta de checagem.")]
 trilho = "".join(f'<div class="{"hl" if n == 2 else ""}">{ic(i)}<span><b>{t}</b><small>{m}</small></span></div>' for n, (i, t, m, _, _) in enumerate(T))
 falas = "".join(f'<div class="fala"><b>{ic(i)}{t} · {m}</b><ol>{"".join(f"<li>{e(x)}</li>" for x in l)}</ol><p>{ic("lightbulb")}<span>{d}</span></p></div>' for i, t, m, l, d in T)
+TX = [("Abrir · 5 min", "Comece pelo que ela contou da última vez, com as palavras dela. É o momento em que ela percebe que você lembrou."),
+      ("Revisar · 10 min", "O que funcionou e o que pesou na semana, e o exame novo ao lado do anterior."),
+      ("Ajustar · 20 min", "A maior parte da consulta. Uma mudança de cada vez, pensando no que pode dar errado."),
+      ("Fechar · 5 min", "Uma coisa só para amanhã, o que observar e a data do próximo encontro já marcada.")]
+txt = "".join(f'<div><b>{t}</b><p>{d}</p></div>' for t, d in TX)
 P.append(f'''<section class="page" id="p6">{top(3, "Atendimento", "stethoscope")}
   <h2>Perguntas que fazem ela se sentir <em>lembrada</em></h2>
-  <p class="lead">Um retorno de 40 minutos em quatro tempos, com o que perguntar em cada um.</p>
-  <div class="chart c2"><div class="ct"><h4>Só <em>1 em cada 10</em> coisas ditas na consulta ela lembra do jeito certo.</h4><p>Até 80% do que é dito pode ser esquecido logo depois, e quase metade do que fica é lembrado errado. Por isso as perguntas abaixo fazem ela falar, e não só ouvir.</p><span class="src">Kessels, 2003, citado pela AHRQ, agência de qualidade em saúde dos EUA.</span></div>
+  <div class="texto">
+    <p>A paciente não volta só pelo plano. Ela volta quando sente que você lembra dela: da viagem que ia fazer, do lanche que não cabia no trabalho, da frase que ela disse na última consulta.</p>
+    <p>O problema é que a memória dela também falha. Boa parte do que é dito numa consulta se perde logo depois, e parte do que fica é lembrado errado. Por isso a consulta precisa de perguntas que façam ela falar, e não só ouvir.</p>
+    <p>Abaixo, um retorno de 40 minutos em quatro tempos. Na próxima página estão as perguntas de cada um.</p>
+  </div>
+  <div class="chart c2"><div class="ct"><h4>Só <em>1 em cada 10</em> coisas ditas na consulta ela lembra do jeito certo.</h4><p>Até 80% do que é dito pode ser esquecido logo depois, e quase metade do que fica é lembrado errado.</p><span class="src">Kessels, 2003, citado pela AHRQ, agência de qualidade em saúde dos EUA.</span></div>
     {waf}</div>
-  <div class="trilho"><div class="bar">{trilho}</div><div class="ticks"><span>0</span><span>5 min</span><span>15 min</span><span><span>35 min</span><span>40</span></span></div></div>
+  <h3 style="margin-top:7mm">{ic("clock")}Um retorno de 40 minutos</h3>
+  <div class="trilho" style="margin-top:3mm"><div class="bar">{trilho}</div><div class="ticks"><span>0</span><span>5 min</span><span>15 min</span><span><span>35 min</span><span>40</span></span></div></div>
+  <div class="tx4">{txt}</div>
+  <div class="mais"><h3>Por que essa divisão</h3><p>O tempo maior fica no Ajustar porque é ali que a consulta muda a semana dela. Abrir e Revisar existem para que esses 20 minutos comecem do ponto certo, e Fechar garante que ela saia com uma coisa só para fazer amanhã.</p><p>Se a consulta atrasar, corte do Revisar, nunca do Fechar. Uma revisão mais curta ela nem percebe. Sair sem saber o que fazer amanhã, ela percebe na primeira refeição.</p></div>
+  <div class="fonte">Fontes: AHRQ, Teach-Back; Kessels, 2003. A grade de 100 quadrados ilustra a proporção descrita no estudo.</div>
+  {foot("Atendimento", 6)}
+</section>''')
+
+P.append(f'''<section class="page" id="p6b">{top(3, "Atendimento", "stethoscope")}
+  <h2>O que perguntar em <em>cada tempo</em></h2>
+  <div class="texto">
+    <p>As perguntas abaixo saíram dos roteiros de consulta mais vistos e comentados no YouTube e das recomendações de comunicação em saúde. Não precisa usar todas. Escolha uma ou duas por tempo e repita até virarem suas.</p>
+    <p>Repare que quase todas são abertas e usam o que ela disse antes. É isso que transforma a consulta numa conversa, e a conversa é o que ela lembra quando chega em casa.</p>
+  </div>
   <div class="falas">{falas}</div>
   <div class="quote">“Esqueça o computador. Foque 100% da sua atenção no paciente enquanto ele fala.”<small>Annie Bello, no vídeo de atendimento nutricional com 65 mil views.</small></div>
-  <div class="fonte">Fontes: AHRQ, Teach-Back; Kessels, 2003. A grade de 100 quadrados ilustra a proporção descrita no estudo. Roteiros de consulta mais vistos e comentados no YouTube, levantados pela Cauly em 17/11/2026.</div>
-  {foot("Atendimento", 6)}
+  <div class="mais"><h3>Como anotar sem tirar o olho dela</h3><p>Durante a consulta, anote só as frases dela, entre aspas, e as palavras que ela usou para as metas. O resto você completa na ficha de cinco campos, nos dez minutos depois que ela sai (página 5).</p><p>No próximo retorno, a primeira pergunta sai dessas aspas. “Da última vez você me disse que o lanche da tarde não cabia no trabalho. Como ficou isso?” Ela não lembra que disse. Você lembrou.</p></div>
+  <div class="fonte">Roteiros de consulta mais vistos e comentados no YouTube, levantados pela Cauly em 17/11/2026; AHRQ, Teach-Back.</div>
+  {foot("Atendimento", 7)}
 </section>''')
 
 # 7 atendimento: checagem e se/então --------------------------------------------------------------
@@ -667,7 +709,9 @@ se = "".join(f'<div class="r"><span>Se</span>{campo(f"se_{k}", "campo dash")}<sp
 f3 = "".join(f'<div><small><b>{k}</b>{t}</small>{campo(f"fecha_{k}", "campo dash", "area")}</div>' for k, t in [(1, "O que muda a partir de amanhã: uma coisa só"), (2, "O que ela vai observar até o retorno"), (3, "A data do próximo encontro, já marcada")])
 P.append(f'''<section class="page" id="p7">{top(3, "Atendimento", "stethoscope")}
   <h2>Antes de <em>encerrar</em></h2>
-  <p class="lead">Duas ferramentas para ela sair lembrando do plano: a pergunta de checagem e um plano “se… então”, escrito por ela.</p>
+  <div class="texto">
+    <p>Os últimos cinco minutos decidem o que ela leva para casa. Duas ferramentas ajudam: a pergunta de checagem, em que ela explica o plano com as palavras dela, e o plano “se… então”, que prepara a resposta para o momento em que a rotina sair do roteiro.</p>
+  </div>
   <div class="two" style="grid-template-columns:1fr 1fr;gap:9mm">
     <div>
       <h3>{ic("message-circle")}A pergunta de checagem</h3>
@@ -713,27 +757,43 @@ prazo = f'''<svg viewBox="0 0 660 66"><rect x="{x0}" y="32" width="{x1 - x0}" he
 chk = "".join(f'<div>{campo(f"post_{k}", "box", "check")}{t}</div>' for k, t in enumerate(["O post ensina algo que ela pode usar hoje", "Não aparece paciente nem dado dela", "Não promete resultado", "Marca ou parceria está declarada", "Se usou IA, isso está claro"], 1))
 P.append(f'''<section class="page" id="p8">{top(4, "Conteúdo", "instagram")}
   <h2>O que muda no Instagram em <em>2027</em></h2>
-  <p class="lead">O novo Código de Ética e de Conduta dos nutricionistas (Resolução CFN 856/2026) entra em vigor depois do adiamento da Resolução CFN 858/2026. Dá tempo de ajustar o perfil com calma.</p>
+  <div class="texto">
+    <p>O novo Código de Ética e de Conduta dos nutricionistas (Resolução CFN 856/2026) passa a valer em 23 de janeiro de 2027, depois do adiamento previsto na Resolução CFN 858/2026. A partir daí, o seu perfil conta como consultório para as regras.</p>
+    <p>Para quem já publica com cuidado, pouca coisa muda. Saem o antes e depois, a promessa de resultado e o dado de paciente sem autorização. Entra mais transparência: parceria declarada em todo post e aviso quando o conteúdo foi feito com IA.</p>
+    <p>Dá tempo de revisar o perfil com calma, e o melhor conteúdo para isso continua vindo do próprio consultório.</p>
+  </div>
   <div class="prazo"><div class="hd"><div class="data">23 jan 2027</div><span>o perfil passa a valer<br>como consultório para as regras</span></div>{prazo}</div>
   <div class="regras">
     <div class="nao"><h3>{ic("circle-x")}Não poste</h3><ul><li>{ic("circle-x")}Antes e depois de paciente</li><li>{ic("circle-x")}Promessa de resultado, como “perca 5 kg em 30 dias”</li><li>{ic("circle-x")}Imagem ou dados de quem você atende sem autorização</li></ul></div>
     <div><h3>{ic("triangle-alert")}Pede mais cuidado</h3><ul><li>{ic("triangle-alert")}Parceria ou marca declarada em todo post</li><li>{ic("triangle-alert")}Conteúdo feito com IA: o novo código tem uma seção sobre isso</li><li>{ic("triangle-alert")}O perfil vale como consultório para as regras</li></ul></div>
   </div>
-  <div class="two" style="grid-template-columns:1fr 1fr;margin-top:7mm;gap:7mm">
+  <div class="mais"><h3>O que fazer até janeiro</h3><p>Comece pelos posts fixados e pelos destaques, que são o que alguém vê primeiro no perfil. Tire antes e depois e depoimentos com resultado em número. Nos posts com marca, deixe a parceria clara na legenda, não só na marcação.</p><p>Se alguma paciente aparece no perfil, guarde a autorização por escrito. E, se você usa IA para escrever ou criar imagens, diga isso no post. Uma tarde basta para revisar tudo.</p></div>
+  <div class="fonte">Resumo a partir do CFN (Código de Ética e de Conduta do Nutricionista; Resoluções 856/2026 e 858/2026), Exame e Metrópoles (2026). O texto oficial em cfn.org.br é o que vale.</div>
+  {foot("Conteúdo", 8)}
+</section>''')
+
+P.append(f'''<section class="page" id="p8b">{top(4, "Conteúdo", "instagram")}
+  <h2>Conteúdo que sai do <em>consultório</em></h2>
+  <div class="texto">
+    <p>As melhores pautas já estão na sua agenda: são as perguntas que as pacientes repetem toda semana. Se três pessoas perguntaram a mesma coisa, muita gente que ainda não te segue tem a mesma dúvida.</p>
+    <p>Gravar uma tarde por semana, em sequência, custa menos do que gravar um pouco todo dia. E a checklist abaixo resolve o novo código em um minuto, antes de cada post.</p>
+  </div>
+  <div class="two" style="grid-template-columns:1fr 1fr;margin-top:6mm;gap:7mm">
     <div><div style="display:flex;justify-content:space-between;align-items:center"><h3>{ic("list-checks")}Antes de publicar</h3><span class="preencha">{ic("pencil")}Marque</span></div><div class="check">{chk}</div></div>
     <div><h3>{ic("camera")}Uma tarde por semana</h3><div class="tarde">
       <div><span class="bolha">{ic("notebook-pen")}</span>Durante a semana, anote as perguntas que as pacientes repetem.</div>
       <div><span class="bolha">{ic("camera")}</span>Numa tarde, escolha três e grave tudo em sequência. Edite e agende de uma vez.</div>
       <div><span class="bolha">{ic("sparkles")}</span>Carrossel para quem salva; Reels para chegar em quem ainda não te segue.</div></div></div>
   </div>
-  <h3 style="margin-top:7mm">{ic("lightbulb")}Seis pautas tiradas do próprio consultório</h3>
+  <h3 style="margin-top:8mm">{ic("lightbulb")}Seis pautas tiradas do próprio consultório</h3>
   <div class="pautas">
     <div><small>{ic("file-text")}Carrossel</small>O que eu pergunto antes de montar o seu plano</div><div><small>{ic("play")}Reels</small>Por que eu peço seus exames antigos</div>
     <div><small>{ic("file-text")}Carrossel</small>O que acontece entre uma consulta e outra</div><div><small>{ic("play")}Reels</small>Como ler um rótulo em 10 segundos</div>
     <div><small>{ic("file-text")}Carrossel</small>O que fazer quando a semana sai do plano</div><div><small>{ic("play")}Reels</small>A dúvida da semana no consultório</div>
   </div>
-  <div class="fonte">Resumo a partir do CFN (Código de Ética e de Conduta do Nutricionista; Resoluções 856/2026 e 858/2026), Exame e Metrópoles (2026). O texto oficial em cfn.org.br é o que vale. Engajamento: Socialinsider, benchmarks do Instagram 2026.</div>
-  {foot("Conteúdo", 8)}
+  <div class="mais"><h3>De pergunta a post</h3><p>Pegue a pergunta exatamente como a paciente fez e use como título. Responda como você responderia na consulta, em três ou quatro frases, e termine com o que a pessoa pode fazer hoje.</p><p>Uma pergunta rende um carrossel de cinco telas ou um Reels de 30 segundos. Três por semana, gravadas na mesma tarde, mantêm o perfil ativo sem tomar o seu horário de atendimento.</p></div>
+  <div class="fonte">Engajamento: Socialinsider, benchmarks do Instagram 2026.</div>
+  {foot("Conteúdo", 9)}
 </section>''')
 
 # 9 semana --------------------------------------------------------------------------------------
@@ -803,7 +863,7 @@ P.append(f'''<section class="page fecho" id="p10">{L.replace("logo.png", "logo-c
 </section>''')
 
 TOT = len(P)
-P = [re.sub(r'id="p\d+"', f'id="p{i + 1}"', p.replace("@@PG@@", f"{i + 1:02d} / {TOT:02d}"), count=1) for i, p in enumerate(P)]
+P = [re.sub(r'id="p\d+b?"', f'id="p{i + 1}"', p.replace("@@PG@@", f"{i + 1:02d} / {TOT:02d}"), count=1) for i, p in enumerate(P)]
 doc = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Quatro dores do consultório · Cauly</title>
 <link rel="stylesheet" href="../../../brand/tokens.css"><style>{CSS.replace("@@TILE@@", tile())}</style></head><body>{"".join(P)}</body></html>'''
 (AQUI / "guia.html").write_text(doc)
