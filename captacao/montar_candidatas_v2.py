@@ -97,8 +97,11 @@ def main():
             if LOJA.search(u) or LOJA.search(nome_n):
                 continue
             e = pessoas.setdefault(u, {"nome": nome, "fontes": set(), "code": "", "trecho": "", "priv": priv.strip() == "1"})
+            fonte_ant = set(e["fontes"])
             e["fontes"].add(fonte.strip())
-            if trecho.strip() and (not e["trecho"] or (USO.search(sem_acento(trecho)) and not USO.search(sem_acento(e["trecho"])))):
+            # trecho de quem cita o WebDiet vence o trecho "geral" (mesma pessoa vista em rodadas diferentes)
+            vira_coment = fonte.strip() == "coment" and "coment" not in fonte_ant and "geral" in fonte_ant
+            if trecho.strip() and (not e["trecho"] or vira_coment or (USO.search(sem_acento(trecho)) and not USO.search(sem_acento(e["trecho"])))):
                 e["trecho"], e["code"] = trecho.strip(), code.strip()
             elif not e["code"]:
                 e["code"] = code.strip()
@@ -106,7 +109,7 @@ def main():
     for u, e in pessoas.items():
         nutri = bool(NUTRI.search(u) or NUTRI.search(sem_acento(e["nome"])))
         comentou = "coment" in e["fontes"]
-        if "geral" in e["fontes"] and not re.search(r"web ?diet", sem_acento(e["trecho"])):
+        if "geral" in e["fontes"] and "coment" not in e["fontes"] and not re.search(r"web ?diet", sem_acento(e["trecho"])):
             g, ordem = "e", 5   # nutri clínica sem sinal de WebDiet (escopo ampliado em 16/11)
         elif "nutricao.info" in e["trecho"] or "site webdiet" in sem_acento(e["trecho"]):
             g, ordem = "a", 0   # tem site feito pelo WebDiet: usa com certeza
