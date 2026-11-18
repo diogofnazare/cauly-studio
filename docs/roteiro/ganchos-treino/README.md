@@ -22,3 +22,16 @@ Padrões que perderam: números na capa (40 dias, terceira consulta, seis meses)
 (fórmula); nomes para conceitos ("O minuto da porta", "a paciente do questionário"); palavras de sistema (lista,
 renovação, acompanhamento); "Se você já..." (pertencimento); listas. "O mais importante ela contou na saída" foi
 aprovado no chat e reprovado na banca (perde para a versão com fala).
+
+## Rodada 2 (17/11, 50 votos: 16 bons, 34 ruins)
+Bons: "Você lembra o que eu te falei da última vez?" · "Lembra daquilo que eu te contei?" · "Eu te falei isso na primeira
+consulta." · "Não sei se é importante, mas..." · "Desculpa, fiquei sem graça de falar na consulta." · "Voltei. Você lembra
+de mim?" · "Ah, uma última coisa..." · "A sua paciente contou tudo no questionário?" · "Ela contou tudo. Só que não na
+consulta." · "Ela voltou contando tudo de novo." · "Estava anotado. Só não estava na sua frente." · "Olhar para ela ou
+para a tela?" · "Ninguém perguntou como ela estava." · "Faltou uma pergunta no questionário." · "Já te falei isso,
+lembra?" · "Ah, mas isso não deve ser nada."
+Padrões: a paciente cobrando a memória da nutri ganha sempre (6 de 6 nas duas rodadas); a fala da saída que minimiza
+ganha sempre (6 de 6); "contou, mas não chegou" sem dizer onde ganha. Perdem: detalhe clínico dentro da fala (remédio,
+tireoide, vitamina, leite, rim: 0 de 7), paciente que desanima ou some (quase todos), pensamento da nutri entre aspas
+(0 de 4), uma palavra só ("Ela sumiu"), perguntas sobre "quantas" ou "quem foi a última".
+Rodada 3: só variações das seis famílias vencedoras, com três testes do limite cobrança x culpa.
