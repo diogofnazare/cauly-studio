@@ -7,7 +7,7 @@ melhores e mais interatividade).
 - WhatsApp no padrão do app: barra de status, ilha, cabeçalho com vídeo e ligação, papel de parede, balões com
   ponta, áudio, "digitando" e barra de mensagem com emoji, clipe, câmera e microfone.
 - Interativo no PDF: índice e cabeçalhos clicáveis, botão "Abrir no WhatsApp" em cada mensagem (wa.me com o texto),
-  campos para preencher e checklist marcável (data-campo -> campos.py), links para a versão web e a lista de espera.
+  exemplos preenchidos (sem campos para preencher, pedido do Diego 17/11 21h36), links para a versão web e a lista de espera.
 
 Uso: python3 gerar_pdf.py [--nome Carla] -> guia.html; node render.js tmp.pdf; python3 campos.py tmp.pdf guia-4-dores.pdf
 """
@@ -379,6 +379,16 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .rl li { padding-left:2mm; }
 .rl li::marker { font-weight:700; color:var(--ink); }
 
+/* exemplos preenchidos (no lugar de campos para preencher) */
+.ex { border:.25mm solid var(--line); border-radius:2mm; background:var(--mist); padding:2mm 2.4mm; font-size:8.2pt; line-height:1.45; color:var(--ink); min-height:12mm; }
+.fichab .fg .ex { min-height:24mm; }
+.fichab .fh span { font-size:8.4pt; color:var(--ink-2); } .fichab .fh b { color:var(--ink); margin-right:1.4mm; }
+.fecha3 .ex { min-height:12mm; font-weight:600; }
+.se3 { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:3mm; }
+.se3 div { border-top:.3mm solid var(--ink); padding-top:2.4mm; }
+.se3 b { font-size:9.4pt; display:block; } .se3 p { font-size:8.6pt; line-height:1.45; color:var(--ink-2); margin-top:1mm; }
+.check div .ic { font-size:11pt; color:var(--moss); flex:none; }
+
 /* texto corrido */
 .texto strong, .mais strong, .dica2 strong, .pronta strong { font-weight:700; color:var(--ink); }
 .texto em, .mais em, .dica2 em { font-style:italic; color:inherit; background:none; padding:0; }
@@ -512,7 +522,7 @@ P.append(f'''<section class="page capa" id="p1">
 SUM = [("1", "Tempo", 3, [
            ("1.1", "A consulta que cabe na hora", 3, "Um lembrete na véspera tira 1 em cada 4 faltas · Mensagem pronta para usar hoje · Quatro mudanças"),
            ("1.2", "A mensagem que confirma e adianta", 4, "Cada parte da mensagem e por que ela está ali · Se ela não responder"),
-           ("1.3", "O questionário que ela recebe", 5, "Seis perguntas em três minutos · Ficha fechada em 10 minutos, para preencher")]),
+           ("1.3", "O questionário que ela recebe", 5, "Seis perguntas em três minutos · Ficha fechada em 10 minutos")]),
        ("2", "Retenção", 6, [
            ("2.1", "Os momentos em que ela some", 6, "A curva de quem volta · Seis momentos para chegar antes"),
            ("2.2", "A primeira semana depois da consulta", 7, "O resumo do dia 1 e o check-in do dia 7 · Se ela não responde"),
@@ -608,16 +618,16 @@ P.append(f'''<section class="page" id="p3">{top(1, "Tempo", "clock")}
       <span class="enviar">Enviar respostas{ic("send-horizontal")}</span>
     </div>
   </div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:9mm"><h3>{ic("notebook-pen")}Ficha fechada em 10 minutos</h3><span class="preencha">{ic("pencil")}Preencha aqui</span></div>
-  <p class="lead" style="margin-top:1.6mm">Cinco campos, antes de chamar a próxima paciente. Use esta como modelo ou preencha direto no PDF.</p>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:9mm"><h3>{ic("notebook-pen")}Ficha fechada em 10 minutos</h3><span class="preencha">Exemplo</span></div>
+  <p class="lead" style="margin-top:1.6mm">Cinco campos, escritos logo depois da consulta e antes de chamar a próxima paciente. <strong>O campo 1 é o mais importante:</strong> é dele que sai a primeira pergunta do próximo retorno.</p>
   <div class="fichab">
-    <div class="fh"><label>Paciente {campo("ficha_paciente", style="flex:1;height:6.4mm")}</label><label>Data {campo("ficha_data", style="flex:1;height:6.4mm")}</label></div>
+    <div class="fh"><span><b>Paciente</b> Mariana Alves · 2º retorno</span><span><b>Data</b> 12/11</span></div>
     <div class="fg">
-      <div><small>{ic("message-circle")}1</small><p>O que ela contou, com as palavras dela</p>{campo("ficha_contou", "campo dash", "area")}</div>
-      <div><small>{ic("scale")}2</small><p>O que mudou: peso, exame, sintoma</p>{campo("ficha_mudou", "campo dash", "area")}</div>
-      <div><small>{ic("heart")}3</small><p>O que vocês combinaram</p>{campo("ficha_combinado", "campo dash", "area")}</div>
-      <div><small>{ic("calendar-check")}4</small><p>O que checar no próximo retorno</p>{campo("ficha_checar", "campo dash", "area")}</div>
-      <div><small>{ic("clock")}5</small><p>O que ficou pendente com você</p>{campo("ficha_pendente", "campo dash", "area")}</div>
+      <div><small>{ic("message-circle")}1</small><p>O que ela contou, com as palavras dela</p><div class="ex">“Chego morrendo de fome no jantar e acabo beliscando enquanto cozinho.”</div></div>
+      <div><small>{ic("scale")}2</small><p>O que mudou: peso, exame, sintoma</p><div class="ex">Peso estável. Começou a treinar de manhã, e o almoço mudou para as 13h30.</div></div>
+      <div><small>{ic("heart")}3</small><p>O que vocês combinaram</p><div class="ex">Lanche da tarde pronto na bolsa. Jantar até as 20h.</div></div>
+      <div><small>{ic("calendar-check")}4</small><p>O que checar no próximo retorno</p><div class="ex">Se o lanche coube no trabalho. Fome no jantar, de 0 a 10.</div></div>
+      <div><small>{ic("clock")}5</small><p>O que ficou pendente com você</p><div class="ex">Mandar a lista de lanches que aguentam fora da geladeira.</div></div>
     </div>
   </div>
   {foot("Tempo", 3)}
@@ -762,8 +772,11 @@ P.append(f'''<section class="page" id="p6b">{top(3, "Atendimento", "stethoscope"
 </section>''')
 
 # 7 atendimento: checagem e se/então --------------------------------------------------------------
-se = "".join(f'<div class="r"><span>Se</span>{campo(f"se_{k}", "campo dash")}<span>então</span>{campo(f"entao_{k}", "campo dash")}</div>' for k in range(1, 4))
-f3 = "".join(f'<div><small><b>{k}</b>{t}</small>{campo(f"fecha_{k}", "campo dash", "area")}</div>' for k, t in [(1, "O que muda a partir de amanhã: uma coisa só"), (2, "O que ela vai observar até o retorno"), (3, "A data do próximo encontro, já marcada")])
+SE = [("Uma situação concreta", "“Se eu chegar depois das 19h” funciona. “Se eu tiver fome” é vago demais para ela reconhecer na hora."),
+      ("Uma ação só, que ela já sabe fazer", "“Como o lanche que deixei pronto.” Nada que dependa de comprar, cozinhar ou decidir no momento."),
+      ("Com as palavras dela", "Ela escreve, ou dita e você anota do jeito que ela falou. Plano escrito pela nutri vira regra; escrito por ela vira combinado.")]
+se = "".join(f'<div><b>{t}</b><p>{d}</p></div>' for t, d in SE)
+f3 = "".join(f'<div><small><b>{k}</b>{t}</small><div class="ex">{x}</div></div>' for k, t, x in [(1, "O que muda a partir de amanhã: uma coisa só", "Levar o lanche da tarde pronto na bolsa."), (2, "O que ela vai observar até o retorno", "A fome na hora do jantar, de 0 a 10."), (3, "A data do próximo encontro, já marcada", "Quarta, 3 de dezembro, às 15h.")])
 P.append(f'''<section class="page" id="p7">{top(3, "Atendimento", "stethoscope")}
   <h2>Antes de <em>encerrar</em></h2>
   <div class="texto">
@@ -793,9 +806,9 @@ P.append(f'''<section class="page" id="p7">{top(3, "Atendimento", "stethoscope")
       <p class="small" style="margin-top:2.4mm">Planos simples e específicos funcionam melhor que planos complexos, numa análise de 70 intervenções.</p>
     </div>
   </div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:9mm"><h3>{ic("pen-line")}Escreva com ela</h3><span class="preencha">{ic("pencil")}Preencha aqui</span></div>
-  <div class="seentao">{se}</div>
-  <h3 style="margin-top:8mm">{ic("circle-check-big")}Fechamento em três linhas</h3>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:9mm"><h3>{ic("pen-line")}Como escrever um bom “se… então”</h3></div>
+  <div class="se3">{se}</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:8mm"><h3>{ic("circle-check-big")}Fechamento em três linhas</h3><span class="preencha">Exemplo</span></div>
   <div class="fecha3">{f3}</div>
   <div class="dica2"><small>{ic("lightbulb")}Leve para a ficha</small><p>Copie as três linhas do fechamento para a ficha dela. No próximo retorno, a primeira pergunta é sobre a linha 1, com as palavras que ela usou. É isso que faz ela se sentir lembrada.</p></div>
   {foot("Atendimento", 7)}
@@ -810,7 +823,7 @@ mt = "".join(f'<line x1="{X(m)}" x2="{X(m)}" y1="30" y2="44" stroke="#D8D5CC"/><
 prazo = f'''<svg viewBox="0 0 660 66"><rect x="{x0}" y="32" width="{x1 - x0}" height="10" rx="5" fill="#EDF0E8"/>
   <rect x="{x0}" y="32" width="{xv - x0}" height="10" rx="5" fill="#606A57" opacity=".85"/>{mt}
   <circle cx="{xv}" cy="37" r="9" fill="#FFFFFF" stroke="#606A57" stroke-width="3"/><text x="{xv}" y="20" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" fill="#606A57">entra em vigor</text></svg>'''
-chk = "".join(f'<div>{campo(f"post_{k}", "box", "check")}{t}</div>' for k, t in enumerate(["O post ensina algo que ela pode usar hoje", "Não aparece paciente nem dado dela", "Não promete resultado", "Marca ou parceria está declarada", "Se usou IA, isso está claro"], 1))
+chk = "".join(f'<div>{ic("circle-check-big")}{t}</div>' for k, t in enumerate(["O post ensina algo que ela pode usar hoje", "Não aparece paciente nem dado dela", "Não promete resultado", "Marca ou parceria está declarada", "Se usou IA, isso está claro"], 1))
 P.append(f'''<section class="page" id="p8">{top(4, "Conteúdo", "instagram")}
   <h2>O que muda no Instagram em <em>2027</em></h2>
   <div class="texto">
@@ -835,7 +848,7 @@ P.append(f'''<section class="page" id="p8b">{top(4, "Conteúdo", "instagram")}
     <p>Gravar uma tarde por semana, em sequência, custa menos do que gravar um pouco todo dia. E a checklist abaixo resolve o novo código em um minuto, antes de cada post.</p>
   </div>
   <div class="two" style="grid-template-columns:1fr 1fr;margin-top:6mm;gap:7mm">
-    <div><div style="display:flex;justify-content:space-between;align-items:center"><h3>{ic("list-checks")}Antes de publicar</h3><span class="preencha">{ic("pencil")}Marque</span></div><div class="check">{chk}</div></div>
+    <div><div style="display:flex;justify-content:space-between;align-items:center"><h3>{ic("list-checks")}Antes de publicar</h3></div><div class="check">{chk}</div></div>
     <div><h3>{ic("camera")}Uma tarde por semana</h3><div class="tarde">
       <div><span class="bolha">{ic("notebook-pen")}</span>Durante a semana, anote as perguntas que as pacientes repetem.</div>
       <div><span class="bolha">{ic("camera")}</span>Numa tarde, escolha três e grave tudo em sequência. Edite e agende de uma vez.</div>
