@@ -88,7 +88,7 @@ Nunca falar de preço, plano, limite de pacientes ou concorrente em comentário.
 
 ## Rotina diária desde 18/11 (Diego): 50 interações em Reels
 - 50 Reels diferentes por dia, relevantes pelo filtro, um comentário por Reel (ou resposta a uma nutri dentro dele), sem curtir.
-- 3 blocos (cerca de 17 cada): 10h-11h, 15h-16h, 20h-21h BRT; dentro de cada hora, nada entre os minutos 5 e 25 (rodadas do direct); nunca em 9h-9h40 e 17h30-18h10 (varreduras do direct). 1 interação a cada 2-3 minutos.
+- 3 blocos (cerca de 17 cada): 10h30-11h30, 15h30-16h30, 20h-21h BRT; dentro de cada hora, nada entre os minutos 5 e 25 (rodadas do direct); nunca em 9h-9h40 e 17h30-18h10 (varreduras do direct). 1 interação a cada 2-3 minutos.
 - Antes de cada bloco, abrir um Reel de teste: erro, 429 ou aviso para o dia todo.
 - Faz parte do canal do Instagram junto com 200 leads quentes e 100 frios por dia (thread de captação).
 
