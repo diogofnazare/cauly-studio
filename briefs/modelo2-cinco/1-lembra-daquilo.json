@@ -1,0 +1,78 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "noite",
+   "titulo": "“Lembra daquilo\nque eu te falei **em março?**"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8560032-2160.jpg",
+   "focoA": "50% 30%",
+   "a": "“E aí, lembrou de mim?”",
+   "fotoB": "assets/fotos/pexels/8560027-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "Claro. Senta aí."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8560429-2160.jpg",
+   "focoA": "50% 30%",
+   "a": "“Então, aquilo piorou.”",
+   "fotoB": "assets/fotos/pexels/8560025-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "Piorou?"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/7900030-2160.jpg",
+   "focoA": "50% 50%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/8560650-2160.jpg",
+   "focoB": "40% 45%",
+   "b": "Aquilo o quê?"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8560016-2160.jpg",
+   "focoA": "40% 35%",
+   "a": "“A ansiedade. Eu como de noite quando fico assim.”",
+   "fotoB": "assets/fotos/pexels/8560653-2160.jpg",
+   "focoB": "50% 40%",
+   "b": "Isso. Você tinha me contado."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8560019-2160.jpg",
+   "focoA": "50% 45%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/8560658-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "Ela contou em março. Hoje precisou contar de novo."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/8560025-2160.jpg",
+   "foco": "50% 45%",
+   "titulo": "O que ela te contou na última consulta, você acha **em quanto tempo?**",
+   "cta": "Conta aqui embaixo"
+  }
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Ela chega lembrando de tudo o que contou, e espera que você também lembre. A informação existia, só não estava na sua frente quando ela perguntou.\n\nO que ela te contou da última vez, você acha em quanto tempo? Conta aqui.",
+  "hashtags": [
+   "#nutricionista",
+   "#anamnese",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#planoalimentar"
+  ],
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: Lembra daquilo que eu te falei em março? A paciente volta ao consultório e diz que aquilo piorou; a nutricionista precisa perguntar o que era. Era a ansiedade e o comer à noite, que ela já tinha contado em março. Fecha com a pergunta: o que ela te contou na última consulta, você acha em quanto tempo?"
+ }
+}

@@ -44,7 +44,7 @@ Pendência: uma nutri confirma se tirar o café da manhã reorganiza o dia intei
 | 1 capa | Ou você olha para ela,\nou *anota.* | | Noite |
 | 2 | “Posso ser sincera? Eu como escondido.” | Pode, claro. | Paciente de mãos juntas · você com o notebook aberto entre as duas |
 | 3 | “Desde que meu pai ficou doente...” | Continua. | Paciente olhando para baixo · suas mãos paradas no teclado |
-| 4 | “Ninguém sabe disso.” | Se eu digitar agora, ela para. | Paciente emocionada · você olhando para ela |
+| 4 | “Ninguém sabe disso.” | Se eu escrever agora, ela para. | Paciente emocionada · você olhando para ela |
 | 5 | (sem fala) | Ouvi tudo. Não escrevi nada. | O notebook fechado em cima da mesa |
 | 6 | (sem fala) | O mais importante da consulta ficou só comigo. | À noite, você diante do plano em branco |
 | 7 fim | Na sua consulta, você *olha ou anota?* | Conta aqui embaixo | Foto da mesa |

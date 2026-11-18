@@ -36,7 +36,7 @@ html, body { margin: 0; }
 .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.012em; }
 .sans { font-family: var(--sans); }
 .accent { color: var(--moss); }
-.on-photo .accent, .escuro .accent { color: var(--paper); background: var(--moss); padding: 0; box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-decoration: none; }
+.on-photo .accent, .escuro .accent { color: var(--paper); background: var(--moss); padding: 0 0 .03em; box-shadow: .09em 0 0 var(--moss), -.09em 0 0 var(--moss); border-radius: .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-decoration: none; }
 .em { font-family: inherit; font-style: normal; }
 /* respiro entre o destaque e as palavras vizinhas; no início da linha a borda do destaque cai na margem */
 .on-photo .accent, .escuro .accent, .t-passo .accent, .t-pergunta .accent { margin: 0 .1em; }
@@ -55,10 +55,10 @@ html, body { margin: 0; }
 
 /* capas novas (12/11/2026, padrão v2): mesma linguagem da capa dos Reels (templates/capa-podcast) */
 .t-capa.cv .titulo { bottom: auto; top: var(--ct, 470px); font-size: var(--cfs, 104px); line-height: 1.04; letter-spacing: -.015em; }
-.t-capa.cv .accent { position: relative; white-space: nowrap; font-weight: inherit; margin: 0; padding: 0; text-decoration: none; background: none; box-shadow: none; }
+/* Grifo (Diego, 18/11/2026): SEMPRE fundo verde e texto branco, cantos levemente arredondados, faixa baixa na vertical para não encostar na linha de baixo. */
+.t-capa.cv .accent { position: relative; white-space: nowrap; font-weight: inherit; margin: 0 .02em; padding: 0 .12em .04em; line-height: .98; display: inline-block; border-radius: .1em; text-decoration: none; color: var(--paper) !important; background: var(--moss); box-shadow: none; }
 .t-capa.cv.c-noite, .t-capa.cv.c-metade, .t-capa.cv.c-foto { color: var(--paper); }
 .t-capa.cv.c-noite .foot, .t-capa.cv.c-metade .foot, .t-capa.cv.c-noite .foot *, .t-capa.cv.c-metade .foot * { color: var(--paper); }
-.t-capa.cv .accent::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: .08em; height: .045em; border-radius: 2px; background: currentColor; }
 .t-capa.cv.excede .titulo { outline: 6px dashed #d33; outline-offset: 12px; }
 .t-capa.cv .aviso-capa { position: absolute; left: var(--m); top: 60px; font: 700 28px/1 var(--sans); color: #fff; background: #d33; padding: 10px 16px; }
 .t-capa.cv.c-papel { background: radial-gradient(ellipse 70% 55% at 50% 48%, var(--surface) 0%, var(--paper) 100%); }
@@ -111,6 +111,8 @@ html, body { margin: 0; }
 .t-duas .leg { position: absolute; left: 70px; right: 70px; bottom: 50px; text-align: center; font: 700 34px/1.32 var(--sans); text-wrap: balance;
   /* EXCLUSIVO do modelo "duas": legenda inteira em amarelo, sem contorno (aprovado 2026-10-23). Não usar em nenhum outro tipo. */
   color: var(--marca-texto); }
+/* fala da paciente (texto que começa com aspas): branca; a sua fala segue amarela (modelo 2) */
+.t-duas .leg.pac { color: var(--paper); }
 .t-duas .leg .em { font-weight: 400; }
 .t-duas .leg .accent { color: inherit; background: none; box-shadow: none; margin: 0; }
 .t-duas .meia.b .leg { bottom: 120px; }
@@ -242,7 +244,8 @@ html, body { margin: 0; }
 .story .top { top: 270px; }
 /* fim */
 .t-fim .centro { position: absolute; left: var(--m); right: var(--m); top: 50%; transform: translateY(-58%); display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center; }
-.t-fim .titulo { font-size: 96px; line-height: 1.02; text-wrap: balance; }
+.t-fim .titulo { font-size: 96px; line-height: 1.12; text-wrap: balance; }
+.t-fim .titulo .accent { display: inline-block; white-space: nowrap; line-height: .98; padding: 0 .1em .04em; margin: 0 .02em; box-shadow: none; }
 .t-fim .apoio { font: 500 34px/1.4 var(--sans); opacity: .9; max-width: 760px; }
 .t-fim .cta { margin-top: 24px; white-space: nowrap; font: 600 32px var(--sans); background: var(--moss); color: var(--paper); padding: 24px 46px; border-radius: 999px; }
 .t-fim.on-photo .titulo, .t-fim.on-photo .apoio { color: var(--paper); }
@@ -530,7 +533,7 @@ const DEFAULTS = { size: [1080, 1350], handle: "@caulyapp", fundo: "grao", slide
     const natural = isPhoto && D.luz === "natural";
     const root = el("div", `s t-${t} ${claro ? "claro" : ""} ${natural ? "natural" : ""} ${isPhoto ? "on-photo" : ""} ${papel && !escuro ? fundo : ""} ${escuro ? "escuro" : ""}`);
     if (t === "duas") {
-      for (const k of ["a", "b"]) { const m = el("div", "meia " + k); await photo(m, s["foto" + k.toUpperCase()], s["foco" + k.toUpperCase()]); m.appendChild(el("div", "veu")); m.appendChild(el("div", "leg", rich(s[k] || ""))); root.appendChild(m); }
+      for (const k of ["a", "b"]) { const m = el("div", "meia " + k); await photo(m, s["foto" + k.toUpperCase()], s["foco" + k.toUpperCase()]); m.appendChild(el("div", "veu")); m.appendChild(el("div", "leg" + (/^[“"]/.test(s[k] || "") ? " pac" : ""), rich(s[k] || ""))); root.appendChild(m); }
       root.appendChild(el("div", "corte"));
     } else if (GRADES[t]) { // várias fotos: cada célula com a própria legenda (amarela nos modelos de pares)
       const g = el("div", "grade"); root.appendChild(g); if (s.unificar) root.classList.add("uni");

@@ -1,0 +1,78 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "noite",
+   "titulo": "O questionário perguntou tudo.\nMenos **isso.**"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8844891-2160.jpg",
+   "focoA": "50% 35%",
+   "a": "“Respondi tudo direitinho.”",
+   "fotoB": "assets/fotos/pexels/8844570-2160.jpg",
+   "focoB": "60% 40%",
+   "b": "Vi. Obrigada."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8844571-2160.jpg",
+   "focoA": "60% 45%",
+   "a": "“Só não tinha onde falar que eu almoço no carro.”",
+   "fotoB": "assets/fotos/pexels/8844553-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "No carro?"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/4084276-2160.jpg",
+   "focoA": "40% 50%",
+   "a": "“Todo dia. Entre um trabalho e outro.”",
+   "fotoB": "assets/fotos/pexels/8844387-2160.jpg",
+   "focoB": "50% 50%",
+   "b": "Nenhuma refeição do plano cabe num carro."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8844376-2160.jpg",
+   "focoA": "50% 12%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/8844379-2160.jpg",
+   "focoB": "50% 55%",
+   "b": "Ela não escondeu nada. Ninguém perguntou."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8892512-2160.jpg",
+   "focoA": "50% 50%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/8844564-2160.jpg",
+   "focoB": "50% 50%",
+   "b": "O almoço do plano começa de novo."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/8844563-2160.jpg",
+   "foco": "50% 45%",
+   "titulo": "O que ela nunca contou porque **ninguém perguntou?**",
+   "cta": "Conta aqui embaixo"
+  }
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Ela respondeu o questionário inteiro, com cuidado. Só que ele não perguntava onde ela come, e era isso que mudava o almoço.\n\nO que a sua paciente nunca contou porque ninguém perguntou? Conta aqui.",
+  "hashtags": [
+   "#nutricionista",
+   "#anamnese",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#planoalimentar"
+  ],
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: O questionário perguntou tudo. Menos isso. A paciente respondeu tudo, mas não havia onde dizer que almoça no carro, todo dia, entre um trabalho e outro. Nenhuma refeição do plano cabia ali, e o almoço precisa ser refeito. Fecha com: o que ela nunca contou porque ninguém perguntou?"
+ }
+}

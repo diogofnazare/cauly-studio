@@ -1,0 +1,78 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "noite",
+   "titulo": "Ou você olha para ela,\nou **anota.**"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/6255603-2160.jpg",
+   "focoA": "40% 40%",
+   "a": "“Posso ser sincera? Eu como escondido.”",
+   "fotoB": "assets/fotos/pexels/6255636-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "Pode, claro."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/6255877-2160.jpg",
+   "focoA": "40% 40%",
+   "a": "“Desde que meu pai ficou doente...”",
+   "fotoB": "assets/fotos/pexels/6255878-2160.jpg",
+   "focoB": "60% 40%",
+   "b": "Continua."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/6255632-2160.jpg",
+   "focoA": "40% 40%",
+   "a": "“Ninguém sabe disso.”",
+   "fotoB": "assets/fotos/pexels/6255624-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "Se eu escrever agora, ela para."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/6255818-2160.jpg",
+   "focoA": "40% 40%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/6255881-2160.jpg",
+   "focoB": "60% 40%",
+   "b": "Ouvi tudo. Não escrevi nada."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/6255597-2160.jpg",
+   "focoA": "40% 50%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/31296628-jpg.jpg",
+   "focoB": "50% 60%",
+   "b": "O mais importante da consulta ficou só comigo."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/6255609-2160.jpg",
+   "foco": "50% 45%",
+   "titulo": "Na sua consulta, você **olha ou anota?**",
+   "cta": "Conta aqui embaixo"
+  }
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Tem consulta em que a paciente conta o que nunca contou para ninguém, e escrever naquela hora parece errado. Você escolhe olhar para ela, e o que ela contou fica só na sua memória até a hora do plano.\n\nE você, olha ou anota? Conta aqui.",
+  "hashtags": [
+   "#nutricionista",
+   "#anamnese",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#planoalimentar"
+  ],
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: Ou você olha para ela, ou anota. A paciente conta, emocionada, que come escondido desde que o pai ficou doente e que ninguém sabe disso. A nutricionista escolhe não escrever, ouve tudo e à noite, diante do plano, percebe que o mais importante ficou só na memória. Fecha com: na sua consulta, você olha ou anota?"
+ }
+}

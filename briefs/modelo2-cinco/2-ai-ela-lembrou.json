@@ -1,0 +1,78 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "noite",
+   "titulo": "O plano já tinha ido.\nAí **ela lembrou.**"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/3811808-2160.jpg",
+   "focoA": "50% 30%",
+   "a": "“Recebi o plano. Amei.”",
+   "fotoB": "assets/fotos/pexels/15319037-2160.jpg",
+   "focoB": "50% 35%",
+   "b": "Que bom. Qualquer dúvida, me chama."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/3769736-2160.jpg",
+   "focoA": "60% 40%",
+   "a": "“Só uma coisa: eu não consigo comer de manhã.”",
+   "fotoB": "assets/fotos/pexels/15319035-2160.jpg",
+   "focoB": "50% 40%",
+   "b": "Nada mesmo?"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/3769750-2160.jpg",
+   "focoA": "60% 40%",
+   "a": "“Nada. Acho que esqueci de falar.”",
+   "fotoB": "assets/fotos/pexels/15319046-2160.jpg",
+   "focoB": "50% 55%",
+   "b": "O plano começa justamente pelo café."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/15319038-2160.jpg",
+   "focoA": "50% 50%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/15319040-2160.jpg",
+   "focoB": "50% 90%",
+   "b": "Ela tinha falado? Ou não tinha?"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/3769750-2160.jpg",
+   "focoA": "60% 85%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/15319016-2160.jpg",
+   "focoB": "50% 55%",
+   "b": "Agora o dia inteiro dela muda."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/15319019-2160.jpg",
+   "foco": "50% 45%",
+   "titulo": "Quantas vezes o plano já tinha ido **quando ela lembrou?**",
+   "cta": "Conta aqui embaixo"
+  }
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "O plano estava pronto, mandado, elogiado. Aí veio a mensagem: \"eu não consigo comer de manhã\". E a pergunta que fica é se ela tinha falado na consulta.\n\nQuantas vezes o plano já tinha ido quando ela lembrou? Conta aqui.",
+  "hashtags": [
+   "#nutricionista",
+   "#anamnese",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#planoalimentar"
+  ],
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: O plano já tinha ido. Aí ela lembrou. A paciente recebe o plano, elogia e depois manda pelo WhatsApp, no ônibus, que não consegue comer de manhã; o plano começava pelo café. Fica a dúvida se ela tinha falado na consulta. Fecha com: quantas vezes o plano já tinha ido quando ela lembrou?"
+ }
+}

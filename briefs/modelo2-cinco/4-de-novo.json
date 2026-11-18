@@ -1,0 +1,78 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "noite",
+   "titulo": "Ela começou do começo.\n**De novo.**"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/5699482-2160.jpg",
+   "focoA": "50% 45%",
+   "a": "“Deixa eu te explicar a minha rotina.”",
+   "fotoB": "assets/fotos/pexels/5699473-2160.jpg",
+   "focoB": "40% 30%",
+   "b": "Pode falar."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/5699475-2160.jpg",
+   "focoA": "50% 40%",
+   "a": "“Eu acordo, tomo café correndo, almoço no trabalho...”",
+   "fotoB": "assets/fotos/pexels/5699484-2160.jpg",
+   "focoB": "60% 30%",
+   "b": "Ela me contou isso em março."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/5699474-2160.jpg",
+   "focoA": "50% 35%",
+   "a": "“...e de noite eu belisco, já te falei?”",
+   "fotoB": "assets/fotos/pexels/5699471-2160.jpg",
+   "focoB": "60% 40%",
+   "b": "Já. Na primeira consulta."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/5699480-2160.jpg",
+   "focoA": "50% 45%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/5825540-2160.jpg",
+   "focoB": "50% 50%",
+   "b": "Estava tudo anotado. No caderno de março."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/5699475-2160.jpg",
+   "focoA": "50% 95%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/5699486-2160.jpg",
+   "focoB": "50% 50%",
+   "b": "Metade da consulta foi para ela contar de novo."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/5699473-2160.jpg",
+   "foco": "50% 45%",
+   "titulo": "Quanto da sua consulta vai para ela **contar de novo?**",
+   "cta": "Conta aqui embaixo"
+  }
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Toda consulta ela começa do começo, porque o que ela contou da última vez não está na sua frente. E o tempo que ia para o que mudou vai para a rotina que você já conhecia.\n\nQuanto da sua consulta vai para ela contar de novo? Conta aqui.",
+  "hashtags": [
+   "#nutricionista",
+   "#anamnese",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#planoalimentar"
+  ],
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: Ela começou do começo. De novo. No retorno, a paciente explica a rotina inteira outra vez, a mesma que contou em março e que estava anotada no caderno daquela consulta. Metade da consulta vai para ela contar de novo. Fecha com: quanto da sua consulta vai para ela contar de novo?"
+ }
+}
