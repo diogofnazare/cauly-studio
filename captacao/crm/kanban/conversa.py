@@ -128,6 +128,8 @@ def ler(txt, agora=None):
         return "propoe_dia", dt
     if RECUSA.search(t):
         return "recusa", dt
+    if re.search(r"\b(qual|que|quais)\s+(o\s+)?hor[aá]rios?\b|\bquando\s+(seria|pode ser|podemos|vai ser)\b", t, re.I):
+        return "aceita", None     # Diego: "Qual horário?" = aceite, a resposta é a oferta (18/11)
     for k, rx in PERGUNTAS:
         if re.search(rx, t, re.I):
             return "pergunta", k
