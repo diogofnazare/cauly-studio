@@ -64,8 +64,8 @@ a { color:inherit; text-decoration:none; }
 .page:last-child { page-break-after:auto; }
 .ic { width:1em; height:1em; flex:none; }
 .top { display:flex; justify-content:space-between; align-items:center; }
-.lockup { display:flex; align-items:center; gap:2mm; font-family:var(--serif); font-size:13pt; }
-.lockup img { width:5.6mm; height:5.6mm; }
+.lockup { display:inline-flex; align-items:center; gap:.22em; font-family:var(--serif); font-size:15pt; letter-spacing:-.01em; line-height:1; color:var(--ink); }
+.lockup img { width:.82em; height:.82em; object-fit:contain; display:block; }
 .kick { font-size:7.4pt; font-weight:700; letter-spacing:1.5pt; text-transform:uppercase; color:var(--moss); display:inline-flex; align-items:center; gap:1.6mm; }
 .kick .ic { font-size:9pt; }
 .navi { display:flex; gap:1.2mm; }
@@ -374,6 +374,10 @@ h3 .ic { font-size:11pt; color:var(--moss); }
 .srow.s small { grid-column:2 / 4; font-weight:400; font-size:7.6pt; color:var(--muted); margin-top:.4mm; }
 
 /* texto corrido */
+.texto p.forte { font-family:var(--serif); font-size:14pt; line-height:1.32; color:var(--ink); }
+.pronta { margin-top:6mm; display:grid; grid-template-columns:52mm 1fr; gap:7mm; align-items:center; }
+.pronta small { display:flex; align-items:center; gap:1.4mm; font-size:7pt; font-weight:700; letter-spacing:1.2pt; text-transform:uppercase; color:var(--moss); }
+.pronta p { font-size:9pt; line-height:1.5; color:var(--ink-2); margin-top:1.6mm; }
 .mais { margin-top:8mm; border-top:.3mm solid var(--ink); padding-top:4.4mm; max-width:176mm; }
 .mais h3 { font-size:14pt; }
 .mais p { font-size:10pt; line-height:1.62; color:var(--ink-2); margin-top:2.4mm; }
@@ -488,7 +492,7 @@ para = f'<p class="para">Preparado para {e(NOME)}</p>' if NOME else ""
 P.append(f'''<section class="page capa" id="p1">
   <div class="ctop">{L}
     <h1><em>82 de cada 100</em> pacientes não chegam ao segundo retorno.</h1>
-    <p class="csub">Quatro dores do consultório e o que fazer a partir da próxima consulta.</p>
+    <p class="csub">O que fazer para ela voltar, com o tempo que você já tem: mensagens prontas para o WhatsApp, as perguntas certas para a consulta e uma semana montada para caber tudo.</p>
     {para}
   </div>
   <img class="cfoto" src="capa.jpg" alt="">
@@ -496,7 +500,7 @@ P.append(f'''<section class="page capa" id="p1">
 
 # 2 sumário ------------------------------------------------------------------------------------------
 SUM = [("1", "Tempo", 3, [
-           ("1.1", "A consulta que cabe na hora", 3, "Um lembrete na véspera tira 1 em cada 4 faltas · Quatro mudanças que devolvem tempo"),
+           ("1.1", "A consulta que cabe na hora", 3, "Um lembrete na véspera tira 1 em cada 4 faltas · Mensagem pronta para usar hoje · Quatro mudanças"),
            ("1.2", "A mensagem que confirma e adianta", 4, "Cada parte da mensagem e por que ela está ali · Se ela não responder"),
            ("1.3", "O questionário que ela recebe", 5, "Seis perguntas em três minutos · Ficha fechada em 10 minutos, para preencher")]),
        ("2", "Retenção", 6, [
@@ -525,6 +529,7 @@ P.append(f'''<section class="page sumario" id="p2">{L}
 
 # 2 tempo -----------------------------------------------------------------------------------------
 confirma = f"Oi, Mariana, tudo bem? Aqui é {ASSINA}. Confirmando sua consulta de quarta às 15h. Para a gente aproveitar melhor o tempo, me responde este questionário rápido até terça: seu-formulario.com/pre-consulta. Se precisar trocar, tenho quinta às 10h ou sexta às 14h."
+CONF_TPL = f"Oi, [nome], tudo bem? Aqui é {ASSINA}. Confirmando sua consulta de [dia] às [hora]. Para a gente aproveitar melhor o tempo, me responde este questionário rápido até [dia]: [link do questionário]. Se precisar trocar, tenho [opção 1] ou [opção 2]."
 auto = "Oi, obrigada pela mensagem. Eu respondo todas às 13h e às 17h30. Se for algo urgente sobre o seu plano, escreva URGENTE no começo."
 tp = phone("perfil-1.jpg", "Mariana Alves",
     '<div class="dt">Segunda</div>' + b("out", confirma, "10:05") +
@@ -539,17 +544,18 @@ ps = "".join(f'<div class="passo"><span class="bolha">{ic(i)}<u>{n + 1}</u></spa
 P.append(f'''<section class="page" id="p2">{top(1, "Tempo", "clock")}
   <h2>A consulta que <em>cabe</em> na hora</h2>
   <div class="texto">
-    <p>A consulta de retorno tem 40 ou 50 minutos, e boa parte deles vai embora em coisas que poderiam ter chegado antes: o que mudou na rotina, o exame novo, a dúvida que ela guardou a semana inteira. Quando tudo isso aparece só na hora, você ouve, digita e monta o plano ao mesmo tempo, e a consulta atrasa a próxima.</p>
-    <p>Nos vídeos de consulta mais vistos do YouTube, o comentário mais curtido é de quem demora demais para atender. A saída não é correr. É fazer a paciente chegar com metade da conversa já feita, e você chegar sabendo por onde começar.</p>
+    <p class="forte">Uma mensagem no WhatsApp na véspera tira 1 em cada 4 faltas. Leva cinco minutos para escrever, serve para todas as pacientes e, com um questionário de seis perguntas junto, faz ela chegar à consulta com metade da conversa pronta.</p>
   </div>
-  <div class="chart c2"><div class="ct"><h4>Um lembrete na véspera tira <em>1 em cada 4</em> faltas.</h4><p>Risco de faltar à consulta, em índice: sem lembrete = 100.</p><span class="src">475 mil consultas em Buenos Aires. Preprint medRxiv, 2026, dado preliminar.</span></div>
+  <div class="chart c2"><div class="ct"><h4>Com o lembrete, o risco de faltar cai <em>24%</em>.</h4><p>Risco de faltar à consulta, em índice: sem lembrete = 100.</p><span class="src">475 mil consultas em Buenos Aires. Preprint medRxiv, 2026, dado preliminar.</span></div>
     <svg viewBox="0 0 400 128" class="cs">
       <text x="0" y="22" class="lb">Sem lembrete</text><rect x="0" y="30" width="330" height="26" rx="5" fill="#D8D5CC"/><text x="338" y="48" class="vl">100</text>
       <text x="0" y="82" class="lb">Lembrete por WhatsApp na véspera</text><rect x="0" y="90" width="250.8" height="26" rx="5" fill="#606A57"/><text x="258.8" y="108" class="vl m">76</text>
       <line x1="250.8" x2="250.8" y1="30" y2="116" stroke="#606A57" stroke-dasharray="2 2"/>
       <rect x="252" y="30" width="78" height="26" fill="#606A57" opacity=".14"/><text x="291" y="47" text-anchor="middle" class="dl">−24%</text>
     </svg></div>
-  <div class="texto" style="margin-top:5mm"><p>A primeira mudança é a mais simples: confirmar a consulta pelo WhatsApp na véspera. Só isso já tira uma parte das faltas, e a mesma mensagem pode levar o questionário. As outras três cuidam do tempo dentro e depois da consulta.</p></div>
+  <div class="texto" style="margin-top:5mm"><p>E ela resolve a queixa mais comum de quem atende. “Demoro muito nas consultas” é o comentário mais curtido no vídeo de passo a passo de consulta mais visto do YouTube, com 51 mil visualizações. Quando o que mudou chega antes, você ouve menos, digita menos e usa o tempo para ajustar o plano.</p></div>
+  <div class="pronta"><div><small>{ic("send-horizontal")}Pronta para usar hoje</small><p>Troque o que está entre colchetes e mande dois dias antes de cada consulta. O botão abre o WhatsApp com o texto pronto.</p></div>
+    <div class="msg">{b("out", CONF_TPL, "10:05")}<a class="wa-btn" href="{wa(CONF_TPL)}">{ic("send-horizontal")}Abrir no WhatsApp</a></div></div>
   <h3 style="margin-top:9mm">{ic("list-checks")}Quatro mudanças que devolvem tempo</h3>
   <div class="passos g2">{ps}</div>
   <div class="fonte">Fontes: lembretes reduzem faltas em 61 estudos (BMC Health Services Research, 2023); lembrete por WhatsApp cerca de 24 h antes, risco relativo 0,76 (medRxiv, 2026). Vídeos de consulta com mais views e comentários no YouTube, levantados pela Cauly em 17/11/2026.</div>
