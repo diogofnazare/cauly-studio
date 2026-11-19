@@ -135,7 +135,7 @@ def ler(txt, agora=None):
             return "pergunta", k
     if WEBDIET.search(t):
         return "webdiet", None
-    if ACEITA.search(t) or re.search(r"\b(sim|claro|pode ser|quero|tenho interesse|me mostra|gostaria)\b", t, re.I):
+    if ACEITA.search(t) or re.search(r"\b(sim|claro|pode ser|quero|tenho interesse|me mostra|gostaria|interessante|interessei|me interessa|legal|bacana|adoraria)\b", t, re.I):
         return "aceita", None
     return "outro", None
 
