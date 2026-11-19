@@ -480,6 +480,9 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         if tipo in ("propoe", "propoe_dia"):
             return "ENVIAR", "segunda", segunda_msg(nome, agora)
         return "HUMANO", passo, "resposta que o motor não entendeu"
+    if passo in ("segunda", "oferta", "pedir_email") and re.search(r"amanh[aã] (e|é) feriado|feriado amanh[aã]", msgs[-1]["t"], re.I):
+        # "sim, amanhã é feriado" (Thiago, 19/11): não marca no feriado dela; oferece o próximo dia útil depois de amanhã
+        return oferta(h, nome, agora, "oferta_outra", a_partir=(agora + timedelta(days=2)).replace(hour=0, minute=0))
     if passo in ("segunda", "oferta", "pedir_email") and tipo in ("aceita", "recusa", "webdiet", "propoe_dia") \
             and re.search(r"semana que vem|pr[oó]xima semana", msgs[-1]["t"], re.I) \
             and not re.search(r"segunda|ter[cç]a|quarta|quinta|sexta|dia \d", msgs[-1]["t"], re.I):
