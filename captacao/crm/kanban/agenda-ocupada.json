@@ -1,9 +1,7 @@
 {
  "_nota": "Só início e fim dos eventos do calendário contato@cauly.co (sem nomes nem e-mails). Atualizado pela sessão da nuvem pelo conector do Google Calendar antes de cada rodada.",
  "atualizado": "2026-11-19T08:48-03:00",
- "feriados": [
-  "2026-11-20"
- ],
+ "feriados": [],
  "eventos": [
   [
    "2026-11-19T08:00",
