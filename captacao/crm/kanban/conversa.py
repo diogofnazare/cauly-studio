@@ -497,7 +497,10 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
                 return "ENVIAR", "aceita_proposta", preenche(T["aceita_proposta"], nome, falar(extra, agora))
             return oferta(h, nome, agora, "oferta_contra", a_partir=extra if extra.date() > agora.date() else None, perto=extra)
         if tipo == "propoe_dia":
-            if extra and extra.weekday() >= 5 or re.search(r"noite|s[aá]bado|domingo|fim de semana", " ".join(m["t"] for m in msgs[-2:]), re.I):
+            # olha só a frase do pedido (a última com dia), não "volto segunda à noite" (Flora, 19/11)
+            frases = [f for f in re.split(r"[.?!\n]+", msgs[-1]["t"]) if f.strip()]
+            pedido = next((f for f in reversed(frases) if re.search(r"segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo|amanh[aã]|semana", f, re.I)), msgs[-1]["t"])
+            if extra and extra.weekday() >= 5 or re.search(r"noite|s[aá]bado|domingo|fim de semana", pedido, re.I):
                 return "ALERTA", "excecao", "pediu horário fora de seg-sex 9h-18h"
             return oferta(h, nome, agora, "oferta_dia", a_partir=extra if extra and extra.date() > agora.date() else None, turno=turno_de(msgs[-1]["t"]))
         if tipo == "recusa":
