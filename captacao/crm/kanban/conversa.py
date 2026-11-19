@@ -116,6 +116,8 @@ def ler(txt, agora=None):
         return "negativa", None
     if NAO_NUTRI.search(t):
         return "nao_nutri", None
+    if re.search(r"dentro do web ?diet", t, re.I):
+        return "pergunta", "dentro"   # "seria dentro do webdiet? já uso outras 2 plataformas" (Thiago, 19/11)
     if OUTRO.search(t):
         return "outro_software", None
     dt, citou = proposta(t, agora)
