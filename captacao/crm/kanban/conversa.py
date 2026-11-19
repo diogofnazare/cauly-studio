@@ -60,7 +60,9 @@ PERGUNTAS = [
     ("dentro", r"dentro do web ?diet|parceria|[eé] do web ?diet|integra|substitu|trocar de sistema|precis[ao] (sair|trocar)"),
     ("quem", r"s[aã]o novos|quem s[aã]o|com quem (eu )?falo|quem (é|e) voc|[eé] rob[oô]|de onde"),
     ("duracao", r"q(uan)?to tempo|leva quanto|dura[cç][aã]o|quantos minutos|demora muito|[eé] r[aá]pid"),
-    ("como_e", r"o que (seria|[eé])\b|como funciona|como seria|qual (seria )?o app|explica|do que se trata|seria o que|[eé] online|por v[ií]deo|como [eé] a (call|chamada|reuni)"),
+    # pedido de explicação do produto = o_que_e, que explica de fato (Vinícius, 19/11); como_e fica com a logística da call
+    ("o_que_e", r"o que (seria|[eé])\b|como funciona|como seria|qual (seria )?o app|explica|do que se trata|seria o que|entender melhor|faz sentido"),
+    ("como_e", r"[eé] online|por v[ií]deo|como [eé] a (call|chamada|reuni)"),
 ]
 DIA_RE = r"(hoje|amanh[aã]|segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)"
 HORA_RE = r"(?<![\d/])(\d{1,2})\s*(?:h|:|hrs?|horas)\s*(\d{2})?"
@@ -478,7 +480,7 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         reservar(extra, h, agora, firme=True)
         return "ENVIAR", "aceita_proposta", preenche(T["aceita_proposta"], nome, falar(extra, agora))
     if passo in ("abertura", "nenhum", "fechamento", "agradecer", "outro"):
-        if tipo in ("aceita", "webdiet", "outro") or (tipo == "pergunta" and extra in ("como_e", "duracao")):
+        if tipo in ("aceita", "webdiet", "outro") or (tipo == "pergunta" and extra in ("como_e", "duracao", "o_que_e")):
             return "ENVIAR", "segunda", segunda_msg(nome, agora)
         if tipo == "pergunta" and extra == "dentro":
             return oferta(h, nome, agora, "dentro")
