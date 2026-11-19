@@ -472,6 +472,11 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         if tipo in ("propoe", "propoe_dia"):
             return "ENVIAR", "segunda", segunda_msg(nome, agora)
         return "HUMANO", passo, "resposta que o motor não entendeu"
+    if passo in ("segunda", "oferta", "pedir_email") and tipo in ("aceita", "recusa", "webdiet", "propoe_dia") \
+            and re.search(r"semana que vem|pr[oó]xima semana", msgs[-1]["t"], re.I) \
+            and not re.search(r"segunda|ter[cç]a|quarta|quinta|sexta|dia \d", msgs[-1]["t"], re.I):
+        # "pode ser semana que vem?" (congresso, evento, viagem curta): oferece a partir de segunda (Flora, 19/11)
+        return oferta(h, nome, agora, "oferta_outra", a_partir=agora + timedelta(days=7 - agora.weekday()))
     if passo == "segunda":
         if tipo in ("aceita", "webdiet"):
             return oferta(h, nome, agora, "oferta")
