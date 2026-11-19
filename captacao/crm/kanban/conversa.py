@@ -469,6 +469,9 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         # "amanhã só posso depois das 10h": não marca 10h firme; oferece o primeiro livre a partir de 10h15 (Tatiana, 19/11)
         # "qualquer horário de 14h em diante" / "a partir das 14h": primeiro livre a partir das 14h (Flora, 19/11)
         mais = 0 if re.search(r"em diante|a partir", msgs[-1]["t"], re.I) else 15
+        m_h = re.search(r"(?:depois|ap[oó]s|a partir) d?[ao]s? (\d{1,2})|(\d{1,2})\s*h?\w* em diante", msgs[-1]["t"], re.I)
+        if m_h and 7 <= int(m_h.group(1) or m_h.group(2)) <= 20:   # a hora da frase "em diante", não a recusada antes (Flora, 19/11)
+            extra = extra.replace(hour=int(m_h.group(1) or m_h.group(2)), minute=0)
         return oferta(h, nome, agora, "oferta_dia", a_partir=extra.replace(hour=0, minute=0), depois=extra + timedelta(minutes=mais))
     if tipo == "propoe" and extra and dentro_da_regra(extra) and livre(extra, agora, h, so_firmes=True):
         # Diego 17/11: ela pediu um horário que está livre na grade do calendário = a gente marca, em qualquer passo
