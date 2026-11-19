@@ -217,10 +217,12 @@ def livres(agora, h=None, dias=5, a_partir=None):
     return out
 
 
-def escolher(agora, h, evitar=None, a_partir=None, turno=None, perto=None):
+def escolher(agora, h, evitar=None, a_partir=None, turno=None, perto=None, depois=None):
     """Um horário: o próximo dia útil com vaga (amanhã primeiro), variando a hora pelo @ para espalhar as calls.
     turno = "manha"/"tarde" quando ela pediu; perto = horário que ela pediu e está ocupado (pega o livre mais próximo)."""
     cand = [x for x in livres(agora, h, dias=3, a_partir=a_partir) if not evitar or x.date() != evitar.date() or abs((x - evitar).total_seconds()) > 3600]
+    if depois:   # "só posso depois das 10h" = primeiro livre a partir de 10h15 naquele dia (Tatiana, 19/11)
+        cand = [x for x in cand if x >= depois]
     if turno:
         cand = [x for x in cand if (x.hour < 12 if turno == "manha" else x.hour >= 13)] or cand   # tarde = a partir das 13h (18/11)
     if perto:   # Diego 18/11 12h32: o horário que ela pediu está ocupado = o livre mais próximo dele
@@ -391,8 +393,8 @@ def turno_de(txt):
     return "manha" if re.search(r"(?<!a)manh[aã]", t) else "tarde" if re.search(r"tarde|ap[oó]s o almo[cç]o|depois do almo[cç]o", t) else None
 
 
-def oferta(h, nome, agora, chave, evitar=None, a_partir=None, turno=None, perto=None):
-    s = escolher(agora, h, evitar=evitar, a_partir=a_partir, turno=turno, perto=perto)
+def oferta(h, nome, agora, chave, evitar=None, a_partir=None, turno=None, perto=None, depois=None):
+    s = escolher(agora, h, evitar=evitar, a_partir=a_partir, turno=turno, perto=perto, depois=depois)
     if not s:
         return "ALERTA", chave, "agenda sem horário livre nos próximos 3 dias úteis"
     reservar(s, h, agora)
@@ -460,6 +462,10 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
             return "ALERTA", "convite", f"mandou o e-mail para {falar(quando, agora)}, mas o horário não está mais livre"
         reservar(quando, h, agora, firme=True)
         return "CONVITE", quando.strftime("%Y-%m-%d %H:%M"), preenche(T["confirmacao"], nome, falar(quando, agora))
+    if tipo == "propoe" and extra and passo not in ("abertura", "nenhum", "fechamento", "agradecer", "outro") \
+            and re.search(r"(depois|ap[oó]s|a partir) d?[ao]s? \d{1,2}", msgs[-1]["t"], re.I):
+        # "amanhã só posso depois das 10h": não marca 10h firme; oferece o primeiro livre a partir de 10h15, com a hora na mensagem (Tatiana, 19/11)
+        return oferta(h, nome, agora, "oferta_dia", a_partir=extra.replace(hour=0, minute=0), depois=extra + timedelta(minutes=15))
     if tipo == "propoe" and extra and dentro_da_regra(extra) and livre(extra, agora, h, so_firmes=True):
         # Diego 17/11: ela pediu um horário que está livre na grade do calendário = a gente marca, em qualquer passo
         reservar(extra, h, agora, firme=True)
