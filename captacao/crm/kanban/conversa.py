@@ -465,9 +465,11 @@ def responder(h, nome, passo, slot, tipo, extra, agora, msgs):
         reservar(quando, h, agora, firme=True)
         return "CONVITE", quando.strftime("%Y-%m-%d %H:%M"), preenche(T["confirmacao"], nome, falar(quando, agora))
     if tipo == "propoe" and extra and passo not in ("abertura", "nenhum", "fechamento", "agradecer", "outro") \
-            and re.search(r"(depois|ap[oó]s|a partir) d?[ao]s? \d{1,2}", msgs[-1]["t"], re.I):
-        # "amanhã só posso depois das 10h": não marca 10h firme; oferece o primeiro livre a partir de 10h15, com a hora na mensagem (Tatiana, 19/11)
-        return oferta(h, nome, agora, "oferta_dia", a_partir=extra.replace(hour=0, minute=0), depois=extra + timedelta(minutes=15))
+            and re.search(r"(depois|ap[oó]s|a partir) d?[ao]s? \d{1,2}|\d{1,2}\s*h?\w* em diante", msgs[-1]["t"], re.I):
+        # "amanhã só posso depois das 10h": não marca 10h firme; oferece o primeiro livre a partir de 10h15 (Tatiana, 19/11)
+        # "qualquer horário de 14h em diante" / "a partir das 14h": primeiro livre a partir das 14h (Flora, 19/11)
+        mais = 0 if re.search(r"em diante|a partir", msgs[-1]["t"], re.I) else 15
+        return oferta(h, nome, agora, "oferta_dia", a_partir=extra.replace(hour=0, minute=0), depois=extra + timedelta(minutes=mais))
     if tipo == "propoe" and extra and dentro_da_regra(extra) and livre(extra, agora, h, so_firmes=True):
         # Diego 17/11: ela pediu um horário que está livre na grade do calendário = a gente marca, em qualquer passo
         reservar(extra, h, agora, firme=True)
