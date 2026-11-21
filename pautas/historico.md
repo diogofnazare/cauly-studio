@@ -12,6 +12,7 @@ Preencher com o que o Diego contar (publicado, envios, comentários, salvamentos
 | 9 a 15/11/2026 (reforço) | [2026-11-09](2026-11-09.md) | Regra de voz nova (Will, 3ª pessoa, sem nome): seg vira "Três linhas", qui "Uma troca" a refazer; 7 Threads de conversa; Trial "Ela falou uma coisa só uma vez" | a confirmar | a confirmar | a confirmar |
 | 16 a 22/11/2026 | [2026-11-14](2026-11-14.md) | O retorno estava combinado. Só que na despedida (dor C, nova em 14/11; A como consequência); padrão UAU, 2 Reels + 2 estáticos | a confirmar | a confirmar | a confirmar |
 | 16 a 22/11/2026 (reforço) | [2026-11-16](2026-11-16.md) | Calendário de sábado mantido, com plano B (estático na segunda se o Reels não estiver aprovado); 7 Threads de conversa; Trial "A paciente não brigou com o plano. Ela só parou de responder." | a confirmar | a confirmar | a confirmar |
+| 23 a 29/11/2026 | [2026-11-21](2026-11-21.md) | "Depois das festas eu volto" (dor C, A como consequência); 2 Reels sem voz sintética (R2 seg, R1 qua) + carrosséis modelo 2 prontos "Lembra daquilo" (ter) e "De novo" (qui); stories sex-dom | a confirmar | a confirmar | a confirmar |
 
 > A partir de 02/11/2026 vale `docs/escopo-dores.md`: toda pauta nasce nas dores A e B, com fecho de convite para o direct.
 
