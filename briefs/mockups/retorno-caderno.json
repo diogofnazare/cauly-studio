@@ -1,4 +1,0 @@
-{"bg": "assets/fotos/pexels/8518990.jpg", "tipo": "nota", "rot": 2,
- "linhas": [{"t": "almoço 12h", "x": 50, "y": 34}, {"t": "lanche → ?", "x": 470, "y": 30, "r": -3},
-  {"t": "fome à t", "x": 70, "y": 132}, {"t": "<s>jan</s>", "x": 420, "y": 140, "fraco": true},
-  {"t": "mãe?", "x": 600, "y": 128, "r": 4}, {"t": "dorme pouco (?)", "x": 60, "y": 228, "fraco": true}, {"t": "trab...", "x": 560, "y": 234, "fraco": true}]}

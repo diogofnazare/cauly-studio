@@ -1,4 +1,0 @@
-- fotos/  → fotos reais do time ou de bancos livres (Unsplash, Pexels). `exemplo-0X.jpg` são placeholders gerados por código.
-- broll/  → clipes; rode `python engine/tools/prep_broll.py assets/broll/*.mp4` para gerar .webm.
-- audio/  → voz.wav, trilhas (Mixkit, Pixabay — licença livre, sem letra).
-- ui/     → screenshots reais da plataforma para o motion no app.
