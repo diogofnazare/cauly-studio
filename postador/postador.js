@@ -122,7 +122,12 @@ async function processar(it, l, forcar) {
   const falta = new Date(it.quando) - agora();
   if (reg.status === 'na fila' && (forcar || falta <= ANTECEDENCIA_MIN * 60000)) {
     diz('Subindo ' + it.arquivo + ' (' + it.titulo + ')');
-    Object.assign(reg, await criarContainer(it), { status: 'enviado' }); salvaLog(l);
+    let c, ult;
+    for (let t = 1; t <= 3 && !c; t++) {
+      try { c = await criarContainer(it); } catch (e) { ult = e; diz('Tentativa ' + t + ' falhou: ' + e.message); await new Promise((r) => setTimeout(r, 20000)); }
+    }
+    if (!c) throw ult;
+    Object.assign(reg, c, { status: 'enviado' }); salvaLog(l);
     await esperarPronto(reg.container); reg.status = 'pronto'; salvaLog(l);
     diz('Pronto para publicar às ' + hora(new Date(it.quando)));
   }
