@@ -5,8 +5,29 @@
   "vitrine_com_musica": "postar",
   "capa_url_base": "",
   "thumb_offset_ms": 0,
-  "thumb_offset_por_arquivo": { "prod-03.mp4": 23283, "prod-04.mp4": 22362, "prod-05.mp4": 23416 },
-  "liberados": ["prod-03.mp4", "prod-04.mp4", "prod-05.mp4"],
+  "thumb_offset_por_arquivo": {
+    "vit-13-v04.mp4": 15850,
+    "vit-15-v09.mp4": 28150,
+    "prod-06.mp4": 18750,
+    "prod-07.mp4": 23250,
+    "vit-09-v08.mp4": 28052,
+    "vit24-01.mp4": 16327,
+    "prod-08.mp4": 19685,
+    "prod-09.mp4": 21022,
+    "prod-10.mp4": 19283,
+    "vit-10-v05.mp4": 15050,
+    "vit-16-v06.mp4": 18083,
+    "prod-11.mp4": 19416,
+    "prod-12.mp4": 14750,
+    "vit24-02.mp4": 12950,
+    "vit-18-v17.mp4": 11056,
+    "vit-14-v14.mp4": 21550,
+    "prod-13.mp4": 17150,
+    "prod-14.mp4": 18222,
+    "vit-17-v10.mp4": 18083,
+    "prod-15.mp4": 18222
+  },
+  "liberados": [],
   "ig_user_id": "17841456661274976",
-  "publicar_a_partir_de": "2026-11-25T14:00:00-03:00"
+  "publicar_a_partir_de": "2026-11-25T08:00:00-03:00"
 }
