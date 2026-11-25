@@ -1,10 +1,8 @@
 {
   "_ultima_execucao": {
-    "em": "2026-11-25T20:02:56.415Z",
-    "conta": "@garagemzerada",
-    "posts": 21,
-    "cota_usada": 15,
-    "ok": true
+    "em": "2026-11-25T20:42:04.436Z",
+    "ok": false,
+    "erro": "Unsupported get request. Object with ID '17841456661274976' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (código 100)"
   },
   "prod-03.mp4": {
     "status": "publicado",
@@ -133,5 +131,9 @@
     "midia": "18117679661139921",
     "link": "https://www.instagram.com/reel/DgLV_AritWu/",
     "em": "2026-11-25T20:03:38.822Z"
+  },
+  "prod-12.mp4": {
+    "status": "na fila",
+    "erro": "Unsupported post request. Object with ID '17841456661274976' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (código 100)"
   }
 }
