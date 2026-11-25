@@ -1,6 +1,6 @@
 {
   "_ultima_execucao": {
-    "em": "2026-11-25T13:21:53.747Z",
+    "em": "2026-11-25T13:23:43.894Z",
     "conta": "@garagemzerada",
     "posts": 11,
     "cota_usada": 5,
@@ -47,6 +47,11 @@
     "em": "2026-11-25T12:42:59.362Z"
   },
   "vit-15-v09.mp4": {
-    "status": "na fila"
+    "status": "publicado",
+    "igId": "17841456661274976",
+    "container": "17991154637888710",
+    "midia": "18073653677507850",
+    "link": "https://www.instagram.com/reel/DgKoSg0ti2y/",
+    "em": "2026-11-25T13:24:19.909Z"
   }
 }
