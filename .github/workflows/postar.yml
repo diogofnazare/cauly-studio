@@ -1,0 +1,32 @@
+name: Postar Reels
+on:
+  schedule:
+    # 3 min antes de cada hora cheia, 13h57 a 23h57 (Brasília) = 16:57 a 02:57 UTC
+    - cron: '57 16-23,0-2 * * *'
+  workflow_dispatch:
+concurrency:
+  group: postador
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publicar o que vence agora
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          PASTA_VIDEOS: ../fila
+        run: cd postador && node postador.js ciclo
+      - name: Salvar log
+        if: always()
+        run: |
+          git config user.name "postador-gz"
+          git config user.email "postador-gz@users.noreply.github.com"
+          git add postador/log.json || true
+          git diff --cached --quiet || (git commit -m "log: $(date -u +%FT%TZ)" && git pull --rebase && git push)
