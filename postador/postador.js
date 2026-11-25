@@ -158,6 +158,12 @@ async function postarAgora(arquivo) {
 // Uma passada (GitHub Actions a cada 10 min): pega o que vence nos próximos 12 min, sobe, espera o horário e publica.
 async function ciclo() {
   const l = log();
+  try {
+    const me = await api('GET', '/' + IG_ID, { fields: 'username,media_count' });
+    const lim = await api('GET', '/' + IG_ID + '/content_publishing_limit', { fields: 'quota_usage' });
+    l._ultima_execucao = { em: agora().toISOString(), conta: '@' + me.username, posts: me.media_count, cota_usada: lim.data?.[0]?.quota_usage, ok: true };
+  } catch (e) { l._ultima_execucao = { em: agora().toISOString(), ok: false, erro: e.message }; }
+  salvaLog(l); diz('Checagem: ' + JSON.stringify(l._ultima_execucao));
   const pend = lerGrade().filter(deveAutomatizar).filter((it) => l[it.id]?.status !== 'publicado' && !l[it.id]?.erro);
   for (const it of pend) {
     const falta = new Date(it.quando) - agora();
