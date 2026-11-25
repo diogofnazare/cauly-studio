@@ -59,7 +59,8 @@ function lerGrade() {
 }
 
 function deveAutomatizar(it) {
-  if (CFG.publicar_a_partir_de && new Date(it.quando) < new Date(CFG.publicar_a_partir_de)) return false;
+  const liberado = (CFG.liberados || []).includes(it.arquivo);
+  if (!liberado && CFG.publicar_a_partir_de && new Date(it.quando) < new Date(CFG.publicar_a_partir_de)) return false;
   if (it.precisaMusica && (CFG.vitrine_com_musica || 'manual') === 'manual') return false;
   return true;
 }
@@ -69,7 +70,7 @@ async function criarContainer(it) {
   const igId = IG_ID;
   const params = { media_type: 'REELS', upload_type: 'resumable', caption: it.legenda, share_to_feed: true };
   if (CFG.capa_url_base) params.cover_url = CFG.capa_url_base.replace(/\/?$/, '/') + it.capa;
-  else params.thumb_offset = CFG.thumb_offset_ms || 0;
+  else params.thumb_offset = (CFG.thumb_offset_por_arquivo || {})[it.arquivo] ?? CFG.thumb_offset_ms ?? 0;
   const c = await api('POST', '/' + igId + '/media', params);
   const arq = path.join(PASTA, it.arquivo); const bytes = fs.readFileSync(arq);
   const up = await fetch(c.uri || ('https://rupload.facebook.com/ig-api-upload/' + (CFG.versao || 'v23.0') + '/' + c.id), {

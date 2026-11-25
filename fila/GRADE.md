@@ -85,7 +85,7 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @f1rstmotors
 ```
 
-**15:00 · Produto nº 3** (Luz LED sem fio com controle) · arquivo prod-03.mp4 · Story às 15:05 com link https://s.shopee.com.br/8fUAITvnkG
+**22:10 · Produto nº 3** (Luz LED sem fio com controle) · arquivo prod-03.mp4 · Story às 22:15 com link https://s.shopee.com.br/8fUAITvnkG
 ```
 Luz ambiente no carro sem passar um fio. Você cola embaixo do painel e troca a cor pelo controle.
 Produto nº 3 👇
@@ -101,7 +101,7 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @fivestardetailing
 ```
 
-**17:00 · Produto nº 4** (Preenchedor de vão do banco) · arquivo prod-04.mp4 · Story às 17:05 com link https://s.shopee.com.br/5LDiKZc1dj
+**22:11 · Produto nº 4** (Preenchedor de vão do banco) · arquivo prod-04.mp4 · Story às 22:15 com link https://s.shopee.com.br/5LDiKZc1dj
 ```
 Chave, celular e moeda caindo no vão do banco? Esse preenchedor fecha o buraco entre o banco e o console, e encaixa sem ferramenta.
 Produto nº 4 👇
@@ -117,7 +117,7 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @formula.addict
 ```
 
-**19:00 · Produto nº 5** (Capa de banco de tecido grosso) · arquivo prod-05.mp4 · Story às 19:05 com link https://s.shopee.com.br/8AXthp4N8p
+**22:12 · Produto nº 5** (Capa de banco de tecido grosso) · arquivo prod-05.mp4 · Story às 22:15 com link https://s.shopee.com.br/8AXthp4N8p
 ```
 Banco gasto ou rasgado? Antes de reformar, olha isso. Capa de tecido grosso no formato do banco, presa com tiras por baixo. O carro ganha cara de novo por dentro.
 Produto nº 5 👇
