@@ -1,8 +1,8 @@
 name: Postar Reels
 on:
   schedule:
-    # 3 min antes de cada hora cheia, 13h57 a 23h57 (Brasília) = 16:57 a 02:57 UTC
-    - cron: '57 16-23,0-2 * * *'
+    # a cada 20 min (:00, :20, :40), das 9h as 22h40 de Brasilia = 12:00 a 01:40 UTC
+    - cron: '0,20,40 12-23,0,1 * * *'
   workflow_dispatch:
 concurrency:
   group: postador
