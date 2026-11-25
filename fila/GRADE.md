@@ -1,6 +1,6 @@
 # Grade de publicação @garagemzerada · Qua 25/11
 
-20 Reels das 9h às 22h, alternando Vitrine e Produto. Cada Produto tem story 5 min depois (vídeo + sticker de link, agendado no Business Suite).
+20 Reels das 9h às 22h: 17 Vitrines e 3 Produtos. Produtos sem story por enquanto (CTA só pelo comentário).
 
 
 ## Qua 25/11
@@ -14,11 +14,11 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @1slw_svjj
 ```
 
-**09:40 · Produto nº 6** (Gancho de encosto 2 em 1) · arquivo prod-06.mp4 · Story às 09:45 com link https://s.shopee.com.br/5AuI88xyH7
+**09:40 · Vitrine R2-03** (BMW x Mercedes) · arquivo vit24-03.mp4 · áudio: som original do carro
 ```
-Sacola tombando no carro na primeira curva? Esse gancho prende na haste do encosto e segura bolsa, sacola e mochila. Assoalho livre.
-Produto nº 6 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+BMW ou Mercedes: qual tem o ronco mais bruto?
+Segue o perfil pra ver mais carros assim todo dia.
+🎥 @m8_bad
 ```
 
 **10:20 · Vitrine V09** (Fórmula 1) · arquivo vit-15-v09.mp4 · áudio: som original do carro
@@ -30,11 +30,11 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @lappedcarsf1
 ```
 
-**11:00 · Produto nº 7** (Kit de escovas para limpeza do carro) · arquivo prod-07.mp4 · Story às 11:05 com link https://s.shopee.com.br/AUvmQDdS3P
+**11:00 · Vitrine R2-04** (Bugatti x Koenigsegg) · arquivo vit24-04.mp4 · áudio: som original do carro
 ```
-Limpeza de lava-jato feita em casa. Escovas de cerdas macias que entram na saída de ar, no volante e no porta-copo, onde o pano não alcança.
-Produto nº 7 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+Bugatti ou Koenigsegg: quem leva essa?
+Segue o perfil pra ver mais carros assim todo dia.
+🎥 @conqr.edits
 ```
 
 **11:40 · Vitrine V08** (Fórmula 1) · arquivo vit-09-v08.mp4 · áudio: som original do carro
@@ -46,11 +46,11 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @formula.addict
 ```
 
-**12:20 · Produto nº 8** (Auxiliar de partida portátil) · arquivo prod-08.mp4 · Story às 12:25 com link https://s.shopee.com.br/6fj5umUcbO
+**12:20 · Produto nº 10** (Painel LED programável) · arquivo prod-10.mp4
 ```
-Bateria arriou e ninguém por perto pra fazer chupeta? Com esse auxiliar de partida você mesmo liga o carro, direto na bateria. E ainda carrega o celular.
-Produto nº 8 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+O adesivo de LED que chama atenção na rua. Cola no vidro, acende de noite e você escolhe a mensagem ou o desenho que aparece.
+Produto nº 10 👇
+💬 Comenta CARRO que eu te envio o link no direct.
 ```
 
 **13:00 · Vitrine R2-01** (Lambo x Ferrari) · arquivo vit24-01.mp4 · áudio: som original do carro
@@ -60,11 +60,11 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @owengarceau
 ```
 
-**13:40 · Produto nº 9** (Kit 3 tapetes magnéticos) · arquivo prod-09.mp4 · Story às 13:45 com link https://s.shopee.com.br/9fMhUIsOmK
+**13:40 · Vitrine R2-05** (Drift no muro) · arquivo vit24-05.mp4 · áudio: som original do carro
 ```
-Quem mexe no carro sabe: parafuso some no motor. Esses tapetes magnéticos grudam na lataria e seguram parafuso, porca e ferramenta no lugar.
-Produto nº 9 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+Drift colado no muro: talento ou sorte?
+Segue o perfil pra ver mais carros assim todo dia.
+🎥 @handodat_official
 ```
 
 **14:20 · Vitrine V06** (Superesportivo) · arquivo vit-16-v06.mp4 · áudio: som original do carro
@@ -76,11 +76,11 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @reecescaptures
 ```
 
-**15:00 · Produto nº 10** (Painel LED programável) · arquivo prod-10.mp4 · Story às 15:05 com link https://s.shopee.com.br/4VebKiRHHI
+**15:00 · Vitrine R2-06** (Escapamento) · arquivo vit24-06.mp4 · áudio: som original do carro
 ```
-O adesivo de LED que chama atenção na rua. Cola no vidro, acende de noite e você escolhe a mensagem ou o desenho que aparece.
-Produto nº 10 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+Escapamento estourando: você curte ou acha exagero?
+Segue o perfil pra ver mais carros assim todo dia.
+🎥 @o_ri12.cars
 ```
 
 **15:40 · Vitrine V05** (JDM) · arquivo vit-10-v05.mp4 · áudio: som original do carro
@@ -92,11 +92,11 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @carhub_dee
 ```
 
-**16:20 · Produto nº 11** (Degrau dobrável para porta) · arquivo prod-11.mp4 · Story às 16:25 com link https://s.shopee.com.br/7pv3IrjSmh
+**16:20 · Vitrine R2-07** (De quem foi a culpa) · arquivo vit24-07.mp4 · áudio: som original do carro
 ```
-Precisa alcançar o teto do carro pra lavar ou prender bagagem? Esse degrau encaixa na trava da porta e vira apoio firme pro pé.
-Produto nº 11 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+De quem foi a culpa: do carro da frente ou do de trás?
+Segue o perfil pra ver mais carros assim todo dia.
+🎥 @venatti
 ```
 
 **17:00 · Vitrine V14** (Lavagem) · arquivo vit-14-v14.mp4 · áudio: My Own Universe – PattiJ North
@@ -108,11 +108,11 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @autoreflectdetailing
 ```
 
-**17:40 · Produto nº 12** (Mini projetor céu estrelado) · arquivo prod-12.mp4 · Story às 17:45 com link https://s.shopee.com.br/3g5ULM01Le
+**17:40 · Produto nº 12** (Mini projetor céu estrelado) · arquivo prod-12.mp4
 ```
 Céu estrelado dentro do carro. O mini projetor liga na tomada do carro e enche o assoalho de luz colorida.
 Produto nº 12 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+💬 Comenta CARRO que eu te envio o link no direct.
 ```
 
 **18:20 · Vitrine R2-02** (Drift) · arquivo vit24-02.mp4 · áudio: som original do carro
@@ -122,11 +122,11 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @faustodriftlifeofficial
 ```
 
-**19:00 · Produto nº 13** (Teto estrelado de LED) · arquivo prod-13.mp4 · Story às 19:05 com link https://s.shopee.com.br/1W0xhiBJnL
+**19:00 · Vitrine R2-08** (Passagem ou acelera) · arquivo vit24-08.mp4 · áudio: som original do carro
 ```
-O teto estrelado que você vê em carro de luxo, no seu carro. Estrelas de LED em várias cores.
-Produto nº 13 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+Você dava passagem ou acelerava junto?
+Segue o perfil pra ver mais carros assim todo dia.
+🎥 @totkow
 ```
 
 **19:40 · Vitrine V17** (Arrancada) · arquivo vit-18-v17.mp4 · áudio: som original do carro
@@ -138,11 +138,11 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @b5squad
 ```
 
-**20:20 · Produto nº 14** (Carregador veicular 4 em 1 retrátil) · arquivo prod-14.mp4 · Story às 20:25 com link https://s.shopee.com.br/1W0zlXPoiK
+**20:20 · Produto nº 13** (Teto estrelado de LED) · arquivo prod-13.mp4
 ```
-Todo mundo no carro com bateria fraca? Esse carregador tem cabos retráteis e carrega quatro aparelhos ao mesmo tempo, sem fio solto pelo console.
-Produto nº 14 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+O teto estrelado que você vê em carro de luxo, no seu carro. Estrelas de LED em várias cores.
+Produto nº 13 👇
+💬 Comenta CARRO que eu te envio o link no direct.
 ```
 
 **21:20 · Vitrine V10** (JDM) · arquivo vit-17-v10.mp4 · áudio: November Rain – Guns N' Roses
@@ -154,9 +154,9 @@ Segue o perfil pra ver mais carros assim todo dia.
 🎥 @geargallery.prod
 ```
 
-**22:00 · Produto nº 15** (Amortecedor de porta) · arquivo prod-15.mp4 · Story às 22:05 com link https://s.shopee.com.br/7AfMVnLxo8
+**22:00 · Vitrine R2-09** (Nissan x BMW) · arquivo vit24-09.mp4 · áudio: som original do carro
 ```
-Porta batendo forte toda vez? Esse amortecedor cola no batente e a porta fecha mais macia. Sem ferramenta.
-Produto nº 15 👇
-💬 Comenta CARRO que eu te envio o link no direct, ou pega nos stories.
+Nissan ou BMW: em qual time você está?
+Segue o perfil pra ver mais carros assim todo dia.
+🎥 @sozcry
 ```
