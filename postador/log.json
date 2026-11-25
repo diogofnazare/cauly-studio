@@ -1,9 +1,9 @@
 {
   "_ultima_execucao": {
-    "em": "2026-11-25T14:42:43.699Z",
+    "em": "2026-11-25T15:22:27.720Z",
     "conta": "@garagemzerada",
-    "posts": 13,
-    "cota_usada": 7,
+    "posts": 14,
+    "cota_usada": 8,
     "ok": true
   },
   "prod-03.mp4": {
@@ -69,5 +69,13 @@
     "midia": "18150240409570316",
     "link": "https://www.instagram.com/reel/DgKxVKoAHYg/",
     "em": "2026-11-25T14:43:19.614Z"
+  },
+  "prod-10.mp4": {
+    "status": "publicado",
+    "igId": "17841456661274976",
+    "container": "17991176783888710",
+    "midia": "17921135682545975",
+    "link": "https://www.instagram.com/reel/DgK14HyuMGr/",
+    "em": "2026-11-25T15:23:06.641Z"
   }
 }
