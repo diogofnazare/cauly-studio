@@ -1,6 +1,6 @@
 {
   "_ultima_execucao": {
-    "em": "2026-11-25T22:02:47.518Z",
+    "em": "2026-11-25T22:42:30.476Z",
     "ok": false,
     "erro": "Unsupported get request. Object with ID '17841456661274976' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (código 100)"
   },
@@ -133,12 +133,19 @@
     "em": "2026-11-25T20:03:38.822Z"
   },
   "prod-12.mp4": {
-    "status": "na fila"
+    "status": "na fila",
+    "erro": "horário passou há mais de 2h"
   },
   "vit24-02.mp4": {
-    "status": "na fila"
+    "status": "na fila",
+    "erro": "Unsupported post request. Object with ID '17841456661274976' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (código 100)"
   },
   "vit24-08.mp4": {
-    "status": "na fila"
+    "status": "na fila",
+    "erro": "Unsupported post request. Object with ID '17841456661274976' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (código 100)"
+  },
+  "vit-18-v17.mp4": {
+    "status": "na fila",
+    "erro": "Unsupported post request. Object with ID '17841456661274976' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (código 100)"
   }
 }
