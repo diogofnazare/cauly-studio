@@ -1,6 +1,6 @@
 {
   "_ultima_execucao": {
-    "em": "2026-12-02T14:15:58.800Z",
+    "em": "2026-12-03T16:38:59.910Z",
     "ok": false,
     "erro": "Unsupported get request. Object with ID '17841456661274976' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (código 100)"
   },
