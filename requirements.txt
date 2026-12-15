@@ -1,0 +1,5 @@
+playwright>=1.45
+pillow>=10
+numpy>=1.26
+# opcional, para legendas com tempo real da voz:
+# faster-whisper>=1.0

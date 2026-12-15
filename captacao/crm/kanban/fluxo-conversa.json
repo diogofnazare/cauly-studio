@@ -1,0 +1,168 @@
+{
+  "status": "aprovado",
+  "fonte": "Pedido do Diego (16/11 21h57): 2ª mensagem = a padrão em uso (com a @monizearabadgi); oferta e respostas copiadas das conversas reais (captacao/direct-sequencia-real.md). Seg-sex 9h-18h, sempre o dia seguinte; exceção = alerta.",
+  "regras": "Textos copiados das conversas reais do Diego e da Monize, com as exclamações e o coração do padrão dele. No máximo 3 mensagens nossas seguidas sem resposta dela. || separa balões.",
+  "agenda": {
+    "calendario": "contato@cauly.co",
+    "dias": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "inicio": "09:00",
+    "fim": "18:00",
+    "duracao_min": 15,
+    "folga_min": 15,
+    "grade_min": 15,
+    "reserva_horas": 1,
+    "ofertas_por_horario": 2,
+    "titulo_convite": "Cauly <> {nome}"
+  },
+  "textos": {
+    "segunda": "{apelido}, estamos escolhendo alguns nutris que usam o Webdiet para testarem e darem feedback em um produto que construímos. Nosso objetivo é facilitar o cuidado contínuo com o paciente, dando mais contexto durante o atendimento, sem precisar mudar de plataforma!\nSe você se interessar, te proporia 15 min {proximo_dia} pra @monizearabadgi te apresentar exatamente a ideia. O que acha?",
+    "oferta": "Você poderia {quando}?",
+    "oferta_outra": "Tem algum horário que funcione melhor pra você? Pode ser {quando}?",
+    "oferta_contra": "Nesse horário já tenho outra conversa. Pode ser {quando}?",
+    "aceita_proposta": "Pode sim! Pode confirmar o seu email para eu mandar o invite?",
+    "pedir_email": "Pode confirmar o seu email para eu mandar o invite?",
+    "confirmacao": "Enviado no seu email! Nos vemos {quando}.||se possível, entrar na reunião pelo computador será melhor para visualizar as ferramentas que iremos apresentar ❤",
+    "agradecer": "Muito obrigado pela resposta!",
+    "dentro": "Não precisa mudar de plataforma, você continua usando o Webdiet normalmente! Você poderia {quando}?",
+    "como_e": "São só 15 minutinhos! Você poderia {quando}?",
+    "lista_de_espera": "Muito obrigado pela resposta! Desenvolvemos um guia para ajudar em algumas dores do dia a dia de nutricionistas: {guia}||Também estamos desenvolvendo uma tecnologia para resolver alguns desses problemas. Se você se interessar e quiser participar no futuro, é só se inscrever no formulário no final do guia, pelo QR Code ou pelo botão.",
+    "oferta_dia": "Poderia sim! Pode ser {quando}?",
+    "sem_tempo": "Obrigado pela resposta, {nome}! Aguardo o seu retorno",
+    "quem": "Nós somos da Cauly! Você poderia {quando}?",
+    "lembrete": "Oi {nome}! Confirmado hoje às {hora}?",
+    "duracao": "São só 15 minutinhos! Você poderia {quando}?",
+    "gostando": "Muito obrigado pela resposta! Tem gostado de usar a plataforma?",
+    "reenvio": "Acabei de reenviar! Confere também no spam, por favor. Segue o link da chamada também: {link}",
+    "reativacao_outro": "Oi, {nome}! Tudo bem? Entrei em contato com você há um tempo para falar sobre algo que estávamos desenvolvendo. Vi que você usa outra plataforma, mas separei este material para você também: um guia com as dores mais comuns do consultório e o que fazer em cada uma: {guia}||No final do guia tem um formulário, pelo QR Code ou pelo botão. É só demonstrar seu interesse por lá que você entra na nossa lista de espera e, assim que tivermos algo disponível para você, a gente te avisa.",
+    "o_que_e": "Ao lado do perfil da paciente, você vê todo o contexto clínico dela: o histórico, o que ela contou nas consultas e o que mudou desde a última vez, sem precisar procurar. Te mostro em 15 minutinhos: você poderia {quando}?"
+  },
+  "followups": {
+    "abertura_webdiet": {
+      "nome": "Só recebeu a abertura (leads A e B, já sabemos que usam o WebDiet)",
+      "passos": [
+        {
+          "id": "w1",
+          "dias_uteis": 2,
+          "texto": "Oi, {nome}! Tudo bem? Passando para saber se ainda faz sentido te mostrar o que estamos desenvolvendo junto com o WebDiet. São só 15 minutinhos, quer ver?"
+        },
+        {
+          "id": "fim",
+          "dias_uteis": 3,
+          "texto": "fechamento"
+        }
+      ]
+    },
+    "abertura_software": {
+      "nome": "Só recebeu a abertura nova (pergunta do software)",
+      "passos": [
+        {
+          "id": "a1",
+          "dias_uteis": 2,
+          "texto": "Oi, {nome}! Tudo bem? Só para eu saber se o que separamos serve para você: qual software você usa hoje para prescrever?"
+        },
+        {
+          "id": "a2",
+          "dias_uteis": 4,
+          "texto": "Oi, {nome}! Vou parar por aqui para não te incomodar. Se quiser receber o material, é só me dizer qual software você usa."
+        }
+      ]
+    },
+    "segunda": {
+      "nome": "Parou depois da 2ª mensagem",
+      "passos": [
+        {
+          "id": "s1",
+          "dias_uteis": 1,
+          "texto": "Oi, {nome}! Tudo bem? Passando para ver se conseguimos conversar ainda essa semana. Não tomamos mais que 15 minutinhos: consigo {quando}, pode ser?",
+          "oferece": true
+        },
+        {
+          "id": "s2",
+          "dias_uteis": 2,
+          "texto": "Oi, {nome}! Se a semana estiver corrida, me diz o melhor dia e horário que eu encaixo os 15 minutinhos."
+        },
+        {
+          "id": "fim",
+          "dias_uteis": 3,
+          "texto": "fechamento"
+        }
+      ]
+    },
+    "oferta": {
+      "nome": "Parou depois da oferta de horário",
+      "passos": [
+        {
+          "id": "o1",
+          "dias_uteis": 1,
+          "texto": "Oi, {nome}! O horário que te passei já foi, sem problema. Consigo {quando}, funciona para você?",
+          "oferece": true
+        },
+        {
+          "id": "o2",
+          "dias_uteis": 2,
+          "texto": "Oi, {nome}! Se a semana estiver corrida, me diz o melhor dia e horário que eu encaixo os 15 minutinhos."
+        },
+        {
+          "id": "fim",
+          "dias_uteis": 3,
+          "texto": "fechamento"
+        }
+      ]
+    },
+    "email": {
+      "nome": "Aceitou o horário e não mandou o e-mail",
+      "passos": [
+        {
+          "id": "e1",
+          "horas": 3,
+          "texto": "Oi, {nome}! Para garantir {quando}, em qual e-mail posso te mandar o convite do Meet?"
+        },
+        {
+          "id": "e2",
+          "depois_do_horario": true,
+          "texto": "Oi, {nome}! Acabamos não fechando o convite. Consigo {quando}; se puder, me manda seu e-mail que eu já envio.",
+          "oferece": true
+        },
+        {
+          "id": "fim",
+          "dias_uteis": 2,
+          "texto": "fechamento"
+        }
+      ]
+    },
+    "desmarcou": {
+      "nome": "Desmarcou",
+      "passos": [
+        {
+          "id": "d1",
+          "dias_uteis": 2,
+          "texto": "Tem algum horário que funcione melhor pra você, {nome}?",
+          "oferece": false
+        },
+        {
+          "id": "fim",
+          "dias_uteis": 3,
+          "texto": "fechamento"
+        }
+      ]
+    },
+    "fechamento": "Oi, {nome}! Vou parar por aqui para não te incomodar. Quando fizer sentido, é só me chamar que a gente te mostra.",
+    "_aprovacao": "Diego aprovou todos os follow-ups (A-G) em 16/11 22h39."
+  },
+  "links": {
+    "guia_pdf": "https://drive.google.com/file/d/1-pm6ruZT4_BQHdUwTd0RkdlIH0_AyY2J/view",
+    "lista_de_espera": "https://docs.google.com/forms/d/e/1FAIpQLScqlmkkF1D8UuJVKxBmPZtAdtnCvqKcDfRP0cEjgrCEPLHtiw/viewform",
+    "_nota": "18/11: PDF no Drive (pasta Materiais Cauly, contato@cauly.co) e formulário da lista de espera. Antes do primeiro envio: formulário publicado e PDF com 'qualquer pessoa com o link'."
+  },
+  "abertura_software": "Oi, tudo bem? Separamos algo exclusivo para nutricionistas, mas antes preciso saber: qual software você usa hoje para prescrever?",
+  "_nao_compareceu": "Desligado pelo Diego em 17/11: quem faltou à call é tratado no 1x1 (HUMANO), sem mensagem automática.",
+  "_lista_de_espera_ok": "Texto do Diego, 18/11 02h04Z: só o link do guia; o formulário está no fim do PDF (QR Code e botão).",
+  "_reativacao_outro": "Diego, 18/11 02h07Z: enviar uma vez a quem já disse que usa outro software (fila captacao/2026-11-18-retomada-outro-software.csv).",
+  "_o_que_e": "Aprovado pelo Diego em 18/11 11h04 para a pergunta 'o que é o produto'."
+}

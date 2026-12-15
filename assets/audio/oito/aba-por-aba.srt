@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:03,320
+A paciente que não aparecia há
+um ano marcou o retorno.
+
+2
+00:00:03,780 --> 00:00:07,280
+Então, a Nutri abre aba por aba
+para lembrar dela.
+
+3
+00:00:07,760 --> 00:00:10,180
+Numa, o que a paciente contou
+pelo WhatsApp.
+
+4
+00:00:10,640 --> 00:00:13,240
+Na outra, o formulário da
+primeira consulta.
+
+5
+00:00:13,620 --> 00:00:16,140
+Em mais uma, a anotação sobre o
+intestino.
+
+6
+00:00:16,560 --> 00:00:19,100
+Cada aba guarda um pedaço da
+paciente.
+
+7
+00:00:19,440 --> 00:00:22,080
+Só que nenhuma conta o que mudou
+nesse ano.
+
+8
+00:00:22,320 --> 00:00:25,980
+E o plano novo vai sair para
+paciente de um ano atrás.
+
+9
+00:00:26,680 --> 00:00:28,040
+Você também tem esse problema?
+
+10
+00:00:28,480 --> 00:00:30,020
+A gente quer resolver isso.
+
+11
+00:00:30,400 --> 00:00:33,440
+A gente está chamando poucas
+nutres para testar o que estamos
+
+12
+00:00:33,440 --> 00:00:33,900
+construindo.
+
+13
+00:00:34,300 --> 00:00:35,280
+Chama a gente no direct.

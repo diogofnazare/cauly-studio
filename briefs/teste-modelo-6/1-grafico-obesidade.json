@@ -1,0 +1,55 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "manchete",
+      "foto": "assets/acervo/foto/pexels/faixa-pedestres-quadro.jpg",
+      "foco": "50% 50%",
+      "titulo": "A obesidade",
+      "tarja": "dobrou.",
+      "sub": "Nas capitais, em 17 anos →"
+    },
+    {
+      "t": "barras",
+      "titulo": "Adultos com obesidade\nnas capitais.",
+      "dados": [
+        [
+          "2006",
+          11.8
+        ],
+        [
+          "2023",
+          24.3,
+          true
+        ]
+      ],
+      "sufixo": "%",
+      "fonte": "Fonte: Ministério da Saúde. Vigitel Brasil 2006–2023: estado nutricional e consumo alimentar, 2024."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/acervo/foto/pexels/12899142.jpg",
+      "tag": "O que isso pede",
+      "titulo": "Mais gente precisa\nde acompanhamento.",
+      "apoio": "E acompanhamento se faz **no retorno**, não numa consulta só."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/acervo/foto/pexels/relogio-ponteiros-quadro.jpg",
+      "tag": "Na rotina",
+      "titulo": "O retorno também\né tratamento.",
+      "apoio": "Plano sem retorno marcado **perde força** com o tempo."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/pexels/janela-sol-quadro.jpg",
+      "foco": "50% 40%",
+      "titulo": "Salve para lembrar\ndo próximo retorno.",
+      "apoio": "E mande para quem atende com você."
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}

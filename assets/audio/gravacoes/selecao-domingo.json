@@ -1,0 +1,183 @@
+{
+ "_nota": "Reels Domingo 20h. Take A (celular sem fone, 48 kHz) escolhido: o take B (fone bluetooth) veio em 16 kHz, abafado. A passou por redução de ruído (noisereduce com perfil das pausas, -18 dB no chiado/zumbido grave) em domingo-take-A-limpo.wav. Gancho: 3a tentativa. Inícios ajustados para cortar respirações (A primeira, Mas falta, Cada troca, Será que, Onze, Foram).",
+ "takes": {
+  "A": "assets/audio/gravacoes/domingo-take-A-limpo.wav"
+ },
+ "frases": [
+  {
+   "take": "A",
+   "start": 23.91,
+   "end": 25.43,
+   "gap": 0.55,
+   "nota": "Seu domingo acaba às oito da noite."
+  },
+  {
+   "take": "A",
+   "start": 25.88,
+   "end": 28.46,
+   "gap": 0.35,
+   "nota": "A família vai pro sofá. Você vai pra mesa da sala."
+  },
+  {
+   "take": "A",
+   "start": 29.18,
+   "end": 32.38,
+   "gap": 0.25,
+   "nota": "A primeira paciente é segunda, às oito da manhã."
+  },
+  {
+   "take": "A",
+   "start": 32.98,
+   "end": 36.11,
+   "gap": 0.4,
+   "nota": "Pra revisar a prescrição, você precisa dos exames que ela te mandou."
+  },
+  {
+   "take": "A",
+   "start": 36.82,
+   "end": 38.09,
+   "gap": 0.18,
+   "nota": "Estão no e-mail. Ou no WhatsApp."
+  },
+  {
+   "take": "A",
+   "start": 38.62,
+   "end": 40.29,
+   "gap": 0.45,
+   "nota": "Você procura nos dois."
+  },
+  {
+   "take": "A",
+   "start": 40.84,
+   "end": 42.04,
+   "gap": 0.3,
+   "nota": "Já são oito e quarenta."
+  },
+  {
+   "take": "A",
+   "start": 42.77,
+   "end": 43.15,
+   "gap": 0.25,
+   "nota": "Achou."
+  },
+  {
+   "take": "A",
+   "start": 43.86,
+   "end": 46.33,
+   "gap": 0.5,
+   "nota": "Mas falta o que ela te contou na última consulta."
+  },
+  {
+   "take": "A",
+   "start": 47.79,
+   "end": 48.38,
+   "gap": 0.25,
+   "nota": "Nove e meia."
+  },
+  {
+   "take": "A",
+   "start": 48.9,
+   "end": 52.11,
+   "gap": 0.3,
+   "nota": "Aí você lembra: ela pediu pra trocar o horário."
+  },
+  {
+   "take": "A",
+   "start": 52.43,
+   "end": 55.55,
+   "gap": 0.3,
+   "nota": "Ela vai pras duas. A das duas, pra quarta-feira."
+  },
+  {
+   "take": "A",
+   "start": 56.22,
+   "end": 58.81,
+   "gap": 0.5,
+   "nota": "Cada troca é uma mensagem esperando resposta."
+  },
+  {
+   "take": "A",
+   "start": 59.88,
+   "end": 61.29,
+   "gap": 0.25,
+   "nota": "Já são dez e quinze."
+  },
+  {
+   "take": "A",
+   "start": 62.02,
+   "end": 63.14,
+   "gap": 0.2,
+   "nota": "Será que ela já tinha pago?"
+  },
+  {
+   "take": "A",
+   "start": 63.55,
+   "end": 65.18,
+   "gap": 0.55,
+   "nota": "Você abre o extrato do lado da planilha."
+  },
+  {
+   "take": "A",
+   "start": 66.55,
+   "end": 67.4,
+   "gap": 0.2,
+   "nota": "Onze da noite."
+  },
+  {
+   "take": "A",
+   "start": 67.99,
+   "end": 68.92,
+   "gap": 0.45,
+   "nota": "Notebook fechado."
+  },
+  {
+   "take": "A",
+   "start": 69.58,
+   "end": 70.64,
+   "gap": 0.2,
+   "nota": "Foram três horas."
+  },
+  {
+   "take": "A",
+   "start": 71.1,
+   "end": 72.02,
+   "gap": 0.12,
+   "nota": "Boa parte delas"
+  },
+  {
+   "take": "A",
+   "start": 72.44,
+   "end": 74.43,
+   "gap": 0.55,
+   "nota": "procurando onde cada coisa estava."
+  },
+  {
+   "take": "A",
+   "start": 82.47,
+   "end": 84.48,
+   "gap": 0.3,
+   "nota": "O preparo da semana faz parte do trabalho."
+  },
+  {
+   "take": "A",
+   "start": 84.95,
+   "end": 87.37,
+   "gap": 1.0,
+   "nota": "O que pesa é ele estar em seis lugares."
+  },
+  {
+   "take": "A",
+   "start": 93.62,
+   "end": 95.3,
+   "gap": 0.4,
+   "nota": "Você realmente aproveita o seu domingo?"
+  },
+  {
+   "take": "A",
+   "start": 96.35,
+   "end": 98.27,
+   "gap": 1.2,
+   "nota": "Manda pra uma colega que tá assim agora."
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+ "_nota": "Reels 'Três mensagens' (30/10/2026), tipo SALVAR, estrutura de cinco tempos: dor (a Renata amou a consulta e nunca mais voltou), virada (entre uma consulta e outra ela ficou sozinha com o plano), antídoto prático (3 mensagens com o texto pronto na tela), ferroada (paciente volta quando sente que você lembrou dela) e CTA de salvar com o gesto na tela. Voz Carla (eleven_v4, take A com um trecho do B, atempo 1,06). Pacientes e conversas fictícias; contatos sem foto (avatar padrão do app) para não repetir imagem.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 37.6,
+ "vo": [
+  {
+   "at": 0.04,
+   "end": 2.18,
+   "text": "A Renata disse que amou a consulta."
+  },
+  {
+   "at": 2.6,
+   "end": 3.91,
+   "text": "E nunca mais voltou."
+  },
+  {
+   "at": 4.43,
+   "end": 5.57,
+   "text": "Demorei pra entender:"
+  },
+  {
+   "at": 5.9,
+   "end": 8.99,
+   "text": "entre uma consulta e outra, ela ficou sozinha com o plano."
+  },
+  {
+   "at": 9.47,
+   "end": 11.96,
+   "text": "Por isso, hoje eu mando três mensagens."
+  },
+  {
+   "at": 12.38,
+   "end": 17.09,
+   "text": "A primeira, no dia seguinte: o que a gente combinou, em três linhas, com as palavras dela."
+  },
+  {
+   "at": 17.57,
+   "end": 19.3,
+   "text": "A segunda, no meio da semana."
+  },
+  {
+   "at": 19.6,
+   "end": 20.88,
+   "text": "Não é \"tá tudo bem?\"."
+  },
+  {
+   "at": 21.21,
+   "end": 23.17,
+   "text": "É \"e aquele jantar de sábado?\"."
+  },
+  {
+   "at": 23.65,
+   "end": 26.99,
+   "text": "A terceira, antes do retorno, lembra algo que ela me contou."
+  },
+  {
+   "at": 28.07,
+   "end": 30.37,
+   "text": "Porque paciente não volta pelo plano."
+  },
+  {
+   "at": 30.85,
+   "end": 33.04,
+   "text": "Volta quando sente que você lembrou dela."
+  },
+  {
+   "at": 33.61,
+   "end": 35.5,
+   "text": "Salva pra sua próxima paciente."
+  }
+ ],
+ "keywords": [
+  "renata",
+  "voltou",
+  "sozinha",
+  "três",
+  "primeira",
+  "segunda",
+  "terceira",
+  "plano",
+  "lembrou",
+  "salva"
+ ],
+ "etapas": {
+  "on": [
+   9.47,
+   27.9
+  ],
+  "marks": [
+   12.38,
+   17.57,
+   23.65
+  ],
+  "labels": [
+   "no dia seguinte",
+   "no meio da semana",
+   "antes do retorno"
+  ],
+  "antes": "3 mensagens"
+ },
+ "sfx": [
+  {
+   "at": 0.2,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 2.65,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 4.5,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 5.8,
+   "type": "whoosh",
+   "g": 0.3
+  },
+  {
+   "at": 9.47,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 12.38,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 12.75,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 15.6,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 17.57,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 21.3,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 22.6,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 23.65,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 24.6,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 26.6,
+   "type": "notif",
+   "g": 0.7
+  },
+  {
+   "at": 28.0,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 34.75,
+   "type": "pop",
+   "g": 0.8
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zaphook",
+   "caps": false,
+   "pre": 0.45,
+   "ty": 120,
+   "y": 380,
+   "w": 720,
+   "tmark": 2.75,
+   "titulo": "Ela amou a consulta. E <span class=\"mark\">nunca mais voltou.</span>",
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Renata Souza",
+     "status": "visto por último ontem"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "3 de outubro"
+     },
+     {
+      "txt": "Amei a consulta, nutri. Obrigada",
+      "h": "18:40",
+      "at": 0.2
+     },
+     {
+      "txt": "Que bom, Renata. Qualquer coisa, me chama",
+      "me": true,
+      "h": "18:52",
+      "at": 0.9
+     },
+     {
+      "k": "data",
+      "txt": "Hoje",
+      "at": 2.55
+     },
+     {
+      "txt": "Oi, Renata. Vamos marcar o seu retorno?",
+      "me": true,
+      "h": "09:14",
+      "at": 2.65
+     }
+    ]
+   },
+   "zoom": [
+    3.5,
+    4.3,
+    1.35,
+    1600
+   ],
+   "tgo": 3.5
+  },
+  {
+   "at": 5.75,
+   "kind": "cena",
+   "scene": "sozinha",
+   "in": "whip",
+   "tdias": 6.0,
+   "tfim": 8.9
+  },
+  {
+   "at": 9.4,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 800,
+   "y": 170,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Júlia Prado"
+    },
+    "digitando": [
+     19.6,
+     21.2
+    ],
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Quinta-feira"
+     },
+     {
+      "txt": "Obrigada pela consulta, nutri",
+      "h": "18:02"
+     },
+     {
+      "k": "data",
+      "txt": "Sexta-feira",
+      "at": 12.6
+     },
+     {
+      "txt": "Oi, Júlia. O que a gente combinou:<br>1. Café da manhã com uma proteína<br>2. Garrafa de água na mesa do trabalho<br>3. Fruta no lanche da tarde",
+      "me": true,
+      "h": "08:30",
+      "at": 12.75
+     },
+     {
+      "txt": "Anotado, nutri. Já colei na geladeira",
+      "h": "08:41",
+      "at": 15.6
+     },
+     {
+      "k": "data",
+      "txt": "Quarta-feira",
+      "at": 17.7
+     },
+     {
+      "txt": "E aquele jantar de sábado, como foi?",
+      "me": true,
+      "h": "12:10",
+      "at": 21.3
+     },
+     {
+      "txt": "Foi ótimo. Pedi o peixe, como a gente falou",
+      "h": "12:26",
+      "at": 22.6
+     },
+     {
+      "k": "data",
+      "txt": "Hoje",
+      "at": 24.0
+     },
+     {
+      "txt": "Amanhã é o nosso retorno. Quero saber como foi a caminhada com a sua filha",
+      "me": true,
+      "h": "10:05",
+      "at": 24.6
+     },
+     {
+      "txt": "Não acredito que você lembrou. Até amanhã, nutri",
+      "h": "10:09",
+      "at": 26.6
+     }
+    ]
+   },
+   "zoom": [
+    9.7,
+    10.4,
+    1.5,
+    1520
+   ]
+  },
+  {
+   "at": 27.95,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Paciente não volta",
+     "at": 28.07,
+     "size": "big",
+     "y": 780
+    },
+    {
+     "t": "pelo **plano.**",
+     "at": 29.2,
+     "size": "big",
+     "y": 900
+    }
+   ]
+  },
+  {
+   "at": 30.7,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Volta quando sente",
+     "at": 30.85,
+     "size": "big",
+     "y": 780
+    },
+    {
+     "t": "que você **lembrou dela.**",
+     "at": 31.9,
+     "size": "big",
+     "y": 900
+    }
+   ]
+  },
+  {
+   "at": 33.45,
+   "kind": "cena",
+   "scene": "salva",
+   "in": "whip",
+   "caps": false,
+   "ttoque": 34.75,
+   "titulo": "Salva pra sua<br>próxima paciente."
+  },
+  {
+   "at": 35.75,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 35.9,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Paciente não volta pelo plano. Volta quando sente que você lembrou dela.\n\nAs três mensagens que eu mando entre uma consulta e outra:\n1. No dia seguinte: o que a gente combinou, em três linhas, com as palavras dela.\n2. No meio da semana: uma pergunta sobre algo que ela te contou, não \"tá tudo bem?\".\n3. Antes do retorno: lembrar algo da vida dela.\n\nSalva pra sua próxima paciente.",
+  "hashtags": [
+   "#nutricionista",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#vidadenutricionista",
+   "#nutri"
+  ],
+  "alt": "Reels animado. Uma conversa de WhatsApp mostra a paciente Renata agradecendo pela consulta e, semanas depois, sem responder ao convite para o retorno. Os dias passam entre a consulta e o retorno. Depois, outra conversa mostra as três mensagens da nutricionista: o resumo do que foi combinado no dia seguinte, uma pergunta sobre o jantar de sábado no meio da semana e, antes do retorno, uma lembrança da caminhada com a filha. Fecha com: paciente não volta pelo plano, volta quando sente que você lembrou dela.",
+  "primeiro_comentario": "Qual dessas três você já manda? A gente aposta na segunda."
+ }
+}

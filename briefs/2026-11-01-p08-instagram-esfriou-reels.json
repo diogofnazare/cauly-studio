@@ -1,0 +1,441 @@
+{
+ "_nota": "Reels p08 (01/11/2026): a mensagem de uma interessada que veio pelo Instagram fica para depois, afunda entre as outras e, à noite, ela já fechou com outra nutri. Na Cauly, as conversas do atendimento ficam num lugar só, com não lidas separadas, e dali a nutri cadastra a paciente e marca a consulta (demo ~8 s, ~17,5 s e ~29,6 s). Motion: WhatsApp fiel (conversa e lista afundando). Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 31.05,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 3.73,
+   "text": "Oi, vim pelo Instagram e queria saber mais sobre o seu atendimento."
+  },
+  {
+   "at": 4.0,
+   "end": 8.19,
+   "text": "A mensagem chegou entre uma consulta e outra, e você deixou pra responder com calma."
+  },
+  {
+   "at": 8.46,
+   "end": 12.76,
+   "text": "Só que a calma veio à noite, e a essa altura ela já tinha falado com outra nutri."
+  },
+  {
+   "at": 13.04,
+   "end": 17.56,
+   "text": "Não foi falta de interesse. Foi a mensagem certa caindo no meio de todas as outras."
+  },
+  {
+   "at": 18.11,
+   "end": 26.0,
+   "text": "Na Cauly, as conversas do atendimento ficam num lugar só, com as não lidas separadas, e dali você já cadastra a paciente e marca a consulta."
+  },
+  {
+   "at": 26.45,
+   "end": 28.34,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.01,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 3.85,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 4.9,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 5.4,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 5.85,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 6.39,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 6.99,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 7.69,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 8.31,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 9.26,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 11.07,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 12.84,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 17.96,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 26.3,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 26.9,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 27.45,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 27.62,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 27.79,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.35,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 29.6,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Carolina Reis",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "txt": "Oi, vim pelo Instagram e queria saber mais sobre o seu atendimento.",
+      "at": 0.010000000000000009,
+      "h": "agora"
+     }
+    ],
+    "digitando": [
+     0.05,
+     0.010000000000000009
+    ],
+    "data": "Hoje"
+   },
+   "cont": true,
+   "zoom": [
+    0.21,
+    0.81,
+    1.12,
+    900
+   ]
+  },
+  {
+   "at": 3.9,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 540,
+   "wa": {
+    "tela": "lista",
+    "hora": false,
+    "conversas": [
+     {
+      "nome": "Carolina Reis",
+      "prev": "Oi, vim pelo Instagram e queria saber...",
+      "hora": "agora",
+      "n": 1
+     },
+     {
+      "nome": "Bruna Costa",
+      "prev": "Nutri, posso trocar o almoço?",
+      "hora": "agora",
+      "n": 2,
+      "at": 4.9
+     },
+     {
+      "nome": "Paula Lima",
+      "prev": "Te mandei meus exames",
+      "hora": "agora",
+      "n": 1,
+      "at": 5.4
+     },
+     {
+      "nome": "Família",
+      "prev": "Mãe: vem jantar?",
+      "hora": "agora",
+      "n": 6,
+      "at": 5.85
+     },
+     {
+      "nome": "Renata Dias",
+      "prev": "Confirma amanhã?",
+      "hora": "agora",
+      "n": 1,
+      "at": 6.39
+     },
+     {
+      "nome": "Juliana Melo",
+      "prev": "Áudio",
+      "ic": "audio",
+      "hora": "agora",
+      "n": 2,
+      "at": 6.99
+     },
+     {
+      "nome": "Camila Rocha",
+      "prev": "Nutri, era hoje?",
+      "hora": "agora",
+      "n": 1,
+      "at": 7.69
+     }
+    ]
+   }
+  },
+  {
+   "at": 8.36,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Carolina Reis",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "txt": "Oi, vim pelo Instagram e queria saber mais sobre o seu atendimento.",
+      "h": "ontem"
+     },
+     {
+      "me": true,
+      "txt": "Oi, Carolina, tudo bem? Desculpa a demora. Posso te explicar como funciona?",
+      "at": 9.26,
+      "h": "agora",
+      "lido": true
+     },
+     {
+      "txt": "Oi, obrigada. Acabei fechando com outra nutri.",
+      "at": 11.07,
+      "h": "agora"
+     }
+    ],
+    "digitando": [
+     10.06,
+     11.07
+    ],
+    "data": "Hoje"
+   },
+   "zoom": [
+    11.32,
+    11.92,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 12.89,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Não foi falta",
+     "at": 13.04,
+     "size": "med",
+     "y": 640,
+     "dimAt": 14.46
+    },
+    {
+     "t": "de **interesse.**",
+     "at": 13.8,
+     "size": "big",
+     "y": 730,
+     "dimAt": 14.46
+    },
+    {
+     "t": "Foi a mensagem certa",
+     "at": 14.56,
+     "size": "med",
+     "y": 870
+    },
+    {
+     "t": "**no meio** das outras.",
+     "at": 16.09,
+     "size": "big",
+     "y": 960
+    }
+   ]
+  },
+  {
+   "at": 18.01,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 9.0,
+   "quadros": [
+    {
+     "at": 18.009999999999998,
+     "x": 160,
+     "y": 200,
+     "w": 1100
+    },
+    {
+     "at": 21.6,
+     "x": 180,
+     "y": 240,
+     "w": 560,
+     "dur": 0.8
+    },
+    {
+     "at": 23.7,
+     "x": 1000,
+     "y": 40,
+     "w": 760,
+     "dur": 0.01
+    },
+    {
+     "at": 24.83,
+     "x": 540,
+     "y": 210,
+     "w": 860,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Num **lugar só,**",
+     "at": 18.16,
+     "size": "big",
+     "y": 250,
+     "out": 21.450000000000003
+    },
+    {
+     "t": "com as **não lidas** separadas.",
+     "at": 21.6,
+     "size": "big",
+     "y": 250,
+     "out": 23.650000000000002
+    },
+    {
+     "t": "Você **cadastra**",
+     "at": 23.8,
+     "size": "big",
+     "y": 250,
+     "out": 24.78
+    },
+    {
+     "t": "e **marca** a consulta.",
+     "at": 24.93,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 23.7,
+     "from": 17.5
+    },
+    {
+     "at": 24.83,
+     "from": 29.6
+    }
+   ],
+   "speed": 0.5
+  },
+  {
+   "at": 26.35,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 26.9,
+   "tdig": [
+    27.45,
+    27.95
+   ],
+   "tpub": 28.35
+  },
+  {
+   "at": 29.45,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 29.6,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Oi, vim pelo Instagram e queria saber mais sobre o seu atendimento.\n\nA mensagem chegou entre uma consulta e outra, e você deixou pra responder com calma. Só que a calma veio à noite, e a essa altura ela já tinha falado com outra nutri. Não foi falta de interesse. Foi a mensagem certa caindo no meio de todas as outras.\n\nNa Cauly, as conversas do atendimento ficam num lugar só, com as não lidas separadas, e dali você já cadastra a paciente e marca a consulta. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#marketingparanutricionistas",
+   "#consultorionutricional",
+   "#gestaodeconsultorio",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. No WhatsApp chega a mensagem: oi, vim pelo Instagram e queria saber mais sobre o seu atendimento. Na lista de conversas, chegam mensagens de pacientes, da família e áudios, e a conversa dela vai afundando. À noite, a nutricionista pede desculpa pela demora e a resposta é: acabei fechando com outra nutri. Frase: não foi falta de interesse, foi a mensagem certa no meio das outras. Na tela da Cauly, a caixa de conversas do atendimento com o filtro de não lidas, o cadastro da paciente e o agendamento da consulta, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quanto tempo você leva pra responder quem chega pelo Instagram?"
+ }
+}

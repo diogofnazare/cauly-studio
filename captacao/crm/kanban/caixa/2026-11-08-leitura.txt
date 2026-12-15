@@ -1,0 +1,13 @@
+carlenapupa.nutri|Carlena Pupa|6|2|nos|2026-11-08|sem_tempo|Disse que está sem agenda e não trabalha no domingo; perguntamos amanhã ou terça
+deniseperez_nutricionista|Denise Perez|3|4|ela|2026-11-08|software_proprio|Nunca usou outro software, usa o próprio
+henrique_teixeira.nutri|Henrique Teixeira|7|3|nos|2026-11-08|interessada|Propusemos segunda 09/11 14h; sem aceite
+nutri.fabianaoliveira|Fabiana Eleoterio|4|1|nos|2026-11-08|interessada|Recebeu explicação e convite para conversar
+nutriclaragameiro|Clara Gameiro|4|1|nos|2026-11-08|pediu_info|Recebeu explicação e convite para conversar
+nutri_rmiguelsaraiva|Rafael Miguel Saraiva|5|1|nos|2026-11-08|interessada|Recebeu explicação e convite para conversar
+nutriizadiniz|Iza Diniz|5|3|nos|2026-11-08|pediu_info|Recebeu explicação e convite para conversar
+josianealves.nutri|Josiane Alves|5|1|nos|2026-11-08|interessada|Recebeu explicação e convite para conversar
+nutrifernanda_fm|Fernanda Monteiro|5|4|nos|2026-11-08|outra_plataforma:GAIA|Gosta muito do GAIA; perguntamos o que vê de diferente
+taperaltanutricionista|Tainara Peralta|1|2|ela|2026-11-08|interessada|"Vamos agendar?"; aguarda dia e horário
+nutriadrimendes.oliveira|Adri Mendes|1|2|ela|2026-11-08|outra_plataforma:Diet Studio|Respondeu que usa Diet Studio
+sem-arroba-mario-rocha|Mário Rocha|1|1|ela|2026-11-08|interessada|Respondeu "Pois não" à abertura; aguarda nossa resposta
+sem-arroba-rita-nutricionista|Rita Nutricionista|1|1|ela|2026-11-08|-|Mensagem não lida; abrir e ler

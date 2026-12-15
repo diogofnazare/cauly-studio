@@ -1,0 +1,594 @@
+{
+ "dur": 27,
+ "poster": 5,
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0.3
+  },
+  {
+   "t": 0.2,
+   "x": 0,
+   "y": -60,
+   "z": 0.33,
+   "curva": "out"
+  },
+  {
+   "t": 3.3,
+   "x": -1000,
+   "y": -520,
+   "z": 1.0,
+   "curva": "inOut"
+  },
+  {
+   "t": 7.6,
+   "x": -1000,
+   "y": -500,
+   "z": 1.03,
+   "curva": "out"
+  },
+  {
+   "t": 8.3,
+   "x": 0,
+   "y": -520,
+   "z": 1.0,
+   "curva": "inOut"
+  },
+  {
+   "t": 11.6,
+   "x": 0,
+   "y": -500,
+   "z": 1.03,
+   "curva": "out"
+  },
+  {
+   "t": 12.3,
+   "x": 1000,
+   "y": -520,
+   "z": 1.0,
+   "curva": "inOut"
+  },
+  {
+   "t": 15.8,
+   "x": 1000,
+   "y": -500,
+   "z": 1.03,
+   "curva": "out"
+  },
+  {
+   "t": 17.0,
+   "x": 0,
+   "y": -20,
+   "z": 0.36,
+   "curva": "inOut"
+  },
+  {
+   "t": 23.0,
+   "x": 0,
+   "y": 0,
+   "z": 0.38,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [
+  {
+   "id": "c1",
+   "x": -1000,
+   "y": -500,
+   "w": 820,
+   "h": 640,
+   "num": "01",
+   "rotulo": "consulta",
+   "at": 0.5,
+   "ativo": [
+    [
+     3.2,
+     7.8
+    ]
+   ],
+   "itens": [
+    {
+     "cls": "lin mut",
+     "html": "anotação da consulta",
+     "at": 3.4
+    },
+    {
+     "cls": "lin",
+     "html": "almoça no trabalho",
+     "at": 3.6
+    },
+    {
+     "cls": "lin",
+     "html": "não janta, <span class='sub' data-at='5.6'>belisca até dormir<i></i></span>",
+     "at": 4.9
+    },
+    {
+     "cls": "lin",
+     "html": "treina de manhã",
+     "at": 3.8
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "x": 0,
+   "y": -500,
+   "w": 820,
+   "h": 640,
+   "num": "02",
+   "rotulo": "whatsapp",
+   "at": 0.8,
+   "ativo": [
+    [
+     8.2,
+     11.8
+    ]
+   ],
+   "itens": [
+    {
+     "cls": "lin mut",
+     "html": "áudio · terça",
+     "at": 8.3
+    },
+    {
+     "cls": "",
+     "html": "<div class='audio'><div class='play'></div><div class='onda' data-t0='8.8' data-t1='11.2'></div><div class='dur'>0:42</div></div>",
+     "at": 8.5
+    },
+    {
+     "cls": "trans",
+     "html": "<span class='q'>“</span>comecei um <span class='sub' data-at='10.2'>remédio novo<i></i></span> essa semana<span class='q'>”</span>",
+     "at": 9.6
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "x": 1000,
+   "y": -500,
+   "w": 820,
+   "h": 640,
+   "num": "03",
+   "rotulo": "e-mail",
+   "tag": "exemplo",
+   "at": 1.1,
+   "ativo": [
+    [
+     12.2,
+     16.0
+    ]
+   ],
+   "itens": [
+    {
+     "cls": "lin mut",
+     "html": "resultado de exame",
+     "at": 12.4
+    },
+    {
+     "cls": "row",
+     "html": "<span>hemoglobina</span><span class='v'>12,9 g/dL</span>",
+     "at": 12.6
+    },
+    {
+     "cls": "row alvo",
+     "html": "<span class='sub' data-at='14.4'>ferritina<i></i></span><span class='v'>9 ng/mL</span>",
+     "at": 13.6
+    },
+    {
+     "cls": "row",
+     "html": "<span>vitamina D</span><span class='v'>31 ng/mL</span>",
+     "at": 12.8
+    }
+   ]
+  },
+  {
+   "id": "rx",
+   "x": 0,
+   "y": 900,
+   "w": 820,
+   "h": 640,
+   "num": "",
+   "rotulo": "prescrição · hoje",
+   "at": 16.6,
+   "ativo": [
+    [
+     17.0,
+     22.6
+    ]
+   ],
+   "itens": [
+    {
+     "cls": "esq",
+     "html": "",
+     "at": 16.9
+    },
+    {
+     "cls": "esq",
+     "html": "",
+     "at": 17.0
+    },
+    {
+     "cls": "esq",
+     "html": "",
+     "at": 17.1
+    },
+    {
+     "cls": "esq",
+     "html": "",
+     "at": 17.2
+    }
+   ]
+  }
+ ],
+ "linhas": [
+  {
+   "pts": [
+    [
+     -1000,
+     -180
+    ],
+    [
+     -1000,
+     360
+    ],
+    [
+     -410,
+     360
+    ],
+    [
+     -410,
+     700
+    ]
+   ],
+   "at": 18.2,
+   "dur": 2.2,
+   "ate": 0.62
+  },
+  {
+   "pts": [
+    [
+     0,
+     -180
+    ],
+    [
+     0,
+     580
+    ]
+   ],
+   "at": 18.4,
+   "dur": 2.2,
+   "ate": 0.55
+  },
+  {
+   "pts": [
+    [
+     1000,
+     -180
+    ],
+    [
+     1000,
+     360
+    ],
+    [
+     410,
+     360
+    ],
+    [
+     410,
+     700
+    ]
+   ],
+   "at": 18.6,
+   "dur": 2.2,
+   "ate": 0.62
+  }
+ ],
+ "cta": {
+  "at": 23.2,
+  "palavra": "PEDAÇOS"
+ },
+ "legenda": [
+  {
+   "t": 0.3,
+   "w": "Em",
+   "novo": true
+  },
+  {
+   "t": 0.52,
+   "w": "três"
+  },
+  {
+   "t": 0.74,
+   "w": "semanas,"
+  },
+  {
+   "t": 1.3,
+   "w": "a",
+   "novo": true
+  },
+  {
+   "t": 1.52,
+   "w": "paciente"
+  },
+  {
+   "t": 1.74,
+   "w": "contou"
+  },
+  {
+   "t": 1.96,
+   "w": "três"
+  },
+  {
+   "t": 2.18,
+   "w": "coisas"
+  },
+  {
+   "t": 2.4,
+   "w": "que",
+   "novo": true
+  },
+  {
+   "t": 2.62,
+   "w": "mudam"
+  },
+  {
+   "t": 2.84,
+   "w": "o"
+  },
+  {
+   "t": 3.06,
+   "w": "plano"
+  },
+  {
+   "t": 3.28,
+   "w": "dela."
+  },
+  {
+   "t": 3.6,
+   "w": "A",
+   "novo": true
+  },
+  {
+   "t": 3.82,
+   "w": "primeira,"
+  },
+  {
+   "t": 4.04,
+   "w": "na"
+  },
+  {
+   "t": 4.26,
+   "w": "consulta:"
+  },
+  {
+   "t": 5.0,
+   "w": "ela",
+   "novo": true
+  },
+  {
+   "t": 5.22,
+   "w": "não"
+  },
+  {
+   "t": 5.44,
+   "w": "janta,"
+  },
+  {
+   "t": 5.8,
+   "w": "belisca",
+   "novo": true
+  },
+  {
+   "t": 6.02,
+   "w": "até"
+  },
+  {
+   "t": 6.24,
+   "w": "dormir."
+  },
+  {
+   "t": 8.4,
+   "w": "A",
+   "novo": true
+  },
+  {
+   "t": 8.62,
+   "w": "segunda,"
+  },
+  {
+   "t": 8.84,
+   "w": "num"
+  },
+  {
+   "t": 9.06,
+   "w": "áudio"
+  },
+  {
+   "t": 9.28,
+   "w": "de"
+  },
+  {
+   "t": 9.5,
+   "w": "terça:"
+  },
+  {
+   "t": 10.0,
+   "w": "começou",
+   "novo": true
+  },
+  {
+   "t": 10.22,
+   "w": "um"
+  },
+  {
+   "t": 10.44,
+   "w": "remédio"
+  },
+  {
+   "t": 10.66,
+   "w": "novo."
+  },
+  {
+   "t": 12.4,
+   "w": "A",
+   "novo": true
+  },
+  {
+   "t": 12.62,
+   "w": "terceira"
+  },
+  {
+   "t": 12.84,
+   "w": "chegou"
+  },
+  {
+   "t": 13.06,
+   "w": "por"
+  },
+  {
+   "t": 13.28,
+   "w": "e-mail:"
+  },
+  {
+   "t": 14.0,
+   "w": "o",
+   "novo": true
+  },
+  {
+   "t": 14.22,
+   "w": "exame,"
+  },
+  {
+   "t": 14.44,
+   "w": "com"
+  },
+  {
+   "t": 14.66,
+   "w": "a"
+  },
+  {
+   "t": 14.88,
+   "w": "ferritina"
+  },
+  {
+   "t": 15.1,
+   "w": "baixa."
+  },
+  {
+   "t": 16.6,
+   "w": "Aí",
+   "novo": true
+  },
+  {
+   "t": 16.82,
+   "w": "chega"
+  },
+  {
+   "t": 17.04,
+   "w": "o"
+  },
+  {
+   "t": 17.26,
+   "w": "dia"
+  },
+  {
+   "t": 17.48,
+   "w": "da"
+  },
+  {
+   "t": 17.7,
+   "w": "prescrição."
+  },
+  {
+   "t": 18.4,
+   "w": "A",
+   "novo": true
+  },
+  {
+   "t": 18.62,
+   "w": "nutri"
+  },
+  {
+   "t": 18.84,
+   "w": "tem"
+  },
+  {
+   "t": 19.06,
+   "w": "as"
+  },
+  {
+   "t": 19.28,
+   "w": "três."
+  },
+  {
+   "t": 20.0,
+   "w": "Só",
+   "novo": true
+  },
+  {
+   "t": 20.22,
+   "w": "que"
+  },
+  {
+   "t": 20.44,
+   "w": "cada"
+  },
+  {
+   "t": 20.66,
+   "w": "uma"
+  },
+  {
+   "t": 20.9,
+   "w": "está",
+   "novo": true
+  },
+  {
+   "t": 21.12,
+   "w": "num"
+  },
+  {
+   "t": 21.34,
+   "w": "lugar"
+  },
+  {
+   "t": 21.56,
+   "w": "diferente.",
+   "k": true
+  },
+  {
+   "t": 23.3,
+   "w": "Você",
+   "novo": true
+  },
+  {
+   "t": 23.52,
+   "w": "também"
+  },
+  {
+   "t": 23.74,
+   "w": "prescreve"
+  },
+  {
+   "t": 24.4,
+   "w": "juntando",
+   "novo": true
+  },
+  {
+   "t": 24.62,
+   "w": "pedaços?",
+   "k": true
+  },
+  {
+   "t": 25.6,
+   "w": "Comenta",
+   "novo": true
+  },
+  {
+   "t": 25.82,
+   "w": "pedaços.",
+   "k": true
+  }
+ ]
+}

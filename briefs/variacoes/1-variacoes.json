@@ -1,0 +1,118 @@
+{
+ "fundo": "grao",
+ "slides": [
+  {
+   "t": "sequencia",
+   "fotos": [
+    {
+     "foto": "assets/acervo/foto/pexels/relogio-ponteiros-quadro.jpg",
+     "foco": "50% 40%"
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/noite-teclado-quadro.jpg",
+     "foco": "50% 55%"
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/luminaria-quadro.jpg",
+     "foco": "50% 30%"
+    }
+   ],
+   "a": "22h. A última paciente saiu **às 18h.**",
+   "b": "O prontuário dela ainda está aberto, esperando você lembrar **o que ela disse.**"
+  },
+  {
+   "t": "anotacao",
+   "foto": "assets/acervo/foto/pexels/celular-mensagem-quadro.jpg",
+   "foco": "50% 45%",
+   "marca": {
+    "x": 300,
+    "y": 590,
+    "rx": 200,
+    "ry": 110,
+    "giro": -14
+   },
+   "a": "Ela mandou a foto do almoço **às 12h40.**",
+   "b": "Você só viu **depois do jantar.**"
+  },
+  {
+   "t": "linha",
+   "foto": "assets/acervo/foto/pexels/escrita-noite-quadro.jpg",
+   "foco": "50% 90%",
+   "kicker": "Exemplo de um dia",
+   "horas": [
+    8,
+    23
+   ],
+   "blocos": [
+    [
+     8,
+     15,
+     "Consultas",
+     0.92
+    ],
+    [
+     15,
+     18,
+     "Mensagens",
+     0.55
+    ],
+    [
+     18,
+     20,
+     "Planos",
+     0.3
+    ],
+    [
+     20,
+     22.5,
+     "Prontuário",
+     "moss"
+    ]
+   ],
+   "a": "As consultas acabam **às 15h.**",
+   "b": "O resto do dia vai para o que a paciente **não vê.**",
+   "veu": {
+    "top": 0.82,
+    "mid": 0.74,
+    "bot": 0.7
+   }
+  },
+  {
+   "t": "moldura",
+   "escuro": true,
+   "foto": "assets/acervo/foto/pexels/28587503.jpg",
+   "foco": "50% 45%",
+   "a": "Ela contou do almoço **com a mãe.**",
+   "b": "No retorno, lembrar disso é o que faz ela sentir que **foi escutada.**"
+  },
+  {
+   "t": "lista",
+   "foto": "assets/acervo/foto/pexels/23842197.jpg",
+   "foco": "50% 50%",
+   "a": "O que ficou para **depois das 20h.**",
+   "itens": [
+    [
+     "Responder as mensagens do dia",
+     true
+    ],
+    [
+     "Passar a consulta a limpo",
+     true
+    ],
+    [
+     "Montar o plano da Ana",
+     false
+    ],
+    [
+     "Lançar os pagamentos da semana",
+     false
+    ]
+   ],
+   "b": "E amanhã a agenda começa **às 8h.**"
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ]
+}

@@ -1,0 +1,50 @@
+nutriizadiniz|Iza Diniz|1|3|ela|2026-11-07|interessada,pediu_info|Usa WebDiet, perguntou qual seria o app; aguarda nossa resposta
+nutri_rmiguelsaraiva|Rafael Miguel Saraiva|1|1|ela|2026-11-07|interessada|Confirmou que usa WebDiet; aguarda nossa resposta
+nutriadrimendes.oliveira|Adri Mendes|1|1|ela|2026-11-07|outra_plataforma:?|Disse que não usa mais o WebDiet
+nutriclaragameiro|Clara Gameiro|1|1|ela|2026-11-07|pediu_info|Perguntou "o que seria?"; aguarda nossa resposta
+nutri.fabianaoliveira|Fabiana Eleoterio|1|1|ela|2026-11-07|interessada|"Sim, quero ver"; aguarda nossa resposta
+nutrifernanda_fm|Fernanda Monteiro|4|3|ela|2026-11-06|outra_plataforma:GAIA|Usou WebDiet 5 anos, migrou para GAIA e gosta
+henrique_teixeira.nutri|Henrique Teixeira|5|3|ela|2026-11-07|interessada|Aceitou conversar ("Sim"); falta marcar horário
+gabrielabrandaonutri|Gabriela Brandão|4|2|nos|2026-11-07|outra_plataforma:Dietbox|Não usa WebDiet, usa Dietbox; perguntamos se gosta
+nutridani.fava|Daniela Fava|5|1|nos|2026-11-07|interessada|"Parece bacana, boras"; perguntamos se topa falar, sem retorno
+(sem @, Yasmin, e-mail no direct)|Yasmin|5|7|nos|2026-11-06|reuniao_marcada|Agendado, mandou e-mail; informamos quem vai falar
+joaogantoisnutri|João Pedro Gantois|5|1|nos|2026-11-06|interessada|Disse sim; perguntamos se topa falar, sem retorno
+amandaf_nutri|Amanda França|6|2|nos|2026-11-06|interessada|Topou call; propusemos segunda 10h, aguardando confirmação
+gionalinutri|Giovana Nali|13|8|nos|2026-11-06|reuniao_marcada|Call marcada com link do Meet; verificar se aconteceu
+nutri.carolbrito|Carol Brito|6|3|nos|2026-11-06|interessada|Respondeu sim; aguardamos horário
+regina.nutrioncologica|Regina Cely|7|2|nos|2026-11-06|pediu_info|Perguntou com quem fala; Diogo se apresentou, sem retorno
+adrianabaldutti.nutricionista|Adriana Baldutti|3|1|nos|2026-11-06|outra_plataforma:?|Não usa mais WebDiet; perguntamos qual usa, sem retorno
+nutricionistalariowicki|Larissa Owicki|2|3|nos|2026-11-06|sem_interesse|Agradeceu e disse que não tem interesse
+nutrinakashigue|Renata Nakashigue|6|4|nos|2026-11-06|interessada|Quer agendar; trocando horários
+(sem @, Usuário do Instagram)|-|1|2|ela|2026-11-05|interessada|Achou legal a proposta; aguarda nossa resposta
+juoliveira.nutri|Juliana Oliveira|5|11|ela|2026-11-05|reuniao_marcada|Call remarcada, vai falar com @monizear; confirmou
+nutri.graziellenascimento|Grazielle Nascimento|5|1|nos|2026-11-05|interessada|Disse sim; perguntamos se topa falar, sem retorno
+andressalr_nutri|Andressa|4|2|nos|2026-11-04|interessada|"Quero sim"; propusemos amanhã à tarde, sem retorno
+nutri.veridianasass|Veridiana Sass|4|5|nos|2026-11-04|interessada|Tem interesse; perguntamos disponibilidade, sem retorno
+isabellagomez.nutri|Isabella Oliveira|3|2|nos|2026-11-04|interessada|Quer ver como funciona; perguntamos disponibilidade
+adriana_amorim.nutri|Adriana Amorim|7|3|nos|2026-11-04|interessada|Usa WebDiet, topou; propusemos 18h, sem retorno
+dayaneribeironutri|Dayane Ribeiro|5|1|nos|2026-11-04|interessada|Usa WebDiet; perguntamos se topa falar, sem retorno
+jusorrochenutri|Julia Sorroche|6|6|nos|2026-11-04|sem_interesse|Disse que não consegue agora; encerrou agradecendo
+(sem @, Usuário do Instagram)|-|3|5|ela|2026-11-04|sem_interesse|Por enquanto sem interesse; agradeceu
+matheusdmnutri|Matheus Mendes|6|5|ela|2026-11-04|reuniao_marcada|Call às 18h confirmada, mandou e-mail
+nutri.simonestrack|Simone Strack|5|1|nos|2026-11-04|interessada|Disse sim; follow-up "topa falar?" sem resposta
+nutri_nayarahemerly|Nayara Hemerly|5|1|nos|2026-11-04|interessada|Disse sim; follow-up sem resposta
+nutrilararocha|Lara Rocha|5|1|nos|2026-11-04|pediu_info|Perguntou o que seria; follow-up sem resposta
+tainahguimaraesnutri|Tainah Guimarães|6|1|nos|2026-11-04|interessada|Disse sim; follow-up sem resposta
+nutri.ingridmarcele|Ingrid Marcele|5|1|nos|2026-11-04|interessada|Usa WebDiet; follow-up sem resposta
+laraanutricionista|Lara|2|1|nos|2026-11-04|interessada|Respondeu "Ok"; propusemos 15 min, sem retorno
+saraemilly_nutri|Sara Emilly|3|1|nos|2026-11-04|outra_plataforma:?|Não usa WebDiet; perguntamos o que usa, sem retorno
+nutrigeisianesantos|Geisiane Santos|4|1|nos|2026-11-04|interessada|Disse sim; sugerimos papo de 15 min, sem retorno
+nutri.aniele|Aniele|3|1|nos|2026-11-04|outra_plataforma:?|Não usa WebDiet; perguntamos qual usa, sem retorno
+nadia.azevedo.nutri|Nádia Azevedo|3|3|ela|2026-11-04|outra_plataforma:Dietbox|Usa Dietbox e disse que sente falta de algo
+manoleao.nutripersonal|Mano Leão|1|1|ela|2026-11-04|automatica|Resposta automática
+nutripenha|Penha Mullett|1|1|ela|2026-11-04|automatica|Resposta automática
+nutrimarischuhli|Mari Schuhli|3|2|nos|2026-11-04|pediu_info|Quer saber como funciona; propusemos 15 min, sem retorno
+nutri.palomasg|Paloma|4|3|ela|2026-11-04|outra_plataforma:Gaia|Migrou para Gaia há menos de 1 mês
+nutri.fabiolanascimento|Fabíola Nascimento|6|7|nos|2026-11-04|pediu_info|Perguntou se há parceria com WebDiet; explicamos, sem retorno
+nutrilauravl|Laura|5|1|nos|2026-11-04|interessada|Usa WebDiet; follow-up sem resposta
+nutri.mariaizabel|Maria Izabel|10|5|nos|2026-11-04|interessada|Aceitou call; perguntamos disponibilidade, sem retorno
+kmilanutricap|Kamila|2|2|nos|2026-11-04|interessada|"Quero sim"; propusemos 15 min hoje, sem retorno
+drakerollenkecthcya|Kerollen|4|1|nos|2026-11-04|interessada|"Quero ver"; propusemos horário, sem retorno
+nutridasmamaes|-|1|1|ela|2026-11-04|automatica|Resposta automática
+nutri_xuxu_|-|1|1|ela|2026-11-04|automatica|Resposta automática

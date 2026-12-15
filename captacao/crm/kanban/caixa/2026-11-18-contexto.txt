@@ -1,0 +1,26 @@
+nutri.taisedobner|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+nutri.monielen|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+magdaaraujo_nutri|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+annielygnutri|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+anapbernardonutri|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+biancaportonutri|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+blankabarbosanutri|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+nutricionista_sammiacosta|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+loyana_nutri|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+nutrigabrielbaia|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+maisadiasnutri|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+nutrimariurias|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+nutriketurycibely|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+nutrihenriquelordeiro|2026-11-18|nos|1|2ª padrão|Sim/Pode ser|resposta à 2ª
+kyannenascimento_nutri|2026-11-18|nos|1|oferta de horário|aceite ou pedido|resposta à oferta
+ideanutri|2026-11-18|nos|1|oferta de horário|aceite ou pedido|resposta à oferta
+nutriamandazardini|2026-11-18|nos|1|oferta de horário|aceite ou pedido|resposta à oferta
+nutricionistaisabelapaschoal|2026-11-18|nos|1|oferta de horário|aceite ou pedido|resposta à oferta
+nutricarolinaleite|2026-11-18|nos|1|oferta de horário|aceite ou pedido|resposta à oferta
+nutrinataliabraga|2026-11-18|nos|1|oferta de horário|aceite ou pedido|resposta à oferta
+carolbertin.nutri|2026-11-18|nos|1|oferta de horário|aceite ou pedido|resposta à oferta
+annaclarasoul|2026-11-18|nos|1|Pode confirmar o seu email...|Acredito que sim, estou de atestado...|e-mail
+nutricionista_julianaoliveira|2026-11-18|nos|1|Pode ser! Consegue me enviar o seu Email... (à mão)|Quinta 19?|e-mail + horário que não seja 11h45
+cibele.nutricionista|2026-11-18|ela|0|lista_de_espera|inscrita|resposta (aguarda ok do Diego)
+nutripripalmeira|2026-11-18|ela|0|2ª padrão|Qual será o preço? Já sabem?|Diego
+sabrinatoledonutri|2026-11-18|ela|0|-|áudio|Diego

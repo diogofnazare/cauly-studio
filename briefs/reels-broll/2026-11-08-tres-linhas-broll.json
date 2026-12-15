@@ -1,0 +1,1196 @@
+{
+ "duration": 34.85,
+ "fps": 30,
+ "voz": "ElevenLabs · Will (narrador)",
+ "roteiro": "r7",
+ "segments": [],
+ "sfx": [
+  {
+   "at": 4.49,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 4.85,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 0.02,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 0.1,
+   "type": "pop",
+   "g": 0.32,
+   "st": 2
+  },
+  {
+   "at": 0.29000000000000004,
+   "type": "pop",
+   "g": 0.32,
+   "st": 3
+  },
+  {
+   "at": 0.48,
+   "type": "pop",
+   "g": 0.32,
+   "st": 4
+  },
+  {
+   "at": 0.67,
+   "type": "pop",
+   "g": 0.32,
+   "st": 0
+  },
+  {
+   "at": 0.86,
+   "type": "pop",
+   "g": 0.32,
+   "st": 1
+  },
+  {
+   "at": 1.05,
+   "type": "pop",
+   "g": 0.32,
+   "st": 2
+  },
+  {
+   "at": 1.2400000000000002,
+   "type": "pop",
+   "g": 0.32,
+   "st": 3
+  },
+  {
+   "at": 4.2700000000000005,
+   "type": "whoosh",
+   "g": 0.4,
+   "d": 0.6
+  },
+  {
+   "at": 4.57,
+   "type": "thump",
+   "g": 0.4
+  },
+  {
+   "at": 5.3100000000000005,
+   "type": "caneta",
+   "g": 0.3,
+   "d": 0.45
+  },
+  {
+   "at": 6.75,
+   "type": "caneta",
+   "g": 0.3,
+   "d": 0.45
+  },
+  {
+   "at": 7.79,
+   "type": "caneta",
+   "g": 0.3,
+   "d": 0.45
+  },
+  {
+   "at": 11.28,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 8.680000000000001,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 9.200000000000001,
+   "type": "caneta",
+   "g": 0.16,
+   "d": 0.25
+  },
+  {
+   "at": 9.48,
+   "type": "caneta",
+   "g": 0.16,
+   "d": 0.25
+  },
+  {
+   "at": 9.760000000000002,
+   "type": "caneta",
+   "g": 0.16,
+   "d": 0.25
+  },
+  {
+   "at": 10.040000000000001,
+   "type": "caneta",
+   "g": 0.16,
+   "d": 0.25
+  },
+  {
+   "at": 10.32,
+   "type": "caneta",
+   "g": 0.16,
+   "d": 0.25
+  },
+  {
+   "at": 14.24,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 14.8,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 15.92,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 12.809999999999999,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 18.72,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 20.33,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 20.69,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 16.38,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.7
+  },
+  {
+   "at": 21.52,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 20.439999999999998,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 21.060000000000002,
+   "type": "caneta",
+   "g": 0.32,
+   "d": 0.6
+  },
+  {
+   "at": 23.53,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 23.89,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 22.599999999999998,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 22.970000000000002,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.2
+  },
+  {
+   "at": 23.110000000000003,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.2
+  },
+  {
+   "at": 23.250000000000004,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.2
+  },
+  {
+   "at": 26.16,
+   "type": "pergunta",
+   "g": 0.5
+  },
+  {
+   "at": 27.36,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 24.91,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 29.12,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 28.04,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 30.68,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 30.8,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 31.25,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.32,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.39,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.46,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.53,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.6,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.67,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.74,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.81,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.88,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 31.95,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 32.3,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 33.0,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.4
+  }
+ ],
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 32.17,
+   "text": "A paciente contou a vida inteira. No papel ficou o essencial. Três linhas. Intestino preso. Sem peixe. Filho pequeno. Com essas três, a nutricionista levou a tarde montando o plano. Só que a quarta linha veio na porta, com o papel guardado. Entre a escola do filho e o trabalho, a paciente almoça no carro. Sem mesa, sem micro-ondas. O plano inteiro refeito. Você também tem esse problema? A gente quer resolver isso e está chamando poucas nutricionistas para testar. Chama a gente no direct."
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "fundo": "escuro",
+   "falas": [
+    {
+     "txt": "trabalho o dia todo na rua",
+     "x": 96,
+     "y": 690,
+     "rot": -3,
+     "at": -1,
+     "cai": 4.2700000000000005,
+     "dx": 70,
+     "gira": 10
+    },
+    {
+     "txt": "durmo mal",
+     "x": 700,
+     "y": 760,
+     "rot": 4,
+     "at": -1,
+     "cai": 4.305000000000001,
+     "dx": -70,
+     "gira": -10
+    },
+    {
+     "txt": "tomo café sem açúcar",
+     "x": 300,
+     "y": 850,
+     "rot": 2,
+     "at": 0.1,
+     "cai": 4.340000000000001,
+     "dx": 70,
+     "gira": 10
+    },
+    {
+     "txt": "o intestino trava",
+     "x": 96,
+     "y": 960,
+     "rot": -4,
+     "at": 0.29000000000000004,
+     "cai": 4.375000000000001,
+     "dx": -70,
+     "gira": -10
+    },
+    {
+     "txt": "odeio peixe",
+     "x": 640,
+     "y": 1010,
+     "rot": 5,
+     "at": 0.48,
+     "cai": 4.41,
+     "dx": 70,
+     "gira": 10
+    },
+    {
+     "txt": "como muito rápido",
+     "x": 250,
+     "y": 1100,
+     "rot": -2,
+     "at": 0.67,
+     "cai": 4.445,
+     "dx": -70,
+     "gira": -10
+    },
+    {
+     "txt": "à noite me dá fome",
+     "x": 500,
+     "y": 1190,
+     "rot": 3,
+     "at": 0.86,
+     "cai": 4.48,
+     "dx": 70,
+     "gira": 10
+    },
+    {
+     "txt": "faço caminhada",
+     "x": 110,
+     "y": 1250,
+     "rot": -5,
+     "at": 1.05,
+     "cai": 4.515000000000001,
+     "dx": -70,
+     "gira": -10
+    },
+    {
+     "txt": "meu filho tem dois anos",
+     "x": 380,
+     "y": 1320,
+     "rot": 2,
+     "at": 1.2400000000000002,
+     "cai": 4.550000000000001,
+     "dx": 70,
+     "gira": 10
+    }
+   ],
+   "obj": {
+    "tipo": "nota",
+    "iguais": true,
+    "at": 4.5200000000000005,
+    "linhas": [
+     {
+      "txt": "intestino preso",
+      "at": 5.3100000000000005,
+      "d": 0.55
+     },
+     {
+      "txt": "sem peixe",
+      "at": 6.75,
+      "d": 0.45
+     },
+     {
+      "txt": "filho pequeno",
+      "at": 7.79,
+      "d": 0.55
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          -1
+         ],
+         [
+          "paciente",
+          -1
+         ],
+         [
+          "contou",
+          -1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "a",
+          1.26
+         ],
+         [
+          "vida",
+          1.42
+         ],
+         [
+          "inteira.",
+          1.66,
+          1
+         ]
+        ]
+       }
+      ],
+      "at": 0
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "no",
+          2.3
+         ],
+         [
+          "papel,",
+          2.54
+         ],
+         [
+          "ficou",
+          2.94
+         ],
+         [
+          "o",
+          3.34
+         ],
+         [
+          "essencial:",
+          3.58
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "três",
+          4.3,
+          2
+         ],
+         [
+          "linhas.",
+          4.62,
+          2
+         ]
+        ]
+       }
+      ],
+      "ate": 5.26
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 8.8
+  },
+  {
+   "de": 8.8,
+   "entra": "flash",
+   "fundo": "claro",
+   "luz": {
+    "de": 8.8,
+    "ate": 13.42,
+    "escurece": 0.14
+   },
+   "obj": {
+    "tipo": "plano",
+    "at": 8.850000000000001,
+    "rotulo": "semana 1",
+    "nome": "Paciente",
+    "sub": "Plano individual · intestino preso, sem peixe",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g"
+       },
+       {
+        "ic": "frango",
+        "txt": "Frango grelhado",
+        "qtd": "1 filé <em>·</em> 120 g"
+       }
+      ],
+      "obs": "<b>Almoço:</b> prato montado, em casa, com calma"
+     }
+    ],
+    "top": 740,
+    "nasce": 9.200000000000001
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "com",
+          8.86
+         ],
+         [
+          "essas",
+          9.1
+         ],
+         [
+          "três,",
+          9.42
+         ],
+         [
+          "a",
+          9.82
+         ],
+         [
+          "nutricionista",
+          9.98
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "levou",
+          10.7
+         ],
+         [
+          "a",
+          11.1
+         ],
+         [
+          "tarde",
+          11.26,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "montando",
+          11.66
+         ],
+         [
+          "o",
+          12.14
+         ],
+         [
+          "plano.",
+          12.3
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 12.86
+  },
+  {
+   "de": 12.86,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/entrada/2026-11-08-tres-linhas/video/porta-saida-a.mp4",
+    "tag": "na porta",
+    "from": 0,
+    "pos": "30% 50%"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "só",
+          12.94
+         ],
+         [
+          "que",
+          13.18
+         ],
+         [
+          "a",
+          13.34
+         ],
+         [
+          "quarta",
+          13.5
+         ],
+         [
+          "linha",
+          13.9
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "veio",
+          14.22
+         ],
+         [
+          "na",
+          14.62
+         ],
+         [
+          "porta,",
+          14.78,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "com",
+          15.26
+         ],
+         [
+          "o",
+          15.5
+         ],
+         [
+          "papel",
+          15.58
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "guardado:",
+          15.9,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 16.48
+  },
+  {
+   "de": 16.48,
+   "entra": "fusao",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "encaixe",
+    "src": "assets/acervo/entrada/2026-11-08-tres-linhas/video/carro-almoco-a.mp4",
+    "tag": "no carro",
+    "from": 0.3,
+    "pos": "50% 42%"
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "entre",
+          16.54
+         ],
+         [
+          "a",
+          16.86
+         ],
+         [
+          "escola",
+          17.02
+         ],
+         [
+          "do",
+          17.34
+         ],
+         [
+          "filho",
+          17.5
+         ],
+         [
+          "e",
+          17.82
+         ],
+         [
+          "o",
+          17.98
+         ],
+         [
+          "trabalho,",
+          18.14
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "a",
+          18.7
+         ],
+         [
+          "paciente",
+          18.86
+         ],
+         [
+          "almoça",
+          19.34
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "no",
+          19.98
+         ],
+         [
+          "carro.",
+          20.14,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 20.56
+  },
+  {
+   "de": 20.56,
+   "entra": "flash",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "nota",
+    "iguais": true,
+    "at": 20.360000000000003,
+    "vazia": {
+     "at": 20.560000000000002,
+     "sai": 21.110000000000003
+    },
+    "linhas": [
+     {
+      "txt": "intestino preso",
+      "at": -1
+     },
+     {
+      "txt": "sem peixe",
+      "at": -1
+     },
+     {
+      "txt": "filho pequeno",
+      "at": -1
+     },
+     {
+      "txt": "almoça no carro",
+      "at": 21.060000000000002,
+      "d": 0.6,
+      "k": 1
+     }
+    ]
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "sem",
+          20.62
+         ],
+         [
+          "mesa,",
+          20.94
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "sem",
+          21.5
+         ],
+         [
+          "micro-ondas.",
+          21.74,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 22.72
+  },
+  {
+   "de": 22.72,
+   "entra": "flash",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "plano",
+    "at": -1,
+    "rotulo": "semana 1",
+    "nome": "Paciente",
+    "sub": "Plano individual · intestino preso, sem peixe",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g",
+        "risca": 22.970000000000002
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g",
+        "risca": 23.110000000000003
+       },
+       {
+        "ic": "frango",
+        "txt": "Frango grelhado",
+        "qtd": "1 filé <em>·</em> 120 g",
+        "risca": 23.250000000000004
+       }
+      ],
+      "obs": "<b>Almoço:</b> prato montado, em casa, com calma"
+     }
+    ],
+    "top": 740
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "o",
+          22.78
+         ],
+         [
+          "plano",
+          22.94
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "inteiro,",
+          23.34,
+          2
+         ],
+         [
+          "refeito.",
+          23.9,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 24.96
+  },
+  {
+   "de": 24.96,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Você",
+          25.02
+         ],
+         [
+          "também",
+          25.34
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tem",
+          25.66
+         ],
+         [
+          "esse",
+          25.9
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "problema?",
+          26.14,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          26.7
+         ],
+         [
+          "gente",
+          26.78
+         ],
+         [
+          "quer",
+          27.02
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "resolver",
+          27.34
+         ],
+         [
+          "isso.",
+          27.82,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 28.16
+  },
+  {
+   "de": 28.16,
+   "entra": "flash",
+   "fundo": "claro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          28.22
+         ],
+         [
+          "está",
+          28.46
+         ],
+         [
+          "chamando",
+          28.7
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "poucas",
+          29.1,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "nutricionistas",
+          29.42
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "pra",
+          30.22
+         ],
+         [
+          "testar.",
+          30.38,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 30.8
+  },
+  {
+   "de": 30.8,
+   "entra": "flash",
+   "fundo": "musgo",
+   "obj": {
+    "tipo": "direct",
+    "texto": "Quero testar",
+    "digita": [
+     31.25,
+     32.0
+    ],
+    "envia": 32.3,
+    "at": 30.8,
+    "sai": 33.0,
+    "top": 230,
+    "w": 560
+   },
+   "ate": 34.85
+  }
+ ],
+ "logo": {
+  "at": 33.25,
+  "y": 880,
+  "fs": 104
+ },
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "A quarta linha veio na porta.\n\nA paciente contou a vida inteira, e no papel ficou o essencial: intestino preso, sem peixe, filho pequeno. Já saindo, ela contou que almoça no carro. O plano inteiro, refeito.\n\nVocê também tem esse problema? A gente quer resolver isso. Estamos chamando poucas nutricionistas para testar: chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#vidadenutricionista"
+  ],
+  "alt": "Vídeo com fundo escuro e papel: balões com o que uma paciente contou na consulta caem e sobra uma folha de caderno com três linhas escritas à mão; um plano alimentar se escreve enquanto a sombra de uma janela atravessa a mesa; uma mão fecha a porta; uma mulher come dentro do carro; a quarta linha, almoça no carro, é escrita em verde e o almoço do plano é riscado; termina no direct do Instagram."
+ }
+}

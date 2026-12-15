@@ -1,0 +1,253 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration": 68.12,
+  "vo": [
+    {
+      "at": 0.21,
+      "end": 1.74,
+      "text": "Todo mercado tem um Golias."
+    },
+    {
+      "at": 2.37,
+      "end": 3.72,
+      "text": "Na nutrição, são dois."
+    },
+    {
+      "at": 4.25,
+      "end": 6.69,
+      "text": "E a gente decidiu entrar nessa briga."
+    },
+    {
+      "at": 7.47,
+      "end": 10.24,
+      "text": "Quase toda nutricionista trabalha dentro de um deles."
+    },
+    {
+      "at": 10.77,
+      "end": 14.51,
+      "text": "E mesmo assim, às dez da noite, ela ainda está fechando o prontuário."
+    },
+    {
+      "at": 15.14,
+      "end": 20.89,
+      "text": "Refazendo o plano do zero, tentando lembrar o que a paciente disse, caçando o histórico em cinco lugares."
+    },
+    {
+      "at": 21.62,
+      "end": 26.06,
+      "text": "Em algum momento, todo mundo aceitou que isso faz parte da rotina."
+    },
+    {
+      "at": 26.74,
+      "end": 31.53,
+      "text": "Na história é igual. Todo mundo olhava pro Golias e achava que não tinha jeito."
+    },
+    {
+      "at": 32.06,
+      "end": 34.15,
+      "text": "Até que o Davi decidiu não aceitar."
+    },
+    {
+      "at": 35.03,
+      "end": 38.79,
+      "text": "A Cauly nasceu aí, de não aceitar que a nutri tenha que viver assim."
+    },
+    {
+      "at": 39.52,
+      "end": 42.91,
+      "text": "O Davi não venceu sendo maior. Venceu lutando de outro jeito."
+    },
+    {
+      "at": 43.59,
+      "end": 47.45,
+      "text": "O nosso jeito: a Cauly escuta a consulta com você e transcreve tudo."
+    },
+    {
+      "at": 47.98,
+      "end": 52.45,
+      "text": "Quando a paciente sai, o prontuário já está pronto, com contexto clínico organizado."
+    },
+    {
+      "at": 52.98,
+      "end": 59.6,
+      "text": "Na hora de prescrever, você não depende da memória. Está tudo ali. E a decisão continua sua."
+    },
+    {
+      "at": 60.43,
+      "end": 64.46,
+      "text": "Essa é a briga que a gente escolheu: nenhuma nutri fechando prontuário às dez da noite."
+    },
+    {
+      "at": 65.14,
+      "end": 67.6,
+      "text": "Se essa briga também é sua, vem com a gente."
+    }
+  ],
+  "keywords": [
+    "golias.",
+    "briga.",
+    "prontuário.",
+    "rotina.",
+    "aceitar.",
+    "transcreve",
+    "pronto,",
+    "sua.",
+    "noite.",
+    "gente."
+  ],
+  "captionWindow": 4,
+  "segments": [
+    {
+      "at": 0.0,
+      "kind": "card",
+      "theme": "dark",
+      "text": "Todo mercado tem\num *Golias.*",
+      "reveal": -0.8
+    },
+    {
+      "at": 2.2,
+      "kind": "card",
+      "theme": "dark",
+      "text": "Na nutrição,\n*são dois.*"
+    },
+    {
+      "at": 4.15,
+      "kind": "card",
+      "theme": "dark",
+      "text": "E a gente decidiu\n*entrar nessa briga.*"
+    },
+    {
+      "at": 7.35,
+      "kind": "photo",
+      "src": "assets/fotos/pexels/12899142.jpg",
+      "move": "in",
+      "title": "Quase toda nutri\n*está em um deles.*"
+    },
+    {
+      "at": 10.65,
+      "kind": "photo",
+      "src": "assets/fotos/pexels/23842197.jpg",
+      "move": "in",
+      "title": "22h. *Prontuário aberto.*"
+    },
+    {
+      "at": 15.1,
+      "kind": "photo",
+      "src": "assets/fotos/pexels/8518990.jpg",
+      "move": "pan",
+      "title": "Plano do *zero.*"
+    },
+    {
+      "at": 16.7,
+      "kind": "photo",
+      "src": "assets/fotos/broll-transcricao/papel-lanche.png",
+      "move": "in",
+      "title": "O que ela *disse?*"
+    },
+    {
+      "at": 18.9,
+      "kind": "photo",
+      "src": "assets/fotos/pexels/16168366.jpg",
+      "move": "out",
+      "title": "Cinco *lugares.*"
+    },
+    {
+      "at": 21.5,
+      "kind": "photo",
+      "src": "assets/fotos/broll-transcricao/relogio.png",
+      "move": "in",
+      "title": "Faz parte\nda *rotina.*"
+    },
+    {
+      "at": 26.65,
+      "kind": "card",
+      "theme": "dark",
+      "text": "Todo mundo achava que\n*não tinha jeito.*"
+    },
+    {
+      "at": 31.95,
+      "kind": "card",
+      "theme": "dark",
+      "text": "Até que o Davi\n*decidiu não aceitar.*"
+    },
+    {
+      "at": 34.95,
+      "kind": "card",
+      "text": "A Cauly nasceu de\n*não aceitar.*"
+    },
+    {
+      "at": 39.4,
+      "kind": "card",
+      "theme": "dark",
+      "text": "Não venceu sendo maior.\n*Venceu de outro jeito.*"
+    },
+    {
+      "at": 43.5,
+      "kind": "video",
+      "src": "assets/broll/transcricao-plataforma.webm",
+      "from": 13.3,
+      "light": true,
+      "title": "A Cauly *escuta a consulta.*"
+    },
+    {
+      "at": 45.6,
+      "kind": "video",
+      "src": "assets/broll/transcricao-plataforma.webm",
+      "from": 16.2,
+      "light": true,
+      "title": "E *transcreve tudo.*"
+    },
+    {
+      "at": 47.9,
+      "kind": "video",
+      "src": "assets/broll/transcricao-plataforma.webm",
+      "from": 19.4,
+      "light": true,
+      "title": "Prontuário *pronto.*"
+    },
+    {
+      "at": 50.4,
+      "kind": "video",
+      "src": "assets/broll/transcricao-plataforma.webm",
+      "from": 23.6,
+      "light": true,
+      "title": "Contexto *clínico organizado.*"
+    },
+    {
+      "at": 52.9,
+      "kind": "video",
+      "src": "assets/broll/transcricao-plataforma.webm",
+      "from": 23.9,
+      "light": true,
+      "title": "Na hora de *prescrever.*"
+    },
+    {
+      "at": 55.0,
+      "kind": "card",
+      "text": "Está tudo\n*ali.*"
+    },
+    {
+      "at": 57.2,
+      "kind": "card",
+      "text": "A decisão\n*continua sua.*"
+    },
+    {
+      "at": 60.3,
+      "kind": "photo",
+      "src": "assets/fotos/pexels/23842197.jpg",
+      "move": "out",
+      "title": "Nenhuma nutri\n*às 22h.*"
+    },
+    {
+      "at": 65.0,
+      "kind": "card",
+      "theme": "dark",
+      "text": "Se essa briga também é sua,\n*vem com a gente.*",
+      "cta": "@caulyapp"
+    }
+  ]
+}

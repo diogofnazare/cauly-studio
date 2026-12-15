@@ -1,0 +1,581 @@
+{
+ "_nota": "Reels 3 de 10 dinâmicos (31/10/2026): a primeira consulta gasta em cadastro; na Cauly a paciente responde a pré-consulta antes e as respostas aparecem na ficha. Tipo COMENTAR (Comenta CAULY). Voz Carla eleven_v4, atempo 1,10. ChatGPT r3-ficha; Pexels 15319041 e 7579831. Tela: demo aprovada (Formulários preenchidos ~66 s, Pré-atendimento ~68,4 s), velocidade 0,5.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 35.8,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 3.86,
+   "text": "Data de nascimento, profissão, medicação, alergia."
+  },
+  {
+   "at": 4.3,
+   "end": 5.83,
+   "text": "E a consulta nem começou."
+  },
+  {
+   "at": 6.26,
+   "end": 11.06,
+   "text": "Toda primeira consulta, um bom pedaço vai embora em pergunta que ela podia ter respondido em casa."
+  },
+  {
+   "at": 11.5,
+   "end": 18.51,
+   "text": "Enquanto isso, o que importa de verdade, a rotina, a fome, a história dela com a comida, fica pro fim, correndo."
+  },
+  {
+   "at": 19.22,
+   "end": 20.37,
+   "text": "Não é falta de método."
+  },
+  {
+   "at": 20.81,
+   "end": 22.3,
+   "text": "É pergunta no lugar errado."
+  },
+  {
+   "at": 22.92,
+   "end": 28.66,
+   "text": "Na Cauly, a paciente responde a pré-consulta antes de chegar, e as respostas já aparecem na ficha dela."
+  },
+  {
+   "at": 29.09,
+   "end": 30.9,
+   "text": "Aí você começa pelo que importa."
+  },
+  {
+   "at": 31.43,
+   "end": 32.8,
+   "text": "Comenta CAULY pra conhecer."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.12,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 1.63,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 2.45,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 3.27,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 4.15,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 6.1,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 6.4,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 7.35,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.35,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 9.25,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 10.13,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 11.35,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 14.07,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 14.69,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 15.19,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 16.92,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 17.07,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 17.95,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 19.05,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 22.75,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 31.25,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 31.8,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 32.4,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.57,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.74,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.91,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 33.35,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 33.95,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r3-ficha.jpg",
+   "topo": false,
+   "cont": true,
+   "escuro": 0.4,
+   "zoom": [
+    1.08,
+    1.16
+   ],
+   "punch": [
+    0.1,
+    1.63,
+    2.45,
+    3.27
+   ],
+   "notas": [
+    {
+     "at": 0.12,
+     "t": "Data de nascimento",
+     "x": 90,
+     "y": 260,
+     "rot": -2,
+     "tipo": "chip"
+    },
+    {
+     "at": 1.63,
+     "t": "Profissão",
+     "x": 470,
+     "y": 400,
+     "rot": 3,
+     "tipo": "chip"
+    },
+    {
+     "at": 2.45,
+     "t": "Medicação",
+     "x": 140,
+     "y": 540,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 3.27,
+     "t": "Alergia",
+     "x": 520,
+     "y": 680,
+     "rot": 2,
+     "tipo": "chip"
+    }
+   ]
+  },
+  {
+   "at": 4.2,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319041-jpg.jpg",
+   "topo": true,
+   "escuro": 0.4,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "in": "cut",
+   "shake": [
+    5.09
+   ],
+   "lines": [
+    {
+     "t": "E a consulta",
+     "at": 4.3,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**nem começou.**",
+     "at": 5.09,
+     "size": "big",
+     "y": 345
+    }
+   ]
+  },
+  {
+   "at": 6.15,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r3-ficha.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.5,
+   "zoom": [
+    1.4,
+    1.5
+   ],
+   "origem": "40% 55%",
+   "notas": [
+    {
+     "at": 6.4,
+     "t": "pergunta 1",
+     "x": 600,
+     "y": 300,
+     "rot": 4,
+     "tipo": "chip",
+     "out": 7.3
+    },
+    {
+     "at": 7.35,
+     "t": "pergunta 2",
+     "x": 600,
+     "y": 300,
+     "rot": 4,
+     "tipo": "chip",
+     "out": 8.3
+    },
+    {
+     "at": 8.35,
+     "t": "pergunta 3",
+     "x": 600,
+     "y": 300,
+     "rot": 4,
+     "tipo": "chip",
+     "out": 9.2
+    },
+    {
+     "at": 9.25,
+     "t": "pergunta 4",
+     "x": 600,
+     "y": 300,
+     "rot": 4,
+     "tipo": "chip"
+    },
+    {
+     "at": 10.13,
+     "t": "dava pra responder em casa.",
+     "x": 90,
+     "y": 1560,
+     "rot": -3,
+     "size": 74
+    }
+   ]
+  },
+  {
+   "at": 11.4,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/7579831-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.4,
+   "zoom": [
+    1.05,
+    1.14
+   ],
+   "origem": "35% 40%",
+   "lines": [
+    {
+     "t": "O que **importa**",
+     "at": 11.5,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "notas": [
+    {
+     "at": 14.07,
+     "t": "rotina",
+     "x": 110,
+     "y": 1240,
+     "rot": -2,
+     "tipo": "check",
+     "size": 72
+    },
+    {
+     "at": 14.69,
+     "t": "fome",
+     "x": 110,
+     "y": 1370,
+     "rot": -2,
+     "tipo": "check",
+     "size": 72
+    },
+    {
+     "at": 15.19,
+     "t": "a história com a comida",
+     "x": 110,
+     "y": 1500,
+     "rot": -2,
+     "tipo": "check",
+     "size": 72
+    }
+   ]
+  },
+  {
+   "at": 16.97,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319041-jpg.jpg",
+   "topo": false,
+   "escuro": 0.55,
+   "zoom": [
+    1.3,
+    1.45
+   ],
+   "origem": "60% 75%",
+   "shake": [
+    17.95
+   ],
+   "notas": [
+    {
+     "at": 17.07,
+     "t": "fica pro fim,",
+     "x": 110,
+     "y": 1400,
+     "rot": -3,
+     "size": 86
+    },
+    {
+     "at": 17.95,
+     "t": "correndo.",
+     "x": 160,
+     "y": 1520,
+     "rot": -4,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "at": 19.1,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Não é falta",
+     "at": 19.22,
+     "size": "med",
+     "y": 660
+    },
+    {
+     "t": "de **método.**",
+     "at": 19.85,
+     "size": "big",
+     "y": 760,
+     "dimAt": 20.709999999999997
+    },
+    {
+     "t": "É pergunta no",
+     "at": 20.81,
+     "size": "med",
+     "y": 940
+    },
+    {
+     "t": "**lugar errado.**",
+     "at": 21.58,
+     "size": "big",
+     "y": 1040
+    }
+   ]
+  },
+  {
+   "at": 22.8,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 65.9,
+   "quadros": [
+    {
+     "at": 22.8,
+     "x": 1480,
+     "y": 260,
+     "w": 440
+    },
+    {
+     "at": 26.37,
+     "x": 100,
+     "y": 160,
+     "w": 700,
+     "dur": 0.01
+    },
+    {
+     "at": 28.2,
+     "x": 100,
+     "y": 260,
+     "w": 700,
+     "dur": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "t": "A paciente responde",
+     "at": 22.95,
+     "size": "med",
+     "y": 250,
+     "out": 26.27
+    },
+    {
+     "t": "**antes de chegar.**",
+     "at": 24.7,
+     "size": "big",
+     "y": 345,
+     "out": 26.27
+    },
+    {
+     "t": "Já aparece **na ficha.**",
+     "at": 26.37,
+     "size": "big",
+     "y": 250,
+     "out": 28.99
+    },
+    {
+     "t": "Você começa pelo",
+     "at": 29.09,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**que importa.**",
+     "at": 30.22,
+     "size": "big",
+     "y": 345
+    }
+   ],
+   "cuts": [
+    {
+     "at": 26.37,
+     "from": 68.4
+    }
+   ],
+   "speed": 0.35
+  },
+  {
+   "at": 31.3,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>pra conhecer.",
+   "palavra": "CAULY",
+   "ttoque": 31.8,
+   "tdig": [
+    32.4,
+    32.95
+   ],
+   "tpub": 33.35
+  },
+  {
+   "at": 33.8,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 33.95,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Data de nascimento, profissão, medicação, alergia. E a consulta nem começou.\n\nToda primeira consulta, um bom pedaço vai embora em pergunta que a paciente podia ter respondido em casa. E o que importa de verdade, a rotina, a fome, a história dela com a comida, fica pro fim, correndo.\n\nNa Cauly, a paciente responde a pré-consulta antes de chegar e as respostas já aparecem na ficha. Comenta CAULY pra conhecer.",
+  "hashtags": [
+   "#nutricionista",
+   "#anamnesenutricional",
+   "#primeiraconsulta",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels com fotos geradas e reais e telas da plataforma. Sobre uma ficha de anamnese em papel saltam os campos data de nascimento, profissão, medicação e alergia. A frase E a consulta nem começou aparece sobre a nutricionista com a prancheta. Contador de perguntas e a nota dava pra responder em casa. Rotina, fome e a história com a comida recebem um visto e depois a nota fica pro fim, correndo. Na tela da Cauly aparecem os formulários preenchidos e o pré-atendimento na ficha, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você manda alguma pergunta pra paciente antes da primeira consulta?"
+ }
+}

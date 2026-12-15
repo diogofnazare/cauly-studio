@@ -1,0 +1,51 @@
+kyannenascimento_nutri|Kyanne|3|3|nos|2026-11-18|aceitou|oferta amanhã 16h30, sem resposta
+ideanutri|Andréa|4|2|nos|2026-11-18|pergunta produto|explicação (o_que_e) + oferta amanhã 16h15
+nutri.taisedobner|Taise|3|2|nos|2026-11-18|interesse|2ª padrão enviada
+nutri.monielen|Moni|3|2|nos|2026-11-18|interesse|2ª padrão enviada
+magdaaraujo_nutri|Magda|3|1|nos|2026-11-18|interesse|2ª padrão enviada
+carolrnutri|Carol|4|3|nos|2026-11-18|sem tempo|"estou mt corrida essa semana"; sem_tempo
+nutri.andreiarodrigues|Andreia|5|5|nos|2026-11-18|reuniao_marcada|11h15 amanhã, convite enviado
+nutri.marianagarrido|Mariana Garrido|3|1|nos|2026-11-18|outra_plataforma:?|lista_de_espera
+nutricionista_julianaoliveira|Juliana Oliveira|3|3|nos|2026-11-18|aceitou|oferta 11h45; ela "Quinta 19?"; resposta à mão pedindo e-mail
+marcelle.nutri|Marcelle|4|2|nos|2026-11-18|outra_plataforma:Excel|lista_de_espera (sem software)
+leomuniznutri|Leo Muniz|3|2|ela|2026-11-18|outra_plataforma:Amplinutri|lista_de_espera; ela agradeceu
+annaclarasoul|Anna Clara|5|4|nos|2026-11-18|aceitou|12h15 amanhã firme; pedido de e-mail
+carolbertin.nutri|Caroline Bertin|4|2|nos|2026-11-18|semana que vem|oferta segunda 10h15
+danniesther|Daniele Esther|3|1|nos|2026-11-18|outra_plataforma:?|lista_de_espera (dietitian)
+annielygnutri|Anniely|2|1|nos|2026-11-18|interesse|2ª padrão
+anacarolinabragancanutri|Ana Carolina Bragança|4|3|nos|2026-11-18|viajando|"volto semana que vem"; respondido
+anapbernardonutri|Ana Paula Bernardo|2|3|nos|2026-11-18|interesse|2ª padrão
+agab.araujonutri|Gabriela Araújo|2|2|nos|2026-11-18|fria|perguntamos o software
+cassiaprovinnutri|Cássia Provin|4|2|nos|2026-11-18|horário|pediu 13h; com o Diego (13h30)
+analaister_nutricionista|Ana Laister|3|2|nos|2026-11-18|outra_plataforma:Dietbox|lista_de_espera
+biancaportonutri|Bianca Porto|2|1|nos|2026-11-18|interesse|2ª padrão
+andrielisouzaborges|Andrieli Souza|3|2|nos|2026-11-18|outra_plataforma:Dietbox|lista_de_espera
+nutrialepalis|Alexandre Palis|2|1|nos|2026-11-18|sem_interesse|agradecer
+anutriravi_|Maria Clara|6|6|ela|2026-11-18|reuniao_marcada|11h45 amanhã, convite enviado
+arletenutric|Arlete Medeiros|3|1|nos|2026-11-18|outra_plataforma:nenhum|lista_de_espera
+blankabarbosanutri|Blanka Barbosa|2|2|nos|2026-11-18|interesse|2ª padrão
+nutricarolinaleite|Carolina Leite|3|4|nos|2026-11-18|amanhã lotada|oferta segunda 12h
+nutrijaquevenancio|Jaqueline Venancio|6|6|ela|2026-11-18|reuniao_marcada|13h amanhã, convite enviado
+nutricionista_sammiacosta|Sammia Costa|2|1|nos|2026-11-18|interesse|2ª padrão
+nutricionistaisabelapaschoal|Isabela Paschoal|3|4|nos|2026-11-18|telefone|oferta Meet amanhã 13h30
+babinierinutri|Babi Nieri|3|1|nos|2026-11-18|outra_plataforma:Dietbox|lista_de_espera
+alineportonutri|Aline Porto|3|1|nos|2026-11-18|outra_plataforma:Dietbox|lista_de_espera
+cunhanutricionista|Dr Gabriel|3|1|nos|2026-11-18|outra_plataforma:Easy Health|lista_de_espera
+cibele.nutricionista|Cibele|3|2|ela|2026-11-18|outra_plataforma:?|lista_de_espera; "inscrita" aguarda resposta
+loyana_nutri|Loyana|2|1|nos|2026-11-18|pergunta IA|2ª padrão
+nutrigabrielbaia|Gabriel Baia|2|1|nos|2026-11-18|interesse|2ª padrão
+nutriamandazardini|Amanda Zardini|4|3|nos|2026-11-18|aceitou|oferta amanhã 12h45
+maisadiasnutri|Maísa Dias|2|1|nos|2026-11-18|interesse|2ª padrão
+nutripripalmeira|Priscylla Palmeira|2|2|ela|2026-11-18|preço|com o Diego
+nutrinataliabraga|Natalia Braga|3|2|nos|2026-11-18|semana que vem|oferta segunda 10h15
+nutrimariurias|Mariana Urias|2|1|nos|2026-11-18|interesse|2ª padrão
+nutriketurycibely|Ketury Cibely|2|1|nos|2026-11-18|interesse|2ª padrão
+nutrihenriquelordeiro|Henrique Lordeiro|2|1|nos|2026-11-18|interesse|2ª padrão
+mairaperdigaonutri|Maíra Perdigão|5|3|ela|2026-11-18|outra_plataforma:Numax|reativação; ela agradeceu
+sabrinatoledonutri|Sabrina Toledo|5|4|ela|2026-11-18|áudio|mandou áudio; com o Diego
+alexandraprimo.nutri|Alexandra Primo|1|1|ela|2026-11-18|automatica|resposta automática
+luciprincisval|-|1|1|ela|2026-11-18|nao_pode_receber|não pode receber
+marinafatobenenutri|-|1|1|ela|2026-11-18|nao_pode_receber|não pode receber
+marquesandrenutri|-|1|1|ela|2026-11-18|nao_pode_receber|não pode receber
+nutri.darllanybarbosa|-|1|1|ela|2026-11-18|nao_pode_receber|não pode receber
+brunamarynutri|-|1|1|ela|2026-11-18|nao_pode_receber|não pode receber

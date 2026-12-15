@@ -1,0 +1,101 @@
+@amandaf_nutri|email_passou|email|Oi, Amanda, acabamos não fechando o convite da nossa conversa. Podemos marcar 20 minutos amanhã às 10h ou quarta às 17h? Se puder, me passa seu e-mail para eu mandar o convite.
+@nutrirafa.a|pedir_email|email|Oi, Rafaela, para eu te mandar o convite da nossa conversa amanhã às 14h, qual é o seu e-mail?
+@_bgabrielynutricionista|pedir_email|email|Oi, Bruna, para eu te mandar o convite da nossa conversa amanhã às 16h30, qual é o seu e-mail?
+@danieleleite.nutri|pedir_email|email|Oi, Daniele, para eu te mandar o convite da nossa conversa amanhã às 16h30, qual é o seu e-mail?
+@guineverduque.nutri|pedir_email|email|Oi, Guinever, para eu te mandar o convite da nossa conversa amanhã às 16h, qual é o seu e-mail?
+@isabelalimaverdenutri|pedir_email|email|Oi, Isabela, para eu te mandar o convite da nossa conversa amanhã às 11h, qual é o seu e-mail?
+@sarasiqueiranutri|pedir_email|email|Oi, Sara, para eu te mandar o convite da nossa conversa amanhã às 13h30, qual é o seu e-mail?
+@suzianny_nutricionista|pedir_email|email|Oi, Suzianny, para eu te mandar o convite da nossa conversa amanhã às 13h, qual é o seu e-mail?
+@carolrnutri|pedir_email|email|Oi, Carol, para eu te mandar o convite da nossa conversa amanhã às 11h30, qual é o seu e-mail?
+@everton.batistanutri|pedir_email|email|Oi, Everton, para eu te mandar o convite da nossa conversa amanhã às 16h, qual é o seu e-mail?
+@brunaverao.nutri|pedir_email|email|Oi, Bruna, para eu te mandar o convite da nossa conversa , qual é o seu e-mail?
+@bsuassuna.nutri|email_passou|email|Oi, Brunela, acabamos não fechando o convite da nossa conversa. Podemos marcar 20 minutos amanhã às 10h ou quarta às 17h30? Se puder, me passa seu e-mail para eu mandar o convite.
+@nutriviniciusneto|email_passou|email|Oi, Vinícius, acabamos não fechando o convite da nossa conversa. Podemos marcar 20 minutos amanhã às 10h30 ou quarta às 17h30? Se puder, me passa seu e-mail para eu mandar o convite.
+@nutriguilhermemartins|email_passou|email|Oi, acabamos não fechando o convite da nossa conversa. Podemos marcar 20 minutos amanhã às 10h ou quarta às 17h? Se puder, me passa seu e-mail para eu mandar o convite.
+@nutrithaimartins|email_passou|email|Oi, Thai, acabamos não fechando o convite da nossa conversa. Podemos marcar 20 minutos amanhã às 10h30 ou quarta às 14h30? Se puder, me passa seu e-mail para eu mandar o convite.
+@nutripalomaquintao|d1|desmarcou|Tranquilo, Paloma. Fica melhor amanhã às 10h30 ou quarta às 16h30?
+@nutri.solangearaujo|d1|desmarcou|Tranquilo, Solange. Fica melhor amanhã às 10h30 ou quarta às 16h30?
+@nutri.fernandavimercati|d1|desmarcou|Tranquilo, Fernanda. Fica melhor amanhã às 10h30 ou quarta às 16h?
+@anutrisamanthalopes|n1|nao_compareceu|Oi, Samantha, imagino que o dia ficou corrido. Podemos fazer amanhã às 10h30 ou quarta às 14h30, são 15 minutos?
+@catiasouza.nutri|n1|nao_compareceu|Oi, Catia, acho que o horário de hoje acabou apertando, sem problema. Consigo amanhã às 10h ou quarta às 16h30; qual fica melhor?
+@gionalinutri|n2|nao_compareceu|Oi, Giovana, ainda quero te mostrar, são só 15 minutos. Pode ser amanhã às 10h ou quarta às 17h30?
+@alinecezithnutri|p2|parou|Oi, Aline. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutrilucasmartins_|p1|parou|Oi, Lucas, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 14h. Algum funciona?
+@_rafaelnutri|p1|parou|Oi, Rafael, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 16h. Algum funciona?
+@shirleidejesus.nutrifarma|p2|parou|Oi, Shirlei, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@alba_inez|p1|parou|Oi, Alba, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 16h?
+@almiraferreiranutri|p1|parou|Oi, Almira, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 17h30?
+@andrea.nutri|p1|parou|Oi, Andréa, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 14h30. Algum funciona?
+@anicnutri|p1|parou|Oi, Anic, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 14h. Algum funciona?
+@anutrijessica|p1|parou|Oi, Jessica, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 14h30?
+@nutri.carolt|p1|parou|Oi, Carolyn, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 15h30?
+@nutri.isabelandrade|p1|parou|Oi, Isabel, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 17h30?
+@nutri.kellyoliveira|p1|parou|Oi, Kelly, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 16h. Algum funciona?
+@nutricaguimaraes|p1|parou|Oi, Camila, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 16h30?
+@nutricarlamanzur|p1|parou|Oi, Carla, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 17h?
+@nutricarlapittvieira|p1|parou|Oi, Carla, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 17h. Algum funciona?
+@nutridani.fava|p2|parou|Oi, Daniela. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@regianenutriesaude|p2|parou|Oi, Regiane. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@drakerollenkecthcya|p2|parou|Oi, Kerollen. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@eduardameneses.nutri|p2|parou|Oi, Eduarda. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@isapiresnutri|p2|parou|Oi, Isadora. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri.graziellenascimento|p2|parou|Oi, Grazielle. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@henrique_teixeira.nutri|p2|parou|Oi, Henrique. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@dayaneribeironutri|p2|parou|Oi, Dayane. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutrilauravl|p2|parou|Oi, Laura. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri.carolbrito|p2|parou|Oi, Carol. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@tainahguimaraesnutri|p2|parou|Oi, Tainah. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutrigeisianesantos|p2|parou|Oi, Geisiane. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutrilararocha|p2|parou|Oi, Lara. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@laraanutricionista|p2|parou|Oi, Ana. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri.simonestrack|p2|parou|Oi, Simone. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri_nayarahemerly|p2|parou|Oi, Nayara. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@joaogantoisnutri|p2|parou|Oi, João. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@carlenapupa.nutri|p2|parou|Oi, Carlena. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutriclaragameiro|p2|parou|Oi, Clara. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@josianealves.nutri|p2|parou|Oi, Josiane. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri.fabianaoliveira|p2|parou|Oi, Fabiana. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri_rmiguelsaraiva|p2|parou|Oi, Rafael. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutriizadiniz|p2|parou|Oi, Iza. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@mariagabriela.nutri|p2|parou|Oi, Maria. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutriatsonbarbosa|p2|parou|Oi, Atson. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@dudaandradenutri|p2|parou|Oi, Duda. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutri.laylabarros|p2|parou|Oi, Layla. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutritatianasouza|p2|parou|Oi, Tati. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@guillermo_nutricionista|p1|parou|Oi, Guillermo, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h30 ou quarta às 15h30. Algum funciona?
+@lucasqueresnutri|p2|parou|Oi, Lucas, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@nutri.jennifer_|p2|parou|Oi, Jennifer. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutrigabieemedeiros|p2|parou|Oi, Gabrielle. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutrilevitorello|p1|parou|Oi, Letícia, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h30 ou quarta às 14h. Algum funciona?
+@mirellanutri|p1|parou|Oi, Mirella, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h30 ou quarta às 16h30. Algum funciona?
+@nutri.maymymisquita|p2|parou|Oi, Mayamy. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@nutricionista_jucicleagois|p2|parou|Oi, Jucicléa, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@katianutricionista_|p1|parou|Oi, Kátia, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 14h30?
+@marcelamosconinutri|p1|parou|Oi, Marcela, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 15h. Algum funciona?
+@mariemarchettinutri|p1|parou|Oi, Marie, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 15h30?
+@nutri.paula.santos|p2|parou|Oi, Paula, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@nutri.andreiarodrigues|p1|parou|Oi, Andreia, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 16h. Algum funciona?
+@nutrilaralumbre|p1|parou|Oi, Lara, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h30 ou quarta às 17h30. Algum funciona?
+@nutri.alexmarques|p1|parou|Oi, Alex, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h30 ou quarta às 17h30. Algum funciona?
+@brunamottanutri|p3|parou|Oi, Bruna. Deixo por aqui para não te incomodar; quando fizer sentido, é só responder e marcamos 15 minutos.
+@jezamboni.nutri|p2|parou|Oi, Jé, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@ferlama.nutri|p2|parou|Oi, Maiara, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@julianamurcia.nutri|p2|parou|Oi, Juliana, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@laurasoares.nutri|p3|parou|Oi, Laura. Vou parar de insistir por aqui. Se quiser ver depois, é só responder esta mensagem que te mostro.
+@natan.nutri|p2|parou|Oi, Natan, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@nutriandressash|p1|parou|Oi, Andressa, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 16h30. Algum funciona?
+@robs.rednutri|p1|parou|Oi, Robson, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 14h30. Algum funciona?
+@patriciaornelassnutri|p3|parou|Oi, Patricia. Vou parar de insistir por aqui. Se quiser ver depois, é só responder esta mensagem que te mostro.
+@douglasampaionutri|p2|parou|Oi, Douglas. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@taynahastlennutri|p2|parou|Oi, Tayná, se a agenda está corrida, posso te mandar um vídeo de 3 minutos mostrando como funciona, e você vê quando puder. Prefere assim?
+@vanessasantos.nutricao|p1|parou|Oi, Vanessa, retomando nossa conversa: te mostro em 15 minutos como fica o contexto da paciente ao lado do perfil dela. Pode ser amanhã às 10h30 ou quarta às 16h30?
+@nutrisabellagarcia|p2|parou|Oi, Isabella. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@dudsnutri|p3|parou|Oi, Duda. Vou parar de insistir por aqui. Se quiser ver depois, é só responder esta mensagem que te mostro.
+@adriana_amorim.nutri|p2|parou|Oi, Adriana. Pergunta rápida: hoje, antes do retorno, onde você procura o que a paciente contou na consulta passada?
+@regina.nutrioncologica|p1|parou|Oi, Regina, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h30 ou quarta às 17h. Algum funciona?
+@nutrinakashigue|p1|parou|Oi, Renata, separei dois horários para te mostrar, são 15 minutos: amanhã às 10h ou quarta às 17h. Algum funciona?
+@1pedrorocha|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@_vanessa.rezende|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+@a.melnutri|a1|sem_resposta|Oi. Quando a paciente volta depois de dois meses, você lembra do que ela contou na última consulta? É isso que estamos desenvolvendo, junto com o WebDiet; posso te mostrar?
+@a.natalia.casanova|a1|sem_resposta|Oi, tudo bem? Pergunto porque muita nutri que usa o WebDiet prepara o retorno de memória, às vezes no fim de semana. Estamos desenvolvendo algo que guarda o que cada paciente contou e mostra isso ao lado do perfil dela; quer ver?
+# 100 de 1456 follow-ups vencidos hoje

@@ -1,0 +1,75 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2i-s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Toda paciente ia ver\na agenda depois.\nPouca voltava."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2i-s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "“Nutri, depois eu vejo\nminha agenda e te falo.”",
+      "fotoB": "assets/acervo/foto/ia/2i-s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E eu respondia: claro,\nfica à vontade.",
+      "vozA": "outra"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2i-s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Ela saía animada.\nAí vinha a semana dela.",
+      "fotoB": "assets/acervo/foto/ia/2i-s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E o retorno ficava\npra quando desse."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2i-s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Hoje eu marco antes de ela\nlevantar da cadeira.",
+      "fotoB": "assets/acervo/foto/ia/2i-s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "“Daqui a quatro semanas?\nPode ser numa terça.”",
+      "vozB": "outra"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2i-s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Ela sai com a data na mão\ne o plano na cabeça.",
+      "fotoB": "assets/acervo/foto/ia/2i-s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "“Já anotei aqui, nutri.”",
+      "vozB": "outra"
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2i-s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "Quantos retornos\nficaram no “depois\neu vejo”?",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "“Depois eu vejo minha agenda e te falo.” A paciente sai animada, a semana dela começa e o retorno fica para quando der.\n\nMarcar com ela ainda sentada muda isso. Ela sai com a data na mão, enquanto a consulta ainda está fresca. Se precisar trocar depois, troca, mas a data existe.\n\nQuantos retornos ficaram no “depois eu vejo”? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#consultoriodenutricao",
+      "#atendimentonutricional",
+      "#retornonutricional",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel em que uma nutricionista conta que as pacientes saíam dizendo que iam ver a agenda depois e o retorno ficava para quando desse. Hoje ela marca o retorno antes de a paciente levantar da cadeira. As falas da nutricionista aparecem em amarelo e as da paciente em branco.",
+    "threads": "“Depois eu vejo minha agenda e te falo.” Quase nenhuma falava.\n\nHoje eu marco o retorno antes de ela levantar da cadeira. Ela sai com a data na mão.\n\nQuantos retornos seus ficaram no “depois eu vejo”?",
+    "threads_tag": "Nutricionistas"
+  }
+}

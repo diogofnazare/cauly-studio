@@ -1,0 +1,13 @@
+# @|data_ultima|ultima_de|nossas_seguidas|ultima_nossa|ultima_dela|o_que_falta
+fabienemotta.nutri|2026-11-13|ela|0|abertura|Oi quero sim|propor horário e pedir o e-mail
+nutrirafa.a|2026-11-13|ela|0|explicação do teste|Pode ser sim|propor horário e pedir o e-mail
+suzianny_nutricionista|2026-11-13|ela|0|explicação do teste|Pode ser|propor horário e pedir o e-mail
+guineverduque.nutri|2026-11-13|ela|0|explicação do teste|Qual horário?|propor horário e pedir o e-mail
+mestrehenriquepersonalnutri|2026-11-13|ela|0|abertura|Sim|explicar e propor horário
+sarasiqueiranutri|2026-11-13|ela|0|explicação|Dá certo|propor horário e pedir o e-mail
+nutricionista_julianaoliveira|2026-11-13|ela|0|explicação do teste|Olá, eu aceito|propor horário e pedir o e-mail
+ideanutri|2026-11-13|ela|0|abertura|Como?|explicar
+nutri.iaradipp|2026-11-12|ela|0|explicação|vai ter custo futuro?|responder sobre custo (Diego)
+magdaaraujo_nutri|2026-11-12|ela|0|abertura|Sim|explicar e propor horário
+marcelle.nutri|2026-11-13|ela|0|tem usado WebDiet?|usa planilhas|lista de espera
+emilialemos_nutri|2026-11-12|ela|0|tem usado WebDiet?|usa outro software|lista de espera

@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:02,500
+A IA sugeriu sardinha no café da
+manhã.
+
+2
+00:00:02,900 --> 00:00:04,080
+E a conta fecha.
+
+3
+00:00:04,080 --> 00:00:06,340
+Proteína certa, caloria certa.
+
+4
+00:00:06,860 --> 00:00:10,040
+Só que a IA não sabe que a
+paciente acorda enjoada.
+
+5
+00:00:10,440 --> 00:00:13,340
+Nem que ela toma café em pé, já
+saindo para o trabalho.
+
+6
+00:00:13,760 --> 00:00:17,600
+Isso a paciente contou na
+consulta e ficou anotado no
+caderno
+
+7
+00:00:17,600 --> 00:00:19,200
+da Nutri, longe da conta.
+
+8
+00:00:19,640 --> 00:00:23,440
+Então a sardinha cabe no
+cálculo, mas não cabe na manhã
+da
+
+9
+00:00:23,440 --> 00:00:23,860
+paciente.
+
+10
+00:00:24,320 --> 00:00:26,150
+Você também tem esse problema?
+
+11
+00:00:26,240 --> 00:00:28,150
+A gente quer resolver isso!
+
+12
+00:00:28,150 --> 00:00:31,200
+A gente está chamando poucas
+nutres para testar o que estamos
+
+13
+00:00:31,200 --> 00:00:32,150
+construindo.
+
+14
+00:00:32,150 --> 00:00:33,490
+Chama a gente no direct!

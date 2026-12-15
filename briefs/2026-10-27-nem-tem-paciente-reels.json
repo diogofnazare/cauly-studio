@@ -1,0 +1,390 @@
+{
+ "_nota": "Reels 'Mas hoje você nem tem paciente' (27/10/2026): o trabalho que ninguém de casa vê, diálogo de casal. Vozes ElevenLabs: Arnold (marido, fala em balão) e Carla (nutri). Roteiro aprovado no thread. Tudo em motion próprio (cena), escuro, sem relógio. Ana, Bia e os pacientes da agenda são cena fictícia.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 47.0,
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 2.69,
+   "text": "Hoje você tá de folga, né? Não tem paciente.",
+   "voz": "marido"
+  },
+  {
+   "at": 3.1,
+   "end": 7.47,
+   "text": "Não tenho paciente. Tenho o plano da Ana, que ficou pela metade ontem.",
+   "voz": "nutri"
+  },
+  {
+   "at": 7.84,
+   "end": 11.0,
+   "text": "Pra terminar o plano, preciso do exame que ela mandou no WhatsApp.",
+   "voz": "nutri"
+  },
+  {
+   "at": 11.37,
+   "end": 15.87,
+   "text": "E no WhatsApp tem três áudios de outra paciente perguntando se pode trocar o jantar.",
+   "voz": "nutri"
+  },
+  {
+   "at": 16.24,
+   "end": 20.33,
+   "text": "Respondo os áudios e lembro que o retorno de amanhã ainda nem foi revisado.",
+   "voz": "nutri"
+  },
+  {
+   "at": 20.9,
+   "end": 22.5,
+   "text": "Vem almoçar, já tá na mesa.",
+   "voz": "marido"
+  },
+  {
+   "at": 22.92,
+   "end": 23.4,
+   "text": "Já vou.",
+   "voz": "nutri"
+  },
+  {
+   "at": 24.22,
+   "end": 27.4,
+   "text": "Você tá nesse computador desde cedo. Não era folga?",
+   "voz": "marido"
+  },
+  {
+   "at": 27.97,
+   "end": 31.67,
+   "text": "Folga de consulta. O resto do trabalho não sabe que é folga.",
+   "voz": "nutri"
+  },
+  {
+   "at": 32.29,
+   "end": 36.69,
+   "text": "A consulta é a parte que todo mundo vê. Todo o resto você faz sozinha.",
+   "voz": "nutri"
+  },
+  {
+   "at": 37.36,
+   "end": 42.77,
+   "text": "Quem aí já ouviu que nutri só trabalha quando tem paciente? Comenta EU aqui embaixo.",
+   "voz": "nutri"
+  }
+ ],
+ "keywords": [
+  "folga",
+  "paciente",
+  "plano",
+  "metade",
+  "exame",
+  "whatsapp",
+  "áudios",
+  "jantar",
+  "retorno",
+  "almoçar",
+  "computador",
+  "consulta",
+  "sozinha",
+  "eu"
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "dia",
+   "label": "Agenda · hoje",
+   "badge": "0 consultas",
+   "tzero": 1.66,
+   "lines": [
+    {
+     "t": "Hoje você tá\nde **folga**, né?",
+     "at": -0.3,
+     "y": 290,
+     "out": 1.55
+    }
+   ],
+   "tin": 1.5
+  },
+  {
+   "at": 4.6,
+   "kind": "cena",
+   "scene": "metade",
+   "in": "whip",
+   "label": "Plano alimentar · Ana",
+   "pile": [],
+   "tvolta": 4.62,
+   "tab": 5.4,
+   "tmet": 6.64
+  },
+  {
+   "at": 7.75,
+   "kind": "cena",
+   "scene": "conversa",
+   "in": "whip",
+   "nome": "Ana",
+   "msgs": [
+    {
+     "txt": "Oi, segue o meu exame",
+     "at": 8.0
+    },
+    {
+     "kind": "file",
+     "txt": "exame.pdf",
+     "at": 8.35,
+     "hl": 9.4
+    }
+   ]
+  },
+  {
+   "at": 11.25,
+   "kind": "cena",
+   "scene": "conversa",
+   "in": "whip",
+   "nome": "Bia",
+   "msgs": [
+    {
+     "kind": "audio",
+     "txt": "0:48",
+     "at": 12.36
+    },
+    {
+     "kind": "audio",
+     "txt": "1:12",
+     "at": 12.56
+    },
+    {
+     "kind": "audio",
+     "txt": "0:35",
+     "at": 12.76
+    },
+    {
+     "txt": "Posso trocar o jantar?",
+     "at": 14.95
+    },
+    {
+     "kind": "audio",
+     "txt": "1:05",
+     "me": true,
+     "at": 16.3
+    }
+   ]
+  },
+  {
+   "at": 17.3,
+   "kind": "cena",
+   "scene": "dia",
+   "in": "whip",
+   "label": "Agenda · amanhã",
+   "rows": 3,
+   "fill": [
+    [
+     "Retorno · Paula",
+     17.3
+    ],
+    [
+     "1ª consulta · Júlia",
+     17.3
+    ],
+    [
+     "Retorno · Marta",
+     17.3
+    ]
+   ],
+   "flag": [
+    0,
+    "não revisado",
+    19.8
+   ]
+  },
+  {
+   "at": 20.7,
+   "kind": "cena",
+   "scene": "prato",
+   "in": "zoom",
+   "tvou": 22.92,
+   "tcold": 23.3
+  },
+  {
+   "at": 24.05,
+   "kind": "cena",
+   "scene": "note",
+   "in": "whip",
+   "twins": [
+    24.4,
+    24.75,
+    25.1,
+    25.45
+   ]
+  },
+  {
+   "at": 27.8,
+   "kind": "cena",
+   "scene": "dia",
+   "in": "whip",
+   "label": "Agenda · hoje",
+   "badge": "0 consultas",
+   "fill": [
+    [
+     "Plano · Ana",
+     29.2
+    ],
+    [
+     "Exame · Ana",
+     29.55
+    ],
+    [
+     "Áudios · Bia",
+     29.9
+    ],
+    [
+     "Retorno · amanhã",
+     30.25
+    ],
+    [
+     "Mensagens",
+     30.6
+    ]
+   ]
+  },
+  {
+   "at": 32.1,
+   "kind": "cena",
+   "scene": "iceberg",
+   "in": "zoom",
+   "ttag": 32.5,
+   "tdown": 34.75
+  },
+  {
+   "at": 37.2,
+   "kind": "end",
+   "in": "zoom",
+   "t": "Quem aí já ouviu\nque nutri só trabalha\nquando tem **paciente?**",
+   "campo": "Adicione um comentário…",
+   "t2": "Comenta **EU**\naqui embaixo.",
+   "at2": 41.15,
+   "tlogo": 43.3,
+   "ty": 360
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0.05,
+   "type": "pop"
+  },
+  {
+   "at": 1.66,
+   "type": "pop"
+  },
+  {
+   "at": 6.64,
+   "type": "click"
+  },
+  {
+   "at": 8.0,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 8.35,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 9.4,
+   "type": "click"
+  },
+  {
+   "at": 12.3,
+   "type": "buzz"
+  },
+  {
+   "at": 12.36,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 12.56,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 12.76,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 14.95,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 16.3,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 19.8,
+   "type": "tick"
+  },
+  {
+   "at": 22.92,
+   "type": "pop"
+  },
+  {
+   "at": 24.4,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 24.75,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 25.1,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 25.45,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 29.2,
+   "type": "tick"
+  },
+  {
+   "at": 29.55,
+   "type": "tick"
+  },
+  {
+   "at": 29.9,
+   "type": "tick"
+  },
+  {
+   "at": 30.25,
+   "type": "tick"
+  },
+  {
+   "at": 30.6,
+   "type": "tick"
+  },
+  {
+   "at": 32.5,
+   "type": "pop"
+  },
+  {
+   "at": 34.75,
+   "type": "thump"
+  },
+  {
+   "at": 41.15,
+   "type": "pop",
+   "g": 0.6
+  }
+ ]
+}

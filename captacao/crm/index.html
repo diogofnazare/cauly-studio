@@ -1,0 +1,407 @@
+<title>CRM Nutris WebDiet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: ferramenta de uma coluna; resumo por mensagem no topo, fila de abordagem embaixo. Paleta da marca Cauly (preto, papel, moss). */
+:root {
+  --bg: #FFFFFF; --surface: #F4F5F1; --fg: #000000; --fg-2: #20231E; --muted: #697064;
+  --line: #D8D5CC; --accent: #606A57; --accent-soft: #DDE3D7;
+  --ok: #3F7A4A; --warn: #A26A12; --bad: #B84940; --info: #3D5F86;
+  --serif: "DM Serif Display", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E0E0E; --surface: #181A16; --fg: #F4F5F1; --fg-2: #D9DCD3; --muted: #9AA192;
+  --line: #2E312B; --accent: #A9B59C; --accent-soft: #283023;
+  --ok: #7DBB87; --warn: #D9A54C; --bad: #E07E75; --info: #8FB0D6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E0E0E; --surface: #181A16; --fg: #F4F5F1; --fg-2: #D9DCD3; --muted: #9AA192;
+  --line: #2E312B; --accent: #A9B59C; --accent-soft: #283023;
+  --ok: #7DBB87; --warn: #D9A54C; --bad: #E07E75; --info: #8FB0D6; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 0; }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 68ch; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
+.today { font-variant-numeric: tabular-nums; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.today b { font-size: 22px; } .today small { display: block; color: var(--muted); }
+.today.over b { color: var(--bad); }
+.note { color: var(--muted); font-size: 13px; }
+.note.err { color: var(--bad); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; background: var(--surface); }
+td.num, th.num { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+.rate { font-weight: 700; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--bg); color: var(--fg-2); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+input[type=search], select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+input[type=search] { flex: 1 1 220px; min-width: 0; }
+.list { display: grid; gap: 10px; }
+.lead { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.lead-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.handle { font-weight: 700; color: var(--fg); text-decoration: none; word-break: break-all; }
+.handle:hover { text-decoration: underline; }
+.meta { color: var(--muted); font-size: 13px; }
+.pill { font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--fg-2); }
+.st { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.st-a_abordar { color: var(--muted); } .st-enviado { color: var(--info); } .st-respondeu { color: var(--warn); }
+.st-interessada, .st-reuniao, .st-testando { color: var(--ok); } .st-sem_interesse, .st-nao_nutri { color: var(--bad); }
+.quote { margin: 0; color: var(--fg-2); font-size: 13px; border-left: 2px solid var(--line); padding-left: 10px; min-width: 0; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 7px 12px; cursor: pointer; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); }
+.btn.ghost { background: var(--bg); color: var(--fg); border-color: var(--line); }
+.btn:disabled { opacity: .45; cursor: default; }
+.pager { display: flex; gap: 10px; align-items: center; justify-content: center; }
+.msgs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.msg { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.msg h3 { margin: 0; font-size: 14px; } .msg p { margin: 0; color: var(--fg-2); }
+.msg .why { color: var(--muted); font-size: 13px; }
+.msg .step { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-top: 6px; }
+.msg .btn { justify-self: start; }
+.empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--line); border-radius: 10px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 9px 14px; border-radius: 8px; font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { .lead { transition: border-color .15s; } .lead:hover { border-color: var(--muted); } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Abordagem de nutris que usam WebDiet</h1>
+      <p class="lede">Cada nutri entra num grupo pelo que ela comentou. Quem quer sair ou reclamou de cobrança recebe o convite para a Cauly; as demais recebem o recurso que funciona dentro do WebDiet. O objetivo é marcar uma reunião de 15 minutos. Abra o perfil, copie a mensagem, envie pelo Instagram e marque aqui. A tabela abaixo mostra qual mensagem traz mais resposta.</p>
+    </div>
+    <div class="today" id="today"><b id="todayN">0</b> de 20 <small>enviadas hoje</small></div>
+  </header>
+
+  <section aria-labelledby="h-res" style="display:grid;gap:12px">
+    <h2 id="h-res">Resultado por mensagem</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Segmento</th><th class="num">Na lista</th><th class="num">Enviadas</th><th class="num">Responderam</th><th class="num">Interessadas</th><th class="num">Reuniões</th><th class="num">Taxa de resposta</th></tr></thead>
+      <tbody id="res"></tbody>
+    </table></div>
+    <p class="note" id="sync">Carregando o andamento salvo...</p>
+  </section>
+
+  <section aria-labelledby="h-fila" style="display:grid;gap:12px">
+    <h2 id="h-fila">Fila de abordagem</h2>
+    <div class="tabs" id="segs" role="group" aria-label="Segmento"></div>
+    <div class="filters">
+      <label for="fStatus" class="meta">Status</label>
+      <select id="fStatus"></select>
+      <input type="search" id="fBusca" placeholder="Buscar @ ou trecho do comentário" aria-label="Buscar">
+    </div>
+    <div class="list" id="list"></div>
+    <div class="pager"><button class="btn ghost" id="prev">Anterior</button><span class="meta" id="pg"></span><button class="btn ghost" id="next">Próxima</button></div>
+  </section>
+
+  <section aria-labelledby="h-msg" style="display:grid;gap:12px">
+    <h2 id="h-msg">Mensagens e respostas de cada grupo</h2>
+    <p class="lede">Rascunho para validar. A primeira mensagem só busca resposta; a conversa leva para uma reunião de 15 minutos.</p>
+    <div class="msgs" id="msgs"></div>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const SEGS = [
+ {
+  "id": "sair",
+  "nome": "Querem sair",
+  "oferta": "Convite para testar",
+  "why": "Disseram que querem sair do WebDiet. Recebem o convite para testar o que estamos construindo, sem citar a Cauly como plataforma pronta.",
+  "msg": "Oi, tudo bem? Vi seu comentário sobre o WebDiet. Estamos desenvolvendo algo que funciona junto com ele e deixa todo o contexto clínico da paciente ao lado do perfil dela, com o histórico e tudo o que ela já te contou. Topa testar?",
+  "seg": [
+   {
+    "q": "Se ela responder com interesse",
+    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta, e você me diz se faz sentido testar. Prefere amanhã ou depois, de manhã ou à tarde?"
+   },
+   {
+    "q": "Se perguntar como funciona",
+    "t": "Ao lado do perfil da paciente, você vê todo o contexto clínico dela: o histórico, o que ela contou nas consultas e o que mudou desde a última vez, sem precisar procurar. Te mostro em 15 minutos?"
+   },
+   {
+    "q": "Sem resposta depois de 3 dias",
+    "t": "Oi, passando para saber se faz sentido para você. Se não for o momento, tudo bem."
+   }
+  ]
+ },
+ {
+  "id": "cobranca",
+  "nome": "Incomodadas com cobrança",
+  "oferta": "Convite para testar",
+  "why": "Reclamaram de preço ou de cobrança que chegou aos pacientes. Recebem o mesmo convite para testar.",
+  "msg": "Oi, tudo bem? Vi seu comentário sobre as cobranças que chegaram aos seus pacientes. Estamos desenvolvendo algo que funciona junto com o WebDiet e deixa todo o contexto clínico da paciente ao lado do perfil dela, com o histórico e tudo o que ela já te contou. Topa testar?",
+  "seg": [
+   {
+    "q": "Se ela responder com interesse",
+    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta, e você me diz se faz sentido testar. Prefere amanhã ou depois, de manhã ou à tarde?"
+   },
+   {
+    "q": "Se perguntar o preço",
+    "t": "Estamos com poucas nutricionistas agora, então as condições a gente combina numa conversa rápida. Te mostro em 15 minutos?"
+   },
+   {
+    "q": "Sem resposta depois de 3 dias",
+    "t": "Oi, passando para saber se faz sentido para você. Se não for o momento, tudo bem."
+   }
+  ]
+ },
+ {
+  "id": "suporte",
+  "nome": "Travadas por suporte",
+  "oferta": "Recurso dentro do WebDiet",
+  "why": "Comentaram sistema fora do ar, lentidão ou suporte que não responde. Recebem o recurso que funciona dentro do WebDiet.",
+  "msg": "Oi, tudo bem? Vi seu comentário sobre o WebDiet travar no atendimento. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Quer ver como funciona?",
+  "seg": [
+   {
+    "q": "Se ela responder com interesse",
+    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta. Prefere amanhã ou depois, de manhã ou à tarde?"
+   },
+   {
+    "q": "Se perguntar se precisa trocar de sistema",
+    "t": "Não precisa. Você segue no WebDiet como está, e a Cauly fica do lado. Te mostro em 15 minutos?"
+   },
+   {
+    "q": "Sem resposta depois de 3 dias",
+    "t": "Oi, passando para saber se faz sentido para você. Se não for o momento, tudo bem."
+   }
+  ]
+ },
+ {
+  "id": "recursos",
+  "nome": "Pedem recursos",
+  "oferta": "Recurso dentro do WebDiet",
+  "why": "Pediram funções no WebDiet. Recebem o recurso que funciona dentro dele.",
+  "msg": "Oi, tudo bem? Vi que você pediu melhorias no WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Quer ver como funciona?",
+  "seg": [
+   {
+    "q": "Se ela responder com interesse",
+    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta. Prefere amanhã ou depois, de manhã ou à tarde?"
+   },
+   {
+    "q": "Se perguntar se precisa trocar de sistema",
+    "t": "Não precisa. Você segue no WebDiet como está, e a Cauly fica do lado. Te mostro em 15 minutos?"
+   },
+   {
+    "q": "Sem resposta depois de 3 dias",
+    "t": "Oi, passando para saber se faz sentido para você. Se não for o momento, tudo bem."
+   }
+  ]
+ },
+ {
+  "id": "engajadas",
+  "nome": "Usuárias satisfeitas",
+  "oferta": "Recurso dentro do WebDiet",
+  "why": "Usam e elogiam o WebDiet. Recebem o recurso que funciona dentro dele, sem falar mal de nada.",
+  "msg": "Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Quer ver como funciona?",
+  "seg": [
+   {
+    "q": "Se ela responder com interesse",
+    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta. Prefere amanhã ou depois, de manhã ou à tarde?"
+   },
+   {
+    "q": "Se perguntar se precisa trocar de sistema",
+    "t": "Não precisa. Você segue no WebDiet como está, e a Cauly fica do lado. Te mostro em 15 minutos?"
+   },
+   {
+    "q": "Sem resposta depois de 3 dias",
+    "t": "Oi, passando para saber se faz sentido para você. Se não for o momento, tudo bem."
+   }
+  ]
+ },
+ {
+  "id": "frias-a",
+  "nome": "Frias A: já sabendo do WebDiet",
+  "oferta": "Recurso dentro do WebDiet",
+  "why": "Metade das frias. A mensagem parte do princípio de que ela usa o WebDiet, igual às satisfeitas.",
+  "msg": "Oi, tudo bem? Vi que você usa o WebDiet. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Quer ver como funciona?",
+  "seg": [
+   {
+    "q": "Se ela responder com interesse",
+    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta. Prefere amanhã ou depois, de manhã ou à tarde?"
+   },
+   {
+    "q": "Se disser que usa outra plataforma",
+    "t": "Entendi, obrigado por responder. Posso te fazer duas perguntas rápidas? Ela entrega tudo o que você precisa no dia a dia? O que você mais gosta nela e o que sente falta?"
+   },
+   {
+    "q": "Se disser que não usa nenhuma plataforma",
+    "t": "Entendi, obrigado por responder. Como você monta as prescrições hoje? E qual parte mais toma o seu tempo?"
+   },
+   {
+    "q": "Depois que ela responder às perguntas",
+    "t": "Obrigado, isso ajuda muito a gente. Bom trabalho por aí."
+   },
+   {
+    "q": "Sem resposta depois de 3 dias",
+    "t": "Oi, passando para saber se faz sentido para você. Se não for o momento, tudo bem."
+   }
+  ]
+ },
+ {
+  "id": "frias-b",
+  "nome": "Frias B: pergunta aberta",
+  "oferta": "Pergunta primeiro",
+  "why": "A outra metade das frias. Primeiro só a pergunta. Se usar o WebDiet, recebe o recurso; se usar outra plataforma, só fazemos perguntas para aprender, sem oferta.",
+  "msg": "Oi, tudo bem? Qual plataforma você usa hoje para prescrever para os seus pacientes?",
+  "seg": [
+   {
+    "q": "Se ela disser que usa o WebDiet",
+    "t": "Legal. Estamos desenvolvendo um recurso que funciona junto com o WebDiet, sem você trocar de sistema: ao lado do perfil da paciente, ele mostra todo o contexto clínico dela, com o histórico e tudo o que ela já te contou, na hora de prescrever. Te mostro em 15 minutos?"
+   },
+   {
+    "q": "Se disser outra plataforma",
+    "t": "Entendi, obrigado por responder. Posso te fazer duas perguntas rápidas? Ela entrega tudo o que você precisa no dia a dia? O que você mais gosta nela e o que sente falta?"
+   },
+   {
+    "q": "Se disser que não usa nenhuma",
+    "t": "Entendi, obrigado por responder. Como você monta as prescrições hoje? E qual parte mais toma o seu tempo?"
+   },
+   {
+    "q": "Depois que ela responder às perguntas",
+    "t": "Obrigado, isso ajuda muito a gente. Bom trabalho por aí."
+   },
+   {
+    "q": "Se ela responder com interesse",
+    "t": "Que bom. Te mostro em 15 minutos, com a tela aberta. Prefere amanhã ou depois, de manhã ou à tarde?"
+   },
+   {
+    "q": "Sem resposta depois de 3 dias",
+    "t": "Oi, passando para saber se faz sentido para você. Se não for o momento, tudo bem."
+   }
+  ]
+ }
+];
+const SEG = Object.fromEntries(SEGS.map(s => [s.id, s]));
+const STATUS = [["a_abordar","A abordar"],["enviado","Enviada"],["respondeu","Respondeu"],["interessada","Interessada"],["reuniao","Reunião marcada"],["testando","Testando"],["outra_plataforma","Usa outra plataforma"],["nao_entregue","Não aceita mensagem"],["ja_conversou","Já tinha conversa"],["sem_interesse","Sem interesse"],["nao_nutri","Não é nutri"]];
+const STN = Object.fromEntries(STATUS);
+const RESP = new Set(["respondeu","interessada","reuniao","testando","outra_plataforma","sem_interesse"]);
+const REU = new Set(["reuniao","testando"]);
+const INT = new Set(["interessada","reuniao","testando"]);
+const PER = 30;
+
+let leads = [], st = {}, db = null, canWrite = false;
+let seg = "sair", fStatus = "a_abordar", busca = "", page = 0;
+try { const s = JSON.parse(localStorage.getItem("crm-filtros") || "{}"); if (s.seg) seg = s.seg; if (s.st) fStatus = s.st; } catch (e) {}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const statusOf = h => (st[h] && st[h].st) || "a_abordar";
+const hoje = () => new Date().toISOString().slice(0, 10);
+
+function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
+function saveFilters() { try { localStorage.setItem("crm-filtros", JSON.stringify({seg, st: fStatus})); } catch (e) {} }
+
+function renderResumo() {
+  const rows = SEGS.map(s => {
+    const ls = leads.filter(l => l.v === s.id);
+    let env = 0, resp = 0, int = 0, reu = 0;
+    for (const l of ls) { const x = statusOf(l.h); if (x !== "a_abordar" && x !== "nao_nutri") env++; if (RESP.has(x)) resp++; if (INT.has(x)) int++; if (REU.has(x)) reu++; }
+    const taxa = env ? Math.round(resp / env * 100) + "%" : "–";
+    return `<tr><td>${esc(s.nome)} <span class="meta">${esc(s.oferta)}</span></td><td class="num">${ls.length}</td><td class="num">${env}</td><td class="num">${resp}</td><td class="num">${int}</td><td class="num">${reu}</td><td class="num rate">${taxa}</td></tr>`;
+  });
+  $("res").innerHTML = rows.join("");
+  const d = hoje(); const n = Object.values(st).filter(x => x.sent && x.sent.slice(0, 10) === d).length;
+  $("todayN").textContent = n; $("today").classList.toggle("over", n > 20);
+}
+
+function filtrados() {
+  const q = busca.trim().toLowerCase();
+  return leads.filter(l => (seg === "todos" || l.v === seg) && (fStatus === "todos" || statusOf(l.h) === fStatus) && (!q || l.h.toLowerCase().includes(q) || (l.t || "").toLowerCase().includes(q)));
+}
+
+function renderSegs() {
+  const opts = [["todos","Todos"], ...SEGS.map(s => [s.id, s.nome])];
+  $("segs").innerHTML = opts.map(([id, n]) => `<button class="chip" data-seg="${id}" aria-pressed="${id === seg}">${esc(n)} <span class="meta">${id === "todos" ? leads.length : leads.filter(l => l.v === id).length}</span></button>`).join("");
+}
+
+function renderLista() {
+  const fs = filtrados(); const pages = Math.max(1, Math.ceil(fs.length / PER)); if (page >= pages) page = pages - 1;
+  const slice = fs.slice(page * PER, page * PER + PER);
+  $("pg").textContent = fs.length ? `${page + 1} de ${pages} · ${fs.length} nutris` : "";
+  $("prev").disabled = page === 0; $("next").disabled = page >= pages - 1;
+  if (!slice.length) { $("list").innerHTML = `<div class="empty">Nenhuma nutri neste filtro. Troque o status ou o segmento acima.</div>`; return; }
+  $("list").innerHTML = slice.map(l => {
+    const x = statusOf(l.h); const s = SEG[l.v];
+    const meta = [l.n, l.c, l.f && (l.f + " seguidores"), l.fo].filter(Boolean).map(esc).join(" · ");
+    const sel = STATUS.map(([k, n]) => `<option value="${k}" ${k === x ? "selected" : ""}>${n}</option>`).join("");
+    return `<article class="lead">
+      <div class="lead-head">
+        <a class="handle" href="https://www.instagram.com/${esc(l.h)}/" target="_blank" rel="noopener">@${esc(l.h)}</a>
+        <span class="pill">${esc(s.nome)}</span>
+        <span class="st st-${x}">${STN[x]}</span>
+        ${l.ok ? `<span class="meta">perfil conferido</span>` : ""}
+        ${meta ? `<span class="meta">${meta}</span>` : ""}
+      </div>
+      ${l.t ? `<p class="quote">${esc(l.t)}${l.l ? ` · <a href="${esc(l.l)}" target="_blank" rel="noopener" class="meta">ver post</a>` : ""}</p>` : ""}
+      <div class="actions">
+        <button class="btn ghost" data-copy="${esc(l.h)}">Copiar mensagem</button>
+        <button class="btn" data-sent="${esc(l.h)}" ${x !== "a_abordar" || !canWrite ? "disabled" : ""}>Marcar como enviada</button>
+        <label class="meta" for="s-${esc(l.h)}">Status</label>
+        <select id="s-${esc(l.h)}" data-st="${esc(l.h)}" ${canWrite ? "" : "disabled"}>${sel}</select>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderMsgs() {
+  $("msgs").innerHTML = SEGS.map((s, i) => `<div class="msg"><h3>${esc(s.nome)} <span class="pill">${esc(s.oferta)}</span></h3><p class="why">${esc(s.why)}</p><p class="step">Primeira mensagem</p><p>${esc(s.msg)}</p><button class="btn ghost" data-cp="${i}|-1">Copiar</button>${s.seg.map((f, j) => `<p class="step">${esc(f.q)}</p><p>${esc(f.t)}</p><button class="btn ghost" data-cp="${i}|${j}">Copiar</button>`).join("")}</div>`).join("");
+  const sel = [["todos","Todos"], ...STATUS];
+  $("fStatus").innerHTML = sel.map(([k, n]) => `<option value="${k}" ${k === fStatus ? "selected" : ""}>${n}</option>`).join("");
+}
+
+function renderAll() { renderResumo(); renderSegs(); renderLista(); }
+
+async function setStatus(h, novo) {
+  if (!db) return;
+  const l = leads.find(x => x.h === h); const prev = st[h] || {};
+  const body = { st: novo, v: l ? l.v : prev.v, at: new Date().toISOString() };
+  body.sent = prev.sent || (novo !== "a_abordar" && novo !== "nao_nutri" ? body.at : null);
+  try { await db.collection("leads").doc(h).set(body); toast(STN[novo]); }
+  catch (e) { toast("Não salvou. Tente de novo em instantes."); }
+}
+
+async function copiar(h) { const l = leads.find(x => x.h === h); return copiarTexto(SEG[l.v].msg); }
+async function copiarTexto(t) {
+  try { await navigator.clipboard.writeText(t); toast("Mensagem copiada"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("Mensagem copiada"); } catch (_) { toast("Selecione e copie a mensagem abaixo"); } ta.remove(); }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.seg) { seg = b.dataset.seg; page = 0; saveFilters(); renderSegs(); renderLista(); }
+  else if (b.dataset.copy) copiar(b.dataset.copy);
+  else if (b.dataset.cp) { const [i, j] = b.dataset.cp.split("|").map(Number); copiarTexto(j < 0 ? SEGS[i].msg : SEGS[i].seg[j].t); }
+  else if (b.dataset.sent) setStatus(b.dataset.sent, "enviado");
+  else if (b.id === "prev") { page--; renderLista(); window.scrollTo({top: $("h-fila").offsetTop - 10}); }
+  else if (b.id === "next") { page++; renderLista(); window.scrollTo({top: $("h-fila").offsetTop - 10}); }
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset.st) setStatus(e.target.dataset.st, e.target.value);
+  else if (e.target.id === "fStatus") { fStatus = e.target.value; page = 0; saveFilters(); renderLista(); }
+});
+let tb; $("fBusca").addEventListener("input", e => { clearTimeout(tb); tb = setTimeout(() => { busca = e.target.value; page = 0; renderLista(); }, 200); });
+
+renderMsgs();
+fetch("leads.json").then(r => r.json()).then(d => { leads = d; renderAll(); }).catch(() => { $("list").innerHTML = `<div class="empty">A lista de nutris não carregou. Recarregue a página.</div>`; });
+
+(async () => {
+  const sync = $("sync");
+  db = window.claude?.use ? await window.claude.use("db") : null;
+  if (!db) { sync.textContent = "O andamento só aparece e salva quando você abre a página logado no Claude."; sync.classList.add("err"); return; }
+  canWrite = true;
+  const timer = setTimeout(() => { sync.textContent = "O andamento salvo ainda não carregou. Pode estar desatualizado."; sync.classList.add("err"); }, 10000);
+  db.collection("leads").onSnapshot(snap => {
+    const m = {}; for (const d of snap.docs) m[d.id] = d.data(); st = m;
+    if (!snap.metadata.fromCache) { clearTimeout(timer); sync.classList.remove("err"); sync.textContent = "Andamento salvo e compartilhado. As contagens atualizam a cada marcação."; }
+    renderAll();
+  }, err => { clearTimeout(timer); sync.textContent = "Não deu para ler o andamento salvo agora. Recarregue a página mais tarde."; sync.classList.add("err"); });
+})();
+</script>

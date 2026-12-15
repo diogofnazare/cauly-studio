@@ -1,0 +1,54 @@
+{
+  "fundo": "grao",
+  "handle": "@caulyapp",
+  "_nota": "Piloto do carrossel vivo (17/11/2026). Copy do piloto 'em pedaços' (dor 1). Slides com vídeo: renderizar com --query vivo=N.",
+  "slides": [
+    {
+      "t": "capa",
+      "estilo": "noite",
+      "dur": 6,
+      "pedacos": true,
+      "titulo": "Ela te contou tudo.\nSó que **em pedaços.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/video/pexels/celular-mensagem.webm",
+      "de": 1,
+      "dur": 7,
+      "a": "O que ela belisca à noite\n**veio num áudio,**",
+      "b": "três dias depois da consulta."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/video/pexels/rotina/consulta-manha.webm",
+      "de": 0.6,
+      "dur": 5,
+      "a": "O remédio novo,\nela contou **já na porta.**",
+      "b": "A rotina ficou anotada **na ficha.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/video/pexels/escrita-noite.webm",
+      "de": 1,
+      "dur": 7,
+      "a": "Cada pedaço é verdade.",
+      "b": "Só que eles não se encontram\n**na hora de montar o plano.**"
+    },
+    {
+      "t": "fim",
+      "titulo": "Você também prescreve **juntando pedaços?**",
+      "apoio": "A gente quer juntar esses pedaços antes do plano. Poucas nutris vão testar primeiro.",
+      "cta": "Comenta PEDAÇOS e a gente te chama."
+    }
+  ],
+  "legenda": {
+    "texto": "Ela te contou tudo. O lanche da noite veio num áudio, o remédio novo na porta, a rotina ficou na ficha. Cada pedaço é verdade, só que eles não se encontram na hora de montar o plano.\n\nA gente quer juntar esses pedaços antes do plano. Poucas nutris vão testar primeiro. Comenta PEDAÇOS e a gente te chama.",
+    "hashtags": [
+      "#nutricionista",
+      "#nutricaoclinica",
+      "#consultorionutricional",
+      "#anamnese",
+      "#planoalimentar"
+    ]
+  }
+}

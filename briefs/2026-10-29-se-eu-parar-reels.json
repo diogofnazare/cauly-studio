@@ -1,0 +1,633 @@
+{
+ "_nota": "Reels 'Se eu parar, tudo para' (29/10/2026), D11 da pauta de Reels: tudo no consultório passa pela nutri; dominós (peça NUTRI) caem quando ela para e ela levanta, nem com febre. Voz Carla (ElevenLabs, take A com 'Por isso eu não paro' do take B, atempo 1,10). Pacientes fictícias Carol Menezes e Bia Ramos, sem foto. Sem música de terceiros além da trilha do acervo.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 46.0,
+ "vo": [
+  {
+   "at": 0.1,
+   "end": 0.86,
+   "text": "Se eu parar,"
+  },
+  {
+   "at": 1.23,
+   "end": 1.92,
+   "text": "tudo para."
+  },
+  {
+   "at": 2.4,
+   "end": 3.71,
+   "text": "Eu descobri isso numa gripe."
+  },
+  {
+   "at": 4.13,
+   "end": 9.84,
+   "text": "Acordei com febre e, antes de pensar no remédio, pensei na paciente de amanhã, que eu ia ter que remarcar."
+  },
+  {
+   "at": 10.24,
+   "end": 12.47,
+   "text": "Só que remarcar é abrir o WhatsApp."
+  },
+  {
+   "at": 12.86,
+   "end": 16.48,
+   "text": "E no WhatsApp tava o exame que a Bia me mandou pra eu ver antes do retorno."
+  },
+  {
+   "at": 16.86,
+   "end": 20.63,
+   "text": "E a Bia ainda espera o plano, que ficou aberto pela metade no computador."
+  },
+  {
+   "at": 21.05,
+   "end": 23.67,
+   "text": "Porque no consultório não tem ninguém pra pegar no meu lugar."
+  },
+  {
+   "at": 24.05,
+   "end": 27.45,
+   "text": "A agenda, o plano, a mensagem, a cobrança:"
+  },
+  {
+   "at": 27.79,
+   "end": 28.79,
+   "text": "tudo passa por mim."
+  },
+  {
+   "at": 29.25,
+   "end": 32.04,
+   "text": "Então, quando eu paro, não para só a consulta."
+  },
+  {
+   "at": 32.38,
+   "end": 34.86,
+   "text": "Para a semana inteira das minhas pacientes."
+  },
+  {
+   "at": 35.39,
+   "end": 36.16,
+   "text": "Se eu parar,"
+  },
+  {
+   "at": 36.51,
+   "end": 37.16,
+   "text": "tudo para."
+  },
+  {
+   "at": 37.59,
+   "end": 38.88,
+   "text": "Por isso eu não paro."
+  },
+  {
+   "at": 39.27,
+   "end": 40.06,
+   "text": "Nem com febre."
+  },
+  {
+   "at": 40.64,
+   "end": 42.05,
+   "text": "E por aí, como tem sido?"
+  },
+  {
+   "at": 42.4,
+   "end": 43.36,
+   "text": "Tudo passa por você?"
+  },
+  {
+   "at": 43.76,
+   "end": 44.66,
+   "text": "Comenta EU aqui."
+  }
+ ],
+ "keywords": [
+  "parar",
+  "para",
+  "gripe",
+  "febre",
+  "remarcar",
+  "whatsapp",
+  "exame",
+  "plano",
+  "metade",
+  "tudo",
+  "mim",
+  "semana",
+  "você"
+ ],
+ "sfx": [
+  {
+   "at": 0.02,
+   "type": "clack",
+   "g": 0.9
+  },
+  {
+   "at": 0.06,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 0.1,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 1.25,
+   "type": "clack",
+   "g": 0.8
+  },
+  {
+   "at": 1.29,
+   "type": "clack",
+   "g": 0.5
+  },
+  {
+   "at": 3.0,
+   "type": "beep",
+   "g": 0.5
+  },
+  {
+   "at": 8.9,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 10.45,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 10.8,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 11.15,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 12.45,
+   "type": "tick"
+  },
+  {
+   "at": 13.1,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 13.6,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 14.3,
+   "type": "notif",
+   "g": 0.6
+  },
+  {
+   "at": 19.25,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 21.3,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 21.6,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 21.9,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 24.15,
+   "type": "clack",
+   "g": 0.7
+  },
+  {
+   "at": 26.7,
+   "type": "clack",
+   "g": 0.7
+  },
+  {
+   "at": 29.6,
+   "type": "clack",
+   "g": 0.4
+  },
+  {
+   "at": 30.6,
+   "type": "clack",
+   "g": 1.0
+  },
+  {
+   "at": 30.74,
+   "type": "clack",
+   "g": 1.0
+  },
+  {
+   "at": 30.88,
+   "type": "clack",
+   "g": 1.0
+  },
+  {
+   "at": 31.02,
+   "type": "clack",
+   "g": 1.0
+  },
+  {
+   "at": 31.16,
+   "type": "clack",
+   "g": 1.0
+  },
+  {
+   "at": 31.3,
+   "type": "clack",
+   "g": 1.0
+  },
+  {
+   "at": 31.3,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 38.3,
+   "type": "clack",
+   "g": 0.8
+  },
+  {
+   "at": 38.87,
+   "type": "clack",
+   "g": 0.45
+  },
+  {
+   "at": 38.94,
+   "type": "clack",
+   "g": 0.45
+  },
+  {
+   "at": 39.01,
+   "type": "clack",
+   "g": 0.45
+  },
+  {
+   "at": 39.08,
+   "type": "clack",
+   "g": 0.45
+  },
+  {
+   "at": 39.15,
+   "type": "clack",
+   "g": 0.45
+  },
+  {
+   "at": 43.8,
+   "type": "pop",
+   "g": 0.5
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "pecas",
+   "caps": false,
+   "pecas": [
+    {
+     "t": "NUTRI"
+    },
+    {
+     "t": "Consulta de amanhã",
+     "lab": 99
+    },
+    {
+     "t": "Exame no WhatsApp",
+     "lab": 99
+    },
+    {
+     "t": "Plano da Bia",
+     "lab": 99
+    },
+    {
+     "t": "Agenda",
+     "lab": 99
+    },
+    {
+     "t": "Cobrança",
+     "lab": 99
+    }
+   ],
+   "ttreme": [
+    0.02,
+    1.25
+   ],
+   "zoom": 0.02,
+   "lines": [
+    {
+     "t": "Se eu parar,",
+     "at": 0.08,
+     "y": 330
+    },
+    {
+     "t": "tudo **para.**",
+     "at": 1.23,
+     "y": 450
+    }
+   ]
+  },
+  {
+   "at": 2.4,
+   "kind": "cena",
+   "scene": "termometro",
+   "in": "whip",
+   "caps": false,
+   "tval": 3.0,
+   "valor": "38,5",
+   "lines": [
+    {
+     "t": "Numa **gripe.**",
+     "at": 2.9,
+     "y": 380,
+     "out": 6.3
+    }
+   ]
+  },
+  {
+   "at": 6.7,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "contato": {
+     "nome": "Carol Menezes",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Ontem"
+     },
+     {
+      "txt": "Nutri, amanhã tô aí, viu? Já separei os exames",
+      "h": "18:40"
+     },
+     {
+      "txt": "Combinado, Carol. Te espero",
+      "me": true,
+      "h": "18:52"
+     },
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "txt": "Carol, acordei com febre. A gente consegue remarcar a de amanhã?",
+      "me": true,
+      "at": 8.9,
+      "h": "07:15"
+     }
+    ]
+   }
+  },
+  {
+   "at": 10.24,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "tela": "lista",
+    "toque": [
+     12.45,
+     0
+    ],
+    "conversas": [
+     {
+      "nome": "Bia Ramos",
+      "ic": "doc",
+      "prev": "exame-bia.pdf",
+      "hora": "ontem",
+      "n": 1,
+      "at": 10.45
+     },
+     {
+      "nome": "Juliana Prado",
+      "ic": "audio",
+      "prev": "0:47",
+      "hora": "agora",
+      "n": 3,
+      "at": 10.8
+     },
+     {
+      "nome": "Paula Nunes",
+      "prev": "Nutri, posso trocar o arroz por batata?",
+      "hora": "agora",
+      "n": 2,
+      "at": 11.15
+     },
+     {
+      "nome": "Carol Menezes",
+      "prev": "Você: Carol, acordei com febre...",
+      "hora": "07:15"
+     },
+     {
+      "nome": "Renata Costa",
+      "prev": "Vou ver minha agenda e te falo",
+      "hora": "ontem"
+     },
+     {
+      "nome": "Fernanda Lima",
+      "prev": "Obrigada pela consulta",
+      "hora": "ontem"
+     }
+    ]
+   }
+  },
+  {
+   "at": 12.86,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "zoom": [
+    14.6,
+    15.6,
+    1.18,
+    1150
+   ],
+   "wa": {
+    "contato": {
+     "nome": "Bia Ramos",
+     "status": "visto por último ontem"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Ontem"
+     },
+     {
+      "txt": "Oi, nutri. Te mandei o exame pra você ver antes do retorno",
+      "at": 13.1,
+      "h": "20:31"
+     },
+     {
+      "k": "doc",
+      "nome": "exame-bia.pdf",
+      "info": "3 páginas • PDF • 412 kB",
+      "at": 13.6,
+      "h": "20:31"
+     },
+     {
+      "txt": "E o plano novo, já tem previsão?",
+      "at": 14.3,
+      "h": "20:33"
+     }
+    ]
+   }
+  },
+  {
+   "at": 16.86,
+   "kind": "cena",
+   "scene": "metade",
+   "in": "whip",
+   "caps": false,
+   "label": "Plano alimentar · Bia",
+   "pile": [],
+   "tvolta": 16.9,
+   "tab": 19.25,
+   "tmet": 19.9
+  },
+  {
+   "at": 21.05,
+   "kind": "cena",
+   "scene": "pecas",
+   "in": "whip",
+   "caps": false,
+   "pecas": [
+    {
+     "t": "NUTRI"
+    },
+    {
+     "t": "Consulta de amanhã",
+     "lab": 21.3
+    },
+    {
+     "t": "Exame no WhatsApp",
+     "lab": 21.6
+    },
+    {
+     "t": "Plano da Bia",
+     "lab": 21.9
+    },
+    {
+     "t": "Agenda",
+     "lab": 24.15
+    },
+    {
+     "t": "Cobrança",
+     "lab": 26.7
+    }
+   ],
+   "tpulse": [
+    [
+     25.0,
+     3
+    ],
+    [
+     25.85,
+     2
+    ],
+    [
+     27.85,
+     0
+    ]
+   ],
+   "tfall": 30.3,
+   "trise": 38.3,
+   "ttreme": [
+    29.6
+   ],
+   "zoom": 0.003,
+   "lines": [
+    {
+     "t": "Ninguém pra pegar\nno meu **lugar.**",
+     "at": 21.15,
+     "y": 330,
+     "out": 23.8
+    },
+    {
+     "t": "Tudo passa\npor **mim.**",
+     "at": 27.8,
+     "y": 330,
+     "out": 29.9
+    },
+    {
+     "t": "A semana\n**inteira.**",
+     "at": 32.4,
+     "y": 330,
+     "out": 35.1
+    },
+    {
+     "t": "Se eu parar,\ntudo **para.**",
+     "at": 35.4,
+     "y": 330,
+     "out": 37.4
+    },
+    {
+     "t": "Por isso\neu não **paro.**",
+     "at": 37.6,
+     "y": 330,
+     "out": 39.1
+    },
+    {
+     "t": "Nem com **febre.**",
+     "at": 39.27,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 40.64,
+   "kind": "end",
+   "theme": "light",
+   "in": "flash",
+   "caps": false,
+   "fade": 0,
+   "t": "E por aí,\ncomo tem **sido?**",
+   "ty": 620,
+   "t2": "Tudo passa\npor **você?**",
+   "at2": 42.4,
+   "campo": "EU",
+   "tcampo": 3.15,
+   "tlogo": 44.0
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "No consultório, tudo passa por uma pessoa só: a agenda, o plano, a mensagem e a cobrança. Por isso, quando a nutri fica doente, quem para é a semana inteira das pacientes.\n\nE por aí, como tem sido? Tudo passa por você? Comenta EU aqui.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#consultoriodenutricao",
+   "#rotinadenutricionista",
+   "#nutri"
+  ],
+  "alt": "Reels narrado por uma nutricionista. Uma fileira de dominós com tarefas do consultório (consulta de amanhã, exame no WhatsApp, plano da paciente, agenda, cobrança) atrás de uma peça escrita NUTRI. Ela conta que ficou gripada e, antes do remédio, pensou na paciente que teria que remarcar, no exame que chegou pelo WhatsApp e no plano aberto pela metade. Quando ela para, a peça NUTRI cai e derruba todas; depois se levanta sozinha e segura as outras. Fecha perguntando se tudo passa por você e pede para comentar EU.",
+  "tiktok": "Rotina de nutricionista de consultório: quando a nutri fica doente, para tudo. Tudo passa por você? Comenta EU.",
+  "tiktok_hashtags": [
+   "#nutricionista",
+   "#nutri",
+   "#consultorio",
+   "#rotinadenutricionista"
+  ]
+ }
+}

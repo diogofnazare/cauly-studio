@@ -1,0 +1,457 @@
+{
+ "_nota": "Reels 5 de 5 (31/10/2026), série 'a dor e a Cauly': cobrar paciente, conferir extrato e planilha; na Cauly as cobranças ficam num painel (Meu Negócio > Cobranças). Tipo COMENTAR. Voz Carla eleven_v4, atempo 1,05. Fotos Pexels 7680739, 6964334. Tela: demo aprovada (Cobranças ~139,2 s, Meu Negócio ~135,6 s).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 34.7,
+ "vo": [
+  {
+   "at": 0.15,
+   "end": 3.48,
+   "text": "A parte mais difícil da minha semana não é a consulta."
+  },
+  {
+   "at": 3.91,
+   "end": 4.56,
+   "text": "É cobrar."
+  },
+  {
+   "at": 5.0,
+   "end": 8.31,
+   "text": "Mandar a mensagem lembrando do pagamento sem parecer chata."
+  },
+  {
+   "at": 8.75,
+   "end": 10.39,
+   "text": "Conferir no extrato quem pagou."
+  },
+  {
+   "at": 10.83,
+   "end": 13.48,
+   "text": "E anotar na planilha, que nunca bate com o banco."
+  },
+  {
+   "at": 13.91,
+   "end": 17.35,
+   "text": "Teve mês que eu só descobri um atraso quando fui fechar as contas."
+  },
+  {
+   "at": 18.09,
+   "end": 19.21,
+   "text": "Eu estudei nutrição,"
+  },
+  {
+   "at": 19.65,
+   "end": 20.71,
+   "text": "e virei cobradora."
+  },
+  {
+   "at": 21.36,
+   "end": 29.88,
+   "text": "Na Cauly, as cobranças das consultas ficam num painel: o que é previsto, o que já foi pago e o que tá em atraso. E você vê o mês do consultório num lugar só."
+  },
+  {
+   "at": 30.31,
+   "end": 31.59,
+   "text": "Comenta CAULY pra conhecer."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 3.91,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 4.9,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 6.0,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.65,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 8.9,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 9.7,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 11.0,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 12.6,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 13.8,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 17.95,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 21.25,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 30.15,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 30.7,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 31.3,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.47,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.64,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.81,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 32.25,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 32.85,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/7680739-jpg.jpg",
+   "topo": true,
+   "cont": true,
+   "escuro": 0.25,
+   "zoom": [
+    1.05,
+    1.14
+   ],
+   "origem": "70% 35%",
+   "lines": [
+    {
+     "t": "A parte mais difícil",
+     "at": -0.25,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "não é a **consulta.**",
+     "at": -0.1,
+     "size": "big",
+     "y": 345
+    }
+   ],
+   "notas": [
+    {
+     "at": 3.91,
+     "t": "É cobrar.",
+     "x": 140,
+     "y": 1540,
+     "rot": -4,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "at": 4.95,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "zoom": [
+    6.4,
+    7.0,
+    1.15,
+    1400
+   ],
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Aline Santos",
+     "status": "visto por último hoje"
+    },
+    "digitando": [
+     5.2,
+     5.9
+    ],
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Terça-feira"
+     },
+     {
+      "txt": "Obrigada pela consulta, nutri",
+      "h": "18:20"
+     },
+     {
+      "k": "data",
+      "txt": "Hoje",
+      "at": 5.1
+     },
+     {
+      "txt": "Oi, Aline, tudo bem? Passando só pra lembrar do pagamento da consulta de terça. Qualquer coisa, me avisa",
+      "me": true,
+      "at": 6.0,
+      "h": "09:12",
+      "hl": 7.1
+     }
+    ]
+   },
+   "lines": [
+    {
+     "t": "sem parecer **chata.**",
+     "at": 7.3,
+     "size": "med",
+     "y": 1740
+    }
+   ]
+  },
+  {
+   "at": 8.7,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/6964334-jpg.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.3,
+   "zoom": [
+    1.04,
+    1.14
+   ],
+   "notas": [
+    {
+     "at": 8.9,
+     "t": "extrato do banco",
+     "x": 110,
+     "y": 240,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 9.7,
+     "t": "quem pagou?",
+     "x": 120,
+     "y": 360,
+     "rot": -3,
+     "size": 80
+    },
+    {
+     "at": 11.0,
+     "t": "planilha.xlsx",
+     "x": 110,
+     "y": 560,
+     "rot": 2,
+     "tipo": "chip"
+    },
+    {
+     "at": 12.6,
+     "t": "nunca bate.",
+     "x": 120,
+     "y": 680,
+     "rot": -4,
+     "size": 86
+    }
+   ]
+  },
+  {
+   "at": 13.85,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/7680739-jpg.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.5,
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "origem": "70% 30%",
+   "lines": [
+    {
+     "t": "Teve mês que eu só",
+     "at": 13.91,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "descobri o **atraso**",
+     "at": 14.9,
+     "size": "big",
+     "y": 345
+    },
+    {
+     "t": "fechando as contas.",
+     "at": 15.9,
+     "size": "med",
+     "y": 460
+    }
+   ]
+  },
+  {
+   "at": 18.0,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Eu estudei **nutrição.**",
+     "at": 18.09,
+     "size": "big",
+     "y": 800,
+     "dimAt": 19.6
+    },
+    {
+     "t": "E virei **cobradora.**",
+     "at": 19.65,
+     "size": "big",
+     "y": 940
+    }
+   ]
+  },
+  {
+   "at": 21.3,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 138.5,
+   "quadros": [
+    {
+     "at": 21.3,
+     "x": 220,
+     "y": 120,
+     "w": 1150
+    },
+    {
+     "at": 24.3,
+     "x": 220,
+     "y": 230,
+     "w": 1000,
+     "dur": 1.0
+    },
+    {
+     "at": 27.6,
+     "x": 150,
+     "y": 80,
+     "w": 1100,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Cobranças num **painel.**",
+     "at": 21.45,
+     "size": "big",
+     "y": 280,
+     "out": 27.45
+    },
+    {
+     "t": "O mês **num lugar só.**",
+     "at": 27.7,
+     "size": "big",
+     "y": 280
+    }
+   ],
+   "cuts": [
+    {
+     "at": 27.6,
+     "from": 135.0
+    }
+   ],
+   "ch": 760,
+   "cy": 560,
+   "speed": 0.3
+  },
+  {
+   "at": 30.2,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>pra conhecer.",
+   "palavra": "CAULY",
+   "ttoque": 30.7,
+   "tdig": [
+    31.3,
+    31.85
+   ],
+   "tpub": 32.25
+  },
+  {
+   "at": 32.7,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 32.85,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "A parte mais difícil da semana não é a consulta. É cobrar.\n\nMandar a mensagem lembrando do pagamento sem parecer chata, conferir no extrato quem pagou, anotar na planilha que nunca bate com o banco. E às vezes só descobrir um atraso na hora de fechar as contas.\n\nNa Cauly, as cobranças das consultas ficam num painel: o que é previsto, o que já foi pago e o que está em atraso. E o mês do consultório fica num lugar só.\n\nComenta CAULY pra conhecer.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#consultorionutricional",
+   "#gestaodeconsultorio",
+   "#empreendedorismonanutricao"
+  ],
+  "alt": "Reels com fotos reais, WhatsApp e telas da plataforma. Uma mulher com o celular e papéis, com a frase A parte mais difícil não é a consulta, é cobrar. No WhatsApp, a nutricionista manda um lembrete educado de pagamento. Sobre papéis e calculadora aparecem extrato do banco, quem pagou, planilha e a nota nunca bate. Depois: Eu estudei nutrição e virei cobradora. Na tela da Cauly, o painel de cobranças mostra previsto, pago, pendente e em atraso, e o painel Meu Negócio resume o mês, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Qual parte da cobrança mais te incomoda: lembrar, conferir ou anotar?"
+ }
+}

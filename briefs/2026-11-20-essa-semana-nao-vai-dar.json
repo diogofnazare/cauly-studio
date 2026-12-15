@@ -1,0 +1,74 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2j-s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Quem desmarca\nsem nova data\ncostuma sumir."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2j-s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "“Nutri, essa semana\nnão vai dar. Desculpa.”",
+      "fotoB": "assets/acervo/foto/ia/2j-s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Eu respondia: sem problema,\nme avisa quando puder.",
+      "vozA": "outra"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2j-s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Ela não avisava. A vida\ndela passava na frente.",
+      "fotoB": "assets/acervo/foto/ia/2j-s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E remarcar virava uma conversa\nque ninguém puxava."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2j-s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Hoje eu respondo na hora,\ncom duas opções.",
+      "fotoB": "assets/acervo/foto/ia/2j-s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Pode quinta de manhã\nou sexta no fim da tarde?"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2j-s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "“Sexta. Pode ser sexta.”",
+      "fotoB": "assets/acervo/foto/ia/2j-s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Escolher entre duas é fácil.\nAchar uma data, não.",
+      "vozA": "outra"
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2j-s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "Quantas pacientes\nficaram no “me avisa\nquando puder”?",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "“Essa semana não vai dar, nutri.” E a gente responde: me avisa quando puder.\n\nSó que quase ninguém avisa. Não por descaso: a vida dela passa na frente. Responder na hora com duas datas resolve. Escolher entre duas é fácil. Achar uma data sozinha fica para depois, e o depois vira semanas.\n\nQuantas pacientes ficaram no “me avisa quando puder”? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#consultoriodenutricao",
+      "#gestaodeconsultorio",
+      "#atendimentonutricional",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel em que uma nutricionista conta que, quando a paciente desmarcava, respondia para ela avisar quando pudesse, e a remarcação não acontecia. Hoje ela responde na hora com duas opções de data. As falas da nutricionista aparecem em amarelo e as da paciente em branco.",
+    "threads": "Quando a paciente desmarcava, eu dizia “me avisa quando puder”. Ela não avisava.\n\nHoje eu respondo na hora com duas opções de data. Escolher entre duas é fácil. Achar uma data sozinha, não.\n\nQuantas ficaram no “me avisa quando puder”?",
+    "threads_tag": "Nutricionistas"
+  }
+}

@@ -1,0 +1,469 @@
+{
+ "duration": 39.68,
+ "fps": 30,
+ "voz": "ElevenLabs · Fernanda",
+ "roteiro": "r1",
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 5.15,
+   "text": "Ela falou do remédio que toma. Só não lembro se era antes ou depois do café."
+  },
+  {
+   "at": 5.45,
+   "end": 10.53,
+   "text": "A Marina contou que toma remédio pra tireoide todo dia, e treina antes do trabalho."
+  },
+  {
+   "at": 10.78,
+   "end": 13.26,
+   "text": "Você anotou remédio, no canto da folha."
+  },
+  {
+   "at": 13.51,
+   "end": 15.5,
+   "text": "Agora o plano dela está aberto."
+  },
+  {
+   "at": 15.8,
+   "end": 17.52,
+   "text": "E aí: antes do café, ou depois?"
+  },
+  {
+   "at": 18.42,
+   "end": 21.66,
+   "text": "Isso muda o café da manhã inteiro. E a resposta ficou na consulta."
+  },
+  {
+   "at": 22.16,
+   "end": 25.16,
+   "text": "Ela contou. Só não chegou até o plano."
+  },
+  {
+   "at": 25.76,
+   "end": 29.09,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 29.44,
+   "end": 35.79,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que estamos construindo."
+  },
+  {
+   "at": 36.04,
+   "end": 38.28,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "telas": [
+  {
+   "at": 0,
+   "linhas": [
+    "Ela falou"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 0.61,
+   "linhas": [
+    "do remédio"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 1.25,
+   "linhas": [
+    "que toma."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 2.13,
+   "linhas": [
+    "Só não lembro"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 2.93,
+   "linhas": [
+    "se era antes"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 3.81,
+   "linhas": [
+    "ou depois"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 4.37,
+   "linhas": [
+    "do café."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 5.42,
+   "linhas": [
+    "A Marina"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 5.89,
+   "linhas": [
+    "contou"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 6.29,
+   "linhas": [
+    "que toma remédio"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 6.97,
+   "linhas": [
+    "pra tireoide"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 7.97,
+   "linhas": [
+    "todo dia,"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 8.77,
+   "linhas": [
+    "e treina"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 9.49,
+   "linhas": [
+    "antes do trabalho."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 10.75,
+   "linhas": [
+    "Você anotou"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 11.49,
+   "linhas": [
+    "{“}remédio{”},"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 12.13,
+   "linhas": [
+    "no canto"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 12.69,
+   "linhas": [
+    "da folha."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 13.49,
+   "linhas": [
+    "Agora"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 13.89,
+   "linhas": [
+    "o plano dela"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 14.69,
+   "linhas": [
+    "está aberto."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 15.77,
+   "linhas": [
+    "E aí:"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 16.53,
+   "linhas": [
+    "{**A**} antes do café,"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "grupo": 1
+  },
+  {
+   "at": 17.44,
+   "linhas": [
+    "{**A**} antes do café,",
+    "{**B**} ou depois?"
+   ],
+   "novo": 1,
+   "fundo": "claro",
+   "grupo": 1
+  },
+  {
+   "at": 19.41,
+   "linhas": [
+    "Isso muda"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 20.13,
+   "linhas": [
+    "o café da manhã"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 21.09,
+   "linhas": [
+    "inteiro."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 21.58,
+   "linhas": [
+    "E a resposta"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 21.58,
+   "linhas": [
+    "ficou na consulta."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 24.29,
+   "linhas": [
+    "Ela contou."
+   ],
+   "novo": 0,
+   "fundo": "escuro",
+   "grupo": 2
+  },
+  {
+   "at": 25.08,
+   "linhas": [
+    "Ela contou.",
+    "Só não chegou"
+   ],
+   "novo": 1,
+   "fundo": "escuro",
+   "grupo": 2
+  },
+  {
+   "at": 25.08,
+   "linhas": [
+    "Ela contou.",
+    "Só não chegou",
+    "até o **__plano__**."
+   ],
+   "novo": 2,
+   "fundo": "escuro",
+   "grupo": 2
+  },
+  {
+   "at": 27.41,
+   "linhas": [
+    "Você também"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 28.05,
+   "linhas": [
+    "tem esse"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 28.61,
+   "linhas": [
+    "problema?"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 29.01,
+   "linhas": [
+    "A gente quer"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "grupo": 3
+  },
+  {
+   "at": 29.01,
+   "linhas": [
+    "A gente quer",
+    "resolver **isso**."
+   ],
+   "novo": 1,
+   "fundo": "claro",
+   "grupo": 3
+  },
+  {
+   "at": 31.33,
+   "linhas": [
+    "A gente está"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 31.89,
+   "linhas": [
+    "selecionando"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 32.69,
+   "linhas": [
+    "poucas"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 33.09,
+   "linhas": [
+    "nutricionistas"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 33.97,
+   "linhas": [
+    "pra testar"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 34.53,
+   "linhas": [
+    "o que estamos"
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 35.09,
+   "linhas": [
+    "construindo."
+   ],
+   "novo": 0,
+   "fundo": "claro"
+  },
+  {
+   "at": 36.01,
+   "linhas": [
+    "Quer testar?"
+   ],
+   "novo": 0,
+   "fundo": "claro",
+   "logo": true,
+   "grupo": 4
+  },
+  {
+   "at": 36.85,
+   "linhas": [
+    "Quer testar?",
+    "Chama a gente"
+   ],
+   "novo": 1,
+   "fundo": "claro",
+   "logo": true,
+   "grupo": 4
+  },
+  {
+   "at": 37.57,
+   "linhas": [
+    "Quer testar?",
+    "Chama a gente",
+    "no **__direct__**."
+   ],
+   "novo": 2,
+   "fundo": "claro",
+   "logo": true,
+   "grupo": 4
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Antes do café ou depois? A paciente contou na consulta, e a resposta muda o café da manhã inteiro.\n\nO que ela diz na conversa nem sempre chega até o plano. Você também tem esse problema? A gente quer resolver isso. Estamos selecionando poucas nutricionistas para testar o que estamos construindo: chama a gente no direct.\n\nE você, lembraria? Comenta A ou B. Sem chutar.",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoclinica",
+   "#prescricaonutricional",
+   "#consultorionutricional",
+   "#vidadenutricionista"
+  ],
+  "alt": "Vídeo só com texto em serifa sobre fundo claro, no ritmo da voz: uma paciente contou do remédio da tireoide e a nutricionista não lembra se era antes ou depois do café na hora de montar o plano."
+ }
+}

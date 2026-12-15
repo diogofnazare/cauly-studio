@@ -1,0 +1,300 @@
+{
+ "fonte": "exportação do Instagram @caulyapp",
+ "ate": "2026-11-10 21:29",
+ "dias": {
+  "2026-04-02": {
+   "conversas": 10,
+   "respostas_coorte": 3,
+   "segunda_coorte": 2,
+   "respostas2_coorte": 1
+  },
+  "2026-04-03": {
+   "conversas": 13
+  },
+  "2026-04-04": {
+   "conversas": 10,
+   "respostas_coorte": 2,
+   "segunda_coorte": 1,
+   "respostas2_coorte": 1
+  },
+  "2026-08-18": {
+   "conversas": 11,
+   "respostas_coorte": 1,
+   "segunda_coorte": 1
+  },
+  "2026-08-27": {
+   "conversas": 2,
+   "respostas_coorte": 1,
+   "segunda_coorte": 1
+  },
+  "2026-08-31": {
+   "conversas": 1
+  },
+  "2026-09-01": {
+   "conversas": 12
+  },
+  "2026-09-04": {
+   "conversas": 2,
+   "respostas_coorte": 1,
+   "segunda_coorte": 1,
+   "respostas2_coorte": 1
+  },
+  "2026-09-08": {
+   "conversas": 1
+  },
+  "2026-09-10": {
+   "conversas": 86,
+   "respostas_coorte": 6,
+   "segunda_coorte": 5,
+   "respostas2_coorte": 1,
+   "nao_entregues": 3
+  },
+  "2026-09-27": {
+   "conversas": 1
+  },
+  "2026-09-30": {
+   "conversas": 5,
+   "respostas_coorte": 2,
+   "segunda_coorte": 1,
+   "respostas2_coorte": 1
+  },
+  "2026-10-02": {
+   "conversas": 12,
+   "respostas_coorte": 4,
+   "segunda_coorte": 3,
+   "respostas2_coorte": 2
+  },
+  "2026-10-06": {
+   "conversas": 3
+  },
+  "2026-10-07": {
+   "conversas": 6
+  },
+  "2026-10-10": {
+   "conversas": 9,
+   "respostas_coorte": 3,
+   "segunda_coorte": 3,
+   "respostas2_coorte": 2
+  },
+  "2026-10-11": {
+   "conversas": 2
+  },
+  "2026-10-15": {
+   "conversas": 66,
+   "respostas_coorte": 11,
+   "segunda_coorte": 11,
+   "respostas2_coorte": 4,
+   "calls_coorte": 1
+  },
+  "2026-10-16": {
+   "conversas": 44,
+   "respostas_coorte": 3,
+   "segunda_coorte": 2,
+   "respostas2_coorte": 1,
+   "nao_entregues": 1
+  },
+  "2026-10-17": {
+   "conversas": 34,
+   "respostas_coorte": 6,
+   "segunda_coorte": 6,
+   "respostas2_coorte": 4
+  },
+  "2026-10-18": {
+   "conversas": 1,
+   "respostas_coorte": 1,
+   "segunda_coorte": 1
+  },
+  "2026-10-19": {
+   "conversas": 30,
+   "respostas_coorte": 5,
+   "segunda_coorte": 4,
+   "respostas2_coorte": 1,
+   "nao_entregues": 2
+  },
+  "2026-10-20": {
+   "conversas": 55,
+   "nao_entregues": 4,
+   "respostas_coorte": 12,
+   "segunda_coorte": 12,
+   "respostas2_coorte": 6,
+   "calls_coorte": 1
+  },
+  "2026-10-21": {
+   "conversas": 64,
+   "nao_entregues": 1,
+   "respostas_coorte": 7,
+   "segunda_coorte": 6,
+   "respostas2_coorte": 2
+  },
+  "2026-10-22": {
+   "conversas": 51,
+   "respostas_coorte": 6,
+   "segunda_coorte": 6,
+   "respostas2_coorte": 4,
+   "nao_entregues": 1
+  },
+  "2026-10-23": {
+   "conversas": 21,
+   "respostas_coorte": 4,
+   "segunda_coorte": 4,
+   "respostas2_coorte": 1,
+   "nao_entregues": 2
+  },
+  "2026-10-26": {
+   "conversas": 76,
+   "respostas_coorte": 12,
+   "segunda_coorte": 12,
+   "respostas2_coorte": 8,
+   "nao_entregues": 3
+  },
+  "2026-10-27": {
+   "conversas": 21,
+   "nao_entregues": 3,
+   "respostas_coorte": 2,
+   "segunda_coorte": 2,
+   "respostas2_coorte": 2
+  },
+  "2026-10-28": {
+   "nao_entregues": 3,
+   "conversas": 24,
+   "respostas_coorte": 4,
+   "segunda_coorte": 4,
+   "respostas2_coorte": 3
+  },
+  "2026-10-29": {
+   "conversas": 11,
+   "respostas_coorte": 3,
+   "segunda_coorte": 3
+  },
+  "2026-10-30": {
+   "conversas": 20,
+   "respostas_coorte": 6,
+   "segunda_coorte": 6,
+   "nao_entregues": 2,
+   "respostas2_coorte": 2
+  },
+  "2026-11-03": {
+   "conversas": 85,
+   "respostas_coorte": 9,
+   "segunda_coorte": 9,
+   "nao_entregues": 11,
+   "respostas2_coorte": 5
+  },
+  "2026-11-04": {
+   "conversas": 350,
+   "respostas_coorte": 53,
+   "segunda_coorte": 45,
+   "respostas2_coorte": 25,
+   "nao_entregues": 35,
+   "calls_coorte": 7
+  },
+  "2026-11-05": {
+   "conversas": 86,
+   "respostas_coorte": 6,
+   "segunda_coorte": 6,
+   "nao_entregues": 8,
+   "respostas2_coorte": 1
+  },
+  "2026-11-07": {
+   "conversas": 81,
+   "respostas_coorte": 12,
+   "segunda_coorte": 11,
+   "respostas2_coorte": 5,
+   "nao_entregues": 9,
+   "calls_coorte": 1
+  },
+  "2026-11-08": {
+   "conversas": 2,
+   "respostas_coorte": 1
+  },
+  "2026-11-09": {
+   "conversas": 172,
+   "nao_entregues": 7,
+   "respostas_coorte": 16,
+   "segunda_coorte": 13,
+   "respostas2_coorte": 3
+  },
+  "2026-11-10": {
+   "nao_entregues": 10,
+   "conversas": 200,
+   "respostas_coorte": 24,
+   "segunda_coorte": 22,
+   "respostas2_coorte": 6,
+   "calls_coorte": 1
+  }
+ },
+ "agendadas": [
+  {
+   "nome": "Letícia Barriquello | Nutrição personalizada",
+   "agendado_em": "2026-10-16 13:52",
+   "email_em": "2026-10-16 13:09",
+   "inicio": "2026-10-15 22:24"
+  },
+  {
+   "nome": "Ana Carolina Weirich | Climatério e Menopausa",
+   "agendado_em": "2026-10-21 07:11",
+   "email_em": "2026-10-20 23:23",
+   "inicio": "2026-10-20 13:40"
+  },
+  {
+   "nome": "Juliana Oliveira | Emagrecimento Feminino e Bariátrica",
+   "agendado_em": "2026-11-04 10:17",
+   "email_em": "2026-11-04 10:15",
+   "inicio": "2026-11-04 09:09"
+  },
+  {
+   "nome": "Usuário do Instagram",
+   "agendado_em": "2026-11-04 15:29",
+   "email_em": "2026-11-04 15:09",
+   "inicio": "2026-11-04 09:47"
+  },
+  {
+   "nome": "Matheus Mendes | Nutricionista Esportivo BH",
+   "agendado_em": "2026-11-04 16:52",
+   "email_em": "2026-11-04 16:50",
+   "inicio": "2026-11-04 08:17"
+  },
+  {
+   "nome": "Solange Araújo • Nutricionista",
+   "agendado_em": "2026-11-05 09:42",
+   "email_em": "2026-11-05 09:36",
+   "inicio": "2026-11-04 15:01"
+  },
+  {
+   "nome": "Denise Calvoso",
+   "agendado_em": "2026-11-05 10:26",
+   "email_em": "2026-11-05 10:15",
+   "inicio": "2026-11-04 15:33"
+  },
+  {
+   "nome": "Yasmin Araújo | Nutricionista | Vila Sabrina",
+   "agendado_em": "2026-11-06 12:53",
+   "email_em": "2026-11-06 10:28",
+   "inicio": "2026-11-04 10:40"
+  },
+  {
+   "nome": "Nutricionista Giovana Nali | Saúde da Mulher & Emagrecimento",
+   "agendado_em": "2026-11-06 13:57",
+   "email_em": "2026-11-06 13:55",
+   "inicio": "2026-11-04 15:09"
+  },
+  {
+   "nome": "Tainara  Peralta",
+   "agendado_em": "2026-11-08 22:49",
+   "email_em": "2026-11-08 18:05",
+   "inicio": "2026-11-07 11:33"
+  },
+  {
+   "nome": "Catia Souza",
+   "agendado_em": "2026-11-10 18:40",
+   "email_em": "2026-11-10 18:39",
+   "inicio": "2026-11-10 16:45"
+  }
+ ],
+ "email_sem_confirmacao": [
+  {
+   "nome": "Hugo Thompson | Nutricionista",
+   "email_em": "2026-11-10 18:01"
+  }
+ ]
+}

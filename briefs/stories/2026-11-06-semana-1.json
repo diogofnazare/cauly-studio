@@ -1,0 +1,102 @@
+{
+ "slides": [
+  {
+   "t": "repost",
+   "titulo": "Post novo: você lembraria?",
+   "img": "assets/ui/rebranding-quiz-capa.png",
+   "dica": "Post novo. Toca pra responder."
+  },
+  {
+   "t": "pergunta",
+   "rotulo": "Quiz",
+   "titulo": "A Joana disse que leite faz mal. O que ela tolera?",
+   "dica": "Responde no adesivo. Sem voltar o post.",
+   "nota": "Adesivo de QUIZ: A leite sem lactose · B iogurte · C nenhum laticínio (certa: B)"
+  },
+  {
+   "t": "pergunta",
+   "rotulo": "Enquete",
+   "titulo": "Você já prescreveu com o que deu pra **lembrar?**",
+   "dica": "Responde aqui. A gente lê todas.",
+   "nota": "Adesivo de ENQUETE: Já · Toda semana"
+  },
+  {
+   "t": "frase",
+   "foto": "assets/acervo/foto/pexels/30231780-jpg.jpg",
+   "titulo": "Nenhuma nutricionista deveria prescrever sem conhecer a paciente inteira.",
+   "logo": true,
+   "nota": "Sáb 07, depois da enquete"
+  },
+  {
+   "t": "resultado",
+   "rotulo": "Resultado",
+   "titulo": "Vocês responderam.",
+   "itens": [
+    [
+     "Já",
+     0
+    ],
+    [
+     "Toda semana",
+     0
+    ]
+   ],
+   "dica": "Amanhã: o remédio que ela toma.",
+   "nota": "Trocar os 0 pelos números reais da enquete de sábado antes de publicar"
+  },
+  {
+   "t": "pergunta",
+   "rotulo": "Enquete",
+   "titulo": "Ela toma remédio pra tireoide. Antes ou depois do **café?**",
+   "dica": "Responde e depois assiste o Reels novo.",
+   "nota": "Adesivo de ENQUETE: Antes · Depois (publicar depois do Reels)"
+  },
+  {
+   "t": "repost",
+   "titulo": "Ela contou.\nSó não chegou até o plano.",
+   "img": "assets/ui/rebranding-eu-contei-capa.png",
+   "dica": "Post novo. Toca pra ver.",
+   "nota": "Repost do carrossel Eu contei"
+  },
+  {
+   "t": "pergunta",
+   "rotulo": "Caixinha",
+   "titulo": "O que uma paciente já te contou que se perdeu antes do plano?",
+   "dica": "Responde na caixinha. Sem nome, a gente não mostra quem foi.",
+   "nota": "Adesivo de CAIXINHA; respostas anônimas viram stories na quinta"
+  },
+  {
+   "t": "pergunta",
+   "rotulo": "Caixinha",
+   "titulo": "Qual parte do plano mais **demora** pra você?",
+   "dica": "Responde na caixinha.",
+   "nota": "Adesivo de CAIXINHA"
+  },
+  {
+   "t": "repost",
+   "titulo": "O plano dela começou pelo de outra paciente.",
+   "img": "assets/ui/rebranding-plano-capa.png",
+   "dica": "Post novo. Toca pra ver.",
+   "nota": "Repost do carrossel O plano que não sai"
+  },
+  {
+   "t": "resposta",
+   "rotulo": "Vocês contaram",
+   "titulo": "O que se perdeu antes do plano.",
+   "respostas": [
+    "(resposta real 1)",
+    "(resposta real 2)",
+    "(resposta real 3)"
+   ],
+   "dica": "Obrigado por contar.",
+   "nota": "Trocar pelas respostas reais, sem nome"
+  },
+  {
+   "t": "convite",
+   "escuro": true,
+   "titulo": "Você também tem esse problema?",
+   "apoio": "A gente está testando o que está construindo com poucas nutricionistas.",
+   "cta": "Quer testar? Chama a gente no direct"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2d-s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Eu atendo metade.\nE trabalho o dobro."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2d-s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Como você dá conta\nde tanta paciente?",
+      "fotoB": "assets/acervo/foto/ia/2d-s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Me mostra a sua semana.\nNão a sua agenda."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2d-s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Eu monto o plano no intervalo,\ncom a próxima já na porta.",
+      "fotoB": "assets/acervo/foto/ia/2d-s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Eu também fazia assim.\nHoje o plano tem um horário só dele."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2d-s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "E as mensagens que chegam\nno meio da consulta?",
+      "fotoB": "assets/acervo/foto/ia/2d-s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Esperam. Quem está\nna minha frente, não."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2d-s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "E a ficha, o exame, o plano?\nCada um num canto.",
+      "fotoB": "assets/acervo/foto/ia/2d-s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Isso eu parei de fazer na mão.\nHoje fica tudo num lugar só."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2d-s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "Onde a sua semana\nvai embora fora\nda consulta?",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "Atender metade e trabalhar o dobro não é falta de organização.\n\nÉ o trabalho que acontece fora da consulta: o plano montado no intervalo, a mensagem respondida no meio do atendimento, a ficha, o exame e o plano cada um num canto.\n\nA consulta é a parte que todo mundo vê. O resto também é trabalho de nutri.\n\nOnde a sua semana vai embora fora da consulta? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#consultorioproprio",
+      "#gestaodeconsultorio",
+      "#rotinadenutricionista",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel com duas nutricionistas conversando no consultório: a mais nova diz que atende metade e trabalha o dobro; a mais experiente pergunta como é a semana dela, conta que também montava plano no intervalo e que hoje tudo fica num lugar só.",
+    "threads": "Eu atendo metade. E trabalho o dobro.\n\nO plano sai no intervalo, com a próxima paciente na porta. A mensagem chega no meio da consulta. A ficha, o exame e o plano moram cada um num canto.\n\nOnde a sua semana vai embora fora da consulta?",
+    "threads_tag": "Nutricionistas"
+  }
+}

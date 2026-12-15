@@ -1,0 +1,78 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "noite",
+   "titulo": "“Lembra daquilo\nque eu te falei **em março?**"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8560032-2160.jpg",
+   "focoA": "50% 30%",
+   "a": "“Voltei. Tudo bem?”",
+   "fotoB": "assets/fotos/pexels/8560027-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "Tudo. Senta aí."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8560429-2160.jpg",
+   "focoA": "50% 30%",
+   "a": "“Então, aquilo piorou.”",
+   "fotoB": "assets/fotos/pexels/8560025-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "Piorou? Me conta de novo, do começo."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/7900030-2160.jpg",
+   "focoA": "50% 50%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/8560650-2160.jpg",
+   "focoB": "40% 45%",
+   "b": "Ela contou em março. Ficou no caderno de março."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8560016-2160.jpg",
+   "focoA": "40% 35%",
+   "a": "“A ansiedade. Eu como de noite quando fico assim.”",
+   "fotoB": "assets/fotos/pexels/8560653-2160.jpg",
+   "focoB": "50% 40%",
+   "b": "A ansiedade. Estava lá, em março."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8560019-2160.jpg",
+   "focoA": "50% 45%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/8560658-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "Hoje ela precisou contar tudo de novo."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/8560025-2160.jpg",
+   "foco": "50% 45%",
+   "titulo": "Quando ela pergunta “lembra daquilo?”, **onde está a resposta?**",
+   "cta": "Conta aqui embaixo"
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "“Lembra daquilo que eu te falei em março?”\n\nEla chega lembrando de tudo o que contou, e espera que você também lembre. A resposta existia, só não estava na sua frente quando ela perguntou.\n\nQuando ela pergunta “lembra daquilo?”, onde está a resposta? No caderno, no WhatsApp, na memória? Conta aqui.",
+  "hashtags": [
+   "#nutricionista",
+   "#anamnese",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#planoalimentar"
+  ],
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: Lembra daquilo que eu te falei em março? A paciente volta e diz que aquilo piorou. A resposta tinha ficado no caderno de março, e ela precisa contar tudo de novo: era a ansiedade e o comer à noite. Fecha com: quando ela pergunta lembra daquilo, onde está a resposta?"
+ }
+}

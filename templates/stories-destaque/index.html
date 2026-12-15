@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Stories de destaque</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+  /* STORIES DE DESTAQUE — 1080×1920 (9:16)
+     Área segura de story: nada legível acima de y 250 (barra de progresso, perfil) nem abaixo de y 1660 (responder).
+     Tipos de story: capa · texto · sonho (fundo escuro) · convite · icone (capa do destaque, lida em círculo). */
+  #frame { background: var(--paper); color: var(--ink); overflow: hidden; position: relative; }
+  .st { position: absolute; inset: 0; display: none; }
+  .st.on { display: block; }
+  .st.dark { background: var(--night); color: #fff; }
+  .top { position: absolute; left: var(--margin); right: var(--margin); top: 270px; display: flex; align-items: center; justify-content: space-between; }
+  .top .logo-lockup { font-size: 46px; }
+  .label { font-family: var(--sans); font-weight: 600; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .dark .label { color: rgba(255,255,255,.6); }
+  .body { position: absolute; left: var(--margin); right: var(--margin); top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
+  .pre { font-family: var(--sans); font-size: 38px; line-height: 1.4; color: var(--muted); margin-bottom: 44px; }
+  .dark .pre { color: rgba(255,255,255,.66); }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 100px; line-height: 1.06; letter-spacing: -0.015em; margin: 0; }
+  h1.m { font-size: 84px; line-height: 1.1; }
+  .accent { color: var(--moss); }
+  .dark .accent { color: var(--green-soft); }
+  .sup { font-family: var(--sans); font-size: 38px; line-height: 1.42; color: var(--ink-2); margin-top: 52px; max-width: 820px; }
+  .dark .sup { color: rgba(255,255,255,.8); }
+  .rule { width: 88px; height: 4px; background: var(--moss); margin-bottom: 56px; }
+  .dark .rule { background: var(--green-soft); }
+  .foot { position: absolute; left: var(--margin); right: var(--margin); bottom: 290px; display: flex; justify-content: space-between; font-family: var(--sans); font-size: 26px; color: var(--muted); border-top: 2px solid var(--border); padding-top: 26px; }
+  .dark .foot { color: rgba(255,255,255,.55); border-color: rgba(255,255,255,.18); }
+  /* capa */
+  .capa .body { align-items: flex-start; }
+  .capa .logo-lockup { font-size: 120px; margin-bottom: 90px; }
+  /* convite */
+  .dm { margin-top: 64px; display: inline-flex; align-items: center; gap: 22px; align-self: flex-start; background: var(--ink); color: #fff; font-family: var(--sans); font-weight: 600; font-size: 36px; padding: 30px 46px; border-radius: 999px; }
+  .dm .ar { color: var(--green-soft); }
+  /* ícone do destaque: o Instagram recorta um círculo no centro */
+  .icone { background: var(--moss); }
+  .icone img { position: absolute; left: 50%; top: 50%; width: 380px; height: 380px; transform: translate(-50%,-50%); }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script src="../../engine/runtime.js"></script>
+<script>
+const DEFAULTS = { size: [1080, 1920], handle: "@caulyapp", stories: [{ tipo: "texto", label: "Quem somos", titulo: "Uma camada de **inteligência**." }] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const [W, H] = D.size, base = "../../", frame = Cauly.$("#frame");
+  const els = D.stories.map((s, i) => {
+    const el = document.createElement("section");
+    const dark = s.tipo === "sonho";
+    el.className = "st " + s.tipo + (dark ? " dark" : "");
+    if (s.tipo === "icone") {
+      el.innerHTML = `<img alt="" src="${base}brand/logo/cauly-logo-mark-light.png">`;
+      frame.appendChild(el); return el;
+    }
+    const top = s.tipo === "capa" ? "" : `<div class="top"><span class="lg"></span><span class="label">${s.label || ""}</span></div>`;
+    el.innerHTML = top + `<div class="body">
+        ${s.tipo === "capa" ? '<span class="lg big"></span>' : ""}
+        ${s.tipo === "sonho" ? '<div class="rule"></div>' : ""}
+        ${s.pre ? `<div class="pre">${Cauly.rich(s.pre)}</div>` : ""}
+        <h1 class="${s.tamanho === "m" ? "m" : ""}">${Cauly.rich(s.titulo)}</h1>
+        ${s.apoio ? `<div class="sup">${Cauly.rich(s.apoio)}</div>` : ""}
+        ${s.botao ? `<div class="dm">${s.botao} <span class="ar">→</span></div>` : ""}
+      </div>
+      <div class="foot"><span>${D.handle}</span><span>${String(i + 1 - (D.stories[0].tipo === "icone" ? 1 : 0)).padStart(2, "0")} / ${String(D.stories.filter(x => x.tipo !== "icone").length).padStart(2, "0")}</span></div>`;
+    el.querySelectorAll(".lg").forEach((l) => Cauly.logo(l, base, dark ? "light" : "dark"));
+    frame.appendChild(el); return el;
+  });
+  const show = (i) => els.forEach((e, k) => e.classList.toggle("on", k === i));
+  await Cauly.stage({ width: W, height: H, duration: 0, slides: els.length, showSlide: show, seek: () => show(0) });
+})();
+</script>
+</body>
+</html>

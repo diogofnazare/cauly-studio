@@ -1,0 +1,949 @@
+{
+ "dur": 37.04,
+ "poster": 7.24,
+ "tema": "escuro",
+ "cy": 1100,
+ "legendaEstilo": "cinetica",
+ "raio": 40,
+ "veu": 0.95,
+ "appsCor": true,
+ "pulsos": "acento",
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 420,
+   "z": 1.0
+  },
+  {
+   "t": 5.39,
+   "x": 0,
+   "y": 420,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 5.94,
+   "x": 0,
+   "y": 1264,
+   "z": 1.0
+  },
+  {
+   "t": 10.21,
+   "x": 0,
+   "y": 1264,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 10.76,
+   "x": 0,
+   "y": 2108,
+   "z": 1.0
+  },
+  {
+   "t": 14.89,
+   "x": 0,
+   "y": 2108,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 15.44,
+   "x": 0,
+   "y": 3208,
+   "z": 1.0
+  },
+  {
+   "t": 19.09,
+   "x": 0,
+   "y": 3208,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 19.64,
+   "x": 0,
+   "y": 1264,
+   "z": 1.0
+  },
+  {
+   "t": 23.55,
+   "x": 0,
+   "y": 1264,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 24.1,
+   "x": 0,
+   "y": 4258,
+   "z": 1.0
+  },
+  {
+   "t": 30.29,
+   "x": 0,
+   "y": 4258,
+   "z": 1.04,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [],
+ "rede": [
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/rotina/consulta-manha.webm",
+   "x": -456,
+   "y": 0,
+   "w": 912,
+   "h": 900,
+   "at": -1,
+   "kb": [
+    1.0,
+    1.08
+   ],
+   "cap": "{ico:stethoscope} na consulta",
+   "capAt": 0.6
+  },
+  {
+   "tipo": "ficha",
+   "x": -456,
+   "y": 1100,
+   "w": 912,
+   "ico": "pencil-line",
+   "t": "Evolução",
+   "s": "o que ficou escrito",
+   "at": 5.94,
+   "linhas": [
+    {
+     "l": "sono",
+     "v": "dorme mal",
+     "at": 6.84
+    },
+    {
+     "l": "intestino",
+     "v": "preso",
+     "at": 7.44
+    },
+    {
+     "l": "família",
+     "v": "mãe doente",
+     "at": 8.24
+    },
+    {
+     "l": "almoço",
+     "v": "?",
+     "cls": "mut",
+     "at": 20.44,
+     "pisca": [
+      [
+       20.74,
+       25.9
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/rotina/mao-anota.webm",
+   "x": -456,
+   "y": 1688.0,
+   "w": 912,
+   "h": 900,
+   "at": 10.76,
+   "kb": [
+    1.0,
+    1.1
+   ],
+   "cap": "{ico:pencil} de olhos no papel",
+   "capAt": 12.26
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/caneta-papel.webm",
+   "x": -456,
+   "y": 2788.0,
+   "w": 912,
+   "h": 900,
+   "at": 15.44,
+   "kb": [
+    1.02,
+    1.08
+   ],
+   "cap": "{ico:message-circle-off} a história fica mais curta",
+   "capAt": 17.14
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:building-2} almoça no hospital",
+   "x": -226,
+   "y": 1502.5,
+   "at": 21.44,
+   "claro": true,
+   "sai": 26.54
+  },
+  {
+   "tipo": "documento",
+   "x": -456,
+   "y": 3888.0,
+   "w": 912,
+   "h": 800,
+   "at": 24.099999999999998,
+   "refeicoes": [
+    {
+     "h": "12:30",
+     "nome": "Almoço",
+     "ico": "utensils",
+     "kcal": "",
+     "at": 24.299999999999997,
+     "itens": [
+      {
+       "a": "Arroz e feijão",
+       "q": "150 g",
+       "c": "4 colheres",
+       "hl": [
+        24.7,
+        26.54
+       ]
+      },
+      {
+       "a": "Frango grelhado",
+       "q": "120 g",
+       "c": "1 filé"
+      }
+     ]
+    }
+   ],
+   "paciente": "Paciente · 38 anos",
+   "entregue": "Feito com o que ficou escrito"
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:x} o hospital não está aqui",
+   "x": -256,
+   "y": 4448.0,
+   "at": 25.299999999999997
+  }
+ ],
+ "video": false,
+ "linhas": [],
+ "legenda": [
+  {
+   "t": 0.0,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 0.16,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 0.72,
+   "w": "anota",
+   "tam": "p"
+  },
+  {
+   "t": 1.28,
+   "w": "tudo",
+   "tam": "p"
+  },
+  {
+   "t": 1.52,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 1.6,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 1.76,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 1.84,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 2.4,
+   "w": "conta,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 3.04,
+   "w": "porque",
+   "tam": "p"
+  },
+  {
+   "t": 3.36,
+   "w": "depois",
+   "tam": "p"
+  },
+  {
+   "t": 4.0,
+   "w": "só",
+   "tam": "p"
+  },
+  {
+   "t": 4.32,
+   "w": "vai",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 4.56,
+   "w": "ter",
+   "tam": "p"
+  },
+  {
+   "t": 4.8,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 4.96,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 5.04,
+   "w": "ficou",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 5.44,
+   "w": "escrito.",
+   "tam": "x"
+  },
+  {
+   "t": 6.24,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 6.32,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 6.88,
+   "w": "fala",
+   "tam": "p"
+  },
+  {
+   "t": 7.28,
+   "w": "do",
+   "tam": "p"
+  },
+  {
+   "t": 7.52,
+   "w": "sono,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 8.08,
+   "w": "do",
+   "tam": "p"
+  },
+  {
+   "t": 8.32,
+   "w": "intestino,",
+   "tam": "p"
+  },
+  {
+   "t": 9.28,
+   "w": "da",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 9.44,
+   "w": "mãe",
+   "tam": "x"
+  },
+  {
+   "t": 9.76,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 10.0,
+   "w": "está",
+   "tam": "p"
+  },
+  {
+   "t": 10.24,
+   "w": "doente.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 11.06,
+   "w": "E,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 11.36,
+   "w": "para",
+   "tam": "p"
+  },
+  {
+   "t": 11.68,
+   "w": "não",
+   "tam": "p"
+  },
+  {
+   "t": 11.92,
+   "w": "perder",
+   "tam": "p"
+  },
+  {
+   "t": 12.4,
+   "w": "nada,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 12.88,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 13.04,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 13.68,
+   "w": "escreve",
+   "tam": "p"
+  },
+  {
+   "t": 14.16,
+   "w": "de",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 14.32,
+   "w": "olhos",
+   "tam": "p"
+  },
+  {
+   "t": 14.72,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 14.88,
+   "w": "papel.",
+   "tam": "x"
+  },
+  {
+   "t": 15.74,
+   "w": "Só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 16.0,
+   "w": "que,",
+   "tam": "p"
+  },
+  {
+   "t": 16.32,
+   "w": "sem",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 16.64,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 16.8,
+   "w": "olhar",
+   "tam": "p"
+  },
+  {
+   "t": 17.12,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 17.36,
+   "w": "nutri,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 18.0,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 18.08,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 18.64,
+   "w": "encurta",
+   "tam": "x"
+  },
+  {
+   "t": 19.2,
+   "w": "a",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 19.28,
+   "w": "história.",
+   "tam": "p"
+  },
+  {
+   "t": 19.84,
+   "w": "Ela",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 20.16,
+   "w": "ia",
+   "tam": "p"
+  },
+  {
+   "t": 20.48,
+   "w": "contar",
+   "tam": "p"
+  },
+  {
+   "t": 20.96,
+   "w": "que,",
+   "tam": "p"
+  },
+  {
+   "t": 21.28,
+   "w": "desde",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 21.6,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 21.76,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 21.84,
+   "w": "mãe",
+   "tam": "x"
+  },
+  {
+   "t": 22.16,
+   "w": "adoeceu,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 22.88,
+   "w": "almoça",
+   "tam": "p"
+  },
+  {
+   "t": 23.44,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 23.6,
+   "w": "hospital.",
+   "tam": "p"
+  },
+  {
+   "t": 24.4,
+   "w": "Isso",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 24.72,
+   "w": "nunca",
+   "tam": "x"
+  },
+  {
+   "t": 25.04,
+   "w": "chega",
+   "tam": "p"
+  },
+  {
+   "t": 25.44,
+   "w": "ao",
+   "tam": "p"
+  },
+  {
+   "t": 25.6,
+   "w": "plano.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 26.54,
+   "w": "Você",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 26.88,
+   "w": "também",
+   "tam": "p"
+  },
+  {
+   "t": 27.2,
+   "w": "tem",
+   "tam": "p"
+  },
+  {
+   "t": 27.44,
+   "w": "esse",
+   "tam": "p"
+  },
+  {
+   "t": 27.76,
+   "w": "problema?",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 28.48,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 28.56,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 28.88,
+   "w": "quer",
+   "tam": "p"
+  },
+  {
+   "t": 29.2,
+   "w": "resolver",
+   "tam": "x"
+  },
+  {
+   "t": 29.92,
+   "w": "isso.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 30.44,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 30.48,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 30.8,
+   "w": "está",
+   "tam": "p"
+  },
+  {
+   "t": 30.96,
+   "w": "chamando",
+   "tam": "p"
+  },
+  {
+   "t": 31.52,
+   "w": "poucas",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 31.92,
+   "w": "nutris",
+   "tam": "p"
+  },
+  {
+   "t": 32.32,
+   "w": "pra",
+   "tam": "p"
+  },
+  {
+   "t": 32.72,
+   "w": "testar",
+   "tam": "p"
+  },
+  {
+   "t": 33.12,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 33.2,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 33.44,
+   "w": "estamos",
+   "tam": "p"
+  },
+  {
+   "t": 33.76,
+   "w": "construindo.",
+   "tam": "p"
+  },
+  {
+   "t": 34.7,
+   "w": "Chama",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 34.96,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 35.04,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 35.28,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 35.44,
+   "w": "direct.",
+   "tam": "x",
+   "tela": true
+  }
+ ],
+ "cta": {
+  "at": 30.29,
+  "palavra": "Quero testar",
+  "modo": "direct"
+ },
+ "linguagem": "olhar-ou-escrever",
+ "vozReal": true,
+ "frases": [
+  "A nutri anota tudo o que a paciente conta, porque depois só vai ter o que ficou escrito.",
+  "A paciente fala do sono, do intestino, da mãe que está doente.",
+  "E, para não perder nada, a nutri escreve de olhos no papel.",
+  "Só que, sem o olhar da nutri, a paciente encurta a história.",
+  "Ela ia contar que, desde que a mãe adoeceu, almoça no hospital.",
+  "Isso nunca chega ao plano.",
+  "Você também tem esse problema?",
+  "A gente quer resolver isso.",
+  "A gente está chamando poucas nutris pra testar o que estamos construindo.",
+  "Chama a gente no direct."
+ ],
+ "sons": [
+  {
+   "t": 0.0,
+   "f": "ambiente-59350",
+   "g": -34,
+   "fade": 1.5,
+   "d": 37.04,
+   "por": "fundo de consultório, contínuo e baixo"
+  },
+  {
+   "t": 0.05,
+   "f": "impacto-494833",
+   "g": -12,
+   "fade": 0.08,
+   "por": "abre na consulta"
+  },
+  {
+   "t": 5.42,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"escrito\""
+  },
+  {
+   "t": 5.94,
+   "f": "transicao-561933",
+   "g": -16,
+   "fade": 0.08,
+   "por": "a evolução sendo escrita"
+  },
+  {
+   "t": 6.84,
+   "f": "escrita-84424",
+   "g": -14,
+   "fade": 0.08,
+   "d": 0.4,
+   "por": "sono"
+  },
+  {
+   "t": 7.44,
+   "f": "escrita-84424",
+   "g": -15,
+   "fade": 0.08,
+   "d": 0.4,
+   "por": "intestino"
+  },
+  {
+   "t": 8.24,
+   "f": "escrita-84424",
+   "g": -15,
+   "fade": 0.08,
+   "d": 0.4,
+   "por": "mãe doente"
+  },
+  {
+   "t": 9.42,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"mãe\""
+  },
+  {
+   "t": 10.76,
+   "f": "transicao-383769",
+   "g": -16,
+   "fade": 0.08,
+   "por": "a mão no papel"
+  },
+  {
+   "t": 14.86,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"papel\""
+  },
+  {
+   "t": 15.44,
+   "f": "transicao-376875",
+   "g": -16,
+   "fade": 0.08,
+   "por": "a história encurta"
+  },
+  {
+   "t": 18.62,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"encurta\""
+  },
+  {
+   "t": 19.64,
+   "f": "transicao-561933",
+   "g": -17,
+   "fade": 0.08,
+   "por": "volta para a evolução"
+  },
+  {
+   "t": 20.44,
+   "f": "erro-126627",
+   "g": -19,
+   "fade": 0.08,
+   "por": "o almoço ficou sem resposta"
+  },
+  {
+   "t": 21.44,
+   "f": "texto-411629",
+   "g": -16,
+   "fade": 0.08,
+   "por": "o que ela ia contar"
+  },
+  {
+   "t": 24.1,
+   "f": "objeto-336933",
+   "g": -14,
+   "fade": 0.08,
+   "por": "o plano"
+  },
+  {
+   "t": 24.7,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"nunca\""
+  },
+  {
+   "t": 25.3,
+   "f": "impacto-291095",
+   "g": -11,
+   "fade": 0.08,
+   "por": "nunca chega ao plano"
+  },
+  {
+   "t": 27.74,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"problema\""
+  },
+  {
+   "t": 29.18,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"resolver\""
+  },
+  {
+   "t": 30.24,
+   "f": "transicao-487667",
+   "g": -15,
+   "fade": 0.08,
+   "por": "véu do fecho"
+  },
+  {
+   "t": 31.19,
+   "f": "digitacao-101683",
+   "g": -8,
+   "fade": 0.1,
+   "d": 1.15,
+   "por": "digita Quero testar"
+  },
+  {
+   "t": 31.89,
+   "f": "camera-390310",
+   "g": -12,
+   "fade": 0.08,
+   "por": "logo"
+  },
+  {
+   "t": 32.42,
+   "f": "computador-290204",
+   "g": -12,
+   "fade": 0.08,
+   "por": "enviar no direct"
+  }
+ ]
+}

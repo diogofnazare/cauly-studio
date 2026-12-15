@@ -1,0 +1,78 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "noite",
+   "titulo": "“No trabalho.”\nO trabalho dela\n**era o carro.**"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8844891-2160.jpg",
+   "focoA": "50% 35%",
+   "a": "“Respondi o questionário direitinho.”",
+   "fotoB": "assets/fotos/pexels/8844570-2160.jpg",
+   "focoB": "60% 40%",
+   "b": "Vi. Obrigada."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8844571-2160.jpg",
+   "focoA": "60% 45%",
+   "a": "“Onde eu almoço? Respondi ‘no trabalho’. Meu trabalho é o carro.”",
+   "fotoB": "assets/fotos/pexels/8844553-2160.jpg",
+   "focoB": "60% 35%",
+   "b": "No carro?"
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/4084276-2160.jpg",
+   "focoA": "40% 50%",
+   "a": "“Todo dia, entre uma visita e outra.”",
+   "fotoB": "assets/fotos/pexels/8844387-2160.jpg",
+   "focoB": "50% 50%",
+   "b": "O almoço do plano pede prato, mesa e micro-ondas."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8844376-2160.jpg",
+   "focoA": "50% 12%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/8844379-2160.jpg",
+   "focoB": "50% 55%",
+   "b": "Ela não escondeu nada. A resposta só não cabia na pergunta."
+  },
+  {
+   "t": "duas",
+   "fotoA": "assets/fotos/pexels/8892512-2160.jpg",
+   "focoA": "50% 50%",
+   "a": "",
+   "fotoB": "assets/fotos/pexels/8844564-2160.jpg",
+   "focoB": "50% 50%",
+   "b": "Refaço o almoço do plano inteiro."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/8844563-2160.jpg",
+   "foco": "50% 45%",
+   "titulo": "Qual resposta da sua paciente **não cabia na pergunta?**",
+   "cta": "Conta aqui embaixo"
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "“No trabalho.” O trabalho dela era o carro.\n\nEla respondeu o questionário inteiro, com cuidado. Onde almoça? No trabalho. Só que o trabalho dela é o carro, e era isso que mudava o almoço do plano.\n\nQual resposta da sua paciente não cabia na pergunta? Conta aqui.",
+  "hashtags": [
+   "#nutricionista",
+   "#anamnese",
+   "#consultoriodenutricao",
+   "#nutricaoclinica",
+   "#planoalimentar"
+  ],
+  "alt": "Carrossel em sete slides com legendas de filme. Capa: No trabalho. O trabalho dela era o carro. A paciente respondeu no questionário que almoça no trabalho, mas trabalha no carro, entre uma visita e outra. O almoço do plano pedia prato, mesa e micro-ondas, e precisa ser refeito. Fecha com: qual resposta da sua paciente não cabia na pergunta?"
+ }
+}

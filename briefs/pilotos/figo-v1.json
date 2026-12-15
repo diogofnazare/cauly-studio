@@ -1,0 +1,88 @@
+{
+ "example": true,
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "papel",
+   "titulo": "A paciente parou no dia 12.\nVocê fica sabendo\n[[em que dia?]]"
+  },
+  {
+   "t": "foto",
+   "dia": 1,
+   "foto": "assets/acervo/foto/ia/carrossel-figo/f1-saida.jpg",
+   "tom": "claro",
+   "x": 560,
+   "y": 140,
+   "w": 440,
+   "texto": "Ela sai da consulta com o plano na mão.",
+   "apoio": "O retorno fica de ela marcar daqui a dois meses.",
+   "ay": 420,
+   "aw": 400,
+   "ax": 560
+  },
+  {
+   "t": "foto",
+   "dia": 12,
+   "foto": "assets/acervo/foto/ia/carrossel-figo/f2-cozinha.jpg",
+   "x": 84,
+   "y": 140,
+   "w": 640,
+   "texto": "A semana aperta. Ela sai do plano uma vez, depois outra, e desanima."
+  },
+  {
+   "t": "foto",
+   "dia": 30,
+   "foto": "assets/acervo/foto/ia/carrossel-figo/f3-celular.jpg",
+   "x": 84,
+   "y": 140,
+   "w": 760,
+   "texto": "No seu WhatsApp, a última mensagem dela ainda é “obrigada, vou seguir certinho”."
+  },
+  {
+   "t": "foto",
+   "dia": 60,
+   "foto": "assets/acervo/foto/ia/carrossel-figo/f4-agenda.jpg",
+   "tom": "claro",
+   "x": 84,
+   "y": 140,
+   "w": 640,
+   "texto": "O dia de marcar o retorno passa. Ela não marca, e nada avisa."
+  },
+  {
+   "t": "foto",
+   "dia": 90,
+   "foto": "assets/acervo/foto/ia/carrossel-figo/f5-planilha.jpg",
+   "x": 84,
+   "y": 140,
+   "w": 860,
+   "texto": "No fechamento do mês, o nome dela aparece na planilha de retornos.",
+   "numero": "78",
+   "unidade": "dias",
+   "nlegenda": "entre ela parar e a notícia chegar a você",
+   "ny": 330,
+   "nx": 600
+  },
+  {
+   "t": "fim",
+   "cinza": "E na sua rotina,",
+   "texto": "em que dia você fica sabendo?",
+   "cta": "Comenta o dia."
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ],
+ "legenda": {
+  "densidade": "enxuta",
+  "instagram": "Retorno de nutricionista: a paciente para o plano e a notícia demora a chegar.\n\nEla sai da consulta com o plano na mão e fica de marcar o retorno dali a dois meses. No dia 12, a semana aperta e ela desanima. A conversa no WhatsApp continua parada no \"obrigada, vou seguir certinho\".\n\nO dia de marcar o retorno passa. Ela não marca, e nada avisa. No fechamento do mês, o nome dela aparece na planilha de retornos, 78 dias depois de ela ter parado.\n\nOs dias deste carrossel são de uma cena de exemplo, montada a partir do que nutricionistas contam nas conversas com a gente.\n\nE na sua rotina, em que dia você fica sabendo? Comenta o dia.",
+  "hashtags": [
+   "#nutricionista",
+   "#nutricaoclinica",
+   "#consultoriodenutricao",
+   "#acompanhamentonutricional",
+   "#rotinadenutricionista"
+  ],
+  "alt": "Carrossel de sete slides. Capa: a paciente parou no dia 12, você fica sabendo em que dia? Depois, fotos em luz quente de fim de tarde: a mão dela saindo da consulta com o plano impresso; uma embalagem de delivery meio comida na cozinha, com o plano preso na geladeira; o celular largado na cama com a conversa parada; uma agenda aberta e vazia; as mãos da nutricionista no notebook à noite, com o número 78 dias. Fim: em que dia você fica sabendo? Comenta o dia."
+ }
+}

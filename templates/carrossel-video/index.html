@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Slide em vídeo do carrossel</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* SLIDE EM VÍDEO para carrossel (série "O plano que não sai", rebranding 05/11/2026).
+   Mesmo papel e tipografia do carrossel-editorial; uma folha de plano no meio que se mexe em loop curto.
+   Modos (campo "modo"):
+     troca  um alimento é riscado, o novo é escrito e as quantidades das outras linhas se refazem
+     parado folha imóvel (slide estático), com "destaque": índice da linha opcional
+     volta  o destaque desce até o fim do dia, aparece a lembrança tardia e o destaque volta ao começo
+   python engine/render.py video templates/carrossel-video --data briefs/X.json --out out/X.mp4 */
+:root { --m: 84px; }
+html, body { margin: 0; }
+#frame { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); color: var(--ink); }
+.tt { position: absolute; left: var(--m); right: 120px; top: 170px; font-family: var(--serif); font-size: 72px; line-height: 1.04; letter-spacing: -.012em; text-wrap: balance; }
+.ap { position: absolute; left: var(--m); right: 160px; top: 1040px; font: 600 40px/1.3 var(--sans); letter-spacing: -.01em; }
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: 52px; display: flex; justify-content: space-between; align-items: center; font: 500 18px var(--sans); letter-spacing: .04em; opacity: .85; }
+.foot .seta { font: 300 54px/1 var(--sans); color: var(--moss); }
+.folha { position: absolute; left: 130px; right: 130px; top: 440px; height: 540px; background: var(--paper); border-radius: 14px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.04), 0 26px 60px rgba(0,0,0,.10); border: 1.5px solid var(--border); overflow: hidden; }
+.linha { position: absolute; left: 44px; right: 44px; height: 112px; display: grid; grid-template-columns: 240px 1fr; align-items: center; border-bottom: 1.5px solid var(--border); }
+.linha:last-child { border-bottom: 0; }
+.ref { font: 700 24px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.itens { position: relative; font: 500 34px var(--sans); white-space: nowrap; }
+.risca { position: absolute; left: 0; top: 52%; height: 4px; background: var(--moss); border-radius: 2px; }
+.novo { color: var(--moss); font-weight: 700; }
+s { text-decoration-color: var(--moss); text-decoration-thickness: 4px; }
+.marca { position: absolute; left: 0; right: 0; height: 112px; background: var(--green-soft); opacity: .7; }
+.nota { position: absolute; right: 100px; top: 950px; z-index: 3; transform-origin: right bottom; font: 400 40px var(--serif); color: var(--moss); background: var(--paper);
+  border: 1.5px solid var(--moss); border-radius: 10px; padding: 10px 22px; }
+.q { display: inline-block; min-width: 2.4em; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<canvas class="grain" id="grain"></canvas>
+<script src="../../engine/runtime.js"></script>
+<script>
+const DEFAULTS = { size: [1080, 1350], fps: 30, duracao: 4.5, handle: "@caulyapp", modo: "troca",
+  titulo: "Trocar o que ela não come.", apoio: "A troca mexe na quantidade. Refaz.", contador: "2 de 5",
+  linhas: [ ["Café", "pão, ovo, café com leite"], ["Almoço", "arroz, feijão, frango"], ["Lanche", "iogurte, fruta"], ["Jantar", "arroz, carne, salada"] ] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { $, prog, ease, rich } = Cauly;
+  const f = $("#frame");
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  f.appendChild(el("div", "tt", rich(D.titulo)));
+  if (D.apoio) f.appendChild(el("div", "ap", rich(D.apoio)));
+  f.appendChild(el("div", "foot", `<span>${D.handle}</span><span>${D.contador || ""}</span><span class="seta">→</span>`));
+  const folha = el("div", "folha"); f.appendChild(folha);
+  const marca = el("div", "marca"); folha.appendChild(marca);
+  const L = D.linhas.map(([r, it], i) => { const l = el("div", "linha"); l.style.top = (22 + i * 124) + "px";
+    l.appendChild(el("div", "ref", r)); const x = el("div", "itens", it); l.appendChild(x); folha.appendChild(l); return { l, x, it }; });
+  const g = $("#grain"); g.style.position = "absolute"; g.style.inset = "0"; f.appendChild(g); Cauly.grain(g, 0, 0.06); g.style.mixBlendMode = "multiply";
+
+  // troca: jantar "arroz" riscado -> "batata"; quantidades do almoço e do lanche se reescrevem
+  const T = D.duracao;
+  const qtd = (a, b, p) => p < .5 ? a : b; // troca de número sem interpolar (reescrita, não contagem)
+  function seekTroca(t) {
+    const back = prog(t, T - .45, T, ease.inOut); // volta ao estado inicial para o loop
+    const k = t >= T - .45 ? 0 : 1;
+    const pr = prog(t, .5, 1.1) * k, pn = prog(t, 1.1, 1.6) * k, pq = prog(t, 1.9, 2.5) * k, pl = prog(t, 2.6, 3.2) * k;
+    L[3].x.innerHTML = `<span style="position:relative">arroz<span class="risca" style="width:${pr * 100}%"></span></span>` +
+      (pn > 0 ? `<span class="novo" style="opacity:${pn}"> batata</span>` : "") + ", carne, salada";
+    L[1].x.innerHTML = pq > .5 ? `arroz <span class="novo">3 col.</span>, feijão, frango` : `arroz 4 col., feijão, frango`;
+    L[2].x.innerHTML = `iogurte, fruta <span class="novo" style="opacity:${pl}">+ aveia</span>`;
+    const ativa = pq > 0 && pq < 1 ? 1 : (pl > 0 && pl < 1 ? 2 : (pr > 0 && pn < 1 ? 3 : -1));
+    marca.style.opacity = ativa < 0 ? 0 : .7; if (ativa >= 0) marca.style.top = (22 + ativa * 124) + "px";
+    f.style.opacity = 1 - .0 * back;
+  }
+  // volta: destaque desce linha a linha, nota "ela não toma leite" aparece, destaque volta ao café e "leite" é riscado
+  function seekVolta(t) {
+    let y, op = .7;
+    const desce = prog(t, .3, 2.0, ease.inOut);
+    const sobe = prog(t, 2.9, 3.5, ease.inOut);
+    const pos = desce * 3 * (1 - sobe);
+    y = 22 + pos * 124; marca.style.top = y + "px";
+    const pn = prog(t, 2.05, 2.5, ease.out) * (1 - prog(t, T - .5, T - .1));
+    let n = f.querySelector(".nota"); if (!n) { n = el("div", "nota", D.nota || "ela não toma leite"); f.appendChild(n); }
+    n.style.opacity = pn; n.style.transform = `scale(${.9 + .1 * pn}) rotate(-2deg)`;
+    const pr = prog(t, 3.6, 4.0) * (1 - prog(t, T - .5, T - .1));
+    L[0].x.innerHTML = `pão, ovo, <span style="position:relative">café com leite<span class="risca" style="width:${pr * 100}%"></span></span>`;
+    marca.style.opacity = op * prog(t, 0, .3) * (1 - prog(t, T - .4, T - .1));
+  }
+  function seekParado() { const d = D.destaque; marca.style.opacity = d == null ? 0 : .7; if (d != null) marca.style.top = (22 + d * 124) + "px"; }
+  const seek = (t) => (D.modo === "volta" ? seekVolta : D.modo === "parado" ? seekParado : seekTroca)(t);
+  seek(0);
+  await Cauly.stage({ width: 1080, height: 1350, duration: T, fps: D.fps, seek });
+})();
+</script>
+</body>
+</html>

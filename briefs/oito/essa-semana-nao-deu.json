@@ -1,0 +1,931 @@
+{
+ "dur": 38.8,
+ "poster": 5.6,
+ "tema": "escuro",
+ "cy": 1100,
+ "legendaEstilo": "cinetica",
+ "raio": 40,
+ "veu": 0.95,
+ "appsCor": true,
+ "pulsos": "acento",
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 420,
+   "z": 1.0
+  },
+  {
+   "t": 0.35,
+   "x": 0,
+   "y": 420,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 0.9,
+   "x": 0,
+   "y": 2450,
+   "z": 1.0
+  },
+  {
+   "t": 8.15,
+   "x": 0,
+   "y": 2450,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 8.7,
+   "x": 0,
+   "y": 3730,
+   "z": 1.0
+  },
+  {
+   "t": 10.25,
+   "x": 0,
+   "y": 3730,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 10.8,
+   "x": 0,
+   "y": 4600,
+   "z": 1.0
+  },
+  {
+   "t": 14.37,
+   "x": 0,
+   "y": 4600,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 14.92,
+   "x": 0,
+   "y": 5780,
+   "z": 1.0
+  },
+  {
+   "t": 19.97,
+   "x": 0,
+   "y": 5780,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 20.52,
+   "x": 0,
+   "y": 7810,
+   "z": 1.0
+  },
+  {
+   "t": 32.33,
+   "x": 0,
+   "y": 7810,
+   "z": 1.04,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [],
+ "rede": [
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/celular-maos.webm",
+   "x": -456,
+   "y": 0,
+   "w": 912,
+   "h": 900,
+   "at": -1,
+   "kb": [
+    1.0,
+    1.08
+   ],
+   "cap": "{ico:message-circle} a última mensagem dela",
+   "capAt": 0.5
+  },
+  {
+   "tipo": "celular",
+   "x": -456,
+   "y": 1100,
+   "w": 912,
+   "at": 0.9,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paciente",
+     "status": "visto por último há 3 dias"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "Oi, essa semana não deu",
+      "h": "21:03",
+      "at": 1.4,
+      "hl": [
+       2.0,
+       4.3999999999999995
+      ]
+     },
+     {
+      "txt": "Tudo bem, acontece. Quando quiser, me chama que a gente ajusta junto",
+      "me": true,
+      "h": "21:05",
+      "lido": true,
+      "at": 5.199999999999999
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "celular",
+   "x": -456,
+   "y": 3230,
+   "w": 912,
+   "at": 8.7,
+   "wa": {
+    "tela": "lista",
+    "conversas": [
+     {
+      "nome": "Paciente nova",
+      "prev": "Bom dia, posso trocar o lanche?",
+      "hora": "09:12",
+      "n": 2,
+      "at": 9.3
+     },
+     {
+      "nome": "Retorno de quinta",
+      "prev": "Confirmado",
+      "hora": "08:40",
+      "n": 1,
+      "at": 9.65
+     },
+     {
+      "nome": "Paciente do treino",
+      "prev": "Consegui seguir tudo",
+      "hora": "ontem",
+      "n": 0,
+      "at": 10.0
+     },
+     {
+      "nome": "Paciente gestante",
+      "prev": "foto",
+      "hora": "ontem",
+      "n": 0,
+      "at": 10.350000000000001
+     },
+     {
+      "nome": "Paciente",
+      "prev": "Tudo bem, acontece. Quando quiser...",
+      "hora": "21:05"
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/sala-escura.webm",
+   "x": -456,
+   "y": 5360,
+   "w": 912,
+   "h": 900,
+   "at": 14.92,
+   "kb": [
+    1.0,
+    1.05
+   ],
+   "cap": "{ico:bell-off} o silêncio não avisa",
+   "capAt": 17.42
+  },
+  {
+   "tipo": "celular",
+   "x": -456,
+   "y": 6460,
+   "w": 912,
+   "at": 20.52,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paciente",
+     "status": "visto por último há 3 meses"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "Oi, essa semana não deu",
+      "h": "21:03",
+      "hl": [
+       23.42,
+       28.72
+      ]
+     },
+     {
+      "txt": "Tudo bem, acontece. Quando quiser, me chama que a gente ajusta junto",
+      "me": true,
+      "h": "21:05",
+      "lido": true
+     },
+     {
+      "k": "data",
+      "txt": "meses depois"
+     }
+    ]
+   }
+  }
+ ],
+ "video": false,
+ "linhas": [],
+ "legenda": [
+  {
+   "t": 0.0,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 0.24,
+   "w": "última",
+   "tam": "p"
+  },
+  {
+   "t": 0.64,
+   "w": "mensagem",
+   "tam": "p"
+  },
+  {
+   "t": 1.2,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 1.36,
+   "w": "paciente",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 2.0,
+   "w": "foi:",
+   "tam": "p"
+  },
+  {
+   "t": 2.72,
+   "w": "essa",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 3.04,
+   "w": "semana",
+   "tam": "p"
+  },
+  {
+   "t": 3.52,
+   "w": "não",
+   "tam": "p"
+  },
+  {
+   "t": 3.76,
+   "w": "deu.",
+   "tam": "x"
+  },
+  {
+   "t": 4.6,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 4.6,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 5.2,
+   "w": "respondeu",
+   "tam": "p"
+  },
+  {
+   "t": 5.76,
+   "w": "na",
+   "tam": "p"
+  },
+  {
+   "t": 5.92,
+   "w": "hora,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 6.48,
+   "w": "com",
+   "tam": "p"
+  },
+  {
+   "t": 6.64,
+   "w": "carinho,",
+   "tam": "p"
+  },
+  {
+   "t": 7.2,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 7.36,
+   "w": "deixou",
+   "tam": "p"
+  },
+  {
+   "t": 7.84,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 7.92,
+   "w": "porta",
+   "tam": "p"
+  },
+  {
+   "t": 8.16,
+   "w": "aberta.",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 9.0,
+   "w": "Só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 9.12,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 9.28,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 9.36,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 9.92,
+   "w": "não",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 10.16,
+   "w": "escreveu",
+   "tam": "p"
+  },
+  {
+   "t": 10.8,
+   "w": "mais,",
+   "tam": "p"
+  },
+  {
+   "t": 11.38,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 11.44,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 11.52,
+   "w": "conversa",
+   "tam": "p"
+  },
+  {
+   "t": 12.0,
+   "w": "foi",
+   "tam": "p"
+  },
+  {
+   "t": 12.32,
+   "w": "descendo,",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 13.12,
+   "w": "embaixo",
+   "tam": "p"
+  },
+  {
+   "t": 13.68,
+   "w": "de",
+   "tam": "p"
+  },
+  {
+   "t": 13.92,
+   "w": "tantas",
+   "tam": "p"
+  },
+  {
+   "t": 14.4,
+   "w": "outras.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 15.22,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 15.28,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 15.84,
+   "w": "desanimou",
+   "tam": "p"
+  },
+  {
+   "t": 16.64,
+   "w": "e",
+   "tam": "p"
+  },
+  {
+   "t": 16.8,
+   "w": "parou",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 17.2,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 17.28,
+   "w": "plano",
+   "tam": "p"
+  },
+  {
+   "t": 17.68,
+   "w": "em",
+   "tam": "p"
+  },
+  {
+   "t": 17.84,
+   "w": "silêncio,",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 18.72,
+   "w": "e",
+   "tam": "p"
+  },
+  {
+   "t": 18.8,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 18.96,
+   "w": "silêncio",
+   "tam": "p"
+  },
+  {
+   "t": 19.6,
+   "w": "não",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 19.92,
+   "w": "avisa.",
+   "tam": "p"
+  },
+  {
+   "t": 20.82,
+   "w": "Quando",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 20.88,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 21.04,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 21.52,
+   "w": "reencontra",
+   "tam": "p"
+  },
+  {
+   "t": 22.24,
+   "w": "a",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 22.32,
+   "w": "conversa,",
+   "tam": "p"
+  },
+  {
+   "t": 23.04,
+   "w": "meses",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 23.44,
+   "w": "depois,",
+   "tam": "p"
+  },
+  {
+   "t": 24.16,
+   "w": "a",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 24.32,
+   "w": "última",
+   "tam": "p"
+  },
+  {
+   "t": 24.72,
+   "w": "mensagem",
+   "tam": "p"
+  },
+  {
+   "t": 25.2,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 25.44,
+   "w": "paciente",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 26.0,
+   "w": "ainda",
+   "tam": "x"
+  },
+  {
+   "t": 26.4,
+   "w": "é:",
+   "tam": "p"
+  },
+  {
+   "t": 26.96,
+   "w": "essa",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 27.28,
+   "w": "semana",
+   "tam": "p"
+  },
+  {
+   "t": 27.76,
+   "w": "não",
+   "tam": "p"
+  },
+  {
+   "t": 28.0,
+   "w": "deu.",
+   "tam": "p"
+  },
+  {
+   "t": 28.72,
+   "w": "Você",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 29.12,
+   "w": "também",
+   "tam": "p"
+  },
+  {
+   "t": 29.44,
+   "w": "tem",
+   "tam": "p"
+  },
+  {
+   "t": 29.76,
+   "w": "esse",
+   "tam": "p"
+  },
+  {
+   "t": 30.0,
+   "w": "problema?",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 30.64,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 30.8,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 31.12,
+   "w": "quer",
+   "tam": "p"
+  },
+  {
+   "t": 31.44,
+   "w": "resolver",
+   "tam": "x"
+  },
+  {
+   "t": 32.0,
+   "w": "isso.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 32.48,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 32.56,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 32.8,
+   "w": "está",
+   "tam": "p"
+  },
+  {
+   "t": 33.04,
+   "w": "chamando",
+   "tam": "p"
+  },
+  {
+   "t": 33.52,
+   "w": "poucas",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 33.89,
+   "w": "nutris",
+   "tam": "p"
+  },
+  {
+   "t": 34.27,
+   "w": "pra",
+   "tam": "p"
+  },
+  {
+   "t": 34.64,
+   "w": "testar",
+   "tam": "p"
+  },
+  {
+   "t": 35.04,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 35.2,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 35.36,
+   "w": "estamos",
+   "tam": "p"
+  },
+  {
+   "t": 35.6,
+   "w": "construindo.",
+   "tam": "p"
+  },
+  {
+   "t": 36.32,
+   "w": "Chama",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 36.72,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 36.8,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 37.04,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 37.2,
+   "w": "direct.",
+   "tam": "x",
+   "tela": true
+  }
+ ],
+ "cta": {
+  "at": 32.33,
+  "palavra": "Quero testar",
+  "modo": "direct"
+ },
+ "linguagem": "essa-semana-nao-deu",
+ "vozReal": true,
+ "frases": [
+  "A última mensagem da paciente foi: essa semana não deu.",
+  "A nutri respondeu na hora, com carinho, e deixou a porta aberta.",
+  "Só que a paciente não escreveu mais, e a conversa foi descendo, embaixo de tantas outras.",
+  "A paciente desanimou e parou o plano em silêncio, e o silêncio não avisa.",
+  "Quando a nutri reencontra a conversa, meses depois, a última mensagem da paciente ainda é: essa semana não deu.",
+  "Você também tem esse problema?",
+  "A gente quer resolver isso.",
+  "A gente está chamando poucas nutris pra testar o que estamos construindo.",
+  "Chama a gente no direct."
+ ],
+ "sons": [
+  {
+   "t": 0.0,
+   "f": "ambiente-59350",
+   "g": -34,
+   "fade": 1.5,
+   "d": 38.8,
+   "por": "fundo de consultório, contínuo e baixo"
+  },
+  {
+   "t": 0.05,
+   "f": "impacto-494833",
+   "g": -12,
+   "fade": 0.08,
+   "por": "abre no celular"
+  },
+  {
+   "t": 1.4,
+   "f": "celular-96623",
+   "g": -13,
+   "fade": 0.08,
+   "por": "essa semana não deu"
+  },
+  {
+   "t": 3.74,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"deu\""
+  },
+  {
+   "t": 5.2,
+   "f": "celular-37619",
+   "g": -15,
+   "fade": 0.08,
+   "por": "a nutri responde com carinho"
+  },
+  {
+   "t": 8.14,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"aberta\""
+  },
+  {
+   "t": 8.7,
+   "f": "transicao-561933",
+   "g": -16,
+   "fade": 0.08,
+   "por": "a lista de conversas"
+  },
+  {
+   "t": 9.3,
+   "f": "celular-37619",
+   "g": -18,
+   "fade": 0.08,
+   "por": "outras conversas chegam"
+  },
+  {
+   "t": 10.0,
+   "f": "celular-37619",
+   "g": -19,
+   "fade": 0.08,
+   "por": "e mais uma"
+  },
+  {
+   "t": 12.3,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"descendo\""
+  },
+  {
+   "t": 14.92,
+   "f": "transicao-376875",
+   "g": -16,
+   "fade": 0.08,
+   "por": "corta para o silêncio"
+  },
+  {
+   "t": 17.82,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"silêncio\""
+  },
+  {
+   "t": 20.52,
+   "f": "transicao-383769",
+   "g": -16,
+   "fade": 0.08,
+   "por": "meses depois"
+  },
+  {
+   "t": 23.42,
+   "f": "impacto-291095",
+   "g": -11,
+   "fade": 0.08,
+   "por": "a mesma última mensagem"
+  },
+  {
+   "t": 25.98,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"ainda\""
+  },
+  {
+   "t": 29.98,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"problema\""
+  },
+  {
+   "t": 31.42,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"resolver\""
+  },
+  {
+   "t": 32.28,
+   "f": "transicao-487667",
+   "g": -15,
+   "fade": 0.08,
+   "por": "véu do fecho"
+  },
+  {
+   "t": 33.23,
+   "f": "digitacao-101683",
+   "g": -8,
+   "fade": 0.1,
+   "d": 1.15,
+   "por": "digita Quero testar"
+  },
+  {
+   "t": 33.93,
+   "f": "camera-390310",
+   "g": -12,
+   "fade": 0.08,
+   "por": "logo"
+  },
+  {
+   "t": 34.46,
+   "f": "computador-290204",
+   "g": -12,
+   "fade": 0.08,
+   "por": "enviar no direct"
+  }
+ ]
+}

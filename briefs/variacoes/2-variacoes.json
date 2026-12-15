@@ -1,0 +1,113 @@
+{
+ "fundo": "grao",
+ "slides": [
+  {
+   "t": "lado",
+   "fotos": [
+    {
+     "foto": "assets/acervo/foto/pexels/caderno-anotacao-quadro.jpg",
+     "foco": "45% 50%",
+     "leg": "Na consulta,\nvocê anota tudo."
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/escrita-noite-quadro.jpg",
+     "foco": "55% 50%",
+     "leg": "À noite, tenta\nentender o que anotou."
+    }
+   ]
+  },
+  {
+   "t": "quatro",
+   "unificar": true,
+   "fotos": [
+    {
+     "foto": "assets/acervo/foto/pexels/celular-mensagem-quadro.jpg",
+     "foco": "50% 40%",
+     "leg": "Nas mensagens"
+    },
+    {
+     "foto": "assets/fotos/pexels/8518990.jpg",
+     "foco": "50% 50%",
+     "leg": "No caderno"
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/planilha-laptop-quadro.jpg",
+     "foco": "50% 35%",
+     "leg": "Na planilha"
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/post-its-quadro.jpg",
+     "foco": "50% 45%",
+     "leg": "No post-it"
+    }
+   ]
+  },
+  {
+   "t": "mosaico",
+   "fotos": [
+    {
+     "foto": "assets/acervo/foto/pexels/pratos-mesa-quadro.jpg",
+     "foco": "50% 50%",
+     "leg": "O plano que você montou na terça."
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/prato-maos-quadro.jpg",
+     "foco": "50% 50%",
+     "leg": "O almoço\nde quarta."
+    },
+    {
+     "foto": "assets/fotos/pexels/14909542.jpg",
+     "foco": "50% 50%",
+     "leg": "O jantar\nde sexta."
+    }
+   ]
+  },
+  {
+   "t": "detalhe",
+   "fotos": [
+    {
+     "foto": "assets/fotos/mockups/retorno-caderno.png",
+     "foco": "50% 50%",
+     "leg": "A anotação da consulta de março.",
+     "quadro": [
+      130,
+      251,
+      450,
+      280
+     ]
+    },
+    {
+     "foto": "assets/fotos/mockups/retorno-caderno.png",
+     "foco": "20.6% 55.1%",
+     "zoom": 2.4,
+     "leg": "Em junho, ninguém lembra\no que era fome à t."
+    }
+   ]
+  },
+  {
+   "t": "tres",
+   "unificar": true,
+   "fotos": [
+    {
+     "foto": "assets/acervo/foto/pexels/amanhecer-cortina-quadro.jpg",
+     "foco": "50% 50%",
+     "leg": "7h. O dia\nainda é seu."
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/celular-mensagem-quadro.jpg",
+     "foco": "50% 45%",
+     "leg": "15h. Chegam\nas mensagens."
+    },
+    {
+     "foto": "assets/acervo/foto/pexels/noite-teclado-quadro.jpg",
+     "foco": "55% 50%",
+     "leg": "22h. Falta\no prontuário."
+    }
+   ]
+  }
+ ],
+ "size": [
+  1080,
+  1350
+ ]
+}

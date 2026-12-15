@@ -1,0 +1,71 @@
+{
+  "_sobre": "Manifesto da Cauly (carrossel), pedido do Diego em 02/11 22:55: 5 slides de dor (por que existimos), 1 do que estamos começando, 1 do sonho grande, convite. Modelo 1, degradê escuro, série foto/ia/escuro, uma cena por slide.",
+  "fundo": "grao",
+  "handle": "@caulyapp",
+  "size": [
+    1080,
+    1350
+  ],
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-capa.png",
+      "titulo": "A paciente conta tudo.\nNa hora do plano, cadê?"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-2.png",
+      "a": "A paciente conta **tudo** na consulta.",
+      "b": "A rotina, o que ela evita, o que mudou desde a última vez. Você escuta cada detalhe.",
+      "foco": "50% 70%"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-3.png",
+      "a": "Depois, isso **se espalha.**",
+      "b": "Uma parte no caderno, outra no WhatsApp, outra só na sua memória.",
+      "foco": "50% 70%"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-7.png",
+      "a": "Na hora de prescrever, você **remonta a paciente.**",
+      "b": "Volta nas anotações, procura a conversa e tenta lembrar.",
+      "foco": "50% 70%"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-8.png",
+      "a": "E o plano **demora.**",
+      "b": "Não por falta de cuidado. A informação é que **nunca está à mão.**",
+      "foco": "50% 70%"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-4.png",
+      "a": "Não precisava **ser assim.**",
+      "b": "Cuidar bem não deveria depender de memória. **Por isso existimos.**",
+      "foco": "50% 70%"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-1.png",
+      "a": "O que estamos começando:",
+      "b": "uma **camada de inteligência** que guarda o que a paciente conta e entrega na hora da prescrição.",
+      "foco": "50% 70%"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-5.png",
+      "a": "Nosso **sonho grande:**",
+      "b": "que nenhuma nutricionista prescreva sem conhecer **a paciente inteira.**"
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/escuro/escuro-6.png",
+      "titulo": "Você também sente isso?",
+      "apoio": "A gente está construindo isso com poucas nutricionistas.",
+      "cta": "Quer testar? Chama no direct"
+    }
+  ]
+}

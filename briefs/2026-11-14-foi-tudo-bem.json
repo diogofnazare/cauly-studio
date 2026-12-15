@@ -1,0 +1,75 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2g-v2-s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "No retorno, toda\npaciente me dizia\nque foi tudo bem."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2g-s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "“Foi tudo bem, nutri.”",
+      "fotoB": "assets/acervo/foto/ia/2g-v2-s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E eu seguia a consulta\nacreditando nisso.",
+      "vozA": "outra"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2g-s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "“Ah, nutri, e o fim de semana...”",
+      "fotoB": "assets/acervo/foto/ia/2g-s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "O que importava aparecia\nna porta, já saindo.",
+      "vozA": "outra"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2g-v2-s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Hoje eu não pergunto\ncomo foi a semana.",
+      "fotoB": "assets/acervo/foto/ia/2g-s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Pergunto: qual foi o dia mais\ndifícil da sua semana?"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2g-v2-s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "“Quarta. Cheguei tarde\ne comi o que tinha.”",
+      "fotoB": "assets/acervo/foto/ia/2g-s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Mando essa pergunta na véspera.\nEla chega com a resposta.",
+      "vozA": "outra"
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2g-s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "Quantos retornos\nseus começam com\n“foi tudo bem”?",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "No retorno, quase toda paciente começa com \"foi tudo bem\". O que não foi aparece no fim, com ela já de bolsa no ombro.\n\nUma pergunta mais estreita muda a consulta: qual foi o dia mais difícil da sua semana? Ninguém lembra da semana inteira. Todo mundo lembra de um dia. Mandada na véspera, ela chega com a resposta pensada e o retorno começa pelo que importa.\n\nQuantos retornos seus começam com \"foi tudo bem\"? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#nutricaoclinica",
+      "#consultoriodenutricao",
+      "#atendimentonutricional",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel em que uma nutricionista conta que, no retorno, a paciente sempre dizia que foi tudo bem e só falava do que não foi na porta, saindo. Hoje ela pergunta qual foi o dia mais difícil da semana e manda essa pergunta na véspera. As falas da nutricionista aparecem em amarelo e as da paciente em branco.",
+    "threads": "No retorno, ela sempre diz que foi tudo bem. O que não foi aparece na porta, saindo.\n\nTroquei \"como foi a semana?\" por \"qual foi o dia mais difícil da sua semana?\". Ninguém lembra da semana inteira. Todo mundo lembra de um dia.\n\nQual pergunta abre o seu retorno?",
+    "threads_tag": "Nutricionistas"
+  }
+}

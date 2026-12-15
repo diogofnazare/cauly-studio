@@ -1,0 +1,464 @@
+{
+ "_nota": "Reels p01 (01/11/2026): a paciente escreve no WhatsApp pessoal da nutri, entre família e fotos; responder na hora vira regra e o celular vira consultório. Na Cauly, o WhatsApp do atendimento fica dentro da plataforma, com a conversa ao lado da ficha (demo ~8 s e ~40 s). Motion: tela de bloqueio com notificações, lista de conversas fiel, conversa afundando. Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 29.12,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 2.36,
+   "text": "Nutri, posso comer pão no jantar?"
+  },
+  {
+   "at": 2.64,
+   "end": 7.46,
+   "text": "A mensagem chega no seu WhatsApp pessoal, entre o grupo da família e a foto do sobrinho."
+  },
+  {
+   "at": 7.74,
+   "end": 12.95,
+   "text": "Aí você responde ali mesmo, porque se deixar pra depois, ela some no meio das outras conversas."
+  },
+  {
+   "at": 13.22,
+   "end": 16.89,
+   "text": "E o celular que era seu virou um consultório que não fecha."
+  },
+  {
+   "at": 17.44,
+   "end": 24.06,
+   "text": "Na Cauly, o WhatsApp do atendimento fica dentro da plataforma, com a conversa de cada paciente do lado da ficha dela."
+  },
+  {
+   "at": 24.52,
+   "end": 26.4,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.15,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 0.85,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 1.45,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 2.0,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 2.49,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 3.95,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 5.38,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 6.53,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 7.59,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 8.67,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 9.51,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 10.86,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 11.08,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 11.35,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 11.79,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 12.4,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 13.02,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 17.29,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 24.37,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 24.97,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 25.52,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 25.69,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 25.86,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 26.42,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 27.67,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "cont": true,
+   "wa": {
+    "tela": "bloqueio",
+    "relogio": false,
+    "hora": false,
+    "notifs": [
+     {
+      "nome": "Paula Lima",
+      "txt": "Nutri, posso comer pão no jantar?",
+      "at": 0.15
+     },
+     {
+      "nome": "Família",
+      "txt": "Mãe: quem vem no domingo?",
+      "at": 0.85
+     },
+     {
+      "nome": "Bruna Costa",
+      "txt": "Nutri, e o lanche da tarde?",
+      "at": 1.45
+     },
+     {
+      "nome": "Lu",
+      "txt": "Foto",
+      "at": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "at": 2.54,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 540,
+   "wa": {
+    "tela": "lista",
+    "hora": false,
+    "conversas": [
+     {
+      "nome": "Lu",
+      "prev": "Olha o Theo de bermuda nova",
+      "ic": "foto",
+      "hora": "agora",
+      "n": 3,
+      "at": 6.53
+     },
+     {
+      "nome": "Paula Lima",
+      "prev": "Nutri, posso comer pão no jantar?",
+      "hora": "agora",
+      "n": 1,
+      "at": 3.95
+     },
+     {
+      "nome": "Família",
+      "prev": "Mãe: quem vem no domingo?",
+      "hora": "agora",
+      "n": 12,
+      "at": 5.38
+     },
+     {
+      "nome": "Condomínio",
+      "prev": "Síndico: aviso da água",
+      "hora": "ontem"
+     },
+     {
+      "nome": "Carol",
+      "prev": "Bora no sábado?",
+      "hora": "ontem"
+     }
+    ]
+   }
+  },
+  {
+   "at": 7.64,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paula Lima",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "txt": "Nutri, posso comer pão no jantar?",
+      "h": "agora"
+     },
+     {
+      "me": true,
+      "txt": "Pode sim, uma fatia de pão integral com ovo.",
+      "at": 8.67,
+      "h": "agora",
+      "lido": true
+     }
+    ],
+    "data": "Hoje"
+   },
+   "zoom": [
+    8.87,
+    9.47,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 9.56,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "w": 540,
+   "wa": {
+    "tela": "lista",
+    "hora": false,
+    "conversas": [
+     {
+      "nome": "Paula Lima",
+      "prev": "Nutri, posso comer pão no jantar?",
+      "hora": "agora",
+      "n": 1
+     },
+     {
+      "nome": "Família",
+      "prev": "Tia Rô: e aí, vem ou não?",
+      "hora": "agora",
+      "n": 5,
+      "at": 10.86
+     },
+     {
+      "nome": "Bruna Costa",
+      "prev": "Nutri, e o lanche da tarde?",
+      "hora": "agora",
+      "n": 2,
+      "at": 11.08
+     },
+     {
+      "nome": "Lu",
+      "prev": "Áudio",
+      "ic": "audio",
+      "hora": "agora",
+      "n": 1,
+      "at": 11.35
+     },
+     {
+      "nome": "Renata Dias",
+      "prev": "Te mandei meus exames",
+      "hora": "agora",
+      "n": 1,
+      "at": 11.79
+     },
+     {
+      "nome": "Trabalho",
+      "prev": "Reunião remarcada",
+      "hora": "agora",
+      "n": 3,
+      "at": 12.4
+     }
+    ]
+   }
+  },
+  {
+   "at": 13.07,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "E o celular que era **seu**",
+     "at": 13.22,
+     "size": "med",
+     "y": 660
+    },
+    {
+     "t": "virou um",
+     "at": 14.71,
+     "size": "med",
+     "y": 760
+    },
+    {
+     "t": "**consultório**",
+     "at": 15.27,
+     "size": "big",
+     "y": 850
+    },
+    {
+     "t": "que não fecha.",
+     "at": 16.02,
+     "size": "big",
+     "y": 970
+    }
+   ]
+  },
+  {
+   "at": 17.34,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 9.0,
+   "quadros": [
+    {
+     "at": 17.34,
+     "x": 160,
+     "y": 200,
+     "w": 1100
+    },
+    {
+     "at": 20.9,
+     "x": 600,
+     "y": 200,
+     "w": 1180,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "O WhatsApp do **atendimento**",
+     "at": 17.49,
+     "size": "big",
+     "y": 250,
+     "out": 20.85
+    },
+    {
+     "t": "a conversa do lado **da ficha.**",
+     "at": 21.0,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 20.9,
+     "from": 40.0
+    }
+   ],
+   "speed": 0.5
+  },
+  {
+   "at": 24.42,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 24.97,
+   "tdig": [
+    25.52,
+    26.02
+   ],
+   "tpub": 26.42
+  },
+  {
+   "at": 27.52,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 27.67,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Nutri, posso comer pão no jantar?\n\nA mensagem chega no seu WhatsApp pessoal, entre o grupo da família e a foto do sobrinho. Aí você responde ali mesmo, porque se deixar pra depois ela some no meio das outras conversas. E o celular que era seu virou um consultório que não fecha.\n\nNa Cauly, o WhatsApp do atendimento fica dentro da plataforma, com a conversa de cada paciente do lado da ficha dela. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#rotinadenutricionista",
+   "#consultorionutricional",
+   "#gestaodeconsultorio",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Na tela de bloqueio de um celular chegam notificações misturadas: a paciente pergunta se pode comer pão no jantar, a mãe pergunta quem vem no domingo, outra paciente pergunta do lanche. Na lista do WhatsApp, a conversa da paciente aparece entre o grupo da família e a foto do sobrinho. A nutricionista responde na hora. Depois chegam outras conversas e a da paciente afunda na lista. Frase: e o celular que era seu virou um consultório que não fecha. Na tela da Cauly, a caixa de conversas do atendimento e a conversa ao lado da ficha da paciente, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você usa o seu número pessoal com as pacientes?"
+ }
+}

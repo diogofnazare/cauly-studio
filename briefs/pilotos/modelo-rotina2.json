@@ -1,0 +1,1023 @@
+{
+ "dur": 31.4,
+ "poster": 3.77,
+ "tema": "escuro",
+ "cy": 1100,
+ "legendaEstilo": "cinetica",
+ "raio": 40,
+ "veu": 0.95,
+ "appsCor": true,
+ "pulsos": "acento",
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 420,
+   "z": 1.0
+  },
+  {
+   "t": 1.97,
+   "x": 0,
+   "y": 420,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 2.52,
+   "x": 0,
+   "y": 1322,
+   "z": 1.0
+  },
+  {
+   "t": 6.7,
+   "x": 0,
+   "y": 1322,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 7.25,
+   "x": 0,
+   "y": 2225,
+   "z": 1.0
+  },
+  {
+   "t": 11.08,
+   "x": 0,
+   "y": 2225,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 11.63,
+   "x": 0,
+   "y": 3102,
+   "z": 1.0
+  },
+  {
+   "t": 13.91,
+   "x": 0,
+   "y": 3102,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 14.46,
+   "x": 0,
+   "y": 3980,
+   "z": 1.0
+  },
+  {
+   "t": 15.16,
+   "x": 0,
+   "y": 3980,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 15.71,
+   "x": 0,
+   "y": 5080,
+   "z": 1.0
+  },
+  {
+   "t": 19.88,
+   "x": 0,
+   "y": 5080,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 20.43,
+   "x": 0,
+   "y": 6180,
+   "z": 1.0
+  },
+  {
+   "t": 21.43,
+   "x": 0,
+   "y": 6180,
+   "z": 1.04,
+   "curva": "out"
+  },
+  {
+   "t": 21.98,
+   "x": 0,
+   "y": 6240,
+   "z": 1.0
+  },
+  {
+   "t": 25.44,
+   "x": 0,
+   "y": 6240,
+   "z": 1.04,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [],
+ "rede": [
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/rotina/consulta-manha.webm",
+   "x": -456,
+   "y": 0,
+   "w": 912,
+   "h": 900,
+   "at": -1,
+   "kb": [
+    1.0,
+    1.08
+   ],
+   "cap": "{ico:sun} 08:00 · consulta da paciente",
+   "capAt": 0.95
+  },
+  {
+   "tipo": "agenda",
+   "x": -456,
+   "y": 1100,
+   "w": 912,
+   "ico": "calendar-days",
+   "t": "Hoje",
+   "s": "agenda da nutri",
+   "at": 2.47,
+   "linhas": [
+    {
+     "ico": "sun",
+     "txt": "08:00 · a paciente",
+     "ac": true,
+     "at": 2.67
+    },
+    {
+     "ico": "user",
+     "txt": "10:00 · consulta",
+     "at": 5.49
+    },
+    {
+     "ico": "user",
+     "txt": "14:00 · retorno",
+     "at": 5.67
+    },
+    {
+     "ico": "user",
+     "txt": "17:00 · consulta",
+     "at": 5.8500000000000005
+    },
+    {
+     "ico": "moon",
+     "txt": "21:00 · plano da paciente",
+     "cls": "noite",
+     "at": 3.37,
+     "pisca": [
+      [
+       3.67,
+       5.29
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/rotina/mao-anota.webm",
+   "x": -456,
+   "y": 1805,
+   "w": 912,
+   "h": 900,
+   "at": 7.2,
+   "kb": [
+    1.0,
+    1.1
+   ],
+   "cap": "{ico:pencil-line} entre uma consulta e outra",
+   "capAt": 8.0
+  },
+  {
+   "tipo": "ficha",
+   "x": -456,
+   "y": 2905,
+   "w": 912,
+   "ico": "clipboard-list",
+   "t": "Ficha",
+   "s": "o essencial",
+   "at": 11.58,
+   "linhas": [
+    {
+     "l": "queixa",
+     "v": "cansaço à tarde",
+     "at": 11.780000000000001
+    },
+    {
+     "l": "objetivo",
+     "v": "emagrecer",
+     "at": 11.98
+    },
+    {
+     "l": "jantar",
+     "v": "?",
+     "cls": "mut",
+     "at": 12.780000000000001,
+     "pisca": [
+      [
+       12.98,
+       14.71
+      ]
+     ]
+    },
+    {
+     "l": "treino",
+     "v": "?",
+     "cls": "mut",
+     "at": 12.98,
+     "pisca": [
+      [
+       13.180000000000001,
+       14.71
+      ]
+     ]
+    },
+    {
+     "l": "rotina",
+     "v": "?",
+     "cls": "mut",
+     "at": 13.180000000000001,
+     "pisca": [
+      [
+       13.38,
+       14.71
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/rotina/noite-notebook.webm",
+   "x": -456,
+   "y": 3560.0,
+   "w": 912,
+   "h": 900,
+   "at": 14.41,
+   "kb": [
+    1.0,
+    1.06
+   ],
+   "cap": "{ico:moon} 21:00",
+   "capAt": 15.010000000000002
+  },
+  {
+   "tipo": "documento",
+   "x": -456,
+   "y": 4660.0,
+   "w": 912,
+   "h": 900,
+   "at": 15.91,
+   "refeicoes": [
+    {
+     "h": "07:30",
+     "nome": "Café da manhã",
+     "ico": "coffee",
+     "kcal": "380 kcal",
+     "at": 16.11,
+     "itens": [
+      {
+       "a": "Pão integral",
+       "q": "50 g",
+       "c": "2 fatias"
+      }
+     ]
+    },
+    {
+     "h": "?",
+     "nome": "Pré-treino",
+     "ico": "dumbbell",
+     "kcal": "",
+     "at": 16.51,
+     "itens": [
+      {
+       "a": "horário?",
+       "q": "?",
+       "c": "?",
+       "hl": [
+        18.68,
+        20.38
+       ]
+      }
+     ]
+    },
+    {
+     "h": "?",
+     "nome": "Jantar",
+     "ico": "moon",
+     "kcal": "",
+     "at": 16.91,
+     "itens": [
+      {
+       "a": "o que ela janta?",
+       "q": "?",
+       "c": "?",
+       "hl": [
+        18.98,
+        20.38
+       ]
+      }
+     ]
+    }
+   ],
+   "paciente": "Paciente · 34 anos",
+   "entregue": "Montado às 21:00, de memória"
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/foto/pexels/rotina/plano-na-consulta.jpg",
+   "x": -456,
+   "y": 5760.0,
+   "w": 912,
+   "h": 900,
+   "at": 20.38,
+   "kb": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "queixa: cansaço",
+   "x": -416,
+   "y": 1865,
+   "at": 9.1,
+   "claro": true
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "objetivo: emagrecer",
+   "x": -416,
+   "y": 1955,
+   "at": 9.7,
+   "claro": true
+  },
+  {
+   "tipo": "marca",
+   "forma": "circulo",
+   "x": -234,
+   "y": 6120.0,
+   "w": 426,
+   "h": 470,
+   "at": 21.58
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:sun} o plano sai na consulta",
+   "x": -220,
+   "y": 6700.0,
+   "at": 22.18
+  }
+ ],
+ "video": false,
+ "linhas": [
+  {
+   "pts": [
+    [
+     -20,
+     6594.0
+    ],
+    [
+     -20,
+     6700.0
+    ]
+   ],
+   "at": 21.88,
+   "dur": 0.35,
+   "ponto": false
+  }
+ ],
+ "legenda": [
+  {
+   "t": 0.25,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 0.56,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 0.87,
+   "w": "saiu",
+   "tam": "p"
+  },
+  {
+   "t": 1.18,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 1.49,
+   "w": "consulta",
+   "tam": "g"
+  },
+  {
+   "t": 1.8,
+   "w": "de",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 2.11,
+   "w": "manhã.",
+   "tam": "x"
+  },
+  {
+   "t": 2.77,
+   "w": "O",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 3.08,
+   "w": "plano",
+   "tam": "g"
+  },
+  {
+   "t": 3.39,
+   "w": "dela",
+   "tam": "p"
+  },
+  {
+   "t": 3.7,
+   "w": "ficou",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 4.01,
+   "w": "para",
+   "tam": "p"
+  },
+  {
+   "t": 4.32,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 4.63,
+   "w": "noite.",
+   "tam": "x"
+  },
+  {
+   "t": 5.29,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 5.6,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 5.91,
+   "w": "atendeu",
+   "tam": "p"
+  },
+  {
+   "t": 6.22,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 6.53,
+   "w": "dia",
+   "tam": "g"
+  },
+  {
+   "t": 6.84,
+   "w": "inteiro,",
+   "tam": "x"
+  },
+  {
+   "t": 7.5,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 7.81,
+   "w": "entre",
+   "tam": "p"
+  },
+  {
+   "t": 8.12,
+   "w": "uma",
+   "tam": "p"
+  },
+  {
+   "t": 8.43,
+   "w": "consulta",
+   "tam": "p"
+  },
+  {
+   "t": 8.74,
+   "w": "e",
+   "tam": "p"
+  },
+  {
+   "t": 9.05,
+   "w": "outra",
+   "tam": "p"
+  },
+  {
+   "t": 9.36,
+   "w": "só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 9.67,
+   "w": "deu",
+   "tam": "p"
+  },
+  {
+   "t": 9.98,
+   "w": "tempo",
+   "tam": "g"
+  },
+  {
+   "t": 10.29,
+   "w": "de",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 10.6,
+   "w": "anotar",
+   "tam": "p"
+  },
+  {
+   "t": 10.91,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 11.22,
+   "w": "essencial.",
+   "tam": "x"
+  },
+  {
+   "t": 11.88,
+   "w": "Só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 12.19,
+   "w": "que,",
+   "tam": "p"
+  },
+  {
+   "t": 12.5,
+   "w": "à",
+   "tam": "p"
+  },
+  {
+   "t": 12.81,
+   "w": "noite,",
+   "tam": "g"
+  },
+  {
+   "t": 13.12,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 13.43,
+   "w": "essencial",
+   "tam": "p"
+  },
+  {
+   "t": 13.74,
+   "w": "não",
+   "tam": "x"
+  },
+  {
+   "t": 14.05,
+   "w": "basta.",
+   "tam": "x"
+  },
+  {
+   "t": 14.71,
+   "w": "Aí",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 15.02,
+   "w": "ela",
+   "tam": "p"
+  },
+  {
+   "t": 15.33,
+   "w": "monta",
+   "tam": "p"
+  },
+  {
+   "t": 15.64,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 15.95,
+   "w": "plano",
+   "tam": "g"
+  },
+  {
+   "t": 16.26,
+   "w": "tentando",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 16.57,
+   "w": "lembrar",
+   "tam": "x"
+  },
+  {
+   "t": 16.88,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 17.19,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 17.5,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 17.81,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 18.12,
+   "w": "contou.",
+   "tam": "p"
+  },
+  {
+   "t": 18.78,
+   "w": "Você",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 19.09,
+   "w": "também",
+   "tam": "p"
+  },
+  {
+   "t": 19.4,
+   "w": "passa",
+   "tam": "p"
+  },
+  {
+   "t": 19.71,
+   "w": "por",
+   "tam": "p"
+  },
+  {
+   "t": 20.02,
+   "w": "isso?",
+   "tam": "x"
+  },
+  {
+   "t": 20.68,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 20.99,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 21.3,
+   "w": "quer",
+   "tam": "p"
+  },
+  {
+   "t": 21.61,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 21.92,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 22.23,
+   "w": "plano",
+   "tam": "g"
+  },
+  {
+   "t": 22.54,
+   "w": "saia",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 22.85,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 23.16,
+   "w": "dia",
+   "tam": "x"
+  },
+  {
+   "t": 23.47,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 23.78,
+   "w": "consulta.",
+   "tam": "g"
+  },
+  {
+   "t": 24.44,
+   "w": "Poucas",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 24.75,
+   "w": "nutris",
+   "tam": "p"
+  },
+  {
+   "t": 25.06,
+   "w": "vão",
+   "tam": "p"
+  },
+  {
+   "t": 25.37,
+   "w": "testar",
+   "tam": "g"
+  },
+  {
+   "t": 25.68,
+   "w": "primeiro.",
+   "tam": "g"
+  },
+  {
+   "t": 26.34,
+   "w": "Comenta",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 26.65,
+   "w": "ROTINA",
+   "tam": "x"
+  },
+  {
+   "t": 26.96,
+   "w": "e",
+   "tam": "p"
+  },
+  {
+   "t": 27.27,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 27.58,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 27.89,
+   "w": "te",
+   "tam": "p"
+  },
+  {
+   "t": 28.2,
+   "w": "chama.",
+   "tam": "p"
+  }
+ ],
+ "cta": {
+  "at": 25.44,
+  "palavra": "ROTINA"
+ },
+ "linguagem": "rotina2",
+ "sons": [
+  {
+   "t": 0.0,
+   "f": "ambiente-59350",
+   "g": -33,
+   "fade": 1.5,
+   "d": 31.4,
+   "por": "fundo de consultório, contínuo e baixo"
+  },
+  {
+   "t": 0.05,
+   "f": "impacto-494833",
+   "g": -12,
+   "fade": 0.08,
+   "por": "abre na consulta de manhã"
+  },
+  {
+   "t": 2.09,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"manhã\""
+  },
+  {
+   "t": 2.52,
+   "f": "transicao-561933",
+   "g": -16,
+   "fade": 0.08,
+   "por": "corta para a agenda"
+  },
+  {
+   "t": 3.37,
+   "f": "impacto-291095",
+   "g": -11,
+   "fade": 0.08,
+   "por": "o plano vai para as 21:00"
+  },
+  {
+   "t": 4.61,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"noite\""
+  },
+  {
+   "t": 5.49,
+   "f": "texto-88047",
+   "g": -17,
+   "fade": 0.08,
+   "por": "a agenda enche"
+  },
+  {
+   "t": 6.82,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"inteiro\""
+  },
+  {
+   "t": 7.25,
+   "f": "transicao-383769",
+   "g": -16,
+   "fade": 0.08,
+   "por": "corta para a mão anotando"
+  },
+  {
+   "t": 9.1,
+   "f": "escrita-84424",
+   "g": -12,
+   "fade": 0.15,
+   "d": 0.9,
+   "por": "anota o essencial"
+  },
+  {
+   "t": 11.2,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"essencial\""
+  },
+  {
+   "t": 11.63,
+   "f": "transicao-561933",
+   "g": -17,
+   "fade": 0.08,
+   "por": "a ficha à noite"
+  },
+  {
+   "t": 12.78,
+   "f": "texto-515668",
+   "g": -15,
+   "fade": 0.08,
+   "por": "o que não foi anotado"
+  },
+  {
+   "t": 13.72,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"não\""
+  },
+  {
+   "t": 14.46,
+   "f": "transicao-376875",
+   "g": -16,
+   "fade": 0.08,
+   "por": "ela no notebook à noite"
+  },
+  {
+   "t": 16.01,
+   "f": "objeto-102967",
+   "g": -13,
+   "fade": 0.2,
+   "d": 1.1,
+   "por": "monta o plano"
+  },
+  {
+   "t": 16.55,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"lembrar\""
+  },
+  {
+   "t": 18.68,
+   "f": "erro-126627",
+   "g": -19,
+   "fade": 0.08,
+   "por": "o plano com buracos"
+  },
+  {
+   "t": 20.0,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"isso\""
+  },
+  {
+   "t": 20.43,
+   "f": "transicao-383769",
+   "g": -16,
+   "fade": 0.08,
+   "por": "corta para a consulta"
+  },
+  {
+   "t": 21.58,
+   "f": "escrita-84424",
+   "g": -14,
+   "fade": 0.1,
+   "d": 0.5,
+   "por": "circula o plano na consulta"
+  },
+  {
+   "t": 22.18,
+   "f": "destaque-487898",
+   "g": -15,
+   "fade": 0.08,
+   "por": "o plano sai no mesmo dia"
+  },
+  {
+   "t": 23.14,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"dia\""
+  },
+  {
+   "t": 25.39,
+   "f": "transicao-487667",
+   "g": -15,
+   "fade": 0.08,
+   "por": "véu do fecho"
+  },
+  {
+   "t": 26.34,
+   "f": "digitacao-101683",
+   "g": -8,
+   "fade": 0.1,
+   "d": 0.75,
+   "por": "digita ROTINA"
+  },
+  {
+   "t": 27.03,
+   "f": "computador-290204",
+   "g": -12,
+   "fade": 0.08,
+   "por": "publicar"
+  },
+  {
+   "t": 27.04,
+   "f": "camera-390310",
+   "g": -12,
+   "fade": 0.08,
+   "por": "logo"
+  }
+ ]
+}

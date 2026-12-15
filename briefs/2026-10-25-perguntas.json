@@ -1,0 +1,76 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/chatgpt/perguntas-13-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Você faz as perguntas certas\npara o seu paciente?"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/perguntas-01-n.jpg",
+      "focoA": "50% 40%",
+      "a": "E como foi esse mês com o plano?",
+      "fotoB": "assets/acervo/foto/chatgpt/perguntas-02-p.jpg",
+      "focoB": "50% 40%",
+      "b": "Ah, durante a semana até que vai bem, sabe? O problema é sábado e domingo."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/perguntas-03-n.jpg",
+      "focoA": "50% 40%",
+      "a": "O que acontece no sábado?",
+      "fotoB": "assets/acervo/foto/chatgpt/perguntas-04-p.jpg",
+      "focoB": "50% 40%",
+      "b": "Sempre tem um churrasco, um aniversário… aí eu já chuto o balde."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/perguntas-05-n.jpg",
+      "focoA": "50% 40%",
+      "a": "E quando você chuta o balde, o que passa na sua cabeça?",
+      "fotoB": "assets/acervo/foto/chatgpt/perguntas-06-p.jpg",
+      "focoB": "50% 40%",
+      "b": "Ah, que já estraguei mesmo. Então como tudo e segunda eu recomeço."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/perguntas-07-n.jpg",
+      "focoA": "50% 40%",
+      "a": "E na segunda, como você está?",
+      "fotoB": "assets/acervo/foto/chatgpt/perguntas-08-p.jpg",
+      "focoB": "50% 40%",
+      "b": "Culpada. Aí eu como menos pra compensar."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/perguntas-09-n.jpg",
+      "focoA": "50% 40%",
+      "a": "Se um pedaço de picanha não estragasse nada, você ainda chutaria o balde?",
+      "fotoB": "assets/acervo/foto/chatgpt/perguntas-10-p.jpg",
+      "focoB": "50% 40%",
+      "b": "…Acho que não. Eu como tudo porque acho que já perdi."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/perguntas-11-n.jpg",
+      "focoA": "50% 40%",
+      "a": "Ótimo. Então vamos reestruturar: o churrasco de sábado entra no seu plano.",
+      "fotoB": "assets/acervo/foto/chatgpt/perguntas-12-p.jpg",
+      "focoB": "50% 40%",
+      "b": "Sério? Achei que você ia me mandar cortar."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/chatgpt/perguntas-12-p.jpg",
+      "foco": "50% 40%",
+      "titulo": "Boas perguntas colhem\no que você precisa saber.",
+      "cta": "Salve para a próxima consulta"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}

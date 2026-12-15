@@ -1,0 +1,47 @@
+{
+ "fundo": "grao",
+ "slides": [
+  {
+   "t": "capa",
+   "foto": "assets/acervo/foto/pexels/9580577.jpg",
+   "foco": "88% 50%",
+   "titulo": "Eu contei que trabalho de noite.",
+   "sub": "Ela anotou. Eu vi."
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/10466263.jpg",
+   "foco": "35% 50%",
+   "a": "Contei também que não tomo **leite** desde criança.",
+   "b": "E que almoço no carro, entre um compromisso e outro."
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/15774255.jpg",
+   "foco": "40% 50%",
+   "a": "O plano chegou bonito, feito com carinho.",
+   "b": "Com café da manhã cedo e **almoço à mesa.**"
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/2168382.jpg",
+   "foco": "55% 50%",
+   "a": "Não foi descuido.",
+   "b": "Era muita paciente, muita conversa, muito detalhe pra caber na **memória.**"
+  },
+  {
+   "t": "legenda",
+   "foto": "assets/acervo/foto/pexels/28536450.jpg",
+   "foco": "100% 50%",
+   "a": "Toda paciente quer ser lembrada **por inteiro.**",
+   "b": "Toda nutri quer conseguir isso."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/acervo/foto/pexels/12940622.jpg",
+   "titulo": "Você também tem esse problema?",
+   "apoio": "A gente quer resolver isso. E está testando o que está construindo com poucas nutricionistas.",
+   "cta": "Quer testar? Chama a gente no direct"
+  }
+ ]
+}

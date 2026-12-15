@@ -1,0 +1,182 @@
+<title>Banca de ganchos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: uma coluna de leitura; cada gancho aparece como mini capa noite (como sai no feed) ao lado do voto. */
+:root {
+  --bg: #f4f3ee; --surface: #ffffff; --ink: #1c1d1a; --muted: #6b6e66; --line: #dcdcd3;
+  --noite: #151614; --papel: #f7f6f1; --acc: #8fae7e; --acc-ink: #3f5a34;
+  --bom: #2f7a3f; --bom-bg: #e2f0e2; --ruim: #a83a2c; --ruim-bg: #f6e2de;
+  --serif: "DM Serif Display", Georgia, serif; --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121311; --surface: #1b1c19; --ink: #ecebe5; --muted: #9a9d94; --line: #2c2e29;
+  --acc-ink: #b9d2aa; --bom: #8fd19a; --bom-bg: #1f3323; --ruim: #f0a092; --ruim-bg: #3a201c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121311; --surface: #1b1c19; --ink: #ecebe5; --muted: #9a9d94; --line: #2c2e29;
+  --acc-ink: #b9d2aa; --bom: #8fd19a; --bom-bg: #1f3323; --ruim: #f0a092; --ruim-bg: #3a201c; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 400 40px/1.1 var(--serif); margin: 0 0 8px; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 62ch; margin: 0 0 20px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.conta { font-variant-numeric: tabular-nums; font-weight: 600; }
+.conta .b { color: var(--bom); } .conta .r { color: var(--ruim); }
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.filtros button { font: 500 13px var(--sans); border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.filtros button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.status { font-size: 13px; color: var(--muted); width: 100%; }
+.lista { display: grid; gap: 14px; }
+.g { display: grid; grid-template-columns: 200px 1fr; gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.g.bom { border-color: var(--bom); } .g.ruim { border-color: var(--ruim); }
+.capa { aspect-ratio: 4 / 5; max-width: 100%; background: radial-gradient(ellipse 70% 55% at 50% 48%, #2a2c28 0%, var(--noite) 100%); border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 14px; text-align: center; color: var(--papel); font: 400 21px/1.08 var(--serif); text-wrap: balance; }
+.capa em { font-style: normal; color: #c9dcbc; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.info { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.meta span { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; color: var(--muted); }
+.meta .n { font-weight: 700; color: var(--ink); }
+.historia { color: var(--muted); font-size: 14px; margin: 0; }
+.votos { display: flex; gap: 8px; flex-wrap: wrap; }
+.votos button { font: 600 14px var(--sans); border-radius: 8px; padding: 8px 16px; cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.votos .vb[aria-pressed="true"] { background: var(--bom-bg); border-color: var(--bom); color: var(--bom); }
+.votos .vr[aria-pressed="true"] { background: var(--ruim-bg); border-color: var(--ruim); color: var(--ruim); }
+.votos button:focus-visible, .filtros button:focus-visible, textarea:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+textarea { font: 14px/1.4 var(--sans); width: 100%; box-sizing: border-box; min-height: 40px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); color: var(--ink); }
+.salvo { font-size: 12px; color: var(--muted); min-height: 16px; }
+@media (max-width: 560px) { .g { grid-template-columns: 1fr; } .capa { max-width: 260px; } .filtros { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <h1>Banca de ganchos · rodada 1</h1>
+  <p class="lead">Cinquenta capas, cada uma de no máximo três linhas, de 17 histórias reais das calls e do direct. Marque bom ou ruim e, se quiser, diga por quê numa linha. Seus votos ficam salvos aqui e eu leio todos para montar a rodada 2.</p>
+  <div class="bar">
+    <span class="conta" id="conta">0 de 50 votados</span>
+    <div class="filtros" role="group" aria-label="Filtrar">
+      <button data-f="todos" aria-pressed="true">Todos</button>
+      <button data-f="sem" aria-pressed="false">Sem voto</button>
+      <button data-f="bom" aria-pressed="false">Bons</button>
+      <button data-f="ruim" aria-pressed="false">Ruins</button>
+    </div>
+    <span class="status" id="status">Conectando para salvar os votos...</span>
+  </div>
+  <div class="lista" id="lista"></div>
+</div>
+
+<script>
+const RODADA = 1;
+const H = [
+ ["Questionário", "A tensão", "“Não tomo nada.”\nAté a *consulta.*", "O questionário volta com “não tomo nada” e o remédio aparece no meio da consulta (C03)."],
+ ["Questionário", "Contradição", "O questionário dizia uma coisa.\nA paciente, *outra.*", "C03"],
+ ["Questionário", "Perda concreta", "O remédio apareceu\ndepois do *plano pronto.*", "C03, C04"],
+ ["Retorno de um ano", "Lacuna", "Ela voltou depois de um ano.\nVocê lembra *de quê?*", "A paciente que não volta há um ano marca retorno e você abre aba por aba (C01)."],
+ ["Retorno de um ano", "Cena", "Um ano depois,\nela marcou *retorno.*", "C01"],
+ ["Retorno de um ano", "Espelho", "Ela lembra de tudo que te contou.\nE *você?*", "C01; risco de soar como cobrança"],
+ ["Espalhado", "Tensão", "Você sabe tudo da paciente.\nEm *seis lugares.*", "WhatsApp, PDF, formulário, Word, caderno (C02)."],
+ ["Espalhado", "Cena", "Metade no WhatsApp.\nMetade no *caderno.*", "C02"],
+ ["Espalhado", "Pergunta", "A anamnese dela\nestá em *quantas abas?*", "C02, V02"],
+ ["Intolerância", "Contradição", "O plano estava certo.\nCom o que *você sabia.*", "Já esqueceu uma intolerância na hora de prescrever; culpa no lugar onde a informação estava (C04)."],
+ ["Intolerância", "Perda concreta", "Ela tinha contado.\nSó não estava *no lugar certo.*", "C04"],
+ ["Intolerância", "Cena", "A intolerância estava anotada.\nEm *outra página.*", "C04"],
+ ["Olhar ou digitar", "Tensão", "Olhar para ela\nou anotar o que *ela diz?*", "Quer olhar para a paciente, não para a tela (C05, C38)."],
+ ["Olhar ou digitar", "Cena", "Ela contou a parte difícil.\nVocê estava *digitando.*", "C05, C38; risco de culpa"],
+ ["Olhar ou digitar", "Perda concreta", "A melhor parte da consulta\nvocê viu *pela tela.*", "C38"],
+ ["Gravar a consulta", "Contradição", "Você gravou a consulta inteira.\nE voltou a *digitar.*", "Gravou e voltou a digitar: o texto bruto não ajuda (C06)."],
+ ["Gravar a consulta", "Perda concreta", "Uma hora de áudio.\nNenhuma linha *para o plano.*", "C06"],
+ ["Retorno esquecido", "Número da cena", "O retorno era em 40 dias.\nJá faz *90.*", "O retorno cai no esquecimento por três ou quatro meses (C07)."],
+ ["Retorno esquecido", "Contradição", "Ela não desmarcou.\nSó *não voltou.*", "C07, C08"],
+ ["Retorno esquecido", "Cena", "Ninguém marcou\no retorno *dela.*", "C07, C24"],
+ ["Desanimou e parou", "Contradição (tipo aprovado)", "O plano estava perfeito.\nEla parou na *primeira semana.*", "A paciente desanima e para e ninguém percebe a tempo (C10)."],
+ ["Desanimou e parou", "Perda concreta", "Ela parou na segunda semana.\nVocê soube *no retorno.*", "C10"],
+ ["Desanimou e parou", "Lacuna", "Ela desanimou numa quarta.\nO retorno era *em dois meses.*", "C10, C34"],
+ ["IA genérica", "Cena", "A IA sugeriu sardinha\nno *café da manhã.*", "O ChatGPT sugeriu sardinha no café: cálculo certo, paciente errada (C11)."],
+ ["IA genérica", "Contradição", "A IA acertou o cálculo.\nE errou *a paciente.*", "C11"],
+ ["Contar de novo", "Fala da paciente", "“Mas eu já te falei isso.”", "Você reescreve o que a paciente já contou, a cada consulta (C14). Fala da paciente inferida, confirmar."],
+ ["Contar de novo", "Número da cena", "Terceira consulta.\nTerceira vez que ela *conta a rotina.*", "C14"],
+ ["Contradições", "Lista", "Quer secar. Não come verdura.\nNão toma *café da manhã.*", "A paciente chega cheia de contradições e o plano precisa caber em todas (C17)."],
+ ["Contradições", "Tensão", "Tudo o que ela pediu\nnão cabia no *mesmo plano.*", "C17"],
+ ["Mensagem dela", "Tensão", "A paciente precisava ouvir de você.\nA mensagem *não saiu.*", "A mensagem tem que sair dela, não de robô (C23, C34)."],
+ ["Mensagem dela", "Contradição", "Ela não queria um lembrete.\nQueria *você.*", "C22, C23"],
+ ["Plano que termina", "Perda concreta", "O acompanhamento acabou.\n*Ninguém percebeu.*", "O plano de seis meses termina e ninguém renova (C25)."],
+ ["Plano que termina", "Número da cena", "Seis meses de plano.\nNenhuma *renovação.*", "C25"],
+ ["Entre as consultas", "Tensão", "A consulta é a cada dois meses.\nO resto acontece *no WhatsApp.*", "O que ela vive entre as consultas é o que mais importa (C09, C34)."],
+ ["Entre as consultas", "Pergunta", "O que mudou com ela\nentre uma consulta *e outra?*", "C34"],
+ ["Entre as consultas", "Perda concreta", "Ela teve uma semana difícil.\nVocê soube *no retorno.*", "C34"],
+ ["Véspera do retorno", "Lacuna", "Amanhã ela volta.\nO que ela contou *da última vez?*", "Prepara o retorno de memória, no fim do dia (C18)."],
+ ["Véspera do retorno", "Dar nome", "Na véspera do retorno,\nvocê monta a paciente *de novo.*", "C18, C02"],
+ ["O que ela falou no fim", "Fala da paciente (a sua)", "“Nem sei se importa.”\n*Importava.*", "A paciente conta o mais importante na saída (carrossel atual)."],
+ ["O que ela falou no fim", "Cena (a sua)", "O mais importante\nela contou *na saída.*", "Carrossel atual"],
+ ["O que ela falou no fim", "Fala da paciente", "“Ah, esqueci de te falar...”", "Carrossel atual"],
+ ["Substituições", "Fala da paciente", "“Posso trocar o arroz?”\nA lista *não sabia.*", "Substituições: lista engessada, ajuste à mão (C15)."],
+ ["Substituições", "Contradição", "A substituição estava certa.\nPara *outra paciente.*", "C15"],
+ ["Pertencimento", "Se você já...", "Se você já pediu para a paciente\ncontar *tudo de novo.*", "Tipo 15, pertencimento (C14)"],
+ ["Pertencimento", "Você que...", "Você que anota no caderno\ne passa *a limpo depois.*", "Pertencimento (C02, C05)"],
+ ["Pertencimento", "Se você já...", "Se o seu retorno começa\nabrindo o *WhatsApp dela.*", "Pertencimento (C01, C02)"],
+ ["Pergunta direta", "Pergunta", "Onde está o que a sua\núltima paciente *contou?*", "C02, C18"],
+ ["Pergunta direta", "Pergunta", "Qual paciente você\nnão vê há *três meses?*", "C07, C24"],
+ ["Dar nome", "Dar nome", "A paciente do questionário\ne a paciente *da consulta.*", "C03"],
+ ["Dar nome", "Dar nome", "O minuto *da porta.*", "Nome para o fenômeno da saída (carrossel atual)"]
+];
+const ID = (i) => `r${RODADA}-${String(i + 1).padStart(2, "0")}`;
+const votos = {}; let db = null, filtro = "todos";
+const esc = (t) => t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const capaHtml = (t) => esc(t).replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
+const lista = document.getElementById("lista");
+
+H.forEach(([hist, lente, capa, nota], i) => {
+  const id = ID(i);
+  const art = document.createElement("article"); art.className = "g"; art.dataset.id = id;
+  art.innerHTML = `<div class="capa" aria-label="Capa">${capaHtml(capa)}</div>
+  <div class="info">
+    <div class="meta"><span class="n">${i + 1}</span><span>${esc(hist)}</span><span>${esc(lente)}</span></div>
+    <p class="historia">${esc(nota)}</p>
+    <div class="votos"><button class="vb" aria-pressed="false" id="b-${id}">Bom</button><button class="vr" aria-pressed="false" id="r-${id}">Ruim</button></div>
+    <textarea id="n-${id}" placeholder="Por quê? (opcional)" rows="1"></textarea>
+    <div class="salvo" id="s-${id}"></div>
+  </div>`;
+  lista.appendChild(art);
+  art.querySelector(".vb").onclick = () => votar(id, i, votos[id]?.voto === "bom" ? null : "bom");
+  art.querySelector(".vr").onclick = () => votar(id, i, votos[id]?.voto === "ruim" ? null : "ruim");
+  art.querySelector("textarea").addEventListener("change", (e) => salvar(id, i, { nota: e.target.value.trim() }));
+});
+
+function pinta() {
+  let b = 0, r = 0;
+  document.querySelectorAll(".g").forEach((art) => {
+    const v = votos[art.dataset.id] || {};
+    art.classList.toggle("bom", v.voto === "bom"); art.classList.toggle("ruim", v.voto === "ruim");
+    art.querySelector(".vb").setAttribute("aria-pressed", v.voto === "bom"); art.querySelector(".vr").setAttribute("aria-pressed", v.voto === "ruim");
+    const ta = art.querySelector("textarea"); if (document.activeElement !== ta && v.nota != null) ta.value = v.nota;
+    if (v.voto === "bom") b++; if (v.voto === "ruim") r++;
+    art.hidden = !(filtro === "todos" || (filtro === "sem" && !v.voto) || filtro === v.voto);
+  });
+  document.getElementById("conta").innerHTML = `${b + r} de ${H.length} votados · <span class="b">${b} bons</span> · <span class="r">${r} ruins</span>`;
+}
+document.querySelectorAll(".filtros button").forEach((bt) => bt.onclick = () => {
+  filtro = bt.dataset.f; document.querySelectorAll(".filtros button").forEach((x) => x.setAttribute("aria-pressed", x === bt)); pinta();
+});
+
+async function salvar(id, i, patch) {
+  votos[id] = { ...(votos[id] || {}), ...patch }; pinta();
+  const s = document.getElementById("s-" + id);
+  if (!db) { s.textContent = "Não deu para salvar: abra a página logado no claude.ai."; return; }
+  const [hist, lente, capa] = H[i];
+  try { await db.collection("votos").doc(id).set({ rodada: RODADA, n: i + 1, historia: hist, lente, capa, voto: votos[id].voto || null, nota: votos[id].nota || "" }); s.textContent = "Salvo"; }
+  catch (e) { s.textContent = "Não salvou (" + (e?.code || "erro") + "). Tente de novo."; }
+}
+const votar = (id, i, voto) => salvar(id, i, { voto });
+pinta();
+
+(async () => {
+  const st = document.getElementById("status");
+  db = await (window.claude?.use ? window.claude.use("db") : null);
+  if (!db) { st.textContent = "Os votos só ficam salvos com a página aberta no claude.ai, logado."; return; }
+  const timer = setTimeout(() => { st.textContent = "Ainda carregando os votos salvos..."; }, 10000);
+  db.collection("votos").where("rodada", "==", RODADA).onSnapshot((snap) => {
+    if (!snap.metadata?.fromCache) clearTimeout(timer);
+    snap.docs.forEach((d) => { const x = d.data(); votos[d.id] = { voto: x.voto, nota: x.nota }; });
+    st.textContent = "Votos salvos automaticamente."; pinta();
+  }, (e) => { clearTimeout(timer); st.textContent = "Não consegui ler os votos salvos (" + (e?.code || "erro") + ")."; });
+})();
+</script>

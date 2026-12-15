@@ -1,0 +1,43 @@
+catiasouza.nutri|Catia Souza|7|6|ela|2026-11-10|reuniao_marcada|Quer sim; reunião 11/11 10h30, convite enviado ao e-mail, ela respondeu "até amanhã"
+nutri.leticiafs|Leticia|11|6|nos|2026-11-10|reuniao_marcada,interessada|Pediu 11/11 por volta de 13h, mandou e-mail e pediu para seguir no WhatsApp
+nutrisabellagarcia|Isabella Garcia|3|1|nos|2026-11-10|interessada|"Podem me mostrar"; mandamos pitch e proposta de ligação de 15 min
+vanessasantos.nutricao|Vanessa Santos|2|1|nos|2026-11-10|pediu_info|"Do que se trata?"; mandamos explicação e proposta de ligação
+igordutra.nutri|Igor Dutra|5|1|nos|2026-11-10|outra_plataforma:Amplinutri|Não usa mais WebDiet; perguntamos por que migrou
+nutri.laylabarros|Layla Barros|6|2|nos|2026-11-10|interessada|"Sim"; propusemos ligação e perguntamos a agenda de amanhã
+nutrihugothompson|Hugo Thompson|11|11|ela|2026-11-10|quer_testar|Pediu ligação na hora, Meet não conectou; mandou telefone e e-mail; falta fechar horário
+taynahastlennutri|Tayná Hastlen|3|1|nos|2026-11-10|interessada|"Pode ser"; mandamos explicação
+nutritatianasouza|Tati Souza|2|1|nos|2026-11-10|pediu_info|"Como funciona?"; mandamos explicação
+joseanefiquene.neuronutri|Joseane Fiquene|3|1|nos|2026-11-10|outra_plataforma:?|Não usa WebDiet; perguntamos a plataforma
+andrearochanutricao|Andrea Rocha|3|2|nos|2026-11-10|pediu_info|Pediu explicação; mandamos
+nutrielainefranca|Elaine França|3|2|nos|2026-11-10|interessada|"Quero sim"; mandamos explicação
+flavisnutri|Flaviane Santana|3|2|nos|2026-11-10|sem_interesse|"No momento não tenho interesse"
+taperaltanutricionista|Tainara Peralta|18|11|nos|2026-11-10|reuniao_marcada|Reunião 10/11 16h30 confirmada; perguntou se seria pelo WhatsApp; confirmar se aconteceu
+lizandra.nutri|Lizandra Marques|4|3|ela|2026-11-10|outra_plataforma:DietSystem|Ama o DietSystem; avisaremos; "tá joia"
+edugoulart.nutri|Eduardo Goulart|11|6|nos|2026-11-10|quer_testar|Pediu teste em 28/10; perguntamos se dá hoje ou amanhã cedo
+douglasampaionutri|Douglas Sampaio|3|1|nos|2026-11-10|interessada|"Gostaria sim"; propusemos chamada de 15 min
+nutriatsonbarbosa|Atson Barbosa|4|3|nos|2026-11-10|interessada|"Sim"; perguntamos a agenda de hoje ou amanhã
+descomplica.nutri_bastos|Regina Bastos|5|1|nos|2026-11-10|interessada|"Sim"; perguntamos a agenda da semana
+nutridani.fava|Daniela Fava|6|3|nos|2026-11-10|interessada|Agendar pelo WhatsApp; número enviado
+isabellagomez.nutri|Isabella Oliveira|7|4|nos|2026-11-10|reuniao_marcada|Reunião 11/11 16h a pedido dela; falta o e-mail para o convite
+nutri.raissapaulo|Raissa Paulo|5|3|ela|2026-11-10|outra_plataforma:Dietbox|Usa Dietbox e gosta; "muito obrigado"
+nutriforce.monique|Monique Nascimento|11|12|nos|2026-11-10|outra_plataforma:Dietitian,interessada|Devolutiva: usaria; falta comparação de fotos, mais unidades de medida e acesso à gravação da consulta
+patriciaornelassnutri|Patricia Ornelas|4|1|nos|2026-11-10|pediu_info|"Pode me mandar"; propusemos 15 min
+eunutriyasmin|Yasmin Araújo|22|18|nos|2026-11-10|reuniao_marcada|Reunião 10/11 8h; pediu o link às 8h01 e recebeu
+nutrifernanda_fm|Fernanda Monteiro|5|4|ela|2026-11-10|outra_plataforma:GAIA|Migrando para outra plataforma, elogiou
+marisocoloskinutri|Mariane Socoloski|5|1|nos|2026-11-09|pediu_info|"Como funciona?"; pitch e "toparia falar?"
+mariagabriela.nutri|Maria Gabriela Luz|5|2|nos|2026-11-09|pediu_info|"Como funciona?"; pitch e "toparia falar?"
+gliziaaparecidanutri|Glizia Aparecida|5|1|nos|2026-11-09|interessada|"Sim"; pitch e "toparia falar?"
+nutri.ericavicente|Érica Vicente|5|1|nos|2026-11-09|interessada|"Sim"; pitch e "toparia falar?"
+nutri_tacianetaveira|Taciane Taveira|5|1|nos|2026-11-09|interessada|"Sim"; pitch e "toparia falar?"
+cris_cpnutri|Cris Pereira|5|1|nos|2026-11-09|interessada|"Sim"; pitch e "toparia falar?"
+dudaandradenutri|Duda Andrade|5|2|nos|2026-11-09|interessada|"Quero sim"; pitch e "toparia falar?"
+carmensilva.nutri|Carmen Silva|5|1|nos|2026-11-09|interessada|"Sim"; pitch e "toparia falar?"
+nutri.solangearaujo|Solange Araújo|13|8|ela|2026-11-09|interessada|Reunião de 10/11 17h30 remarcada a pedido dela; nova data não está no direct
+kimfurquim_nutri|Kimberly Furquim|5|1|nos|2026-11-09|interessada|"Tenho interesse"; pitch e "toparia falar?"
+nutri_rmiguelsaraiva|Rafael Miguel Saraiva|6|2|nos|2026-11-09|pediu_info|Perguntou o valor; teste gratuito e proposta de chamada
+nutri.mariaizabel|Maria Izabel Bazilio|11|7|nos|2026-11-09|interessada|Aceitou call mas não marcou; perguntamos hoje ou amanhã
+juoliveira.nutri|Juliana Oliveira|16|13|nos|2026-11-09|reuniao_marcada|Remarcada para 09/11 11h15; link enviado, sem resposta depois
+mairaperdigaonutri|Maíra Perdigão|1|2|ela|2026-11-09|outra_plataforma:Numax|Não usa WebDiet
+nutridudaornellasb_|Maria Eduarda Ornellas|1|3|ela|2026-11-09|outra_plataforma:Nutrium|Não usa WebDiet
+nutricionistalucianacastanha|Luciana Castanha|1|1|ela|2026-11-09|automatica|Resposta automática
+nutri_deboralinhares|Débora Linhares|1|2|ela|2026-11-09|automatica|Resposta automática

@@ -1,0 +1,39 @@
+/* Plano alimentar fiel (documento entregue à paciente), nas cores e fontes da Cauly. Guia: docs/plano-replica.md */
+.pl-doc { position: absolute; width: 620px; background: var(--paper); color: var(--ink-2); border-radius: 18px; overflow: hidden; transform-origin: 0 0;
+  box-shadow: 0 2px 0 rgba(0,0,0,.04), 0 30px 80px rgba(0,0,0,.28); font-family: var(--sans); }
+.pl-doc .pl-in { position: relative; padding: 34px 38px 30px; will-change: transform; }
+.pl-doc .pl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+.pl-doc .pl-k { font: 700 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--moss); }
+.pl-doc .pl-t { font: 800 30px/1.08 var(--sans); letter-spacing: -.02em; color: var(--ink); margin-top: 8px; }
+.pl-doc .pl-m { font: 500 14px/1.45 var(--sans); color: var(--muted); margin-top: 6px; }
+.pl-doc .pl-nu { text-align: right; font: 500 12px/1.5 var(--sans); color: var(--muted); white-space: nowrap; }
+.pl-doc .pl-nu b { display: block; font: 700 14px/1.3 var(--sans); color: var(--ink-2); }
+.pl-doc .pl-res { display: flex; gap: 8px; margin: 16px 0 6px; flex-wrap: wrap; }
+.pl-doc .pl-res span { font: 600 12.5px/1 var(--sans); padding: 8px 12px; border-radius: 999px; background: var(--surface); color: var(--ink-2); border: 1px solid var(--border); }
+.pl-doc .pl-ref { margin-top: 18px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.pl-doc .pl-rh { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.pl-doc .pl-rh .hr { font: 700 13px/1 var(--sans); color: var(--paper); background: var(--ink); padding: 6px 9px; border-radius: 8px; }
+.pl-doc .pl-rh .ic { display: grid; place-items: center; width: 22px; height: 22px; color: var(--moss); }
+.pl-doc .pl-rh .ic svg { width: 22px; height: 22px; }
+.pl-doc .pl-rh b { font: 700 17px/1 var(--sans); color: var(--ink); flex: 1; }
+.pl-doc .pl-rh small { font: 600 12.5px/1 var(--sans); color: var(--muted); }
+.pl-doc .pl-row { position: relative; display: grid; grid-template-columns: 1fr 92px 150px; gap: 10px; padding: 10px 16px; font: 500 15px/1.3 var(--sans); border-bottom: 1px solid var(--border); }
+.pl-doc .pl-row:last-of-type { border-bottom: 0; }
+.pl-doc .pl-row .q { font-weight: 700; color: var(--ink); text-align: right; }
+.pl-doc .pl-row .c { color: var(--muted); }
+.pl-doc .pl-row .mk { position: absolute; left: 6px; right: 6px; top: 4px; bottom: 4px; border-radius: 8px; background: var(--green-soft); transform-origin: 0 50%; z-index: 0; }
+.pl-doc .pl-row > span { position: relative; z-index: 1; }
+.pl-doc .pl-row .sw { position: relative; display: inline-block; }
+.pl-doc .pl-row .sw .b { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.pl-doc .pl-row .rx { position: absolute; left: 14px; top: 50%; height: 2px; background: var(--ui-record); transform-origin: 0 50%; z-index: 2; }
+.pl-doc .pl-sub { padding: 9px 16px 11px; font: 500 13px/1.4 var(--sans); color: var(--muted); background: var(--ui-surface); border-top: 1px dashed var(--border); }
+.pl-doc .pl-sub b { color: var(--ink-2); font-weight: 700; }
+.pl-doc .pl-obs { display: flex; align-items: center; gap: 8px; margin: 10px 16px 12px; padding: 8px 12px; border-radius: 10px; background: var(--green-soft); color: var(--ink-2); font: 600 13px/1.3 var(--sans); }
+.pl-doc .pl-obs svg { width: 16px; height: 16px; color: var(--moss); flex: none; }
+.pl-doc .pl-ft { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); font: 500 13px/1.55 var(--sans); color: var(--muted); }
+.pl-doc .pl-ft b { color: var(--ink-2); }
+.pl-doc .pl-ass { margin-top: 18px; display: flex; justify-content: flex-end; }
+.pl-doc .pl-ass div { width: 210px; border-top: 1.5px solid var(--ink-2); padding-top: 6px; text-align: center; font: 600 12px var(--sans); color: var(--muted); }
+.pl-doc .pl-selo { position: absolute; right: 26px; top: 26px; padding: 9px 14px; border-radius: 10px; border: 2.5px solid var(--moss); color: var(--moss); font: 800 14px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-6deg); z-index: 5; background: var(--paper); }
+.pl-doc .pl-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(to bottom, transparent, var(--paper)); pointer-events: none; z-index: 4; }
+.pl-doc .pl-row .q .sw .b { left: auto; right: 0; }

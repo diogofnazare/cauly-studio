@@ -1,0 +1,111 @@
+{
+ "_nota": "Reels trend 'Nunca ganhei na loteria' (28/10/2026): orgulho da profissão. Foto real de celular na mão (Pexels 34109328) com a tela bloqueada do WhatsApp fiel; três notificações da paciente fictícia Camila Rocha chegam, a câmera vai até elas. Sem voz e sem música de fundo; só o som de notificação (sfx.py notif) baixo. 'Cinco anos' é fala da cena, não estatística.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 10.7,
+ "wa": {
+  "tela": "bloqueio",
+  "relogio": false,
+  "hora": false,
+  "notifs": [
+   {
+    "nome": "Camila Rocha",
+    "txt": "Nutri, meu exame veio normal.",
+    "at": 3.0
+   },
+   {
+    "nome": "Camila Rocha",
+    "txt": "Pela primeira vez em cinco anos.",
+    "at": 4.4
+   },
+   {
+    "nome": "Camila Rocha",
+    "txt": "Obrigada por não desistir de mim.",
+    "at": 5.8
+   }
+  ]
+ },
+ "lines": [
+  {
+   "text": "Eu nunca ganhei\nna loteria.",
+   "at": -1,
+   "out": 1.6
+  },
+  {
+   "text": "Mas já ouvi:",
+   "at": 1.85,
+   "out": 2.45
+  },
+  {
+   "text": "Qual frase de paciente você guarda até hoje?",
+   "at": 7.7,
+   "out": 9.35,
+   "cta": true,
+   "logo": true
+  },
+  {
+   "text": "Eu nunca ganhei\nna loteria.",
+   "at": 10.0,
+   "out": 99
+  }
+ ],
+ "cam": [
+  {
+   "t": 0,
+   "f": null,
+   "z": 1
+  },
+  {
+   "t": 0,
+   "f": null,
+   "z": 1.07,
+   "dur": 2.6
+  },
+  {
+   "t": 2.8,
+   "f": [
+    206,
+    200
+   ],
+   "z": 2.35,
+   "cy": 860,
+   "dur": 0.7
+  },
+  {
+   "t": 7.2,
+   "f": null,
+   "z": 1,
+   "dur": 0.7
+  }
+ ],
+ "photo": {
+  "src": "assets/acervo/foto/pexels/celular-mao-tela-34109328-jpg.jpg",
+  "w": 3000,
+  "s": 0.844,
+  "x": -1006,
+  "y": 340,
+  "folga": 0.014,
+  "tela": [
+   [
+    1634.0,
+    509.0
+   ],
+   [
+    2119.0,
+    551.0
+   ],
+   [
+    1906.0,
+    1667.0
+   ],
+   [
+    1392.0,
+    1509.4
+   ]
+  ]
+ },
+ "limpa": 9.35
+}

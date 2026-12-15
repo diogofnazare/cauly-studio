@@ -1,0 +1,1122 @@
+{
+ "dur": 38.64,
+ "poster": 3.74,
+ "tema": "escuro",
+ "cy": 980,
+ "legendaEstilo": "cinetica",
+ "raio": 40,
+ "veu": 0.95,
+ "appsCor": true,
+ "pulsos": "acento",
+ "camera": [
+  {
+   "t": 0,
+   "x": 340,
+   "y": -90,
+   "z": 0.582
+  },
+  {
+   "t": 2.59,
+   "x": 340,
+   "y": -90,
+   "z": 0.605,
+   "curva": "out"
+  },
+  {
+   "t": 3.14,
+   "x": 765,
+   "y": -140,
+   "z": 0.848
+  },
+  {
+   "t": 4.39,
+   "x": 765,
+   "y": -140,
+   "z": 0.882,
+   "curva": "out"
+  },
+  {
+   "t": 4.94,
+   "x": 0,
+   "y": -90,
+   "z": 0.737
+  },
+  {
+   "t": 7.89,
+   "x": 0,
+   "y": -90,
+   "z": 0.766,
+   "curva": "out"
+  },
+  {
+   "t": 8.44,
+   "x": 2300,
+   "y": -90,
+   "z": 0.737
+  },
+  {
+   "t": 11.77,
+   "x": 2300,
+   "y": -90,
+   "z": 0.766,
+   "curva": "out"
+  },
+  {
+   "t": 12.32,
+   "x": 3450,
+   "y": -140,
+   "z": 0.848
+  },
+  {
+   "t": 17.19,
+   "x": 3450,
+   "y": -140,
+   "z": 0.882,
+   "curva": "out"
+  },
+  {
+   "t": 17.74,
+   "x": 4600,
+   "y": -125,
+   "z": 0.727
+  },
+  {
+   "t": 22.55,
+   "x": 4600,
+   "y": -125,
+   "z": 0.756,
+   "curva": "out"
+  },
+  {
+   "t": 23.1,
+   "x": 0,
+   "y": 60,
+   "z": 0.718
+  },
+  {
+   "t": 32.17,
+   "x": 0,
+   "y": 60,
+   "z": 0.747,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [],
+ "rede": [
+  {
+   "tipo": "semana",
+   "fixo": true,
+   "x": 60,
+   "y": 700,
+   "w": 960,
+   "dias": [
+    {
+     "t": "consulta",
+     "ico": "stethoscope"
+    },
+    {
+     "t": "40 dias",
+     "ico": "calendar-check"
+    },
+    {
+     "t": "2 meses",
+     "ico": "calendar"
+    },
+    {
+     "t": "4 meses",
+     "ico": "message-circle"
+    }
+   ],
+   "cont": "desde a última consulta",
+   "at": -1,
+   "contSai": 0.6,
+   "mov": [
+    {
+     "t": 0.6,
+     "y": 560,
+     "s": 0.62,
+     "dur": 0.7
+    }
+   ],
+   "barra": [
+    {
+     "t": 0,
+     "p": 0
+    },
+    {
+     "t": 0.1,
+     "p": 1,
+     "dur": 0.6
+    },
+    {
+     "t": 0.9,
+     "p": 0,
+     "dur": 0.4
+    },
+    {
+     "t": 8.64,
+     "p": 1,
+     "dur": 0.8
+    },
+    {
+     "t": 12.52,
+     "p": 2,
+     "dur": 0.8
+    },
+    {
+     "t": 17.939999999999998,
+     "p": 3,
+     "dur": 0.8
+    },
+    {
+     "t": 23.099999999999998,
+     "p": 0,
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "heroi",
+   "x": 0,
+   "y": -260,
+   "tam": 190,
+   "ico": "user",
+   "at": -0.2,
+   "ativo": [
+    [
+     0.0,
+     3.74
+    ]
+   ],
+   "t": "a paciente"
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:calendar-check} volta em 40 dias",
+   "x": -250,
+   "y": 40,
+   "at": 1.0
+  },
+  {
+   "tipo": "documento",
+   "x": 470,
+   "y": -420,
+   "w": 600,
+   "h": 560,
+   "at": 3.3400000000000003,
+   "refeicoes": [
+    {
+     "h": "07:30",
+     "nome": "Café da manhã",
+     "ico": "coffee",
+     "kcal": "",
+     "at": 3.54,
+     "itens": [
+      {
+       "a": "Iogurte natural",
+       "q": "170 g",
+       "c": "1 pote"
+      }
+     ]
+    },
+    {
+     "h": "12:30",
+     "nome": "Almoço",
+     "ico": "utensils",
+     "kcal": "",
+     "at": 3.74,
+     "itens": [
+      {
+       "a": "Frango grelhado",
+       "q": "120 g",
+       "c": "1 filé"
+      }
+     ]
+    }
+   ],
+   "paciente": "Paciente · 41 anos",
+   "entregue": "Revisão em 40 dias",
+   "selo": {
+    "t": 4.34,
+    "txt": "Enviado"
+   }
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:hand} combinado na despedida",
+   "x": -300,
+   "y": 160,
+   "at": 5.140000000000001,
+   "claro": true
+  },
+  {
+   "tipo": "agenda",
+   "x": 1920,
+   "y": -420,
+   "w": 760,
+   "ico": "calendar-days",
+   "t": "Dia 40",
+   "s": "agenda da nutri",
+   "at": 8.44,
+   "linhas": [
+    {
+     "ico": "user",
+     "txt": "consulta · outra paciente",
+     "at": 8.64
+    },
+    {
+     "ico": "user",
+     "txt": "retorno · outra paciente",
+     "at": 8.84
+    },
+    {
+     "ico": "circle-dashed",
+     "txt": "—",
+     "cls": "noite",
+     "at": 9.24,
+     "pisca": [
+      [
+       9.540000000000001,
+       12.62
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:bell-off} nada avisou",
+   "x": 2140,
+   "y": 160,
+   "at": 10.040000000000001,
+   "claro": true
+  },
+  {
+   "tipo": "documento",
+   "x": 3120,
+   "y": -420,
+   "w": 660,
+   "h": 560,
+   "at": 12.319999999999999,
+   "refeicoes": [
+    {
+     "h": "07:30",
+     "nome": "Café da manhã",
+     "ico": "coffee",
+     "kcal": "",
+     "at": 12.42,
+     "itens": [
+      {
+       "a": "Iogurte natural",
+       "q": "170 g",
+       "c": "1 pote"
+      }
+     ]
+    },
+    {
+     "h": "12:30",
+     "nome": "Almoço",
+     "ico": "utensils",
+     "kcal": "",
+     "at": 12.52,
+     "itens": [
+      {
+       "a": "Frango grelhado",
+       "q": "120 g",
+       "c": "1 filé"
+      }
+     ]
+    }
+   ],
+   "paciente": "Paciente · 41 anos",
+   "entregue": "Revisão em 40 dias",
+   "kicker": "O mesmo plano"
+  },
+  {
+   "tipo": "foco",
+   "x": 3120,
+   "y": -360,
+   "w": 660,
+   "h": 110,
+   "at": 14.02,
+   "sai": 17.84
+  },
+  {
+   "tipo": "celular",
+   "x": 4300,
+   "y": -1049,
+   "w": 600,
+   "at": 17.64,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paciente",
+     "status": "online"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "Seu plano está pronto",
+      "me": true,
+      "h": "10:02",
+      "lido": true
+     },
+     {
+      "k": "data",
+      "txt": "4 meses depois"
+     },
+     {
+      "txt": "oi, sumi, né?",
+      "h": "19:47",
+      "at": 19.64
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "foco",
+   "x": -320,
+   "y": 140,
+   "w": 640,
+   "h": 110,
+   "at": 25.24,
+   "sai": 28.83
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:x} em nenhum outro lugar",
+   "x": -270,
+   "y": 300,
+   "at": 26.04
+  }
+ ],
+ "video": false,
+ "linhas": [],
+ "legenda": [
+  {
+   "t": 0.0,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 0.16,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 0.64,
+   "w": "ia",
+   "tam": "p"
+  },
+  {
+   "t": 0.96,
+   "w": "voltar",
+   "tam": "p"
+  },
+  {
+   "t": 1.36,
+   "w": "em",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 1.68,
+   "w": "quarenta",
+   "tam": "x"
+  },
+  {
+   "t": 2.0,
+   "w": "dias.",
+   "tam": "p"
+  },
+  {
+   "t": 2.74,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 2.8,
+   "w": "consulta",
+   "tam": "p"
+  },
+  {
+   "t": 3.28,
+   "w": "foi",
+   "tam": "p"
+  },
+  {
+   "t": 3.52,
+   "w": "boa,",
+   "tam": "p"
+  },
+  {
+   "t": 4.02,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 4.08,
+   "w": "plano",
+   "tam": "p"
+  },
+  {
+   "t": 4.48,
+   "w": "saiu",
+   "tam": "p"
+  },
+  {
+   "t": 4.96,
+   "w": "caprichado",
+   "tam": "p"
+  },
+  {
+   "t": 5.92,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 6.16,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 6.24,
+   "w": "retorno",
+   "tam": "p"
+  },
+  {
+   "t": 6.72,
+   "w": "ficou",
+   "tam": "p"
+  },
+  {
+   "t": 7.04,
+   "w": "combinado",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 7.6,
+   "w": "na",
+   "tam": "p"
+  },
+  {
+   "t": 7.76,
+   "w": "despedida.",
+   "tam": "p"
+  },
+  {
+   "t": 8.74,
+   "w": "Só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 8.96,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 9.2,
+   "w": "os",
+   "tam": "p"
+  },
+  {
+   "t": 9.56,
+   "w": "quarenta",
+   "tam": "x"
+  },
+  {
+   "t": 9.92,
+   "w": "dias",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 10.32,
+   "w": "passaram,",
+   "tam": "p"
+  },
+  {
+   "t": 11.12,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 11.36,
+   "w": "nada",
+   "tam": "p"
+  },
+  {
+   "t": 11.68,
+   "w": "avisou.",
+   "tam": "p"
+  },
+  {
+   "t": 12.62,
+   "w": "Passaram",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 13.12,
+   "w": "dois",
+   "tam": "p"
+  },
+  {
+   "t": 13.52,
+   "w": "meses,",
+   "tam": "p"
+  },
+  {
+   "t": 14.0,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 14.16,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 14.32,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 14.8,
+   "w": "seguiu",
+   "tam": "p"
+  },
+  {
+   "t": 15.28,
+   "w": "com",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 15.44,
+   "w": "um",
+   "tam": "p"
+  },
+  {
+   "t": 15.6,
+   "w": "plano",
+   "tam": "p"
+  },
+  {
+   "t": 16.0,
+   "w": "pensado",
+   "tam": "x"
+  },
+  {
+   "t": 16.48,
+   "w": "para",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 16.84,
+   "w": "quarenta",
+   "tam": "p"
+  },
+  {
+   "t": 17.2,
+   "w": "dias.",
+   "tam": "p"
+  },
+  {
+   "t": 18.04,
+   "w": "Já",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 18.24,
+   "w": "são",
+   "tam": "p"
+  },
+  {
+   "t": 18.56,
+   "w": "quatro",
+   "tam": "p"
+  },
+  {
+   "t": 18.96,
+   "w": "meses",
+   "tam": "p"
+  },
+  {
+   "t": 19.28,
+   "w": "quando",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 19.52,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 19.68,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 20.16,
+   "w": "recebe",
+   "tam": "p"
+  },
+  {
+   "t": 20.56,
+   "w": "a",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 20.64,
+   "w": "mensagem:",
+   "tam": "p"
+  },
+  {
+   "t": 21.44,
+   "w": "oi,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 22.08,
+   "w": "sumi,",
+   "tam": "x"
+  },
+  {
+   "t": 22.72,
+   "w": "né?",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 23.2,
+   "w": "O",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 23.36,
+   "w": "retorno",
+   "tam": "p"
+  },
+  {
+   "t": 23.92,
+   "w": "estava",
+   "tam": "p"
+  },
+  {
+   "t": 24.24,
+   "w": "combinado.",
+   "tam": "x"
+  },
+  {
+   "t": 25.04,
+   "w": "Só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 25.28,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 25.44,
+   "w": "na",
+   "tam": "p"
+  },
+  {
+   "t": 25.6,
+   "w": "despedida,",
+   "tam": "x"
+  },
+  {
+   "t": 26.4,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 26.64,
+   "w": "em",
+   "tam": "p"
+  },
+  {
+   "t": 26.8,
+   "w": "nenhum",
+   "tam": "p"
+  },
+  {
+   "t": 27.36,
+   "w": "outro",
+   "tam": "p"
+  },
+  {
+   "t": 27.76,
+   "w": "lugar.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 28.63,
+   "w": "Você",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 28.88,
+   "w": "também",
+   "tam": "p"
+  },
+  {
+   "t": 29.2,
+   "w": "tem",
+   "tam": "p"
+  },
+  {
+   "t": 29.52,
+   "w": "esse",
+   "tam": "p"
+  },
+  {
+   "t": 29.76,
+   "w": "problema?",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 30.47,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 30.56,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 30.88,
+   "w": "quer",
+   "tam": "p"
+  },
+  {
+   "t": 31.2,
+   "w": "resolver",
+   "tam": "x"
+  },
+  {
+   "t": 31.76,
+   "w": "isso.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 32.32,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 32.32,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 32.64,
+   "w": "está",
+   "tam": "p"
+  },
+  {
+   "t": 32.8,
+   "w": "chamando",
+   "tam": "p"
+  },
+  {
+   "t": 33.28,
+   "w": "poucas",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 33.65,
+   "w": "nutris",
+   "tam": "p"
+  },
+  {
+   "t": 34.03,
+   "w": "pra",
+   "tam": "p"
+  },
+  {
+   "t": 34.4,
+   "w": "testar",
+   "tam": "p"
+  },
+  {
+   "t": 34.8,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 34.96,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 35.2,
+   "w": "estamos",
+   "tam": "p"
+  },
+  {
+   "t": 35.44,
+   "w": "construindo.",
+   "tam": "p"
+  },
+  {
+   "t": 36.35,
+   "w": "Chama",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 36.56,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 36.64,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 36.88,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 37.04,
+   "w": "direct.",
+   "tam": "x",
+   "tela": true
+  }
+ ],
+ "cta": {
+  "at": 32.17,
+  "palavra": "Quero testar",
+  "modo": "direct"
+ },
+ "linguagem": "quarenta-dias",
+ "vozReal": true,
+ "frases": [
+  "A paciente ia voltar em quarenta dias.",
+  "A consulta foi boa, o plano saiu caprichado e o retorno ficou combinado na despedida.",
+  "Só que os quarenta dias passaram, e nada avisou.",
+  "Passaram dois meses, e a paciente seguiu com um plano pensado para quarenta dias.",
+  "Já são quatro meses quando a nutri recebe a mensagem: oi, sumi, né?",
+  "O retorno estava combinado.",
+  "Só que na despedida, e em nenhum outro lugar.",
+  "Você também tem esse problema?",
+  "A gente quer resolver isso.",
+  "A gente está chamando poucas nutris pra testar o que estamos construindo.",
+  "Chama a gente no direct."
+ ],
+ "sons": [
+  {
+   "t": 0.0,
+   "f": "ambiente-59350",
+   "g": -34,
+   "fade": 1.5,
+   "d": 38.64,
+   "por": "fundo de consultório, contínuo e baixo"
+  },
+  {
+   "t": 0.1,
+   "f": "riser-327342",
+   "g": -16,
+   "fade": 0.1,
+   "d": 0.6,
+   "por": "a linha corre até os 40 dias"
+  },
+  {
+   "t": 0.9,
+   "f": "transicao-454860",
+   "g": -15,
+   "fade": 0.08,
+   "por": "volta para a consulta"
+  },
+  {
+   "t": 1.66,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"quarenta\""
+  },
+  {
+   "t": 3.54,
+   "f": "objeto-336933",
+   "g": -14,
+   "fade": 0.08,
+   "por": "o plano caprichado"
+  },
+  {
+   "t": 4.34,
+   "f": "pop-197872",
+   "g": -16,
+   "fade": 0.08,
+   "por": "plano enviado"
+  },
+  {
+   "t": 8.64,
+   "f": "transicao-561933",
+   "g": -16,
+   "fade": 0.08,
+   "por": "a linha anda: 40 dias"
+  },
+  {
+   "t": 9.54,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"quarenta\""
+  },
+  {
+   "t": 10.04,
+   "f": "erro-126627",
+   "g": -19,
+   "fade": 0.08,
+   "por": "nada avisou"
+  },
+  {
+   "t": 12.52,
+   "f": "transicao-383769",
+   "g": -16,
+   "fade": 0.08,
+   "por": "dois meses"
+  },
+  {
+   "t": 14.02,
+   "f": "texto-411629",
+   "g": -17,
+   "fade": 0.08,
+   "por": "o plano de 40 dias segue valendo"
+  },
+  {
+   "t": 15.98,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"pensado\""
+  },
+  {
+   "t": 17.94,
+   "f": "transicao-376875",
+   "g": -16,
+   "fade": 0.08,
+   "por": "quatro meses"
+  },
+  {
+   "t": 19.64,
+   "f": "celular-96623",
+   "g": -12,
+   "fade": 0.08,
+   "por": "oi, sumi, né?"
+  },
+  {
+   "t": 22.06,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"sumi\""
+  },
+  {
+   "t": 23.1,
+   "f": "transicao-454860",
+   "g": -15,
+   "fade": 0.08,
+   "por": "a linha volta para a consulta"
+  },
+  {
+   "t": 24.22,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"combinado\""
+  },
+  {
+   "t": 25.58,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"despedida\""
+  },
+  {
+   "t": 26.04,
+   "f": "destaque-487898",
+   "g": -15,
+   "fade": 0.08,
+   "por": "só na despedida"
+  },
+  {
+   "t": 29.74,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"problema\""
+  },
+  {
+   "t": 31.18,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"resolver\""
+  },
+  {
+   "t": 32.12,
+   "f": "transicao-487667",
+   "g": -15,
+   "fade": 0.08,
+   "por": "véu do fecho"
+  },
+  {
+   "t": 33.07,
+   "f": "digitacao-101683",
+   "g": -8,
+   "fade": 0.1,
+   "d": 1.15,
+   "por": "digita Quero testar"
+  },
+  {
+   "t": 33.77,
+   "f": "camera-390310",
+   "g": -12,
+   "fade": 0.08,
+   "por": "logo"
+  },
+  {
+   "t": 34.3,
+   "f": "computador-290204",
+   "g": -12,
+   "fade": 0.08,
+   "por": "enviar no direct"
+  }
+ ]
+}

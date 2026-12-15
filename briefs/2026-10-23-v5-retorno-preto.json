@@ -1,0 +1,61 @@
+{
+  "fundo": "grao",
+  "tema": "escuro",
+  "size": [
+    1080,
+    1350
+  ],
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/28587503.jpg",
+      "foco": "50% 35%",
+      "titulo": "3 perguntas que\nmudam *um retorno*",
+      "sub": "(pode copiar) →"
+    },
+    {
+      "t": "revista",
+      "foto": "assets/fotos/pexels/8518990.jpg",
+      "foco": "50% 45%",
+      "rotulo": "Antes das perguntas",
+      "titulo": "Retorno não é só\npesar e ajustar.",
+      "apoio": "É a consulta em que ela decide se continua. E ela continua quando percebe que **você lembra** do que ela contou."
+    },
+    {
+      "t": "revista",
+      "foto": "assets/fotos/pexels/5185088.jpg",
+      "foco": "50% 50%",
+      "rotulo": "Pergunta 01 de 03",
+      "titulo": "“Como ficou aquilo\nque você me contou?”",
+      "apoio": "Comece pela vida dela, não pelo plano. Use **as palavras que ela usou** na última consulta."
+    },
+    {
+      "t": "revista",
+      "foto": "assets/fotos/pexels/14909542.jpg",
+      "foco": "50% 50%",
+      "rotulo": "Pergunta 02 de 03",
+      "titulo": "“O que foi mais\ndifícil de manter?”",
+      "apoio": "Pergunte pela dificuldade, **não pela falha.** A resposta mostra o que ajustar primeiro."
+    },
+    {
+      "t": "revista",
+      "foto": "assets/fotos/pexels/6172482.jpg",
+      "foco": "50% 45%",
+      "rotulo": "Pergunta 03 de 03",
+      "titulo": "“Se mudasse uma\ncoisa só, qual seria?”",
+      "apoio": "Feche a consulta com **um único combinado** que caiba na semana dela."
+    },
+    {
+      "t": "prova",
+      "kicker": "Na prática · dados fictícios",
+      "titulo": "A última consulta\njá vem *resumida.*",
+      "img": "assets/fotos/produto/resumo-clinico-habitos.png",
+      "apoio": "Resumo clínico da Cauly, para revisar antes de chamar."
+    },
+    {
+      "t": "fim",
+      "titulo": "Qual pergunta\n*nunca falta* no\nseu retorno?",
+      "cta": "Conta nos comentários"
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+<title>Banca de ganchos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: uma coluna de leitura; cada gancho aparece como mini capa noite (como sai no feed) ao lado do voto. */
+:root {
+  --bg: #f4f3ee; --surface: #ffffff; --ink: #1c1d1a; --muted: #6b6e66; --line: #dcdcd3;
+  --noite: #151614; --papel: #f7f6f1; --acc: #8fae7e; --acc-ink: #3f5a34;
+  --bom: #2f7a3f; --bom-bg: #e2f0e2; --ruim: #a83a2c; --ruim-bg: #f6e2de;
+  --serif: "DM Serif Display", Georgia, serif; --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121311; --surface: #1b1c19; --ink: #ecebe5; --muted: #9a9d94; --line: #2c2e29;
+  --acc-ink: #b9d2aa; --bom: #8fd19a; --bom-bg: #1f3323; --ruim: #f0a092; --ruim-bg: #3a201c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121311; --surface: #1b1c19; --ink: #ecebe5; --muted: #9a9d94; --line: #2c2e29;
+  --acc-ink: #b9d2aa; --bom: #8fd19a; --bom-bg: #1f3323; --ruim: #f0a092; --ruim-bg: #3a201c; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 400 40px/1.1 var(--serif); margin: 0 0 8px; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 62ch; margin: 0 0 20px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.conta { font-variant-numeric: tabular-nums; font-weight: 600; }
+.conta .b { color: var(--bom); } .conta .r { color: var(--ruim); }
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.filtros button { font: 500 13px var(--sans); border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.filtros button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.status { font-size: 13px; color: var(--muted); width: 100%; }
+.lista { display: grid; gap: 14px; }
+.g { display: grid; grid-template-columns: 200px 1fr; gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.g.bom { border-color: var(--bom); } .g.ruim { border-color: var(--ruim); }
+.capa { aspect-ratio: 4 / 5; max-width: 100%; background: radial-gradient(ellipse 70% 55% at 50% 48%, #2a2c28 0%, var(--noite) 100%); border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 14px; text-align: center; color: var(--papel); font: 400 21px/1.08 var(--serif); text-wrap: balance; }
+.capa em { font-style: normal; color: #c9dcbc; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.info { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.meta span { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; color: var(--muted); }
+.meta .n { font-weight: 700; color: var(--ink); }
+.historia { color: var(--muted); font-size: 14px; margin: 0; }
+.votos { display: flex; gap: 8px; flex-wrap: wrap; }
+.votos button { font: 600 14px var(--sans); border-radius: 8px; padding: 8px 16px; cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.votos .vb[aria-pressed="true"] { background: var(--bom-bg); border-color: var(--bom); color: var(--bom); }
+.votos .vr[aria-pressed="true"] { background: var(--ruim-bg); border-color: var(--ruim); color: var(--ruim); }
+.votos button:focus-visible, .filtros button:focus-visible, textarea:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+textarea { font: 14px/1.4 var(--sans); width: 100%; box-sizing: border-box; min-height: 40px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); color: var(--ink); }
+.salvo { font-size: 12px; color: var(--muted); min-height: 16px; }
+@media (max-width: 560px) { .g { grid-template-columns: 1fr; } .capa { max-width: 260px; } .filtros { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <h1>Banca de ganchos · rodada 3</h1>
+  <p class="lead">Só variações das seis famílias que você aprovou nas rodadas 1 e 2: a paciente que cobra a sua memória (“Você lembra do que eu te contei?”), a fala da saída que minimiza (“Não deve ser nada.”), o que ela contou e não chegou ao plano, olhar para ela ou anotar, contar tudo de novo e o que ninguém perguntou. Saíram: detalhe clínico na fala (remédio, tireoide, leite), paciente que desanima, pensamento da nutri e ganchos de uma palavra. Três testes marcados como tal medem o limite entre cobrança e culpa.</p>
+  <div class="bar">
+    <span class="conta" id="conta">0 de 50 votados</span>
+    <div class="filtros" role="group" aria-label="Filtrar">
+      <button data-f="todos" aria-pressed="true">Todos</button>
+      <button data-f="sem" aria-pressed="false">Sem voto</button>
+      <button data-f="bom" aria-pressed="false">Bons</button>
+      <button data-f="ruim" aria-pressed="false">Ruins</button>
+    </div>
+    <span class="status" id="status">Conectando para salvar os votos...</span>
+  </div>
+  <div class="lista" id="lista"></div>
+</div>
+
+<script>
+const RODADA = 3;
+const H = [
+[
+"Paciente cobra a memória",
+"Fala",
+"“Você lembra do que\neu *te contei?*”",
+"Aprovados: 4, 5, 13, 49 (r2) e 26 (r1)"
+],
+[
+"Paciente cobra a memória",
+"Fala com detalhe",
+"“Lembra que eu te falei\ndo *meu sono?*”",
+"Testa um detalhe não clínico"
+],
+[
+"Paciente cobra a memória",
+"Fala",
+"“Aquilo que eu te contei,\nvocê *anotou?*”",
+"Variação dentro da família aprovada"
+],
+[
+"Paciente cobra a memória",
+"Fala",
+"“Eu já tinha te falado,\n*não tinha?*”",
+"Variação dentro da família aprovada"
+],
+[
+"Paciente cobra a memória",
+"Fala",
+"“Você lembra por que eu parei\n*da última vez?*”",
+"Liga com a paciente que desanima"
+],
+[
+"Paciente cobra a memória",
+"Fala",
+"“Lembra de mim?\nEu vim no *começo do ano.*”",
+"Variação do aprovado 13 (r2)"
+],
+[
+"Paciente cobra a memória",
+"Fala",
+"“Eu te contei isso,\n*lembra?*”",
+"Variação dentro da família aprovada"
+],
+[
+"Paciente cobra a memória",
+"Fala",
+"“Da outra vez\neu te *expliquei tudo.*”",
+"Variação dentro da família aprovada"
+],
+[
+"Paciente cobra a memória",
+"Fala que cobra",
+"“Você não lembra,\n*né?*”",
+"Teste: pode soar como cobrança"
+],
+[
+"Paciente cobra a memória",
+"Fala que cobra",
+"“Achei que você\n*ia lembrar.*”",
+"Teste: pode soar como culpa"
+],
+[
+"Paciente cobra a memória",
+"Fala",
+"“Era isso que eu\ntinha *te falado.*”",
+"Variação dentro da família aprovada"
+],
+[
+"Paciente cobra a memória",
+"Fala",
+"“Você tem aí\no que *eu te falei?*”",
+"Variação dentro da família aprovada"
+],
+[
+"Fala da saída que minimiza",
+"Fala",
+"“Ah, antes que\n*eu esqueça...*”",
+"Aprovados: 7, 15, 50 (r2), 39 e 41 (r1)"
+],
+[
+"Fala da saída que minimiza",
+"Fala",
+"“Isso não é nada,\n*mas...*”",
+"Variação dentro da família aprovada"
+],
+[
+"Fala da saída que minimiza",
+"Fala",
+"“Uma *coisinha* só...”",
+"Variação dentro da família aprovada"
+],
+[
+"Fala da saída que minimiza",
+"Fala",
+"“Ah, já ia\n*esquecendo...*”",
+"Variação dentro da família aprovada"
+],
+[
+"Fala da saída que minimiza",
+"Fala",
+"“Bobagem, mas acho\nmelhor *falar.*”",
+"Variação dentro da família aprovada"
+],
+[
+"Fala da saída que minimiza",
+"Fala",
+"“Talvez não tenha\nnada a ver, *mas...*”",
+"Variação dentro da família aprovada"
+],
+[
+"Fala da saída que minimiza",
+"Fala",
+"“Deixa eu te falar\numa coisa *rapidinho.*”",
+"Variação dentro da família aprovada"
+],
+[
+"Fala da saída que minimiza",
+"Fala",
+"“Isso eu nem\n*ia falar...*”",
+"Variação dentro da família aprovada"
+],
+[
+"Fala da saída que minimiza",
+"Fala",
+"“Esqueci de falar\n*uma coisa.*”",
+"Variação dentro da família aprovada"
+],
+[
+"Fala da saída que minimiza",
+"Fala com virada",
+"“Não deve ser nada.”\n*Era.*",
+"Mesma forma do aprovado “Nem sei se importa.” Importava."
+],
+[
+"Contou, mas não chegou",
+"Contradição",
+"Ela contou tudo.\nSó não estava *tudo junto.*",
+"Aprovados: 31, 36 (r2) e 11 (r1)"
+],
+[
+"Contou, mas não chegou",
+"Contradição",
+"Ela tinha falado.\nSó não chegou *até o plano.*",
+"Variação dentro da família aprovada"
+],
+[
+"Contou, mas não chegou",
+"Contradição",
+"Estava escrito.\nEm *algum lugar.*",
+"Variação dentro da família aprovada"
+],
+[
+"Contou, mas não chegou",
+"Três tempos",
+"Ela contou. Você anotou.\nO plano *não viu.*",
+"Variação dentro da família aprovada"
+],
+[
+"Contou, mas não chegou",
+"Contradição",
+"A informação existia.\nSó não *estava aqui.*",
+"Variação dentro da família aprovada"
+],
+[
+"Contou, mas não chegou",
+"Contradição",
+"Ela contou tudo.\nSó que *em partes.*",
+"Variação dentro da família aprovada"
+],
+[
+"Contou, mas não chegou",
+"Pergunta",
+"A sua paciente contou tudo\n*na consulta?*",
+"Variação do aprovado 20 (r2)"
+],
+[
+"Contou, mas não chegou",
+"Contradição",
+"O questionário voltou completo.\nFaltou *ela.*",
+"Teste: frase mais esperta"
+],
+[
+"Contou, mas não chegou",
+"Contradição",
+"Faltou uma pergunta.\nE ela *não contou.*",
+"Variação do aprovado 48 (r2)"
+],
+[
+"Contou, mas não chegou",
+"Cena",
+"Tinha uma resposta\nque o questionário *não pediu.*",
+"Variação dentro da família aprovada"
+],
+[
+"Contou, mas não chegou",
+"Lacuna",
+"Ela respondeu tudo\no que *você perguntou.*",
+"O que ela não contou fica implícito"
+],
+[
+"Contou, mas não chegou",
+"Contradição",
+"Estava anotado.\nSó não estava *na hora certa.*",
+"Variação do aprovado 36 (r2)"
+],
+[
+"Olhar ou anotar",
+"Escolha",
+"Olhar para ela\nou para o *caderno?*",
+"Aprovados: 39 (r2) e 13 (r1)"
+],
+[
+"Olhar ou anotar",
+"Cena",
+"Ela falando.\nVocê *escrevendo.*",
+"Variação dentro da família aprovada"
+],
+[
+"Olhar ou anotar",
+"Contradição",
+"Você ouviu tudo.\nAnotou *metade.*",
+"Teste: pode soar como descuido"
+],
+[
+"Olhar ou anotar",
+"Escolha",
+"Ou você olha para ela,\nou *anota.*",
+"Variação dentro da família aprovada"
+],
+[
+"Olhar ou anotar",
+"Escolha",
+"Escutar\nou *escrever?*",
+"Variação dentro da família aprovada"
+],
+[
+"Olhar ou anotar",
+"Escolha",
+"A ficha\nou a *paciente?*",
+"Variação dentro da família aprovada"
+],
+[
+"Contar tudo de novo",
+"Cena",
+"Ela voltou e contou\n*tudo de novo.*",
+"Aprovado 35 (r2)"
+],
+[
+"Contar tudo de novo",
+"Cena",
+"Toda consulta, ela conta\na história *do começo.*",
+"Variação dentro da família aprovada"
+],
+[
+"Contar tudo de novo",
+"Cena",
+"Ela contou a mesma\nhistória *de novo.*",
+"Variação dentro da família aprovada"
+],
+[
+"Contar tudo de novo",
+"Fala",
+"“De novo?\nEu *já te contei.*”",
+"Une o aprovado 35 com a fala que cobra"
+],
+[
+"Contar tudo de novo",
+"Cena",
+"Ela começou a consulta\ncontando *tudo outra vez.*",
+"Variação dentro da família aprovada"
+],
+[
+"Ninguém perguntou",
+"Cena",
+"Ninguém perguntou o que ela\ncomia *no trabalho.*",
+"Aprovados: 46 e 48 (r2)"
+],
+[
+"Ninguém perguntou",
+"Cena",
+"Ninguém perguntou\ncomo foi *a semana dela.*",
+"Variação dentro da família aprovada"
+],
+[
+"Ninguém perguntou",
+"Contradição",
+"O questionário não perguntou.\nEla *não contou.*",
+"Variação dentro da família aprovada"
+],
+[
+"Ninguém perguntou",
+"Contradição",
+"Ninguém perguntou.\nEla *não falou.*",
+"Variação dentro da família aprovada"
+],
+[
+"Ninguém perguntou",
+"Nome curto",
+"A pergunta que faltou\nno *questionário.*",
+"Variação dentro da família aprovada"
+]
+];
+const ID = (i) => `r${RODADA}-${String(i + 1).padStart(2, "0")}`;
+const votos = {}; let db = null, filtro = "todos";
+const esc = (t) => t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const capaHtml = (t) => esc(t).replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
+const lista = document.getElementById("lista");
+
+H.forEach(([hist, lente, capa, nota], i) => {
+  const id = ID(i);
+  const art = document.createElement("article"); art.className = "g"; art.dataset.id = id;
+  art.innerHTML = `<div class="capa" aria-label="Capa">${capaHtml(capa)}</div>
+  <div class="info">
+    <div class="meta"><span class="n">${i + 1}</span><span>${esc(hist)}</span><span>${esc(lente)}</span></div>
+    <p class="historia">${esc(nota)}</p>
+    <div class="votos"><button class="vb" aria-pressed="false" id="b-${id}">Bom</button><button class="vr" aria-pressed="false" id="r-${id}">Ruim</button></div>
+    <textarea id="n-${id}" placeholder="Por quê? (opcional)" rows="1"></textarea>
+    <div class="salvo" id="s-${id}"></div>
+  </div>`;
+  lista.appendChild(art);
+  art.querySelector(".vb").onclick = () => votar(id, i, votos[id]?.voto === "bom" ? null : "bom");
+  art.querySelector(".vr").onclick = () => votar(id, i, votos[id]?.voto === "ruim" ? null : "ruim");
+  art.querySelector("textarea").addEventListener("change", (e) => salvar(id, i, { nota: e.target.value.trim() }));
+});
+
+function pinta() {
+  let b = 0, r = 0;
+  document.querySelectorAll(".g").forEach((art) => {
+    const v = votos[art.dataset.id] || {};
+    art.classList.toggle("bom", v.voto === "bom"); art.classList.toggle("ruim", v.voto === "ruim");
+    art.querySelector(".vb").setAttribute("aria-pressed", v.voto === "bom"); art.querySelector(".vr").setAttribute("aria-pressed", v.voto === "ruim");
+    const ta = art.querySelector("textarea"); if (document.activeElement !== ta && v.nota != null) ta.value = v.nota;
+    if (v.voto === "bom") b++; if (v.voto === "ruim") r++;
+    art.hidden = !(filtro === "todos" || (filtro === "sem" && !v.voto) || filtro === v.voto);
+  });
+  document.getElementById("conta").innerHTML = `${b + r} de ${H.length} votados · <span class="b">${b} bons</span> · <span class="r">${r} ruins</span>`;
+}
+document.querySelectorAll(".filtros button").forEach((bt) => bt.onclick = () => {
+  filtro = bt.dataset.f; document.querySelectorAll(".filtros button").forEach((x) => x.setAttribute("aria-pressed", x === bt)); pinta();
+});
+
+async function salvar(id, i, patch) {
+  votos[id] = { ...(votos[id] || {}), ...patch }; pinta();
+  const s = document.getElementById("s-" + id);
+  if (!db) { s.textContent = "Não deu para salvar: abra a página logado no claude.ai."; return; }
+  const [hist, lente, capa] = H[i];
+  try { await db.collection("votos").doc(id).set({ rodada: RODADA, n: i + 1, historia: hist, lente, capa, voto: votos[id].voto || null, nota: votos[id].nota || "" }); s.textContent = "Salvo"; }
+  catch (e) { s.textContent = "Não salvou (" + (e?.code || "erro") + "). Tente de novo."; }
+}
+const votar = (id, i, voto) => salvar(id, i, { voto });
+pinta();
+
+(async () => {
+  const st = document.getElementById("status");
+  db = await (window.claude?.use ? window.claude.use("db") : null);
+  if (!db) { st.textContent = "Os votos só ficam salvos com a página aberta no claude.ai, logado."; return; }
+  const timer = setTimeout(() => { st.textContent = "Ainda carregando os votos salvos..."; }, 10000);
+  db.collection("votos").where("rodada", "==", RODADA).onSnapshot((snap) => {
+    if (!snap.metadata?.fromCache) clearTimeout(timer);
+    snap.docs.forEach((d) => { const x = d.data(); votos[d.id] = { voto: x.voto, nota: x.nota }; });
+    st.textContent = "Votos salvos automaticamente."; pinta();
+  }, (e) => { clearTimeout(timer); st.textContent = "Não consegui ler os votos salvos (" + (e?.code || "erro") + ")."; });
+})();
+</script>

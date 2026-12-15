@@ -1,0 +1,536 @@
+{
+ "_nota": "Reels 'Só quem é nutri entende' v2 (28/10/2026): WhatsApp fiel (templates/_shared/whatsapp.js), gancho com as conversas chegando, respiro entre os itens. Voz Fernanda (take B com pausas, atempo 1,03). Pacientes, conversas e exames são fictícios.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 40.0,
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 2.23,
+   "text": "Coisas que só quem é nutri entende."
+  },
+  {
+   "at": 2.82,
+   "end": 3.12,
+   "text": "Um."
+  },
+  {
+   "at": 3.48,
+   "end": 5.88,
+   "text": "Receber foto de rótulo do mercado com um:"
+  },
+  {
+   "at": 6.16,
+   "end": 7.63,
+   "text": "nutri, esse aqui pode?"
+  },
+  {
+   "at": 8.36,
+   "end": 8.95,
+   "text": "Dois."
+  },
+  {
+   "at": 9.15,
+   "end": 13.1,
+   "text": "Ouvir quatro minutos de áudio pra responder se a paciente pode comer pão."
+  },
+  {
+   "at": 13.87,
+   "end": 14.39,
+   "text": "Três."
+  },
+  {
+   "at": 14.59,
+   "end": 17.3,
+   "text": "Comemorar o exame da paciente como se fosse o seu."
+  },
+  {
+   "at": 18.03,
+   "end": 18.53,
+   "text": "Quatro."
+  },
+  {
+   "at": 18.73,
+   "end": 22.69,
+   "text": "Lembrar o nome do cachorro da paciente e ter que caçar o exame dela no WhatsApp."
+  },
+  {
+   "at": 23.7,
+   "end": 24.23,
+   "text": "Cinco."
+  },
+  {
+   "at": 24.44,
+   "end": 27.94,
+   "text": "Sair da consulta e continuar pensando nela o resto do dia."
+  },
+  {
+   "at": 28.75,
+   "end": 30.38,
+   "text": "A consulta dura uma hora."
+  },
+  {
+   "at": 30.93,
+   "end": 32.68,
+   "text": "O cuidado, o dia inteiro."
+  },
+  {
+   "at": 33.23,
+   "end": 35.03,
+   "text": "E quase ninguém vê essa parte."
+  },
+  {
+   "at": 35.79,
+   "end": 37.64,
+   "text": "Manda pra uma amiga nutri que entende."
+  }
+ ],
+ "keywords": [
+  "nutri",
+  "pensando",
+  "hora",
+  "inteiro",
+  "ninguém",
+  "amiga",
+  "comemorar",
+  "seu",
+  "cachorro"
+ ],
+ "contador": {
+  "pos": "left",
+  "on": [
+   2.8,
+   28.6
+  ],
+  "marks": [
+   2.82,
+   8.36,
+   13.87,
+   18.03,
+   23.7
+  ]
+ },
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zaphook",
+   "caps": false,
+   "tmark": 1.2,
+   "tgo": 2.35,
+   "y": 640,
+   "wa": {
+    "conversas": [
+     {
+      "nome": "Fernanda Lima",
+      "prev": "Combinado, até quinta",
+      "hora": "ontem",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-fernanda.jpg"
+     },
+     {
+      "nome": "Mãe",
+      "prev": "Já almoçou?",
+      "hora": "ontem",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-mae.jpg"
+     },
+     {
+      "nome": "Paula Ribeiro",
+      "prev": "Obrigada, nutri",
+      "hora": "ontem",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-paula.jpg"
+     },
+     {
+      "nome": "Lúcia Prado",
+      "prev": "Obrigada pela consulta de hoje",
+      "n": 1,
+      "at": 0.35,
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-lucia.jpg"
+     },
+     {
+      "nome": "Bruna Costa",
+      "prev": "Nutri, comi pizza ontem",
+      "n": 7,
+      "at": 0.7,
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-bruna.jpg"
+     },
+     {
+      "nome": "Renata Souza",
+      "prev": "exame.pdf",
+      "ic": "doc",
+      "n": 1,
+      "at": 1.05,
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-renata.jpg"
+     },
+     {
+      "nome": "Camila Rocha",
+      "prev": "4:02",
+      "ic": "audio",
+      "n": 1,
+      "at": 1.4,
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-camila.jpg"
+     },
+     {
+      "nome": "Mariana Alves",
+      "prev": "Nutri, esse aqui pode?",
+      "ic": "foto",
+      "n": 2,
+      "at": 1.75,
+      "hora": "agora",
+      "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg"
+     }
+    ],
+    "toque": [
+     2.3,
+     7
+    ]
+   }
+  },
+  {
+   "at": 2.75,
+   "kind": "cena",
+   "scene": "zap2",
+   "caps": false,
+   "cont": true,
+   "zoom": [
+    4.1,
+    5.4,
+    1.16,
+    1250
+   ],
+   "wa": {
+    "contato": {
+     "nome": "Mariana Alves",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-mariana.jpg"
+    },
+    "data": "Hoje",
+    "digitando": [
+     5.0,
+     6.15
+    ],
+    "msgs": [
+     {
+      "txt": "Nutri, posso trocar o arroz por batata?",
+      "h": "09:12"
+     },
+     {
+      "txt": "Pode sim, Mariana. Mesma quantidade",
+      "me": true,
+      "h": "09:20"
+     },
+     {
+      "txt": "Obrigada",
+      "h": "09:21"
+     },
+     {
+      "k": "img",
+      "pic": "rotulo",
+      "at": 3.85,
+      "h": "10:41",
+      "src": "../../assets/acervo/foto/ia/so-nutri/rotulo.jpg"
+     },
+     {
+      "txt": "Nutri, esse aqui pode?",
+      "at": 6.15,
+      "h": "10:41"
+     }
+    ]
+   }
+  },
+  {
+   "at": 8.25,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "zoom": [
+    9.1,
+    10.2,
+    1.18,
+    1300
+   ],
+   "wa": {
+    "contato": {
+     "nome": "Camila Rocha",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-camila.jpg"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "txt": "Nutri, posso te mandar um áudio?",
+      "h": "11:02"
+     },
+     {
+      "txt": "Claro, Camila",
+      "me": true,
+      "h": "11:05"
+     },
+     {
+      "k": "aud",
+      "dur": "4:02",
+      "at": 8.45,
+      "h": "11:09",
+      "play": [
+       9.3,
+       12.85
+      ],
+      "vel": "2x",
+      "trx": {
+       "at": 12.4,
+       "txt": "…então era isso, nutri. Resumindo: posso comer pão?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "at": 13.75,
+   "kind": "cena",
+   "scene": "exame",
+   "in": "whip",
+   "label": "Exame · Renata",
+   "tval": 14.7,
+   "tok": 16.0
+  },
+  {
+   "at": 17.93,
+   "kind": "cena",
+   "scene": "ficha",
+   "in": "whip",
+   "nome": "Bruna Costa",
+   "tmark": 19.5
+  },
+  {
+   "at": 20.45,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "wa": {
+    "contato": {
+     "nome": "Bruna Costa",
+     "foto": "../../assets/acervo/foto/ia/so-nutri/avatar-bruna.jpg"
+    },
+    "busca": {
+     "t0": 20.85,
+     "t1": 22.1,
+     "alvo": 1
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Segunda-feira"
+     },
+     {
+      "k": "doc",
+      "nome": "exame-sangue-bruna.pdf",
+      "info": "2 páginas • PDF • 182 kB",
+      "h": "08:03",
+      "hl": 22.2
+     },
+     {
+      "txt": "Segue meu exame, nutri",
+      "h": "08:03"
+     },
+     {
+      "txt": "Recebi, Bruna. Vou olhar com calma",
+      "me": true,
+      "h": "08:30"
+     },
+     {
+      "k": "data",
+      "txt": "Ontem"
+     },
+     {
+      "k": "img",
+      "pic": "pizza",
+      "txt": "Fui num aniversário",
+      "h": "21:40",
+      "src": "../../assets/acervo/foto/ia/so-nutri/pizza.jpg"
+     },
+     {
+      "k": "aud",
+      "dur": "1:48",
+      "h": "21:41"
+     },
+     {
+      "k": "stk",
+      "pic": "nervoso",
+      "h": "21:41"
+     },
+     {
+      "txt": "Isso conta?",
+      "h": "21:42"
+     },
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "k": "img",
+      "pic": "prato",
+      "txt": "Almoço de hoje",
+      "h": "12:31",
+      "src": "../../assets/acervo/foto/ia/so-nutri/almoco.jpg"
+     },
+     {
+      "k": "aud",
+      "dur": "2:10",
+      "h": "12:33"
+     },
+     {
+      "txt": "Nutri, a gente vê o exame no retorno?",
+      "h": "12:34"
+     }
+    ]
+   }
+  },
+  {
+   "at": 23.6,
+   "kind": "cena",
+   "scene": "pensa",
+   "in": "zoom",
+   "nome": "Lúcia",
+   "tbal": 25.9
+  },
+  {
+   "at": 28.6,
+   "kind": "cena",
+   "scene": "iceberg",
+   "in": "zoom",
+   "ttag": 28.9,
+   "tdown": 30.9,
+   "items": [
+    "Rótulo por foto",
+    "Áudio de 4 minutos",
+    "O exame que melhorou",
+    "O nome do cachorro",
+    "Pensar nela depois"
+   ]
+  },
+  {
+   "at": 35.6,
+   "kind": "end",
+   "in": "zoom",
+   "t": "Manda pra uma amiga\nnutri que **entende.**",
+   "campo": "Enviar para…",
+   "tlogo": 37.9
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0.35,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 0.7,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 1.05,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 1.4,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 1.75,
+   "type": "notif",
+   "g": 0.8
+  },
+  {
+   "at": 2.82,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 8.36,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 13.87,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 18.03,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 23.7,
+   "type": "plim",
+   "g": 0.9
+  },
+  {
+   "at": 1.25,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 3.85,
+   "type": "notif",
+   "g": 0.5
+  },
+  {
+   "at": 6.15,
+   "type": "notif",
+   "g": 0.5
+  },
+  {
+   "at": 9.3,
+   "type": "click",
+   "g": 0.4
+  },
+  {
+   "at": 12.4,
+   "type": "pop",
+   "g": 0.5
+  },
+  {
+   "at": 16.0,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 19.5,
+   "type": "tick",
+   "g": 0.6
+  },
+  {
+   "at": 22.2,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 25.9,
+   "type": "pop",
+   "g": 0.5
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "A consulta dura uma hora. O cuidado, o dia inteiro.\n\nManda pra uma amiga nutri que entende.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#rotinadenutricionista",
+   "#consultoriodenutricao",
+   "#nutri"
+  ],
+  "alt": "Reels animado com cinco cenas da rotina da nutricionista: foto de rótulo no WhatsApp, áudio de quatro minutos, exame da paciente que melhorou, ficha com o nome do cachorro e a conversa onde o exame se perde, e a nutri pensando na paciente até a noite. Fecha com: a consulta dura uma hora, o cuidado, o dia inteiro.",
+  "primeiro_comentario": "A gente aposta que a um é unanimidade."
+ }
+}

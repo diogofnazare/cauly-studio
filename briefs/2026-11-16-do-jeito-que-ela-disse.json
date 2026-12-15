@@ -1,0 +1,75 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2k-s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Eu anotava o que\nela queria dizer.\nNão o que ela disse."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2k-s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "“Meu problema é a noite. Chego\nem casa e ataco a geladeira.”",
+      "fotoB": "assets/acervo/foto/ia/2k-s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E eu escrevia na ficha:\nbeliscos noturnos.",
+      "vozA": "outra"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2k-s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "No retorno, eu perguntava\ndos beliscos.",
+      "fotoB": "assets/acervo/foto/ia/2k-s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "“Beliscos? Eu não\nbelisco, nutri.”",
+      "vozB": "outra"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2k-s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Hoje eu anoto a frase dela,\nentre aspas, do jeito que saiu.",
+      "fotoB": "assets/acervo/foto/ia/2k-s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E abro o retorno com ela:\ne a noite, como tá?"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2k-s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "“Melhorou. Agora eu janto antes\nde chegar morrendo de fome.”",
+      "fotoB": "assets/acervo/foto/ia/2k-s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Ela se ouve na minha\npergunta. E conta mais.",
+      "vozA": "outra"
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2k-s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "Quantas frases\ndas suas pacientes\nviraram termo\ntécnico na ficha?",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "“Meu problema é a noite. Chego em casa e ataco a geladeira.”\n\nNa ficha, isso vira “beliscos noturnos”. No retorno, a paciente não se reconhece no termo. Anotar a frase dela entre aspas e abrir o retorno com ela muda a conversa. Na Cauly, a consulta gravada guarda a frase inteira.\n\nQuantas frases das suas pacientes viraram termo técnico na ficha? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#nutricaoclinica",
+      "#consultoriodenutricao",
+      "#atendimentonutricional",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel em que uma nutricionista conta que traduzia a fala da paciente para termo técnico na ficha e a paciente não se reconhecia no retorno. Hoje ela anota a frase da paciente entre aspas e abre o retorno com ela. As falas da nutricionista aparecem em amarelo e as da paciente em branco.",
+    "threads": "Eu anotava “beliscos noturnos”. Ela tinha dito “chego em casa e ataco a geladeira”.\n\nHoje anoto a frase dela entre aspas e abro o retorno com ela. Ela se ouve na pergunta e conta mais.\n\nQuantas frases viraram termo técnico na sua ficha?",
+    "threads_tag": "Nutricionistas"
+  }
+}

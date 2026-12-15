@@ -1,0 +1,586 @@
+{
+ "_nota": "Reels 2 de 10 dinâmicos (31/10/2026): paciente antiga volta e o histórico está espalhado; na Cauly a ficha guarda consultas anteriores, exames e plano. Tipo COMENTAR (Comenta CAULY). Voz Fernanda eleven_v4, atempo 1,10. ChatGPT r2-avatar e r2-caderno; Pexels 15319042. Tela: demo aprovada (ficha ~68,6 s e ~92 s).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 32.7,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 1.51,
+   "text": "Oi, nutri, lembra de mim?"
+  },
+  {
+   "at": 1.95,
+   "end": 5.39,
+   "text": "Ela foi minha paciente no ano passado, fez três consultas e parou."
+  },
+  {
+   "at": 5.83,
+   "end": 8.28,
+   "text": "Agora voltou, animada, querendo recomeçar."
+  },
+  {
+   "at": 8.72,
+   "end": 13.85,
+   "text": "Só que o que a gente ajustou, o exame que ela trouxe e o motivo de ela ter parado ficaram espalhados:"
+  },
+  {
+   "at": 14.28,
+   "end": 17.86,
+   "text": "um pouco no caderno antigo, um pouco num PDF, um pouco num áudio."
+  },
+  {
+   "at": 18.29,
+   "end": 20.89,
+   "text": "E ela voltou pra continuar, não pra começar do zero."
+  },
+  {
+   "at": 21.6,
+   "end": 25.76,
+   "text": "Na Cauly, a ficha guarda as consultas anteriores, os exames e o plano dela."
+  },
+  {
+   "at": 26.2,
+   "end": 27.7,
+   "text": "Você abre e tá tudo ali."
+  },
+  {
+   "at": 28.32,
+   "end": 29.95,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.15,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 1.8,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 3.98,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 4.28,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 4.58,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 5.08,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 5.7,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 6.65,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 7.17,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.6,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 9.07,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 10.24,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 11.51,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 13.29,
+   "type": "thump",
+   "g": 0.8
+  },
+  {
+   "at": 14.15,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 14.94,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 16.54,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 17.53,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 18.15,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 21.45,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 28.15,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 28.7,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 29.3,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 29.47,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 29.64,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 29.81,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.25,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 30.85,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Camila Duarte",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/ia/reels-10/r2-avatar.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "14 de novembro de 2025"
+     },
+     {
+      "txt": "Obrigada por tudo, nutri",
+      "h": "19:20"
+     },
+     {
+      "k": "data",
+      "txt": "Hoje",
+      "at": 0.05
+     },
+     {
+      "txt": "Oi, nutri, lembra de mim?",
+      "at": 0.15,
+      "h": "10:14",
+      "hl": 0.75
+     }
+    ]
+   },
+   "cont": true,
+   "shake": [
+    0.15
+   ],
+   "zoom": [
+    0.5,
+    1.1,
+    1.22,
+    1450
+   ]
+  },
+  {
+   "at": 1.85,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r2-caderno.jpg",
+   "topo": true,
+   "in": "whip",
+   "escuro": 0.45,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "lines": [
+    {
+     "t": "Minha paciente",
+     "at": 1.95,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "do **ano passado.**",
+     "at": 3.15,
+     "size": "big",
+     "y": 345
+    }
+   ],
+   "notas": [
+    {
+     "at": 3.98,
+     "t": "consulta 1",
+     "x": 110,
+     "y": 1180,
+     "rot": -2,
+     "tipo": "check",
+     "size": 66
+    },
+    {
+     "at": 4.28,
+     "t": "consulta 2",
+     "x": 110,
+     "y": 1300,
+     "rot": -2,
+     "tipo": "check",
+     "size": 66
+    },
+    {
+     "at": 4.58,
+     "t": "consulta 3",
+     "x": 110,
+     "y": 1420,
+     "rot": -2,
+     "tipo": "check",
+     "size": 66
+    },
+    {
+     "at": 5.08,
+     "t": "Parou",
+     "x": 560,
+     "y": 1560,
+     "rot": -8,
+     "tipo": "stamp"
+    }
+   ],
+   "punch": [
+    5.08
+   ]
+  },
+  {
+   "at": 5.75,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r2-avatar.jpg",
+   "topo": true,
+   "escuro": 0.25,
+   "zoom": [
+    1.05,
+    1.14
+   ],
+   "origem": "50% 30%",
+   "lines": [
+    {
+     "t": "Agora ela **voltou.**",
+     "at": 5.83,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "notas": [
+    {
+     "at": 6.65,
+     "t": "animada",
+     "x": 110,
+     "y": 1440,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 7.17,
+     "t": "querendo recomeçar",
+     "x": 110,
+     "y": 1560,
+     "rot": 2,
+     "tipo": "chip"
+    }
+   ]
+  },
+  {
+   "at": 8.65,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/15319042-jpg.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.5,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "notas": [
+    {
+     "at": 9.07,
+     "t": "o que a gente ajustou?",
+     "x": 90,
+     "y": 300,
+     "rot": -3,
+     "size": 72
+    },
+    {
+     "at": 10.24,
+     "t": "o exame que ela trouxe?",
+     "x": 90,
+     "y": 450,
+     "rot": -2,
+     "size": 72
+    },
+    {
+     "at": 11.51,
+     "t": "por que ela parou?",
+     "x": 90,
+     "y": 600,
+     "rot": -4,
+     "size": 72
+    },
+    {
+     "at": 13.29,
+     "t": "Espalhado",
+     "x": 260,
+     "y": 1500,
+     "rot": -5,
+     "tipo": "stamp"
+    }
+   ],
+   "shake": [
+    13.29
+   ]
+  },
+  {
+   "at": 14.2,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/ia/reels-10/r2-caderno.jpg",
+   "topo": false,
+   "escuro": 0.55,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "punch": [
+    14.94,
+    16.54,
+    17.53
+   ],
+   "notas": [
+    {
+     "at": 14.94,
+     "t": "caderno antigo",
+     "x": 110,
+     "y": 520,
+     "rot": -3,
+     "tipo": "chip"
+    },
+    {
+     "at": 16.54,
+     "t": "Exames_Camila_2025.pdf",
+     "x": 250,
+     "y": 820,
+     "rot": 3,
+     "tipo": "chip"
+    },
+    {
+     "at": 17.53,
+     "t": "áudio de 2:41",
+     "x": 150,
+     "y": 1120,
+     "rot": -2,
+     "tipo": "chip"
+    }
+   ]
+  },
+  {
+   "at": 18.2,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Ela voltou pra",
+     "at": 18.29,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "**continuar.**",
+     "at": 19.14,
+     "size": "big",
+     "y": 800,
+     "dimAt": 19.69
+    },
+    {
+     "t": "Não pra começar",
+     "at": 19.69,
+     "size": "med",
+     "y": 960
+    },
+    {
+     "t": "do **zero.**",
+     "at": 20.64,
+     "size": "big",
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "at": 21.5,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 68.6,
+   "quadros": [
+    {
+     "at": 21.5,
+     "x": 100,
+     "y": 20,
+     "w": 640
+    },
+    {
+     "at": 23.3,
+     "x": 900,
+     "y": 100,
+     "w": 940,
+     "dur": 1.2
+    },
+    {
+     "at": 25.2,
+     "x": 660,
+     "y": 180,
+     "w": 760,
+     "dur": 0.01
+    },
+    {
+     "at": 26.3,
+     "x": 300,
+     "y": 0,
+     "w": 940,
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "t": "A ficha **guarda tudo.**",
+     "at": 21.65,
+     "size": "big",
+     "y": 250,
+     "out": 25.1
+    },
+    {
+     "t": "Você abre e **tá ali.**",
+     "at": 26.2,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cuts": [
+    {
+     "at": 25.2,
+     "from": 92.0
+    }
+   ]
+  },
+  {
+   "at": 28.2,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 28.7,
+   "tdig": [
+    29.3,
+    29.85
+   ],
+   "tpub": 30.25
+  },
+  {
+   "at": 30.7,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 30.85,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Oi, nutri, lembra de mim?\n\nEla fez três consultas no ano passado, parou e agora voltou querendo recomeçar. Só que o que vocês ajustaram, o exame que ela trouxe e o motivo de ter parado ficaram num caderno antigo, num PDF e num áudio. E ela voltou pra continuar, não pra começar do zero.\n\nNa Cauly, a ficha guarda as consultas anteriores, os exames e o plano dela. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#consultorionutricional",
+   "#prontuarioeletronico",
+   "#nutricao"
+  ],
+  "alt": "Reels com WhatsApp, fotos geradas e reais e telas da plataforma. A mensagem Oi, nutri, lembra de mim chega no WhatsApp. Num caderno antigo aparecem consulta 1, 2 e 3 e o carimbo parou. A paciente sorri numa selfie, animada, querendo recomeçar. Perguntas escritas à mão sobre uma prancheta: o que a gente ajustou, o exame que ela trouxe, por que ela parou, e o carimbo espalhado. Etiquetas caderno antigo, PDF e áudio. Na tela da Cauly, a ficha da paciente reúne consultas e exames, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quando uma paciente antiga volta, onde você procura o histórico dela?"
+ }
+}

@@ -1,0 +1,41 @@
+giancarlonutri|Gian Carlo|5|4|nos|2026-11-16|call_marcada|mandou o e-mail, convite enviado para 17/11 às 14h30
+nutrirafa.a|Rafaela Cristina|4|3|nos|2026-11-16|horario_aceito|disse sim às 14h de 17/11, pedimos o e-mail
+everton.batistanutri|Everton Batista|4|2|nos|2026-11-16|horario_aceito|disse "Claro" para 17/11 às 16h, falta o e-mail
+carolrnutri|Carol Rocha|4|2|nos|2026-11-16|horario_aceito|aceitou 17/11 às 11h30, falta o e-mail
+danieleleite.nutri|Daniele Leite|3|2|nos|2026-11-16|horario_aceito|aceitou 17/11 às 16h30, falta o e-mail
+_bgabrielynutricionista|Bruna Gabriely|3|2|nos|2026-11-16|horario_aceito|aceitou 17/11 às 16h30, falta o e-mail
+suzianny_nutricionista|Suzianny|3|2|nos|2026-11-16|horario_aceito|aceitou 17/11 às 13h, falta o e-mail
+guineverduque.nutri|Guinever Duque|3|2|nos|2026-11-16|negociando|perguntou o horário, propusemos 17/11 às 16h
+isabelalimaverdenutri|Isabela Limaverde|3|3|nos|2026-11-16|negociando|perguntou o horário, propusemos 17/11 às 11h
+sarasiqueiranutri|Sara Siqueira|3|4|nos|2026-11-16|negociando|perguntou a duração (15 min), horário proposto 17/11 às 13h30
+anutrisamanthalopes|Samantha Lopes|6|5|nos|2026-11-16|nao_compareceu|call das 16h; mandamos o link às 16h02 e depois pedimos para remarcar
+thaisrutenutri|Thaís Rute|8|5|nos|2026-11-16|call_hoje|call das 14h confirmada por nós às 13h44, sem resposta dela
+dianaanutri|Diana Villanova|8|4|nos|2026-11-16|call_hoje|call das 10h confirmada por nós às 08h23, sem resposta dela
+amandaf_nutri|Amanda França|4|4|nos|2026-11-16|remarcar|mandou e-mail em 14/11; hoje pedimos desculpa e a disponibilidade
+nutripalomaquintao|Paloma Quintão|7|8|nos|2026-11-16|desmarcou|está doente e não pode hoje; vai entrar em contato depois
+isabellalauris.nutri|Isabella Lauris|2|1|nos|2026-11-16|quer_saber|disse "quero sim", explicação enviada
+laiscordeironutri|Laís Cordeiro|2|1|nos|2026-11-16|usa_webdiet|confirmou que usa e pediu para mostrarmos, explicação enviada
+giannarosanutri|Gianna Rosa|2|2|nos|2026-11-16|quer_saber|perguntou "o que seria", explicação enviada
+karine.fernnandes|Karine Fernandes|2|1|nos|2026-11-16|quer_saber|disse sim, explicação enviada
+elainecristina_nutri|Elaine Cristina Rosa|2|1|nos|2026-11-16|respondeu|disse oi, explicação enviada
+dra.hengrieth.nutri|Hengrieth Bianchi|2|1|nos|2026-11-16|quer_saber|disse sim, explicação enviada
+higorbrenner_nutri|Higor Brenner|2|2|nos|2026-11-16|quer_saber|perguntou como funciona, explicação enviada
+ideanutri|Andréa Waisenberg|2|1|nos|2026-11-16|quer_saber|perguntou "como?", explicação enviada
+mestrehenriquepersonalnutri|Henrique Santiago|2|1|nos|2026-11-16|quer_saber|disse sim, explicação enviada
+fabienemotta.nutri|Fabiene Motta|2|1|nos|2026-11-16|quer_saber|disse "quero sim", explicação enviada
+nutriemanuelleoliveira|Emanuelle Oliveira|2|1|nos|2026-11-16|quer_saber|disse sim, explicação enviada
+nutricionistapatriciapires|Patrícia Pires|2|1|nos|2026-11-16|quer_saber|disse sim, explicação enviada
+nutri.hellencarla|Hellen Carla|2|1|nos|2026-11-16|quer_saber|disse sim, explicação enviada
+nutri_andrenatividade|André Natividade|3|2|nos|2026-11-16|quer_saber|disse "claro", explicação enviada
+nutri.mayarasena|Mayara Sena|2|1|nos|2026-11-16|quer_saber|disse sim, explicação enviada
+vanessaibbanutri|Vanessa Ibba|3|2|nos|2026-11-16|quer_saber|perguntou como seria, explicação enviada
+alinematsen_nutri|Aline Matsen|3|1|nos|2026-11-16|quer_saber|disse sim, explicação enviada
+fran.bercosta.nutricionista|Francielle Bernardo|2|1|nos|2026-11-16|quer_saber|disse "quero sim"; explicação saiu chamando ela de "Fred" por engano
+tamarakarczeski.nutri|Tamara Karczeski|3|1|nos|2026-11-16|quer_saber|disse sim, explicação enviada
+gabimellonutricionista|Gabi Mello|2|1|nos|2026-11-16|nao_usa_webdiet|não usa o WebDiet, lista de espera; agradecemos
+gabiclaudino.nutrirenal|Gabriele Taparelli|2|1|nos|2026-11-16|sem_interesse|por enquanto não tem interesse; agradecemos
+danielacampos|Dani Campos|2|1|nos|2026-11-16|sem_interesse|disse "não quero"; agradecemos
+nutri.ingridmarcele|Ingrid Marcele|5|3|ela|2026-11-15|sem_interesse|está focando em outra profissão
+nutripollyhauser|Pollyanna Hauser|3|3|ela|2026-11-13|outro_software|usa outra plataforma
+jaquenutricionistacf|Jaqueline Freitas|1|2|ela|2026-11-16|auto_resposta|só resposta automática
+carlasantos_nutricionista|Carla Santos|1|1|ela|2026-11-16|auto_resposta|só resposta automática

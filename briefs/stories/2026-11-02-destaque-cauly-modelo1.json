@@ -1,0 +1,72 @@
+{
+  "_sobre": "Destaque 'Cauly - o que motiva a nossa existência', modelo 1 (foto com legenda). Tese em docs/tese.md. Mesmo texto do carrossel 2026-11-03-o-que-motiva.",
+  "fundo": "grao",
+  "handle": "@caulyapp",
+  "size": [
+    1080,
+    1920
+  ],
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/15319041-jpg.jpg",
+      "foco": "50% 50%",
+      "titulo": "O que motiva a\nnossa existência",
+      "veu": {
+        "top": 0.15,
+        "mid": 0.3,
+        "bot": 0.86
+      }
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/15319042-jpg.jpg",
+      "a": "A paciente conta **tudo** na consulta.",
+      "b": "A rotina, o que ela não gosta, o que sente e o que **mudou.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/15319046-jpg.jpg",
+      "a": "Uma parte vai para o caderno. Outra fica **na memória.**",
+      "b": "E a próxima paciente **já está esperando.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/15319038-jpg.jpg",
+      "a": "Depois, o plano **aberto.**",
+      "b": "E quase nada do que ela contou **está na tela.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/5185078-jpg.jpg",
+      "a": "Você volta no caderno, no WhatsApp, no plano anterior, tentando **remontar a paciente.**",
+      "b": "E o plano **demora.**"
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/14715851-jpg.jpg",
+      "a": "Foi por isso que a Cauly **surgiu.**",
+      "b": "Não como software, nem como serviço. Como uma **camada de inteligência** no seu dia a dia."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/15319037-jpg.jpg",
+      "a": "A Cauly **conhece a paciente.**",
+      "b": "O que ela conta vira contexto e aparece **na hora da prescrição.** A decisão continua com você."
+    },
+    {
+      "t": "legenda",
+      "foto": "assets/fotos/pexels/15319021-jpg.jpg",
+      "a": "Nosso **sonho:**",
+      "b": "que nenhuma nutricionista precise prescrever sem conhecer a paciente **inteira.**"
+    },
+    {
+      "t": "fim",
+      "foto": "assets/fotos/pexels/15319035-jpg.jpg",
+      "foco": "50% 45%",
+      "titulo": "Você também tem\nesse problema?",
+      "apoio": "A gente está construindo isso com poucas nutricionistas.",
+      "cta": "Quer testar? Chama no direct"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "manchete",
+      "foto": "assets/fotos/pexels/7653698.jpg",
+      "foco": "50% 30%",
+      "titulo": "Sua paciente começou",
+      "tarja": "a caneta.",
+      "sub": "E agora? →"
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/fotos/pexels/14909542.jpg",
+      "tag": "O que muda",
+      "titulo": "Ela vai comer menos.",
+      "apoio": "Com menos apetite, cada refeição precisa render mais. **Proteína, fibra e água** entram primeiro no prato."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/fotos/pexels/14289784.jpg",
+      "tag": "O risco",
+      "titulo": "O músculo também\nvai embora.",
+      "apoio": "Sem treino de força, parte do peso perdido é massa magra. **Proteína sozinha não segura** esse músculo."
+    },
+    {
+      "t": "numero",
+      "valor": "1,2–1,6",
+      "unidade": "g/kg/dia",
+      "frase": "de proteína é a faixa proposta durante a perda de peso ativa.",
+      "apoio": "Uma alternativa mais simples para a rotina: 80 a 120 g por dia.",
+      "fonte": "Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/fotos/pexels/8518990.jpg",
+      "tag": "Antes de começar",
+      "titulo": "Triagem na\nprimeira consulta.",
+      "apoio": "Histórico alimentar, força muscular e **sinais de transtorno alimentar** entram na avaliação."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/fotos/pexels/28587503.jpg",
+      "tag": "Seu papel",
+      "titulo": "A nutri está no time.",
+      "apoio": "O consenso indica a nutricionista para montar um padrão alimentar que **atenda às metas e caiba na rotina** dela."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/fotos/pexels/13009039.jpg",
+      "titulo": "Salve para a próxima\npaciente *com caneta.*",
+      "apoio": "E mande para quem atende com você.",
+      "fonte": "Fonte: Mozaffarian D. et al. Obesity, 2025;33(8):1475–1503."
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}

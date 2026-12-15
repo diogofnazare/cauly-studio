@@ -1,0 +1,43 @@
+{
+ "fundo": "grao",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "t": "capa",
+   "estilo": "papel",
+   "titulo": "Um plano leva\n**mais tempo**\ndo que parece."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/fotos/pexels/14909542.jpg",
+   "tag": "Onde o tempo vai",
+   "titulo": "Modelo de outra paciente.",
+   "apoio": "Troca a refeição, **refaz a quantidade**, confere e refaz de novo."
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/fotos/pexels/30215680.jpg",
+   "tag": "O que pesa",
+   "titulo": "Ela já tinha dito tudo.",
+   "apoio": "O que a paciente contou ficou na consulta, **não no plano**.",
+   "foco": "50% 35%"
+  },
+  {
+   "t": "fototexto",
+   "foto": "assets/fotos/pexels/5473879-jpg.jpg",
+   "tag": "O que custa",
+   "titulo": "O plano vai para casa.",
+   "apoio": "O que não fecha no consultório **fica para a noite**."
+  },
+  {
+   "t": "fim",
+   "foto": "assets/fotos/pexels/19844043-jpg.jpg",
+   "foco": "50% 40%",
+   "titulo": "Salve para lembrar\nonde o seu tempo vai.",
+   "apoio": "E mande para quem prescreve com você."
+  }
+ ]
+}

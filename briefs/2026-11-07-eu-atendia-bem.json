@@ -1,0 +1,72 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/ia/2e-s1-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Ela amou a consulta.\nE nunca mais voltou."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2e-s2-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Ela saiu daqui dizendo\nque tinha amado.",
+      "fotoB": "assets/acervo/foto/ia/2e-s2-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "E o que ela\nlevou pra casa?"
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2e-s3-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Um plano completo.\nDoze páginas.",
+      "fotoB": "assets/acervo/foto/ia/2e-s3-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Ela vai lembrar de três coisas.\nEscolhe quais."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2e-s4-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "E se ela precisar\nde mais coisa?",
+      "fotoB": "assets/acervo/foto/ia/2e-s4-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "Fica pro retorno. Se ela\nentender essas, ela volta."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/ia/2e-s5-cima.jpg",
+      "focoA": "50% 50%",
+      "a": "Você manda mensagem\ndepois?",
+      "fotoB": "assets/acervo/foto/ia/2e-s5-baixo.jpg",
+      "focoB": "50% 50%",
+      "b": "No dia seguinte. Com as palavras\nque ela mesma usou."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/ia/2e-s6-fim.jpg",
+      "foco": "50% 50%",
+      "titulo": "Quantas pacientes\namaram a consulta\ne não voltaram?",
+      "cta": "Conta nos comentários"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ],
+  "legenda": {
+    "densidade": "explicativa",
+    "instagram": "Ela saiu dizendo que tinha amado. Levou um plano completo para casa. E não voltou.\n\nA paciente não lembra do que recebeu, lembra do que entendeu. E sente quando a nutri lembra do que ela disse.\n\nQuantas pacientes amaram a consulta e não voltaram? Conta nos comentários.",
+    "hashtags": [
+      "#nutricionista",
+      "#nutricaoclinica",
+      "#consultoriodenutricao",
+      "#atendimentonutricional",
+      "#vidadenutricionista"
+    ],
+    "alt": "Carrossel com duas nutricionistas: a mais nova conta que a paciente amou a consulta e não voltou; a mais experiente pergunta o que ela levou para casa, sugere escolher três mudanças e conta que no dia seguinte manda uma mensagem com as palavras da própria paciente.",
+    "threads": "Ela amou a consulta. E nunca mais voltou.\n\nSaiu com um plano completo de doze páginas. Lembrou de quase nada. A paciente lembra do que entendeu, e sente quando a nutri lembra do que ela disse.\n\nQuantas pacientes amaram a consulta e não voltaram?",
+    "threads_tag": "Nutricionistas"
+  }
+}

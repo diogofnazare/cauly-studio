@@ -1,0 +1,913 @@
+{
+ "dur": 31.36,
+ "poster": 4.08,
+ "tema": "escuro",
+ "cy": 1060,
+ "legendaEstilo": "cinetica",
+ "raio": 40,
+ "veu": 0.95,
+ "appsCor": true,
+ "pulsos": "acento",
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": -261,
+   "z": 0.958
+  },
+  {
+   "t": 2.73,
+   "x": 0,
+   "y": -261,
+   "z": 0.996,
+   "curva": "out"
+  },
+  {
+   "t": 3.28,
+   "x": 0,
+   "y": 579,
+   "z": 0.958
+  },
+  {
+   "t": 6.49,
+   "x": 0,
+   "y": 579,
+   "z": 0.996,
+   "curva": "out"
+  },
+  {
+   "t": 7.04,
+   "x": 0,
+   "y": 1419,
+   "z": 0.958
+  },
+  {
+   "t": 9.11,
+   "x": 0,
+   "y": 1419,
+   "z": 0.996,
+   "curva": "out"
+  },
+  {
+   "t": 9.66,
+   "x": 230,
+   "y": 1631,
+   "z": 2.19
+  },
+  {
+   "t": 10.71,
+   "x": 230,
+   "y": 1631,
+   "z": 2.278,
+   "curva": "out"
+  },
+  {
+   "t": 11.26,
+   "x": 40,
+   "y": 1880,
+   "z": 0.857
+  },
+  {
+   "t": 14.53,
+   "x": 40,
+   "y": 1880,
+   "z": 0.891,
+   "curva": "out"
+  },
+  {
+   "t": 15.08,
+   "x": 10,
+   "y": 2709,
+   "z": 0.958
+  },
+  {
+   "t": 18.29,
+   "x": 10,
+   "y": 2709,
+   "z": 0.996,
+   "curva": "out"
+  },
+  {
+   "t": 18.84,
+   "x": 0,
+   "y": 1077,
+   "z": 0.216
+  },
+  {
+   "t": 20.29,
+   "x": 0,
+   "y": 1077,
+   "z": 0.225,
+   "curva": "out"
+  },
+  {
+   "t": 20.84,
+   "x": 40,
+   "y": 1880,
+   "z": 0.857
+  },
+  {
+   "t": 25.4,
+   "x": 40,
+   "y": 1880,
+   "z": 0.891,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [],
+ "rede": [
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/foto/pexels/6172482.jpg",
+   "x": -450,
+   "y": -560,
+   "w": 900,
+   "h": 640,
+   "at": -1,
+   "kb": [
+    1.02,
+    1.1
+   ]
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/foto/pexels/14909542.jpg",
+   "x": -450,
+   "y": 280,
+   "w": 900,
+   "h": 640,
+   "at": 3.18,
+   "kb": [
+    1.03,
+    1.12
+   ]
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/foto/pexels/8518990.jpg",
+   "x": -450,
+   "y": 1120,
+   "w": 900,
+   "h": 640,
+   "at": 6.9399999999999995,
+   "kb": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "tipo": "plano",
+   "x": -420,
+   "y": 2000,
+   "w": 840,
+   "ico": "clipboard-pen",
+   "t": "Plano alimentar",
+   "s": "da primeira consulta",
+   "at": 11.26,
+   "linhas": [
+    {
+     "ico": "coffee",
+     "nome": "Café da manhã",
+     "itens": "pão, ovo, fruta",
+     "at": 11.36
+    },
+    {
+     "ico": "moon",
+     "nome": "Jantar",
+     "itens": "<span class='sub2' data-at='12.56'>às 19h<i></i></span>",
+     "itens2": "às 22h, leve",
+     "vira": 21.84,
+     "ac": true,
+     "at": 11.559999999999999
+    }
+   ]
+  },
+  {
+   "tipo": "frase",
+   "x": -440,
+   "y": 2560,
+   "w": 900,
+   "at": 14.98,
+   "linhas": [
+    {
+     "ws": [
+      {
+       "w": "14",
+       "tam": "g",
+       "at": 15.280000000000001
+      },
+      {
+       "w": "dias",
+       "tam": "x",
+       "at": 15.530000000000001
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "num",
+       "at": 15.88
+      },
+      {
+       "w": "plano",
+       "at": 16.03
+      },
+      {
+       "w": "que",
+       "at": 16.18
+      },
+      {
+       "w": "não",
+       "at": 16.330000000000002
+      },
+      {
+       "w": "era",
+       "at": 16.48
+      },
+      {
+       "w": "dela.",
+       "at": 16.68
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "marca",
+   "forma": "circulo",
+   "x": -140,
+   "y": -330,
+   "w": 300,
+   "h": 200,
+   "at": 0.95
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "semana 2 · travou",
+   "x": -60,
+   "y": -110,
+   "at": 1.45
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:clock} janta às 22h",
+   "x": -400,
+   "y": 360,
+   "at": 5.08
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:briefcase} trabalha até as 21h",
+   "x": -400,
+   "y": 450,
+   "at": 5.88,
+   "claro": true
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:notebook-pen} primeira consulta",
+   "x": -400,
+   "y": 1160,
+   "at": 7.34,
+   "claro": true
+  },
+  {
+   "tipo": "marca",
+   "forma": "circulo",
+   "x": 110,
+   "y": 1550,
+   "w": 250,
+   "h": 130,
+   "at": 10.059999999999999
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "janta tarde",
+   "x": 70,
+   "y": 1700,
+   "at": 10.559999999999999
+  }
+ ],
+ "linhas": [
+  {
+   "pts": [
+    [
+     235,
+     1780
+    ],
+    [
+     235,
+     1900
+    ],
+    [
+     480,
+     1900
+    ],
+    [
+     480,
+     2245.75
+    ],
+    [
+     422,
+     2245.75
+    ]
+   ],
+   "at": 11.959999999999999,
+   "dur": 0.9,
+   "ate": 0.4,
+   "completa": 20.94,
+   "cor": "acento",
+   "icone": "moon"
+  }
+ ],
+ "legenda": [
+  {
+   "t": 0.25,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 0.56,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 0.87,
+   "w": "travou",
+   "tam": "g"
+  },
+  {
+   "t": 1.18,
+   "w": "na",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 1.49,
+   "w": "segunda",
+   "tam": "p"
+  },
+  {
+   "t": 1.8,
+   "w": "semana",
+   "tam": "x"
+  },
+  {
+   "t": 2.11,
+   "w": "do",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 2.42,
+   "w": "plano.",
+   "tam": "p"
+  },
+  {
+   "t": 3.08,
+   "w": "No",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 3.39,
+   "w": "retorno,",
+   "tam": "g"
+  },
+  {
+   "t": 3.7,
+   "w": "explicou",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 4.01,
+   "w": "por",
+   "tam": "p"
+  },
+  {
+   "t": 4.32,
+   "w": "quê:",
+   "tam": "p"
+  },
+  {
+   "t": 4.63,
+   "w": "janta",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 4.94,
+   "w": "tarde",
+   "tam": "x"
+  },
+  {
+   "t": 5.25,
+   "w": "por",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 5.56,
+   "w": "causa",
+   "tam": "p"
+  },
+  {
+   "t": 5.87,
+   "w": "do",
+   "tam": "p"
+  },
+  {
+   "t": 6.18,
+   "w": "trabalho.",
+   "tam": "g"
+  },
+  {
+   "t": 6.84,
+   "w": "Ela",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 7.15,
+   "w": "tinha",
+   "tam": "p"
+  },
+  {
+   "t": 7.46,
+   "w": "dito",
+   "tam": "p"
+  },
+  {
+   "t": 7.77,
+   "w": "isso",
+   "tam": "p"
+  },
+  {
+   "t": 8.08,
+   "w": "na",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 8.39,
+   "w": "primeira",
+   "tam": "g"
+  },
+  {
+   "t": 8.7,
+   "w": "consulta.",
+   "tam": "x"
+  },
+  {
+   "t": 9.36,
+   "w": "Só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 9.67,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 9.98,
+   "w": "ficou",
+   "tam": "p"
+  },
+  {
+   "t": 10.29,
+   "w": "numa",
+   "tam": "p"
+  },
+  {
+   "t": 10.6,
+   "w": "anotação",
+   "tam": "g"
+  },
+  {
+   "t": 10.91,
+   "w": "no",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 11.22,
+   "w": "canto",
+   "tam": "x"
+  },
+  {
+   "t": 11.53,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 11.84,
+   "w": "ficha,",
+   "tam": "p"
+  },
+  {
+   "t": 12.15,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 12.46,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 12.77,
+   "w": "plano",
+   "tam": "p"
+  },
+  {
+   "t": 13.08,
+   "w": "saiu",
+   "tam": "p"
+  },
+  {
+   "t": 13.39,
+   "w": "com",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 13.7,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 14.01,
+   "w": "jantar",
+   "tam": "p"
+  },
+  {
+   "t": 14.32,
+   "w": "cedo.",
+   "tam": "x"
+  },
+  {
+   "t": 14.98,
+   "w": "Foram",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 15.29,
+   "w": "duas",
+   "tam": "p"
+  },
+  {
+   "t": 15.6,
+   "w": "semanas",
+   "tam": "g"
+  },
+  {
+   "t": 15.91,
+   "w": "tentando",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 16.22,
+   "w": "seguir",
+   "tam": "p"
+  },
+  {
+   "t": 16.53,
+   "w": "um",
+   "tam": "p"
+  },
+  {
+   "t": 16.84,
+   "w": "plano",
+   "tam": "p"
+  },
+  {
+   "t": 17.15,
+   "w": "que",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 17.46,
+   "w": "não",
+   "tam": "p"
+  },
+  {
+   "t": 17.77,
+   "w": "era",
+   "tam": "p"
+  },
+  {
+   "t": 18.08,
+   "w": "dela.",
+   "tam": "x"
+  },
+  {
+   "t": 18.74,
+   "w": "Você",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 19.05,
+   "w": "também",
+   "tam": "p"
+  },
+  {
+   "t": 19.36,
+   "w": "passa",
+   "tam": "p"
+  },
+  {
+   "t": 19.67,
+   "w": "por",
+   "tam": "p"
+  },
+  {
+   "t": 19.98,
+   "w": "isso?",
+   "tam": "x"
+  },
+  {
+   "t": 20.64,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 20.95,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 21.26,
+   "w": "quer",
+   "tam": "p"
+  },
+  {
+   "t": 21.57,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 21.88,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 22.19,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 22.5,
+   "w": "ela",
+   "tam": "p"
+  },
+  {
+   "t": 22.81,
+   "w": "conta",
+   "tam": "g"
+  },
+  {
+   "t": 23.12,
+   "w": "chegue",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 23.43,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 23.74,
+   "w": "plano.",
+   "tam": "x"
+  },
+  {
+   "t": 24.4,
+   "w": "Poucas",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 24.71,
+   "w": "nutris",
+   "tam": "p"
+  },
+  {
+   "t": 25.02,
+   "w": "vão",
+   "tam": "p"
+  },
+  {
+   "t": 25.33,
+   "w": "testar",
+   "tam": "g"
+  },
+  {
+   "t": 25.64,
+   "w": "primeiro.",
+   "tam": "g"
+  },
+  {
+   "t": 26.3,
+   "w": "Comenta",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 26.61,
+   "w": "RETORNO",
+   "tam": "x"
+  },
+  {
+   "t": 26.92,
+   "w": "e",
+   "tam": "p"
+  },
+  {
+   "t": 27.23,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 27.54,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 27.85,
+   "w": "te",
+   "tam": "p"
+  },
+  {
+   "t": 28.16,
+   "w": "chama.",
+   "tam": "p"
+  }
+ ],
+ "cta": {
+  "at": 25.400000000000002,
+  "palavra": "RETORNO"
+ },
+ "linguagem": "retorno",
+ "sons": [
+  {
+   "t": 0.0,
+   "f": "ambiente-59350",
+   "g": -33,
+   "fade": 1.5,
+   "d": 31.36,
+   "por": "fundo de consultório, contínuo e baixo"
+  },
+  {
+   "t": 0.05,
+   "f": "impacto-494833",
+   "g": -12,
+   "fade": 0.08,
+   "por": "abre na agenda"
+  },
+  {
+   "t": 0.95,
+   "f": "escrita-84424",
+   "g": -14,
+   "fade": 0.12,
+   "d": 0.6,
+   "por": "circula a semana 2"
+  },
+  {
+   "t": 1.45,
+   "f": "impacto-291095",
+   "g": -11,
+   "fade": 0.08,
+   "por": "travou"
+  },
+  {
+   "t": 5.08,
+   "f": "pop-197872",
+   "g": -16,
+   "fade": 0.08,
+   "por": "janta às 22h"
+  },
+  {
+   "t": 7.04,
+   "f": "objeto-336933",
+   "g": -14,
+   "fade": 0.08,
+   "por": "volta à ficha da primeira consulta"
+  },
+  {
+   "t": 8.68,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"consulta\""
+  },
+  {
+   "t": 10.06,
+   "f": "escrita-189086",
+   "g": -14,
+   "fade": 0.12,
+   "d": 0.7,
+   "por": "circula a nota no canto"
+  },
+  {
+   "t": 11.2,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"canto\""
+  },
+  {
+   "t": 12.66,
+   "f": "erro-126627",
+   "g": -19,
+   "fade": 0.08,
+   "por": "jantar cedo: não chega"
+  },
+  {
+   "t": 14.3,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"cedo\""
+  },
+  {
+   "t": 15.28,
+   "f": "impacto-302682",
+   "g": -12,
+   "fade": 0.08,
+   "por": "14 dias"
+  },
+  {
+   "t": 18.06,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"dela\""
+  },
+  {
+   "t": 19.96,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"isso\""
+  },
+  {
+   "t": 21.04,
+   "f": "destaque-487898",
+   "g": -15,
+   "fade": 0.08,
+   "por": "o que ela conta chega ao plano"
+  },
+  {
+   "t": 23.72,
+   "f": "camera-569825",
+   "g": -15,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"plano\""
+  },
+  {
+   "t": 25.35,
+   "f": "transicao-487667",
+   "g": -15,
+   "fade": 0.08,
+   "por": "véu do fecho"
+  },
+  {
+   "t": 26.3,
+   "f": "digitacao-101683",
+   "g": -8,
+   "fade": 0.1,
+   "d": 0.75,
+   "por": "digita RETORNO"
+  },
+  {
+   "t": 27.0,
+   "f": "camera-390310",
+   "g": -12,
+   "fade": 0.08,
+   "por": "logo"
+  },
+  {
+   "t": 27.08,
+   "f": "computador-290204",
+   "g": -12,
+   "fade": 0.08,
+   "por": "publicar"
+  }
+ ]
+}

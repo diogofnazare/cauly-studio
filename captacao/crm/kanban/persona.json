@@ -1,0 +1,83 @@
+{
+ "atualizado": "2026-11-07",
+ "fontes": "141 conversas do direct da @caulyapp (cerca de 25 com detalhe), cerca de 400 comentários de nutricionistas no perfil da WebDiet e os números do CRM desde 26/10.",
+ "nome": "Nutri de consultório que já atende",
+ "frase": "Atende cheia, sozinha, e gosta da ferramenta que usa. O que pesa é carregar o histórico da paciente na cabeça e no papel e gastar tempo demais montando cada prescrição.",
+ "quem_e": [
+  "Nutricionista clínica de consultório próprio, quase sempre sozinha (\"Eu q cuido\"), atende online e presencial.",
+  "Já tem fluxo de pacientes. Diego definiu o foco em quem tem de 2 a 4 anos de mercado, e também nutris mais antigas que veem valor em tecnologia.",
+  "Tem nicho definido: mulheres 40+ e menopausa, emagrecimento e bariátrica, oncologia, infantil, lipedema, funcional, Ayurveda.",
+  "Usa o WebDiet há anos e gosta dele. Uma parte menor usa outra plataforma, Word ou Canva.",
+  "Usa várias ferramentas ao mesmo tempo para uma paciente: prescrição, avaliação, WhatsApp, transcrição, Canva."
+ ],
+ "rotina": [
+  "Agenda cheia; responde o direct entre um atendimento e outro ou à noite: \"estava em atendimento hoje\", \"minha agenda está cheia\", \"só depois de 17:30\".",
+  "Ela escolhe o horário e remarca quando aparece algo (congresso, paciente encaixada).",
+  "Melhor janela para conversar: cedo, antes dos atendimentos, ou depois das 17h30 (inferência das conversas)."
+ ],
+ "dores": [
+  {"titulo": "Reescrever e lembrar o que a paciente já contou", "peso": "alto", "n": "1 conversa explícita, 15 pedidos de anamnese mais fácil, 11 pedidos de IA para prontuário",
+   "texto": "Anota tudo à mão, refaz anamnese e depende da memória para lembrar alergias, exames e o que a paciente disse. Pede anamnese por áudio e prontuário por IA.",
+   "citacoes": ["Tenho que escrever sempre", "que a anamnese por áudio venha", "IA para fazer os prontuários", "salvamento automático da anamnese"]},
+  {"titulo": "Montar a prescrição toma tempo", "peso": "alto", "n": "cerca de 19 críticas e 26 pedidos sobre prescrição; tempo é o elogio mais comum (22)",
+   "texto": "Banco de alimentos que não atualiza, equivalentes e substituições que dão trabalho, receitas que não dá para adicionar. Quem atende público específico monta à mão no Canva. Quando a ferramenta poupa tempo, é isso que ela elogia.",
+   "citacoes": ["equivalentes nunca atualizam", "o que eu sinto falta é maior variedade de alimentos e de adição de receitas", "Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software", "otimiza meu tempo"]},
+  {"titulo": "Pagar caro e ser cobrada errado", "peso": "alto", "n": "cerca de 37 críticas e 25 dúvidas de preço",
+   "texto": "Reclama de cobrança em dobro, renovação debitada, estorno que não chega e de pagar à parte por IA e extensões. Compara qualquer novidade com o que já paga.",
+   "citacoes": ["estão me cobrando duas vezes", "Pagar para usar IA, plano já caro", "se tiver o mesmo valor ou mais do que eu ja pago não vou ter interesse"]},
+  {"titulo": "Sistema que cai no meio da consulta", "peso": "médio", "n": "cerca de 29 críticas",
+   "texto": "Instabilidade, login que não carrega e o sistema travando com a paciente na frente.",
+   "citacoes": ["impossível trabalhar", "vocês vivem com problemas na plataforma", "sem suporte aos sábados, sistema caiu"]},
+  {"titulo": "A paciente fica sozinha entre as consultas", "peso": "médio", "n": "cerca de 50 pedidos",
+   "texto": "Quer um app do paciente mais completo: diário alimentar, acesso às substituições, gamificação, chat.",
+   "citacoes": ["o app dos pacientes deveria evoluir", "diário alimentar", "os pacientes conseguirem acessar todas as substituições"]},
+  {"titulo": "Medo de trocar de sistema e perder os dados", "peso": "médio", "n": "cerca de 9 críticas e 8 dúvidas",
+   "texto": "Baixar plano e anamnese de centenas de pacientes um a um, conta bloqueada, adaptação a uma ferramenta nova.",
+   "citacoes": ["absurdo ter que baixar dados de mais de 5 mil atendimentos", "tem menos de 1 mês que migrei, ainda estou em fase de adaptação"]},
+  {"titulo": "Suporte que não responde", "peso": "baixo", "n": "cerca de 7 críticas e 9 pedidos de contato",
+   "texto": "Demora, sem atendimento no fim de semana.",
+   "citacoes": ["difícil falar com o suporte"]},
+  {"titulo": "Conseguir pacientes", "peso": "fora do escopo", "n": "2 conversas",
+   "texto": "Captação e alcance no Instagram. É dor real, mas fora do que a Cauly resolve.",
+   "citacoes": ["mídia paga n da alcance n"]}
+ ],
+ "quer": [
+  "Menos tempo por prescrição, sem perder a personalização.",
+  "Ter o histórico da paciente à mão na hora de prescrever, sem reescrever.",
+  "IA que use o contexto da paciente e os cálculos, não texto genérico: \"Sem cálculos, a dieta é igual a IA faz\".",
+  "Documentos com a cara dela: logo, layout, contrato e assinatura digital (cerca de 17 pedidos).",
+  "Notificações no celular e no WhatsApp, link de agendamento."
+ ],
+ "valoriza": [
+  "Ferramenta intuitiva que poupa tempo.",
+  "Custo-benefício e não pagar a mais por cada recurso.",
+  "Suporte que responde e ouve sugestões.",
+  "Banco de alimentos grande, materiais educativos e aulas."
+ ],
+ "antes_do_sim": [
+  "Entender em uma frase o que é (\"O que seria?\", \"Como funciona?\"), em cerca de 10 conversas.",
+  "Saber se funciona junto com o WebDiet ou se há parceria (4).",
+  "Saber o preço e o que acontece depois do teste ou do plano de estudante (5).",
+  "Poder testar sozinha, sem call: \"Me manda o link\", \"Pode ser por aqui mesmo?\" (4).",
+  "Confiar numa empresa nova (\"Vocês são novos no mercado?\")."
+ ],
+ "objecoes": [
+  "Acabou de assinar ou migrar para outra ferramenta (3).",
+  "Não usa WebDiet (19 no CRM).",
+  "Sem tempo esta semana.",
+  "Já paga caro e não quer somar outro custo.",
+  "Ainda é estudante."
+ ],
+ "como_falar": [
+  "Abrir pela dor de lembrar e reescrever o que a paciente contou, e pelo tempo de prescrever: são as duas dores do escopo.",
+  "Dizer em uma frase que funciona junto com o WebDiet, sem trocar de sistema e sem migrar dados.",
+  "Oferecer um caminho sem call para quem quer testar sozinha, além dos 15 minutos.",
+  "Responder preço com clareza quando ela perguntar.",
+  "Propor horário cedo ou depois das 17h30."
+ ],
+ "secundaria": {
+  "nome": "Estudante ou recém-formada escolhendo a primeira plataforma",
+  "texto": "Cerca de 8 nas conversas. Sensível a preço e ao plano de estudante, compara WebDiet e Dietbox. Fora do foco atual (Diego: não estudantes)."
+ },
+ "limites": "Conversas de Instagram são curtas: a maioria só disse \"sim\" ou \"quero ver\". As dores vêm de cerca de 25 conversas com detalhe e dos comentários públicos, cujas contagens são aproximadas."
+}

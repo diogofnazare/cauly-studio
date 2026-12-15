@@ -1,0 +1,64 @@
+{
+  "fundo": "grao",
+  "tema": "escuro",
+  "size": [
+    1080,
+    1350
+  ],
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/28587503.jpg",
+      "foco": "50% 35%",
+      "titulo": "3 perguntas que\nmudam *um retorno*",
+      "sub": "(pode copiar) →"
+    },
+    {
+      "t": "passo",
+      "tag": "Retorno",
+      "titulo": "Não é só pesar e ajustar.",
+      "img": "assets/fotos/pexels/8518990.jpg",
+      "foco": "50% 40%",
+      "desc": "É a consulta em que a paciente decide se continua com você.",
+      "aplica": "E ela continua quando percebe que **você lembra** do que ela contou."
+    },
+    {
+      "t": "passo",
+      "tag": "Pergunta 01",
+      "titulo": "“Como ficou aquilo que você me contou?”",
+      "img": "assets/fotos/pexels/5185088.jpg",
+      "foco": "50% 45%",
+      "desc": "Comece pela vida dela, não pelo plano.",
+      "aplica": "Use **as palavras que ela usou** na última consulta."
+    },
+    {
+      "t": "passo",
+      "tag": "Pergunta 02",
+      "titulo": "“O que foi mais difícil de manter?”",
+      "img": "assets/fotos/pexels/14909542.jpg",
+      "foco": "50% 55%",
+      "desc": "Ninguém conta o que tem vergonha de ter errado.",
+      "aplica": "Pergunte pela dificuldade, **não pela falha.**"
+    },
+    {
+      "t": "passo",
+      "tag": "Pergunta 03",
+      "titulo": "“Se mudasse uma coisa só, qual seria?”",
+      "img": "assets/fotos/pexels/6172482.jpg",
+      "foco": "50% 50%",
+      "desc": "Uma mudança que cabe na semana vale mais que um plano perfeito.",
+      "aplica": "Feche com **um único combinado**, por escrito."
+    },
+    {
+      "t": "prova",
+      "kicker": "Na prática · dados fictícios",
+      "titulo": "A última consulta\njá vem *resumida.*",
+      "img": "assets/fotos/produto/resumo-clinico-habitos.png",
+      "apoio": "Resumo clínico da Cauly, para revisar antes de chamar."
+    },
+    {
+      "t": "pergunta",
+      "titulo": "E você, qual pergunta\n**nunca falta**\nno seu retorno?"
+    }
+  ]
+}

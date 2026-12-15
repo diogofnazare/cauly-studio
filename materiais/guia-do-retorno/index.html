@@ -1,0 +1,236 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O retorno que faz a paciente voltar · Cauly</title>
+<link rel="stylesheet" href="../../brand/tokens.css"><style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; padding: 22mm 20mm 18mm; }
+  .page:last-child { page-break-after: auto; }
+  .lockup { display: flex; align-items: center; gap: 2.4mm; }
+  .lockup img { width: 7mm; height: 7mm; }
+  .lockup span { font-family: var(--serif); font-size: 15pt; letter-spacing: .2pt; }
+  .label { font-size: 7.5pt; font-weight: 600; letter-spacing: 1.6pt; text-transform: uppercase; color: var(--muted); }
+  .foot { position: absolute; left: 20mm; right: 20mm; bottom: 14mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; color: var(--muted); border-top: .25mm solid var(--border); padding-top: 4mm; }
+
+  /* capa */
+  .capa { background: var(--night); color: var(--paper); display: flex; flex-direction: column; justify-content: space-between; }
+  .capa .label { color: #9AA192; }
+  .capa .lockup span { color: var(--paper); }
+  .capa h1 { font-family: var(--serif); font-weight: 400; font-size: 64pt; line-height: .98; letter-spacing: -1pt; margin-top: 10mm; }
+  .capa h1 em { font-style: normal; color: var(--green-soft); }
+  .capa .sub { font-size: 12.5pt; line-height: 1.5; color: #C9CEC3; max-width: 125mm; margin-top: 9mm; }
+  .capa .rule { width: 100%; height: .25mm; background: #2A2C28; }
+  .capa .meta { display: flex; justify-content: space-between; align-items: flex-end; }
+  .capa .meta p { font-size: 9pt; color: #9AA192; line-height: 1.6; }
+  .capa .five { position: absolute; right: 14mm; top: 60mm; font-family: var(--serif); font-size: 300pt; line-height: 1; color: #171816; z-index: 0; }
+  .capa > * { position: relative; z-index: 1; }
+
+  /* roteiro */
+  .head h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 1.05; margin-top: 4mm; }
+  .head p { font-size: 10.5pt; line-height: 1.55; color: var(--ink-2); margin-top: 4mm; max-width: 150mm; }
+  .steps { margin-top: 10mm; border-top: .25mm solid var(--ink); }
+  .step { display: grid; grid-template-columns: 18mm 1fr 44mm; gap: 6mm; padding: 6.2mm 0; border-bottom: .25mm solid var(--border); }
+  .step .n { font-family: var(--serif); font-size: 30pt; line-height: .9; color: var(--moss); }
+  .step h3 { font-size: 12pt; font-weight: 700; line-height: 1.3; }
+  .step p { font-size: 9.6pt; line-height: 1.55; color: var(--ink-2); margin-top: 1.6mm; }
+  .step .look { background: var(--surface); border-radius: 2.5mm; padding: 3.2mm 3.6mm; font-size: 8.4pt; line-height: 1.5; color: var(--ink-2); align-self: start; }
+  .step .look b { display: block; font-size: 6.8pt; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 1mm; }
+
+  /* folha */
+  .ficha-top { display: grid; grid-template-columns: 1fr 1fr 34mm; gap: 6mm; margin-top: 8mm; }
+  .campo { border-bottom: .3mm solid var(--ink); padding-bottom: 2mm; }
+  .campo .label { font-size: 6.8pt; }
+  .campo .linha { height: 7mm; }
+  .bloco { margin-top: 7mm; }
+  .bloco .t { display: flex; align-items: baseline; gap: 3mm; }
+  .bloco .t .n { font-family: var(--serif); font-size: 15pt; color: var(--moss); width: 6mm; }
+  .bloco .t h4 { font-size: 10.5pt; font-weight: 700; }
+  .bloco .t span { font-size: 8.4pt; color: var(--muted); }
+  .linhas { margin-left: 9mm; }
+  .linhas div { height: 9.6mm; border-bottom: .2mm solid var(--border); }
+  .perguntas div { display: flex; align-items: flex-end; gap: 2mm; }
+  .perguntas div i { font-style: normal; font-size: 8.4pt; color: var(--muted); padding-bottom: 1.2mm; }
+  .meta-hoje { margin: 3mm 0 0 9mm; height: 16mm; border: .3mm solid var(--moss); border-radius: 2.5mm; background: var(--green-soft); opacity: .9; }
+
+  /* verso */
+  .verso { display: flex; flex-direction: column; justify-content: center; }
+  .verso h2 { font-family: var(--serif); font-weight: 400; font-size: 34pt; line-height: 1.08; max-width: 150mm; }
+  .verso h2 span { color: var(--moss); }
+  .verso p { font-size: 11pt; line-height: 1.65; color: var(--ink-2); max-width: 135mm; margin-top: 7mm; }
+  .verso .cta { margin-top: 12mm; display: inline-flex; gap: 3mm; align-items: center; font-size: 11pt; font-weight: 600; border-top: .3mm solid var(--ink); padding-top: 4mm; width: 135mm; }
+</style>
+<style>
+  .chap { display:flex; align-items:baseline; gap:4mm; margin-top:12mm; }
+  .chap .num { font-family: var(--serif); font-size: 13pt; color: var(--moss); }
+  h2.t { font-family: var(--serif); font-weight:400; font-size: 30pt; line-height:1.06; margin-top:3mm; max-width:160mm; }
+  p.lead { font-size: 10.6pt; line-height:1.6; color: var(--ink-2); margin-top:4.5mm; max-width:158mm; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 6mm 9mm; margin-top: 9mm; }
+  .item { border-top: .3mm solid var(--ink); padding-top: 3.2mm; }
+  .item h3 { font-size: 10.8pt; font-weight:700; line-height:1.3; }
+  .item p { font-size: 9.2pt; line-height:1.55; color: var(--ink-2); margin-top: 1.6mm; }
+  .item ul { margin-top: 1.6mm; padding-left: 0; list-style: none; }
+  .item li { font-size: 9.1pt; line-height:1.5; color: var(--ink-2); padding-left: 4mm; position: relative; margin-top: .9mm; }
+  .item li::before { content: "·"; position:absolute; left: 0; color: var(--moss); font-weight:700; }
+  .msgs { margin-top: 8mm; display:grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .msg { background: var(--surface); border-radius: 3mm; padding: 4.2mm 4.6mm; }
+  .msg .k { font-size: 6.8pt; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--muted); font-weight:600; }
+  .msg h4 { font-size: 10pt; font-weight:700; margin-top: 1mm; }
+  .msg p { font-size: 9.1pt; line-height: 1.55; color: var(--ink-2); margin-top: 2mm; }
+  .bubble { background: var(--paper); border: .25mm solid var(--border); border-radius: 3mm 3mm 3mm .8mm; padding: 3mm 3.4mm; font-size: 9pt; line-height:1.5; margin-top: 2.4mm; color: var(--ink); }
+  .note { margin-top: 8mm; background: var(--green-soft); border-radius: 3mm; padding: 4.5mm 5.5mm; font-size: 9.4pt; line-height:1.55; color: var(--ink-2); }
+  .note b { color: var(--ink); }
+  .toc { margin-top: 12mm; border-top: .3mm solid var(--ink); }
+  .toc div { display:grid; grid-template-columns: 14mm 1fr 14mm; padding: 4.6mm 0; border-bottom: .25mm solid var(--border); align-items: baseline; }
+  .toc .n { font-family: var(--serif); font-size: 16pt; color: var(--moss); }
+  .toc h3 { font-size: 11.5pt; font-weight:700; }
+  .toc p { font-size: 9pt; color: var(--muted); margin-top: 1mm; }
+  .toc .pg { text-align:right; font-size: 9pt; color: var(--muted); }
+  .timeline { margin-top: 9mm; display:grid; grid-template-columns: repeat(3,1fr); gap: 5mm; }
+  .tl { border-top: 1mm solid var(--moss); padding-top: 3.5mm; }
+  .tl .k { font-size: 6.8pt; letter-spacing:1.2pt; text-transform: uppercase; color: var(--muted); font-weight:600; }
+  .tl h3 { font-family: var(--serif); font-weight: 400; font-size: 17pt; margin-top: 1.5mm; }
+  .tl p { font-size: 9pt; line-height:1.55; color: var(--ink-2); margin-top: 2mm; }
+  .tools { margin-top: 9mm; border-top: .3mm solid var(--ink); }
+  .tool { display:grid; grid-template-columns: 46mm 1fr; gap: 6mm; padding: 4.4mm 0; border-bottom: .25mm solid var(--border); }
+  .tool h3 { font-size: 10.5pt; font-weight: 700; }
+  .tool .k { font-size: 7pt; color: var(--muted); margin-top: 1mm; letter-spacing: .6pt; text-transform: uppercase; }
+  .tool p { font-size: 9.2pt; line-height:1.55; color: var(--ink-2); }
+  .qlist { margin-top: 8mm; display:grid; grid-template-columns: 1fr 1fr; gap: 5mm 9mm; }
+  .q { border-top: .3mm solid var(--ink); padding-top: 3mm; }
+  .q h3 { font-size: 10.2pt; font-weight: 700; }
+  .q ol { margin-top: 1.6mm; padding-left: 4.4mm; }
+  .q li { font-size: 9pt; line-height: 1.5; color: var(--ink-2); margin-top: .9mm; }
+</style></head><body><section class="page capa">
+  
+  <div><div class="lockup"><img src="../../brand/logo/cauly-logo-mark-light.png" alt=""><span>Cauly</span></div></div>
+  <div>
+    <div class="label">Guia para nutricionistas clínicas</div>
+    <h1>O retorno que faz a paciente <em>voltar</em></h1>
+    <p class="sub">Práticas, modelos de mensagem e ferramentas gratuitas para preparar a consulta, conversar sobre exames, cuidar do WhatsApp e acompanhar a paciente pelos primeiros meses.</p>
+  </div>
+  <div><div class="rule"></div>
+    <div class="meta" style="margin-top:5mm"><p>Funciona com qualquer software,<br>no papel ou na tela.</p><p style="text-align:right">Edição 1 · novembro de 2026<br>cauly.co</p></div></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><div class="label">Como usar este guia</div></div>
+  <h2 class="t">Seis partes, cada uma pronta para usar amanhã.</h2>
+  <p class="lead">A paciente decide se continua com você nos primeiros retornos. Não pelo plano, que ela recebe de qualquer nutricionista, mas pela sensação de estar sendo acompanhada. Este guia reúne o que ajuda a criar essa sensação na rotina de um consultório real, sem ferramenta paga e sem mudar o software que você já usa.</p>
+  <div class="toc">
+    <div><span class="n">1</span><span><h3>Antes do retorno</h3><p>Cinco passos para preparar a consulta e a folha para cada paciente</p></span><span class="pg">03</span></div>
+    <div><span class="n">2</span><span><h3>Anamnese que vira acompanhamento</h3><p>Perguntas que revelam a rotina e servem de base para todos os retornos</p></span><span class="pg">05</span></div>
+    <div><span class="n">3</span><span><h3>Exames na conversa</h3><p>Como apresentar resultados para a paciente entender e agir</p></span><span class="pg">06</span></div>
+    <div><span class="n">4</span><span><h3>WhatsApp sem perder o controle</h3><p>O combinado da primeira consulta e seis mensagens prontas</p></span><span class="pg">07</span></div>
+    <div><span class="n">5</span><span><h3>Os três primeiros retornos</h3><p>O que fazer em cada um, os sinais de que ela vai sumir e como chamar de volta</p></span><span class="pg">09</span></div>
+    <div><span class="n">6</span><span><h3>Ferramentas gratuitas</h3><p>O que já existe de graça para agenda, formulários, documentos e mensagens</p></span><span class="pg">11</span></div>
+  </div>
+  <div class="foot"><span>O retorno que faz a paciente voltar</span><span>02</span></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><span class="num">1</span><div class="label">Antes do retorno</div></div>
+  <h2 class="t">Cinco passos, um minuto cada.</h2>
+  <p class="lead">Ela percebe na primeira pergunta se você lembra dela. Faça estes passos na ordem, com a ficha e a conversa abertas, antes de chamar a paciente.</p>
+  <div class="steps" style="margin-top:8mm">
+    <div class="step"><div class="n">1</div><div><h3>Releia a última conduta</h3><p>Abra o plano e as metas que vocês combinaram. O que ela se comprometeu a mudar? Qual ajuste ou suplemento entrou?</p></div><div class="look"><b>Procure</b>Metas combinadas, mudanças no plano, suplementação nova</div></div>
+    <div class="step"><div class="n">2</div><div><h3>Veja o que ela contou desde então</h3><p>Percorra a conversa desde a última consulta. Dúvidas, fotos de refeição, sintomas, viagem, mudança de rotina. Anote só o que muda a conduta.</p></div><div class="look"><b>Procure</b>Dificuldades, sintomas, eventos que mexeram na rotina</div></div>
+    <div class="step"><div class="n">3</div><div><h3>Compare exames e medidas</h3><p>O que chegou de novo e o que mudou em relação ao anterior. Separe o que precisa ser conversado hoje.</p></div><div class="look"><b>Procure</b>Exames novos, evolução das medidas, o que pedir</div></div>
+    <div class="step"><div class="n">4</div><div><h3>Separe três perguntas para abrir</h3><p>Uma sobre a meta principal, uma sobre algo que ela contou e uma aberta, como "o que foi mais difícil nessas semanas?".</p></div><div class="look"><b>Exemplo</b>"Como foi a viagem com o plano que montamos?"</div></div>
+    <div class="step"><div class="n">5</div><div><h3>Escolha uma meta para hoje</h3><p>Decida antes da consulta qual é o ajuste mais importante deste retorno. O resto fica para o próximo.</p></div><div class="look"><b>Pergunte</b>Se ela lembrar de uma coisa só, qual deve ser?</div></div>
+  </div>
+  <div class="foot"><span>Antes do retorno</span><span>03</span></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><span class="num">1</span><div class="label">Folha de preparo</div></div>
+  <h2 class="t">Antes de chamar a paciente</h2>
+  <div class="ficha-top">
+    <div class="campo"><div class="label">Paciente</div><div class="linha"></div></div>
+    <div class="campo"><div class="label">Última consulta</div><div class="linha"></div></div>
+    <div class="campo"><div class="label">Retorno nº</div><div class="linha"></div></div>
+  </div>
+  <div class="bloco"><div class="t"><span class="n">1</span><h4>Última conduta</h4><span>metas e ajustes combinados</span></div><div class="linhas"><div></div><div></div></div></div>
+  <div class="bloco"><div class="t"><span class="n">2</span><h4>O que ela contou</h4><span>só o que muda a conduta</span></div><div class="linhas"><div></div><div></div><div></div></div></div>
+  <div class="bloco"><div class="t"><span class="n">3</span><h4>Exames e medidas</h4><span>o que mudou desde a última vez</span></div><div class="linhas"><div></div><div></div></div></div>
+  <div class="bloco"><div class="t"><span class="n">4</span><h4>Três perguntas para abrir</h4></div><div class="linhas perguntas"><div><i>a</i></div><div><i>b</i></div><div><i>c</i></div></div></div>
+  <div class="bloco"><div class="t"><span class="n">5</span><h4>A meta de hoje</h4><span>uma só</span></div><div class="meta-hoje"></div></div>
+  <div class="foot"><span>Imprima uma folha por paciente ou copie os campos para a sua ficha.</span><span>04</span></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><span class="num">2</span><div class="label">Anamnese que vira acompanhamento</div></div>
+  <h2 class="t">A primeira consulta é a base de todos os retornos.</h2>
+  <p class="lead">Uma anamnese boa não é a mais longa, é a que você consegue retomar meses depois. Pergunte pela rotina real, registre com as palavras dela e marque o que vai acompanhar.</p>
+  <div class="qlist">
+    <div class="q"><h3>Rotina de verdade</h3><ol><li>Me conta um dia comum seu, desde a hora que acorda.</li><li>E o fim de semana, como muda?</li><li>Quem cozinha na sua casa?</li></ol></div>
+    <div class="q"><h3>Fome e saciedade</h3><ol><li>Em que momento do dia a fome aperta mais?</li><li>Você costuma comer até ficar satisfeita ou até acabar o prato?</li><li>Belisca entre as refeições? Em qual situação?</li></ol></div>
+    <div class="q"><h3>Sono, intestino e corpo</h3><ol><li>Como está seu sono? Acorda descansada?</li><li>Como funciona seu intestino ao longo da semana?</li><li>Sente algum desconforto depois de comer?</li></ol></div>
+    <div class="q"><h3>O que já tentou</h3><ol><li>Já fez algum acompanhamento antes? O que funcionou?</li><li>O que fez você parar da última vez?</li><li>O que você não abre mão de jeito nenhum?</li></ol></div>
+    <div class="q"><h3>Contexto e emoção</h3><ol><li>Tem alguma fase mais corrida chegando, como viagem ou mudança?</li><li>Em quais situações a comida vira conforto?</li><li>Quem está do seu lado nesse processo?</li></ol></div>
+    <div class="q"><h3>Objetivo nas palavras dela</h3><ol><li>Daqui a três meses, o que precisa ter mudado para você achar que valeu?</li><li>Por que agora?</li><li>De zero a dez, quanto isso é prioridade hoje?</li></ol></div>
+  </div>
+  <div class="note"><b>Registre a frase dela, não só o resumo.</b> "Só consigo jantar tarde porque busco meu filho na faculdade" vale mais no terceiro retorno do que "horário irregular".</div>
+  <div class="foot"><span>Anamnese que vira acompanhamento</span><span>05</span></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><span class="num">3</span><div class="label">Exames na conversa</div></div>
+  <h2 class="t">O exame só ajuda quando a paciente entende o que ele muda.</h2>
+  <p class="lead">Ela costuma chegar com o PDF aberto e uma dúvida pronta. Mostrar o número não basta: a conversa precisa ligar o resultado ao que ela vai fazer diferente a partir de hoje.</p>
+  <div class="grid2">
+    <div class="item"><h3>Sempre lado a lado com o anterior</h3><p>Um valor isolado diz pouco. Mostre a evolução desde o último exame, mesmo que a mudança seja pequena, e diga em uma frase o que ela significa.</p></div>
+    <div class="item"><h3>Uma explicação por resultado</h3><p>Troque o termo técnico por uma imagem do dia a dia. Se precisar de mais de duas frases, o assunto merece uma conversa só para ele.</p></div>
+    <div class="item"><h3>Ligue cada achado a uma ação</h3><p>"Isso explica o cansaço da tarde, por isso vamos mexer no café da manhã." A paciente lembra da ação, não do número.</p></div>
+    <div class="item"><h3>Combine quando reavaliar</h3><p>Defina junto com ela quando o exame volta a ser pedido e anote na ficha. Ela sai sabendo o próximo passo e por quê.</p></div>
+    <div class="item"><h3>Separe o que é seu e o que é do médico</h3><p>Quando o resultado pede outro profissional, diga isso com clareza e registre o encaminhamento. Isso aumenta a confiança, não diminui.</p></div>
+    <div class="item"><h3>Peça para ela contar com as palavras dela</h3><p>"Como você explicaria esse resultado para alguém de casa?" Em vinte segundos você descobre o que ficou claro e o que não ficou.</p></div>
+  </div>
+  <div class="note"><b>Roteiro de três frases para cada resultado:</b> o que é, o que mudou desde o anterior e o que vamos fazer com isso.</div>
+  <div class="foot"><span>Exames na conversa</span><span>06</span></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><span class="num">4</span><div class="label">WhatsApp sem perder o controle</div></div>
+  <h2 class="t">O combinado da primeira consulta evita meses de mensagem fora de hora.</h2>
+  <p class="lead">O WhatsApp é onde a paciente sente que está sendo acompanhada entre as consultas. Também é onde a sua noite some. A diferença está em combinar as regras no começo e em ter mensagens prontas para o que se repete.</p>
+  <div class="grid2">
+    <div class="item"><h3>Combine o horário de resposta</h3><p>Diga na primeira consulta quando você responde, por exemplo de segunda a sexta em horário comercial. Coloque o mesmo texto na mensagem de ausência.</p></div>
+    <div class="item"><h3>Diga para que serve o canal</h3><p>Dúvidas rápidas, fotos de refeição e avisos cabem. Ajuste de plano e queixa nova ficam para a consulta.</p></div>
+    <div class="item"><h3>Use etiquetas por fase</h3><p>No WhatsApp Business, marque as conversas como primeira consulta, em acompanhamento, retorno marcado e sem contato. Em dez segundos você vê quem precisa de atenção.</p></div>
+    <div class="item"><h3>Respostas rápidas para o que se repete</h3><p>Confirmação, reagendamento, envio de plano e pedido de exame. Atalhos digitados com "/" economizam a mesma frase escrita dezenas de vezes por semana.</p></div>
+    <div class="item"><h3>Leve o que importa para a ficha</h3><p>O que a paciente conta no WhatsApp some na rolagem. No fim do dia, passe para a ficha só o que muda a conduta.</p></div>
+    <div class="item"><h3>Um contato por semana já basta</h3><p>Uma mensagem curta e pessoal entre as consultas vale mais do que um grupo de avisos genéricos.</p></div>
+  </div>
+  <div class="foot"><span>WhatsApp sem perder o controle</span><span>07</span></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><span class="num">4</span><div class="label">Seis mensagens prontas</div></div>
+  <h2 class="t">Copie, ajuste ao seu jeito e salve como resposta rápida.</h2>
+  <div class="msgs"><div class="msg"><div class="k">Depois da primeira consulta</div><h4>Boas-vindas</h4><div class="bubble">Foi muito bom te conhecer hoje. Seu plano chega aqui até amanhã. Qualquer dúvida sobre ele, me escreve de segunda a sexta, que eu respondo no horário de atendimento.</div></div><div class="msg"><div class="k">Uma semana depois</div><h4>Check-in</h4><div class="bubble">Passando para saber como foi a primeira semana com o plano. Qual refeição foi mais fácil e qual está sendo mais difícil?</div></div><div class="msg"><div class="k">Véspera do retorno</div><h4>Confirmação</h4><div class="bubble">Te espero amanhã para o nosso retorno. Se puder, me manda antes uma foto de um prato do dia a dia e me conta se aconteceu algo diferente nessas semanas.</div></div><div class="msg"><div class="k">Depois do retorno</div><h4>Resumo</h4><div class="bubble">Resumindo o que combinamos hoje: [meta do dia]. Daqui a duas semanas eu te pergunto como foi.</div></div><div class="msg"><div class="k">Quando ela desmarca</div><h4>Reagendar</h4><div class="bubble">Sem problema. Tenho estes horários na próxima semana: [opção 1] ou [opção 2]. Qual fica melhor para você?</div></div><div class="msg"><div class="k">Exame novo</div><h4>Pedido</h4><div class="bubble">Quando o resultado sair, me manda por aqui que eu já deixo separado para conversarmos no retorno.</div></div></div>
+  <div class="note"><b>Troque os colchetes antes de enviar.</b> A mensagem que cita algo que ela contou é a que ela responde.</div>
+  <div class="foot"><span>WhatsApp sem perder o controle</span><span>08</span></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><span class="num">5</span><div class="label">Os três primeiros retornos</div></div>
+  <h2 class="t">Cada retorno tem um trabalho diferente.</h2>
+  <p class="lead">A paciente que passa dos primeiros meses costuma ficar. Por isso vale planejar esses encontros com intenção, e não só repetir a mesma consulta com números novos.</p>
+  <div class="timeline">
+    <div class="tl"><div class="k">1º retorno</div><h3>Ajustar</h3><p>Descobrir o que não coube na rotina e simplificar. É o retorno em que ela mais precisa ouvir que o plano se adapta a ela, e não o contrário.</p></div>
+    <div class="tl"><div class="k">2º retorno</div><h3>Mostrar progresso</h3><p>Trazer a primeira evolução concreta, em medidas, exames ou hábitos. Mostrar o caminho desde a primeira consulta, mesmo que pequeno.</p></div>
+    <div class="tl"><div class="k">3º retorno</div><h3>Dar autonomia</h3><p>Combinar a próxima fase e o que ela já faz sozinha. Ela precisa enxergar onde vai chegar com você nos próximos meses.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:11mm">
+    <div class="item"><h3>Sinais de que ela vai sumir</h3><ul><li>Para de mandar fotos ou mensagens entre as consultas</li><li>Remarca o retorno mais de uma vez</li><li>Responde só com "tudo certo"</li><li>Fala que a rotina "está uma loucura"</li><li>Pergunta sobre um intervalo maior entre as consultas</li></ul></div>
+    <div class="item"><h3>O que fazer quando aparecem</h3><ul><li>Mande uma mensagem pessoal, citando algo que ela contou</li><li>Ofereça um ajuste rápido em vez de esperar o retorno</li><li>Pergunte o que mudou na rotina, sem cobrar</li><li>Simplifique a meta da próxima consulta</li><li>Deixe o próximo horário marcado antes de ela sair</li></ul></div>
+  </div>
+  <div class="foot"><span>Os três primeiros retornos</span><span>09</span></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><span class="num">5</span><div class="label">Quando a paciente some</div></div>
+  <h2 class="t">Chamar de volta sem cobrar.</h2>
+  <p class="lead">A maioria não some por insatisfação. A rotina aperta, a culpa de ter saído do plano cresce e voltar parece difícil. A mensagem certa tira esse peso e deixa a porta aberta.</p>
+  <div class="msgs" style="grid-template-columns:1fr"><div class="msg"><div class="k">Duas semanas sem contato</div><div class="bubble">Lembrei de você porque falamos de [algo que ela contou]. Como estão as coisas por aí?</div></div><div class="msg"><div class="k">Retorno que não aconteceu</div><div class="bubble">Senti sua falta no retorno. Aconteceu alguma coisa na rotina? Se quiser, a gente ajusta o plano para essa fase.</div></div><div class="msg"><div class="k">Um mês depois</div><div class="bubble">Estou revendo os acompanhamentos e lembrei de você. Se fizer sentido retomar, tenho horário em [dia]. Se não for o momento, tudo bem também.</div></div></div>
+  <div class="grid2">
+    <div class="item"><h3>O que funciona</h3><ul><li>Citar algo específico dela</li><li>Oferecer um ajuste, não uma bronca</li><li>Dar uma saída fácil para o "agora não"</li></ul></div>
+    <div class="item"><h3>O que evitar</h3><ul><li>"Você sumiu"</li><li>Lembrete de pagamento junto com o convite</li><li>Mais de três tentativas</li></ul></div>
+  </div>
+  <div class="foot"><span>Os três primeiros retornos</span><span>10</span></div>
+</section><section class="page"><div class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="chap"><span class="num">6</span><div class="label">Ferramentas gratuitas</div></div>
+  <h2 class="t">O que já existe de graça e resolve bem.</h2>
+  <p class="lead">Ferramentas simples, gratuitas nas versões básicas, que funcionam ao lado do software em que você prescreve. Confira as condições de cada uma, porque elas podem mudar.</p>
+  <div class="tools"><div class="tool"><div><h3>Google Agenda</h3><div class="k">Agenda e lembretes</div></div><p>Agenda com páginas de agendamento, lembrete por e-mail e cores por tipo de consulta. Conecta no celular e no computador.</p></div><div class="tool"><div><h3>WhatsApp Business</h3><div class="k">Mensagens</div></div><p>Etiquetas por fase da paciente, respostas rápidas, mensagem de ausência com o seu horário e catálogo com os tipos de consulta.</p></div><div class="tool"><div><h3>Google Forms</h3><div class="k">Pré-consulta</div></div><p>Questionário enviado antes da primeira consulta, com as respostas organizadas numa planilha. Você chega sabendo o básico e usa o tempo para ouvir.</p></div><div class="tool"><div><h3>Assinatura gov.br</h3><div class="k">Documentos</div></div><p>Assinatura eletrônica gratuita com validade jurídica para documentos em PDF, direto pelo aplicativo gov.br.</p></div><div class="tool"><div><h3>Canva</h3><div class="k">Materiais para pacientes</div></div><p>Modelos de lista de compras, guia de porções e orientações com a sua identidade visual, em versão gratuita.</p></div><div class="tool"><div><h3>Google Drive</h3><div class="k">Arquivos</div></div><p>Uma pasta por paciente para exames e documentos, com acesso só seu. Combine com a ficha do seu software.</p></div></div>
+  <div class="note"><b>Antes de adotar uma ferramenta nova,</b> pergunte se ela tira trabalho da semana ou só muda o trabalho de lugar.</div>
+  <div class="foot"><span>Ferramentas gratuitas</span><span>11</span></div>
+</section><section class="page verso">
+  <div style="position:absolute; top:22mm; left:20mm" class="lockup"><img src="../../brand/logo/cauly-logo-mark.png" alt=""><span>Cauly</span></div>
+  <div class="label">Por que fizemos este guia</div>
+  <h2 style="margin-top:5mm">O contexto da paciente não deveria depender da <span>memória</span>.</h2>
+  <p>Tudo neste guia tem algo em comum: juntar o que a paciente contou, o que mudou e o que foi combinado, e ter isso em mãos na hora certa. Hoje esse trabalho fica espalhado entre a ficha, o WhatsApp, os exames e a anotação da última consulta.</p>
+  <p>Estamos desenvolvendo uma camada que deixa esse contexto pronto antes de cada consulta, junto com o software que você já usa. Um grupo pequeno de nutricionistas está testando com a gente.</p>
+  <div class="cta"><span>Quer saber mais</span><span style="color:var(--muted); font-weight:400">→ responda a mensagem em que recebeu este guia</span></div>
+</section></body></html>

@@ -1,0 +1,1033 @@
+{
+ "dur": 37.76,
+ "poster": 5.18,
+ "tema": "escuro",
+ "cy": 1110,
+ "legendaEstilo": "cinetica",
+ "raio": 40,
+ "veu": 0.95,
+ "appsCor": true,
+ "pulsos": "acento",
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 297,
+   "z": 0.986
+  },
+  {
+   "t": 3.53,
+   "x": 0,
+   "y": 297,
+   "z": 1.025,
+   "curva": "out"
+  },
+  {
+   "t": 4.08,
+   "x": 0,
+   "y": 196,
+   "z": 0.69
+  },
+  {
+   "t": 11.41,
+   "x": 0,
+   "y": 196,
+   "z": 0.718,
+   "curva": "out"
+  },
+  {
+   "t": 11.96,
+   "x": 0,
+   "y": 23,
+   "z": 0.481
+  },
+  {
+   "t": 15.89,
+   "x": 0,
+   "y": 23,
+   "z": 0.5,
+   "curva": "out"
+  },
+  {
+   "t": 16.44,
+   "x": 0,
+   "y": 1372,
+   "z": 0.841
+  },
+  {
+   "t": 20.79,
+   "x": 0,
+   "y": 1372,
+   "z": 0.875,
+   "curva": "out"
+  },
+  {
+   "t": 21.34,
+   "x": 0,
+   "y": 1285,
+   "z": 1.122
+  },
+  {
+   "t": 23.83,
+   "x": 0,
+   "y": 1285,
+   "z": 1.167,
+   "curva": "out"
+  },
+  {
+   "t": 24.38,
+   "x": 60,
+   "y": 412,
+   "z": 0.354
+  },
+  {
+   "t": 25.57,
+   "x": 60,
+   "y": 412,
+   "z": 0.368,
+   "curva": "out"
+  },
+  {
+   "t": 26.12,
+   "x": 0,
+   "y": 297,
+   "z": 0.986
+  },
+  {
+   "t": 31.5,
+   "x": 0,
+   "y": 297,
+   "z": 1.025,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [],
+ "rede": [
+  {
+   "tipo": "celular",
+   "x": -360.0,
+   "y": -762.0,
+   "w": 720,
+   "at": -1,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Paciente",
+     "status": "online"
+    },
+    "data": "Hoje",
+    "msgs": [
+     {
+      "k": "aud",
+      "dur": "0:48",
+      "h": "20:11",
+      "at": 0.1
+     },
+     {
+      "k": "img",
+      "pic": "prato",
+      "txt": "jantar de hoje",
+      "h": "20:13",
+      "at": 0.4
+     },
+     {
+      "txt": "Ah, descobri que tenho intolerância ao leite",
+      "h": "20:14",
+      "at": 0.8,
+      "hl": [
+       1.2,
+       12.16
+      ]
+     },
+     {
+      "txt": "Obrigada por me contar",
+      "me": true,
+      "h": "20:16",
+      "lido": true,
+      "at": 9.36
+     },
+     {
+      "txt": "Bom dia! Hoje vou almoçar fora",
+      "h": "08:14",
+      "at": 12.76
+     },
+     {
+      "txt": "Pode sim, escolhe o prato do jeito que a gente conversou",
+      "h": "08:20",
+      "at": 13.11,
+      "me": true
+     },
+     {
+      "txt": "Consegui treinar 3x essa semana",
+      "h": "18:02",
+      "at": 13.459999999999999
+     },
+     {
+      "txt": "Que ótimo",
+      "h": "18:10",
+      "at": 13.809999999999999,
+      "me": true
+     },
+     {
+      "txt": "Posso trocar a fruta do lanche?",
+      "h": "16:31",
+      "at": 14.16
+     },
+     {
+      "txt": "Pode, qualquer fruta da lista",
+      "h": "16:40",
+      "at": 14.51,
+      "me": true
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "scan",
+   "x": -360.0,
+   "y": -762.0,
+   "w": 720,
+   "h": 1524,
+   "at": 0.1,
+   "dur": 1.2
+  },
+  {
+   "tipo": "documento",
+   "x": -380,
+   "y": 1022.0,
+   "w": 760,
+   "h": 760,
+   "at": 16.439999999999998,
+   "refeicoes": [
+    {
+     "h": "07:30",
+     "nome": "Café da manhã",
+     "ico": "coffee",
+     "kcal": "",
+     "at": 16.639999999999997,
+     "itens": [
+      {
+       "a": "Café com leite",
+       "q": "200 ml",
+       "c": "1 xícara",
+       "hl": [
+        21.540000000000003,
+        24.48
+       ]
+      },
+      {
+       "a": "Pão francês",
+       "q": "50 g",
+       "c": "1 unidade"
+      }
+     ]
+    },
+    {
+     "h": "12:30",
+     "nome": "Almoço",
+     "ico": "utensils",
+     "kcal": "",
+     "at": 16.939999999999998,
+     "itens": [
+      {
+       "a": "Frango grelhado",
+       "q": "120 g",
+       "c": "1 filé"
+      }
+     ]
+    }
+   ],
+   "paciente": "Paciente · retorno",
+   "entregue": "Ajuste do retorno"
+  },
+  {
+   "tipo": "scan",
+   "x": -380,
+   "y": 1022.0,
+   "w": 760,
+   "h": 760,
+   "at": 17.34,
+   "dur": 1.4
+  },
+  {
+   "tipo": "marca",
+   "forma": "rotulo",
+   "txt": "{ico:search-x} intolerância: nada",
+   "x": -230,
+   "y": 1802.0,
+   "at": 18.639999999999997,
+   "claro": true,
+   "sai": 24.48
+  },
+  {
+   "tipo": "foco",
+   "x": -380,
+   "y": 1266,
+   "w": 760,
+   "h": 84,
+   "at": 21.64,
+   "sai": 24.38
+  }
+ ],
+ "video": false,
+ "linhas": [
+  {
+   "pts": [
+    [
+     360.0,
+     0
+    ],
+    [
+     440.0,
+     0
+    ],
+    [
+     440.0,
+     1307.6129032258063
+    ],
+    [
+     380,
+     1307.6129032258063
+    ]
+   ],
+   "at": 24.68,
+   "dur": 0.9,
+   "cor": "acento",
+   "icone": "milk-off"
+  }
+ ],
+ "legenda": [
+  {
+   "t": 0.0,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 0.16,
+   "w": "intolerância",
+   "tam": "p"
+  },
+  {
+   "t": 0.8,
+   "w": "ao",
+   "tam": "p"
+  },
+  {
+   "t": 0.96,
+   "w": "leite",
+   "tam": "x"
+  },
+  {
+   "t": 1.44,
+   "w": "estava",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 1.76,
+   "w": "escrita,",
+   "tam": "p"
+  },
+  {
+   "t": 2.64,
+   "w": "só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 2.96,
+   "w": "não",
+   "tam": "p"
+  },
+  {
+   "t": 3.2,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 3.36,
+   "w": "plano.",
+   "tam": "p"
+  },
+  {
+   "t": 4.18,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 4.24,
+   "w": "paciente",
+   "tam": "p"
+  },
+  {
+   "t": 4.8,
+   "w": "contou",
+   "tam": "p"
+  },
+  {
+   "t": 5.28,
+   "w": "pelo",
+   "tam": "p"
+  },
+  {
+   "t": 5.52,
+   "w": "WhatsApp,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 6.24,
+   "w": "entre",
+   "tam": "p"
+  },
+  {
+   "t": 6.56,
+   "w": "um",
+   "tam": "p"
+  },
+  {
+   "t": 6.72,
+   "w": "áudio",
+   "tam": "p"
+  },
+  {
+   "t": 7.12,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 7.28,
+   "w": "uma",
+   "tam": "p"
+  },
+  {
+   "t": 7.52,
+   "w": "foto",
+   "tam": "p"
+  },
+  {
+   "t": 7.76,
+   "w": "de",
+   "tam": "p"
+  },
+  {
+   "t": 7.92,
+   "w": "prato.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 8.76,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 8.8,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 9.36,
+   "w": "leu",
+   "tam": "p"
+  },
+  {
+   "t": 9.68,
+   "w": "com",
+   "tam": "p"
+  },
+  {
+   "t": 9.84,
+   "w": "atenção",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 10.4,
+   "w": "e",
+   "tam": "p"
+  },
+  {
+   "t": 10.56,
+   "w": "respondeu",
+   "tam": "p"
+  },
+  {
+   "t": 11.2,
+   "w": "na",
+   "tam": "p"
+  },
+  {
+   "t": 11.44,
+   "w": "hora.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 12.16,
+   "w": "Só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 12.24,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 12.4,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 12.48,
+   "w": "mensagem",
+   "tam": "p"
+  },
+  {
+   "t": 13.12,
+   "w": "ficou",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 13.6,
+   "w": "na",
+   "tam": "p"
+  },
+  {
+   "t": 13.76,
+   "w": "conversa,",
+   "tam": "p"
+  },
+  {
+   "t": 14.48,
+   "w": "e",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 14.72,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 15.15,
+   "w": "conversa",
+   "tam": "p"
+  },
+  {
+   "t": 15.57,
+   "w": "seguiu",
+   "tam": "p"
+  },
+  {
+   "t": 16.0,
+   "w": "andando.",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 16.74,
+   "w": "Quando",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 16.8,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 16.96,
+   "w": "nutri",
+   "tam": "p"
+  },
+  {
+   "t": 17.52,
+   "w": "abre",
+   "tam": "p"
+  },
+  {
+   "t": 17.84,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 17.92,
+   "w": "plano",
+   "tam": "p"
+  },
+  {
+   "t": 18.24,
+   "w": "para",
+   "tam": "p"
+  },
+  {
+   "t": 18.4,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 18.48,
+   "w": "retorno,",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 19.36,
+   "w": "nada",
+   "tam": "p"
+  },
+  {
+   "t": 19.68,
+   "w": "ali",
+   "tam": "p"
+  },
+  {
+   "t": 20.0,
+   "w": "fala",
+   "tam": "p"
+  },
+  {
+   "t": 20.4,
+   "w": "da",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 20.56,
+   "w": "intolerância.",
+   "tam": "x"
+  },
+  {
+   "t": 21.44,
+   "w": "E",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 21.6,
+   "w": "o",
+   "tam": "p"
+  },
+  {
+   "t": 21.76,
+   "w": "leite",
+   "tam": "x"
+  },
+  {
+   "t": 22.32,
+   "w": "fica",
+   "tam": "p"
+  },
+  {
+   "t": 22.64,
+   "w": "no",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 22.8,
+   "w": "café",
+   "tam": "p"
+  },
+  {
+   "t": 23.2,
+   "w": "da",
+   "tam": "p"
+  },
+  {
+   "t": 23.36,
+   "w": "manhã",
+   "tam": "p"
+  },
+  {
+   "t": 23.68,
+   "w": "de",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 23.84,
+   "w": "novo.",
+   "tam": "p"
+  },
+  {
+   "t": 24.48,
+   "w": "Estava",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 24.96,
+   "w": "escrita.",
+   "tam": "x"
+  },
+  {
+   "t": 25.92,
+   "w": "Só",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 26.24,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 26.4,
+   "w": "na",
+   "tam": "p"
+  },
+  {
+   "t": 26.64,
+   "w": "conversa.",
+   "tam": "x"
+  },
+  {
+   "t": 27.93,
+   "w": "Você",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 28.24,
+   "w": "também",
+   "tam": "p"
+  },
+  {
+   "t": 28.56,
+   "w": "tem",
+   "tam": "p"
+  },
+  {
+   "t": 28.88,
+   "w": "esse",
+   "tam": "p"
+  },
+  {
+   "t": 29.12,
+   "w": "problema?",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 29.85,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 30.0,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 30.24,
+   "w": "quer",
+   "tam": "p"
+  },
+  {
+   "t": 30.56,
+   "w": "resolver",
+   "tam": "x"
+  },
+  {
+   "t": 31.12,
+   "w": "isso.",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 31.65,
+   "w": "A",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 31.68,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 31.92,
+   "w": "está",
+   "tam": "p"
+  },
+  {
+   "t": 32.16,
+   "w": "chamando",
+   "tam": "p"
+  },
+  {
+   "t": 32.56,
+   "w": "poucas",
+   "tam": "x",
+   "tela": true
+  },
+  {
+   "t": 32.96,
+   "w": "nutris",
+   "tam": "p"
+  },
+  {
+   "t": 33.36,
+   "w": "pra",
+   "tam": "p"
+  },
+  {
+   "t": 33.76,
+   "w": "testar",
+   "tam": "p"
+  },
+  {
+   "t": 34.08,
+   "w": "o",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 34.24,
+   "w": "que",
+   "tam": "p"
+  },
+  {
+   "t": 34.4,
+   "w": "estamos",
+   "tam": "p"
+  },
+  {
+   "t": 34.64,
+   "w": "construindo.",
+   "tam": "p"
+  },
+  {
+   "t": 35.51,
+   "w": "Chama",
+   "tam": "p",
+   "tela": true
+  },
+  {
+   "t": 35.68,
+   "w": "a",
+   "tam": "p"
+  },
+  {
+   "t": 35.76,
+   "w": "gente",
+   "tam": "p"
+  },
+  {
+   "t": 36.0,
+   "w": "no",
+   "tam": "p"
+  },
+  {
+   "t": 36.16,
+   "w": "direct.",
+   "tam": "x",
+   "tela": true
+  }
+ ],
+ "cta": {
+  "at": 31.5,
+  "palavra": "Quero testar",
+  "modo": "direct"
+ },
+ "linguagem": "a-intolerancia",
+ "vozReal": true,
+ "frases": [
+  "A intolerância ao leite estava escrita, só não no plano.",
+  "A paciente contou pelo WhatsApp, entre um áudio e uma foto de prato.",
+  "A nutri leu com atenção e respondeu na hora.",
+  "Só que a mensagem ficou na conversa, e a conversa seguiu andando.",
+  "Quando a nutri abre o plano para o retorno, nada ali fala da intolerância.",
+  "E o leite fica no café da manhã de novo.",
+  "Estava escrita.",
+  "Só que na conversa.",
+  "Você também tem esse problema?",
+  "A gente quer resolver isso.",
+  "A gente está chamando poucas nutris pra testar o que estamos construindo.",
+  "Chama a gente no direct."
+ ],
+ "sons": [
+  {
+   "t": 0.0,
+   "f": "ambiente-59350",
+   "g": -34,
+   "fade": 1.5,
+   "d": 37.76,
+   "por": "fundo de consultório, contínuo e baixo"
+  },
+  {
+   "t": 0.1,
+   "f": "riser-415195",
+   "g": -16,
+   "fade": 0.2,
+   "d": 1.2,
+   "por": "scan na conversa"
+  },
+  {
+   "t": 0.94,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"leite\""
+  },
+  {
+   "t": 4.38,
+   "f": "celular-37619",
+   "g": -16,
+   "fade": 0.08,
+   "por": "chega um áudio"
+  },
+  {
+   "t": 4.98,
+   "f": "celular-37619",
+   "g": -17,
+   "fade": 0.08,
+   "por": "chega a foto do prato"
+  },
+  {
+   "t": 5.78,
+   "f": "celular-96623",
+   "g": -12,
+   "fade": 0.08,
+   "por": "a intolerância no meio da conversa"
+  },
+  {
+   "t": 9.36,
+   "f": "celular-37619",
+   "g": -16,
+   "fade": 0.08,
+   "por": "a nutri responde"
+  },
+  {
+   "t": 9.82,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"atenção\""
+  },
+  {
+   "t": 12.76,
+   "f": "texto-411629",
+   "g": -18,
+   "fade": 0.08,
+   "por": "a conversa segue andando"
+  },
+  {
+   "t": 13.76,
+   "f": "texto-411630",
+   "g": -18,
+   "fade": 0.08,
+   "por": "e anda"
+  },
+  {
+   "t": 15.98,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"andando\""
+  },
+  {
+   "t": 16.44,
+   "f": "transicao-376875",
+   "g": -15,
+   "fade": 0.08,
+   "por": "abre o plano do retorno"
+  },
+  {
+   "t": 17.34,
+   "f": "riser-327342",
+   "g": -17,
+   "fade": 0.2,
+   "d": 1.4,
+   "por": "scan no plano"
+  },
+  {
+   "t": 18.64,
+   "f": "erro-126627",
+   "g": -19,
+   "fade": 0.08,
+   "por": "nada da intolerância"
+  },
+  {
+   "t": 20.54,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"intolerância\""
+  },
+  {
+   "t": 21.64,
+   "f": "impacto-291095",
+   "g": -11,
+   "fade": 0.08,
+   "por": "o leite continua no café"
+  },
+  {
+   "t": 24.68,
+   "f": "destaque-487898",
+   "g": -15,
+   "fade": 0.08,
+   "por": "estava escrita, lá na conversa"
+  },
+  {
+   "t": 26.62,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"conversa\""
+  },
+  {
+   "t": 29.1,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"problema\""
+  },
+  {
+   "t": 30.54,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "legenda: palavra de impacto \"resolver\""
+  },
+  {
+   "t": 31.45,
+   "f": "transicao-487667",
+   "g": -15,
+   "fade": 0.08,
+   "por": "véu do fecho"
+  },
+  {
+   "t": 32.4,
+   "f": "digitacao-101683",
+   "g": -8,
+   "fade": 0.1,
+   "d": 1.15,
+   "por": "digita Quero testar"
+  },
+  {
+   "t": 33.1,
+   "f": "camera-390310",
+   "g": -12,
+   "fade": 0.08,
+   "por": "logo"
+  },
+  {
+   "t": 33.63,
+   "f": "computador-290204",
+   "g": -12,
+   "fade": 0.08,
+   "por": "enviar no direct"
+  }
+ ]
+}

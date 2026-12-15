@@ -1,0 +1,887 @@
+{
+ "duration": 37.58,
+ "fps": 30,
+ "example": true,
+ "voz": "ElevenLabs · Fernanda",
+ "roteiro": "r2",
+ "segments": [],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "whoosh",
+   "g": 0.7
+  },
+  {
+   "at": 1.36,
+   "type": "click",
+   "g": 0.4
+  },
+  {
+   "at": 4.69,
+   "type": "whoosh",
+   "g": 0.55
+  },
+  {
+   "at": 5.44,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 6.88,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 8.14,
+   "type": "whoosh",
+   "g": 0.55
+  },
+  {
+   "at": 10.74,
+   "type": "whoosh",
+   "g": 0.55
+  },
+  {
+   "at": 11.84,
+   "type": "pop",
+   "g": 0.7
+  },
+  {
+   "at": 13.28,
+   "type": "pop",
+   "g": 0.7
+  },
+  {
+   "at": 15.12,
+   "type": "pop",
+   "g": 0.7
+  },
+  {
+   "at": 18.16,
+   "type": "pop",
+   "g": 0.7
+  },
+  {
+   "at": 19.6,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 19.84,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 20.32,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 20.48,
+   "type": "tick",
+   "g": 0.3
+  },
+  {
+   "at": 22.080000000000002,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 25.41,
+   "type": "whoosh",
+   "g": 0.4
+  },
+  {
+   "at": 33.67,
+   "type": "whoosh",
+   "g": 0.55
+  },
+  {
+   "at": 34.8,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 34.9,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 35.0,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 35.099999999999994,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 35.199999999999996,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 35.3,
+   "type": "tick",
+   "g": 0.25
+  },
+  {
+   "at": 36.28,
+   "type": "pop",
+   "g": 0.6
+  }
+ ],
+ "vo": [
+  {
+   "at": 0.12,
+   "end": 4.69,
+   "text": "Ela pediu pra trocar o arroz. E a troca levou mais tempo que a consulta."
+  },
+  {
+   "at": 4.99,
+   "end": 8.19,
+   "text": "A Renata não come arroz à noite, e pediu batata no lugar."
+  },
+  {
+   "at": 8.44,
+   "end": 10.6,
+   "text": "Parece uma troca só. Conta comigo."
+  },
+  {
+   "at": 10.9,
+   "end": 13.04,
+   "text": "A batata muda a quantidade,"
+  },
+  {
+   "at": 13.16,
+   "end": 14.9,
+   "text": "que muda o carboidrato do dia,"
+  },
+  {
+   "at": 15.02,
+   "end": 16.4,
+   "text": "que muda o lanche da tarde,"
+  },
+  {
+   "at": 16.52,
+   "end": 19.13,
+   "text": "e como ela treina à noite, muda o jantar também."
+  },
+  {
+   "at": 19.43,
+   "end": 21.83,
+   "text": "Aí você confere na tabela, e refaz."
+  },
+  {
+   "at": 22.33,
+   "end": 25.06,
+   "text": "Uma troca. O plano inteiro de novo."
+  },
+  {
+   "at": 25.66,
+   "end": 29.16,
+   "text": "Você também tem esse problema? A gente quer resolver isso."
+  },
+  {
+   "at": 29.51,
+   "end": 33.72,
+   "text": "A gente está selecionando poucas nutricionistas pra testar o que estamos construindo."
+  },
+  {
+   "at": 33.97,
+   "end": 36.18,
+   "text": "Quer testar? Chama a gente no direct."
+  }
+ ],
+ "cenas": [
+  {
+   "tipo": "folha",
+   "de": 0,
+   "nome": "Renata",
+   "linhas": [
+    [
+     "Almoço",
+     "arroz, feijão, frango"
+    ],
+    [
+     "Lanche",
+     [
+      {
+       "at": -1,
+       "h": "iogurte, fruta"
+      },
+      {
+       "at": 15.44,
+       "h": "iogurte, fruta ++e aveia++"
+      },
+      {
+       "at": 21.2,
+       "h": "iogurte, fruta ++e aveia++"
+      }
+     ]
+    ],
+    [
+     "Jantar",
+     [
+      {
+       "at": -1,
+       "h": "arroz, carne, salada"
+      },
+      {
+       "at": 1.36,
+       "h": "~~arroz~~, carne, salada",
+       "risca": 1.36
+      },
+      {
+       "at": 2.8,
+       "h": "++batata++, carne, salada"
+      },
+      {
+       "at": 12.24,
+       "h": "++batata 2 col.++, carne, salada"
+      },
+      {
+       "at": 18.16,
+       "h": "batata 2 col., ++carne 150 g++"
+      },
+      {
+       "at": 21.2,
+       "h": "batata 2 col., ++carne 150 g++"
+      }
+     ]
+    ],
+    [
+     "Dia",
+     [
+      {
+       "at": -1,
+       "h": "carboidrato 210 g"
+      },
+      {
+       "at": 13.6,
+       "h": "carboidrato ~~210 g~~ ++185 g++",
+       "risca": 13.6
+      },
+      {
+       "at": 21.2,
+       "h": "carboidrato ++185 g++"
+      }
+     ]
+    ]
+   ],
+   "camera": [
+    {
+     "at": 0,
+     "s": 1.4,
+     "x": 110,
+     "y": -200,
+     "r": 3
+    },
+    {
+     "at": 0.05,
+     "d": 1.6,
+     "s": 1,
+     "x": 0,
+     "y": 0,
+     "r": 0
+    }
+   ],
+   "cabeca": 0.8,
+   "aparece": [
+    0.9,
+    1.0,
+    null,
+    1.1
+   ],
+   "destaque": [
+    {
+     "at": 0,
+     "row": 2,
+     "o": 0
+    },
+    {
+     "at": 0.88,
+     "d": 0.3,
+     "row": 2,
+     "o": 1
+    },
+    {
+     "at": 2.8,
+     "d": 0.3,
+     "row": 2,
+     "o": 0
+    }
+   ],
+   "ate": 4.94
+  },
+  {
+   "tipo": "conversa",
+   "de": 4.94,
+   "entra": "zoom",
+   "falas": [
+    {
+     "at": 5.44,
+     "txt": "À noite eu não como arroz.",
+     "y": 760,
+     "lado": "esq"
+    },
+    {
+     "at": 6.88,
+     "txt": "Pode ser batata?",
+     "y": 1010,
+     "lado": "dir"
+    }
+   ],
+   "ate": 8.389999999999999
+  },
+  {
+   "tipo": "texto",
+   "de": 8.39,
+   "entra": "empurra",
+   "ate": 10.989999999999998
+  },
+  {
+   "tipo": "folha",
+   "de": 10.99,
+   "entra": "empurra",
+   "nome": "Renata",
+   "linhas": [
+    [
+     "Almoço",
+     "arroz, feijão, frango"
+    ],
+    [
+     "Lanche",
+     [
+      {
+       "at": -1,
+       "h": "iogurte, fruta"
+      },
+      {
+       "at": 15.44,
+       "h": "iogurte, fruta ++e aveia++"
+      },
+      {
+       "at": 21.2,
+       "h": "iogurte, fruta ++e aveia++"
+      }
+     ]
+    ],
+    [
+     "Jantar",
+     [
+      {
+       "at": -1,
+       "h": "arroz, carne, salada"
+      },
+      {
+       "at": 1.36,
+       "h": "~~arroz~~, carne, salada",
+       "risca": 1.36
+      },
+      {
+       "at": 2.8,
+       "h": "++batata++, carne, salada"
+      },
+      {
+       "at": 12.24,
+       "h": "++batata 2 col.++, carne, salada"
+      },
+      {
+       "at": 18.16,
+       "h": "batata 2 col., ++carne 150 g++"
+      },
+      {
+       "at": 21.2,
+       "h": "batata 2 col., ++carne 150 g++"
+      }
+     ]
+    ],
+    [
+     "Dia",
+     [
+      {
+       "at": -1,
+       "h": "carboidrato 210 g"
+      },
+      {
+       "at": 13.6,
+       "h": "carboidrato ~~210 g~~ ++185 g++",
+       "risca": 13.6
+      },
+      {
+       "at": 21.2,
+       "h": "carboidrato ++185 g++"
+      }
+     ]
+    ]
+   ],
+   "badges": [
+    {
+     "at": 11.84,
+     "row": 2,
+     "n": 1
+    },
+    {
+     "at": 13.28,
+     "row": 3,
+     "n": 2
+    },
+    {
+     "at": 15.12,
+     "row": 1,
+     "n": 3
+    },
+    {
+     "at": 18.16,
+     "row": 2,
+     "n": 4,
+     "dx": 70
+    }
+   ],
+   "liga": [
+    {
+     "at": 13.08,
+     "de": 2,
+     "para": 3
+    },
+    {
+     "at": 14.92,
+     "de": 3,
+     "para": 1
+    },
+    {
+     "at": 17.96,
+     "de": 1,
+     "para": 2
+    }
+   ],
+   "camera": [
+    {
+     "at": 11.04,
+     "s": 1.06,
+     "x": -20,
+     "y": 0
+    },
+    {
+     "at": 13.16,
+     "d": 0.5,
+     "s": 1.06,
+     "x": -20,
+     "y": -20
+    },
+    {
+     "at": 15.02,
+     "d": 0.5,
+     "s": 1.06,
+     "x": -20,
+     "y": 30
+    },
+    {
+     "at": 16.52,
+     "d": 0.5,
+     "s": 1.06,
+     "x": -20,
+     "y": 0
+    },
+    {
+     "at": 19.43,
+     "d": 0.6,
+     "s": 1,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "destaque": [
+    {
+     "at": 11.04,
+     "row": 2,
+     "o": 1
+    },
+    {
+     "at": 13.28,
+     "d": 0.3,
+     "row": 3,
+     "o": 1
+    },
+    {
+     "at": 15.12,
+     "d": 0.3,
+     "row": 1,
+     "o": 1
+    },
+    {
+     "at": 18.16,
+     "d": 0.3,
+     "row": 2,
+     "o": 1
+    },
+    {
+     "at": 19.6,
+     "d": 0.25,
+     "row": 0,
+     "o": 1
+    },
+    {
+     "at": 19.84,
+     "d": 0.25,
+     "row": 1,
+     "o": 1
+    },
+    {
+     "at": 20.32,
+     "d": 0.25,
+     "row": 2,
+     "o": 1
+    },
+    {
+     "at": 20.48,
+     "d": 0.25,
+     "row": 3,
+     "o": 1
+    },
+    {
+     "at": 21.2,
+     "d": 0.3,
+     "row": 3,
+     "o": 0
+    }
+   ],
+   "ate": 22.279999999999998
+  },
+  {
+   "tipo": "texto",
+   "de": 22.28,
+   "entra": "mascara",
+   "fundo": "escuro",
+   "ate": 25.61
+  },
+  {
+   "tipo": "texto",
+   "de": 25.61,
+   "entra": "mascara",
+   "fundo": "claro",
+   "ate": 33.92
+  },
+  {
+   "tipo": "direct",
+   "de": 33.92,
+   "entra": "sobe",
+   "titulo": "Chama a gente\nno direct.",
+   "msg": "Quero testar",
+   "digita": 34.8,
+   "envia": 36.28,
+   "ate": 37.58
+  }
+ ],
+ "telas": [
+  {
+   "at": 0.09,
+   "linhas": [
+    "Ela pediu"
+   ],
+   "pos": "topo"
+  },
+  {
+   "at": 0.69,
+   "linhas": [
+    "pra trocar o arroz."
+   ],
+   "pos": "topo"
+  },
+  {
+   "at": 1.97,
+   "linhas": [
+    "E a troca levou"
+   ],
+   "pos": "topo"
+  },
+  {
+   "at": 3.25,
+   "linhas": [
+    "mais tempo"
+   ],
+   "pos": "topo"
+  },
+  {
+   "at": 3.73,
+   "linhas": [
+    "que a consulta."
+   ],
+   "pos": "topo"
+  },
+  {
+   "at": 4.96,
+   "linhas": [
+    "A Renata"
+   ],
+   "pos": "topo",
+   "ate": 5.41
+  },
+  {
+   "at": 8.41,
+   "linhas": [
+    "Parece"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 8.77,
+   "linhas": [
+    "uma troca só."
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 9.81,
+   "linhas": [
+    "Conta comigo."
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 11.01,
+   "linhas": [
+    "A batata muda"
+   ],
+   "pos": "topo",
+   "grupo": 1
+  },
+  {
+   "at": 12.13,
+   "linhas": [
+    "A batata muda",
+    "a quantidade,"
+   ],
+   "pos": "topo",
+   "grupo": 1,
+   "novo": 1
+  },
+  {
+   "at": 13.13,
+   "linhas": [
+    "que muda"
+   ],
+   "pos": "topo",
+   "grupo": 2
+  },
+  {
+   "at": 13.49,
+   "linhas": [
+    "que muda",
+    "o carboidrato do dia,"
+   ],
+   "pos": "topo",
+   "grupo": 2,
+   "novo": 1
+  },
+  {
+   "at": 14.99,
+   "linhas": [
+    "que muda"
+   ],
+   "pos": "topo",
+   "grupo": 3
+  },
+  {
+   "at": 15.33,
+   "linhas": [
+    "que muda",
+    "o lanche da tarde,"
+   ],
+   "pos": "topo",
+   "grupo": 3,
+   "novo": 1
+  },
+  {
+   "at": 16.49,
+   "linhas": [
+    "e como ela treina à noite,"
+   ],
+   "pos": "topo",
+   "grupo": 4
+  },
+  {
+   "at": 17.81,
+   "linhas": [
+    "e como ela treina à noite,",
+    "muda o jantar também."
+   ],
+   "pos": "topo",
+   "grupo": 4,
+   "novo": 1
+  },
+  {
+   "at": 19.4,
+   "linhas": [
+    "Aí você confere"
+   ],
+   "pos": "topo",
+   "grupo": 5
+  },
+  {
+   "at": 20.29,
+   "linhas": [
+    "Aí você confere",
+    "na tabela,"
+   ],
+   "pos": "topo",
+   "grupo": 5,
+   "novo": 1
+  },
+  {
+   "at": 20.93,
+   "linhas": [
+    "Aí você confere",
+    "na tabela,",
+    "e refaz."
+   ],
+   "pos": "topo",
+   "grupo": 5,
+   "novo": 2
+  },
+  {
+   "at": 22.3,
+   "linhas": [
+    "Uma troca."
+   ],
+   "pos": "centro",
+   "escuro": true,
+   "grupo": 6
+  },
+  {
+   "at": 23.41,
+   "linhas": [
+    "Uma troca.",
+    "O plano inteiro"
+   ],
+   "pos": "centro",
+   "escuro": true,
+   "grupo": 6,
+   "novo": 1
+  },
+  {
+   "at": 24.53,
+   "linhas": [
+    "Uma troca.",
+    "O plano inteiro",
+    "de **__novo__**."
+   ],
+   "pos": "centro",
+   "escuro": true,
+   "grupo": 6,
+   "novo": 2
+  },
+  {
+   "at": 25.63,
+   "linhas": [
+    "Você também"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 26.21,
+   "linhas": [
+    "tem esse"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 26.77,
+   "linhas": [
+    "problema?"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 27.49,
+   "linhas": [
+    "A gente quer"
+   ],
+   "pos": "centro",
+   "grupo": 7
+  },
+  {
+   "at": 28.29,
+   "linhas": [
+    "A gente quer",
+    "resolver **isso**."
+   ],
+   "pos": "centro",
+   "grupo": 7,
+   "novo": 1
+  },
+  {
+   "at": 29.48,
+   "linhas": [
+    "A gente está"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 29.97,
+   "linhas": [
+    "selecionando"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 30.69,
+   "linhas": [
+    "poucas"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 31.09,
+   "linhas": [
+    "nutricionistas"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 31.97,
+   "linhas": [
+    "pra testar"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 32.45,
+   "linhas": [
+    "o que estamos"
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 33.09,
+   "linhas": [
+    "construindo."
+   ],
+   "pos": "centro"
+  },
+  {
+   "at": 33.94,
+   "linhas": [
+    "Quer testar?"
+   ],
+   "pos": "topo"
+  }
+ ],
+ "logo": {
+  "at": 36.43
+ },
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Ela pediu batata no lugar do arroz. Parece uma troca só.\n\nMas mexe na quantidade, no carboidrato do dia, no lanche e no jantar de quem treina à noite.\n\nVocê também tem esse problema? A gente quer resolver isso. Estamos selecionando poucas nutricionistas para testar o que estamos construindo: chama a gente no direct.\n\nQuantas coisas uma troca muda no seu plano? Comenta o número.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#vidadenutricionista"
+  ],
+  "alt": "Vídeo em motion com fundo claro e texto em serifa, no ritmo da voz: uma troca de arroz por batata pedida pela paciente obriga a nutricionista a refazer quatro partes do plano, contadas de um a quatro na tela."
+ }
+}

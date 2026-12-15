@@ -1,0 +1,80 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "manchete",
+      "foto": "assets/acervo/foto/pexels/prato-maos-quadro.jpg",
+      "foco": "50% 30%",
+      "titulo": "Quase o dobro",
+      "tarja": "de sal.",
+      "sub": "O que o brasileiro come por dia →"
+    },
+    {
+      "t": "regua",
+      "escuro": true,
+      "titulo": "Sal por dia.",
+      "escala": [
+        0,
+        10
+      ],
+      "marcas": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "faixas": [
+        [
+          5,
+          9.34
+        ]
+      ],
+      "pontos": [
+        5,
+        9.34
+      ],
+      "rotulos": [
+        [
+          5,
+          "5 g<small>recomendação da OMS</small>",
+          "baixo",
+          "dir"
+        ],
+        [
+          9.34,
+          "9,34 g<small>média no Brasil</small>",
+          "cima",
+          "dir"
+        ]
+      ],
+      "fonte": "Fonte: Mill JG et al. Estimativa do consumo de sal pela população brasileira. Rev Bras Epidemiol, 2019;22(Supl 2)."
+    },
+    {
+      "t": "fototexto",
+      "foto": "assets/acervo/foto/pexels/escrita-noite-quadro.jpg",
+      "tag": "Na consulta",
+      "titulo": "Anote o que\nvem pronto.",
+      "apoio": "Molho, tempero e embutido **contam no sal do dia.**"
+    },
+    {
+      "t": "numero",
+      "escuro": true,
+      "valor": "3 em 4",
+      "frase": "brasileiros comem mais de 8 g de sal por dia.",
+      "fonte": "Fonte: Mill JG et al. Rev Bras Epidemiol, 2019;22(Supl 2). Pesquisa Nacional de Saúde 2013."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/pexels/16168366.jpg",
+      "foco": "50% 40%",
+      "titulo": "Salve para a próxima\nconsulta.",
+      "apoio": "E mande para quem atende com você."
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}

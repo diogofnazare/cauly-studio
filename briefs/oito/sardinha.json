@@ -1,0 +1,947 @@
+{
+ "dur": 34.4,
+ "poster": 3.9,
+ "tema": "escuro",
+ "cy": 930,
+ "legendaEstilo": "nenhuma",
+ "raio": 40,
+ "veu": 0.95,
+ "appsCor": true,
+ "pulsos": "acento",
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "z": 1
+  },
+  {
+   "t": 28.0,
+   "x": 0,
+   "y": 0,
+   "z": 1.04,
+   "curva": "out"
+  }
+ ],
+ "cartoes": [],
+ "rede": [
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/aura/ceu.webm",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "at": -1,
+   "fixo": true,
+   "fundo": true,
+   "kb": [
+    1.0,
+    1.06
+   ],
+   "sai": 6.5600000000000005
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/aura/mar.webm",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "at": 6.46,
+   "fixo": true,
+   "fundo": true,
+   "kb": [
+    1.02,
+    1.08
+   ],
+   "sai": 13.459999999999999
+  },
+  {
+   "tipo": "midia",
+   "src": "assets/acervo/video/pexels/aura/campo.webm",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "at": 13.36,
+   "fixo": true,
+   "fundo": true,
+   "kb": [
+    1.0,
+    1.07
+   ]
+  },
+  {
+   "tipo": "frase",
+   "fixo": true,
+   "mini": true,
+   "centro": true,
+   "x": 90,
+   "y": 667,
+   "w": 900,
+   "at": -0.1,
+   "linhas": [
+    {
+     "ws": [
+      {
+       "w": "A",
+       "tam": "p",
+       "at": 0.0
+      },
+      {
+       "w": "IA",
+       "tam": "p",
+       "at": 0.16
+      },
+      {
+       "w": "sugeriu",
+       "tam": "p",
+       "at": 0.56
+      },
+      {
+       "w": "sardinha",
+       "tam": "x",
+       "at": 1.12
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "no",
+       "tam": "p",
+       "at": 1.76
+      },
+      {
+       "w": "café",
+       "tam": "p",
+       "at": 1.84
+      },
+      {
+       "w": "da",
+       "tam": "p",
+       "at": 2.16
+      },
+      {
+       "w": "manhã.",
+       "tam": "p",
+       "at": 2.32
+      }
+     ]
+    }
+   ],
+   "sai": 2.65
+  },
+  {
+   "tipo": "heroi",
+   "fixo": true,
+   "vidro": true,
+   "x": 540,
+   "y": 1043,
+   "tam": 170,
+   "ico": "fish",
+   "at": 0.5,
+   "ativo": [
+    [
+     0.5,
+     2.6
+    ]
+   ],
+   "sai": 2.6
+  },
+  {
+   "tipo": "frase",
+   "fixo": true,
+   "mini": true,
+   "centro": true,
+   "x": 90,
+   "y": 634,
+   "w": 900,
+   "at": 2.8,
+   "linhas": [
+    {
+     "ws": [
+      {
+       "w": "E",
+       "tam": "p",
+       "at": 2.9
+      },
+      {
+       "w": "a",
+       "tam": "p",
+       "at": 2.96
+      },
+      {
+       "w": "conta",
+       "tam": "p",
+       "at": 3.12
+      },
+      {
+       "w": "fecha:",
+       "tam": "x",
+       "at": 3.44
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "proteína",
+       "tam": "p",
+       "at": 4.08
+      },
+      {
+       "w": "certa,",
+       "tam": "p",
+       "at": 4.72
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "caloria",
+       "tam": "p",
+       "at": 5.36
+      },
+      {
+       "w": "certa.",
+       "tam": "p",
+       "at": 6.08
+      }
+     ]
+    }
+   ],
+   "sai": 6.61
+  },
+  {
+   "tipo": "heroi",
+   "fixo": true,
+   "vidro": true,
+   "x": 540,
+   "y": 1076,
+   "tam": 170,
+   "ico": "calculator",
+   "at": 3.4,
+   "ativo": [
+    [
+     3.4,
+     6.5600000000000005
+    ]
+   ],
+   "sai": 6.5600000000000005,
+   "troca": {
+    "ico": "check",
+    "t": 6.18
+   }
+  },
+  {
+   "tipo": "frase",
+   "fixo": true,
+   "mini": true,
+   "centro": true,
+   "x": 90,
+   "y": 634,
+   "w": 900,
+   "at": 6.760000000000001,
+   "linhas": [
+    {
+     "ws": [
+      {
+       "w": "Só",
+       "tam": "p",
+       "at": 6.86
+      },
+      {
+       "w": "que",
+       "tam": "p",
+       "at": 6.96
+      },
+      {
+       "w": "a",
+       "tam": "p",
+       "at": 7.04
+      },
+      {
+       "w": "IA",
+       "tam": "p",
+       "at": 7.28
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "não",
+       "tam": "p",
+       "at": 7.76
+      },
+      {
+       "w": "sabe",
+       "tam": "p",
+       "at": 7.92
+      },
+      {
+       "w": "que",
+       "tam": "p",
+       "at": 8.24
+      },
+      {
+       "w": "a",
+       "tam": "p",
+       "at": 8.4
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "paciente",
+       "tam": "p",
+       "at": 8.48
+      },
+      {
+       "w": "acorda",
+       "tam": "p",
+       "at": 8.96
+      },
+      {
+       "w": "enjoada.",
+       "tam": "x",
+       "at": 9.44
+      }
+     ]
+    }
+   ],
+   "sai": 10.19
+  },
+  {
+   "tipo": "heroi",
+   "fixo": true,
+   "vidro": true,
+   "x": 540,
+   "y": 1076,
+   "tam": 170,
+   "ico": "frown",
+   "at": 7.36,
+   "ativo": [
+    [
+     7.36,
+     10.139999999999999
+    ]
+   ],
+   "sai": 10.139999999999999
+  },
+  {
+   "tipo": "frase",
+   "fixo": true,
+   "mini": true,
+   "centro": true,
+   "x": 90,
+   "y": 601,
+   "w": 900,
+   "at": 10.34,
+   "linhas": [
+    {
+     "ws": [
+      {
+       "w": "Nem",
+       "tam": "p",
+       "at": 10.44
+      },
+      {
+       "w": "que",
+       "tam": "p",
+       "at": 10.56
+      },
+      {
+       "w": "ela",
+       "tam": "p",
+       "at": 10.72
+      },
+      {
+       "w": "toma",
+       "tam": "p",
+       "at": 10.88
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "café",
+       "tam": "p",
+       "at": 11.2
+      },
+      {
+       "w": "em",
+       "tam": "p",
+       "at": 11.52
+      },
+      {
+       "w": "pé,",
+       "tam": "x",
+       "at": 11.68
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "já",
+       "tam": "p",
+       "at": 12.08
+      },
+      {
+       "w": "saindo",
+       "tam": "p",
+       "at": 12.32
+      },
+      {
+       "w": "para",
+       "tam": "p",
+       "at": 12.8
+      },
+      {
+       "w": "o",
+       "tam": "p",
+       "at": 12.96
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "trabalho.",
+       "tam": "p",
+       "at": 13.04
+      }
+     ]
+    }
+   ],
+   "sai": 13.51
+  },
+  {
+   "tipo": "heroi",
+   "fixo": true,
+   "vidro": true,
+   "x": 540,
+   "y": 1109,
+   "tam": 170,
+   "ico": "footprints",
+   "at": 10.94,
+   "ativo": [
+    [
+     10.94,
+     13.459999999999999
+    ]
+   ],
+   "sai": 13.459999999999999
+  },
+  {
+   "tipo": "frase",
+   "fixo": true,
+   "mini": true,
+   "centro": true,
+   "x": 90,
+   "y": 568,
+   "w": 900,
+   "at": 13.66,
+   "linhas": [
+    {
+     "ws": [
+      {
+       "w": "Isso",
+       "tam": "p",
+       "at": 13.76
+      },
+      {
+       "w": "a",
+       "tam": "p",
+       "at": 14.08
+      },
+      {
+       "w": "paciente",
+       "tam": "p",
+       "at": 14.24
+      },
+      {
+       "w": "contou",
+       "tam": "p",
+       "at": 14.72
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "na",
+       "tam": "p",
+       "at": 15.28
+      },
+      {
+       "w": "consulta,",
+       "tam": "p",
+       "at": 15.44
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "e",
+       "tam": "p",
+       "at": 16.0
+      },
+      {
+       "w": "ficou",
+       "tam": "p",
+       "at": 16.16
+      },
+      {
+       "w": "anotado",
+       "tam": "p",
+       "at": 16.48
+      },
+      {
+       "w": "no",
+       "tam": "p",
+       "at": 16.96
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "caderno",
+       "tam": "p",
+       "at": 17.12
+      },
+      {
+       "w": "da",
+       "tam": "p",
+       "at": 17.6
+      },
+      {
+       "w": "nutri,",
+       "tam": "p",
+       "at": 17.76
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "longe",
+       "tam": "x",
+       "at": 18.4
+      },
+      {
+       "w": "da",
+       "tam": "p",
+       "at": 18.8
+      },
+      {
+       "w": "conta.",
+       "tam": "p",
+       "at": 18.96
+      }
+     ]
+    }
+   ],
+   "sai": 19.39
+  },
+  {
+   "tipo": "heroi",
+   "fixo": true,
+   "vidro": true,
+   "x": 540,
+   "y": 1142,
+   "tam": 170,
+   "ico": "notebook-pen",
+   "at": 14.26,
+   "ativo": [
+    [
+     14.26,
+     19.34
+    ]
+   ],
+   "sai": 19.34
+  },
+  {
+   "tipo": "frase",
+   "fixo": true,
+   "mini": true,
+   "centro": true,
+   "x": 90,
+   "y": 601,
+   "w": 900,
+   "at": 19.54,
+   "linhas": [
+    {
+     "ws": [
+      {
+       "w": "Então",
+       "tam": "p",
+       "at": 19.64
+      },
+      {
+       "w": "a",
+       "tam": "p",
+       "at": 19.84
+      },
+      {
+       "w": "sardinha",
+       "tam": "x",
+       "at": 20.08
+      },
+      {
+       "w": "cabe",
+       "tam": "p",
+       "at": 20.72
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "no",
+       "tam": "p",
+       "at": 21.12
+      },
+      {
+       "w": "cálculo,",
+       "tam": "p",
+       "at": 21.28
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "mas",
+       "tam": "p",
+       "at": 21.92
+      },
+      {
+       "w": "não",
+       "tam": "p",
+       "at": 22.08
+      },
+      {
+       "w": "cabe",
+       "tam": "p",
+       "at": 22.32
+      },
+      {
+       "w": "na",
+       "tam": "p",
+       "at": 22.72
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "manhã",
+       "tam": "p",
+       "at": 22.88
+      },
+      {
+       "w": "da",
+       "tam": "p",
+       "at": 23.2
+      },
+      {
+       "w": "paciente.",
+       "tam": "p",
+       "at": 23.44
+      }
+     ]
+    }
+   ],
+   "sai": 24.07
+  },
+  {
+   "tipo": "heroi",
+   "fixo": true,
+   "vidro": true,
+   "x": 540,
+   "y": 1109,
+   "tam": 170,
+   "ico": "fish",
+   "at": 20.14,
+   "ativo": [
+    [
+     20.14,
+     24.02
+    ]
+   ],
+   "sai": 24.02,
+   "troca": {
+    "ico": "x",
+    "t": 23.540000000000003
+   }
+  },
+  {
+   "tipo": "frase",
+   "fixo": true,
+   "mini": true,
+   "centro": true,
+   "x": 90,
+   "y": 727,
+   "w": 900,
+   "at": 24.22,
+   "linhas": [
+    {
+     "ws": [
+      {
+       "w": "Você",
+       "tam": "p",
+       "at": 24.32
+      },
+      {
+       "w": "também",
+       "tam": "p",
+       "at": 24.64
+      },
+      {
+       "w": "tem",
+       "tam": "p",
+       "at": 24.96
+      },
+      {
+       "w": "esse",
+       "tam": "p",
+       "at": 25.28
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "problema?",
+       "tam": "x",
+       "at": 25.52
+      }
+     ]
+    }
+   ],
+   "sai": 25.99
+  },
+  {
+   "tipo": "frase",
+   "fixo": true,
+   "mini": true,
+   "centro": true,
+   "x": 90,
+   "y": 727,
+   "w": 900,
+   "at": 26.139999999999997,
+   "linhas": [
+    {
+     "ws": [
+      {
+       "w": "A",
+       "tam": "p",
+       "at": 26.24
+      },
+      {
+       "w": "gente",
+       "tam": "p",
+       "at": 26.4
+      },
+      {
+       "w": "quer",
+       "tam": "p",
+       "at": 26.72
+      },
+      {
+       "w": "resolver",
+       "tam": "x",
+       "at": 27.04
+      }
+     ]
+    },
+    {
+     "ws": [
+      {
+       "w": "isso.",
+       "tam": "p",
+       "at": 27.6
+      }
+     ]
+    }
+   ],
+   "sai": 27.95
+  }
+ ],
+ "video": true,
+ "linhas": [],
+ "legenda": [],
+ "cta": {
+  "at": 28.0,
+  "palavra": "Quero testar",
+  "modo": "direct"
+ },
+ "linguagem": "sardinha",
+ "vozReal": true,
+ "frases": [
+  "A IA sugeriu sardinha no café da manhã.",
+  "E a conta fecha: proteína certa, caloria certa.",
+  "Só que a IA não sabe que a paciente acorda enjoada.",
+  "Nem que ela toma café em pé, já saindo para o trabalho.",
+  "Isso a paciente contou na consulta, e ficou anotado no caderno da nutri, longe da conta.",
+  "Então a sardinha cabe no cálculo, mas não cabe na manhã da paciente.",
+  "Você também tem esse problema?",
+  "A gente quer resolver isso.",
+  "A gente está chamando poucas nutris pra testar o que estamos construindo.",
+  "Chama a gente no direct."
+ ],
+ "sons": [
+  {
+   "t": 0.0,
+   "f": "ambiente-59350",
+   "g": -34,
+   "fade": 1.5,
+   "d": 34.4,
+   "por": "fundo de consultório, contínuo e baixo"
+  },
+  {
+   "t": 0.05,
+   "f": "impacto-494833",
+   "g": -12,
+   "fade": 0.08,
+   "por": "abre na sugestão"
+  },
+  {
+   "t": 1.1,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "palavra de impacto \"sardinha\""
+  },
+  {
+   "t": 3.42,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "palavra de impacto \"fecha\""
+  },
+  {
+   "t": 4.3,
+   "f": "pop-197872",
+   "g": -17,
+   "fade": 0.08,
+   "por": "a conta fecha"
+  },
+  {
+   "t": 6.46,
+   "f": "transicao-383769",
+   "g": -18,
+   "fade": 0.08,
+   "por": "o fundo vira mar"
+  },
+  {
+   "t": 8.46,
+   "f": "erro-126627",
+   "g": -19,
+   "fade": 0.08,
+   "por": "acorda enjoada"
+  },
+  {
+   "t": 9.42,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "palavra de impacto \"enjoada\""
+  },
+  {
+   "t": 11.66,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "palavra de impacto \"pé\""
+  },
+  {
+   "t": 13.36,
+   "f": "transicao-376875",
+   "g": -18,
+   "fade": 0.08,
+   "por": "o fundo vira campo"
+  },
+  {
+   "t": 16.16,
+   "f": "escrita-84424",
+   "g": -15,
+   "fade": 0.1,
+   "d": 0.6,
+   "por": "anotado no caderno"
+  },
+  {
+   "t": 18.38,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "palavra de impacto \"longe\""
+  },
+  {
+   "t": 20.06,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "palavra de impacto \"sardinha\""
+  },
+  {
+   "t": 21.84,
+   "f": "impacto-291095",
+   "g": -11,
+   "fade": 0.08,
+   "por": "não cabe na manhã dela"
+  },
+  {
+   "t": 25.5,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "palavra de impacto \"problema\""
+  },
+  {
+   "t": 27.02,
+   "f": "camera-569825",
+   "g": -16,
+   "fade": 0.08,
+   "por": "palavra de impacto \"resolver\""
+  },
+  {
+   "t": 27.95,
+   "f": "transicao-487667",
+   "g": -15,
+   "fade": 0.08,
+   "por": "véu do fecho"
+  },
+  {
+   "t": 28.9,
+   "f": "digitacao-101683",
+   "g": -8,
+   "fade": 0.1,
+   "d": 1.15,
+   "por": "digita Quero testar"
+  },
+  {
+   "t": 29.6,
+   "f": "camera-390310",
+   "g": -12,
+   "fade": 0.08,
+   "por": "logo"
+  },
+  {
+   "t": 30.13,
+   "f": "computador-290204",
+   "g": -12,
+   "fade": 0.08,
+   "por": "enviar no direct"
+  }
+ ]
+}

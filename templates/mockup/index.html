@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Mockup de cena</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<style>
+/* MOCKUP DE CENA — imagem 1080×1350 para usar como "foto" nos carrosséis (modelo 1).
+   O objeto fica na faixa do meio (y 470–840), livre dos textos de cima (y 330) e de baixo (bottom 340).
+   tipos: chat (mensagem genérica, sem marca de app) · nota (anotação à mão) · tela (recorte real da Cauly)
+   python engine/render.py still templates/mockup --data briefs/mockups/X.json --out assets/fotos/mockups/X.png */
+#frame { background: var(--night); overflow: hidden; }
+.bg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(var(--blur, 16px)) brightness(.55) saturate(.9); }
+.obj { position: absolute; left: 50%; top: var(--cy, 655px); transform: translate(-50%, -50%) rotate(var(--rot, -2deg)); }
+/* chat */
+.chat { width: 860px; background: var(--paper); border-radius: 36px; box-shadow: 0 40px 90px rgba(0,0,0,.55); overflow: hidden; font-family: var(--sans); color: var(--ink-2); }
+.chat .hd { display: flex; align-items: center; gap: 20px; padding: 20px 32px; border-bottom: 1.5px solid color-mix(in srgb, var(--muted) 22%, transparent); }
+.chat .av { width: 66px; height: 66px; border-radius: 50%; background: var(--green-soft); color: var(--moss); display: grid; place-items: center; font: 700 30px var(--sans); }
+.chat .nm { font: 700 31px var(--sans); color: var(--ink); } .chat .st { font: 500 22px var(--sans); color: var(--muted); margin-top: 2px; }
+.chat .body { padding: 22px 32px 26px; background: var(--paper-note); }
+.chat .bub { max-width: 690px; background: var(--paper); border-radius: 8px 30px 30px 30px; padding: 16px 26px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); font: 500 30px/1.32 var(--sans); }
+.chat .bub + .bub { margin-top: 10px; border-radius: 30px; }
+.chat .hr { float: right; font: 500 19px var(--sans); color: var(--muted); margin: 14px 0 0 18px; }
+/* nota */
+.nota { width: 860px; height: 360px; background: var(--paper-note); border-radius: 6px; box-shadow: 0 36px 80px rgba(0,0,0,.55);
+  background-image: repeating-linear-gradient(180deg, transparent 0 63px, color-mix(in srgb, var(--muted) 20%, transparent) 63px 65px); padding: 26px 46px; font-family: var(--hand); color: var(--pen); }
+.nota .ln { position: absolute; font-size: 58px; line-height: 1; white-space: nowrap; }
+.nota .ln.fraco { opacity: .55; font-size: 46px; }
+.nota .ln s { text-decoration-thickness: 3px; }
+/* tela */
+.tela { width: 880px; background: var(--paper); border-radius: 26px; box-shadow: 0 40px 90px rgba(0,0,0,.55); overflow: hidden; }
+.tela .bar { height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 24px; background: var(--paper-note); border-bottom: 1.5px solid color-mix(in srgb, var(--muted) 22%, transparent); }
+.tela .bar i { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 35%, transparent); }
+.tela .bar b { margin-left: 16px; font: 600 21px var(--sans); color: var(--muted); }
+.tela .crop { height: var(--ch, 300px); background-repeat: no-repeat; background-size: 100% auto; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script src="../../engine/runtime.js"></script>
+<script>
+const DEFAULTS = { size: [1080, 1350], bg: "", tipo: "chat", nome: "Mariana Alves", status: "visto por último hoje", msgs: [{ t: "Oi, amanhã é meu retorno.", h: "21:14" }] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const [W, H] = D.size, base = "../../", F = Cauly.$("#frame");
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  if (D.bg) { const b = el("div", "bg"); b.style.backgroundImage = `url("${base}${D.bg}")`; if (D.blur != null) b.style.setProperty("--blur", D.blur + "px"); F.appendChild(b); }
+  const o = el("div", "obj"); if (D.rot != null) o.style.setProperty("--rot", D.rot + "deg"); if (D.cy) o.style.setProperty("--cy", D.cy + "px"); F.appendChild(o);
+  if (D.tipo === "chat") {
+    const c = el("div", "chat"); o.appendChild(c);
+    const h = el("div", "hd"); h.appendChild(el("div", "av", (D.nome || "?")[0])); const n = el("div"); n.appendChild(el("div", "nm", D.nome)); n.appendChild(el("div", "st", D.status)); h.appendChild(n); c.appendChild(h);
+    const bd = el("div", "body"); c.appendChild(bd); D.msgs.forEach((m) => bd.appendChild(el("div", "bub", `${m.t}<span class="hr">${m.h || ""}</span>`)));
+  }
+  if (D.tipo === "nota") {
+    const c = el("div", "nota"); o.appendChild(c);
+    (D.linhas || []).forEach((l) => { const e = el("div", "ln" + (l.fraco ? " fraco" : ""), l.t); e.style.left = l.x + "px"; e.style.top = l.y + "px"; if (l.r) e.style.transform = `rotate(${l.r}deg)`; c.appendChild(e); });
+  }
+  if (D.tipo === "tela") {
+    const c = el("div", "tela"); o.appendChild(c);
+    const b = el("div", "bar", "<i></i><i></i><i></i><b>" + (D.barra || "Cauly · Resumo clínico") + "</b>"); c.appendChild(b);
+    const cr = el("div", "crop"); cr.style.backgroundImage = `url("${base}${D.img}")`; cr.style.backgroundPosition = `0 ${D.imgY || 0}%`; if (D.ch) cr.style.setProperty("--ch", D.ch + "px"); c.appendChild(cr);
+  }
+  await document.fonts.ready;
+  await Cauly.stage({ width: W, height: H, duration: 0, seek: () => {} });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1573 @@
+{
+ "temas": [
+  {
+   "id": "geral",
+   "nome": "Satisfação geral"
+  },
+  {
+   "id": "suporte",
+   "nome": "Suporte"
+  },
+  {
+   "id": "estabilidade",
+   "nome": "Estabilidade"
+  },
+  {
+   "id": "preco",
+   "nome": "Preço e cobrança"
+  },
+  {
+   "id": "dados",
+   "nome": "Dados e migração"
+  },
+  {
+   "id": "app_paciente",
+   "nome": "App do paciente"
+  },
+  {
+   "id": "app_nutri",
+   "nome": "App da nutri"
+  },
+  {
+   "id": "plano",
+   "nome": "Plano e prescrição"
+  },
+  {
+   "id": "anamnese",
+   "nome": "Anamnese e avaliação"
+  },
+  {
+   "id": "documentos",
+   "nome": "PDF, layout e documentos"
+  },
+  {
+   "id": "ia",
+   "nome": "IA e gravação"
+  },
+  {
+   "id": "contexto",
+   "nome": "Contexto clínico e histórico"
+  },
+  {
+   "id": "tempo",
+   "nome": "Tempo para prescrever"
+  },
+  {
+   "id": "agenda",
+   "nome": "Agenda e notificações"
+  },
+  {
+   "id": "conteudo",
+   "nome": "Cursos e conteúdo"
+  }
+ ],
+ "plataformas": [
+  "WebDiet",
+  "Não disse qual",
+  "Nutrium",
+  "Nutrio",
+  "Canva",
+  "Dietitian",
+  "Dietbox",
+  "Nutridiet",
+  "Nenhum",
+  "Gaia",
+  "Word"
+ ],
+ "falas": {
+  "WebDiet": 423,
+  "Dietbox": 2,
+  "Nutrium": 5,
+  "Nutrio": 5,
+  "Dietitian": 3,
+  "Gaia": 1,
+  "Nutridiet": 2,
+  "Canva": 4,
+  "Word": 1,
+  "Nenhum": 2,
+  "Não disse qual": 9
+ },
+ "mapa": {
+  "WebDiet": {
+   "preco": {
+    "pos": 1,
+    "neg": 33,
+    "pedido": 25,
+    "citacoes": [
+     {
+      "t": "cancelei a assinatura e não recebi o estorno",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "luoliveiranutricionista"
+     },
+     {
+      "t": "tentando suporte no WhatsApp pelo valor",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "reehdavid_"
+     },
+     {
+      "t": "debitaram a renovação",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "patriciaserralva"
+     },
+     {
+      "t": "péssima experiência, assinatura de 6 meses",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "wemillevalencanutri"
+     },
+     {
+      "t": "atualizar e renovar o app",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "joaovaznutri"
+     },
+     {
+      "t": "valor do anúncio diferente",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "alessandra_perez_nutricionista"
+     },
+     {
+      "t": "não consigo renovar a assinatura",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "kamillarubian"
+     },
+     {
+      "t": "abri o webdiet e já dei de cara...",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrideborahdutra"
+     },
+     {
+      "t": "desconto para o app?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.raphaellamarquezelli"
+     },
+     {
+      "t": "estão me cobrando duas vezes",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "barbaramelomnutri"
+     },
+     {
+      "t": "Webdiet black continua sem consumir crédito?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutricionista_anaflavia"
+     },
+     {
+      "t": "Cobrar do próprio paciente?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "natmendesnutri"
+     }
+    ]
+   },
+   "ia": {
+    "pos": 2,
+    "neg": 2,
+    "pedido": 11,
+    "citacoes": [
+     {
+      "t": "amei a gravação da consulta",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrianatodaro"
+     },
+     {
+      "t": "falei pra um amigo que o Webdiet ia atualizar",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrigabrielagodoy"
+     },
+     {
+      "t": "que a anamnese por áudio venha",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutricionista.analuiza"
+     },
+     {
+      "t": "uso da IA por nutricionistas",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "ivaneidenutri"
+     },
+     {
+      "t": "usar IA a seu favor",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "alessandracamposnutri"
+     },
+     {
+      "t": "usar a IA",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "matheusdmnutri"
+     },
+     {
+      "t": "IA para fazer os prontuários",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.rachelneto"
+     },
+     {
+      "t": "IA para mensagens de suporte",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutricassianoalcantara"
+     },
+     {
+      "t": "Pagar para usar IA, plano já caro",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "leoliveirahnutri"
+     },
+     {
+      "t": "uso da IA incluída?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "diegoferreiranutri"
+     },
+     {
+      "t": "a IA vai ajustar a dieta?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "gabrielqueiroznutri"
+     },
+     {
+      "t": "IA traduzir os cardápios",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "alanagraneronutrition"
+     }
+    ]
+   },
+   "geral": {
+    "pos": 77,
+    "neg": 32,
+    "pedido": 17,
+    "citacoes": [
+     {
+      "t": "amei a atualização",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.karencunha"
+     },
+     {
+      "t": "sinto falta de ferramentas no webdiet",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "amanayara_nutri"
+     },
+     {
+      "t": "bom ver que teremos melhorias",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "caiohenriquenutri"
+     },
+     {
+      "t": "Eu amo a WebDiet",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "millenamuniznutri"
+     },
+     {
+      "t": "próxima atualização seria ótima",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.solangearaujo"
+     },
+     {
+      "t": "por que não avisam antes",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutricionistageovanna"
+     },
+     {
+      "t": "o melhor software de nutrição",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.carolbrito"
+     },
+     {
+      "t": "que a WebDiet continue dando espaço",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.adrianaroza"
+     },
+     {
+      "t": "o Webdiet é o anjo na vida do nutri",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "dayanelima_nutri"
+     },
+     {
+      "t": "sou feliz com o Webdiet",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrimarilis"
+     },
+     {
+      "t": "a melhor atualização",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrilararocha"
+     },
+     {
+      "t": "não largo a WebDiet por nada",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.henrique"
+     }
+    ]
+   },
+   "suporte": {
+    "pos": 0,
+    "neg": 7,
+    "pedido": 9,
+    "citacoes": [
+     {
+      "t": "tentando suporte no WhatsApp pelo valor",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "reehdavid_"
+     },
+     {
+      "t": "sem suporte aos sábados, sistema caiu",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "leticiamachado.nutri"
+     },
+     {
+      "t": "o que aconteceu com o suporte",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "dra.elisadreux"
+     },
+     {
+      "t": "não consigo contato para assinar",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "sonaly_lisboa"
+     },
+     {
+      "t": "falar urgente com o suporte",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "daizamello"
+     },
+     {
+      "t": "difícil falar com o suporte",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "drigojfb"
+     },
+     {
+      "t": "Qual o contato pra suporte?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "carlos_henriquenutri"
+     },
+     {
+      "t": "IA para mensagens de suporte",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutricassianoalcantara"
+     },
+     {
+      "t": "preciso falar com o suporte e não consigo",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutribeatriz.anjos"
+     },
+     {
+      "t": "tentando contato com o suporte desde segunda",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutriclarielystele"
+     },
+     {
+      "t": "tentando contato pelo suporte",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "handara.nutri"
+     },
+     {
+      "t": "suporte vergonhoso",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "luizpaulonutricionista"
+     }
+    ]
+   },
+   "agenda": {
+    "pos": 1,
+    "neg": 2,
+    "pedido": 7,
+    "citacoes": [
+     {
+      "t": "tentando suporte no WhatsApp pelo valor",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "reehdavid_"
+     },
+     {
+      "t": "avisos direto no WhatsApp",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "paulagarridonutri"
+     },
+     {
+      "t": "falta link de agendamento",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.silviablan"
+     },
+     {
+      "t": "notificar quando o paciente preenche",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "vegananutri"
+     },
+     {
+      "t": "dei sugestão por WhatsApp e não fui ouvida",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrimarciahenriqson"
+     },
+     {
+      "t": "notificações no celular",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "ariadrine.nutri"
+     },
+     {
+      "t": "cobrando do paciente sem notificar o profissional",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrilaizacarvalho"
+     },
+     {
+      "t": "melhorar o sistema de notificações",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "joelmaantaonutri"
+     },
+     {
+      "t": "notificações no app profissional",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "larissapammela"
+     },
+     {
+      "t": "agenda no celular ruim",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "dra.robertavalsechy"
+     }
+    ]
+   },
+   "plano": {
+    "pos": 5,
+    "neg": 11,
+    "pedido": 26,
+    "citacoes": [
+     {
+      "t": "quando vai ter atualização dos alimentos?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "leticiateixeira_nutri"
+     },
+     {
+      "t": "equivalentes",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "raisasobreiro"
+     },
+     {
+      "t": "meu webdiet não está incluindo os alimentos",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "vitoriiavianna"
+     },
+     {
+      "t": "equivalentes nunca atualizam",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrirailadepaula"
+     },
+     {
+      "t": "macronutrientes da refeição",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "kauu_lopes"
+     },
+     {
+      "t": "Minha receita mais prescrita é o iogurte natural...",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrimartemiafaria"
+     },
+     {
+      "t": "sugestão: as substituições do cardápio...",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "tacianysilvestre_nutri"
+     },
+     {
+      "t": "os pacientes conseguirem acessar todas as substituições",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "camillamagalhaes.nutri"
+     },
+     {
+      "t": "Só não ajustar prescrição de manipulados",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "flavialopessnutri"
+     },
+     {
+      "t": "Dá pra ajustar a prescrição pelo app?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "lucascarvalhonutricionista"
+     },
+     {
+      "t": "Receitas que meus pacientes amam",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "celialacerdanutricionista"
+     },
+     {
+      "t": "Minha funcionalidade favorita do Webdiet é a personalização",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "frandiasnutri"
+     }
+    ]
+   },
+   "estabilidade": {
+    "pos": 1,
+    "neg": 29,
+    "pedido": 5,
+    "citacoes": [
+     {
+      "t": "vocês vivem com problemas na plataforma",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "consultoria_fitness_raiz"
+     },
+     {
+      "t": "equivalentes",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "raisasobreiro"
+     },
+     {
+      "t": "meu webdiet não está incluindo os alimentos",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "vitoriiavianna"
+     },
+     {
+      "t": "o webdiet está com instabilidade?",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "marcellebarcelosnutri"
+     },
+     {
+      "t": "a página de login não carrega",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "lucasmoreth.nutri"
+     },
+     {
+      "t": "sem suporte aos sábados, sistema caiu",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "leticiamachado.nutri"
+     },
+     {
+      "t": "excelente tema",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "fernandabortolonnutri"
+     },
+     {
+      "t": "atualização dá problema toda hora",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "thaisestrellanutri"
+     },
+     {
+      "t": "não está dando pra editar paciente",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "professorbruno"
+     },
+     {
+      "t": "equivalentes nunca atualizam",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrirailadepaula"
+     },
+     {
+      "t": "impossível trabalhar",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutripatistorch"
+     },
+     {
+      "t": "problemas na plataforma de novo",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "dianaseferino_nutri"
+     }
+    ]
+   },
+   "app_paciente": {
+    "pos": 5,
+    "neg": 6,
+    "pedido": 50,
+    "citacoes": [
+     {
+      "t": "o app para nutris não tem...",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri_marianavercosa"
+     },
+     {
+      "t": "gamificação no app",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "ginaamorim.nutri"
+     },
+     {
+      "t": "aplicativo que trabalhasse com a dieta",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutripenha"
+     },
+     {
+      "t": "o app dos pacientes deveria evoluir",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "hmdantas"
+     },
+     {
+      "t": "mais funções no aplicativo",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "tainahguimaraesnutri"
+     },
+     {
+      "t": "atualizar e renovar o app",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "joaovaznutri"
+     },
+     {
+      "t": "o melhor aplicativo",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "luizfernando.vpnutri"
+     },
+     {
+      "t": "o melhor app de todos",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.renatacosta"
+     },
+     {
+      "t": "sugestão para o diário alimentar",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nandadelazari"
+     },
+     {
+      "t": "diário alimentar",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrimariasolange"
+     },
+     {
+      "t": "desconto para o app?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.raphaellamarquezelli"
+     },
+     {
+      "t": "onde fazer sugestões do app?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "acarolinagabriel"
+     }
+    ]
+   },
+   "app_nutri": {
+    "pos": 0,
+    "neg": 2,
+    "pedido": 1,
+    "citacoes": [
+     {
+      "t": "o app para nutris não tem...",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri_marianavercosa"
+     },
+     {
+      "t": "o app da nutri é muito fraco",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "dra.leticiacegatte"
+     },
+     {
+      "t": "app da nutri com prontuário",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutritathycortez"
+     }
+    ]
+   },
+   "anamnese": {
+    "pos": 1,
+    "neg": 3,
+    "pedido": 15,
+    "citacoes": [
+     {
+      "t": "que a anamnese por áudio venha",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutricionista.analuiza"
+     },
+     {
+      "t": "salvamento automático da anamnese",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrinavas"
+     },
+     {
+      "t": "imagens na anamnese",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "gelismarafernandesnutri"
+     },
+     {
+      "t": "opção de retirar da avaliação",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nath.eko.legnani"
+     },
+     {
+      "t": "nutrição materno-infantil",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "carolnutricao"
+     },
+     {
+      "t": "avaliação antropométrica",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "tarcila_abreu"
+     },
+     {
+      "t": "avaliação infantil",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "dradayannaqueiroz"
+     },
+     {
+      "t": "avaliação física pro paciente no app",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrimayarabrandao"
+     },
+     {
+      "t": "antropometria mais fácil",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.claudiacampos"
+     },
+     {
+      "t": "reavaliar a cobrança",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "adrianasarde.nutri"
+     },
+     {
+      "t": "como nutri infantil sentia falta",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "genainamatanutriinfantil"
+     },
+     {
+      "t": "discrepância na avaliação física",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "dayviananutri"
+     }
+    ]
+   },
+   "documentos": {
+    "pos": 2,
+    "neg": 0,
+    "pedido": 17,
+    "citacoes": [
+     {
+      "t": "assinatura digital nos atestados",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "bah_machado"
+     },
+     {
+      "t": "meu layout nos materiais",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrigehmendes"
+     },
+     {
+      "t": "app do paciente com nosso logo",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri_kiviatirolli"
+     },
+     {
+      "t": "assinatura de contrato",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "anapaulasantosnutri"
+     },
+     {
+      "t": "PDF dos slides",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutriamandabelussi"
+     },
+     {
+      "t": "Como faço para editar o PDF?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.veridianasass"
+     },
+     {
+      "t": "ameiii das fotos no pdf",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrilarissaschneider"
+     },
+     {
+      "t": "O QRCODE dá para ser retirado?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrilorenasimili"
+     },
+     {
+      "t": "Assinatura digital",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.sofiamelo"
+     },
+     {
+      "t": "melhorar a formatação dos planos",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "adrianabaldutti.nutricionista"
+     },
+     {
+      "t": "contrato e questionário no app",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "yaraabreu_nutri"
+     },
+     {
+      "t": "contratos com assinatura digital",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "lucascavalines"
+     }
+    ]
+   },
+   "tempo": {
+    "pos": 22,
+    "neg": 4,
+    "pedido": 12,
+    "citacoes": [
+     {
+      "t": "sou assinante há algum tempo e sinto falta",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "supertireoide"
+     },
+     {
+      "t": "Melhor aproveitamento do tempo do profissional",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrimaribelarmino"
+     },
+     {
+      "t": "praticidade do app e do chat com o paciente",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.roberta_schottz"
+     },
+     {
+      "t": "facilita muito meus atendimentos",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "alinevalentin.nutri"
+     },
+     {
+      "t": "Demorei pra começar a usar",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutricarol.valerio"
+     },
+     {
+      "t": "Otimiza o meu tempo",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrifitedlanne"
+     },
+     {
+      "t": "Com o WebDiet consigo otimizar processos",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.graziellenascimento"
+     },
+     {
+      "t": "otimiza muito meu tempo",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "luanagoulart.nutri"
+     },
+     {
+      "t": "otimiza o planejamento dos meus pacientes",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri_anapaularibeiro"
+     },
+     {
+      "t": "facilitam minha vida",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrialelima"
+     },
+     {
+      "t": "otimiza meu tempo",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "natgaldinonutri.phd"
+     },
+     {
+      "t": "mais praticidade no dia a dia",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri.jessicamanenti"
+     }
+    ]
+   },
+   "dados": {
+    "pos": 0,
+    "neg": 7,
+    "pedido": 8,
+    "citacoes": [
+     {
+      "t": "bloqueada, assinante há mais de 3 anos",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "luci_nutri"
+     },
+     {
+      "t": "baixei a extensão mas...",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "suzanepaixao_nutri"
+     },
+     {
+      "t": "ativei a extensão e não consigo usar",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "camilacostavale"
+     },
+     {
+      "t": "absurdo ter que baixar dados de mais de 5 mil atendimentos",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "danieleoliveiranutricionista"
+     },
+     {
+      "t": "quando vão responder meu e-mail solicitando os dados",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "madubarcellosnutri"
+     },
+     {
+      "t": "pensando em migrar de software",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "gabibarbosanutri"
+     },
+     {
+      "t": "extensão Ayurveda",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "anacarolinag.nutri"
+     },
+     {
+      "t": "Façam uma extensão Ayurveda no webdiet",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "fran.bercosta.nutricionista"
+     },
+     {
+      "t": "estou migrando para o webdiet",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutriwcamargo"
+     },
+     {
+      "t": "extensão Ayurveda no webdiet",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "tatimascarenhas"
+     },
+     {
+      "t": "valor da extensão",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "sylviapozzobon"
+     },
+     {
+      "t": "reclama de baixar plano e anamnese de 500 pacientes um a um",
+      "tom": "neg",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "alinebitten.nutri"
+     }
+    ]
+   },
+   "conteudo": {
+    "pos": 3,
+    "neg": 0,
+    "pedido": 5,
+    "citacoes": [
+     {
+      "t": "aulas maravilhosas",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nataliaramos.nutri"
+     },
+     {
+      "t": "encontros do WebDiet",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrigrazybari"
+     },
+     {
+      "t": "amei o curso",
+      "tom": "pos",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "vanessaonutri"
+     },
+     {
+      "t": "assistindo sua sequência de mentorias no WEBDIET BLACK",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "lauramelonutri"
+     },
+     {
+      "t": "curso de nutrição para endurance",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutrithaiscampos"
+     },
+     {
+      "t": "Onde encontro no WebDiet? Sou black",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "sintia_nutri"
+     },
+     {
+      "t": "Vai ter aula ensinando a usar?",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "ludimilanutricao"
+     },
+     {
+      "t": "aulas para nutris: Eu uso o Webdiet e gosto bastante, por ser mais intuitivo, ter avaliação física por IA, lâminas educativas e aulas pra nutris também.",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "jaquelinesantosr"
+     }
+    ]
+   },
+   "contexto": {
+    "pos": 0,
+    "neg": 0,
+    "pedido": 4,
+    "citacoes": [
+     {
+      "t": "evolução de fotos",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "nutri_larissarufino"
+     },
+     {
+      "t": "tirar a assinatura da aba de evolução",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "micaelcarv4lho.nutri"
+     },
+     {
+      "t": "Você revolucionou a nutrição",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "simonidasilvanutri"
+     },
+     {
+      "t": "cada atualização é uma evolução",
+      "tom": "pedido",
+      "origem": "comentário no perfil da WebDiet",
+      "h": "joaogantoisnutri"
+     }
+    ]
+   }
+  },
+  "Dietbox": {
+   "geral": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "achou perfeito: Estou testando o Webdiet e o Dietbox / Achei perfeito os dois / Nada a reclamar",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "lauragoncalves.nutri"
+     }
+    ]
+   },
+   "preco": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "preço: Estou testando o Webdiet e o Dietbox / Achei perfeito os dois / Nada a reclamar",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lauragoncalves.nutri"
+     }
+    ]
+   }
+  },
+  "Nutrium": {
+   "geral": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "tem atendido bem: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     }
+    ]
+   },
+   "plano": {
+    "pos": 0,
+    "neg": 3,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "pouca variedade de alimentos: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     },
+     {
+      "t": "não dá para adicionar receitas: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     },
+     {
+      "t": "prescrição demorada: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     }
+    ]
+   },
+   "contexto": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "organização de notas: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     }
+    ]
+   },
+   "tempo": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "prescrição demorada: o que eu sinto falta é maior variedade de alimentos e de adição de receitas / Tenho que escrever sempre",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "lusantos.nutri"
+     }
+    ]
+   }
+  },
+  "Nutrio": {
+   "preco": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "custo-benefício: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     }
+    ]
+   },
+   "geral": {
+    "pos": 2,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "entrega o que promete: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     },
+     {
+      "t": "abertos a feedback: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     },
+     {
+      "t": "captação de pacientes: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     }
+    ]
+   },
+   "suporte": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "suporte muito bom: Ele é um ótimo custo e benefício / Entrega exatamente o que promete / Suporte é muito bom",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "anaju.nutrifibro"
+     }
+    ]
+   }
+  },
+  "Dietitian": {
+   "geral": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "plataforma que gosta muito: Dietitian só não tem avaliação por foto ainda, mas acredito que em breve. É uma plataforma que gosto muito",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "nutriforce.monique"
+     }
+    ]
+   },
+   "anamnese": {
+    "pos": 0,
+    "neg": 2,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "não tem avaliação por foto: Dietitian só não tem avaliação por foto ainda, mas acredito que em breve. É uma plataforma que gosto muito",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutriforce.monique"
+     },
+     {
+      "t": "avaliação: Dietitian só não tem avaliação por foto ainda, mas acredito que em breve. É uma plataforma que gosto muito",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutriforce.monique"
+     }
+    ]
+   }
+  },
+  "Gaia": {
+   "dados": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "migração de dados: tem menos de 1 mês que migrei, ainda estou em fase de adaptação",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.palomasg"
+     }
+    ]
+   }
+  },
+  "Nutridiet": {
+   "geral": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "usa duas ferramentas: O nutridiet uso para fazer a dieta / Uso outro software para fazer a avaliação",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anacarolnutri"
+     }
+    ]
+   },
+   "tempo": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "falta de tempo: O nutridiet uso para fazer a dieta / Uso outro software para fazer a avaliação",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anacarolnutri"
+     }
+    ]
+   }
+  },
+  "Canva": {
+   "anamnese": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "software traz anamnese, contratos, financeiro: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   },
+   "documentos": {
+    "pos": 1,
+    "neg": 0,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "software traz anamnese, contratos, financeiro: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "pos",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   },
+   "plano": {
+    "pos": 0,
+    "neg": 2,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "prescrição de software não serve ao público dela: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     },
+     {
+      "t": "prescrição demorada: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   },
+   "tempo": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "prescrição demorada: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   },
+   "preco": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "preço: Faço individual no Canva porque atendo um público muito seletivo que não cabe em prescrição de software",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "annapaulaliberato"
+     }
+    ]
+   }
+  },
+  "Word": {
+   "geral": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "poucos pacientes: Faço em word / Vou montando. Ainda tenho poucos pacientes",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.raissafernandes"
+     }
+    ]
+   }
+  },
+  "Nenhum": {
+   "ia": {
+    "pos": 0,
+    "neg": 2,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "IA que precisa ser corrigida sempre: Não uso ainda não encontrei uma que me atenda preciso corrigir sempre ela",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anapaulaparsekian"
+     },
+     {
+      "t": "IA não atende nichos: Não uso ainda não encontrei uma que me atenda preciso corrigir sempre ela",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "anapaulaparsekian"
+     }
+    ]
+   }
+  },
+  "Não disse qual": {
+   "plano": {
+    "pos": 0,
+    "neg": 3,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "dieta sem cálculo: Sem cálculos, a dieta é igual a IA faz, nesse caso não é interessante",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.leticiafs"
+     },
+     {
+      "t": "cálculo: Sem cálculos, a dieta é igual a IA faz, nesse caso não é interessante",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.leticiafs"
+     },
+     {
+      "t": "banco de alimentos e receitas: E tem alimentos e receitas ja no app ? / Meu paciente tem acesso ao app ?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutrithomaee"
+     }
+    ]
+   },
+   "tempo": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "falta de tempo: Sem cálculos, a dieta é igual a IA faz, nesse caso não é interessante",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutri.leticiafs"
+     }
+    ]
+   },
+   "app_paciente": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "app do paciente: E tem alimentos e receitas ja no app ? / Meu paciente tem acesso ao app ?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutrithomaee"
+     }
+    ]
+   },
+   "dados": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "migração de dados: Gostaria de saber como é feita a migração?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "daisyfaria.nutri"
+     }
+    ]
+   },
+   "preco": {
+    "pos": 0,
+    "neg": 2,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "preço: Valor da assinatura?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "nutrisimonelopes"
+     },
+     {
+      "t": "preço: como funciona o plano gratuito para estudantes, quais recursos estão disponíveis e se existe algum custo após a formação?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "quasenutrideiaecher"
+     }
+    ]
+   },
+   "geral": {
+    "pos": 0,
+    "neg": 1,
+    "pedido": 0,
+    "citacoes": [
+     {
+      "t": "confiança: Vocês são novos no mercado?",
+      "tom": "neg",
+      "origem": "conversa no direct",
+      "h": "isabellagomez.nutri"
+     }
+    ]
+   }
+  }
+ },
+ "usadas": 457
+}

@@ -1,0 +1,1312 @@
+{
+ "duration": 39.97,
+ "fps": 30,
+ "voz": "ElevenLabs · Will (narrador)",
+ "roteiro": "r6",
+ "segments": [],
+ "sfx": [
+  {
+   "at": 2.8,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 2.97,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 3.33,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 5.04,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 6.4,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 0.02,
+   "type": "thump",
+   "g": 0.5
+  },
+  {
+   "at": 1.92,
+   "type": "pop",
+   "g": 0.45,
+   "st": 0
+  },
+  {
+   "at": 2.07,
+   "type": "pop",
+   "g": 0.45,
+   "st": 2
+  },
+  {
+   "at": 8.4,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 13.36,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 14.56,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 16.41,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 16.77,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 6.91,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 7.239999999999999,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.2
+  },
+  {
+   "at": 7.64,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.2
+  },
+  {
+   "at": 9.84,
+   "type": "pop",
+   "g": 0.45,
+   "st": 0
+  },
+  {
+   "at": 11.41,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.45
+  },
+  {
+   "at": 12.21,
+   "type": "caneta",
+   "g": 0.22,
+   "d": 0.2
+  },
+  {
+   "at": 16.0,
+   "type": "pop",
+   "g": 0.45,
+   "st": 2
+  },
+  {
+   "at": 16.59,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.45
+  },
+  {
+   "at": 17.68,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 18.64,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 19.31,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 21.28,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 25.05,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 25.41,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 20.58,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 24.17,
+   "type": "riser",
+   "g": 0.25,
+   "d": 1.2
+  },
+  {
+   "at": 27.52,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 29.36,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 29.76,
+   "type": "texto",
+   "g": 0.5
+  },
+  {
+   "at": 29.93,
+   "type": "marca",
+   "g": 0.3
+  },
+  {
+   "at": 30.29,
+   "type": "conclui",
+   "g": 0.4
+  },
+  {
+   "at": 25.27,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.7
+  },
+  {
+   "at": 25.82,
+   "type": "caneta",
+   "g": 0.18,
+   "d": 0.25
+  },
+  {
+   "at": 26.1,
+   "type": "caneta",
+   "g": 0.18,
+   "d": 0.25
+  },
+  {
+   "at": 26.38,
+   "type": "caneta",
+   "g": 0.18,
+   "d": 0.25
+  },
+  {
+   "at": 26.66,
+   "type": "caneta",
+   "g": 0.18,
+   "d": 0.25
+  },
+  {
+   "at": 26.94,
+   "type": "caneta",
+   "g": 0.18,
+   "d": 0.25
+  },
+  {
+   "at": 31.52,
+   "type": "pergunta",
+   "g": 0.5
+  },
+  {
+   "at": 32.64,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 30.27,
+   "type": "thump",
+   "g": 0.55
+  },
+  {
+   "at": 34.4,
+   "type": "linha",
+   "g": 0.22
+  },
+  {
+   "at": 33.32,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 35.800000000000004,
+   "type": "whoosh",
+   "g": 0.35,
+   "d": 0.3
+  },
+  {
+   "at": 35.92,
+   "type": "thump",
+   "g": 0.45
+  },
+  {
+   "at": 36.370000000000005,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 36.440000000000005,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 36.510000000000005,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 36.580000000000005,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 36.650000000000006,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 36.720000000000006,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 36.790000000000006,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 36.86000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 36.93000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 37.00000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 37.07000000000001,
+   "type": "tick",
+   "g": 0.18
+  },
+  {
+   "at": 37.42,
+   "type": "notif",
+   "g": 0.45
+  },
+  {
+   "at": 38.120000000000005,
+   "type": "whoosh",
+   "g": 0.3,
+   "d": 0.4
+  }
+ ],
+ "vo": [
+  {
+   "at": 0.0,
+   "end": 37.26,
+   "text": "O plano da paciente nova tinha outra paciente dentro. Para ganhar tempo, a nutricionista começou pelo plano de uma parecida e conferiu item por item. O frango era da outra. A nova é vegetariana. E quando parecia pronto, ainda tinha um leite sem lactose, também da outra. Enquanto isso, a paciente nova escreveu. O plano já saiu? Era para ganhar tempo. A nutricionista passou a tarde tirando a outra de dentro. Seria tão bom se cada plano nascesse da própria paciente, não da outra. Você também tem esse problema? A gente quer resolver isso e está chamando poucas nutricionistas para testar. Chama a gente no direct."
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "plano",
+    "at": -1,
+    "rotulo": "semana 1",
+    "nome": "Paciente nova",
+    "sub": "Plano individual · revisão em 30 dias",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g"
+       },
+       {
+        "ic": "frango",
+        "txt": "Frango grelhado",
+        "qtd": "1 filé <em>·</em> 120 g",
+        "tag": {
+         "txt": "da outra",
+         "at": 1.92
+        },
+        "grifa": 1.92
+       },
+       {
+        "ic": "folha",
+        "txt": "Salada de folhas",
+        "qtd": "à vontade"
+       }
+      ],
+      "obs": "<b>Leite e derivados:</b> sempre sem lactose",
+      "obsGrifa": 2.07,
+      "obsTag": {
+       "txt": "da outra",
+       "at": 2.07
+      }
+     }
+    ],
+    "rot": -1
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "O",
+          -1
+         ],
+         [
+          "plano",
+          -1
+         ],
+         [
+          "da",
+          -1
+         ],
+         [
+          "paciente",
+          -1
+         ],
+         [
+          "nova",
+          -1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tinha",
+          1.5
+         ],
+         [
+          "outra",
+          1.9,
+          1
+         ],
+         [
+          "paciente",
+          2.22,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "dentro.",
+          2.78,
+          2
+         ]
+        ]
+       }
+      ],
+      "at": 0
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "pra",
+          3.26
+         ],
+         [
+          "ganhar",
+          3.42
+         ],
+         [
+          "tempo,",
+          3.82
+         ],
+         [
+          "a",
+          4.22
+         ],
+         [
+          "nutricionista",
+          4.38
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "começou",
+          5.02
+         ],
+         [
+          "pelo",
+          5.5
+         ],
+         [
+          "plano",
+          5.74
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "de",
+          5.98
+         ],
+         [
+          "uma",
+          6.14
+         ],
+         [
+          "parecida.",
+          6.38,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 360
+   },
+   "ate": 6.96
+  },
+  {
+   "de": 6.96,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "plano",
+    "at": -1,
+    "rotulo": "semana 1",
+    "nome": "Paciente nova",
+    "sub": "Plano individual · revisão em 30 dias",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g",
+        "checa": 7.14
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g",
+        "checa": 7.54
+       },
+       {
+        "ic": "frango",
+        "txt": "Frango grelhado",
+        "qtd": "1 filé <em>·</em> 120 g",
+        "checa": 8.94,
+        "para": true,
+        "tag": {
+         "txt": "da outra",
+         "at": 9.84
+        },
+        "sai": 11.41
+       },
+       {
+        "ic": "folha",
+        "txt": "Salada de folhas",
+        "qtd": "à vontade",
+        "checa": 12.11
+       }
+      ],
+      "obs": "<b>Leite e derivados:</b> sempre sem lactose",
+      "obsGrifa": 14.56,
+      "obsTag": {
+       "txt": "da outra",
+       "at": 16.0
+      },
+      "obsSai": 16.59
+     }
+    ],
+    "confere": {
+     "de": 7.04,
+     "ate": 12.51
+    }
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          7.02
+         ],
+         [
+          "conferiu",
+          7.18
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "item",
+          7.82
+         ],
+         [
+          "por",
+          8.22
+         ],
+         [
+          "item.",
+          8.38,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "o",
+          8.86
+         ],
+         [
+          "frango",
+          9.02
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "era",
+          9.5
+         ],
+         [
+          "da",
+          9.66
+         ],
+         [
+          "outra:",
+          9.82,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          10.3
+         ],
+         [
+          "nova",
+          10.38
+         ],
+         [
+          "é",
+          10.78
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "vegetariana.",
+          10.94,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          11.82
+         ],
+         [
+          "quando",
+          12.06
+         ],
+         [
+          "parecia",
+          12.3
+         ],
+         [
+          "pronto,",
+          12.86
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "ainda",
+          13.34
+         ],
+         [
+          "tinha",
+          13.66
+         ],
+         [
+          "um",
+          13.98
+         ],
+         [
+          "leite",
+          14.14
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "sem",
+          14.54,
+          1
+         ],
+         [
+          "lactose.",
+          14.7,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "também",
+          15.58
+         ],
+         [
+          "da",
+          15.98
+         ],
+         [
+          "outra.",
+          16.22,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 380
+   },
+   "ate": 16.8
+  },
+  {
+   "de": 16.8,
+   "fundo": "escuro",
+   "obj": {
+    "tipo": "plano",
+    "at": -1,
+    "rotulo": "semana 1",
+    "nome": "Paciente nova",
+    "sub": "Plano individual · revisão em 30 dias",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g"
+       },
+       {
+        "ic": "folha",
+        "txt": "Salada de folhas",
+        "qtd": "à vontade"
+       }
+      ],
+      "obs": "<b>Leite e derivados:</b> ..."
+     }
+    ]
+   },
+   "fala": {
+    "de": "Paciente nova · WhatsApp",
+    "txt": "Oi, o plano já saiu?",
+    "digita": 17.05,
+    "at": 19.31,
+    "x": 300,
+    "y": 1130,
+    "w": 640
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "enquanto",
+          16.86
+         ],
+         [
+          "isso,",
+          17.34
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "a",
+          17.66
+         ],
+         [
+          "paciente",
+          17.82
+         ],
+         [
+          "nova",
+          18.3
+         ],
+         [
+          "escreveu:",
+          18.62,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "o",
+          19.34
+         ],
+         [
+          "plano",
+          19.42
+         ],
+         [
+          "já",
+          19.98
+         ],
+         [
+          "saiu?",
+          20.14,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 360
+   },
+   "ate": 20.7
+  },
+  {
+   "de": 20.7,
+   "entra": "flash",
+   "fundo": "claro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "era",
+          20.78
+         ],
+         [
+          "pra",
+          21.02
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "ganhar",
+          21.26
+         ],
+         [
+          "tempo.",
+          21.58,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          22.14
+         ],
+         [
+          "nutricionista",
+          22.3
+         ],
+         [
+          "passou",
+          23.02
+         ],
+         [
+          "a",
+          23.42
+         ],
+         [
+          "tarde",
+          23.5
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tirando",
+          23.9
+         ],
+         [
+          "a",
+          24.22
+         ],
+         [
+          "outra",
+          24.38,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "de",
+          24.7
+         ],
+         [
+          "dentro.",
+          24.86,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 25.37
+  },
+  {
+   "de": 25.37,
+   "entra": "fusao",
+   "fundo": "claro",
+   "obj": {
+    "tipo": "plano",
+    "at": 25.42,
+    "rotulo": "semana 1",
+    "nome": "Paciente nova",
+    "sub": "Plano individual · vegetariana",
+    "refeicoes": [
+     {
+      "titulo": "Almoço",
+      "nota": "todos os dias",
+      "itens": [
+       {
+        "ic": "xicara",
+        "txt": "Arroz integral",
+        "qtd": "4 colheres <em>·</em> 100 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Feijão carioca",
+        "qtd": "1 concha <em>·</em> 80 g"
+       },
+       {
+        "ic": "graos",
+        "txt": "Grão-de-bico",
+        "qtd": "4 colheres <em>·</em> 120 g"
+       },
+       {
+        "ic": "folha",
+        "txt": "Salada de folhas",
+        "qtd": "à vontade"
+       }
+      ],
+      "obs": "<b>Pode trocar:</b> grão-de-bico por lentilha (120 g)"
+     }
+    ],
+    "nasce": 25.82
+   },
+   "texto": {
+    "pos": "topo",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "seria",
+          25.5
+         ],
+         [
+          "tão",
+          26.06
+         ],
+         [
+          "bom",
+          26.3
+         ],
+         [
+          "se",
+          26.62
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "cada",
+          26.86
+         ],
+         [
+          "plano",
+          27.18
+         ],
+         [
+          "nascesse",
+          27.5,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "da",
+          28.06
+         ],
+         [
+          "própria",
+          28.22
+         ],
+         [
+          "paciente.",
+          28.54
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "não",
+          29.34
+         ],
+         [
+          "da",
+          29.58
+         ],
+         [
+          "outra.",
+          29.74,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "top": 240,
+    "altura": 360
+   },
+   "ate": 30.32
+  },
+  {
+   "de": 30.32,
+   "entra": "mergulho",
+   "fundo": "escuro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "Você",
+          30.38
+         ],
+         [
+          "também",
+          30.7
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "tem",
+          31.02
+         ],
+         [
+          "esse",
+          31.26
+         ]
+        ]
+       },
+       {
+        "n": "destaque",
+        "p": [
+         [
+          "problema?",
+          31.5,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "a",
+          31.98
+         ],
+         [
+          "gente",
+          32.14
+         ],
+         [
+          "quer",
+          32.38
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "resolver",
+          32.62
+         ],
+         [
+          "isso.",
+          33.18,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 33.44
+  },
+  {
+   "de": 33.44,
+   "entra": "flash",
+   "fundo": "claro",
+   "texto": {
+    "pos": "centro",
+    "blocos": [
+     {
+      "linhas": [
+       {
+        "n": "setup",
+        "p": [
+         [
+          "e",
+          33.5
+         ],
+         [
+          "está",
+          33.74
+         ],
+         [
+          "chamando",
+          33.98
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "poucas",
+          34.38,
+          1
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "nutricionistas",
+          34.7
+         ]
+        ]
+       },
+       {
+        "n": "titulo",
+        "p": [
+         [
+          "pra",
+          35.42
+         ],
+         [
+          "testar.",
+          35.58,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "ate": 35.92
+  },
+  {
+   "de": 35.92,
+   "entra": "flash",
+   "fundo": "musgo",
+   "obj": {
+    "tipo": "direct",
+    "texto": "Quero testar",
+    "digita": [
+     36.370000000000005,
+     37.120000000000005
+    ],
+    "envia": 37.42,
+    "at": 35.92,
+    "sai": 38.120000000000005,
+    "top": 230,
+    "w": 560
+   },
+   "ate": 39.97
+  }
+ ],
+ "logo": {
+  "at": 38.37,
+  "y": 880,
+  "fs": 104
+ },
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Pra ganhar tempo, a nutricionista começou pelo plano de uma paciente parecida. Conferiu item por item: o frango era da outra, e ainda tinha um leite sem lactose que também era dela. Era pra ganhar tempo, e a tarde foi embora.\n\nVocê também tem esse problema? A gente quer resolver isso. Estamos chamando poucas nutricionistas para testar: chama a gente no direct.",
+  "hashtags": [
+   "#nutricionista",
+   "#prescricaonutricional",
+   "#planoalimentar",
+   "#consultorionutricional",
+   "#vidadenutricionista"
+  ],
+  "alt": "Vídeo com fundo escuro e papel: o plano alimentar de uma paciente nova com dois itens marcados como da outra paciente, a conferência item por item, o frango e o sem lactose saindo da página, a mensagem da paciente perguntando se o plano saiu e um plano novo se escrevendo linha a linha; termina no direct do Instagram."
+ }
+}

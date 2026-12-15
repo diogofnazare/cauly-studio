@@ -1,0 +1,475 @@
+{
+ "_nota": "Reels p03 (01/11/2026): a alergia a amendoim contada na primeira consulta quase entra no lanche do plano, porque a anotação ficou numa folha. Na Cauly, as alergias aparecem no resumo da paciente e a recomendação de suplemento sai com 'escolher produto sem amendoim ou traços' (demo ~92 s e ~129,6 s). Motion: ficha digitada, plano com campo vermelho, anotações com grifo, apps empilhando sobre a folha. Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 31.35,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 2.52,
+   "text": "Ela tinha falado da alergia a amendoim."
+  },
+  {
+   "at": 2.79,
+   "end": 5.95,
+   "text": "E você quase colocou pasta de amendoim no lanche dela."
+  },
+  {
+   "at": 6.22,
+   "end": 12.76,
+   "text": "Foi na primeira consulta, no meio de uma hora de conversa, e a anotação ficou numa folha que você nem abriu de novo."
+  },
+  {
+   "at": 13.03,
+   "end": 17.93,
+   "text": "Ninguém esquece por descuido. Esquece porque a informação ficou longe da hora do plano."
+  },
+  {
+   "at": 18.47,
+   "end": 26.3,
+   "text": "Na Cauly, as alergias aparecem no resumo da paciente, e a recomendação de suplemento já sai com o cuidado: sem amendoim ou traços."
+  },
+  {
+   "at": 26.75,
+   "end": 28.77,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 1.34,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.45,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.56,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.67,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.64,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 3.2,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.27,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.33,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.4,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.47,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 3.6,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 5.27,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 6.07,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 8.3,
+   "type": "tick",
+   "g": 0.5
+  },
+  {
+   "at": 9.54,
+   "type": "pop",
+   "g": 0.6
+  },
+  {
+   "at": 10.46,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 10.61,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 11.23,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 11.74,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 12.3,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 12.83,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 18.32,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 26.6,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 27.2,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 27.75,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 27.92,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.09,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.65,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 29.9,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Primeira consulta · Larissa",
+   "y": 520,
+   "campos": [
+    {
+     "l": "Objetivo",
+     "v": "Ganhar massa",
+     "at": 0.1,
+     "cps": 400
+    },
+    {
+     "l": "Rotina",
+     "v": "Treina de manhã",
+     "at": 0.1,
+     "cps": 400
+    },
+    {
+     "l": "Alergias",
+     "v": "Amendoim",
+     "at": 1.34,
+     "cps": 18
+    }
+   ],
+   "lines": [
+    {
+     "t": "Ela tinha falado",
+     "at": 0.1,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "da **alergia.**",
+     "at": 1.34,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 2.69,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Plano alimentar · Larissa",
+   "y": 520,
+   "campos": [
+    {
+     "l": "Café da manhã",
+     "v": "Pão integral e ovo",
+     "at": 2.69,
+     "cps": 400
+    },
+    {
+     "l": "Almoço",
+     "v": "Arroz, feijão e frango",
+     "at": 2.69,
+     "cps": 400
+    },
+    {
+     "l": "Lanche da tarde",
+     "v": "Pão com pasta de amendoim",
+     "at": 3.2,
+     "cps": 30
+    }
+   ],
+   "erros": [
+    {
+     "campo": 2,
+     "at": 5.2700000000000005
+    }
+   ],
+   "lines": [
+    {
+     "t": "E você **quase**",
+     "at": 3.2,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "colocou no lanche.",
+     "at": 5.07,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 6.12,
+   "kind": "cena",
+   "scene": "notas",
+   "caps": false,
+   "in": "whip",
+   "label": "Anotações · 1ª consulta",
+   "tcafe": 8.3,
+   "tq": 9.54,
+   "notes": [
+    "treina de manhã",
+    "não gosta de peixe",
+    "<span class=\"mark\">amendoim</span> → alergia",
+    "água: pouca"
+   ],
+   "lines": [
+    {
+     "t": "No meio de **uma hora**",
+     "at": 8.3,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "de conversa.",
+     "at": 8.81,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 10.51,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "whip",
+   "y": 520,
+   "cards": [
+    {
+     "tipo": "caderno",
+     "rotulo": "Anotações · Larissa",
+     "at": 10.61
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "WhatsApp",
+     "at": 11.23
+    },
+    {
+     "tipo": "pdf",
+     "rotulo": "Exames.pdf",
+     "at": 11.74
+    },
+    {
+     "tipo": "agenda",
+     "rotulo": "Agenda",
+     "at": 12.3
+    }
+   ],
+   "lines": [
+    {
+     "t": "E a folha **ficou pra trás.**",
+     "at": 11.23,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 12.88,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Ninguém esquece",
+     "at": 13.03,
+     "size": "med",
+     "y": 640,
+     "dimAt": 14.620000000000001
+    },
+    {
+     "t": "por **descuido.**",
+     "at": 14.15,
+     "size": "big",
+     "y": 730,
+     "dimAt": 14.620000000000001
+    },
+    {
+     "t": "Esquece porque a informação",
+     "at": 14.72,
+     "size": "med",
+     "y": 870
+    },
+    {
+     "t": "ficou **longe do plano.**",
+     "at": 16.29,
+     "size": "big",
+     "y": 960
+    }
+   ]
+  },
+  {
+   "at": 18.37,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 92.0,
+   "quadros": [
+    {
+     "at": 18.369999999999997,
+     "x": 80,
+     "y": 380,
+     "w": 620
+    },
+    {
+     "at": 21.619999999999997,
+     "x": 740,
+     "y": 360,
+     "w": 460,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "As **alergias** no resumo dela,",
+     "at": 18.52,
+     "size": "big",
+     "y": 250,
+     "out": 21.57
+    },
+    {
+     "t": "e o suplemento sai **sem amendoim.**",
+     "at": 21.72,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 21.619999999999997,
+     "from": 129.6
+    }
+   ],
+   "speed": 0.3
+  },
+  {
+   "at": 26.65,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 27.2,
+   "tdig": [
+    27.75,
+    28.25
+   ],
+   "tpub": 28.65
+  },
+  {
+   "at": 29.75,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 29.9,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Ela tinha falado da alergia a amendoim. E você quase colocou pasta de amendoim no lanche dela.\n\nFoi na primeira consulta, no meio de uma hora de conversa, e a anotação ficou numa folha que você nem abriu de novo. Ninguém esquece por descuido. Esquece porque a informação ficou longe da hora do plano.\n\nNa Cauly, as alergias aparecem no resumo da paciente, e a recomendação de suplemento já sai com o cuidado: sem amendoim ou traços. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#alergiaalimentar",
+   "#nutricaoclinica",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. A ficha da primeira consulta é preenchida e o campo Alergias recebe Amendoim. No plano alimentar da mesma paciente, o lanche da tarde é digitado como pão com pasta de amendoim e o campo fica vermelho e treme. Uma folha de anotações mostra amendoim grifado, e depois telas de WhatsApp, exames e agenda cobrem a folha. Frase: ninguém esquece por descuido, esquece porque a informação ficou longe do plano. Na tela da Cauly, o resumo da paciente com a alergia a amendoim em destaque e, no portal, a recomendação de creatina com a orientação escolher produto sem amendoim ou traços, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Onde fica a alergia da paciente na hora de montar o plano?"
+ }
+}

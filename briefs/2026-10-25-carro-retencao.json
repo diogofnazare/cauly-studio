@@ -1,0 +1,85 @@
+{
+  "fundo": "grao",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/acervo/foto/chatgpt/carro-15-capa.jpg",
+      "foco": "50% 40%",
+      "titulo": "Você não precisa\nde mais pacientes."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/carro-01-nova.jpg",
+      "focoA": "50% 35%",
+      "a": "Tô pensando em impulsionar uns posts. Minha agenda tá vazia, preciso de mais paciente.",
+      "fotoB": "assets/acervo/foto/chatgpt/carro-02-mentora.jpg",
+      "focoB": "50% 35%",
+      "b": "Posso te contar uma coisa? Eu fiz exatamente isso nos meus dois primeiros anos."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/carro-03-mentora.jpg",
+      "focoA": "50% 35%",
+      "a": "Post, parceria com academia, tudo. A agenda até enchia…",
+      "fotoB": "assets/acervo/foto/chatgpt/carro-04-duas.jpg",
+      "focoB": "50% 35%",
+      "b": "…e no mês seguinte esvaziava de novo. Porque quase ninguém voltava."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/carro-05-mentora.jpg",
+      "focoA": "50% 35%",
+      "a": "Aí um dia eu parei e fui olhar quem eu já tinha atendido.",
+      "fotoB": "assets/acervo/foto/chatgpt/carro-06-duas.jpg",
+      "focoB": "50% 35%",
+      "b": "O problema nunca foi chegar paciente. Era ela ir embora sem motivo pra voltar."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/carro-07-mentora.jpg",
+      "focoA": "50% 35%",
+      "a": "Então eu mudei três coisas. Primeiro: ninguém saía da sala sem o retorno marcado.",
+      "fotoB": "assets/acervo/foto/chatgpt/carro-08-duas.jpg",
+      "focoB": "50% 35%",
+      "b": "Sabe aquele “depois eu te chamo”? Ela nunca chama."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/carro-09-mentora.jpg",
+      "focoA": "50% 35%",
+      "a": "Segundo: uns dias depois, eu mandava uma mensagem. Só perguntando como ela tava indo.",
+      "fotoB": "assets/acervo/foto/chatgpt/carro-10-duas.jpg",
+      "focoB": "50% 35%",
+      "b": "Parece bobo, mas é ali que ela decide se continua ou não."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/carro-11-mentora.jpg",
+      "focoA": "50% 35%",
+      "a": "E terceiro: parei de despejar dez orientações de uma vez.",
+      "fotoB": "assets/acervo/foto/chatgpt/carro-12-duas.jpg",
+      "focoB": "50% 35%",
+      "b": "Ela saía com duas coisas que dava pra fazer. Quando consegue, ela quer voltar pra te contar."
+    },
+    {
+      "t": "duas",
+      "fotoA": "assets/acervo/foto/chatgpt/carro-13-mentora.jpg",
+      "focoA": "50% 35%",
+      "a": "Em seis meses, a agenda tava cheia. Quase tudo retorno e indicação.",
+      "fotoB": "assets/acervo/foto/chatgpt/carro-14-duas.jpg",
+      "focoB": "50% 35%",
+      "b": "Então, antes de procurar paciente nova, olha pra quem já passou por você."
+    },
+    {
+      "t": "fim",
+      "foto": "assets/acervo/foto/chatgpt/carro-16-fim.jpg",
+      "foco": "50% 40%",
+      "titulo": "Cuidar de quem já chegou\né o que enche a sua agenda.",
+      "cta": "Salve para rever a sua semana"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}

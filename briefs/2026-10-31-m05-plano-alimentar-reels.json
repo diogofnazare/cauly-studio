@@ -1,0 +1,472 @@
+{
+ "_nota": "Reels m05 (31/10/2026): montar plano do zero toma a tarde; usar plano antigo de base pede revisão com medo de sobrar algo da outra paciente. Na Cauly, plano com tabela de alimentos e modelos, com o resumo clínico ao lado (demo ~104-111 s). Motion: refeições digitadas uma a uma, campos que ficam vermelhos, leituras empilhando. Tipo COMENTAR. Voz Carla.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 33.72,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 4.66,
+   "text": "Montar um plano do zero, refeição por refeição, toma a tarde inteira."
+  },
+  {
+   "at": 4.94,
+   "end": 7.46,
+   "text": "Então você abre um plano antigo pra usar de base."
+  },
+  {
+   "at": 7.73,
+   "end": 9.45,
+   "text": "Só que aí começa a revisão:"
+  },
+  {
+   "at": 9.72,
+   "end": 12.92,
+   "text": "tirar o iogurte que essa não tolera, trocar a porção,"
+  },
+  {
+   "at": 13.19,
+   "end": 15.8,
+   "text": "conferir se não sobrou nada da outra paciente."
+  },
+  {
+   "at": 16.07,
+   "end": 20.02,
+   "text": "E você relê três vezes antes de mandar, com medo de deixar passar."
+  },
+  {
+   "at": 20.56,
+   "end": 22.23,
+   "text": "Não precisava ser assim."
+  },
+  {
+   "at": 22.77,
+   "end": 28.84,
+   "text": "Na Cauly, você monta o plano com a tabela de alimentos e os seus modelos, com o resumo clínico dela do lado."
+  },
+  {
+   "at": 29.12,
+   "end": 31.07,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 1.6,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 2.19,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 3.12,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 3.59,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 4.79,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 5.91,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 5.99,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.06,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.14,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.22,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 6.29,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 10.2,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 12.5,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 14.95,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 15.92,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 16.34,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 16.64,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 17.3,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 20.36,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 22.62,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 28.97,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 29.57,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 30.12,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.29,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.46,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.02,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 32.27,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "repete",
+   "caps": false,
+   "in": "cut",
+   "y": 600,
+   "rotulos": [
+    "Café da manhã",
+    "Lanche da manhã",
+    "Almoço",
+    "Lanche da tarde",
+    "Jantar"
+   ],
+   "frases": [
+    "2 fatias de pão integral, 1 ovo mexido e meio mamão.",
+    "1 iogurte natural com 1 colher de aveia.",
+    "Arroz, feijão, frango grelhado e salada à vontade.",
+    "1 fruta e 1 porção de castanhas.",
+    "Omelete de 2 ovos com legumes refogados."
+   ],
+   "vezes": [
+    0.08,
+    1.75,
+    2.34,
+    3.27,
+    3.74
+   ],
+   "contador": false,
+   "cps": 46,
+   "lines": [
+    {
+     "t": "Do **zero,**",
+     "at": 0.1,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "refeição por refeição.",
+     "at": 1.75,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 4.84,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "whip",
+   "titulo": "Plano alimentar · base",
+   "y": 430,
+   "campos": [
+    {
+     "l": "Paciente",
+     "v": "Bruna Costa",
+     "at": 5.91
+    },
+    {
+     "l": "Café da manhã",
+     "v": "Iogurte natural com granola",
+     "at": 4.94,
+     "cps": 400
+    },
+    {
+     "l": "Almoço",
+     "v": "Arroz, feijão e 150 g de frango",
+     "at": 4.94,
+     "cps": 400
+    },
+    {
+     "l": "Observações",
+     "v": "Ana prefere jantar leve",
+     "at": 4.94,
+     "cps": 400
+    }
+   ],
+   "erros": [
+    {
+     "campo": 1,
+     "at": 10.2
+    },
+    {
+     "campo": 2,
+     "at": 12.5
+    },
+    {
+     "campo": 3,
+     "at": 14.95
+    }
+   ],
+   "lines": [
+    {
+     "t": "Um plano **antigo**",
+     "at": 5.91,
+     "size": "big",
+     "y": 250,
+     "out": 7.630000000000001
+    },
+    {
+     "t": "de base.",
+     "at": 7.04,
+     "size": "med",
+     "y": 350,
+     "out": 7.630000000000001
+    },
+    {
+     "t": "Começa a **revisão.**",
+     "at": 7.73,
+     "size": "big",
+     "y": 290
+    }
+   ]
+  },
+  {
+   "at": 15.97,
+   "kind": "cena",
+   "scene": "repete",
+   "caps": false,
+   "in": "whip",
+   "y": 660,
+   "rotulos": [
+    "Revisão",
+    "Revisão",
+    "Revisão"
+   ],
+   "frase": "Conferido. Será que não ficou nada da outra?",
+   "vezes": [
+    16.49,
+    16.79,
+    17.45
+   ],
+   "rotuloContador": "{n}ª leitura",
+   "lines": [
+    {
+     "t": "Com **medo** de deixar passar.",
+     "at": 18.7,
+     "size": "med",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 20.41,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Não precisava",
+     "at": 20.56,
+     "size": "big",
+     "y": 760
+    },
+    {
+     "t": "**ser assim.**",
+     "at": 21.53,
+     "size": "big",
+     "y": 880
+    }
+   ]
+  },
+  {
+   "at": 22.67,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 104.6,
+   "quadros": [
+    {
+     "at": 22.669999999999998,
+     "x": 260,
+     "y": 150,
+     "w": 1360
+    },
+    {
+     "at": 25.98,
+     "x": 560,
+     "y": 240,
+     "w": 800,
+     "dur": 0.01
+    },
+    {
+     "at": 26.93,
+     "x": 0,
+     "y": 150,
+     "w": 1300,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Tabela de **alimentos**",
+     "at": 22.82,
+     "size": "big",
+     "y": 250,
+     "out": 25.88
+    },
+    {
+     "t": "e os seus **modelos.**",
+     "at": 25.98,
+     "size": "big",
+     "y": 250,
+     "out": 26.83
+    },
+    {
+     "t": "Com o **resumo** dela do lado.",
+     "at": 26.93,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 25.98,
+     "from": 110.4
+    },
+    {
+     "at": 26.93,
+     "from": 106.5
+    }
+   ],
+   "speed": 0.4
+  },
+  {
+   "at": 29.02,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 29.57,
+   "tdig": [
+    30.12,
+    30.62
+   ],
+   "tpub": 31.02
+  },
+  {
+   "at": 32.12,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 32.27,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Montar um plano do zero, refeição por refeição, toma a tarde inteira.\n\nEntão você abre um plano antigo pra usar de base. Só que aí começa a revisão: tirar o iogurte que essa não tolera, trocar a porção, conferir se não sobrou nada da outra paciente. E você relê três vezes antes de mandar. Não precisava ser assim.\n\nNa Cauly, você monta o plano com a tabela de alimentos e os seus modelos, com o resumo clínico dela do lado. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#planoalimentar",
+   "#prescricaonutricional",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Cinco folhas de refeição entram uma sobre a outra enquanto cada refeição é digitada. Um plano antigo vira base: o nome da paciente é trocado e os campos de iogurte, porção e uma observação da outra paciente ficam vermelhos, um por um. Três folhas de revisão empilham com o contador de leituras. Frase: não precisava ser assim. Na tela da Cauly, o plano alimentar com a tabela de alimentos, os modelos de planejamento e o resumo clínico ao lado, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você monta o plano do zero ou parte de um antigo?"
+ }
+}

@@ -1,0 +1,56 @@
+{
+  "_formula": "3 · Foto de fundo com texto de arte",
+  "fundo": "papel",
+  "slides": [
+    {
+      "t": "capa",
+      "foto": "assets/fotos/pexels/28587503.jpg",
+      "foco": "50% 35%",
+      "titulo": "3 perguntas que\nmudam *um retorno*",
+      "sub": "(pode copiar) →"
+    },
+    {
+      "t": "arte",
+      "foto": "assets/fotos/pexels/8518990.jpg",
+      "titulo": "Retorno não é\nsó pesar.",
+      "apoio": "É quando ela decide *se continua.*"
+    },
+    {
+      "t": "arte",
+      "foto": "assets/fotos/pexels/5185088.jpg",
+      "num": "01)",
+      "titulo": "Como ficou aquilo\nque você me contou?",
+      "apoio": "Comece pelo que *importou pra ela.*"
+    },
+    {
+      "t": "arte",
+      "foto": "assets/fotos/pexels/14909542.jpg",
+      "num": "02)",
+      "titulo": "O que foi\nmais difícil?",
+      "apoio": "Pergunte pela dificuldade, *não pela falha.*"
+    },
+    {
+      "t": "arte",
+      "foto": "assets/fotos/pexels/6172482.jpg",
+      "num": "03)",
+      "titulo": "Se mudasse uma\ncoisa só, qual seria?",
+      "apoio": "Um combinado que *cabe na semana.*"
+    },
+    {
+      "t": "prova",
+      "kicker": "Na prática · dados fictícios",
+      "titulo": "A última consulta\njá vem *resumida.*",
+      "img": "assets/fotos/produto/resumo-clinico-habitos.png",
+      "apoio": "Resumo clínico da Cauly, para revisar antes de chamar."
+    },
+    {
+      "t": "frase",
+      "foto": "assets/fotos/pexels/13009039.jpg",
+      "titulo": "Qual pergunta\n*nunca falta*\nno seu retorno?"
+    }
+  ],
+  "size": [
+    1080,
+    1350
+  ]
+}

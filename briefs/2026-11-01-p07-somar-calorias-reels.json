@@ -1,0 +1,536 @@
+{
+ "_nota": "Reels p07 (01/11/2026): somar calorias à mão, alimento por alimento, com tabela numa aba, regra de três e calculadora; trocar um alimento refaz a conta. Na Cauly, a busca na TACO fica dentro do plano e o resumo nutricional se atualiza com a meta (demo ~105,5 s e ~107 s). Valores do vídeo iguais aos da demo (pão integral 2 fatias, 50 g, 127 kcal; ovo 146 kcal), que usa a TACO (NEPA/Unicamp). Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 31.59,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 2.65,
+   "text": "Duas fatias de pão integral. Quantas calorias?"
+  },
+  {
+   "at": 2.92,
+   "end": 8.28,
+   "text": "Você abre a tabela de composição numa aba, acha o alimento, faz a regra de três e anota."
+  },
+  {
+   "at": 8.55,
+   "end": 15.46,
+   "text": "Depois o ovo, depois o mamão, refeição por refeição, e no fim soma tudo na calculadora pra ver se bateu com a meta."
+  },
+  {
+   "at": 15.73,
+   "end": 18.62,
+   "text": "Se trocar um alimento, a conta começa de novo."
+  },
+  {
+   "at": 19.16,
+   "end": 26.54,
+   "text": "Na Cauly, você busca o alimento na tabela TACO dentro do plano, e o resumo nutricional se atualiza na hora, junto com a meta."
+  },
+  {
+   "at": 26.99,
+   "end": 28.86,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.1,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 0.17,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 0.23,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 0.3,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 0.37,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 0.43,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 1.7,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 2.25,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 2.77,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 5.54,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 7.79,
+   "type": "tick",
+   "g": 0.4
+  },
+  {
+   "at": 8.4,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 8.82,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 9.66,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 10.21,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 10.74,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 11.28,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 12.08,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 12.28,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 12.38,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 12.48,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 12.88,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 13.78,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 13.88,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 13.98,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 14.59,
+   "type": "clack",
+   "g": 0.6
+  },
+  {
+   "at": 15.53,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 19.01,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 26.84,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 27.44,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 27.99,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.16,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.33,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.89,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 30.14,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Café da manhã",
+   "y": 520,
+   "campos": [
+    {
+     "l": "Alimento",
+     "v": "Pão integral",
+     "at": 0.1,
+     "cps": 30
+    },
+    {
+     "l": "Quantidade",
+     "v": "2 fatias",
+     "at": 0.16999999999999998,
+     "cps": 30
+    },
+    {
+     "l": "Calorias",
+     "v": "?",
+     "at": 1.7
+    }
+   ],
+   "erros": [
+    {
+     "campo": 2,
+     "at": 2.25
+    }
+   ],
+   "lines": [
+    {
+     "t": "**Quantas** calorias?",
+     "at": 1.7,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 2.82,
+   "kind": "cena",
+   "scene": "planilha",
+   "caps": false,
+   "in": "cut",
+   "y": 470,
+   "rotulos": [
+    "Pão integral",
+    "Ovo",
+    "Mamão",
+    "",
+    "",
+    "Total"
+   ],
+   "formula": {
+    "at": 6.94,
+    "t": "=(50*254)/100",
+    "cps": 30
+   },
+   "celulas": [
+    {
+     "at": 5.54,
+     "c": "B1",
+     "v": "50 g"
+    },
+    {
+     "at": 7.79,
+     "c": "C1",
+     "v": "127"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Tabela numa **aba,**",
+     "at": 4.93,
+     "size": "big",
+     "y": 250,
+     "out": 6.840000000000001
+    },
+    {
+     "t": "e a **regra de três.**",
+     "at": 6.94,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 8.45,
+   "kind": "cena",
+   "scene": "repete",
+   "caps": false,
+   "in": "whip",
+   "y": 620,
+   "rotulos": [
+    "Ovo",
+    "Mamão",
+    "Almoço",
+    "Lanche",
+    "Jantar"
+   ],
+   "frases": [
+    "2 unidades, 100 g: regra de três.",
+    "Meia unidade: regra de três.",
+    "Arroz, feijão, frango: regra de três.",
+    "Iogurte e aveia: regra de três.",
+    "Omelete: regra de três."
+   ],
+   "vezes": [
+    8.97,
+    9.81,
+    10.36,
+    10.89,
+    11.43
+   ],
+   "rotuloContador": "{n}ª conta",
+   "cps": 50,
+   "lines": [
+    {
+     "t": "Depois o **ovo,** o mamão,",
+     "at": 8.6,
+     "size": "big",
+     "y": 250,
+     "out": 10.26
+    },
+    {
+     "t": "refeição por **refeição.**",
+     "at": 10.36,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 12.13,
+   "kind": "cena",
+   "scene": "teclas",
+   "caps": false,
+   "in": "whip",
+   "y": 760,
+   "seq": [
+    {
+     "at": 12.28,
+     "k": [
+      "1",
+      "2",
+      "7"
+     ]
+    },
+    {
+     "at": 12.88,
+     "k": [
+      "+"
+     ]
+    },
+    {
+     "at": 13.78,
+     "k": [
+      "1",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "at": 14.59,
+     "k": [
+      "="
+     ]
+    }
+   ],
+   "vezes": {
+    "at": 12.08,
+    "t": ""
+   },
+   "lines": [
+    {
+     "t": "Bateu com **a meta?**",
+     "at": 14.44,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 15.58,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Trocou um",
+     "at": 15.73,
+     "size": "med",
+     "y": 680
+    },
+    {
+     "t": "**alimento?**",
+     "at": 16.54,
+     "size": "big",
+     "y": 770
+    },
+    {
+     "t": "A conta começa",
+     "at": 17.17,
+     "size": "med",
+     "y": 900
+    },
+    {
+     "t": "**de novo.**",
+     "at": 18.12,
+     "size": "big",
+     "y": 990
+    }
+   ]
+  },
+  {
+   "at": 19.06,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 105.5,
+   "quadros": [
+    {
+     "at": 19.06,
+     "x": 260,
+     "y": 160,
+     "w": 1400
+    },
+    {
+     "at": 22.84,
+     "x": 1240,
+     "y": 200,
+     "w": 540,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Busca na **TACO,**",
+     "at": 19.21,
+     "size": "big",
+     "y": 250,
+     "out": 22.790000000000003
+    },
+    {
+     "t": "dentro do plano.",
+     "at": 21.94,
+     "size": "med",
+     "y": 345,
+     "out": 22.790000000000003
+    },
+    {
+     "t": "O resumo se atualiza **na hora.**",
+     "at": 22.94,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 22.84,
+     "from": 107.0
+    }
+   ],
+   "speed": 0.45
+  },
+  {
+   "at": 26.89,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 27.44,
+   "tdig": [
+    27.99,
+    28.49
+   ],
+   "tpub": 28.89
+  },
+  {
+   "at": 29.99,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 30.14,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Duas fatias de pão integral. Quantas calorias?\n\nVocê abre a tabela de composição numa aba, acha o alimento, faz a regra de três e anota. Depois o ovo, depois o mamão, refeição por refeição, e no fim soma tudo na calculadora pra ver se bateu com a meta. Se trocar um alimento, a conta começa de novo.\n\nNa Cauly, você busca o alimento na tabela TACO dentro do plano, e o resumo nutricional se atualiza na hora, junto com a meta. Comenta CAULY que a gente te mostra.\n\nValores do vídeo: Tabela Brasileira de Composição de Alimentos (TACO), NEPA/Unicamp.",
+  "hashtags": [
+   "#nutricionista",
+   "#planoalimentar",
+   "#prescricaonutricional",
+   "#consultorionutricional",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. Um formulário do café da manhã recebe pão integral, 2 fatias, e o campo calorias fica com um ponto de interrogação vermelho. Numa planilha, a fórmula de regra de três é digitada e o resultado 127 aparece. Folhas de ovo, mamão, almoço, lanche e jantar se empilham, cada uma com regra de três, e o contador de contas sobe. Teclas gigantes de calculadora somam 127 mais 146, com a frase bateu com a meta?. Frase: trocou um alimento? A conta começa de novo. Na tela da Cauly, o plano alimentar com busca na tabela TACO e o resumo nutricional atualizando com a meta do plano, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você ainda soma as calorias do plano na calculadora?"
+ }
+}

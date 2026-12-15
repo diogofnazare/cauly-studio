@@ -1,0 +1,421 @@
+{
+ "_nota": "Reels m02 (31/10/2026): paciente esquece a consulta; a nutri passa a confirmar uma por uma. Na Cauly, marcar a consulta já manda a confirmação no WhatsApp (demo ~29 s agendar, ~36,6 s mensagem). Motion: WhatsApp fiel, consultório com a cadeira vazia, lista de confirmações com tiques. Tipo COMENTAR. Voz Fernanda.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 30.74,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 1.63,
+   "text": "Nutri, era hoje?"
+  },
+  {
+   "at": 1.9,
+   "end": 4.46,
+   "text": "Desculpa, esqueci completamente."
+  },
+  {
+   "at": 4.82,
+   "end": 7.94,
+   "text": "E você ali, com a sala pronta e o caso dela revisado."
+  },
+  {
+   "at": 8.21,
+   "end": 11.54,
+   "text": "Aí, na outra semana, você passa a mandar, uma por uma:"
+  },
+  {
+   "at": 11.82,
+   "end": 12.8,
+   "text": "confirma amanhã?"
+  },
+  {
+   "at": 13.07,
+   "end": 15.9,
+   "text": "E fica esperando o tique azul de cada paciente."
+  },
+  {
+   "at": 16.45,
+   "end": 19.22,
+   "text": "Lembrar a paciente virou mais uma tarefa sua."
+  },
+  {
+   "at": 19.76,
+   "end": 25.87,
+   "text": "Na Cauly, você marca a consulta e a confirmação já sai no WhatsApp dela, com o dia e o horário certos."
+  },
+  {
+   "at": 26.14,
+   "end": 27.99,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.15,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 1.95,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 4.67,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 4.92,
+   "type": "click",
+   "g": 0.8
+  },
+  {
+   "at": 8.06,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 8.51,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 9.01,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 10.31,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 10.8,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 11.82,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 12.12,
+   "type": "pop",
+   "g": 0.4
+  },
+  {
+   "at": 13.27,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 13.87,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 14.37,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 14.77,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 14.88,
+   "type": "thump",
+   "g": 0.6
+  },
+  {
+   "at": 16.25,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 19.61,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 25.99,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 26.59,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 27.14,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 27.31,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 27.48,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 28.04,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 29.29,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Bruna Costa",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "txt": "Nutri, era hoje?",
+      "at": 0.15,
+      "h": "10:22"
+     },
+     {
+      "txt": "Desculpa, esqueci completamente",
+      "at": 1.95,
+      "h": "10:22"
+     }
+    ],
+    "digitando": [
+     0.75,
+     1.95
+    ],
+    "data": "Hoje"
+   },
+   "cont": true,
+   "zoom": [
+    2.2,
+    2.8,
+    1.1,
+    900
+   ]
+  },
+  {
+   "at": 4.72,
+   "kind": "cena",
+   "scene": "cadeira",
+   "caps": false,
+   "in": "cut",
+   "tluz": 4.92,
+   "lines": [
+    {
+     "t": "A sala **pronta.**",
+     "at": 5.88,
+     "size": "big",
+     "y": 250
+    },
+    {
+     "t": "O caso dela revisado.",
+     "at": 6.82,
+     "size": "med",
+     "y": 350
+    }
+   ]
+  },
+  {
+   "at": 8.11,
+   "kind": "cena",
+   "scene": "confirma",
+   "caps": false,
+   "in": "whip",
+   "y": 470,
+   "titulo": "Confirmações · amanhã",
+   "linhas": [
+    {
+     "nome": "Bruna Costa",
+     "at": 8.510000000000002,
+     "ok": 13.27
+    },
+    {
+     "nome": "Paula Lima",
+     "at": 9.01,
+     "ok": 13.870000000000001
+    },
+    {
+     "nome": "Camila Rocha",
+     "at": 10.31,
+     "ok": null
+    },
+    {
+     "nome": "Renata Dias",
+     "at": 10.8,
+     "ok": 14.370000000000001
+    },
+    {
+     "nome": "Juliana Melo",
+     "at": 11.82,
+     "ok": null
+    },
+    {
+     "nome": "Lúcia Prado",
+     "at": 12.120000000000001,
+     "ok": 14.77
+    }
+   ],
+   "foco": {
+    "at": 14.88,
+    "i": 2
+   },
+   "lines": [
+    {
+     "t": "Uma por uma:",
+     "at": 10.8,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**confirma amanhã?**",
+     "at": 11.82,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 16.3,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Lembrar a paciente",
+     "at": 16.45,
+     "size": "med",
+     "y": 720
+    },
+    {
+     "t": "virou **mais uma**",
+     "at": 17.62,
+     "size": "big",
+     "y": 810
+    },
+    {
+     "t": "tarefa sua.",
+     "at": 18.54,
+     "size": "big",
+     "y": 950
+    }
+   ]
+  },
+  {
+   "at": 19.66,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 29.0,
+   "quadros": [
+    {
+     "at": 19.66,
+     "x": 520,
+     "y": 180,
+     "w": 880
+    },
+    {
+     "at": 21.7,
+     "x": 700,
+     "y": 400,
+     "w": 900,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Você marca a **consulta**",
+     "at": 19.81,
+     "size": "big",
+     "y": 250,
+     "out": 21.650000000000002
+    },
+    {
+     "t": "e a **confirmação** já sai.",
+     "at": 21.8,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 21.7,
+     "from": 36.6
+    }
+   ],
+   "speed": 0.5
+  },
+  {
+   "at": 26.04,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 26.59,
+   "tdig": [
+    27.14,
+    27.64
+   ],
+   "tpub": 28.04
+  },
+  {
+   "at": 29.14,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 29.29,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Nutri, era hoje? Desculpa, esqueci completamente.\n\nE você ali, com a sala pronta e o caso dela revisado. Na outra semana, você passa a mandar confirma amanhã? uma por uma, e fica esperando o tique azul de cada paciente. Lembrar a paciente virou mais uma tarefa sua.\n\nNa Cauly, você marca a consulta e a confirmação já sai no WhatsApp dela, com o dia e o horário certos. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#consultorionutricional",
+   "#agendadenutricionista",
+   "#gestaodeconsultorio",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. No WhatsApp, a paciente escreve nutri, era hoje? e depois desculpa, esqueci completamente. Um consultório desenhado: a luz acende sobre a cadeira vazia da paciente. Uma lista de confirmações para amanhã recebe uma por uma a pergunta confirma amanhã?; alguns tiques ficam azuis, um nome segue sem resposta e é destacado. Frase: lembrar a paciente virou mais uma tarefa sua. Na tela da Cauly, a consulta é marcada e a confirmação aparece no WhatsApp da paciente, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Você confirma consulta uma por uma?"
+ }
+}

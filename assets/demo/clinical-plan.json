@@ -1,0 +1,296 @@
+{
+  "version": "0.33.0",
+  "type": "fictional-demo",
+  "source": "TACO4 NEPA/UNICAMP2011, per100g edible portion, cooked where specified; reproduction permitted with attribution.",
+  "sourceUrl": "https://nepa.unicamp.br/publicacoes/tabela-taco-pdf/",
+  "targetKcal": 2124,
+  "foods": [
+    {
+      "id": "bread",
+      "name": "Pão integral",
+      "per100g": {
+        "kcal": 253,
+        "protein": 9.4,
+        "carbs": 49.9,
+        "fat": 3.7
+      }
+    },
+    {
+      "id": "egg",
+      "name": "Ovo de galinha, cozido",
+      "per100g": {
+        "kcal": 146,
+        "protein": 13.3,
+        "carbs": 0.6,
+        "fat": 9.5
+      }
+    },
+    {
+      "id": "papaya",
+      "name": "Mamão, papaia, cru",
+      "per100g": {
+        "kcal": 40,
+        "protein": 0.5,
+        "carbs": 10.4,
+        "fat": 0.1
+      }
+    },
+    {
+      "id": "rice",
+      "name": "Arroz, tipo 1, cozido",
+      "per100g": {
+        "kcal": 128,
+        "protein": 2.5,
+        "carbs": 28.1,
+        "fat": 0.2
+      }
+    },
+    {
+      "id": "beans",
+      "name": "Feijão, carioca, cozido",
+      "per100g": {
+        "kcal": 76,
+        "protein": 4.8,
+        "carbs": 13.6,
+        "fat": 0.5
+      }
+    },
+    {
+      "id": "chicken",
+      "name": "Frango, peito, sem pele, grelhado",
+      "per100g": {
+        "kcal": 159,
+        "protein": 32,
+        "carbs": 0,
+        "fat": 2.5
+      }
+    },
+    {
+      "id": "broccoli",
+      "name": "Brócolis, cozido",
+      "per100g": {
+        "kcal": 25,
+        "protein": 2.1,
+        "carbs": 4.4,
+        "fat": 0.5
+      }
+    },
+    {
+      "id": "oil",
+      "name": "Azeite de oliva, extra virgem",
+      "per100g": {
+        "kcal": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 100
+      }
+    },
+    {
+      "id": "banana",
+      "name": "Banana, nanica, crua",
+      "per100g": {
+        "kcal": 92,
+        "protein": 1.4,
+        "carbs": 23.8,
+        "fat": 0.1
+      }
+    },
+    {
+      "id": "avocado",
+      "name": "Abacate, cru",
+      "per100g": {
+        "kcal": 96,
+        "protein": 1.2,
+        "carbs": 6,
+        "fat": 8.4
+      }
+    },
+    {
+      "id": "beef",
+      "name": "Carne, bovina, patinho, sem gordura, grelhado",
+      "per100g": {
+        "kcal": 219,
+        "protein": 35.9,
+        "carbs": 0,
+        "fat": 7.3
+      }
+    },
+    {
+      "id": "carrot",
+      "name": "Cenoura, cozida",
+      "per100g": {
+        "kcal": 30,
+        "protein": 0.8,
+        "carbs": 6.7,
+        "fat": 0.2
+      }
+    },
+    {
+      "id": "orange",
+      "name": "Laranja, pêra, crua",
+      "per100g": {
+        "kcal": 37,
+        "protein": 1,
+        "carbs": 8.9,
+        "fat": 0.1
+      }
+    }
+  ],
+  "meals": [
+    {
+      "id": "breakfast",
+      "name": "Café da manhã",
+      "time": "07:00",
+      "items": [
+        {
+          "food": "bread",
+          "grams": 50,
+          "measure": "2 fatias"
+        },
+        {
+          "food": "egg",
+          "grams": 100,
+          "measure": "2 unidades"
+        },
+        {
+          "food": "papaya",
+          "grams": 100,
+          "measure": "1 fatia"
+        }
+      ],
+      "totals": {
+        "kcal": 312.5,
+        "protein": 18.5,
+        "carbs": 35.95,
+        "fat": 11.45
+      }
+    },
+    {
+      "id": "lunch",
+      "name": "Almoço",
+      "time": "12:00",
+      "items": [
+        {
+          "food": "rice",
+          "grams": 200,
+          "measure": "200 g"
+        },
+        {
+          "food": "beans",
+          "grams": 150,
+          "measure": "150 g"
+        },
+        {
+          "food": "chicken",
+          "grams": 100,
+          "measure": "100 g"
+        },
+        {
+          "food": "broccoli",
+          "grams": 100,
+          "measure": "100 g"
+        },
+        {
+          "food": "oil",
+          "grams": 10,
+          "measure": "10 g"
+        }
+      ],
+      "totals": {
+        "kcal": 642.4,
+        "protein": 46.3,
+        "carbs": 81,
+        "fat": 14.15
+      }
+    },
+    {
+      "id": "snack",
+      "name": "Lanche da tarde",
+      "time": "16:00",
+      "items": [
+        {
+          "food": "bread",
+          "grams": 100,
+          "measure": "4 fatias"
+        },
+        {
+          "food": "banana",
+          "grams": 150,
+          "measure": "150 g"
+        },
+        {
+          "food": "avocado",
+          "grams": 100,
+          "measure": "100 g"
+        }
+      ],
+      "totals": {
+        "kcal": 487,
+        "protein": 12.7,
+        "carbs": 91.6,
+        "fat": 12.25
+      }
+    },
+    {
+      "id": "dinner",
+      "name": "Jantar",
+      "time": "20:00",
+      "items": [
+        {
+          "food": "rice",
+          "grams": 200,
+          "measure": "200 g"
+        },
+        {
+          "food": "beans",
+          "grams": 100,
+          "measure": "100 g"
+        },
+        {
+          "food": "beef",
+          "grams": 80,
+          "measure": "80 g"
+        },
+        {
+          "food": "carrot",
+          "grams": 100,
+          "measure": "100 g"
+        },
+        {
+          "food": "oil",
+          "grams": 10,
+          "measure": "10 g"
+        },
+        {
+          "food": "orange",
+          "grams": 150,
+          "measure": "150 g"
+        }
+      ],
+      "totals": {
+        "kcal": 681.1,
+        "protein": 40.82,
+        "carbs": 89.85,
+        "fat": 17.09
+      }
+    }
+  ],
+  "totals": {
+    "kcal": 2123,
+    "protein": 118.32,
+    "carbs": 298.4,
+    "fat": 54.94
+  },
+  "notes": [
+    "Practical meals distributed across the study/work/training day.",
+    "No peanut ingredients and no dairy foods selected; actual product labels must still be checked.",
+    "Milk discomfort is not a diagnosis.",
+    "Total differs from rounded energy estimate by1kcal; no artificial exact equality."
+  ],
+  "supplement": {
+    "name": "Creatina monohidratada",
+    "posology": "3 g ao dia, diluídos em água.",
+    "notes": "Escolher produto sem amendoim ou traços.",
+    "image": "projects/cauly-university-roadshow/visual-v33/creatine.png"
+  }
+}

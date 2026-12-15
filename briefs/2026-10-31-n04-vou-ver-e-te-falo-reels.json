@@ -1,0 +1,502 @@
+{
+ "_nota": "Reels 4 de 10 dinâmicos (31/10/2026): orçamento respondido com cuidado e o 'vou ver e te falo' sem volta. Tipo COMENTAR (Comenta DIRETO ou CONVERSA). Voz Fernanda eleven_v4, atempo 1,10. ChatGPT r4-avatar; Pexels 6963601 e 6383268.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 33.6,
+ "vo": [
+  {
+   "at": 0.14,
+   "end": 1.12,
+   "text": "Quanto custa a consulta?"
+  },
+  {
+   "at": 1.55,
+   "end": 2.94,
+   "text": "Vou ver e te falo."
+  },
+  {
+   "at": 3.38,
+   "end": 6.34,
+   "text": "Ela perguntou o valor, e eu respondi com todo cuidado:"
+  },
+  {
+   "at": 6.77,
+   "end": 10.39,
+   "text": "expliquei o que tá incluso, o retorno, o acompanhamento pelo WhatsApp."
+  },
+  {
+   "at": 10.83,
+   "end": 13.36,
+   "text": "Aí veio o vou ver e te falo."
+  },
+  {
+   "at": 13.8,
+   "end": 16.34,
+   "text": "E depois, nada. Visualizou, e só."
+  },
+  {
+   "at": 17.05,
+   "end": 22.96,
+   "text": "E eu fiquei relendo a minha mensagem, pensando se falei demais, se o preço assustou, se devia ter mandado um áudio."
+  },
+  {
+   "at": 23.4,
+   "end": 25.7,
+   "text": "Ela foi embora antes de conhecer o meu trabalho."
+  },
+  {
+   "at": 26.32,
+   "end": 29.36,
+   "text": "E você, responde o valor direto ou chama pra conversar?"
+  },
+  {
+   "at": 29.8,
+   "end": 31.49,
+   "text": "Comenta DIRETO ou CONVERSA."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.12,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 0.95,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 1.55,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 3.25,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 3.5,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 6.6,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 7.29,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 8.22,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 8.79,
+   "type": "tick",
+   "g": 0.55
+  },
+  {
+   "at": 10.65,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 11.73,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 16.9,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 19.62,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 20.5,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 21.58,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 23.25,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 26.15,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 29.75,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 30.1,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.27,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.44,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 30.61,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 31.1,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 31.75,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "w": 820,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Larissa",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/ia/reels-10/r4-avatar.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "txt": "Oi, nutri. Quanto custa a consulta?",
+      "at": 0.12,
+      "h": "21:03",
+      "hl": 0.6
+     },
+     {
+      "txt": "Oi, Larissa, tudo bem? A consulta inclui avaliação completa, plano alimentar individual, retorno e acompanhamento pelo WhatsApp entre as consultas. Quer que eu te mande os horários?",
+      "me": true,
+      "at": 0.95,
+      "h": "21:05",
+      "lido": true
+     },
+     {
+      "txt": "Vou ver e te falo",
+      "at": 1.55,
+      "h": "21:09",
+      "hl": 1.9
+     }
+    ]
+   },
+   "cont": true,
+   "shake": [
+    0.12,
+    1.55
+   ],
+   "zoom": [
+    1.55,
+    2.05,
+    1.15,
+    1500
+   ]
+  },
+  {
+   "at": 3.3,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 700,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Larissa",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/ia/reels-10/r4-avatar.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "txt": "Oi, nutri. Quanto custa a consulta?",
+      "h": "21:03"
+     },
+     {
+      "txt": "Oi, Larissa, tudo bem? A consulta inclui avaliação completa, plano alimentar individual, retorno e acompanhamento pelo WhatsApp entre as consultas. Quer que eu te mande os horários?",
+      "me": true,
+      "at": 3.5,
+      "h": "21:05",
+      "hl": 5.62
+     }
+    ]
+   },
+   "zoom": [
+    4.0,
+    4.8,
+    1.25,
+    1150
+   ],
+   "lines": [
+    {
+     "t": "Com **todo cuidado.**",
+     "at": 5.62,
+     "size": "big",
+     "y": 1740
+    }
+   ]
+  },
+  {
+   "at": 6.65,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/6963601-jpg.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.45,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "punch": [
+    7.29,
+    8.22,
+    8.79
+   ],
+   "notas": [
+    {
+     "at": 7.29,
+     "t": "o que está incluso",
+     "x": 110,
+     "y": 360,
+     "rot": -2,
+     "tipo": "check",
+     "size": 70
+    },
+    {
+     "at": 8.22,
+     "t": "o retorno",
+     "x": 110,
+     "y": 490,
+     "rot": -2,
+     "tipo": "check",
+     "size": 70
+    },
+    {
+     "at": 8.79,
+     "t": "acompanhamento no WhatsApp",
+     "x": 110,
+     "y": 620,
+     "rot": -2,
+     "tipo": "check",
+     "size": 70
+    }
+   ]
+  },
+  {
+   "at": 10.7,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "whip",
+   "caps": false,
+   "w": 700,
+   "y": 150,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Larissa",
+     "status": "online",
+     "foto": "../../assets/acervo/foto/ia/reels-10/r4-avatar.jpg"
+    },
+    "msgs": [
+     {
+      "k": "data",
+      "txt": "Hoje"
+     },
+     {
+      "txt": "Oi, Larissa, tudo bem? A consulta inclui avaliação completa, plano alimentar individual, retorno e acompanhamento pelo WhatsApp entre as consultas. Quer que eu te mande os horários?",
+      "me": true,
+      "h": "21:05",
+      "lido": true
+     },
+     {
+      "txt": "Vou ver e te falo",
+      "at": 11.73,
+      "h": "21:09",
+      "hl": 12.13
+     }
+    ]
+   },
+   "shake": [
+    11.73
+   ],
+   "zoom": [
+    13.9,
+    14.6,
+    1.2,
+    1500
+   ],
+   "lines": [
+    {
+     "t": "E depois, **nada.**",
+     "at": 13.8,
+     "size": "big",
+     "y": 1740,
+     "out": 14.979999999999999
+    },
+    {
+     "t": "Visualizou. **E só.**",
+     "at": 15.03,
+     "size": "big",
+     "y": 1740
+    }
+   ]
+  },
+  {
+   "at": 16.95,
+   "kind": "cena",
+   "scene": "foto",
+   "caps": false,
+   "src": "assets/acervo/foto/pexels/6383268-jpg.jpg",
+   "topo": false,
+   "in": "whip",
+   "escuro": 0.45,
+   "zoom": [
+    1.05,
+    1.16
+   ],
+   "origem": "50% 40%",
+   "notas": [
+    {
+     "at": 19.62,
+     "t": "falei demais?",
+     "x": 110,
+     "y": 260,
+     "rot": -3,
+     "size": 80
+    },
+    {
+     "at": 20.5,
+     "t": "o preço assustou?",
+     "x": 110,
+     "y": 400,
+     "rot": -2,
+     "size": 80
+    },
+    {
+     "at": 21.58,
+     "t": "devia ter mandado áudio?",
+     "x": 110,
+     "y": 540,
+     "rot": -4,
+     "size": 80
+    }
+   ]
+  },
+  {
+   "at": 23.3,
+   "kind": "type",
+   "theme": "dark",
+   "in": "cut",
+   "lines": [
+    {
+     "t": "Ela foi embora",
+     "at": 23.4,
+     "size": "med",
+     "y": 700
+    },
+    {
+     "t": "antes de conhecer",
+     "at": 24.12,
+     "size": "med",
+     "y": 800
+    },
+    {
+     "t": "o meu **trabalho.**",
+     "at": 24.98,
+     "size": "big",
+     "y": 900
+    }
+   ]
+  },
+  {
+   "at": 26.2,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Você responde o valor<br>direto ou chama<br>pra conversar?",
+   "palavra": "DIRETO",
+   "ttoque": 29.75,
+   "tdig": [
+    30.1,
+    30.7
+   ],
+   "tpub": 31.1
+  },
+  {
+   "at": 31.6,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 31.75,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "explicativa",
+  "instagram": "Quanto custa a consulta? Vou ver e te falo.\n\nVocê responde com todo cuidado, explica o que está incluso, o retorno, o acompanhamento. Aí vem o vou ver e te falo, e depois nada. E fica a dúvida: falei demais, o preço assustou, devia ter mandado um áudio?\n\nE você, responde o valor direto ou chama pra conversar? Comenta DIRETO ou CONVERSA.",
+  "hashtags": [
+   "#nutricionista",
+   "#vidadenutricionista",
+   "#consultorionutricional",
+   "#marketingparanutricionistas",
+   "#nutricao"
+  ],
+  "alt": "Reels com WhatsApp e fotos reais. Uma paciente pergunta quanto custa a consulta e, depois da resposta longa da nutricionista, escreve vou ver e te falo. Mãos digitam no celular enquanto aparecem o que está incluso, o retorno e o acompanhamento no WhatsApp. A conversa fica parada, visualizada. Uma mulher relê o celular com as dúvidas escritas à mão: falei demais, o preço assustou, devia ter mandado áudio. No fim, a palavra DIRETO é comentada.",
+  "primeiro_comentario": "Conta aqui: você manda o valor na primeira mensagem?"
+ }
+}

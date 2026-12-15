@@ -1,0 +1,462 @@
+{
+ "_nota": "Reels p02 (01/11/2026): o vai e vem no WhatsApp para achar um horário, com a agenda numa aba e o medo de marcar duas pacientes juntas. Na Cauly, a consulta é agendada direto da conversa, olhando o calendário, e a confirmação sai para a paciente (demo ~29,6 s e ~36,6 s). Motion: conversa fiel com propostas recusadas, telas de agenda e WhatsApp, agenda com dois nomes no mesmo horário. Tipo COMENTAR. Dados e nomes fictícios (demo com paciente fictícia).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 26.67,
+ "vo": [
+  {
+   "at": 0.09,
+   "end": 1.2,
+   "text": "Pode ser terça?"
+  },
+  {
+   "at": 1.47,
+   "end": 5.25,
+   "text": "Terça não dá, nutri. E quinta de manhã? De manhã eu trabalho."
+  },
+  {
+   "at": 5.53,
+   "end": 8.94,
+   "text": "E assim vai uma conversa inteira só pra achar um horário,"
+  },
+  {
+   "at": 9.21,
+   "end": 14.9,
+   "text": "com a agenda aberta numa aba, o WhatsApp na outra, torcendo pra não marcar duas pacientes no mesmo lugar."
+  },
+  {
+   "at": 15.45,
+   "end": 21.62,
+   "text": "Na Cauly, você agenda a consulta direto da conversa, olhando o calendário, e a confirmação já sai pra ela."
+  },
+  {
+   "at": 22.07,
+   "end": 23.95,
+   "text": "Comenta CAULY que a gente te mostra."
+  }
+ ],
+ "keywords": [],
+ "sfx": [
+  {
+   "at": 0.03,
+   "type": "thump",
+   "g": 0.9
+  },
+  {
+   "at": 0.12,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 1.47,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 2.78,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 3.95,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 5.38,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 5.73,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 6.48,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 7.5,
+   "type": "pop",
+   "g": 0.55
+  },
+  {
+   "at": 8.28,
+   "type": "notif",
+   "g": 0.55
+  },
+  {
+   "at": 9.06,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 9.53,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 10.83,
+   "type": "whoosh",
+   "g": 0.35
+  },
+  {
+   "at": 11.82,
+   "type": "thump",
+   "g": 0.7
+  },
+  {
+   "at": 11.97,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 12.04,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 12.1,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 12.17,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 12.24,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 12.3,
+   "type": "tick",
+   "g": 0.28
+  },
+  {
+   "at": 14.09,
+   "type": "buzz",
+   "g": 0.7
+  },
+  {
+   "at": 15.3,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 21.92,
+   "type": "whoosh",
+   "g": 0.45
+  },
+  {
+   "at": 22.52,
+   "type": "click",
+   "g": 0.55
+  },
+  {
+   "at": 23.07,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 23.24,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 23.41,
+   "type": "tick",
+   "g": 0.35
+  },
+  {
+   "at": 23.97,
+   "type": "pop",
+   "g": 0.8
+  },
+  {
+   "at": 25.22,
+   "type": "plim",
+   "g": 0.6
+  }
+ ],
+ "segments": [
+  {
+   "at": 0,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Juliana Melo",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "me": true,
+      "txt": "Pode ser terça?",
+      "at": 0.12,
+      "h": "agora",
+      "lido": true
+     },
+     {
+      "txt": "Terça não dá, nutri.",
+      "at": 1.47,
+      "h": "agora"
+     },
+     {
+      "me": true,
+      "txt": "E quinta de manhã?",
+      "at": 2.78,
+      "h": "agora",
+      "lido": true
+     },
+     {
+      "txt": "De manhã eu trabalho.",
+      "at": 3.95,
+      "h": "agora"
+     }
+    ],
+    "digitando": [
+     0.6,
+     1.47
+    ],
+    "data": "Hoje"
+   },
+   "cont": true,
+   "zoom": [
+    0.3,
+    0.9,
+    1.12,
+    900
+   ]
+  },
+  {
+   "at": 5.43,
+   "kind": "cena",
+   "scene": "zap2",
+   "in": "cut",
+   "caps": false,
+   "wa": {
+    "tela": "chat",
+    "contato": {
+     "nome": "Juliana Melo",
+     "status": "online"
+    },
+    "msgs": [
+     {
+      "txt": "De manhã eu trabalho.",
+      "h": "agora"
+     },
+     {
+      "me": true,
+      "txt": "Sexta à tarde?",
+      "at": 5.73,
+      "h": "agora",
+      "lido": true
+     },
+     {
+      "txt": "Sexta tenho médico",
+      "at": 6.48,
+      "h": "agora"
+     },
+     {
+      "me": true,
+      "txt": "Segunda, no fim do dia?",
+      "at": 7.5,
+      "h": "agora",
+      "lido": true
+     },
+     {
+      "txt": "Segunda talvez, te confirmo",
+      "at": 8.28,
+      "h": "agora"
+     }
+    ],
+    "data": "Hoje"
+   },
+   "cont": true,
+   "zoom": [
+    0,
+    0.01,
+    1.12,
+    900
+   ]
+  },
+  {
+   "at": 9.11,
+   "kind": "cena",
+   "scene": "apps",
+   "caps": false,
+   "in": "whip",
+   "y": 520,
+   "cards": [
+    {
+     "tipo": "agenda",
+     "rotulo": "Agenda",
+     "at": 9.53
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "WhatsApp",
+     "at": 10.83
+    }
+   ],
+   "lines": [
+    {
+     "t": "A agenda numa **aba,**",
+     "at": 9.53,
+     "size": "big",
+     "y": 250,
+     "out": 10.73
+    },
+    {
+     "t": "o WhatsApp **na outra.**",
+     "at": 10.83,
+     "size": "big",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "at": 11.87,
+   "kind": "cena",
+   "scene": "form",
+   "caps": false,
+   "in": "cut",
+   "titulo": "Agenda · segunda",
+   "y": 520,
+   "campos": [
+    {
+     "l": "Segunda, fim do dia",
+     "v": "Juliana Melo",
+     "at": 11.97,
+     "cps": 30
+    },
+    {
+     "l": "Segunda, fim do dia",
+     "v": "Paula Lima",
+     "at": 13.27,
+     "cps": 400
+    }
+   ],
+   "erros": [
+    {
+     "campo": 0,
+     "at": 14.09
+    },
+    {
+     "campo": 1,
+     "at": 14.09
+    }
+   ],
+   "lines": [
+    {
+     "t": "Duas pacientes,",
+     "at": 13.27,
+     "size": "med",
+     "y": 250
+    },
+    {
+     "t": "**o mesmo horário.**",
+     "at": 14.09,
+     "size": "big",
+     "y": 330
+    }
+   ]
+  },
+  {
+   "at": 15.35,
+   "kind": "cena",
+   "scene": "tela",
+   "theme": "light",
+   "in": "whip",
+   "caps": false,
+   "src": "assets/broll/cauly/demo-plataforma.webm",
+   "from": 29.6,
+   "quadros": [
+    {
+     "at": 15.35,
+     "x": 540,
+     "y": 210,
+     "w": 860
+    },
+    {
+     "at": 19.709999999999997,
+     "x": 700,
+     "y": 400,
+     "w": 900,
+     "dur": 0.01
+    }
+   ],
+   "lines": [
+    {
+     "t": "Agenda **direto da conversa,**",
+     "at": 15.5,
+     "size": "big",
+     "y": 250,
+     "out": 19.66
+    },
+    {
+     "t": "e a **confirmação** já sai.",
+     "at": 19.81,
+     "size": "big",
+     "y": 250
+    }
+   ],
+   "cy": 480,
+   "ch": 760,
+   "cuts": [
+    {
+     "at": 19.709999999999997,
+     "from": 36.6
+    }
+   ],
+   "speed": 0.5
+  },
+  {
+   "at": 21.97,
+   "kind": "cena",
+   "scene": "comenta",
+   "in": "whip",
+   "caps": false,
+   "titulo": "Comenta CAULY<br>que a gente te mostra.",
+   "palavra": "CAULY",
+   "ttoque": 22.52,
+   "tdig": [
+    23.07,
+    23.57
+   ],
+   "tpub": 23.97
+  },
+  {
+   "at": 25.07,
+   "kind": "end",
+   "in": "zoom",
+   "t": "",
+   "tlogo": 25.22,
+   "fade": 0.6
+  }
+ ],
+ "legenda": {
+  "densidade": "media",
+  "instagram": "Pode ser terça? Terça não dá, nutri. E quinta de manhã? De manhã eu trabalho.\n\nE assim vai uma conversa inteira só pra achar um horário, com a agenda aberta numa aba e o WhatsApp na outra, torcendo pra não marcar duas pacientes no mesmo lugar.\n\nNa Cauly, você agenda a consulta direto da conversa, olhando o calendário, e a confirmação já sai pra ela. Comenta CAULY que a gente te mostra.",
+  "hashtags": [
+   "#nutricionista",
+   "#agendadenutricionista",
+   "#consultorionutricional",
+   "#gestaodeconsultorio",
+   "#nutricao"
+  ],
+  "alt": "Reels em motion. No WhatsApp, a nutricionista pergunta pode ser terça? e a paciente recusa; vêm quinta de manhã, sexta à tarde e segunda, sempre com um não ou um talvez. Telas de agenda e de WhatsApp aparecem uma ao lado da outra. Numa agenda, dois nomes caem no mesmo horário e ficam vermelhos. Na tela da Cauly, a consulta é marcada no calendário a partir da conversa e a confirmação aparece no WhatsApp da paciente, com a etiqueta Demonstração com paciente fictícia. No fim, a palavra CAULY é comentada.",
+  "primeiro_comentario": "Quantas mensagens você troca até fechar um horário?"
+ }
+}

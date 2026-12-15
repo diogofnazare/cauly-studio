@@ -1,0 +1,66 @@
+1
+00:00:00,000 --> 00:00:02,340
+A paciente ia voltar em 40 dias.
+
+2
+00:00:02,740 --> 00:00:03,680
+A consulta foi boa.
+
+3
+00:00:04,020 --> 00:00:08,240
+O plano saiu caprichado e o
+retorno ficou combinado na
+despedida.
+
+4
+00:00:08,740 --> 00:00:12,160
+Só que os 40 dias passaram e
+nada avisou.
+
+5
+00:00:12,620 --> 00:00:16,480
+Passaram dois meses e a paciente
+seguiu com o plano pensado
+
+6
+00:00:16,480 --> 00:00:17,520
+para 40 dias.
+
+7
+00:00:18,040 --> 00:00:21,000
+Já são quatro meses quando a
+Nutri recebe a mensagem.
+
+8
+00:00:21,440 --> 00:00:22,820
+Oi, sumi, né?
+
+9
+00:00:23,200 --> 00:00:27,360
+O retorno estava combinado, só
+que na despedida e em nenhum
+
+10
+00:00:27,360 --> 00:00:28,050
+outro lugar.
+
+11
+00:00:28,630 --> 00:00:30,040
+Você também tem esse problema?
+
+12
+00:00:30,470 --> 00:00:31,950
+A gente quer resolver isso.
+
+13
+00:00:32,320 --> 00:00:35,440
+A gente está chamando poucas
+nutres para testar o que estamos
+
+14
+00:00:35,440 --> 00:00:35,900
+construindo.
+
+15
+00:00:36,350 --> 00:00:37,370
+Chama a gente no direct.

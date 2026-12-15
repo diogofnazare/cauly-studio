@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cauly · Carrossel panorama (piloto)</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../engine/base.css">
+<link rel="stylesheet" href="../_shared/whatsapp.css">
+<style>
+/* CARROSSEL PANORAMA — piloto (18/11/2026). Pedido do Diego: capa de costume, mais interativo, imagem bem posicionada,
+   tudo conversando. Aprendido dos carrosséis que mais prendem (painel contínuo / "seamless panorama", revelação a cada
+   deslizada, foto encostada na borda, uma frase dominante por slide, título que se entende sozinho).
+   Estrutura: capa (estilo de costume: papel ou noite, serifa centrada, até 3 linhas, grifo verde) · painel (slides de
+   cena viram UM painel largo: a linha do tempo atravessa todos e o contador verde cresce a cada deslizada) · fim.
+   Cena: {dia, titulo, nota?, foto?, foco?, objeto?:"whatsapp", lado:"dir"|"esq", marca?:"para"|"conta", conta?}
+   Texto: [[...]] = grifo verde com letra branca · **...** = palavra em verde (no máximo uma por peça). */
+:root { --m: 84px; --yl: 545px; --cinza: #8E9389; }
+html, body { margin: 0; }
+#frame { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); }
+.s { position: absolute; inset: 0; visibility: hidden; overflow: hidden; background: var(--paper); color: var(--ink); }
+.s.show { visibility: visible; }
+.s:not(.show) * { visibility: hidden !important; }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
+.accent { color: var(--moss); }
+.faixa { display: inline-block; padding: .02em .16em .1em; margin: .04em 0; border-radius: .12em; line-height: .96; color: var(--paper); background: var(--moss); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.foot { position: absolute; bottom: 52px; display: flex; gap: 28px; align-items: center; font: 500 18px var(--sans); letter-spacing: .04em; opacity: .85; }
+.foot .seta { font: 300 54px/1 var(--sans); color: var(--moss); }
+/* capa de costume (carrossel-editorial, capa cv) */
+.t-capa.papel { background: radial-gradient(ellipse 70% 55% at 50% 48%, var(--surface) 0%, var(--paper) 100%); }
+.t-capa.noite { background: radial-gradient(ellipse 70% 55% at 50% 48%, var(--ink-2) 0%, var(--night) 100%); color: var(--paper); }
+.t-capa .titulo { position: absolute; left: 48px; right: 48px; top: var(--ct, 430px); text-align: center; font-size: var(--cfs, 104px); line-height: 1.1; text-wrap: balance; }
+.t-capa .lgc { position: absolute; left: 0; right: 0; bottom: 120px; display: flex; justify-content: center; }
+.t-capa .lgc .logo-lockup { font-size: 40px; }
+.t-capa .foot { left: var(--m); right: var(--m); justify-content: space-between; }
+/* painel */
+.pano { position: absolute; top: 0; height: 1350px; }
+.dia { position: absolute; top: 150px; font: 600 24px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--cinza); }
+.man { position: absolute; top: 200px; width: 900px; font-size: 66px; line-height: 1.1; text-wrap: pretty; }
+.linha { position: absolute; left: 0; top: var(--yl); height: 2px; background: var(--ink); opacity: .16; }
+.ponto { position: absolute; top: calc(var(--yl) - 8px); width: 18px; height: 18px; border-radius: 50%; background: var(--ink); }
+.ponto.vd { background: var(--moss); width: 22px; height: 22px; top: calc(var(--yl) - 10px); }
+.gap { position: absolute; top: calc(var(--yl) - 5px); height: 12px; border-radius: 6px; background: var(--moss); }
+.lt { position: absolute; top: calc(var(--yl) + 26px); font: 600 19px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--cinza); white-space: nowrap; }
+.lt b { color: var(--moss); font-weight: 700; }
+.foto { position: absolute; top: 610px; width: 600px; height: 740px; overflow: hidden; background: var(--surface) center/cover no-repeat; filter: grayscale(1) contrast(1.05) brightness(1.02); }
+.foto.obj { filter: none; background: var(--surface); }
+.grande { position: absolute; top: 650px; width: 320px; } .grande .n { font-size: 220px; line-height: .9; color: var(--moss); letter-spacing: -.03em; } .grande .lt0 { margin-top: 18px; font: 600 22px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--cinza); }
+.nota { position: absolute; top: 670px; width: 300px; font: 400 40px/1.18 var(--serif); letter-spacing: -.01em; }
+/* fim */
+.t-fim .titulo { position: absolute; left: var(--m); right: var(--m); top: 330px; font-size: 88px; line-height: 1.12; }
+.t-fim .cta { position: absolute; left: var(--m); top: 760px; font: 400 72px var(--serif); }
+.t-fim .lg { position: absolute; left: var(--m); bottom: 120px; }
+.t-fim .lg .logo-lockup { font-size: 44px; }
+.t-fim .foot { right: var(--m); }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script src="../../engine/runtime.js"></script>
+<script src="../_shared/whatsapp.js"></script>
+<script>
+const DEFAULTS = { handle: "@caulyapp", slides: [] };
+(async () => {
+  const D = await Cauly.loadData(DEFAULTS);
+  const { $, logo } = Cauly, base = "../../", W = 1080, H = 1350, frame = $("#frame"), n = D.slides.length;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const rich = (x) => String(x || "").replace(/\[\[([\s\S]+?)\]\]/g, '<span class="faixa">$1</span>').replace(/\*\*([\s\S]+?)\*\*/g, '<span class="accent">$1</span>').replace(/\n/g, "<br>");
+  const waOpts = Object.assign({ tela: "chat", hora: false, contato: { nome: "Paciente", status: "" }, msgs: [
+    { at: 0, me: true, h: "", txt: "Qualquer dúvida sobre o plano, me chama por aqui." },
+    { at: 0.1, h: "", txt: "obrigada, vou seguir certinho" } ] }, D.wa || {});
+  // índices das cenas que formam o painel contínuo
+  const cenas = D.slides.map((s, i) => s.t === "cena" ? i : -1).filter((i) => i >= 0);
+  const P = cenas.length * W, px = (k) => k * W + 96; // ponto do dia de cada cena, alinhado à margem do título
+  const iPara = cenas.findIndex((i) => D.slides[i].marca === "para");
+  // painel desenhado uma vez por slide, deslocado (o leitor desliza por ele)
+  const painel = (k, root, later) => {
+    const p = el("div", "pano"); p.style.width = P + "px"; p.style.left = (-k * W) + "px";
+    const l = el("div", "linha"); l.style.width = P + "px"; p.appendChild(l);
+    cenas.forEach((si, j) => { const s = D.slides[si], x0 = j * W;
+      if (iPara >= 0 && j > iPara) { const g = el("div", "gap"); g.style.left = px(iPara) + "px"; g.style.width = (px(j) - px(iPara)) + "px"; p.appendChild(g); }
+    });
+    cenas.forEach((si, j) => { const s = D.slides[si], x0 = j * W, dir = (s.lado || (j % 2 ? "esq" : "dir")) === "dir";
+      const d = el("div", "dia", s.dia ? `Dia ${s.dia}` : ""); d.style.left = (x0 + 84) + "px"; p.appendChild(d);
+      const m = el("div", "man serif", rich(s.titulo)); m.style.left = (x0 + 84) + "px"; p.appendChild(m);
+      const pt = el("div", "ponto" + (iPara >= 0 && j >= iPara ? " vd" : "")); pt.style.left = (px(j) - (iPara >= 0 && j >= iPara ? 11 : 9)) + "px"; p.appendChild(pt);
+      if (s.linha) { const t = el("div", "lt", s.linha.replace(/(\d+ dias)/, "<b>$1</b>")); t.style.left = (px(j) - 4) + "px"; p.appendChild(t); }
+      const f = el("div", "foto" + (s.objeto ? " obj" : "")); f.style.left = (x0 + (dir ? W - 600 : 0)) + "px";
+      if (s.foto) f.style.backgroundImage = `url("${base}${s.foto}")`; if (s.foco) f.style.backgroundPosition = s.foco; p.appendChild(f);
+      if (s.objeto === "whatsapp" && j === k) { const ph = WA.phone(f, Object.assign({}, waOpts, { w: 600, x: 0, y: 0 })); ph.el.style.top = (740 - ph.h + 40) + "px";
+        later.push(() => { root.classList.add("show"); ph.update(6); root.classList.remove("show"); }); }
+      if (s.grande) { const g = el("div", "grande", `<div class="n serif">${s.grande}</div><div class="lt0">${s.legenda || ""}</div>`); g.style.left = (x0 + (dir ? 84 : 600 + 72)) + "px"; p.appendChild(g); }
+      if (s.nota) { const nt = el("div", "nota", rich(s.nota)); nt.style.left = (x0 + (dir ? 84 : 600 + 72)) + "px"; p.appendChild(nt); }
+      const ft = el("div", "foot", `<span>${D.handle}</span><span class="seta">→</span>`); ft.style.left = (x0 + (dir ? 84 : 600 + 72)) + "px"; p.appendChild(ft);
+    });
+    root.appendChild(p);
+  };
+  const S = [], later = [];
+  D.slides.forEach((s, i) => {
+    const root = el("div", `s t-${s.t}`);
+    if (s.t === "capa") { root.classList.add(s.estilo || "papel"); const t = el("div", "titulo serif", rich(s.titulo)); if (s.fs) root.style.setProperty("--cfs", s.fs + "px"); if (s.topo) root.style.setProperty("--ct", s.topo + "px"); root.appendChild(t);
+      const lg = el("div", "lgc"); logo(lg, base, s.estilo === "noite" ? "light" : "dark"); root.appendChild(lg); }
+    if (s.t === "cena") painel(cenas.indexOf(i), root, later);
+    if (s.t === "fim") { root.appendChild(el("div", "titulo serif", rich(s.titulo))); if (s.cta) root.appendChild(el("div", "cta", rich(`[[${s.cta}]]`)));
+      const lg = el("div", "lg"); logo(lg, base, "dark"); root.appendChild(lg); root.appendChild(el("div", "foot", `<span>${D.handle}</span>`)); }
+    frame.appendChild(root); S.push(root);
+  });
+  later.forEach((f) => f());
+  let cur = 0; const show = (i) => { cur = i; S.forEach((r, k) => r.classList.toggle("show", k === i)); };
+  await Cauly.stage({ width: W, height: H, slides: n, seek: () => show(cur), showSlide: show });
+})();
+</script>
+</body>
+</html>

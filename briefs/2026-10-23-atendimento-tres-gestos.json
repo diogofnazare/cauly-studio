@@ -1,0 +1,17 @@
+{
+  "_pauta": "Melhorar atendimento · post estático · lista (salvável)",
+  "size": [
+    1080,
+    1350
+  ],
+  "slide": {
+    "layout": "lista",
+    "label": "Atendimento",
+    "title": "Um bom atendimento\ncabe em *três* gestos.",
+    "items": [
+      "Revise a ficha antes de chamar.",
+      "Retome o que ela contou.",
+      "Feche com o próximo passo."
+    ]
+  }
+}
